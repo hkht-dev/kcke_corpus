@@ -6,10 +6,10 @@ import { CITE_RE, citeToId, verseLabel } from "@/lib/refs";
 import { cn } from "@/lib/cn";
 import { nf } from "@/components/ui";
 import type { RawSegment } from "@/lib/types";
-import { nameKey, readTime, segAnchor, stemRef, type Block, type RefResolver, type Turn, type Voice } from "./lib";
+import { VERSE_CHIP, nameKey, readTime, segAnchor, stemRef, type Block, type RefResolver, type Turn, type Voice } from "./lib";
 
 /** Pill styling for a <VerseRef> (its own base utilities would otherwise win over the `.chip` component class). */
-export const VERSE_CHIP = "chip inline-flex rounded-full px-2.5 py-0.5 text-accent no-underline hover:border-accent";
+export { VERSE_CHIP };
 
 /** Maps any spelling of a cited verse to the id the drawer can open (the talk page provides its own ref list). */
 export const RefContext = createContext<RefResolver>(stemRef);

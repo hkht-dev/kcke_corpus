@@ -51,12 +51,14 @@ export class SearchIndexMissing extends Error {
 /** Where the bundle is served from, always with a trailing slash. Override with VITE_PAGEFIND_BASE. */
 export const PAGEFIND_BASE = ((import.meta.env.VITE_PAGEFIND_BASE as string | undefined)?.trim() || "/pagefind/").replace(/\/*$/, "/");
 /**
- * Two independent Pagefind instances (each with its own worker):
+ * Three independent Pagefind instances (each with its own worker):
  *  - "fast"   never loads the filter index → a search for a very common word still answers in well under a second;
  *  - "facets" has every filter loaded → it returns per-facet counts and runs filtered searches, but Pagefind's counting
- *             is slow for words with tens of thousands of hits, so it must never hold up the result list.
+ *             is slow for words with tens of thousands of hits, so it must never hold up the result list;
+ *  - "kinds"  only ever loads the "kind" filter and never a word index: it lists the records of each kind once per visit
+ *             (see loadKindIndex), after which any result list can be split by kind without a filtered search.
  */
-export type Instance = "fast" | "facets";
+export type Instance = "fast" | "facets" | "kinds";
 const instances: Partial<Record<Instance, Promise<PagefindApi>>> = {};
 
 /** Load (once) and initialise Pagefind. Rejects with SearchIndexMissing when the bundle is absent. */
@@ -64,8 +66,8 @@ export function loadPagefind(which: Instance = "fast"): Promise<PagefindApi> {
   if (!instances[which]) {
     const p = (async () => {
       // A variable specifier + @vite-ignore keeps the bundler from resolving or bundling the file.
-      // The query string gives the facets instance its own module scope, hence its own worker.
-      const url = `${PAGEFIND_BASE}pagefind.js${which === "facets" ? "?facets" : ""}`;
+      // The query string gives the facets and kinds instances their own module scope, hence their own workers.
+      const url = `${PAGEFIND_BASE}pagefind.js${which === "fast" ? "" : `?${which}`}`;
       let mod: PagefindApi;
       try {
         if (import.meta.env.DEV) {
@@ -135,7 +137,58 @@ export function exactTitleFirst(docs: PagefindDoc[], typed: string): PagefindDoc
 
 /* ------------------------------------------------------------------ kinds & labels */
 export type Kind = "Verse" | "Talk" | "Letter" | "Book" | "Song";
+/** Reading order: scripture first, then what was spoken, written, published and sung. The "All" tab deals results in this order. */
 export const KINDS: Kind[] = ["Verse", "Talk", "Letter", "Book", "Song"];
+
+/* ------------------------------------------------------------------ results by kind */
+/** Pagefind result id → kind, for every record that is not a talk passage (the largest kind is "whatever is left"). */
+export type KindIndex = Map<string, Kind>;
+const LISTED: Kind[] = ["Book", "Song", "Letter", "Verse"];      // smallest first
+const UNLISTED: Kind = "Talk";
+let kindIndex: Promise<KindIndex> | null = null;
+/**
+ * Which kind every record is, worked out once per visit from four filter-only searches (about a second, in a worker of
+ * its own). Pagefind ranks a short song far above a verse or a talk that says the same word, and its own per-kind
+ * counting takes seconds for a common word; with this index a result list is split by kind at once, so the kind tabs
+ * get exact counts immediately and the "All" tab can take the best of each kind in turn.
+ */
+export function loadKindIndex(): Promise<KindIndex> {
+  if (!kindIndex) {
+    const p = (async () => {
+      const pf = await loadPagefind("kinds");
+      const index: KindIndex = new Map();
+      for (const kind of LISTED) {
+        const res = await pf.search(null, { filters: { kind } });
+        for (const h of res.results) index.set(h.id, kind);
+      }
+      if (!index.size) throw new Error("the search index has no kind filter");
+      return index;
+    })();
+    kindIndex = p;
+    p.catch(() => { kindIndex = null; });
+  }
+  return kindIndex;
+}
+/** Split a result list by kind, keeping Pagefind's order inside each kind. */
+export function splitByKind(hits: PagefindHit[], index: KindIndex): Record<Kind, PagefindHit[]> {
+  const out: Record<Kind, PagefindHit[]> = { Verse: [], Talk: [], Letter: [], Book: [], Song: [] };
+  for (const h of hits) out[index.get(h.id) ?? UNLISTED].push(h);
+  return out;
+}
+/** The first of each list, then the second of each, … — lists that run out drop out. */
+export function inTurn<T>(lists: T[][]): T[] {
+  const live = lists.filter((l) => l.length);
+  if (live.length < 2) return live[0] ?? [];
+  const out: T[] = [];
+  const longest = Math.max(...live.map((l) => l.length));
+  for (let i = 0; i < longest; i++) for (const l of live) if (i < l.length) out.push(l[i]);
+  return out;
+}
+/** Best match within each kind, the kinds taking turns in reading order: verse, talk, letter, book chapter, song, verse, … */
+export const bestOfEachKind = (hits: PagefindHit[], index: KindIndex, kinds: Kind[] = KINDS): PagefindHit[] => {
+  const by = splitByKind(hits, index);
+  return inTurn(KINDS.filter((k) => kinds.includes(k)).map((k) => by[k]));
+};
 export const KIND_META: Record<Kind, { label: string; plural: string; text: string; badge: string; dot: string; ring: string }> = {
   Verse: { label: "Verse", plural: "Verses", text: "text-verses", badge: "bg-verses/15 text-verses border-verses/30", dot: "bg-verses", ring: "border-verses/50" },
   Talk: { label: "Talk", plural: "Talks", text: "text-lectures", badge: "bg-lectures/15 text-lectures border-lectures/30", dot: "bg-lectures", ring: "border-lectures/50" },

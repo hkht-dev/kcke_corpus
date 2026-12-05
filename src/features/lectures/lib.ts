@@ -1,4 +1,5 @@
-import { fold } from "@/lib/refs";
+import { divisionLabel, fmtDate, fold, verseLabel, BOOK_SHORT } from "@/lib/refs";
+import { inLens } from "@/lib/store";
 import type { LectureCol, LectureStub, RawSegment } from "@/lib/types";
 
 /* ---------- small formatters ---------- */
@@ -11,6 +12,94 @@ export function readTime(wc: number): string {
 export const pad2 = (n: number) => String(n).padStart(2, "0");
 export const segAnchor = (n: number) => `S${pad2(n)}`;
 export const yearOf = (d: string | null | undefined) => (d ? d.slice(0, 4) : "undated");
+
+/* ---------- dates ----------
+   `d` is the full ISO date of a talk. Where the source knows only the year, or the year and month, `d` is null and
+   `dp` carries what is known ("1966", "1972-02"). Such a talk is shown with exactly that much of a date, sorts at the
+   start of its period and counts in its year — it is never called undated and never given a day it does not have. */
+type Dated = Pick<LectureStub, "d" | "dp">;
+export const talkDate = (l: Dated): string | null => l.d ?? l.dp ?? null;
+export const talkYear = (l: Dated): string => yearOf(talkDate(l));
+/** "14 March 1973" · "February 1972" · "1966" · "Undated" */
+export function talkDateLabel(l: Dated, month: "long" | "short" = "long"): string {
+  if (l.d) return fmtDate(l.d, { day: "numeric", month, year: "numeric" });
+  if (!l.dp) return "Undated";
+  return l.dp.length > 4 ? fmtDate(l.dp, { month, year: "numeric" }) : l.dp;
+}
+/** What is missing from a partial date, for a tooltip: "the day is not recorded". */
+export const partialNote = (l: Dated): string | null =>
+  l.d || !l.dp ? null : l.dp.length > 4 ? "Only the month and year of this talk are recorded" : "Only the year of this talk is recorded";
+/** The time lens for talks: a talk known only to its month or year is inside when that period touches the lens. */
+export function talkInLens(l: Dated, lens: { from: string | null; to: string | null }): boolean {
+  if (!lens.from && !lens.to) return true;
+  if (l.d) return inLens(l.d, lens);
+  if (!l.dp) return false;
+  const month = l.dp.length > 4;
+  const start = month ? `${l.dp}-01` : `${l.dp}-01-01`, end = month ? `${l.dp}-31` : `${l.dp}-12-31`;
+  return (!lens.to || start <= lens.to) && (!lens.from || end >= lens.from);
+}
+
+/* ---------- duplicate recordings ----------
+   149 recordings are kept in the archive under two file names (the same tape filed twice, e.g. under two places).
+   The second file carries `dupOf`, the id of the first. Lists, totals and charts count a recording once: they leave
+   out the files that have `dupOf` unless the reader asks to see them. */
+export const isDup = (l: Pick<LectureStub, "dupOf">) => !!l.dupOf;
+export const uniqueTalks = <T extends Pick<LectureStub, "dupOf">>(ls: T[]): T[] => ls.filter((l) => !l.dupOf);
+
+/* ---------- topic verses (`tv`: the verse or verses a class is about) ---------- */
+/** Does a topic-verse list match a `?tv=` filter? The filter is a verse id (BG_2_13) or the start of one at a "_"
+ *  boundary — a book (SB), a canto (SB_1) or a chapter (BG_2, SB_1_2, CC_ADI_7). Zero-padding is ignored. */
+export function matchesTopic(tv: string[] | undefined, wanted: string): boolean {
+  if (!tv?.length) return false;
+  const w = refKey(wanted);
+  return tv.some((v) => { const k = refKey(v); return k === w || k.startsWith(`${w}_`); });
+}
+/** Normalise what a reader may type in the address bar: "bg 2.13", "BG_02_13", "sb-1-2" → "BG_2_13" style keys. */
+export const topicKey = (raw: string) => refKey(fold(raw).toUpperCase().replace(/[\s.\-:]+/g, "_").replace(/^_+|_+$/g, ""));
+/** How deep a topic key reaches: "book" (SB), "part" (SB_1, CC_ADI), "chapter" (BG_2, SB_1_2, CC_ADI_7) or "verse". */
+export function topicDepth(key: string): "book" | "part" | "chapter" | "verse" {
+  const p = key.split("_");
+  const full = p[0] === "BG" ? 3 : p[0] === "SB" || p[0] === "CC" ? 4 : 2;
+  if (p.length >= full) return "verse";
+  if (p.length === 1) return "book";
+  return p.length === full - 1 ? "chapter" : "part";
+}
+const LILA_NAME: Record<string, string> = { ADI: "Ādi-līlā", MADHYA: "Madhya-līlā", ANTYA: "Antya-līlā" };
+/** "Bg. 2.13" · "Bg. chapter 2" · "SB canto 1, chapter 2" · "SB canto 1" · "Cc. Ādi-līlā" · "SB" */
+export function topicLabel(key: string): string {
+  const p = key.split("_");
+  const depth = topicDepth(key);
+  const short = BOOK_SHORT[p[0]] ?? p[0];
+  if (depth === "verse") return verseLabel(stemRef(key));
+  if (depth === "book") return short;
+  if (depth === "part") return p[0] === "SB" ? `SB canto ${p[1]}` : `${short} ${LILA_NAME[p[1]] ?? p[1]}`;
+  if (p[0] === "BG") return `Bg. chapter ${p[1]}`;
+  if (p[0] === "SB") return `SB canto ${p[1]}, chapter ${p[2]}`;
+  if (p[0] === "CC") return `${short} ${LILA_NAME[p[1]] ?? p[1]}, chapter ${p[2]}`;
+  return divisionLabel(key);
+}
+/** The enclosing level of a topic key (verse → chapter → part → book → null). */
+export const topicParent = (key: string): string | null => { const p = key.split("_"); return p.length > 1 ? p.slice(0, -1).join("_") : null; };
+/** Short label of a key as a child of its parent level: "Bg." · "Canto 1" · "Ādi-līlā" · "Ch. 2" · "Bg. 2.13". */
+export function topicStep(key: string): string {
+  const p = key.split("_");
+  const depth = topicDepth(key);
+  if (depth === "verse") return verseLabel(stemRef(key));
+  if (depth === "book") return BOOK_SHORT[p[0]] ?? p[0];
+  if (depth === "part") return p[0] === "SB" ? `Canto ${p[1]}` : LILA_NAME[p[1]] ?? p[1];
+  return `Ch. ${p[p.length - 1]}`;
+}
+const BOOK_ORDER = ["BG", "SB", "CC", "ISO", "NOI"], LILA_ORDER = ["ADI", "MADHYA", "ANTYA"];
+/** A string that sorts topic keys in reading order (book, canto or līlā, chapter, verse). */
+export const topicSortKey = (key: string): string =>
+  key.split("_").map((part, i) => {
+    if (i === 0) return String(Math.max(0, BOOK_ORDER.indexOf(part)) + (BOOK_ORDER.includes(part) ? 0 : 9));
+    const lila = LILA_ORDER.indexOf(part);
+    return lila >= 0 ? String(lila) : /^\d+$/.test(part) ? part.padStart(4, "0") : part;
+  }).join("_");
+
+/** Class of a verse reference rendered as a chip (talk rows, talk header, segment headings). */
+export const VERSE_CHIP = "chip inline-flex rounded-full px-2.5 py-0.5 text-accent no-underline hover:border-accent";
 
 /* ---------- collections & categories (colour follows the entity, never its rank) ---------- */
 export const COLS: LectureCol[] = ["BG", "SB", "CC", "CONV"];
@@ -260,4 +349,5 @@ export function voicesOf(parsed: Turn[][]): Voice[] {
 }
 
 /* ---------- list helpers ---------- */
-export const byDate = (a: LectureStub, b: LectureStub) => (a.d ?? "9999").localeCompare(b.d ?? "9999") || a.id.localeCompare(b.id);
+/** Oldest first by `d ?? dp` (a talk known only to its month or year opens that period); undated last. */
+export const byDate = (a: LectureStub, b: LectureStub) => (talkDate(a) ?? "9999").localeCompare(talkDate(b) ?? "9999") || a.id.localeCompare(b.id);

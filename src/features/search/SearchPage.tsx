@@ -7,8 +7,8 @@ import { cn } from "@/lib/cn";
 import { catLabel, fmtDate } from "@/lib/refs";
 import { useVerse } from "@/lib/data";
 import {
-  COLLECTION_LABEL, FACETS, FACET_TITLE, KINDS, KIND_META, PAGEFIND_BASE, SearchIndexMissing, asKind, exactTitleFirst, facetLabel, hitHref, kindOf, loadPagefind,
-  type Facet, type FilterCounts, type Kind, type PagefindDoc, type PagefindHit, type PagefindResponse, type PagefindSearchOptions,
+  COLLECTION_LABEL, FACETS, FACET_TITLE, KINDS, KIND_META, PAGEFIND_BASE, SearchIndexMissing, asKind, exactTitleFirst, facetLabel, hitHref, inTurn, kindOf, loadKindIndex, loadPagefind, splitByKind,
+  type Facet, type FilterCounts, type Kind, type KindIndex, type PagefindDoc, type PagefindHit, type PagefindResponse, type PagefindSearchOptions,
 } from "./pagefind";
 import { parseRef, resolveRef, useRefsFile, type RefTarget } from "./refparse";
 import { planQuery } from "./deva";
@@ -37,7 +37,11 @@ function usePagefindSearch(q: string, selected: Selected, sort: Sort) {
     totals: FilterCounts;
     /** the text that was actually searched (a Devanagari query is searched as IAST first) */
     searched: string;
-  }>({ status: "idle", hits: [], docs: [], filters: {}, totals: {}, searched: "", total: 0, unfiltered: 0, ms: 0, loadingMore: false, counting: false });
+    /** exact number of matches of each kind, before the kind tabs narrow the list; null when not known that way */
+    kindCounts: Record<Kind, number> | null;
+    /** the list deals the best of each kind in turn (several kinds matched, ordered by best match) */
+    dealt: boolean;
+  }>({ status: "idle", hits: [], docs: [], filters: {}, totals: {}, searched: "", kindCounts: null, dealt: false, total: 0, unfiltered: 0, ms: 0, loadingMore: false, counting: false });
   const run = useRef(0);
   const key = JSON.stringify([q, selected, sort]);
   const active = !!q || FACETS.some((f) => selected[f].length);
@@ -51,13 +55,15 @@ function usePagefindSearch(q: string, selected: Selected, sort: Sort) {
         const stale = () => cancelled || id !== run.current;
         const filters: PagefindSearchOptions["filters"] = {};
         for (const f of FACETS) if (selected[f].length) filters[f] = { any: selected[f] };
-        const filtered = Object.keys(filters).length > 0;
-        const sortOpt: PagefindSearchOptions = sort !== "relevance" ? { sort: { date: sort === "oldest" ? "asc" : "desc" } } : {};
-        const order = (docs: PagefindDoc[], typed: string) => (sort === "relevance" ? exactTitleFirst(docs, typed) : docs);
+        /** a facet other than the kind narrows the list: such a search needs Pagefind's filter index */
+        const narrowed = FACETS.some((f) => f !== "kind" && selected[f].length > 0);
+        const byMatch = sort === "relevance";
+        const sortOpt: PagefindSearchOptions = byMatch ? {} : { sort: { date: sort === "oldest" ? "asc" : "desc" } };
+        const order = (docs: PagefindDoc[], typed: string) => (byMatch ? exactTitleFirst(docs, typed) : docs);
         if (!active) {
           // nothing typed yet: only fetch the global facet counts so the page can show what is searchable
           const all = await (await loadPagefind("facets")).filters();
-          if (!stale()) setState({ status: "ready", hits: [], docs: [], filters: all, totals: all, searched: "", total: 0, unfiltered: 0, ms: 0, loadingMore: false, counting: false });
+          if (!stale()) setState({ status: "ready", hits: [], docs: [], filters: all, totals: all, searched: "", kindCounts: null, dealt: false, total: 0, unfiltered: 0, ms: 0, loadingMore: false, counting: false });
           return;
         }
         setState((s) => ({ ...s, status: "loading" }));
@@ -70,28 +76,46 @@ function usePagefindSearch(q: string, selected: Selected, sort: Sort) {
           for (let i = 1; i < attempts.length && !res.results.length; i++) { res = await search(attempts[i]); used = attempts[i]; }
           return { res, used };
         };
-        if (filtered) {
-          // filtered searches need the filter index: results and counts come back together
+        // which kind each record is — ready before the first search unless the page was opened on a query (then about a second)
+        const kindIndex: Promise<KindIndex | null> = loadKindIndex().catch(() => null);
+        /** ordered by best match, several kinds: the best of each kind in turn; otherwise Pagefind's order */
+        const deal = (hits: PagefindHit[], index: KindIndex | null, kinds: Kind[]) => {
+          if (!index) return { hits, dealt: false };
+          const by = splitByKind(hits, index);
+          const lists = KINDS.filter((k) => kinds.includes(k)).map((k) => by[k]).filter((l) => l.length > 0);
+          if (lists.length < 2) return { hits: lists[0] ?? [], dealt: false };
+          if (byMatch) return { hits: inTurn(lists), dealt: true };
+          return { hits: kinds.length < KINDS.length ? hits.filter((h) => kinds.includes(index.get(h.id) ?? "Talk")) : hits, dealt: false };
+        };
+        const filteredSearch = async (index: KindIndex | null) => {
+          // results and counts come back together from the instance that holds the filter index
           const pf = await loadPagefind("facets");
           const { res, used } = await firstWithHits((text) => pf.search(text || null, { filters, ...sortOpt }));
-          const first = order(await Promise.all(res.results.slice(0, PAGE_SIZE).map((h) => h.data())), used);
+          const { hits, dealt } = deal(res.results, index, KINDS);
+          const first = order(await Promise.all(hits.slice(0, PAGE_SIZE).map((h) => h.data())), used);
           if (stale()) return;
-          setState({ status: "ready", hits: res.results, docs: first, filters: res.filters ?? {}, totals: res.totalFilters ?? {}, searched: used, total: res.results.length, unfiltered: res.unfilteredResultCount, ms: Math.round(performance.now() - t), loadingMore: false, counting: false });
-          return;
-        }
-        // 1) the result list, from the instance that never counts facets (fast even for "krsna")
+          setState({ status: "ready", hits, docs: first, filters: res.filters ?? {}, totals: res.totalFilters ?? {}, searched: used, kindCounts: null, dealt, total: hits.length, unfiltered: res.unfilteredResultCount, ms: Math.round(performance.now() - t), loadingMore: false, counting: false });
+        };
+        if (narrowed || !plan.primary.trim()) { await filteredSearch(await kindIndex); return; }
+        // 1) the result list, from the instance that never counts facets (fast even for "krsna"); the kind tabs are
+        //    served from the same list, split by kind on the page
         const fast = await loadPagefind("fast");
-        const { res, used } = await firstWithHits((text) => fast.search(text, sortOpt));
-        const first = order(await Promise.all(res.results.slice(0, PAGE_SIZE).map((h) => h.data())), used);
+        const [{ res, used }, index] = await Promise.all([firstWithHits((text) => fast.search(text, sortOpt)), kindIndex]);
         if (stale()) return;
-        setState((s) => ({ ...s, status: "ready", hits: res.results, docs: first, searched: used, total: res.results.length, unfiltered: res.unfilteredResultCount, ms: Math.round(performance.now() - t), loadingMore: false, counting: res.results.length > 0, ...(res.results.length > 0 ? {} : { filters: {}, totals: {} }) }));
+        if (!index && selected.kind.length) { await filteredSearch(null); return; }     // no kind index: let Pagefind filter
+        const kindCounts = index ? (Object.fromEntries(KINDS.map((k) => [k, 0])) as Record<Kind, number>) : null;
+        if (index && kindCounts) for (const h of res.results) kindCounts[index.get(h.id) ?? "Talk"]++;
+        const { hits, dealt } = deal(res.results, index, selected.kind.length ? (selected.kind as Kind[]) : KINDS);
+        const first = order(await Promise.all(hits.slice(0, PAGE_SIZE).map((h) => h.data())), used);
+        if (stale()) return;
+        setState((s) => ({ ...s, status: "ready", hits, docs: first, searched: used, kindCounts, dealt, total: hits.length, unfiltered: res.unfilteredResultCount, ms: Math.round(performance.now() - t), loadingMore: false, counting: res.results.length > 0, ...(res.results.length > 0 ? {} : { filters: {}, totals: {} }) }));
         if (!res.results.length) return;
         // 2) facet counts, once typing has paused — in the second instance's worker, never blocking the list
         await new Promise((r) => setTimeout(r, 350));
         if (stale()) return;
-        const counted = await (await loadPagefind("facets")).search(used);
+        const counted = await (await loadPagefind("facets")).search(used, selected.kind.length ? { filters } : undefined);
         if (stale()) return;
-        setState((s) => ({ ...s, filters: counted.filters ?? {}, totals: counted.filters ?? {}, counting: false }));
+        setState((s) => ({ ...s, filters: counted.filters ?? {}, totals: (selected.kind.length ? counted.totalFilters : counted.filters) ?? {}, counting: false }));
       } catch (e) {
         if (cancelled || id !== run.current) return;
         setState((s) => ({ ...s, status: e instanceof SearchIndexMissing ? "missing" : "error", error: e, loadingMore: false, counting: false }));
@@ -172,11 +196,11 @@ export default function SearchPage() {
   const plan = useMemo(() => planQuery(urlQ), [urlQ]);
   // kind tabs: counts for the query as if no kind were chosen (known unless another facet narrows the list)
   const onlyKindSelected = nSelected === selected.kind.length;
-  const tabCounts = !selected.kind.length ? s.filters.kind : onlyKindSelected ? s.totals.kind : undefined;
+  const tabCounts: Record<string, number> | undefined = s.kindCounts ?? (!selected.kind.length ? s.filters.kind : onlyKindSelected ? s.totals.kind : undefined);
   const pickKind = (k: Kind | null) => setParam("kind", k);
 
   // preload the index as soon as the page opens; focus the box
-  useEffect(() => { loadPagefind().catch(() => {}); inputRef.current?.focus({ preventScroll: true }); }, []);
+  useEffect(() => { loadPagefind().catch(() => {}); loadKindIndex().catch(() => {}); inputRef.current?.focus({ preventScroll: true }); }, []);
   // "/" focuses the box from anywhere on the page
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
@@ -239,7 +263,7 @@ export default function SearchPage() {
         </div>
         <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-muted">
           <span className="tabular-nums" aria-live="polite">
-            {s.status === "ready" && s.active && <><b className="font-semibold text-ink">{nf(s.total)}</b> {s.total === 1 ? "result" : "results"}{nSelected > 0 && s.unfiltered > s.total && <> of {nf(s.unfiltered)}</>} <span className="text-faint">· {s.ms} ms</span></>}
+            {s.status === "ready" && s.active && <><b className="font-semibold text-ink">{nf(s.total)}</b> {s.total === 1 ? "result" : "results"}{nSelected > 0 && s.unfiltered > s.total && <> of {nf(s.unfiltered)}</>}{s.dealt && <span data-dealt> · the best of each type in turn</span>} <span className="text-faint">· {s.ms} ms</span></>}
             {s.status === "loading" && s.active && "Searching…"}
           </span>
           <div className="ml-auto flex items-center gap-2">

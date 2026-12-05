@@ -11,7 +11,7 @@ Everything is defensive: a bad file is counted and skipped, never fatal.  See do
 """
 import argparse, heapq, json, math, os, random, re, shutil, sys, time, unicodedata, zlib
 from collections import Counter, defaultdict
-from multiprocessing import Pool
+from multiprocessing import get_context
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRATCH_SRC = "/tmp/claude-0/s/770239987828/scratchpad/poc-main/data/stage4"
@@ -43,7 +43,9 @@ def read_source(src, commit=None):
     return out
 
 # ----------------------------------------------------------------------------- size budget knobs
-BUDGET_MB = 228                  # default hard budget for the whole of public/kg (MiB, as `du -sh` reports it: 4 KB blocks)
+BUDGET_MB = 228                  # default hard budget of the core families — everything except EXTRA_NAMES (MiB, as `du -sh` reports it: 4 KB blocks)
+EXTRA_MB = 32                    # allowance on top of it for the families added later (asked/, timeline.json): 228 + 32 = 260 MiB for public/kg
+EXTRA_NAMES = ("asked", "timeline.json")
 UNIT_FILE_BUDGET = 4000          # bytes: single-part units (verses, letters) are fitted into one 4 KB disk block
 PART_BUDGET = {"l": 2300, "b": 3900}   # bytes per part for multi-part units (lecture segments, prose chunks)
 MAX_FILE = 5 * 1024 * 1024
@@ -52,6 +54,12 @@ CONCEPT_SHARD_MAX = int(4.6 * 1024 * 1024)
 CONCEPT_SHARE = 0.60             # share of what is left after the unit files that goes to concept records (rest: catalogues)
 CONCEPT_MIN_MB, CONCEPT_MAX_MB = 18, 40
 TOP_N = 4000
+ASKED_Q_LEN = 400                # question text: cut at a word boundary beyond this (hardly any is that long)
+ASKED_LEVELS = ((6, 260), (4, 260), (3, 200), (2, 160), (1, 120))    # (answering claims shown, characters each): the first level that fits EXTRA_MB is used
+ASKED_NCON = 5
+ASKED_NTAG = 4
+ASKED_SHARD = 1400 * 1000        # bytes: a year with more than this is split at talk boundaries (the contract promises < ~1.5 MB)
+TIMELINE_TOP = 400
 MAX_LINKS = 12000
 BLOCK = 4096
 CAT_SHARE = {"questions": 0.23, "analogies": 0.20, "refuted": 0.20, "stories": 0.15, "instructions": 0.12, "chains": 0.10}
@@ -468,7 +476,8 @@ REL_SYN = {"IS_DEFINED_BY": "DEFINED_BY", "IS": "IS_A", "IS_PART_OF": "PART_OF",
            "IS_SOURCE_OF": "SOURCE_OF", "ENABLE": "ENABLES", "REQUIRE": "REQUIRES", "DEPEND_ON": "DEPENDS_ON", "IS_TYPE_OF": "IS_A",
            "TYPE_OF": "IS_A", "INSTANCE_OF": "IS_A", "IS_INSTANCE_OF": "IS_A", "IS_LOCATED_IN": "LOCATED_IN", "EXEMPLIFIED_BY": "EXEMPLIFIES"}
 FAMILIES = ("semantic_chunks", "concept_nodes", "claim_nodes", "relationship_records", "scriptural_source_nodes", "analogies",
-            "refuted_views", "process_chains", "instructions", "stories_or_events", "siddhanta_validation_flags", "validation_warnings")
+            "refuted_views", "process_chains", "instructions", "stories_or_events", "siddhanta_validation_flags", "validation_warnings",
+            "question_nodes", "answer_nodes")          # the last two exist in the talks only: the audience's questions (family "asked")
 _BAD_SUFFIX = ("_reason", "_note", "_status", "_notes", "_count")
 
 
@@ -551,6 +560,7 @@ def reduce_file(kind, uid, seg, d, out):
     first_tag = ptags[0] if ptags else ""
 
     # ---- claims
+    cl_x = {} if kind == "l" else None          # talks: claim id -> (text, raw tags, basis chunks, review) for the answers of the asked family
     claims, claim_by_id = [], {}
     for c in fam["claim_nodes"]:
         t = clean(g(c, "claim_text", "english_rendering_for_retrieval", "original_claim_text_or_pointer"), 260)
@@ -565,6 +575,10 @@ def reduce_file(kind, uid, seg, d, out):
         cid_ = c.get("claim_id")
         if isinstance(cid_, str):
             claim_by_id[cid_] = (t, cf)
+            if cl_x is not None:
+                k_ = nid(cid_)
+                if k_ and k_ not in cl_x:
+                    cl_x[k_] = (t, c.get("domain_tags"), c.get("basis_chunk_ids"), rv)
         st["claimType:" + ctype] += 1
         st["conf:" + ("<50" if cf < 50 else "50-59" if cf < 60 else "60-69" if cf < 70 else "70-79" if cf < 80 else "80-89" if cf < 90 else "90-94" if cf < 95 else "95-100")] += 1
         if rv:
@@ -576,6 +590,7 @@ def reduce_file(kind, uid, seg, d, out):
     # ---- concepts
     local, concepts, seen = {}, [], set()
     chunk_con = defaultdict(list)
+    claim_con, defs_of = defaultdict(list), {}
     rows = []
     for c in fam["concept_nodes"]:
         raw = c.get("concept_id")
@@ -596,6 +611,8 @@ def reduce_file(kind, uid, seg, d, out):
         ctype = clean(c.get("type"), 30).lower().replace(" ", "_") or "other"
         defs = c.get("defined_by_claim_ids") if isinstance(c.get("defined_by_claim_ids"), list) else []
         occ = c.get("source_occurrence_refs") if isinstance(c.get("source_occurrence_refs"), list) else []
+        if cl_x is not None and defs:
+            defs_of[cid] = defs
         cf = conf_of(c)
         cdef = clean(c.get("canonical_definition"), 400)
         desc = cdef or clean(c.get("description"), 400)
@@ -617,6 +634,10 @@ def reduce_file(kind, uid, seg, d, out):
         for x in occ:
             if isinstance(x, str) and len(chunk_con[x]) < 4:
                 chunk_con[x].append(cid)
+        for x in defs_of.get(cid, ()):
+            k_ = nid(x)
+            if k_ and len(claim_con[k_]) < 4:
+                claim_con[k_].append(cid)
     out["co"].append([c[0] for c in concepts[:6]])
     top_cids = [c[0] for c in concepts[:3]]
 
@@ -813,8 +834,272 @@ def reduce_file(kind, uid, seg, d, out):
     cs = [c[3] for c in claims]
     out["dom"].append((ptags, seg, len(claims), (sum(cs) / len(cs)) if cs else 0))
     out["status"].append(status)
+    if cl_x is not None:                         # the audience's questions and the answers pointing at claims: resolved per talk in asked_of_talk
+        qn = [(pos, nid(q.get("question_id")), clean(g(q, "question_text_or_pointer", "question_text", "question", "text")),
+               clean(q.get("question_type"), 40).lower().replace(" ", "_"), q.get("asked_by_turn_id"), nids(q.get("answered_by_answer_ids")),
+               q.get("senior_review_required") is True, len(nids(q.get("cross_segment_answer_candidate_ids"))))
+              for pos, q in enumerate(fam["question_nodes"], 1)]
+        an = [(nid(a.get("answer_id")), nids(a.get("answers_question_ids")), nids(a.get("basis_claim_ids"))) for a in fam["answer_nodes"]]
+        chcon = {}
+        for k_, v_ in chunk_con.items():
+            if v_:
+                chcon.setdefault(nid(k_), v_)
+        out["_aq"].append({"seg": seg, "q": qn, "a": an, "cl": cl_x, "ccon": claim_con, "chcon": chcon, "tags": ptags, "top": top_cids})
     return {"seg": seg, "tags": ptags, "summary": summaries, "concepts": concepts, "claims": claims, "instr": instr, "chains": chains,
             "analogies": analogies, "refuted": refuted, "stories": stories, "cites": cites, "questions": questions, "flags": flags, "status": status}
+
+
+# ----------------------------------------------------------------------------- asked: the audience's questions in the talks
+TALK_PATH = {}     # lecture id -> stage-3 file of the talk; filled in main() and inherited by the forked workers
+TALK_SP = {}       # lecture id -> person slugs of its other speakers (LectureStub.sp)
+PEOPLE = {}        # person slug -> compact spellings of the name and its aliases (index/people)
+GENERIC = set()    # words of the labels index/qa uses for unnamed speakers (devotee, guest, indian, man, reporter …)
+_TURN = re.compile(r"_S(\d+)_T([A-Za-z0-9]+)$")
+_PAREN_N = re.compile(r"\s*\(\d+\)\s*$")
+_LEC_PFX = re.compile(r"^LECTURE_", re.I)
+_SP_NAMES = ("prabhupada", "srilaprabhupada")
+
+
+def nid(x):
+    """node ids are written with and without a LECTURE_ prefix, sometimes inside one file — they are compared without it"""
+    if not isinstance(x, str):
+        return None
+    return _LEC_PFX.sub("", x.strip()) or None
+
+
+def nids(v):
+    if isinstance(v, str):
+        v = [v]
+    if not isinstance(v, list):
+        return []
+    res = []
+    for x in v:
+        k = nid(x)
+        if k and k not in res:
+            res.append(k)
+    return res
+
+
+def turn_key(tid):
+    """(segment, turn number) of a turn id such as 760502_RC1_FIJI_S01_T002 — the same in stage 3 and in the extraction's pointers"""
+    m = _TURN.search(tid) if isinstance(tid, str) else None
+    if not m:
+        return None
+    t = m.group(2)
+    return (int(m.group(1)), str(int(t)) if t.isdigit() and t.isascii() else t.upper())
+
+
+def textkey(s):
+    return _NONALNUM.sub(" ", fold(s)).strip()
+
+
+def talk_turns(uid):
+    """segment -> [[turn number, speaker label, spoken by someone other than Śrīla Prabhupāda?, text, folded text | None]] from the
+    stage-3 transcript; None when the talk has no transcript file"""
+    path = TALK_PATH.get(uid)
+    if not path:
+        return None
+    try:
+        with open(path, "rb") as f:
+            raw = json.loads(f.read())
+        segs = {}
+        for sg in raw.get("segments") or []:
+            for t in (sg.get("speaker_turns") or []) if isinstance(sg, dict) else []:
+                k = turn_key(t.get("turn_id")) if isinstance(t, dict) else None
+                if k is None:
+                    continue
+                sp = _WS.sub(" ", t.get("speaker") or "").strip().strip("*: ") if isinstance(t.get("speaker"), str) else ""    # as build_index.py names speakers
+                other = bool(sp) and t.get("speaker_role") != "primary_lecturer" and _NONALNUM.sub("", fold(sp)) not in _SP_NAMES
+                segs.setdefault(k[0], []).append([k[1], sp, other, t.get("text") if isinstance(t.get("text"), str) else "", None])
+        return segs
+    except Exception:
+        return None
+
+
+def person_slug(uid, who):
+    """the person page of a speaker label: a person who speaks in this talk (LectureStub.sp) and bears the name — the rule that
+    reproduces whoSlug of index/qa exactly"""
+    k = _NONALNUM.sub("", fold(_PAREN_N.sub("", who)))
+    if k:
+        for s in TALK_SP.get(uid, ()):
+            if k in PEOPLE.get(s, ()):
+                return s
+    return None
+
+
+def generic_label(who):
+    """Devotee, Guest (2), Indian man, Reporter …: a label made only of the words the stage-3 Q&A index uses for unnamed speakers"""
+    n = _PAREN_N.sub("", who).strip()
+    words = re.findall(r"[a-z']+", fold(n))
+    return bool(words) and len(n.split()) <= 5 and all(w in GENERIC for w in words)
+
+
+def asked_of_talk(uid, files, st):
+    """The audience's questions of one talk. `files`: what reduce_file kept of each segment file, in segment order.
+    -> [(seg, pos, text, type, who, whoSlug, answering claim texts, number of answering claims, concept ids, tags, review)],
+    exact repeats dropped."""
+    st["asked:answer_nodes"] += sum(len(f["a"]) for f in files)
+    if not any(f["q"] for f in files):
+        return []
+    # where every answer, claim and question id occurs: a pointer is followed inside its own segment file first, and into
+    # another file only when the id occurs in exactly one
+    ans_at, cl_at, q_at = defaultdict(list), defaultdict(list), defaultdict(list)
+    for fi, f in enumerate(files):
+        for ai, a in enumerate(f["a"]):
+            if a[0]:
+                ans_at[a[0]].append((fi, ai))
+        for cid in f["cl"]:
+            cl_at[cid].append((fi, cid))
+        for qi, q in enumerate(f["q"]):
+            if q[1]:
+                q_at[q[1]].append((fi, qi))
+
+    def pick(at, key, fi):
+        occ = at.get(key)
+        if not occ:
+            return None
+        for o in occ:
+            if o[0] == fi:
+                return o
+        return occ[0] if len(occ) == 1 else None
+
+    rev = defaultdict(list)                       # question -> answers that name it (the pointer may exist in one direction only)
+    for fi, f in enumerate(files):
+        for ai, a in enumerate(f["a"]):
+            for qid in a[1]:
+                o = pick(q_at, qid, fi)
+                if o is not None:
+                    rev[o].append((fi, ai))
+    turns, sink = None, Counter()
+    recs = []
+    for fi, f in enumerate(files):
+        seg = f["seg"]
+        for qi, (pos, qid, text, qtype, tid, aids, review, ncross) in enumerate(f["q"]):
+            st["asked:extracted"] += 1
+            if not text:
+                st["asked:dropped_no_text"] += 1
+                continue
+            m_ = re.match(r"[a-z_]+", qtype)              # one polluted value in the data: objection`objection`
+            r = {"seg": seg, "pos": pos, "type": (m_.group(0).strip("_") if m_ else "") or "other", "review": review, "flags": []}
+            r["text"] = cut(text, ASKED_Q_LEN)
+            if len(text) > ASKED_Q_LEN:
+                r["flags"].append("text_cut")
+            # ---- the answer: answer nodes -> their basis claims, in the extraction's order
+            answers = []
+            for aid in aids:
+                o = pick(ans_at, aid, fi)
+                if o is None:
+                    r["flags"].append("answer_pointer_unresolved")
+                elif o not in answers:
+                    answers.append(o)
+            nfwd = len(answers)
+            for o in rev.get((fi, qi), ()):
+                if o not in answers:
+                    answers.append(o)
+            if answers and not nfwd:
+                r["flags"].append("answer_by_reverse_pointer_only")
+            texts, tkeys, cids, tags, seen_c = [], set(), [], Counter(), set()
+            for (fa, ai) in answers:
+                if fa != fi:
+                    r["flags"].append("answer_in_other_segment")
+                for cid in files[fa]["a"][ai][2]:
+                    o = pick(cl_at, cid, fa)
+                    if o is None:
+                        r["flags"].append("claim_pointer_unresolved")
+                        continue
+                    if o in seen_c:
+                        continue
+                    seen_c.add(o)
+                    fc = files[o[0]]
+                    (t, rtags, chunks, rv) = fc["cl"][cid]
+                    tk = textkey(t)
+                    if tk in tkeys:
+                        continue
+                    tkeys.add(tk)
+                    texts.append(t)
+                    if rv:
+                        r["review"] = True
+                    for tg in canon_tags(rtags, sink, 3):
+                        tags[tg] += 1
+                    for c in fc["ccon"].get(cid, ()):
+                        if c not in cids:
+                            cids.append(c)
+                    for ch in nids(chunks):
+                        for c in fc["chcon"].get(ch, ()):
+                            if c not in cids:
+                                cids.append(c)
+            if not texts:
+                r["flags"].append("unanswered:" + ("no_pointer" if not (aids or answers) else "answer_node_missing" if not answers else "answer_without_claims"))
+                if ncross:
+                    r["flags"].append("unanswered_but_cross_segment_candidates")
+                cids = list(f["top"])                                   # no answer: what this part of the talk is about
+                tg_ = list(f["tags"][:2])
+            else:
+                first = {t_: i_ for i_, t_ in enumerate(tags)}          # most frequent among the answering claims, then first seen
+                tg_ = sorted(tags, key=lambda t_: (-tags[t_], first[t_]))[:ASKED_NTAG]
+            r["a"], r["cids"], r["tags"] = texts, cids[:8], tg_
+            # ---- who asked: the speaker of the turn the extraction points to, read in the stage-3 transcript
+            key = turn_key(tid)
+            r["tkey"] = key if key else (seg, "?%d" % pos) if isinstance(tid, str) and tid.strip() else (seg, "")
+            who = ""
+            if key is None:
+                r["flags"].append("turn_id_unparsable" if isinstance(tid, str) and tid.strip() else "no_turn_id")
+            else:
+                if turns is None:
+                    turns = talk_turns(uid) or {}
+                    if not turns:
+                        st["asked:talks_without_transcript_turns"] += 1
+                trs = turns.get(key[0], ())
+                tr = next((x for x in trs if x[0] == key[1]), None)
+                if tr is None:
+                    r["flags"].append("turn_not_in_transcript")
+                else:
+                    k = textkey(text)
+                    pre = k[:30] if len(k) > 30 else None
+
+                    def has(x):
+                        if x[4] is None:
+                            x[4] = textkey(x[3])
+                        return bool(k) and (k in x[4] or (pre is not None and pre in x[4]))
+
+                    if has(tr):
+                        r["flags"].append("turn_text_verbatim")
+                    else:
+                        # mis-pointed: the wording stands in exactly one other turn of the segment. Only turns of other speakers
+                        # count — Śrīla Prabhupāda often repeats the question before he answers it
+                        others = [x for x in trs if x is not tr and x[2] and has(x)]
+                        if len(others) == 1:
+                            tr = others[0]
+                            r["flags"].append("turn_corrected_by_text")
+                        else:
+                            r["flags"].append("turn_text_paraphrased")
+                    if tr[2]:
+                        who = tr[1]
+                    else:
+                        r["flags"].append("turn_is_lecturer")
+            r["who"] = cut(who, 60)
+            recs.append(r)
+    # ---- exact repeats inside the talk: the same wording on the same asking turn is one node written twice
+    best = {}
+    for i, r in enumerate(recs):
+        k = (textkey(r["text"]), r["tkey"])
+        j = best.get(k)
+        if j is None or len(recs[j]["a"]) < len(r["a"]):
+            best[k] = i
+    keep_ = set(best.values())
+    res = []
+    for i, r in enumerate(recs):
+        if i not in keep_:
+            st["asked:dropped_repeat"] += 1
+            continue
+        for fl in set(r["flags"]):
+            st["asked:" + fl] += 1
+        slug = person_slug(uid, r["who"]) if r["who"] else None
+        if r["who"] and slug is None and not generic_label(r["who"]):
+            r["who"] = ""                          # neither a person of this talk nor a generic label: mostly a sentence opening that
+            st["asked:speaker_label_not_usable"] += 1                  # the transcript parser took for a speaker ("Just like the cat")
+        res.append((r["seg"], r["pos"], r["text"], r["type"], r["who"], slug, tuple(r["a"][:ASKED_LEVELS[0][0]]), len(r["a"]), tuple(r["cids"]), tuple(r["tags"]), r["review"]))
+    return res
 
 
 def step_cut(s, n):
@@ -858,7 +1143,8 @@ def fit(p, budget):
 
 def process_unit(task):
     kind, uid, files = task
-    out = {"k": kind, "u": uid, "cm": [], "rel": [], "co": [], "cat": [], "st": Counter(), "dom": [], "status": [], "unres": [], "bad": [], "n": 0, "bytes": 0}
+    out = {"k": kind, "u": uid, "cm": [], "rel": [], "co": [], "cat": [], "st": Counter(), "dom": [], "status": [], "unres": [], "bad": [], "n": 0, "bytes": 0,
+           "asked": [], "_aq": []}
     st = out["st"]
     parts = []
     for seg, path in files:
@@ -877,9 +1163,17 @@ def process_unit(task):
             st["skip:reduce_error"] += 1
             out["bad"].append(os.path.basename(path) + ": " + type(e).__name__ + " " + str(e)[:80])
         del d
+    aq = out.pop("_aq")
     if not parts:
         st["skip:unit_without_usable_parts"] += 1
         return out
+    if aq:
+        try:
+            out["asked"] = asked_of_talk(uid, aq, st)
+        except Exception as e:                    # the unit file must not be lost over the asked family
+            st["skip:asked_error"] += 1
+            out["bad"].append(uid + " (asked): " + type(e).__name__ + " " + str(e)[:80])
+    del aq
     budget = (UNIT_FILE_BUDGET - 40 - len(uid.encode("utf-8"))) if (kind in ("v", "t") and len(parts) == 1) else PART_BUDGET.get(kind, 2300)
     strs_ = []
     for p in parts:
@@ -922,6 +1216,7 @@ def discover(src, index_dir, corpus_dir, limit, rep):
     lett = load_json(os.path.join(index_dir, "letters.json"), None)
     books = load_json(os.path.join(index_dir, "books.json"), None)
     date_of, col_of, book_of = {}, {}, {}
+    dp_of, talk_of = {}, {}
     lect_ids, lect_fold = {}, {}
     if isinstance(lect, list):
         for r in lect:
@@ -930,6 +1225,9 @@ def discover(src, index_dir, corpus_dir, limit, rep):
                 lect_fold[fold(r["id"])] = r["id"]
                 date_of[r["id"]] = r.get("d") if isinstance(r.get("d"), str) else None
                 col_of[r["id"]] = r.get("col") or "CONV"
+                talk_of[r["id"]] = r
+                if isinstance(r.get("dp"), str):
+                    dp_of[r["id"]] = r["dp"]
     else:  # fall back to the mirror's file names
         rep["notes"].append("index/lectures.json missing: lecture ids/dates taken from mirror file names")
         ld = os.path.join(corpus_dir, "lectures")
@@ -948,6 +1246,8 @@ def discover(src, index_dir, corpus_dir, limit, rep):
             if isinstance(r, dict) and isinstance(r.get("id"), str):
                 lett_ids[nfc(r["id"])] = r["id"]
                 date_of[r["id"]] = r.get("d") if isinstance(r.get("d"), str) else None
+                if isinstance(r.get("dp"), str):
+                    dp_of[r["id"]] = r["dp"]
     stem_code = {}
     if isinstance(books, list):
         for b in books:
@@ -1082,7 +1382,37 @@ def discover(src, index_dir, corpus_dir, limit, rep):
             step = len(lst) / float(limit)
             lst = [lst[int(i * step)] for i in range(limit)]
         tasks.extend(lst)
-    return tasks, {"date": date_of, "book": book_of}
+    # one definition of "year" for every family: the year of the date, else of the partial date (dp: "YYYY" | "YYYY-MM")
+    year_of = {}
+    for uid in set(date_of) | set(dp_of):
+        for x in (date_of.get(uid), dp_of.get(uid)):
+            if isinstance(x, str) and x[:4].isdigit() and x[:4].isascii() and x[:4] != "0000":
+                year_of[uid] = x[:4]
+                break
+    # the asked family reads the asking turn's speaker in the stage-3 transcript and names the person as index/qa does
+    paths, sp_of, people = {}, {}, {}
+    for (_, uid, _) in lt:
+        paths[uid] = os.path.join(corpus_dir, "lectures", (col_of.get(uid) or "CONV") + "_v2", uid + ".json")
+        r = talk_of.get(uid)
+        sp = [x for x in (r.get("sp") or []) if isinstance(x, str)] if r else []
+        if sp:
+            sp_of[uid] = sp
+    names = {r.get("slug"): r.get("name") for r in load_json(os.path.join(index_dir, "people.json"), []) or [] if isinstance(r, dict)}
+    for slug in sorted({x for v in sp_of.values() for x in v}):
+        det = load_json(os.path.join(index_dir, "people", slug + ".json"), {}) or {}
+        nm = [names.get(slug) or det.get("name") or ""] + [a for a in det.get("aliases") or [] if isinstance(a, str)]
+        people[slug] = frozenset(k for k in (_NONALNUM.sub("", fold(x)) for x in nm if isinstance(x, str)) if k)
+    generic = set()
+    qdir = os.path.join(index_dir, "qa")
+    for f in sorted(os.listdir(qdir)) if os.path.isdir(qdir) else []:
+        if f.endswith(".json") and f != "index.json":
+            for q in load_json(os.path.join(qdir, f), []) or []:
+                if isinstance(q, dict) and q.get("whoSlug") is None and isinstance(q.get("who"), str):
+                    generic.update(re.findall(r"[a-z']+", fold(_PAREN_N.sub("", q["who"]))))
+    if lt and not generic:
+        rep["notes"].append("index/qa missing: unnamed speakers (Devotee, Guest …) cannot be told from parser artefacts; asked.who is given for persons only")
+    return tasks, {"date": date_of, "book": book_of, "year": year_of, "dp": dp_of, "talk": talk_of, "paths": paths, "sp": sp_of, "people": people,
+                   "generic": generic}
 
 
 # ----------------------------------------------------------------------------- aggregation (parent)
@@ -1099,13 +1429,14 @@ GENERAL_INSTR = {"practice_instruction", "understanding_instruction", "avoidance
 
 class CRec(object):
     """full aggregate of one concept (allocated on its 2nd mention; single mentions stay a compact tuple)"""
-    __slots__ = ("labels", "types", "byKind", "byYear", "byBook", "tags", "dsc", "desc", "aliases", "sanskrit", "claims", "srcs")
+    __slots__ = ("labels", "types", "byKind", "byYear", "byYearT", "byBook", "tags", "dsc", "desc", "aliases", "sanskrit", "claims", "srcs")
 
     def __init__(self):
         self.labels = Counter()
         self.types = Counter()
         self.byKind = [0, 0, 0, 0]
         self.byYear = None
+        self.byYearT = None      # of byYear, the mentions in letters (the timeline splits talks / letters)
         self.byBook = None
         self.tags = None
         self.dsc = (-1, -1, -1, -1)
@@ -1140,6 +1471,9 @@ class Agg(object):
         self.dom_n = Counter()
         self.dom_kind = defaultdict(Counter)
         self.dom_year = defaultdict(Counter)
+        self.dom_year_t = defaultdict(Counter)                                             # of dom_year, the letters
+        self.tl = {k: {"units": Counter(), "parts": Counter(), "mentions": Counter()} for k in KINDS}   # per kind: year ("" = none) -> n
+        self.asked = []                                                                    # the audience's questions (see asked_of_talk)
         self.dom_con = defaultdict(Counter)
         self.dom_src = defaultdict(dict)
         self.status_units = Counter()
@@ -1177,6 +1511,10 @@ def apply_mention(A, i, m, kind, uid, year, book):
         if R.byYear is None:
             R.byYear = Counter()
         R.byYear[year] += 1
+        if kind == "t":
+            if R.byYearT is None:
+                R.byYearT = Counter()
+            R.byYearT[year] += 1
     if book:
         if R.byBook is None:
             R.byBook = Counter()
@@ -1230,7 +1568,13 @@ def absorb(A, r, meta):
     A.unit_bytes[kind] += r["bytes"]
     A.unit_disk[kind] += disk(r["bytes"])
     d = meta["date"].get(uid) if kind in ("l", "t") else None
-    year = d[:4] if d and d[:4].isdigit() and d[:4] != "0000" else None
+    year = meta["year"].get(uid) if kind in ("l", "t") else None      # the year of the date, else of a partial date
+    tl = A.tl[kind]
+    tl["units"][year or ""] += 1
+    tl["parts"][year or ""] += r["n"]
+    tl["mentions"][year or ""] += len(r["cm"])
+    if r["asked"]:
+        A.asked.extend((uid,) + q for q in r["asked"])
     book = meta["book"].get(uid) if kind != "t" else None
     stc = Counter(r["status"])
     A.status_units[stc.most_common(1)[0][0]] += 1
@@ -1296,6 +1640,8 @@ def absorb(A, r, meta):
             A.dom_kind[t][kind] += 1
             if year:
                 A.dom_year[t][year] += 1
+                if kind == "t":
+                    A.dom_year_t[t][year] += 1
             if pos < 3:
                 L = A.dom_src[t].get(kind)
                 if L is None:
@@ -1315,13 +1661,16 @@ def write(path, obj):
     return len(s)
 
 
-def du_tree(path):
+def du_tree(path, skip=()):
     """(sum of file bytes, disk usage the way `du` counts it, number of files). A file counts as whole 4 KB blocks. Directories
     are MODELLED (ext4: per entry an 8-byte header + the name padded to 4 bytes, blocks about 5/8 full) rather than measured:
     the real size of a directory depends on the order in which the parallel workers created its files, and measuring it made
     the catalogue budget — and with it the catalogue contents — differ slightly between two runs on the same input."""
     tb = td = nf = 0
     for dp, ds, fs in os.walk(path):
+        if skip and dp == path:                       # top-level names to leave out (the families with their own allowance)
+            ds[:] = [n for n in ds if n not in skip]
+            fs = [n for n in fs if n not in skip]
         td += disk(max(1, int(1.6 * sum(8 + (len(n.encode("utf-8", "surrogateescape")) + 3) // 4 * 4 for n in ds + fs))))
         for f in fs:
             sz = os.lstat(os.path.join(dp, f)).st_size
@@ -1880,7 +2229,7 @@ def finish(A, meta, out_dir, rep, t0, budget, mode):
 
 
 def main():
-    global OUT, VMAP, VIDS
+    global OUT, VMAP, VIDS, TALK_PATH, TALK_SP, PEOPLE, GENERIC
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--src", default=DEFAULT_SRC)
     ap.add_argument("--out", default=os.path.join(ROOT, "public", "kg"))
@@ -1902,6 +2251,7 @@ def main():
     VMAP, VIDS = build_verse_map(args.corpus, args.index)
     print("verse resolver: %d files, %d divisions" % (len(VIDS), len(VMAP)), flush=True)
     tasks, meta = discover(args.src, args.index, args.corpus, args.limit, rep)
+    TALK_PATH, TALK_SP, PEOPLE, GENERIC = meta.pop("paths"), meta.pop("sp"), meta.pop("people"), meta.pop("generic")
     nfiles = sum(len(t[2]) for t in tasks)
     print("units: %d (%s)  files: %d" % (len(tasks), dict(Counter(t[0] for t in tasks)), nfiles), flush=True)
     if os.path.isdir(OUT):
@@ -1919,7 +2269,7 @@ def main():
     scale = (args.budget_mb / float(BUDGET_MB)) * (1.6 if args.budget_mode == "bytes" else 1.0)
     A = Agg(1.0 if args.limit else scale)
     done = 0
-    with Pool(args.jobs) as pool:
+    with get_context("fork").Pool(args.jobs) as pool:      # fork: the workers inherit OUT, the verse resolver and the talk tables
         for r in pool.imap(process_unit, tasks, chunksize=8):    # ordered on purpose: every tie-break downstream (pool pruning,
                                                                  # question de-duplication, equal scores) is then reproducible
             absorb(A, r, meta)

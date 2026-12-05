@@ -53,7 +53,7 @@ const GO: Shortcut[] = [
   go("h", "Home", to.home()), go("r", "Scriptures", to.library()), go("b", "Books", to.proseBooks()), go("t", "Talks", to.lectures()),
   go("q", "Questions & answers", to.qa()), go("l", "Letters", to.letters()), go("i", "Timeline", to.timeline()), go("g", "Globe", to.globe()),
   go("p", "People", to.people()), go("d", "Sanskrit dictionary", to.dictionary()), go("s", "Śloka index", to.slokas()),
-  go("j", "Journeys", "/journeys"),      // the journeys feature has no builder in to.* yet
+  go("j", "Journeys", to.journeys()),
   go("e", "Explore", to.explore()), go("o", "On this day", to.today()), go("m", "My dashboard", to.me()),
 ];
 /** Every keyboard shortcut of the site: keys, label, group (and the destination for "go to" entries). */
@@ -68,6 +68,7 @@ for (const s of SHORTCUTS) for (const seq of [s.keys, ...(s.also ?? [])]) {
   if (seq.length === 1) SINGLE.set(norm(seq[0]), s);
   else CHORD.set(norm(seq[0]), (CHORD.get(norm(seq[0])) ?? new Map<string, Shortcut>()).set(norm(seq[1]), s));
 }
+/** How long a chord's first key ("g") waits for its second. */
 const CHORD_MS = 1600;
 const THEMES: Theme[] = ["light", "sepia", "dark"];
 
@@ -145,25 +146,6 @@ function stepBlock(dir: 1 | -1, cur: { current: HTMLElement | null }) {
   if (!target) { page(); return; }
   mark(target, line, cur);
   target.scrollIntoView({ behavior, block: "start" });
-}
-
-/**
- * Some pages bind j / k themselves (talk segments, chapter verses) on window, without preventDefault. For the length of
- * one key event this notes whether another listener scrolled or navigated; if so that page owns the key press.
- */
-function watchPage() {
-  const href = location.href, proto = Element.prototype;
-  const into = proto.scrollIntoView, scrollTo = window.scrollTo, scrollBy = window.scrollBy;
-  let scrolled = false, live = true;
-  proto.scrollIntoView = function (this: Element, ...a: Parameters<Element["scrollIntoView"]>) { scrolled = true; return into.apply(this, a); };
-  window.scrollTo = function (...a: unknown[]) { scrolled = true; return (scrollTo as (...x: unknown[]) => void).apply(window, a); } as typeof window.scrollTo;
-  window.scrollBy = function (...a: unknown[]) { scrolled = true; return (scrollBy as (...x: unknown[]) => void).apply(window, a); } as typeof window.scrollBy;
-  const stop = () => {
-    if (!live) return;
-    live = false; proto.scrollIntoView = into; window.scrollTo = scrollTo; window.scrollBy = scrollBy;
-  };
-  window.setTimeout(stop, 0);      // safety net if the event never reaches us (stopPropagation)
-  return { stop, acted: () => scrolled || location.href !== href };
 }
 
 /* ------------------------------------------------------------------ u : up one level */
@@ -264,26 +246,19 @@ export function Shortcuts() {
   /* ---- the dispatcher ---- */
   useEffect(() => {
     let layerAtPress = false;
-    let watch: ReturnType<typeof watchPage> | null = null;
     const endChord = () => { const c = chord.current; if (!c) return false; window.clearTimeout(c.timer); chord.current = null; hush(); return true; };
 
+    // Bubble phase, last in line: single keys, and the first key of a chord. A page that handles a key itself (j / k on
+    // talk and chapter pages, the result list on the search page) calls preventDefault, and the shortcut stands down.
     const act = (e: KeyboardEvent) => {
-      const paged = watch?.acted() ?? false;
-      watch?.stop(); watch = null;
       if (e.isComposing || e.key === "Shift") return;
       if (e.key === "Escape") {
-        // a pending chord first; then zen — unless the key press belonged to a dialog, a field, or another handler
-        if (!endChord() && useShell.getState().zen && !layerAtPress && !e.defaultPrevented && !isTypingTarget(e.target)) useShell.getState().setZen(false);
+        // zen — unless the key press belonged to a dialog, a field, or another handler
+        if (useShell.getState().zen && !layerAtPress && !e.defaultPrevented && !isTypingTarget(e.target)) useShell.getState().setZen(false);
         return;
       }
-      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || isTypingTarget(e.target) || isWidgetTarget(e.target) || layerOpen('[aria-modal="true"]')) { endChord(); return; }
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || isTypingTarget(e.target) || isWidgetTarget(e.target) || layerOpen('[aria-modal="true"]')) return;
       const k = norm(e.key);
-      if (chord.current) {
-        const s = CHORD.get(chord.current.prefix)?.get(k);
-        endChord();
-        if (s) { e.preventDefault(); if (!e.repeat) run(s); return; }
-        if (SINGLE.get(k)?.id !== "help") return;      // a stray second key cancels the chord and does nothing else ("?" still explains)
-      }
       if (CHORD.has(k)) {
         e.preventDefault();
         if (e.repeat) return;
@@ -293,23 +268,31 @@ export function Shortcuts() {
       }
       const s = SINGLE.get(k);
       if (!s || (e.repeat && !s.repeat)) return;
-      if ((s.id === "next" || s.id === "prev") && paged) return;      // the page stepped by itself
       e.preventDefault();
       run(s);
     };
     // Capture phase, before anyone else: (1) move `act` to the end of window's listeners so that it runs after every
-    // page-level handler and can honour their preventDefault; (2) note what the key press is about to meet.
+    // page-level handler and can honour their preventDefault; (2) take the second key of a pending chord, so that no page
+    // mistakes it for a key of its own ("g j" is Journeys, not the next segment of a talk); (3) note what Esc is about to meet.
     const pre = (e: KeyboardEvent) => {
       window.removeEventListener("keydown", act);
       window.addEventListener("keydown", act);
+      if (e.isComposing || e.key === "Shift") return;
+      if (chord.current) {
+        const prefix = chord.current.prefix;
+        endChord();
+        if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); return; }      // Esc cancels the chord, nothing more
+        if (!e.metaKey && !e.ctrlKey && !e.altKey && !isTypingTarget(e.target)) {
+          const s = CHORD.get(prefix)?.get(norm(e.key));
+          if (s) { e.preventDefault(); e.stopPropagation(); if (!e.repeat) run(s); return; }
+          // a stray second key cancels the chord and does nothing else ("?" still explains; Tab, arrows and Space keep their use)
+          if (e.key.length === 1 && e.key !== " " && SINGLE.get(norm(e.key))?.id !== "help") { e.stopPropagation(); return; }
+        }
+      }
       if (e.key === "Escape") {
         if (useShell.getState().help) { e.preventDefault(); e.stopPropagation(); useShell.getState().setHelp(false); return; }   // the overlay is the top layer
         layerAtPress = layerOpen('[role="dialog"], [aria-modal="true"]');
-        return;
       }
-      watch?.stop(); watch = null;
-      const k = norm(e.key);
-      if ((k === "j" || k === "k") && !chord.current && !e.metaKey && !e.ctrlKey && !e.altKey && !useShell.getState().help && !isTypingTarget(e.target)) watch = watchPage();
     };
     // the ring follows focus: it goes when the reader clicks or tabs elsewhere
     const blur = (e: FocusEvent) => { if (e.target === block.current && block.current) unmark(block.current); };
@@ -320,7 +303,7 @@ export function Shortcuts() {
       window.removeEventListener("keydown", pre, true);
       window.removeEventListener("keydown", act);
       document.removeEventListener("focusout", blur);
-      watch?.stop(); endChord();
+      endChord();
     };
   }, [run, say, hush]);
 

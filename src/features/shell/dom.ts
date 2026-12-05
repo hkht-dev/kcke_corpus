@@ -26,16 +26,11 @@ export function isWidgetTarget(t: EventTarget | null): boolean {
   return !!t.closest('[role="dialog"], [role="menu"], [role="listbox"], [role="slider"], [aria-modal="true"], [data-no-shortcuts]');
 }
 
-/* The global dispatcher (Shortcuts.tsx) opens a two-key "go to" chord on "g": g j = Journeys, g e = Explore, … A page that
-   binds single keys of its own (j / k on talk and chapter pages) has to leave the key that follows a "g" to that chord —
-   it runs before the dispatcher, and a preventDefault from the page cancels the chord. */
-const CHORD_PREFIX = "g", CHORD_MS = 1600;      // keep in step with CHORD / CHORD_MS in Shortcuts.tsx
-let chordAt = -Infinity;
-/** Call once per keydown from a page-level single-key handler, after its own modifier and typing checks.
-    True when this key press completes a "g …" chord, i.e. it is not the page's to handle. */
-export function continuesChord(e: KeyboardEvent): boolean {
-  if (e.key === "Shift") return false;
-  const pending = e.timeStamp - chordAt < CHORD_MS;
-  chordAt = !pending && !e.repeat && e.key.toLowerCase() === CHORD_PREFIX ? e.timeStamp : -Infinity;
-  return pending;
+/**
+ * @deprecated Always false, and safe to stop calling. The global dispatcher (Shortcuts.tsx) now takes the second key of a
+ * "g …" chord in the capture phase, before any page-level handler runs, so a page that binds single keys of its own
+ * (j / k on talk and chapter pages) never sees that key. Kept so that those pages compile unchanged.
+ */
+export function continuesChord(_e: KeyboardEvent): boolean {
+  return false;
 }
