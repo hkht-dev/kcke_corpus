@@ -1,0 +1,3473 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_770102_MW_BOMBAY_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "770102_MW_BOMBAY_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "770102_MW_BOMBAY.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_770102_MW_BOMBAY_S01",
+    "lecture_id": "770102_MW_BOMBAY",
+    "title": "Morning Walk",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "770102_MW_BOMBAY_S01",
+    "segment_index": 1,
+    "total_segments": 3,
+    "previous_segment_id": null,
+    "next_segment_id": "770102_MW_BOMBAY_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 770102_MW_BOMBAY_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 770102_MW_BOMBAY_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": "Morning Walk",
+      "deity_or_person_honored": null,
+      "ceremony_stage": "unclear",
+      "audience_type": "mixed"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with quoted Sanskrit verses (BG/SB) in IAST.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (conversation with Dr. Patel and devotees)",
+    "section_type": "qa_segment",
+    "date": "1977-01-02",
+    "place": "Bombay",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "770102_MW_BOMBAY / segment S01",
+    "canonical_source_reference": "Morning Walk, Bombay, 2 January 1977, segment S01",
+    "raw_text_ref": "<<<EXTRACT THIS SEGMENT: 770102_MW_BOMBAY_S01>>>",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "770102_MW_BOMBAY",
+    "lecture_title": "Morning Walk",
+    "date_iso": "1977-01-02",
+    "location": "Bombay",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "770102_MW_BOMBAY_S01",
+    "segment_index": 1,
+    "boundary_type": "speaker_turn_block",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "NOT_AVAILABLE",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Dr. Patel and Śrīla Prabhupāda discuss the real meaning of dharma/religion as the law given by God, surrender to Kṛṣṇa (sarva-dharmān parityajya), with quoted verses SB 6.3.19, BG 18.66 and BG 18.65.",
+    "verse_refs": [
+      "SB_6_3_19",
+      "BG_18_66",
+      "BG_18_65"
+    ],
+    "segment_discussed_refs": [
+      "SB_6_3_19",
+      "BG_18_66",
+      "BG_18_65"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [
+      "SB_6_3_19",
+      "BG_18_66",
+      "BG_18_65"
+    ],
+    "basis_ref_confidence_score_percent": 85,
+    "speaker_turns": [
+      {
+        "turn_id": "770102_MW_BOMBAY_S01_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Because the religion actually means the law given by God. Dharmaṁ tu sākṣād bhagavat-praṇītam SB 6.3.19. Religion is not manufactured.",
+        "source_text_reference": "S01 turn T006 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770102_MW_BOMBAY_S01_T008",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Basic principle is that it is made by the Supreme Personality of Godhead... Just like good citizen means faithful to the government. Unfortunately rascals, they do not have any idea the supreme controller, supreme government.",
+        "source_text_reference": "S01 turn T008 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770102_MW_BOMBAY_S01_T010",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. That is dharma. And Kṛṣṇa teaches that dharma = sarva-dharmān parityajya mām ekam Bg. 18.66. Who will surrender unless he's a Vaiṣṇava?",
+        "source_text_reference": "S01 turn T010 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770102_MW_BOMBAY_S01_T011",
+        "speaker": "Pālikā",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Śrīla Prabhupāda? This morning you would like to take your breakfast after the program or after resting? Because I do not want to prepare the idli...",
+        "source_text_reference": "S01 turn T011 (Pālikā)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770102_MW_BOMBAY_S01_T012",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": false,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No. Later.",
+        "source_text_reference": "S01 turn T012 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770102_MW_BOMBAY_S01_T014",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "All other dharmas are cheating.",
+        "source_text_reference": "S01 turn T014 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770102_MW_BOMBAY_S01_T018",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. God is great; we are small. The small's business is to serve the great. That is going on everywhere.",
+        "source_text_reference": "S01 turn T018 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770102_MW_BOMBAY_S01_T020",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "This is śaraṇam. Śaraṇam... Not that you remain independent from śaraṇam. No.",
+        "source_text_reference": "S01 turn T020 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770102_MW_BOMBAY_S01_T022",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "God says man-manā bhava mad-bhakto mad-yājī mām Bg. 18.65. This is dharma.",
+        "source_text_reference": "S01 turn T022 (Prabhupāda)",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "770102_MW_BOMBAY_S01",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_770102_MW_BOMBAY_S01_SEG",
+      "node_type": "LectureSegment",
+      "label": "Morning Walk Bombay 1977-01-02 Segment S01",
+      "work_id": "770102_MW_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_6_3_19",
+        "BG_18_66",
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "parent_node_id": null,
+      "source_text_reference": "Segment S01",
+      "canonical_source_reference": "Morning Walk, Bombay, 2 January 1977, S01",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries explicitly marked in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "770102_MW_BOMBAY_S01_T005",
+      "node_type": "AudienceContext",
+      "label": "Dr. Patel on sanātana-dharma vs Hindu dharma",
+      "work_id": "770102_MW_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 5,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "parent_node_id": "LECTURE_770102_MW_BOMBAY_S01_SEG",
+      "source_text_reference": "S01 turn T005 (Dr. Patel)",
+      "canonical_source_reference": "Morning Walk, Bombay, 2 January 1977, S01",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; audience context only.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "770102_MW_BOMBAY_S01_T006",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: religion is the law given by God",
+      "work_id": "770102_MW_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 6,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_6_3_19"
+      ],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "parent_node_id": "LECTURE_770102_MW_BOMBAY_S01_SEG",
+      "source_text_reference": "S01 turn T006 (Prabhupāda)",
+      "canonical_source_reference": "Morning Walk, Bombay, 2 January 1977, S01",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "770102_MW_BOMBAY_S01_T007",
+      "node_type": "AudienceContext",
+      "label": "Dr. Patel: dharma from śruti and smṛti",
+      "work_id": "770102_MW_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 7,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "parent_node_id": "LECTURE_770102_MW_BOMBAY_S01_SEG",
+      "source_text_reference": "S01 turn T007 (Dr. Patel)",
+      "canonical_source_reference": "Morning Walk, Bombay, 2 January 1977, S01",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Audience context; contains uncertain [?] Sanskrit.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "770102_MW_BOMBAY_S01_T008",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: dharma is made by the Supreme Lord; good-citizen analogy",
+      "work_id": "770102_MW_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 8,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "parent_node_id": "LECTURE_770102_MW_BOMBAY_S01_SEG",
+      "source_text_reference": "S01 turn T008 (Prabhupāda)",
+      "canonical_source_reference": "Morning Walk, Bombay, 2 January 1977, S01",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "770102_MW_BOMBAY_S01_T009",
+      "node_type": "AudienceContext",
+      "label": "Dr. Patel: Vaiṣṇava is a good citizen of the government of God",
+      "work_id": "770102_MW_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 9,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "parent_node_id": "LECTURE_770102_MW_BOMBAY_S01_SEG",
+      "source_text_reference": "S01 turn T009 (Dr. Patel)",
+      "canonical_source_reference": "Morning Walk, Bombay, 2 January 1977, S01",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Audience context only.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "770102_MW_BOMBAY_S01_T010",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: dharma is surrender to Kṛṣṇa (BG 18.66)",
+      "work_id": "770102_MW_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 10,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_18_66"
+      ],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "parent_node_id": "LECTURE_770102_MW_BOMBAY_S01_SEG",
+      "source_text_reference": "S01 turn T010 (Prabhupāda)",
+      "canonical_source_reference": "Morning Walk, Bombay, 2 January 1977, S01",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda speaker marker; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "770102_MW_BOMBAY_S01_T011",
+      "node_type": "Question",
+      "label": "Pālikā: breakfast timing question",
+      "work_id": "770102_MW_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 11,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "parent_node_id": "LECTURE_770102_MW_BOMBAY_S01_SEG",
+      "source_text_reference": "S01 turn T011 (Pālikā)",
+      "canonical_source_reference": "Morning Walk, Bombay, 2 January 1977, S01",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; logistical question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "770102_MW_BOMBAY_S01_T012",
+      "node_type": "Answer",
+      "label": "Prabhupāda: breakfast later",
+      "work_id": "770102_MW_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 12,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "parent_node_id": "LECTURE_770102_MW_BOMBAY_S01_SEG",
+      "source_text_reference": "S01 turn T012 (Prabhupāda)",
+      "canonical_source_reference": "Morning Walk, Bombay, 2 January 1977, S01",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Logistical answer, no doctrine.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "770102_MW_BOMBAY_S01_T014",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: all other dharmas are cheating",
+      "work_id": "770102_MW_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 14,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "parent_node_id": "LECTURE_770102_MW_BOMBAY_S01_SEG",
+      "source_text_reference": "S01 turn T014 (Prabhupāda)",
+      "canonical_source_reference": "Morning Walk, Bombay, 2 January 1977, S01",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "770102_MW_BOMBAY_S01_T018",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: the small serves the great",
+      "work_id": "770102_MW_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 18,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "parent_node_id": "LECTURE_770102_MW_BOMBAY_S01_SEG",
+      "source_text_reference": "S01 turn T018 (Prabhupāda)",
+      "canonical_source_reference": "Morning Walk, Bombay, 2 January 1977, S01",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "770102_MW_BOMBAY_S01_T020",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: śaraṇam means not remaining independent",
+      "work_id": "770102_MW_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 20,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "parent_node_id": "LECTURE_770102_MW_BOMBAY_S01_SEG",
+      "source_text_reference": "S01 turn T020 (Prabhupāda)",
+      "canonical_source_reference": "Morning Walk, Bombay, 2 January 1977, S01",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "770102_MW_BOMBAY_S01_T022",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: dharma is man-manā bhava mad-bhakto (BG 18.65)",
+      "work_id": "770102_MW_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 22,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "parent_node_id": "LECTURE_770102_MW_BOMBAY_S01_SEG",
+      "source_text_reference": "S01 turn T022 (Prabhupāda)",
+      "canonical_source_reference": "Morning Walk, Bombay, 2 January 1977, S01",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda speaker marker; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "770102_MW_BOMBAY_S01_T023",
+      "node_type": "AudienceContext",
+      "label": "Dr. Patel: psychological 'become mad on Kṛṣṇa' remark",
+      "work_id": "770102_MW_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 23,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "parent_node_id": "LECTURE_770102_MW_BOMBAY_S01_SEG",
+      "source_text_reference": "S01 turn T023 (Dr. Patel)",
+      "canonical_source_reference": "Morning Walk, Bombay, 2 January 1977, S01",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Audience context; thought runs into segment S02.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_770102_MW_BOMBAY_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Because the religion actually means the law given by God. Dharmaṁ tu sākṣād bhagavat-praṇītam SB 6.3.19. Religion is not manufactured.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_6_3_19"
+      ],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "parent_ref": "770102_MW_BOMBAY_S01_T006",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Religion actually means the law given by God (dharmaṁ tu sākṣād bhagavat-praṇītam); religion is not manufactured.",
+      "source_text_reference": "S01 turn T006 (Prabhupāda)",
+      "summary": "Prabhupāda defines real religion as the law given by God, not something man-made, citing SB 6.3.19.",
+      "answers_questions": [
+        "What is real religion/dharma?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Epistemology",
+        "Dharma and Duty"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_REL_002",
+        "LECTURE_770102_MW_BOMBAY_S01_REL_010"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda with scriptural citation; conversational authority.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_770102_MW_BOMBAY_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Basic principle is that it is made by the Supreme Personality of Godhead... Just like good citizen means faithful to the government. Unfortunately rascals, they do not have any idea the supreme controller, supreme government.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "parent_ref": "770102_MW_BOMBAY_S01_T008",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Dharma is made by the Supreme Personality of Godhead; the goal is to become faithful to God, as a good citizen is faithful to the government; materialists have no idea of the supreme controller.",
+      "source_text_reference": "S01 turn T008 (Prabhupāda)",
+      "summary": "Religion is established by the Supreme Lord; following it is like being a good citizen faithful to the government; rascals ignore the supreme controller.",
+      "answers_questions": [
+        "Who makes real religion?",
+        "What is the goal of religion?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Dharma and Duty",
+        "Leadership and Political Science"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_CL_002",
+        "LECTURE_770102_MW_BOMBAY_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_REL_003",
+        "LECTURE_770102_MW_BOMBAY_S01_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly stated; analogy present; conversational authority.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_770102_MW_BOMBAY_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Yes. That is dharma. And Kṛṣṇa teaches that dharma = sarva-dharmān parityajya mām ekam Bg. 18.66. Who will surrender unless he's a Vaiṣṇava?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_66"
+      ],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "parent_ref": "770102_MW_BOMBAY_S01_T010",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Real dharma is to give up all dharmas and surrender to Kṛṣṇa alone (sarva-dharmān parityajya); only a Vaiṣṇava will surrender.",
+      "source_text_reference": "S01 turn T010 (Prabhupāda)",
+      "summary": "Kṛṣṇa's teaching of surrender (BG 18.66) is the real dharma; only a Vaiṣṇava can surrender.",
+      "answers_questions": [
+        "What is the real dharma Kṛṣṇa teaches?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology",
+        "Dharma and Duty"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_REL_004",
+        "LECTURE_770102_MW_BOMBAY_S01_REL_012"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with BG 18.66; Kṛṣṇa-tattva / surrender sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_770102_MW_BOMBAY_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "All other dharmas are cheating.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "parent_ref": "770102_MW_BOMBAY_S01_T014",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "All dharmas other than surrender to Kṛṣṇa are cheating.",
+      "source_text_reference": "S01 turn T014 (Prabhupāda)",
+      "summary": "Prabhupāda states that all other dharmas (apart from surrender to Kṛṣṇa) are cheating.",
+      "answers_questions": [
+        "What is the status of other dharmas?"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly stated short declarative; context assumes prior surrender teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_770102_MW_BOMBAY_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "God is great; we are small. The small's business is to serve the great. That is going on everywhere.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "parent_ref": "770102_MW_BOMBAY_S01_T018",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "God is great and the living entity is small; the duty of the small is to serve the great, as happens everywhere.",
+      "source_text_reference": "S01 turn T018 (Prabhupāda)",
+      "summary": "The natural position of the small living entity is to serve the great Supreme Lord.",
+      "answers_questions": [
+        "What is the natural relationship between God and the living entity?"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology",
+        "Bhakti Science"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated general principle.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_770102_MW_BOMBAY_S01_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "This is śaraṇam. Śaraṇam... Not that you remain independent from śaraṇam. No.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "parent_ref": "770102_MW_BOMBAY_S01_T020",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Śaraṇam (surrender) means one does not remain independent of God.",
+      "source_text_reference": "S01 turn T020 (Prabhupāda)",
+      "summary": "Surrender (śaraṇam) is defined as not remaining independent from God.",
+      "answers_questions": [
+        "What does surrender (śaraṇam) mean?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated definition of śaraṇam.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_770102_MW_BOMBAY_S01_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "God says man-manā bhava mad-bhakto mad-yājī mām Bg. 18.65. This is dharma.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "parent_ref": "770102_MW_BOMBAY_S01_T022",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Real dharma is to always think of Kṛṣṇa and become His devotee (man-manā bhava mad-bhakto, BG 18.65).",
+      "source_text_reference": "S01 turn T022 (Prabhupāda)",
+      "summary": "Prabhupāda cites BG 18.65 that dharma is to think of Kṛṣṇa and become His devotee.",
+      "answers_questions": [
+        "What does God instruct as dharma?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_REL_008",
+        "LECTURE_770102_MW_BOMBAY_S01_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly cited BG 18.65; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_770102_MW_BOMBAY_S01_ST_dharma",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "dharma",
+      "legacy_transliteration": null,
+      "base_form": "dharma",
+      "english_gloss": "religion; the eternal law given by God; natural occupational duty",
+      "grammar_note": null,
+      "source_text_reference": "S01 turns T006, T010, T014, T016, T022 (Prabhupāda)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Dharma"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_770102_MW_BOMBAY_S01_ST_sanatana_dharma"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central term, repeatedly spoken.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_770102_MW_BOMBAY_S01_ST_sanatana_dharma",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "sanātana-dharma",
+      "legacy_transliteration": null,
+      "base_form": "sanātana-dharma",
+      "english_gloss": "the eternal religion / eternal function of the living entity",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn T005 (Dr. Patel, audience context)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Dharma"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_770102_MW_BOMBAY_S01_ST_dharma"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Term introduced by audience speaker; retained as segment vocabulary.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_770102_MW_BOMBAY_S01_ST_saranam",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "śaraṇam",
+      "legacy_transliteration": null,
+      "base_form": "śaraṇa",
+      "english_gloss": "surrender; shelter; taking refuge",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn T020 (Prabhupāda)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Surrender"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Spoken and defined by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_770102_MW_BOMBAY_S01_ST_vaisnava",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "vaiṣṇava",
+      "legacy_transliteration": null,
+      "base_form": "vaiṣṇava",
+      "english_gloss": "a devotee of Viṣṇu/Kṛṣṇa; one who surrenders to the Lord",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn T010 (Prabhupāda)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Vaiṣṇava"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Spoken by Prabhupāda in linking surrender to Vaiṣṇava status.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Dharma",
+      "label": "Dharma (Religion)",
+      "type": "domain_concept",
+      "aliases": [
+        "religion",
+        "sanātana-dharma"
+      ],
+      "sanskrit_labels": [
+        "dharma"
+      ],
+      "description": "Dharma/religion understood as the eternal law given by God, not man-made; ultimately surrender to Kṛṣṇa.",
+      "canonical_definition": "The law given by God (dharmaṁ tu sākṣād bhagavat-praṇītam), culminating in surrender to Kṛṣṇa.",
+      "definition_source_refs": [
+        "S01 turn T006",
+        "S01 turn T010"
+      ],
+      "source_occurrence_refs": [
+        "770102_MW_BOMBAY_S01_T006",
+        "770102_MW_BOMBAY_S01_T010",
+        "770102_MW_BOMBAY_S01_T022"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_770102_MW_BOMBAY_S01_ST_dharma",
+        "LECTURE_770102_MW_BOMBAY_S01_ST_sanatana_dharma"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_CL_001",
+        "LECTURE_770102_MW_BOMBAY_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_E_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Dharma",
+        "Concept_Religion",
+        "Concept_SanatanaDharma"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Central concept defined across multiple Prabhupāda turns.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ReligionAsLawOfGod",
+      "label": "Religion as the Law Given by God",
+      "type": "theological_entity",
+      "aliases": [
+        "law given by God",
+        "bhagavat-praṇīta dharma"
+      ],
+      "sanskrit_labels": [
+        "bhagavat-praṇītam"
+      ],
+      "description": "The principle that genuine religion is not manufactured but is the law established directly by the Supreme Personality of Godhead.",
+      "canonical_definition": "Religion is the law given by God and is not man-made.",
+      "definition_source_refs": [
+        "S01 turn T006"
+      ],
+      "source_occurrence_refs": [
+        "770102_MW_BOMBAY_S01_T006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_E_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ReligionAsLawOfGod",
+        "Concept_DivineOrigination"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda with citation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaSupremePersonalityOfGodhead",
+      "label": "Kṛṣṇa, the Supreme Personality of Godhead",
+      "type": "theological_entity",
+      "aliases": [
+        "Kṛṣṇa",
+        "Supreme Personality of Godhead",
+        "God",
+        "supreme controller"
+      ],
+      "sanskrit_labels": [
+        "bhagavān"
+      ],
+      "description": "The Supreme Lord who establishes dharma, who is the great to be served, and to whom surrender is to be given.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn T008",
+        "S01 turn T010"
+      ],
+      "source_occurrence_refs": [
+        "770102_MW_BOMBAY_S01_T008",
+        "770102_MW_BOMBAY_S01_T010",
+        "770102_MW_BOMBAY_S01_T018"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_E_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_SupremePersonalityOfGodhead",
+        "Concept_Bhagavan"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Kṛṣṇa-tattva concept; sensitive and requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Surrender",
+      "label": "Surrender (Śaraṇāgati)",
+      "type": "practice",
+      "aliases": [
+        "śaraṇam",
+        "surrender",
+        "sarva-dharmān parityajya"
+      ],
+      "sanskrit_labels": [
+        "śaraṇam",
+        "śaraṇāgati"
+      ],
+      "description": "Full surrender to Kṛṣṇa, giving up all other dharmas and not remaining independent of God.",
+      "canonical_definition": "Śaraṇam means not remaining independent from God; surrendering to Kṛṣṇa alone.",
+      "definition_source_refs": [
+        "S01 turn T010",
+        "S01 turn T020"
+      ],
+      "source_occurrence_refs": [
+        "770102_MW_BOMBAY_S01_T010",
+        "770102_MW_BOMBAY_S01_T020"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_770102_MW_BOMBAY_S01_ST_saranam"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_CL_004",
+        "LECTURE_770102_MW_BOMBAY_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_E_004",
+        "LECTURE_770102_MW_BOMBAY_S01_E_007"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Surrender",
+        "Concept_Saranagati"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Defined by Prabhupāda; surrender-to-Kṛṣṇa is doctrinally sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Vaiṣṇava",
+      "label": "Vaiṣṇava (Devotee of the Lord)",
+      "type": "person",
+      "aliases": [
+        "Vaiṣṇava",
+        "devotee",
+        "mad-bhakta"
+      ],
+      "sanskrit_labels": [
+        "vaiṣṇava",
+        "bhakta"
+      ],
+      "description": "A devotee of Kṛṣṇa; the one who is able to surrender and who serves the Supreme Lord.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn T010"
+      ],
+      "source_occurrence_refs": [
+        "770102_MW_BOMBAY_S01_T010",
+        "770102_MW_BOMBAY_S01_T022"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_770102_MW_BOMBAY_S01_ST_vaisnava"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_E_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Vaisnava",
+        "Concept_Devotee"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Stated by Prabhupāda linking surrender to being a Vaiṣṇava.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_770102_MW_BOMBAY_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Because the religion actually means the law given by God. Dharmaṁ tu sākṣād bhagavat-praṇītam SB 6.3.19. Religion is not manufactured.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_6_3_19"
+      ],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "claim_text": "Real religion/dharma is the law given by God (dharmaṁ tu sākṣād bhagavat-praṇītam); it is not manufactured.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn T006 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_E_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda with SB 6.3.19 citation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_770102_MW_BOMBAY_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Basic principle is that it is made by the Supreme Personality of Godhead... And the ultimate ending = how to become faithful... Just like good citizen means faithful to the government.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "claim_text": "Religion is made by the Supreme Personality of Godhead, and its goal is to become faithful to God, just as a good citizen is faithful to the government.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn T008 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_E_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Dharma and Duty",
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with supporting analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_770102_MW_BOMBAY_S01_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Unfortunately rascals, they do not have any idea the supreme controller, supreme government. They take everything automatic.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "claim_text": "Foolish materialists have no idea of the supreme controller / supreme government and assume everything happens automatically.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S01 turn T008 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_E_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated critique of materialists.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_770102_MW_BOMBAY_S01_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Kṛṣṇa teaches that dharma = sarva-dharmān parityajya mām ekam Bg. 18.66. Who will surrender unless he's a Vaiṣṇava?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_66"
+      ],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "claim_text": "The real dharma Kṛṣṇa teaches is to give up all dharmas and surrender to Him alone (BG 18.66); and only a Vaiṣṇava will surrender.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn T010 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_E_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with BG 18.66; surrender / Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_770102_MW_BOMBAY_S01_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "All other dharmas are cheating.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "claim_text": "All dharmas other than surrender to Kṛṣṇa are cheating.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn T014 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_E_005"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly stated; depends on surrounding surrender context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_770102_MW_BOMBAY_S01_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "God is great; we are small. The small's business is to serve the great. That is going on everywhere.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "claim_text": "God is great and the living entity is small; the natural business of the small is to serve the great.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn T018 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_E_006"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated general principle.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_770102_MW_BOMBAY_S01_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "This is śaraṇam. Śaraṇam... Not that you remain independent from śaraṇam. No.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "claim_text": "Śaraṇam (surrender) means one does not remain independent of God.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn T020 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_E_007"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated definition.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_770102_MW_BOMBAY_S01_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "God says man-manā bhava mad-bhakto mad-yājī mām Bg. 18.65. This is dharma.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "claim_text": "Real dharma is to always think of Kṛṣṇa and become His devotee and worshiper (man-manā bhava mad-bhakto mad-yājī mām, BG 18.65).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn T022 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_E_008"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly cited BG 18.65; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_770102_MW_BOMBAY_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770102_MW_BOMBAY_S01_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "770102_MW_BOMBAY_S01_T006",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S01 turn T006",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment is explicit.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770102_MW_BOMBAY_S01_REL_002",
+      "applies_to_verse_ids": [
+        "SB_6_3_19"
+      ],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "source_node_id": "770102_MW_BOMBAY_S01_T006",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_770102_MW_BOMBAY_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn T006 (Prabhupāda)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_E_001"
+      ],
+      "domain_tags": [
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda explicitly states this claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770102_MW_BOMBAY_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "source_node_id": "770102_MW_BOMBAY_S01_T008",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_770102_MW_BOMBAY_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn T008 (Prabhupāda)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_E_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda explicitly states this claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770102_MW_BOMBAY_S01_REL_004",
+      "applies_to_verse_ids": [
+        "BG_18_66"
+      ],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "source_node_id": "770102_MW_BOMBAY_S01_T010",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_770102_MW_BOMBAY_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn T010 (Prabhupāda)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_E_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda explicitly states this surrender claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770102_MW_BOMBAY_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "source_node_id": "770102_MW_BOMBAY_S01_T014",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_770102_MW_BOMBAY_S01_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn T014 (Prabhupāda)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_E_005"
+      ],
+      "domain_tags": [
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda explicitly states this claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770102_MW_BOMBAY_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "source_node_id": "770102_MW_BOMBAY_S01_T018",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_770102_MW_BOMBAY_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn T018 (Prabhupāda)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_E_006"
+      ],
+      "domain_tags": [
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda explicitly states this claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770102_MW_BOMBAY_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "source_node_id": "770102_MW_BOMBAY_S01_T020",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_770102_MW_BOMBAY_S01_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn T020 (Prabhupāda)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_E_007"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda explicitly defines śaraṇam.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770102_MW_BOMBAY_S01_REL_008",
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "source_node_id": "770102_MW_BOMBAY_S01_T022",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_770102_MW_BOMBAY_S01_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn T022 (Prabhupāda)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_E_008"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda explicitly cites BG 18.65 as dharma.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770102_MW_BOMBAY_S01_REL_009",
+      "applies_to_verse_ids": [
+        "SB_6_3_19"
+      ],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "source_node_id": "770102_MW_BOMBAY_S01_T006",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_770102_MW_BOMBAY_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn T006 (Prabhupāda)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda quotes SB 6.3.19.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770102_MW_BOMBAY_S01_REL_010",
+      "applies_to_verse_ids": [
+        "SB_6_3_19"
+      ],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770102_MW_BOMBAY_S01_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_770102_MW_BOMBAY_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn T006 (Prabhupāda)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "SB 6.3.19 directly supports the definition of religion as the law of God.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source (SB) retains P0A authority; conversational quoting-context is P0C.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770102_MW_BOMBAY_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770102_MW_BOMBAY_S01_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_770102_MW_BOMBAY_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn T008 (Prabhupāda)",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Good-citizen analogy illustrates faithfulness to God.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770102_MW_BOMBAY_S01_REL_012",
+      "applies_to_verse_ids": [
+        "BG_18_66"
+      ],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "source_node_id": "770102_MW_BOMBAY_S01_T010",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_770102_MW_BOMBAY_S01_CIT_002",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn T010 (Prabhupāda)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda quotes BG 18.66.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770102_MW_BOMBAY_S01_REL_013",
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "source_node_id": "770102_MW_BOMBAY_S01_T022",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_770102_MW_BOMBAY_S01_CIT_003",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn T022 (Prabhupāda)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda quotes BG 18.65.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770102_MW_BOMBAY_S01_REL_014",
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770102_MW_BOMBAY_S01_CIT_003",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_770102_MW_BOMBAY_S01_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn T022 (Prabhupāda)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "BG 18.65 supports the claim that dharma is to think of and worship Kṛṣṇa.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source (BG) retains P0A; conversational quoting-context P0C.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770102_MW_BOMBAY_S01_REL_015",
+      "applies_to_verse_ids": [
+        "BG_18_66"
+      ],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770102_MW_BOMBAY_S01_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_770102_MW_BOMBAY_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn T010 (Prabhupāda)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "BG 18.66 supports the claim that real dharma is surrender to Kṛṣṇa.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source (BG) retains P0A; conversational quoting-context P0C.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770102_MW_BOMBAY_S01_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770102_MW_BOMBAY_S01_CL_001",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_770102_MW_BOMBAY_S01_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S01 turns T006, T008 (Prabhupāda)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_E_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "'Religion is not manufactured' directly refutes the man-made-religion view.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770102_MW_BOMBAY_S01_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_Dharma",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_ReligionAsLawOfGod",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn T006 (Prabhupāda)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_E_001"
+      ],
+      "domain_tags": [
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Religion is defined as the law given by God.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770102_MW_BOMBAY_S01_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_KrishnaSupremePersonalityOfGodhead",
+      "source_node_type": "Concept",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_Dharma",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn T008 (Prabhupāda)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_E_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Dharma is made/established by the Supreme Personality of Godhead.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770102_MW_BOMBAY_S01_REL_019",
+      "applies_to_verse_ids": [
+        "BG_18_66"
+      ],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_Dharma",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_Surrender",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns T010, T016 (Prabhupāda)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_E_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "'sarva-dharmān parityajya... This is dharma' equates dharma with surrender.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770102_MW_BOMBAY_S01_REL_020",
+      "applies_to_verse_ids": [
+        "BG_18_66"
+      ],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_Vaiṣṇava",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_Surrender",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn T010 (Prabhupāda)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_E_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "high",
+      "confidence_reason": "'Who will surrender unless he's a Vaiṣṇava' ties being a Vaiṣṇava to the capacity to surrender.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770102_MW_BOMBAY_S01_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_Surrender",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_KrishnaSupremePersonalityOfGodhead",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns T010, T018, T020 (Prabhupāda)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_E_006"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "high",
+      "confidence_reason": "Surrender is directed to Kṛṣṇa, the great whom the small serves.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770102_MW_BOMBAY_S01_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "source_node_id": "770102_MW_BOMBAY_S01_T011",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "770102_MW_BOMBAY_S01_T012",
+      "target_node_type": "Answer",
+      "source_text_reference": "S01 turns T011-T012",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Pālikā's breakfast question is directly answered 'Later' by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Logistical Q&A, no doctrinal content.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770102_MW_BOMBAY_S01_REL_023",
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770102_MW_BOMBAY_S01_INS_002",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_Surrender",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn T022 (Prabhupāda)",
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_E_008"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "high",
+      "confidence_reason": "Instruction to think of and worship Kṛṣṇa prescribes the surrendered devotional practice.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_770102_MW_BOMBAY_S01_E_001",
+      "applies_to_verse_ids": [
+        "SB_6_3_19"
+      ],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn T006 (Prabhupāda)",
+      "canonical_source_reference": "Morning Walk, Bombay, 2 Jan 1977, S01, T006",
+      "raw_text_pointer": "Because the religion actually means the law given by God. Dharmaṁ tu sākṣād bhagavat-praṇītam SB 6.3.19. Religion is not manufactured.",
+      "short_evidence_phrase": "religion actually means the law given by God",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim Prabhupāda statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_770102_MW_BOMBAY_S01_E_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn T008 (Prabhupāda)",
+      "canonical_source_reference": "Morning Walk, Bombay, 2 Jan 1977, S01, T008",
+      "raw_text_pointer": "Basic principle is that it is made by the Supreme Personality of Godhead... Just like good citizen means faithful to the government.",
+      "short_evidence_phrase": "it is made by the Supreme Personality of Godhead",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim Prabhupāda statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_770102_MW_BOMBAY_S01_E_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn T008 (Prabhupāda)",
+      "canonical_source_reference": "Morning Walk, Bombay, 2 Jan 1977, S01, T008",
+      "raw_text_pointer": "Unfortunately rascals, they do not have any idea the supreme controller, supreme government. They take everything automatic.",
+      "short_evidence_phrase": "rascals... no idea the supreme controller",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim Prabhupāda statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_770102_MW_BOMBAY_S01_E_004",
+      "applies_to_verse_ids": [
+        "BG_18_66"
+      ],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn T010 (Prabhupāda)",
+      "canonical_source_reference": "Morning Walk, Bombay, 2 Jan 1977, S01, T010",
+      "raw_text_pointer": "Kṛṣṇa teaches that dharma = sarva-dharmān parityajya mām ekam Bg. 18.66. Who will surrender unless he's a Vaiṣṇava?",
+      "short_evidence_phrase": "sarva-dharmān parityajya mām ekam",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim Prabhupāda statement with BG 18.66.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_770102_MW_BOMBAY_S01_E_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn T014 (Prabhupāda)",
+      "canonical_source_reference": "Morning Walk, Bombay, 2 Jan 1977, S01, T014",
+      "raw_text_pointer": "All other dharmas are cheating.",
+      "short_evidence_phrase": "All other dharmas are cheating",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim Prabhupāda statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_770102_MW_BOMBAY_S01_E_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn T018 (Prabhupāda)",
+      "canonical_source_reference": "Morning Walk, Bombay, 2 Jan 1977, S01, T018",
+      "raw_text_pointer": "God is great; we are small. The small's business is to serve the great. That is going on everywhere.",
+      "short_evidence_phrase": "The small's business is to serve the great",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim Prabhupāda statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_770102_MW_BOMBAY_S01_E_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn T020 (Prabhupāda)",
+      "canonical_source_reference": "Morning Walk, Bombay, 2 Jan 1977, S01, T020",
+      "raw_text_pointer": "This is śaraṇam. Śaraṇam... Not that you remain independent from śaraṇam. No.",
+      "short_evidence_phrase": "Not that you remain independent from śaraṇam",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim Prabhupāda statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_770102_MW_BOMBAY_S01_E_008",
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn T022 (Prabhupāda)",
+      "canonical_source_reference": "Morning Walk, Bombay, 2 Jan 1977, S01, T022",
+      "raw_text_pointer": "God says man-manā bhava mad-bhakto mad-yājī mām Bg. 18.65. This is dharma.",
+      "short_evidence_phrase": "man-manā bhava mad-bhakto mad-yājī mām",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim Prabhupāda statement with BG 18.65.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_770102_MW_BOMBAY_S01_CIT_001",
+      "applies_to_verse_ids": [
+        "SB_6_3_19"
+      ],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 6.3.19",
+      "citation_text_or_pointer": "Dharmaṁ tu sākṣād bhagavat-praṇītam",
+      "quoted_text_as_appears": "Dharmaṁ tu sākṣād bhagavat-praṇītam",
+      "quoted_text_iast": "dharmaṁ tu sākṣād bhagavat-praṇītam",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Religion is the law given directly by the Supreme Personality of Godhead.",
+      "citation_marker_text": "SB 6.3.19",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "770102_MW_BOMBAY_S01_T006"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_ReligionAsLawOfGod",
+        "Concept_Dharma"
+      ],
+      "normalized_reference_candidate": "SB_6_3_19",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport); original Śukadeva/Vyāsa",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "dharmaṁ tu sākṣād",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_6_3_19",
+      "linked_prabhupada_translation_node_candidate_id": "SB_6_3_19_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_6_3_19_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_6_3_19"
+      ],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn T006 (Prabhupāda)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Clear partial verse quote with explicit SB 6.3.19 marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_770102_MW_BOMBAY_S01_CIT_002",
+      "applies_to_verse_ids": [
+        "BG_18_66"
+      ],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 18.66",
+      "citation_text_or_pointer": "sarva-dharmān parityajya mām ekam",
+      "quoted_text_as_appears": "sarva-dharmān parityajya mām ekam",
+      "quoted_text_iast": "sarva-dharmān parityajya mām ekaṁ śaraṇaṁ vraja",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Abandon all varieties of religion and just surrender unto Me.",
+      "citation_marker_text": "Bg. 18.66",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "770102_MW_BOMBAY_S01_T010"
+      ],
+      "citation_function": "defines_concept",
+      "supports_claim_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_Surrender",
+        "Concept_Dharma",
+        "Concept_KrishnaSupremePersonalityOfGodhead"
+      ],
+      "normalized_reference_candidate": "BG_18_66",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport); spoken by Kṛṣṇa",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "sarva-dharmān parityajya",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_18_66",
+      "linked_prabhupada_translation_node_candidate_id": "BG_18_66_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_18_66_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_18_66"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn T010 (Prabhupāda)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Clear partial verse quote with explicit BG 18.66 marker; also quoted by audience (T015/T017).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_770102_MW_BOMBAY_S01_CIT_003",
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 18.65",
+      "citation_text_or_pointer": "man-manā bhava mad-bhakto mad-yājī mām",
+      "quoted_text_as_appears": "man-manā bhava mad-bhakto mad-yājī mām",
+      "quoted_text_iast": "man-manā bhava mad-bhakto mad-yājī māṁ namaskuru",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Always think of Me, become My devotee, worship Me and offer your homage unto Me.",
+      "citation_marker_text": "Bg. 18.65",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "770102_MW_BOMBAY_S01_T022"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_Dharma",
+        "Concept_Vaiṣṇava",
+        "Concept_KrishnaSupremePersonalityOfGodhead"
+      ],
+      "normalized_reference_candidate": "BG_18_65",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport); spoken by Kṛṣṇa",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "man-manā bhava mad-bhakto",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_18_65",
+      "linked_prabhupada_translation_node_candidate_id": "BG_18_65_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_18_65_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_18_65"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn T022 (Prabhupāda)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Clear partial verse quote with explicit BG 18.65 marker.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_770102_MW_BOMBAY_S01_AN_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Good citizen faithful to government",
+      "source_domain": "citizen–government relationship",
+      "target_domain": "devotee–God relationship (religion/dharma)",
+      "analogy_summary": "Just as a good citizen means one faithful to the government, real religion means becoming faithful to God, the supreme controller/supreme government.",
+      "illustrates_claim_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_Dharma",
+        "Concept_KrishnaSupremePersonalityOfGodhead"
+      ],
+      "source_text_reference": "S01 turn T008 (Prabhupāda)",
+      "limitations": "Civil government is temporary and fallible; God's supreme government is eternal and infallible — the comparison illustrates faithfulness, not an equivalence of authority.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy directly spoken by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_770102_MW_BOMBAY_S01_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Religion is man-made / manufactured",
+      "view_summary": "The view that religion is something invented or manufactured by human beings rather than given by God.",
+      "who_or_what_holds_view": "General materialistic / secular understanding; 'rascals' who have no idea of the supreme controller",
+      "refuted_by_claim_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_CL_001",
+        "LECTURE_770102_MW_BOMBAY_S01_CL_002"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_CL_001"
+      ],
+      "source_text_reference": "S01 turns T006, T008 (Prabhupāda)",
+      "refutation_reason": "Prabhupāda states religion means the law given by God and 'is not manufactured'; it is made by the Supreme Personality of Godhead.",
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Directly refuted by Prabhupāda's statement that religion is not manufactured.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_770102_MW_BOMBAY_S01_INS_001",
+      "applies_to_verse_ids": [
+        "BG_18_66"
+      ],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Give up all other dharmas and surrender to Kṛṣṇa alone, not remaining independent of God.",
+      "basis_claim_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_CL_004",
+        "LECTURE_770102_MW_BOMBAY_S01_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_Surrender",
+        "Concept_KrishnaSupremePersonalityOfGodhead"
+      ],
+      "source_text_reference": "S01 turns T010, T020 (Prabhupāda)",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "class_material"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Derived from Prabhupāda's explicit teaching of surrender (BG 18.66) and definition of śaraṇam.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_770102_MW_BOMBAY_S01_INS_002",
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Always think of Kṛṣṇa, become His devotee, and worship Him (man-manā bhava mad-bhakto mad-yājī mām).",
+      "basis_claim_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_Surrender",
+        "Concept_Vaiṣṇava",
+        "Concept_KrishnaSupremePersonalityOfGodhead"
+      ],
+      "source_text_reference": "S01 turn T022 (Prabhupāda)",
+      "application_domains": [
+        "devotee_training",
+        "sadhana",
+        "preaching_content"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Derived from Prabhupāda's citation of BG 18.65 as dharma.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [],
+  "domain_tags": [
+    "Theology / Bhagavat-tattva",
+    "Dharma and Duty",
+    "Bhakti Science",
+    "Soteriology",
+    "Jīva-tattva",
+    "Epistemology",
+    "Comparative Philosophy",
+    "Leadership and Political Science",
+    "Scriptural Citation Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_770102_MW_BOMBAY_S01_SVF_001",
+      "topic": "Kṛṣṇa-tattva / surrender (śaraṇāgati)",
+      "related_node_ids": [
+        "LECTURE_770102_MW_BOMBAY_S01_CL_004",
+        "LECTURE_770102_MW_BOMBAY_S01_CL_008",
+        "Concept_Surrender",
+        "Concept_KrishnaSupremePersonalityOfGodhead"
+      ],
+      "reason": "Claims concerning surrender to Kṛṣṇa and Kṛṣṇa as the Supreme Personality of Godhead are doctrinally sensitive and require senior review.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "No ordered/causal/transformational sequence is present in this target segment; the discussion is definitional and doctrinal.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "stories_or_events",
+      "layer_or_field": "stories_or_events",
+      "description": "No first-class narrative/incident told by Prabhupāda in the target segment. Dr. Patel's remarks about his son and tomatoes are audience small talk (non-authoritative) and yield no doctrinal story-event.",
+      "impact": "low",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/timestamp_end",
+      "description": "No timestamps supplied in the input; timestamp_status = NOT_AVAILABLE. Segment-prefixed IDs and turn ordinals preserve alignment.",
+      "impact": "low",
+      "action_required": "later_timestamp_alignment"
+    },
+    {
+      "gap_type": "char_offsets",
+      "layer_or_field": "char_start/char_end",
+      "description": "Character offsets within the source file not provided; turn-level references used instead.",
+      "impact": "low",
+      "action_required": "optional_offset_backfill"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment covers Kṛṣṇa-tattva and surrender (śaraṇāgati); senior review required on related claims, concepts, and relationships.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "Input manifest marked Prabhupāda turns P0B, but per the mandatory authority-inheritance rule for Morning Walk (MW) units these are emitted as P0C (conversational, can_define_siddhanta=false). A human may review whether any statement warrants higher tier; the pipeline must not act silently.",
+      "severity": "info",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "quoting_context_authority_code on scriptural_source_nodes left null because the lecture quoting-context authority for this MW unit is P0C, which is outside the field's P0B|null enum; the P0C conversational quoting context is recorded via the node's generic/conversational authority and the QUOTES relationships from P0C speaker turns.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "Dr. Patel's final turn (T023, 'You become mad on Kṛṣṇa...') is incomplete and continues into segment S02; recorded as a cross-segment link candidate.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "Target segment contains [indistinct] and [break] markers and an audience Sanskrit citation marked [?] (T007); these audience items are context-only and not extracted as authoritative claims.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 10,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 7,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "NOT_AVAILABLE",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "NOT_APPLICABLE",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Morning Walk conversational unit: all extracted nodes emitted as P0C per mandatory authority-inheritance rule; can_define_siddhanta=false throughout. Quoted BG/SB verses retain their own P0A quoted-source authority."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "770102_MW_BOMBAY_S01_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "770102_MW_BOMBAY_S01_T011",
+      "question_text_or_pointer": "Pālikā asks whether Prabhupāda will take breakfast after the program or after resting (logistics).",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "770102_MW_BOMBAY_S01_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turn T011 (Pālikā)",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit logistical question with explicit marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "770102_MW_BOMBAY_S01_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770102_MW_BOMBAY_S01"
+      ],
+      "answered_by_turn_id": "770102_MW_BOMBAY_S01_T012",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "770102_MW_BOMBAY_S01_Q_001"
+      ],
+      "basis_claim_ids": [],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turn T012 (Prabhupāda): 'No. Later.'",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct logistical answer; no doctrinal content.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "770102_MW_BOMBAY_S01_XL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "770102_MW_BOMBAY_S01_T023",
+      "to_segment_id": "770102_MW_BOMBAY_S02",
+      "to_reference_hint": "Dr. Patel's 'become mad on Kṛṣṇa' / psychological-merging remark is incomplete and continues into S02's Māyāvādī / Brahman vs Para-brahman discussion.",
+      "evidence_span_or_pointer": "S01 turn T023: 'You become mad on Kṛṣṇa, you get...' (sentence truncated at segment boundary)",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Clear thematic and syntactic continuation across the S01/S02 boundary.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "Nothing beyond the registered schema/domains emerged; the segment is standard doctrinal dialogue on dharma, surrender, and quoted BG/SB verses, all representable by existing node/edge/chunk types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_770102_MW_BOMBAY_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Extraction node IDs use the LECTURE_770102_MW_BOMBAY_S01_* prefix. Speaker-turn / question / answer IDs copy the input manifest's segment_id prefix (770102_MW_BOMBAY_S01_*) verbatim per identifier-normalization rule. Canonical concept IDs (Concept_*) are global-registry merge candidates and intentionally not source-prefixed."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "All other dharmas are cheating",
+        "context": "S01 turn T014 (Prabhupāda)",
+        "assessment": "Faithful to dharmaḥ projjhita-kaitavaḥ (SB 1.1.2) teaching; safe in context of surrender to Kṛṣṇa, but flagged so it is not quoted out of context as condemnation of all religious practice.",
+        "risk_level": "low"
+      }
+    ],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "All dharmas other than exclusive surrender to Kṛṣṇa are ultimately a form of cheating (cf. SB 1.1.2), i.e. they do not deliver the real goal.",
+    "notes": "Core surrender/Kṛṣṇa-tattva claims carry senior_review_required=true. No critical risk phrases detected."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Confirm the authority-inheritance decision (P0C for MW Prabhupāda turns, overriding manifest turn-level P0B) during human review.",
+      "Senior review of surrender / Kṛṣṇa-tattva claims (CL_004, CL_008) and related concepts."
+    ],
+    "minor_improvements": [
+      "Backfill char offsets and timestamps when available.",
+      "Resolve quoting_context authority representation (P0C conversational context vs the P0B|null schema enum on scriptural_source_nodes)."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

@@ -1,0 +1,4229 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_770109_RC3_BOMBAY_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 95,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "770109_RC3_BOMBAY_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "770109_RC3_BOMBAY.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_770109_RC3_BOMBAY_S01",
+    "lecture_id": "770109_RC3_BOMBAY",
+    "title": "Discussion on Deprogrammers",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "770109_RC3_BOMBAY_S01",
+    "segment_index": 1,
+    "total_segments": 12,
+    "previous_segment_id": null,
+    "next_segment_id": "770109_RC3_BOMBAY_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 770109_RC3_BOMBAY_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 770109_RC3_BOMBAY_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [
+      "SB_1_2_7",
+      "SB_2_1_4"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 90,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 85,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "mixed",
+    "transcript_script": "Latin",
+    "lecture_language_note": "Primarily English room conversation with untranscribed Hindi passages ([Hindi]) and quoted Sanskrit verses (SB, BG).",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (conversation)",
+    "section_type": "lecture_segment",
+    "date": "1977-01-09",
+    "place": "Bombay",
+    "language": "mixed",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "770109_RC3_BOMBAY / segment S01",
+    "canonical_source_reference": "Room Conversation, Bombay, 9 January 1977, segment 1",
+    "raw_text_ref": "LECTURE_770109_RC3_BOMBAY_S01",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "contextual_only",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "unknown",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "770109_RC3_BOMBAY",
+    "lecture_title": "Discussion on Deprogrammers",
+    "date_iso": "1977-01-09",
+    "location": "Bombay",
+    "primary_speaker": "Prabhupāda",
+    "segment_id": "770109_RC3_BOMBAY_S01",
+    "segment_index": 1,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "NOT_AVAILABLE",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Target segment transcript as delimited in input (Prabhupāda room conversation on SB 1.2.7, SB 2.1.4, BG 6.1, and Vṛndāvana life centered on Kṛṣṇa).",
+    "verse_refs": [
+      "SB_1_2_7",
+      "SB_2_1_4",
+      "BG_6_1"
+    ],
+    "segment_discussed_refs": [
+      "SB_1_2_7",
+      "SB_2_1_4",
+      "BG_6_1"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [
+      "SB_1_2_7",
+      "SB_2_1_4",
+      "BG_6_1"
+    ],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "770109_RC3_BOMBAY_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "[Hindi] Jñānaṁ ca yad ahaitukam. [Hindi] Jñāna vairāgya. [Hindi] vāsudeve bhagavati bhakti-yogaḥ prayojitaḥ janayaty āśu vairāgyaṁ jñānaṁ ca yad ahaitukam (SB 1.2.7)",
+        "source_text_reference": "S01 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770109_RC3_BOMBAY_S01_T002",
+        "speaker": "Indian man",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "hi",
+        "turn_script": "Latin",
+        "text_or_pointer": "[Hindi with other guests and Prabhupāda]",
+        "source_text_reference": "S01 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770109_RC3_BOMBAY_S01_T003",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "[Hindi] dehāpatya-kalatrādiṣv ātma-sainyeṣv asatsv api pramatto teṣāṁ nidhanaṁ paśyann api na paśyati (SB 2.1.4) ... explanation: thinks body/wife/children ('soldiers') give protection though he sees they will perish; 'although he knows, still he is blind'. ... Everyone is dedicated to Kṛṣṇa's service---the gṛhastha, sannyāsī, brahmacārī. That is...",
+        "source_text_reference": "S01 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770109_RC3_BOMBAY_S01_T004",
+        "speaker": "Hari-śauri",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Superficial.",
+        "source_text_reference": "S01 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770109_RC3_BOMBAY_S01_T005",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "...external. Actual everyone is sannyāsī... Anāśritaḥ karma-phalaṁ kāryaṁ karma karoti yaḥ, sa sannyāsī (Bg. 6.1). Nothing for personal interest. Then he is successful.",
+        "source_text_reference": "S01 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770109_RC3_BOMBAY_S01_T006",
+        "speaker": "Hari-śauri",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "As soon as you become covered with some personal desire or endeavor for personal satisfaction...",
+        "source_text_reference": "S01 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770109_RC3_BOMBAY_S01_T007",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Nothing is his personal.",
+        "source_text_reference": "S01 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770109_RC3_BOMBAY_S01_T008",
+        "speaker": "Hari-śauri",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "...then you become designated.",
+        "source_text_reference": "S01 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770109_RC3_BOMBAY_S01_T009",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. That is conditioned. The Vṛndāvana life means the gopīs, cowherd boys, cowherdsmen, elderly men, Nanda Mahārāja, Yaśodārāṇī... cows, calves, trees, flowers, Yamunā---everyone is dedicated to Kṛṣṇa. That is Vṛndāvana. The whole description of the Kṛṣṇa book, center is Kṛṣṇa.",
+        "source_text_reference": "S01 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770109_RC3_BOMBAY_S01_T010",
+        "speaker": "Hari-śauri",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yeah, Kṛṣṇa book's so nice.",
+        "source_text_reference": "S01 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770109_RC3_BOMBAY_S01_T011",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That is Vṛndāvana life = rasa dance, cowherd's play, killing demons, dining and dancing... stolen by Brahmā---but center is Kṛṣṇa. In happiness, danger, perplexities, friendship---everything Kṛṣṇa. Kāliya-damana... Kṛṣṇa entered Yamunā to fight Kāliya... still the center is Kṛṣṇa. This is the beauty of Vṛndāvana.",
+        "source_text_reference": "S01 turn 11",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770109_RC3_BOMBAY_S01_T012",
+        "speaker": "Hari-śauri",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Somehow or other, Kṛṣṇa's in the center. [laughs]",
+        "source_text_reference": "S01 turn 12",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770109_RC3_BOMBAY_S01_T013",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "[laughs] So I am happy that Kṛṣṇa is center. That's all. This is the beauty of this movement. Although we are put into some difficulty, but center is Kṛṣṇa.",
+        "source_text_reference": "S01 turn 13",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "LECTURE_770109_RC3_BOMBAY_S01",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_770109_RC3_BOMBAY_S01",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation Bombay 1977-01-09 Segment 1",
+      "work_id": "770109_RC3_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_1_2_7",
+        "SB_2_1_4",
+        "BG_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "parent_node_id": "770109_RC3_BOMBAY",
+      "source_text_reference": "S01",
+      "canonical_source_reference": "Room Conversation, Bombay, 9 January 1977, segment 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity directly given in input manifest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_770109_RC3_BOMBAY_S01_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 1 (SB 1.2.7 recitation)",
+      "work_id": "770109_RC3_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_1_2_7"
+      ],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "parent_node_id": "LECTURE_770109_RC3_BOMBAY_S01",
+      "source_text_reference": "S01 turn 1",
+      "canonical_source_reference": "Room Conversation, Bombay, 9 January 1977, segment 1, turn 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_770109_RC3_BOMBAY_S01_T003",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 3 (SB 2.1.4 recitation and explanation)",
+      "work_id": "770109_RC3_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 3,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_2_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "parent_node_id": "LECTURE_770109_RC3_BOMBAY_S01",
+      "source_text_reference": "S01 turn 3",
+      "canonical_source_reference": "Room Conversation, Bombay, 9 January 1977, segment 1, turn 3",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_770109_RC3_BOMBAY_S01_T005",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 5 (BG 6.1 on true sannyāsī)",
+      "work_id": "770109_RC3_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 5,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "parent_node_id": "LECTURE_770109_RC3_BOMBAY_S01",
+      "source_text_reference": "S01 turn 5",
+      "canonical_source_reference": "Room Conversation, Bombay, 9 January 1977, segment 1, turn 5",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_770109_RC3_BOMBAY_S01_T009",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 9 (Vṛndāvana centered on Kṛṣṇa)",
+      "work_id": "770109_RC3_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 9,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "parent_node_id": "LECTURE_770109_RC3_BOMBAY_S01",
+      "source_text_reference": "S01 turn 9",
+      "canonical_source_reference": "Room Conversation, Bombay, 9 January 1977, segment 1, turn 9",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; touches Vṛndāvana/Kṛṣṇa-tattva so senior review flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_770109_RC3_BOMBAY_S01_T011",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 11 (Kṛṣṇa center in all Vṛndāvana situations)",
+      "work_id": "770109_RC3_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 11,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "parent_node_id": "LECTURE_770109_RC3_BOMBAY_S01",
+      "source_text_reference": "S01 turn 11",
+      "canonical_source_reference": "Room Conversation, Bombay, 9 January 1977, segment 1, turn 11",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; rasa/Vṛndāvana līlā content, senior review flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_770109_RC3_BOMBAY_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "vāsudeve bhagavati bhakti-yogaḥ prayojitaḥ janayaty āśu vairāgyaṁ jñānaṁ ca yad ahaitukam (SB 1.2.7) with Prabhupāda's 'Jñāna vairāgya' framing.",
+      "english_rendering_for_retrieval": "Devotional service rendered to Vāsudeva quickly produces detachment and causeless knowledge.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_7"
+      ],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "parent_ref": "LECTURE_770109_RC3_BOMBAY_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Jñānaṁ ca yad ahaitukam... Jñāna vairāgya... vāsudeve bhagavati bhakti-yogaḥ prayojitaḥ janayaty āśu vairāgyaṁ jñānaṁ ca yad ahaitukam (SB 1.2.7)",
+      "source_text_reference": "S01 turn 1",
+      "summary": "Prabhupāda cites SB 1.2.7: bhakti-yoga to Vāsudeva produces detachment and causeless knowledge.",
+      "answers_questions": [
+        "What does devotional service produce?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology",
+        "Soteriology"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_REL_001",
+        "LECTURE_770109_RC3_BOMBAY_S01_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse clearly quoted; Hindi explanation untranscribed so some framing inferred.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_770109_RC3_BOMBAY_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "dehāpatya-kalatrādiṣv ātma-sainyeṣv asatsv api pramatto teṣāṁ nidhanaṁ paśyann api na paśyati (SB 2.1.4) with Prabhupāda's explanation of 'soldiers' giving false protection.",
+      "english_rendering_for_retrieval": "The materialist, mad after body, children and wife as his 'army', though he sees they will perish, is blind to it.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_2_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "parent_ref": "LECTURE_770109_RC3_BOMBAY_S01_T003",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "But we think that 'These soldiers will give me protection'... 'I have got a strong body, and faithful wife, obedient children, and so I am safe.' And still, pramatto teṣāṁ nidhanam. He knows that 'These soldiers will be slaughtered'... Paśyann api na paśyati: 'Although he knows, still, he is blind.'",
+      "source_text_reference": "S01 turn 3",
+      "summary": "The conditioned soul relies on body, wife, children as protective 'soldiers', though he sees they will perish, remaining blind.",
+      "answers_questions": [
+        "Why does the materialist feel falsely secure?"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Ontology",
+        "Eschatology"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_REL_003",
+        "LECTURE_770109_RC3_BOMBAY_S01_REL_004",
+        "LECTURE_770109_RC3_BOMBAY_S01_REL_007",
+        "LECTURE_770109_RC3_BOMBAY_S01_REL_012",
+        "LECTURE_770109_RC3_BOMBAY_S01_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted and explained in English clearly in target segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_770109_RC3_BOMBAY_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Everyone is dedicated to Kṛṣṇa's service---the gṛhastha, sannyāsī, brahmacārī. That is... external.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "parent_ref": "LECTURE_770109_RC3_BOMBAY_S01_T003",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Everyone is dedicated to Kṛṣṇa's service---the gṛhastha, sannyāsī, brahmacārī. That is... external.",
+      "source_text_reference": "S01 turns 3,5",
+      "summary": "All āśramas (gṛhastha, sannyāsī, brahmacārī) are actually dedicated to Kṛṣṇa's service; the āśrama distinction is external.",
+      "answers_questions": [
+        "What unites the different āśramas?"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Bhakti Science",
+        "Dharma and Duty"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_REL_016"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated but qualified by 'if they are actually seriously doing'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_770109_RC3_BOMBAY_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Anāśritaḥ karma-phalaṁ kāryaṁ karma karoti yaḥ, sa sannyāsī (Bg. 6.1). Nothing for personal interest. Then he is successful.",
+      "english_rendering_for_retrieval": "One who works without depending on the fruit of work is the real sannyāsī and yogī; acting with no personal interest is success.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "parent_ref": "LECTURE_770109_RC3_BOMBAY_S01_T005",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Actual everyone is sannyāsī... More than sannyāsī. Anāśritaḥ karma-phalaṁ kāryaṁ karma karoti yaḥ, sa sannyāsī (Bg. 6.1). He is yogī, sannyāsī. Anāśritaḥ karma. Nothing for personal interest. Then he is successful.",
+      "source_text_reference": "S01 turn 5",
+      "summary": "Quoting BG 6.1, one who acts without dependence on the fruit of work, with nothing for personal interest, is the true sannyāsī/yogī and is successful.",
+      "answers_questions": [
+        "Who is the real sannyāsī?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character",
+        "Dharma and Duty"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_REL_005",
+        "LECTURE_770109_RC3_BOMBAY_S01_REL_006",
+        "LECTURE_770109_RC3_BOMBAY_S01_REL_014"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "BG 6.1 quoted and glossed explicitly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_770109_RC3_BOMBAY_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Nothing is his personal. ... Yes. That is conditioned.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "parent_ref": "LECTURE_770109_RC3_BOMBAY_S01_T007",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Nothing is his personal. [in reply to being 'covered with personal desire' / 'designated'] Yes. That is conditioned.",
+      "source_text_reference": "S01 turns 7,9",
+      "summary": "Having nothing personal is the pure position; being covered by personal desire and thus designated is the conditioned state.",
+      "answers_questions": [
+        "What makes one conditioned?"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Ontology",
+        "Psychology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_REL_015"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim assembled across short turns responding to Hari-śauri's interjections.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_770109_RC3_BOMBAY_S01_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "The Vṛndāvana life means the gopīs... everyone is dedicated to Kṛṣṇa. That is Vṛndāvana... center is Kṛṣṇa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "parent_ref": "LECTURE_770109_RC3_BOMBAY_S01_T009",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "The Vṛndāvana life means the gopīs, the cowherd boys, the cowherdsmen, the elderly men, Nanda Mahārāja, Yaśodārāṇī... cows, calves, trees, flowers, Yamunā---everyone is dedicated to Kṛṣṇa. That is Vṛndāvana. They have no other business. ... center is Kṛṣṇa.",
+      "source_text_reference": "S01 turn 9",
+      "summary": "Vṛndāvana life is defined as all its residents and features being exclusively dedicated to Kṛṣṇa, with Kṛṣṇa as the center.",
+      "answers_questions": [
+        "What is Vṛndāvana life?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science",
+        "Aesthetics and Divine Art"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_REL_017",
+        "LECTURE_770109_RC3_BOMBAY_S01_REL_028"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_ST_003"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; Vṛndāvana/rasa/Kṛṣṇa-tattva sensitivity requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_770109_RC3_BOMBAY_S01_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "In happiness, in danger, in perplexities, in friendship---everything Kṛṣṇa... still, the center is Kṛṣṇa. This is the beauty of Vṛndāvana.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "parent_ref": "LECTURE_770109_RC3_BOMBAY_S01_T011",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "When Brahmā is stealing His friends, the center is Kṛṣṇa. The demon is coming to destroy---the center is Kṛṣṇa. When there is forest fire, the center is Kṛṣṇa... In happiness, in danger, in perplexities, in friendship---everything Kṛṣṇa... still, the center is Kṛṣṇa. This is the beauty of Vṛndāvana.",
+      "source_text_reference": "S01 turn 11",
+      "summary": "In every Vṛndāvana situation---happiness, danger, calamity, friendship---Kṛṣṇa remains the center; this is the beauty of Vṛndāvana.",
+      "answers_questions": [
+        "Why is Vṛndāvana so exalted?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Spiritual Psychology of Love",
+        "Aesthetics and Divine Art"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_REL_008",
+        "LECTURE_770109_RC3_BOMBAY_S01_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_ST_001",
+        "LECTURE_770109_RC3_BOMBAY_S01_ST_002"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; Vṛndāvana līlā/Kṛṣṇa-tattva sensitivity requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_770109_RC3_BOMBAY_S01_IC_008",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So I am happy that Kṛṣṇa is center... This is the beauty of this movement. Although we are put into some difficulty, but center is Kṛṣṇa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "parent_ref": "LECTURE_770109_RC3_BOMBAY_S01_T013",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 8,
+      "chunk_type": "APPLICATION",
+      "chunk_text_or_pointer": "So I am happy that Kṛṣṇa is center. That's all. This is the beauty of this movement. Although we are put into some difficulty, but center is Kṛṣṇa.",
+      "source_text_reference": "S01 turn 13",
+      "summary": "Applying the Vṛndāvana principle to the movement: despite its difficulties, Kṛṣṇa remains the center, which is its beauty.",
+      "answers_questions": [
+        "How should devotees regard the movement's difficulties?"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Bhakti Science"
+      ],
+      "evidence_type": "APPLICATION",
+      "claim_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_CL_008"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated application; refers to 'difficulty' resolved in surrounding segments.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_770109_RC3_BOMBAY_S01_TERM_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "ātma-sainya",
+      "legacy_transliteration": "atma-sainya",
+      "base_form": "ātma-sainya",
+      "english_gloss": "the soldiers/army of the self (body, children, wife) wrongly relied upon for protection",
+      "grammar_note": "from SB 2.1.4 'ātma-sainyeṣv'",
+      "source_text_reference": "S01 turn 3",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "ātma",
+        "sainya"
+      ],
+      "related_concepts": [
+        "Concept_FalseSenseOfSecurity",
+        "Concept_BodilyConceptionOfLife"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term and gloss given by Prabhupāda in segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_770109_RC3_BOMBAY_S01_TERM_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "anāśritaḥ karma-phalam",
+      "legacy_transliteration": "anasritah karma-phalam",
+      "base_form": "anāśrita karma-phala",
+      "english_gloss": "not taking shelter of / not depending on the fruit of work",
+      "grammar_note": "from BG 6.1",
+      "source_text_reference": "S01 turn 5",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_AnashritaKarma",
+        "Concept_TrueSannyasa"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted and glossed by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_770109_RC3_BOMBAY_S01_TERM_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "paśyann api na paśyati",
+      "legacy_transliteration": "pasyann api na pasyati",
+      "base_form": "paśyann api na paśyati",
+      "english_gloss": "although seeing, he does not see (he is blind to it)",
+      "grammar_note": "from SB 2.1.4",
+      "source_text_reference": "S01 turn 3",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_BodilyConceptionOfLife"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted and glossed by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_BhaktiYoga",
+      "label": "Bhakti-yoga (devotional service)",
+      "type": "practice",
+      "aliases": [
+        "devotional service",
+        "bhakti-yoga to Vāsudeva"
+      ],
+      "sanskrit_labels": [
+        "bhakti-yoga"
+      ],
+      "description": "Devotional service rendered to the Supreme Lord Vāsudeva.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "SB_1_2_7"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 1"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DevotionalService",
+        "Concept_BhaktiYoga"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Core concept of cited verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Vairagya",
+      "label": "Vairāgya (detachment / renunciation)",
+      "type": "state",
+      "aliases": [
+        "detachment",
+        "renunciation"
+      ],
+      "sanskrit_labels": [
+        "vairāgya"
+      ],
+      "description": "Detachment from material existence arising from devotional service.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "SB_1_2_7"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 1"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Vairagya",
+        "Concept_Detachment"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit in verse (janayaty āśu vairāgyaṁ).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_CauselessKnowledge",
+      "label": "Causeless knowledge (jñānaṁ ahaitukam)",
+      "type": "state",
+      "aliases": [
+        "causeless jñāna",
+        "spontaneous transcendental knowledge"
+      ],
+      "sanskrit_labels": [
+        "jñānaṁ ca yad ahaitukam"
+      ],
+      "description": "Transcendental knowledge, free of material motive, arising from devotional service.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "SB_1_2_7"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 1"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_CauselessKnowledge",
+        "Concept_Jnana"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit in verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BodilyConceptionOfLife",
+      "label": "Bodily conception of life",
+      "type": "state",
+      "aliases": [
+        "materialistic conception",
+        "deha-ātma-buddhi"
+      ],
+      "sanskrit_labels": [],
+      "description": "The conditioned mentality identifying the self with body, family and possessions.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "SB_2_1_4"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 3"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_770109_RC3_BOMBAY_S01_TERM_003"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BodilyConceptionOfLife",
+        "Concept_BodilyIdentification"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Implicit basis of SB 2.1.4 explanation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FalseSenseOfSecurity",
+      "label": "False sense of protection from body and family",
+      "type": "state",
+      "aliases": [
+        "false security",
+        "material protection"
+      ],
+      "sanskrit_labels": [
+        "ātma-sainya"
+      ],
+      "description": "The illusion that one's strong body, faithful wife and obedient children ('soldiers') give lasting protection.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "SB_2_1_4"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 3"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_770109_RC3_BOMBAY_S01_TERM_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FalseSenseOfSecurity"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly explained by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_StruggleForExistence",
+      "label": "Struggle for existence",
+      "type": "process",
+      "aliases": [
+        "material struggle"
+      ],
+      "sanskrit_labels": [],
+      "description": "The hard struggle of material life in which the materialist's 'soldiers' are slaughtered.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "SB_2_1_4"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 3"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_StruggleForExistence"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Phrase used by Prabhupāda in explanation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AnashritaKarma",
+      "label": "Working without depending on the fruit of work",
+      "type": "practice",
+      "aliases": [
+        "anāśrita-karma",
+        "niṣkāma-karma"
+      ],
+      "sanskrit_labels": [
+        "anāśritaḥ karma-phalam"
+      ],
+      "description": "Performing prescribed duty with nothing for personal interest, not depending on its fruits.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "BG_6_1"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 5"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_770109_RC3_BOMBAY_S01_TERM_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AnashritaKarma",
+        "Concept_NishkamaKarma"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly from BG 6.1 as cited.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_TrueSannyasa",
+      "label": "True sannyāsī / renunciant",
+      "type": "state",
+      "aliases": [
+        "real sannyāsī",
+        "yogī"
+      ],
+      "sanskrit_labels": [
+        "sannyāsī",
+        "yogī"
+      ],
+      "description": "One who is actually renounced by working without personal interest, serving Kṛṣṇa—more than a formal sannyāsī.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "BG_6_1"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 5"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_770109_RC3_BOMBAY_S01_TERM_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_TrueSannyasa",
+        "Concept_Sannyasa"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly defined via BG 6.1.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PersonalDesire",
+      "label": "Personal desire for personal satisfaction",
+      "type": "state",
+      "aliases": [
+        "self-interest",
+        "personal interest"
+      ],
+      "sanskrit_labels": [],
+      "description": "Endeavor for personal satisfaction that covers the soul and makes it designated.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turns 6,7,9"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_PersonalDesire"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept drawn from interjection-driven exchange.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ConditionedState",
+      "label": "Conditioned (designated) state",
+      "type": "state",
+      "aliases": [
+        "designation",
+        "upādhi"
+      ],
+      "sanskrit_labels": [],
+      "description": "The conditioned, designated position resulting from being covered by personal desire.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turns 8,9"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ConditionedState",
+        "Concept_ConditionedSoul"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Drawn from brief exchange.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DevotionalService",
+      "label": "Service to Kṛṣṇa",
+      "type": "practice",
+      "aliases": [
+        "Kṛṣṇa's service",
+        "serving Kṛṣṇa"
+      ],
+      "sanskrit_labels": [],
+      "description": "Dedication of all activity to the service of Kṛṣṇa, shared by all āśramas.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turns 3,5"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DevotionalService",
+        "Concept_BhaktiYoga"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated theme.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Vrndavana",
+      "label": "Vṛndāvana",
+      "type": "place",
+      "aliases": [
+        "Vṛndāvana-dhāma",
+        "Vṛndāvana life"
+      ],
+      "sanskrit_labels": [
+        "Vṛndāvana"
+      ],
+      "description": "The transcendental abode/life in which all residents and features are exclusively dedicated to Kṛṣṇa.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turns 9,11"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_CL_006",
+        "LECTURE_770109_RC3_BOMBAY_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Aesthetics and Divine Art"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Vrndavana",
+        "Place_Vrndavana"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Central concept; Vṛndāvana-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrsnaAsCenter",
+      "label": "Kṛṣṇa as the center of all activity",
+      "type": "theological_entity",
+      "aliases": [
+        "Kṛṣṇa the center",
+        "everything centered on Kṛṣṇa"
+      ],
+      "sanskrit_labels": [],
+      "description": "The principle that in Vṛndāvana (and the movement) Kṛṣṇa remains the center of every activity and situation.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turns 9,11,13"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_CL_006",
+        "LECTURE_770109_RC3_BOMBAY_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrsnaAsCenter"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Repeated central principle; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_Krsna",
+      "label": "Kṛṣṇa",
+      "type": "person",
+      "aliases": [
+        "Kṛṣṇa",
+        "the Supreme Lord"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa"
+      ],
+      "description": "The Supreme Personality of Godhead, center of Vṛndāvana life.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turns 9,11"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_Krsna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Named repeatedly; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_Brahma",
+      "label": "Brahmā",
+      "type": "person",
+      "aliases": [
+        "Lord Brahmā"
+      ],
+      "sanskrit_labels": [
+        "Brahmā"
+      ],
+      "description": "The creator demigod who, in Vṛndāvana līlā, stole Kṛṣṇa's cowherd friends and calves.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 11"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_Brahma"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_NandaMaharaja",
+      "label": "Nanda Mahārāja",
+      "type": "person",
+      "aliases": [
+        "Nanda"
+      ],
+      "sanskrit_labels": [
+        "Nanda Mahārāja"
+      ],
+      "description": "Kṛṣṇa's foster father, an elderly resident of Vṛndāvana dedicated to Kṛṣṇa.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 9"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_NandaMaharaja"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named in segment; Vṛndāvana līlā sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_Yasoda",
+      "label": "Yaśodā (Yaśodārāṇī)",
+      "type": "person",
+      "aliases": [
+        "Mother Yaśodā",
+        "Yaśodārāṇī",
+        "Yaśodāmayī"
+      ],
+      "sanskrit_labels": [
+        "Yaśodā"
+      ],
+      "description": "Kṛṣṇa's mother in Vṛndāvana, dedicated to Kṛṣṇa.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turns 9,11"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Spiritual Psychology of Love"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_Yasoda"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named in segment; Vṛndāvana līlā / rasa sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_Kaliya",
+      "label": "Kāliya",
+      "type": "person",
+      "aliases": [
+        "Kāliya serpent",
+        "Kāliya-nāga"
+      ],
+      "sanskrit_labels": [
+        "Kāliya"
+      ],
+      "description": "The serpent in the Yamunā subdued by Kṛṣṇa (Kāliya-damana).",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 11"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_Kaliya"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named in Kāliya-damana reference.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Gopis",
+      "label": "Gopīs",
+      "type": "person",
+      "aliases": [
+        "cowherd girls"
+      ],
+      "sanskrit_labels": [
+        "gopī"
+      ],
+      "description": "The cowherd girls of Vṛndāvana, dedicated to Kṛṣṇa.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turns 9,11"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Gopis"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named in segment; rasa-sensitive topic.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Place_Yamuna",
+      "label": "Yamunā",
+      "type": "place",
+      "aliases": [
+        "Yamunā river"
+      ],
+      "sanskrit_labels": [
+        "Yamunā"
+      ],
+      "description": "The river in Vṛndāvana where Kṛṣṇa subdued Kāliya.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turns 9,11"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Place_Yamuna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_770109_RC3_BOMBAY_S01_CL_001",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "vāsudeve bhagavati bhakti-yogaḥ prayojitaḥ janayaty āśu vairāgyaṁ jñānaṁ ca yad ahaitukam",
+      "english_rendering_for_retrieval": "Devotional service to Vāsudeva quickly produces detachment and causeless knowledge.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_7"
+      ],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "claim_text": "Devotional service (bhakti-yoga) rendered to the Supreme Lord Vāsudeva quickly produces detachment (vairāgya) and causeless knowledge (jñāna).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 1 (SB 1.2.7)",
+      "basis_chunk_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_IC_001"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation of SB 1.2.7; conversation authority (P0C) limits siddhānta weight.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_770109_RC3_BOMBAY_S01_CL_002",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "He knows that 'These soldiers will be slaughtered'... Paśyann api na paśyati: 'Although he knows, still, he is blind.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_2_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "claim_text": "The materialist relies on his body, wife and children as protective 'soldiers' (ātma-sainya), and though he sees they will be destroyed in the struggle for existence, he remains blind to it.",
+      "claim_type": "psychological",
+      "source_text_reference": "S01 turn 3 (SB 2.1.4)",
+      "basis_chunk_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_IC_002"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Ontology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted and clearly explained in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_770109_RC3_BOMBAY_S01_CL_003",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Everyone is dedicated to Kṛṣṇa's service---the gṛhastha, sannyāsī, brahmacārī. That is... external.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "claim_text": "All the āśramas (gṛhastha, sannyāsī, brahmacārī) are actually dedicated to the service of Kṛṣṇa; the āśrama distinction itself is external.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turns 3,5",
+      "basis_chunk_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Bhakti Science",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated, qualified by 'if they are actually seriously doing'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_770109_RC3_BOMBAY_S01_CL_004",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "Anāśritaḥ karma-phalaṁ kāryaṁ karma karoti yaḥ, sa sannyāsī (Bg. 6.1). Nothing for personal interest. Then he is successful.",
+      "english_rendering_for_retrieval": "One who works without depending on the fruit of work is the real sannyāsī and yogī.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "claim_text": "One who performs prescribed duty without depending on its fruit, with nothing for personal interest, is the real sannyāsī and yogī and is successful (BG 6.1).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 5 (BG 6.1)",
+      "basis_chunk_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_IC_004"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Dharma and Duty",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 6.1 quoted and glossed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_770109_RC3_BOMBAY_S01_CL_005",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Nothing is his personal. ... Yes. That is conditioned.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "claim_text": "When one has nothing personal he is in the pure position; being covered by personal desire makes one designated, which is the conditioned state.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turns 6,7,8,9",
+      "basis_chunk_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Ontology",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Reassembled across turns separated by audience interjections.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_770109_RC3_BOMBAY_S01_CL_006",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The Vṛndāvana life means... everyone is dedicated to Kṛṣṇa. That is Vṛndāvana... center is Kṛṣṇa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "claim_text": "Vṛndāvana life means that all its residents and features—gopīs, cowherd boys, elders, cows, calves, trees, the Yamunā—are exclusively dedicated to Kṛṣṇa, with Kṛṣṇa as the center of everything.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 9",
+      "basis_chunk_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science",
+        "Aesthetics and Divine Art"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; Vṛndāvana-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_770109_RC3_BOMBAY_S01_CL_007",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "In happiness, in danger, in perplexities, in friendship---everything Kṛṣṇa... still, the center is Kṛṣṇa. This is the beauty of Vṛndāvana.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "claim_text": "In every situation of Vṛndāvana—happiness, danger, calamity, perplexity, friendship—Kṛṣṇa always remains the center, and this is the beauty of Vṛndāvana.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 11",
+      "basis_chunk_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Spiritual Psychology of Love",
+        "Aesthetics and Divine Art"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; Vṛndāvana līlā sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_770109_RC3_BOMBAY_S01_CL_008",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "This is the beauty of this movement. Although we are put into some difficulty, but center is Kṛṣṇa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "claim_text": "The beauty of the Kṛṣṇa consciousness movement is that, although it is put into difficulty, Kṛṣṇa remains its center.",
+      "claim_type": "application",
+      "source_text_reference": "S01 turn 13",
+      "basis_chunk_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_IC_008"
+      ],
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_EV_007"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated application of the Vṛndāvana principle.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_770109_RC3_BOMBAY_S01_REL_001",
+      "applies_to_verse_ids": [
+        "SB_1_2_7"
+      ],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770109_RC3_BOMBAY_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_770109_RC3_BOMBAY_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly recited in turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770109_RC3_BOMBAY_S01_REL_002",
+      "applies_to_verse_ids": [
+        "SB_1_2_7"
+      ],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770109_RC3_BOMBAY_S01_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_770109_RC3_BOMBAY_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Quoted SB verse supports the claim built on it.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority P0A; conversational claim remains P0C.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770109_RC3_BOMBAY_S01_REL_003",
+      "applies_to_verse_ids": [
+        "SB_2_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770109_RC3_BOMBAY_S01_T003",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_770109_RC3_BOMBAY_S01_CIT_002",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly recited in turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770109_RC3_BOMBAY_S01_REL_004",
+      "applies_to_verse_ids": [
+        "SB_2_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770109_RC3_BOMBAY_S01_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_770109_RC3_BOMBAY_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Psychology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Quoted SB verse supports the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770109_RC3_BOMBAY_S01_REL_005",
+      "applies_to_verse_ids": [
+        "BG_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770109_RC3_BOMBAY_S01_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_770109_RC3_BOMBAY_S01_CIT_003",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn 5",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "BG 6.1 recited in turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770109_RC3_BOMBAY_S01_REL_006",
+      "applies_to_verse_ids": [
+        "BG_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770109_RC3_BOMBAY_S01_CIT_003",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_770109_RC3_BOMBAY_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 5",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted BG verse supports claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770109_RC3_BOMBAY_S01_REL_007",
+      "applies_to_verse_ids": [
+        "SB_2_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770109_RC3_BOMBAY_S01_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_770109_RC3_BOMBAY_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Soldiers/army analogy illustrates the false-protection claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770109_RC3_BOMBAY_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770109_RC3_BOMBAY_S01_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_770109_RC3_BOMBAY_S01_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 11",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Kāliya-damana līlā cited as example that Kṛṣṇa stays the center even in calamity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770109_RC3_BOMBAY_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770109_RC3_BOMBAY_S01_ST_002",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_770109_RC3_BOMBAY_S01_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 11",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Brahmā stealing the boys/calves cited as example that center stays Kṛṣṇa.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770109_RC3_BOMBAY_S01_REL_010",
+      "applies_to_verse_ids": [
+        "SB_1_2_7"
+      ],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_BhaktiYoga",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_Vairagya",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 1 (SB 1.2.7)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse states bhakti-yoga produces vairāgya.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770109_RC3_BOMBAY_S01_REL_011",
+      "applies_to_verse_ids": [
+        "SB_1_2_7"
+      ],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_BhaktiYoga",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_CauselessKnowledge",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 1 (SB 1.2.7)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse states bhakti-yoga produces causeless knowledge.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770109_RC3_BOMBAY_S01_REL_012",
+      "applies_to_verse_ids": [
+        "SB_2_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_BodilyConceptionOfLife",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_FalseSenseOfSecurity",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Bodily conception underlies reliance on body/family for protection.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770109_RC3_BOMBAY_S01_REL_013",
+      "applies_to_verse_ids": [
+        "SB_2_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_BodilyConceptionOfLife",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_StruggleForExistence",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 76,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda links the materialist's condition to the struggle for existence.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770109_RC3_BOMBAY_S01_REL_014",
+      "applies_to_verse_ids": [
+        "BG_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_AnashritaKarma",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_TrueSannyasa",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 5 (BG 6.1)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 6.1: one who works without dependence is the real sannyāsī.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770109_RC3_BOMBAY_S01_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_PersonalDesire",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_ConditionedState",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 6,9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda confirms being covered by personal desire is conditioned.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770109_RC3_BOMBAY_S01_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_DevotionalService",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_PersonalDesire",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 5,7",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "'Nothing for personal interest' (service) contrasted with personal desire.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770109_RC3_BOMBAY_S01_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_Vrndavana",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_KrsnaAsCenter",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 9,11",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Vṛndāvana defined by everything being centered on Kṛṣṇa.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770109_RC3_BOMBAY_S01_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770109_RC3_BOMBAY_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_770109_RC3_BOMBAY_S01_T003",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment from input manifest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770109_RC3_BOMBAY_S01_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770109_RC3_BOMBAY_S01_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Person_Krsna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 11",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Kṛṣṇa is protagonist of Kāliya-damana.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770109_RC3_BOMBAY_S01_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770109_RC3_BOMBAY_S01_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Person_Kaliya",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 11",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Kāliya is the serpent subdued.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770109_RC3_BOMBAY_S01_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770109_RC3_BOMBAY_S01_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_PLACE",
+      "target_node_id": "Place_Yamuna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 11",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Kāliya-damana occurred in the Yamunā.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770109_RC3_BOMBAY_S01_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770109_RC3_BOMBAY_S01_ST_002",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Person_Brahma",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 11",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Brahmā steals Kṛṣṇa's friends/calves.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770109_RC3_BOMBAY_S01_REL_023",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770109_RC3_BOMBAY_S01_ST_002",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Person_Krsna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 11",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṛṣṇa is the center of the Brahmā-stealing līlā.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770109_RC3_BOMBAY_S01_REL_024",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770109_RC3_BOMBAY_S01_ST_003",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Person_NandaMaharaja",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 9",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Nanda Mahārāja named among Vṛndāvana residents.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770109_RC3_BOMBAY_S01_REL_025",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770109_RC3_BOMBAY_S01_ST_003",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Person_Yasoda",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 9",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Yaśodārāṇī named among Vṛndāvana residents.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770109_RC3_BOMBAY_S01_REL_026",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770109_RC3_BOMBAY_S01_ST_003",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Gopis",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 9",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Gopīs named among Vṛndāvana residents dedicated to Kṛṣṇa.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770109_RC3_BOMBAY_S01_REL_027",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770109_RC3_BOMBAY_S01_ST_003",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_PLACE",
+      "target_node_id": "Concept_Vrndavana",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 9",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "The scene is Vṛndāvana.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770109_RC3_BOMBAY_S01_REL_028",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770109_RC3_BOMBAY_S01_ST_003",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_770109_RC3_BOMBAY_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 9",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Residents of Vṛndāvana illustrate everything centered on Kṛṣṇa.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_770109_RC3_BOMBAY_S01_EV_001",
+      "applies_to_verse_ids": [
+        "SB_1_2_7"
+      ],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 turn 1",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 1.2.7",
+      "raw_text_pointer": "vāsudeve bhagavati bhakti-yogaḥ prayojitaḥ janayaty āśu vairāgyaṁ jñānaṁ ca yad ahaitukam",
+      "short_evidence_phrase": "janayaty āśu vairāgyaṁ jñānaṁ ca yad ahaitukam",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verse directly recited.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_770109_RC3_BOMBAY_S01_EV_002",
+      "applies_to_verse_ids": [
+        "SB_2_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 turn 3",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 2.1.4",
+      "raw_text_pointer": "dehāpatya-kalatrādiṣv ātma-sainyeṣv asatsv api pramatto teṣāṁ nidhanaṁ paśyann api na paśyati",
+      "short_evidence_phrase": "paśyann api na paśyati",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited and explained.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_770109_RC3_BOMBAY_S01_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 turns 3,5",
+      "canonical_source_reference": "Room Conversation, Bombay, 9 Jan 1977, segment 1",
+      "raw_text_pointer": "Everyone is dedicated to Kṛṣṇa's service---the gṛhastha, sannyāsī, brahmacārī. That is... external.",
+      "short_evidence_phrase": "Everyone is dedicated to Kṛṣṇa's service",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated conversational teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_770109_RC3_BOMBAY_S01_EV_004",
+      "applies_to_verse_ids": [
+        "BG_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 turn 5",
+      "canonical_source_reference": "Bhagavad-gītā 6.1",
+      "raw_text_pointer": "Anāśritaḥ karma-phalaṁ kāryaṁ karma karoti yaḥ, sa sannyāsī",
+      "short_evidence_phrase": "anāśritaḥ karma-phalaṁ ... sa sannyāsī",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 89,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 6.1 recited and glossed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_770109_RC3_BOMBAY_S01_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 turns 7,9",
+      "canonical_source_reference": "Room Conversation, Bombay, 9 Jan 1977, segment 1",
+      "raw_text_pointer": "Nothing is his personal. ... Yes. That is conditioned.",
+      "short_evidence_phrase": "That is conditioned",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 76,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Short reassembled exchange.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_770109_RC3_BOMBAY_S01_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 turns 9,11",
+      "canonical_source_reference": "Room Conversation, Bombay, 9 Jan 1977, segment 1",
+      "raw_text_pointer": "everyone is dedicated to Kṛṣṇa. That is Vṛndāvana ... the center is Kṛṣṇa. This is the beauty of Vṛndāvana.",
+      "short_evidence_phrase": "the center is Kṛṣṇa",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 87,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Repeated, clearly stated; Vṛndāvana-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_770109_RC3_BOMBAY_S01_EV_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 turn 13",
+      "canonical_source_reference": "Room Conversation, Bombay, 9 Jan 1977, segment 1",
+      "raw_text_pointer": "This is the beauty of this movement. Although we are put into some difficulty, but center is Kṛṣṇa.",
+      "short_evidence_phrase": "center is Kṛṣṇa",
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated application.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_770109_RC3_BOMBAY_S01_CIT_001",
+      "applies_to_verse_ids": [
+        "SB_1_2_7"
+      ],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 1.2.7",
+      "citation_text_or_pointer": "S01 turn 1",
+      "quoted_text_as_appears": "vāsudeve bhagavati bhakti-yogaḥ prayojitaḥ janayaty āśu vairāgyaṁ jñānaṁ ca yad ahaitukam",
+      "quoted_text_iast": "vāsudeve bhagavati bhakti-yogaḥ prayojitaḥ / janayaty āśu vairāgyaṁ jñānaṁ ca yad ahaitukam",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "SB 1.2.7",
+      "appears_in_paragraph_id": "LECTURE_770109_RC3_BOMBAY_S01_T001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_BhaktiYoga",
+        "Concept_Vairagya",
+        "Concept_CauselessKnowledge"
+      ],
+      "normalized_reference_candidate": "SB_1_2_7",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "vāsudeve bhagavati",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Srimad-Bhagavatam",
+      "canonical_passage_candidate_id": "SB_1_2_7",
+      "linked_prabhupada_translation_node_candidate_id": "SB_1_2_7_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_1_2_7_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse directly recited and identified.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_770109_RC3_BOMBAY_S01_CIT_002",
+      "applies_to_verse_ids": [
+        "SB_2_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 2.1.4",
+      "citation_text_or_pointer": "S01 turn 3",
+      "quoted_text_as_appears": "dehāpatya-kalatrādiṣv ātma-sainyeṣv asatsv api pramatto teṣāṁ nidhanaṁ paśyann api na paśyati",
+      "quoted_text_iast": "dehāpatya-kalatrādiṣv ātma-sainyeṣv asatsv api / pramatto teṣāṁ nidhanaṁ paśyann api na paśyati",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "SB 2.1.4",
+      "appears_in_paragraph_id": "LECTURE_770109_RC3_BOMBAY_S01_T003",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_T003"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_BodilyConceptionOfLife",
+        "Concept_FalseSenseOfSecurity",
+        "Concept_StruggleForExistence"
+      ],
+      "normalized_reference_candidate": "SB_2_1_4",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "dehāpatya-kalatrādiṣv",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Srimad-Bhagavatam",
+      "canonical_passage_candidate_id": "SB_2_1_4",
+      "linked_prabhupada_translation_node_candidate_id": "SB_2_1_4_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_2_1_4_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited twice and identified.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_770109_RC3_BOMBAY_S01_CIT_003",
+      "applies_to_verse_ids": [
+        "BG_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā As It Is",
+      "source_reference": "BG 6.1",
+      "citation_text_or_pointer": "S01 turn 5",
+      "quoted_text_as_appears": "Anāśritaḥ karma-phalaṁ kāryaṁ karma karoti yaḥ, sa sannyāsī",
+      "quoted_text_iast": "anāśritaḥ karma-phalaṁ kāryaṁ karma karoti yaḥ / sa sannyāsī ca yogī ca (partial quote)",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 6.1",
+      "appears_in_paragraph_id": "LECTURE_770109_RC3_BOMBAY_S01_T005",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_T005"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_AnashritaKarma",
+        "Concept_TrueSannyasa"
+      ],
+      "normalized_reference_candidate": "BG_6_1",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "anāśritaḥ karma-phalaṁ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gita As It Is",
+      "canonical_passage_candidate_id": "BG_6_1",
+      "linked_prabhupada_translation_node_candidate_id": "BG_6_1_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_6_1_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 5",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Only the first line of BG 6.1 recited; identified by marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_770109_RC3_BOMBAY_S01_AN_001",
+      "applies_to_verse_ids": [
+        "SB_2_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "scriptural_analogy",
+      "title_or_label": "Body, wife and children as protective 'soldiers' (ātma-sainya)",
+      "source_domain": "army/soldiers giving military protection",
+      "target_domain": "body, wife and children relied upon for security",
+      "analogy_summary": "The materialist treats his strong body, faithful wife and obedient children as an army of soldiers that will protect him, though these 'soldiers' will be slaughtered in the struggle for existence.",
+      "illustrates_claim_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_FalseSenseOfSecurity",
+        "Concept_BodilyConceptionOfLife"
+      ],
+      "source_text_reference": "S01 turn 3",
+      "limitations": "The comparison concerns false material protection; it does not imply family relations are literally soldiers or inherently hostile.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy drawn from SB 2.1.4 'ātma-sainya' and Prabhupāda's explanation.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [],
+  "process_chains": [],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_770109_RC3_BOMBAY_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Regard difficulties faced by the movement as the Vṛndāvana principle in action—remain happy and undisturbed because Kṛṣṇa is still the center.",
+      "basis_claim_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_CL_008",
+        "LECTURE_770109_RC3_BOMBAY_S01_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_KrsnaAsCenter"
+      ],
+      "source_text_reference": "S01 turn 13",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied pastoral application of 'center is Kṛṣṇa' to the movement's difficulties.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_770109_RC3_BOMBAY_S01_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "lila_reference",
+      "title_or_short_label": "Kāliya-damana — Kṛṣṇa enters the Yamunā to fight Kāliya",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Kṛṣṇa goes into the Yamunā to fight the serpent Kāliya; though this is calamitous news for Mother Yaśodā, Nanda and the residents, Kṛṣṇa remains the center even in this danger.",
+      "characters_or_persons": [
+        "Kṛṣṇa",
+        "Kāliya",
+        "Mother Yaśodā",
+        "Nanda"
+      ],
+      "places": [
+        "Yamunā",
+        "Vṛndāvana"
+      ],
+      "time_context": null,
+      "source_text_reference": "S01 turn 11",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_KrsnaAsCenter",
+        "Concept_Vrndavana"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_IC_007"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "senior_review_required": true,
+      "confidence_reason": "Kāliya-damana referenced by Prabhupāda as example; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Brief allusion within a conversation; not a full narration.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "LECTURE_770109_RC3_BOMBAY_S01_ST_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "lila_reference",
+      "title_or_short_label": "Brahmā steals Kṛṣṇa's cowherd friends and calves",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Brahmā steals Kṛṣṇa's cowherd boy friends and the calves while they are eating; even in this episode the center is Kṛṣṇa.",
+      "characters_or_persons": [
+        "Brahmā",
+        "Kṛṣṇa",
+        "cowherd boys"
+      ],
+      "places": [
+        "Vṛndāvana"
+      ],
+      "time_context": null,
+      "source_text_reference": "S01 turn 11",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_KrsnaAsCenter",
+        "Concept_Vrndavana"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_IC_007"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "senior_review_required": true,
+      "confidence_reason": "Brahma-vimohana-līlā alluded to as example; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Brief allusion within a conversation.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "LECTURE_770109_RC3_BOMBAY_S01_ST_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770109_RC3_BOMBAY_S01"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "lila_reference",
+      "title_or_short_label": "Vṛndāvana residents all dedicated to Kṛṣṇa",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "In Vṛndāvana the gopīs, cowherd boys, cowherdsmen, elders such as Nanda Mahārāja and Yaśodārāṇī, and even the cows, calves, trees, flowers and the Yamunā are all dedicated to Kṛṣṇa, as described throughout the Kṛṣṇa book.",
+      "characters_or_persons": [
+        "gopīs",
+        "cowherd boys",
+        "Nanda Mahārāja",
+        "Yaśodārāṇī",
+        "Kṛṣṇa"
+      ],
+      "places": [
+        "Vṛndāvana",
+        "Yamunā"
+      ],
+      "time_context": null,
+      "source_text_reference": "S01 turn 9",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_Vrndavana",
+        "Concept_KrsnaAsCenter"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_770109_RC3_BOMBAY_S01_IC_006"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Theology / Bhagavat-tattva",
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "senior_review_required": true,
+      "confidence_reason": "Descriptive Vṛndāvana reference; rasa / Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "General description, not a single narrated incident.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Bhakti Science",
+    "Theology / Bhagavat-tattva",
+    "Ontology",
+    "Psychology",
+    "Epistemology",
+    "Soteriology",
+    "Dharma and Duty",
+    "Sociology",
+    "History / Sacred History",
+    "Spiritual Psychology of Love",
+    "Aesthetics and Divine Art",
+    "Preaching and Mission Layer",
+    "Scriptural Citation Layer",
+    "Consciousness Studies"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_770109_RC3_BOMBAY_S01_SF_001",
+      "topic": "Kṛṣṇa-tattva / Vṛndāvana līlā / rasa (gopīs)",
+      "related_node_ids": [
+        "Concept_Vrndavana",
+        "Concept_KrsnaAsCenter",
+        "Concept_Gopis",
+        "LECTURE_770109_RC3_BOMBAY_S01_CL_006",
+        "LECTURE_770109_RC3_BOMBAY_S01_CL_007",
+        "LECTURE_770109_RC3_BOMBAY_S01_ST_001",
+        "LECTURE_770109_RC3_BOMBAY_S01_ST_003"
+      ],
+      "reason": "Content touches Vṛndāvana līlā, Kṛṣṇa-tattva and the gopīs (rasa), which require senior review.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "untranscribed_language",
+      "layer_or_field": "speaker_turns",
+      "description": "Several Hindi passages ([Hindi], [Hindi with guests]) and one audience turn ('Indian man') are not transcribed, so some of Prabhupāda's framing around SB 1.2.7 and SB 2.1.4 is unavailable.",
+      "impact": "medium",
+      "action_required": "Obtain full Hindi transcription for complete extraction."
+    },
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "No ordered/causal multi-step sequence is laid out in this segment; teaching is thematic.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "refuted_views",
+      "layer_or_field": "refuted_views",
+      "description": "No distinct view is refuted within this target segment (deprogrammer/Radhakrishnan refutations occur in later segments, outside the markers).",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "question_answer",
+      "layer_or_field": "question_nodes/answer_nodes",
+      "description": "No formal audience question is posed in this segment; Hari-śauri's turns are confirmatory interjections, not questions.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "Timestamps are null in the input manifest; char offsets also not provided.",
+      "impact": "low",
+      "action_required": "Align timestamps/offsets later; stable segment-prefixed IDs preserved so no re-extraction needed."
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "Input speaker_turns labelled Prabhupāda turns as P0B, but the RC (room conversation) authority_profile inherits P0C (can_define_siddhanta false). All Prabhupāda nodes were emitted as P0C per the mandatory authority-inheritance rule for RC*/MW/IV units; a human may review whether any item deserves a higher tier.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment discusses Vṛndāvana līlā, Kṛṣṇa-tattva, and the gopīs (rasa). Relevant chunks, claims, concepts, stories and relationships carry senior_review_required: true.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "Untranscribed Hindi passages ([Hindi]) in Prabhupāda's turns limit full capture of his framing of SB 1.2.7 and SB 2.1.4; recorded in source_gap_report.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "The Vṛndāvana teaching and the 'bad propaganda / difficulty' theme continue into segments S02 and S03; cross_segment_link_candidates emitted rather than finished edges.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "INFERRED_INSTRUCTION",
+      "detail": "INS_001 (regard difficulties via the 'center is Kṛṣṇa' principle) is a pastoral application inferred from turn 13, not an explicit imperative.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 12,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 11,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "NOT_AVAILABLE",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "WARNING",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Untranscribed Hindi reduces full capture of Prabhupāda's framing of the two SB verses."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_770109_RC3_BOMBAY_S01_XL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_770109_RC3_BOMBAY_S01_CL_008",
+      "to_segment_id": "770109_RC3_BOMBAY_S02",
+      "to_reference_hint": "Hari-śauri: 'The difficulty actually is increasing our thinking of Kṛṣṇa.' — continues the 'center is Kṛṣṇa despite difficulty' theme.",
+      "evidence_span_or_pointer": "S01 turn 11: 'We are having just like Kṛṣṇa's a bad propaganda, opposition.' / turn 13: 'Although we are put into some difficulty, but center is Kṛṣṇa.'",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The difficulty/opposition theme is explicitly picked up at the start of S02.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_770109_RC3_BOMBAY_S01_XL_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_770109_RC3_BOMBAY_S01_CL_006",
+      "to_segment_id": "770109_RC3_BOMBAY_S03",
+      "to_reference_hint": "S03: 'In Vṛndāvana life there is everything... The aim is Kṛṣṇa' — the same Vṛndāvana/center-is-Kṛṣṇa teaching is resumed.",
+      "evidence_span_or_pointer": "S01 turns 9,11 defining Vṛndāvana life as centered on Kṛṣṇa.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "S03 explicitly restates and expands the Vṛndāvana teaching from this segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "Nothing beyond the registered schema/domains was needed; all content mapped to existing node, relationship, chunk and domain types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_770109_RC3_BOMBAY_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Canonical concept/person/place IDs (Concept_*, Person_*, Place_*) intentionally use global-registry style per P0.5; all segment-local nodes use the LECTURE_770109_RC3_BOMBAY_S01_ prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": null,
+    "notes": "No risky-registry phrase present. Vṛndāvana līlā / Kṛṣṇa-tattva / rasa (gopīs) content is confidential-sensitive and flagged for senior review, but statements are orthodox."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Obtain the untranscribed Hindi portions to complete Prabhupāda's framing of SB 1.2.7 and SB 2.1.4.",
+      "Senior devotee review required for Vṛndāvana/Kṛṣṇa-tattva/rasa content."
+    ],
+    "minor_improvements": [
+      "Align timestamps/char offsets when available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

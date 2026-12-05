@@ -1,0 +1,4016 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "770417_RC1_BOMBAY_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 96,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "770417_RC1_BOMBAY_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "770417_RC1_BOMBAY.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_770417_RC1_BOMBAY_S01",
+    "lecture_id": "770417_RC1_BOMBAY",
+    "title": "Room Conversation Meeting with Dr. Sharma (from Russia)",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "770417_RC1_BOMBAY_S01",
+    "segment_index": 1,
+    "total_segments": 10,
+    "previous_segment_id": null,
+    "next_segment_id": "770417_RC1_BOMBAY_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 770417_RC1_BOMBAY_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 770417_RC1_BOMBAY_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": "Room conversation with Dr. Sharma (returned from Russia)",
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "guests"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "Primarily English; Sanskrit verse (SB 10.84.13) and short Sanskrit phrases from BG 2.13 and BG 2.20 quoted within the English conversation.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (conversation); audience members Dr. Sharma, Indian man (1), Indian man (2)",
+    "section_type": "qa_segment",
+    "date": "1977-04-17",
+    "place": "Bombay",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES / Conversations",
+    "source_path_or_reference": "770417_RC1_BOMBAY / segment S01",
+    "canonical_source_reference": "Room Conversation, Bombay, April 17, 1977, segment 1",
+    "raw_text_ref": "770417_RC1_BOMBAY_S01",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": "KCKE pipeline",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "770417_RC1_BOMBAY",
+    "lecture_title": "Room Conversation Meeting with Dr. Sharma (from Russia)",
+    "date_iso": "1977-04-17",
+    "location": "Bombay",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "770417_RC1_BOMBAY_S01",
+    "segment_index": 1,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": null,
+    "verse_refs": [
+      "SB_10_84_13"
+    ],
+    "segment_discussed_refs": [
+      "SB_10_84_13",
+      "BG_2_13",
+      "BG_2_20"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [
+      "SB_10_84_13",
+      "BG_2_13",
+      "BG_2_20"
+    ],
+    "basis_ref_confidence_score_percent": 85,
+    "speaker_turns": [
+      {
+        "turn_id": "770417_RC1_BOMBAY_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "You have seen this book, Hindi?",
+        "source_text_reference": "S01 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770417_RC1_BOMBAY_S01_T002",
+        "speaker": "Dr. Sharma",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Ah, yes.",
+        "source_text_reference": "S01 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770417_RC1_BOMBAY_S01_T003",
+        "speaker": "Indian man (1)",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Dr. Sharma stayed here in our building only.",
+        "source_text_reference": "S01 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770417_RC1_BOMBAY_S01_T004",
+        "speaker": "Indian man (2)",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Just opposite my room is my uncle's son-in-law. Son-in-law.",
+        "source_text_reference": "S01 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770417_RC1_BOMBAY_S01_T005",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Oh.",
+        "source_text_reference": "S01 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770417_RC1_BOMBAY_S01_T006",
+        "speaker": "Indian man (2)",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "He and his wife, both are doctors... He has a desire to come back.",
+        "source_text_reference": "S01 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770417_RC1_BOMBAY_S01_T007",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "How long you were in Russia?",
+        "source_text_reference": "S01 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770417_RC1_BOMBAY_S01_T008",
+        "speaker": "Dr. Sharma",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "answer",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "I was there for six years. Over six years.",
+        "source_text_reference": "S01 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770417_RC1_BOMBAY_S01_T009",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Oh.",
+        "source_text_reference": "S01 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770417_RC1_BOMBAY_S01_T010",
+        "speaker": "Indian man (1)",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "He speaks very fluent Russian also.",
+        "source_text_reference": "S01 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770417_RC1_BOMBAY_S01_T011",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Ah, must speak. I have been also in Moscow... I was putting on the National Hotel.",
+        "source_text_reference": "S01 turn 11",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770417_RC1_BOMBAY_S01_T012",
+        "speaker": "Dr. Sharma",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "National Hotel. That is quite opposite. My brother requested me to see you personally, Mr. K. Gopalan from Hyderabad...",
+        "source_text_reference": "S01 turn 12",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770417_RC1_BOMBAY_S01_T013",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Oh. He is in Moscow?",
+        "source_text_reference": "S01 turn 13",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770417_RC1_BOMBAY_S01_T014",
+        "speaker": "Dr. Sharma",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "answer",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, no. He was in Hyderabad, Joint Commissioner for Religious Improvements... Today I am lucky.",
+        "source_text_reference": "S01 turn 14",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770417_RC1_BOMBAY_S01_T015",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Hare Kṛṣṇa. So I am also... our humble attempt is to distribute the sublime knowledge of India... [SB 10.84.13 quoted] ... 'You are not this body.' [BG 2.13] ... na hanyate hanyamāne śarīre [BG 2.20] ... This is animal civilization... So this is the problem.",
+        "source_text_reference": "S01 turn 15",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "770417_RC1_BOMBAY_S01",
+    "paragraphs": [
+      {
+        "paragraph_id": "770417_RC1_BOMBAY_S01_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "Opening social/logistical exchange (turns 1-14): introductions, Dr. Sharma's six years in Russia, Prabhupāda's Moscow visit, K. Gopalan reference.",
+        "source_text_reference": "S01 turns 1-14",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "770417_RC1_BOMBAY_S01_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "Prabhupāda's teaching turn (turn 15): mission to distribute India's knowledge; SB 10.84.13 and go-khara; BG 2.13 'you are not this body'; BG 2.20 eternality; animal civilization and neglect of next body.",
+        "source_text_reference": "S01 turn 15",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "770417_RC1_BOMBAY_S01_SEG",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation Bombay 1977-04-17 Segment 1",
+      "work_id": "770417_RC1_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_10_84_13",
+        "BG_2_13",
+        "BG_2_20"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "parent_node_id": "770417_RC1_BOMBAY",
+      "source_text_reference": "S01",
+      "canonical_source_reference": "Room Conversation, Bombay, April 17, 1977, segment 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity directly given in input manifest.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "770417_RC1_BOMBAY_S01_T015",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn (S01 T015)",
+      "work_id": "770417_RC1_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 15,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_10_84_13",
+        "BG_2_13",
+        "BG_2_20"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "parent_node_id": "770417_RC1_BOMBAY_S01_SEG",
+      "source_text_reference": "S01 turn 15",
+      "canonical_source_reference": "Room Conversation, Bombay, 1977-04-17, segment 1, turn 15",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda speaker marker; principal teaching turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "770417_RC1_BOMBAY_S01_T011",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda Moscow anecdote turn (S01 T011)",
+      "work_id": "770417_RC1_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 11,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "parent_node_id": "770417_RC1_BOMBAY_S01_SEG",
+      "source_text_reference": "S01 turn 11",
+      "canonical_source_reference": "Room Conversation, Bombay, 1977-04-17, segment 1, turn 11",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda speaker marker; personal recollection turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "770417_RC1_BOMBAY_S01_IC_000",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": true,
+      "no_claim_extracted_reason": "Opening turns are introductions and logistical small talk (book, residence, years in Russia, Moscow hotel, brother's request) yielding no doctrinal claim.",
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "S01 turns 1-14",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "parent_ref": "770417_RC1_BOMBAY_S01_P001",
+      "parent_paragraph_id": "770417_RC1_BOMBAY_S01_P001",
+      "chunk_sequence_number": 0,
+      "chunk_type": "OTHER",
+      "chunk_text_or_pointer": "Introductions and small talk between Prabhupāda and the guests about Dr. Sharma, his residence, six years in Russia, and Prabhupāda's own Moscow visit.",
+      "source_text_reference": "S01 turns 1-14",
+      "summary": "Social/logistical opening of the conversation.",
+      "answers_questions": [],
+      "domain_tags": [],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "770417_RC1_BOMBAY_S01_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly social content; correctly marked no-claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "770417_RC1_BOMBAY_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "our humble attempt is to distribute the sublime knowledge of India. This is Caitanya Mahāprabhu's mission.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "parent_ref": "770417_RC1_BOMBAY_S01_T015",
+      "parent_paragraph_id": "770417_RC1_BOMBAY_S01_P002",
+      "chunk_sequence_number": 1,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "Our humble attempt is to distribute the sublime knowledge of India; this is Caitanya Mahāprabhu's mission.",
+      "source_text_reference": "S01 turn 15",
+      "summary": "The Kṛṣṇa consciousness movement's mission is to distribute India's sublime knowledge, continuing Caitanya Mahāprabhu's mission.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Epistemology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "770417_RC1_BOMBAY_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "770417_RC1_BOMBAY_S01_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "770417_RC1_BOMBAY_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Actually, outside India, there is no knowledge. Plainly speaking, their knowledge is as good as animals'.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_10_84_13"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "parent_ref": "770417_RC1_BOMBAY_S01_T015",
+      "parent_paragraph_id": "770417_RC1_BOMBAY_S01_P002",
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Outside India there is no real (spiritual) knowledge; such knowledge is as good as animals', because it remains in the bodily concept of life.",
+      "source_text_reference": "S01 turn 15",
+      "summary": "Knowledge limited to the bodily concept is, per śāstra, animal-level knowledge.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Epistemology",
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "770417_RC1_BOMBAY_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "770417_RC1_BOMBAY_S01_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated but rhetorical/preaching framing; context-sensitive generalization.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "770417_RC1_BOMBAY_S01_IC_003",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "sa",
+      "original_text_or_pointer": "yasyātma-buddhiḥ kuṇape tri-dhātuke ... sa eva go-kharaḥ (SB 10.84.13)",
+      "english_rendering_for_retrieval": "One who identifies the body made of three elements as the self ... is like a cow or an ass.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_10_84_13"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "parent_ref": "770417_RC1_BOMBAY_S01_T015",
+      "parent_paragraph_id": "770417_RC1_BOMBAY_S01_P002",
+      "chunk_sequence_number": 3,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "SB 10.84.13 quoted; go = cow, khara = ass; one who thinks 'I am this body' (bag of kapha-pitta-vāyu) is a go-khara.",
+      "source_text_reference": "S01 turn 15",
+      "summary": "Prabhupāda cites SB 10.84.13: identifying the body as the self makes one an animal (go-khara).",
+      "answers_questions": [],
+      "domain_tags": [
+        "Ontology",
+        "Jīva-tattva",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "770417_RC1_BOMBAY_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "770417_RC1_BOMBAY_S01_REL_004",
+        "770417_RC1_BOMBAY_S01_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted verbatim and glossed directly.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "770417_RC1_BOMBAY_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "this bodily concept of life is going on all over the world = 'I am Russian,' 'I am German,' ... 'I am this,' 'I am that.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_10_84_13"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "parent_ref": "770417_RC1_BOMBAY_S01_T015",
+      "parent_paragraph_id": "770417_RC1_BOMBAY_S01_P002",
+      "chunk_sequence_number": 4,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "The whole world is absorbed in the bodily concept of life — 'I am Russian, German, Hindu, Muslim' — a mistaken self-identification.",
+      "source_text_reference": "S01 turn 15",
+      "summary": "Designating oneself by bodily/national/religious labels is the bodily concept of life, a refuted misidentification.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Ontology",
+        "Jīva-tattva",
+        "Psychology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "770417_RC1_BOMBAY_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "770417_RC1_BOMBAY_S01_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; identifies a refuted view.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "770417_RC1_BOMBAY_S01_IC_005",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Dehino 'smin yathā dehe kaumāraṁ yauvanaṁ jarā (Bg. 2.13); Within this body there is dehī, the owner of the body.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "parent_ref": "770417_RC1_BOMBAY_S01_T015",
+      "parent_paragraph_id": "770417_RC1_BOMBAY_S01_P002",
+      "chunk_sequence_number": 5,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "Kṛṣṇa's first instruction in Bhagavad-gītā is 'You are not this body.' Within the material body there is the dehī, the owner of the body.",
+      "source_text_reference": "S01 turn 15",
+      "summary": "BG 2.13: the dehī (soul) is the owner within the body, distinct from the body; this is Kṛṣṇa's first instruction.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Ontology",
+        "Jīva-tattva",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "770417_RC1_BOMBAY_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "770417_RC1_BOMBAY_S01_REL_007",
+        "770417_RC1_BOMBAY_S01_REL_008",
+        "770417_RC1_BOMBAY_S01_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "770417_RC1_BOMBAY_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted and explained directly.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "770417_RC1_BOMBAY_S01_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "you will find so many scholars, commentators on Bhagavad-gītā, but nobody understands this first line.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "parent_ref": "770417_RC1_BOMBAY_S01_T015",
+      "parent_paragraph_id": "770417_RC1_BOMBAY_S01_P002",
+      "chunk_sequence_number": 6,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Many scholars and commentators on Bhagavad-gītā do not understand even this first line (that one is not the body).",
+      "source_text_reference": "S01 turn 15",
+      "summary": "Most commentators fail to grasp the opening ontological truth of BG 2.13.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Epistemology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "770417_RC1_BOMBAY_S01_CL_006"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated preaching assertion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "770417_RC1_BOMBAY_S01_IC_007",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Tathā dehāntara-prāptir dhīras tatra na muhyati (Bg. 2.13); You are young man; I say that you will become old man.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "parent_ref": "770417_RC1_BOMBAY_S01_T015",
+      "parent_paragraph_id": "770417_RC1_BOMBAY_S01_P002",
+      "chunk_sequence_number": 7,
+      "chunk_type": "CAUSAL_CLAIM",
+      "chunk_text_or_pointer": "Change of body (dehāntara-prāpti) is inevitable whether one accepts it or not; just as a young man must become old, so the soul must change bodies; the dhīra is not bewildered by it.",
+      "source_text_reference": "S01 turn 15",
+      "summary": "Transmigration/bodily change is inevitable; the sober (dhīra) is not bewildered, illustrated by youth becoming old age.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology",
+        "Jīva-tattva"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "770417_RC1_BOMBAY_S01_CL_007"
+      ],
+      "relationship_ids": [
+        "770417_RC1_BOMBAY_S01_REL_010",
+        "770417_RC1_BOMBAY_S01_REL_013"
+      ],
+      "process_chain_ids": [
+        "770417_RC1_BOMBAY_S01_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse phrase quoted and explained with analogy.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "770417_RC1_BOMBAY_S01_IC_008",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "if I am eternal, na hanyate hanyamāne śarīre (Bg. 2.20)",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_2_20"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "parent_ref": "770417_RC1_BOMBAY_S01_T015",
+      "parent_paragraph_id": "770417_RC1_BOMBAY_S01_P002",
+      "chunk_sequence_number": 8,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "The soul is eternal and is not slain when the body is slain (BG 2.20).",
+      "source_text_reference": "S01 turn 15",
+      "summary": "BG 2.20: the soul is eternal, not destroyed with the body.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Ontology",
+        "Jīva-tattva",
+        "Eschatology"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "770417_RC1_BOMBAY_S01_CL_008"
+      ],
+      "relationship_ids": [
+        "770417_RC1_BOMBAY_S01_REL_011",
+        "770417_RC1_BOMBAY_S01_REL_012"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse phrase quoted directly.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "770417_RC1_BOMBAY_S01_IC_009",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "what is my next body, it should not be my concern. But nobody cares for it... 'Let me enjoy this body.' This is animal civilization.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_2_20"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "parent_ref": "770417_RC1_BOMBAY_S01_T015",
+      "parent_paragraph_id": "770417_RC1_BOMBAY_S01_P002",
+      "chunk_sequence_number": 9,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "Because the soul is eternal, the nature of one's next body should be a central concern; neglecting it and resolving only to enjoy the present body is animal civilization.",
+      "source_text_reference": "S01 turn 15",
+      "summary": "Indifference to one's next body, with only present bodily enjoyment, is condemned as animal civilization.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Eschatology",
+        "Ethics and Character",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "770417_RC1_BOMBAY_S01_CL_009"
+      ],
+      "relationship_ids": [
+        "770417_RC1_BOMBAY_S01_REL_014"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "770417_RC1_BOMBAY_S01_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "770417_RC1_BOMBAY_S01_IC_010",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "The dog, at night barking, jumping, he is not able to understand what is next life, what is rebirth... But a human being can understand... if he is put into the darkness, then what is the difference between animal and human being?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "parent_ref": "770417_RC1_BOMBAY_S01_T015",
+      "parent_paragraph_id": "770417_RC1_BOMBAY_S01_P002",
+      "chunk_sequence_number": 10,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "A dog cannot understand next life or rebirth, but a human being can; a human kept in that darkness is no different from an animal.",
+      "source_text_reference": "S01 turn 15",
+      "summary": "The special capacity of human life is to understand rebirth; without it the human is like an animal.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Consciousness Studies",
+        "Eschatology"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "770417_RC1_BOMBAY_S01_CL_010"
+      ],
+      "relationship_ids": [
+        "770417_RC1_BOMBAY_S01_REL_015",
+        "770417_RC1_BOMBAY_S01_REL_016"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "770417_RC1_BOMBAY_S01_ST_go_khara",
+      "applies_to_verse_ids": [
+        "SB_10_84_13"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "go-khara",
+      "legacy_transliteration": "go-khara",
+      "base_form": "go-khara",
+      "english_gloss": "cow and ass; an animal (go = cow, khara = ass)",
+      "grammar_note": "Prabhupāda glosses: go = cow, khara = ass.",
+      "source_text_reference": "S01 turn 15",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "go",
+        "khara"
+      ],
+      "related_concepts": [
+        "Concept_GoKhara",
+        "Concept_BodilyConceptOfLife"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term quoted and glossed explicitly in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "770417_RC1_BOMBAY_S01_ST_dehi",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "dehī",
+      "legacy_transliteration": "dehi",
+      "base_form": "dehin",
+      "english_gloss": "the owner of the body; the embodied soul",
+      "grammar_note": "Glossed by Prabhupāda as 'the owner of the body' within the material body.",
+      "source_text_reference": "S01 turn 15",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_IndividualSoul",
+        "Concept_MaterialBody"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term quoted and glossed explicitly.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "770417_RC1_BOMBAY_S01_ST_dehantara_praptih",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "dehāntara-prāptiḥ",
+      "legacy_transliteration": "dehantara-praptih",
+      "base_form": "dehāntara-prāpti",
+      "english_gloss": "attainment/transference of another body",
+      "grammar_note": "Used by Prabhupāda to mean the inevitable change of body.",
+      "source_text_reference": "S01 turn 15",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "dehāntara",
+        "prāptiḥ"
+      ],
+      "related_concepts": [
+        "Concept_Transmigration"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Compound quoted and explained.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "770417_RC1_BOMBAY_S01_ST_dhira",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "dhīra",
+      "legacy_transliteration": "dhira",
+      "base_form": "dhīra",
+      "english_gloss": "the sober one who is not bewildered (by bodily change)",
+      "grammar_note": "From 'dhīras tatra na muhyati'.",
+      "source_text_reference": "S01 turn 15",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Dhira",
+        "Concept_Transmigration"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Term quoted within verse phrase.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_DistributeVedicKnowledge",
+      "label": "Distribution of India's sublime (Vedic) knowledge",
+      "type": "practice",
+      "aliases": [
+        "Kṛṣṇa consciousness movement mission",
+        "Caitanya Mahāprabhu's mission"
+      ],
+      "sanskrit_labels": [],
+      "description": "The mission of distributing the sublime spiritual knowledge of India to the world, identified as Caitanya Mahāprabhu's mission.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "770417_RC1_BOMBAY_S01_CL_001"
+      ],
+      "source_occurrence_refs": [
+        "770417_RC1_BOMBAY_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "770417_RC1_BOMBAY_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaConsciousnessMovement",
+        "Concept_PreachingMission"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly described in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BodilyConceptOfLife",
+      "label": "Bodily concept of life",
+      "type": "refuted_view",
+      "aliases": [
+        "identifying self with body",
+        "I am this body"
+      ],
+      "sanskrit_labels": [
+        "dehātma-buddhi"
+      ],
+      "description": "The mistaken identification of the self with the material body, expressed as national/religious bodily designations.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "770417_RC1_BOMBAY_S01_CL_004"
+      ],
+      "source_occurrence_refs": [
+        "770417_RC1_BOMBAY_S01_IC_003",
+        "770417_RC1_BOMBAY_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "770417_RC1_BOMBAY_S01_ST_go_khara"
+      ],
+      "defined_by_claim_ids": [
+        "770417_RC1_BOMBAY_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Jīva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BodilyIdentification",
+        "Concept_FalseEgo"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Central refuted view in the segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_GoKhara",
+      "label": "Go-khara (cow and ass; animal)",
+      "type": "domain_concept",
+      "aliases": [
+        "animal-level person"
+      ],
+      "sanskrit_labels": [
+        "go-khara"
+      ],
+      "description": "A person who identifies the body as the self is compared in SB 10.84.13 to a cow (go) and an ass (khara).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "770417_RC1_BOMBAY_S01_CL_003"
+      ],
+      "source_occurrence_refs": [
+        "770417_RC1_BOMBAY_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "770417_RC1_BOMBAY_S01_ST_go_khara"
+      ],
+      "defined_by_claim_ids": [
+        "770417_RC1_BOMBAY_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Scriptural Citation Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AnimalConsciousness"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Defined by quoted verse and gloss.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_IndividualSoul",
+      "label": "Individual soul (dehī / ātmā)",
+      "type": "theological_entity",
+      "aliases": [
+        "dehī",
+        "jīva",
+        "owner of the body"
+      ],
+      "sanskrit_labels": [
+        "dehī",
+        "ātman",
+        "jīva"
+      ],
+      "description": "The embodied individual soul, the owner within the material body, distinct from the body.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "770417_RC1_BOMBAY_S01_CL_005"
+      ],
+      "source_occurrence_refs": [
+        "770417_RC1_BOMBAY_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "770417_RC1_BOMBAY_S01_ST_dehi"
+      ],
+      "defined_by_claim_ids": [
+        "770417_RC1_BOMBAY_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "770417_RC1_BOMBAY_S01_PC_001"
+      ],
+      "related_instruction_ids": [
+        "770417_RC1_BOMBAY_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Jiva",
+        "Concept_Atma"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Core concept defined via BG 2.13.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialBody",
+      "label": "Material body (deha)",
+      "type": "ontological_entity",
+      "aliases": [
+        "body",
+        "bag of kapha-pitta-vāyu"
+      ],
+      "sanskrit_labels": [
+        "deha",
+        "śarīra"
+      ],
+      "description": "The temporary material body made of elements, owned and inhabited by the soul.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "770417_RC1_BOMBAY_S01_CL_005"
+      ],
+      "source_occurrence_refs": [
+        "770417_RC1_BOMBAY_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "770417_RC1_BOMBAY_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "770417_RC1_BOMBAY_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_PhysicalBody",
+        "Concept_Deha"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly discussed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Transmigration",
+      "label": "Transmigration / change of body (dehāntara-prāpti)",
+      "type": "process",
+      "aliases": [
+        "change of body",
+        "rebirth"
+      ],
+      "sanskrit_labels": [
+        "dehāntara-prāpti"
+      ],
+      "description": "The inevitable passage of the soul from one body to another through life stages and death.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "770417_RC1_BOMBAY_S01_CL_007"
+      ],
+      "source_occurrence_refs": [
+        "770417_RC1_BOMBAY_S01_IC_007"
+      ],
+      "related_sanskrit_terms": [
+        "770417_RC1_BOMBAY_S01_ST_dehantara_praptih"
+      ],
+      "defined_by_claim_ids": [
+        "770417_RC1_BOMBAY_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "770417_RC1_BOMBAY_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Eschatology",
+        "Ontology",
+        "Jīva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Reincarnation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central process taught via BG 2.13.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_EternalityOfSoul",
+      "label": "Eternality of the soul",
+      "type": "theological_entity",
+      "aliases": [
+        "na hanyate",
+        "soul is not slain"
+      ],
+      "sanskrit_labels": [
+        "nitya",
+        "na hanyate hanyamāne śarīre"
+      ],
+      "description": "The soul is eternal and is not destroyed when the body is destroyed (BG 2.20).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "770417_RC1_BOMBAY_S01_CL_008"
+      ],
+      "source_occurrence_refs": [
+        "770417_RC1_BOMBAY_S01_IC_008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "770417_RC1_BOMBAY_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Jīva-tattva",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SoulEternal"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Defined via BG 2.20.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Dhira",
+      "label": "Dhīra (the sober, undisturbed person)",
+      "type": "state",
+      "aliases": [
+        "sober one"
+      ],
+      "sanskrit_labels": [
+        "dhīra"
+      ],
+      "description": "One who, understanding the soul and bodily change, is not bewildered by transmigration.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "770417_RC1_BOMBAY_S01_CL_007"
+      ],
+      "source_occurrence_refs": [
+        "770417_RC1_BOMBAY_S01_IC_007"
+      ],
+      "related_sanskrit_terms": [
+        "770417_RC1_BOMBAY_S01_ST_dhira"
+      ],
+      "defined_by_claim_ids": [
+        "770417_RC1_BOMBAY_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "From quoted verse phrase.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AnimalCivilization",
+      "label": "Animal civilization",
+      "type": "modern_concept",
+      "aliases": [
+        "animal-level society"
+      ],
+      "sanskrit_labels": [],
+      "description": "A human society that, like animals, neglects knowledge of the soul, rebirth, and the next body, seeking only present bodily enjoyment.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "770417_RC1_BOMBAY_S01_CL_009"
+      ],
+      "source_occurrence_refs": [
+        "770417_RC1_BOMBAY_S01_IC_009",
+        "770417_RC1_BOMBAY_S01_IC_010"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "770417_RC1_BOMBAY_S01_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "770417_RC1_BOMBAY_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Modern Commentary Layer",
+        "Anthropology of Life Forms"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Term used and explained.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HumanLifeDistinction",
+      "label": "Distinction of human life (capacity to understand rebirth)",
+      "type": "domain_concept",
+      "aliases": [
+        "special capacity of human birth"
+      ],
+      "sanskrit_labels": [],
+      "description": "Human life is distinguished from animal life by the capacity to understand next life, rebirth, and the soul.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "770417_RC1_BOMBAY_S01_CL_010"
+      ],
+      "source_occurrence_refs": [
+        "770417_RC1_BOMBAY_S01_IC_010"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "770417_RC1_BOMBAY_S01_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HumanBirthPurpose"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Directly contrasted in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa (Supreme Personality of Godhead)",
+      "type": "person",
+      "aliases": [
+        "Kṛṣṇa",
+        "Bhagavān"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa"
+      ],
+      "description": "The Supreme Lord, speaker of Bhagavad-gītā, whose first instruction is that one is not the body.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "770417_RC1_BOMBAY_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_Krishna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named as speaker of BG.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_CaitanyaMahaprabhu",
+      "label": "Caitanya Mahāprabhu",
+      "type": "person",
+      "aliases": [
+        "Śrī Caitanya"
+      ],
+      "sanskrit_labels": [
+        "Caitanya Mahāprabhu"
+      ],
+      "description": "The founder of the saṅkīrtana mission to distribute India's spiritual knowledge, referenced as the origin of the movement's mission.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "770417_RC1_BOMBAY_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_CaitanyaMahaprabhu"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Named in segment as owner of the mission.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Place_Moscow",
+      "label": "Moscow (Russia)",
+      "type": "place",
+      "aliases": [
+        "Moscow"
+      ],
+      "sanskrit_labels": [],
+      "description": "The Russian city Prabhupāda recalls visiting (Red Square, Lenin's tomb, National Hotel).",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "770417_RC1_BOMBAY_S01_T011"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Place_Moscow_Russia"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Named in anecdote.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "770417_RC1_BOMBAY_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "our humble attempt is to distribute the sublime knowledge of India. This is Caitanya Mahāprabhu's mission.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "claim_text": "The Kṛṣṇa consciousness movement's humble attempt is to distribute the sublime knowledge of India, which is Caitanya Mahāprabhu's mission.",
+      "claim_type": "practical",
+      "source_text_reference": "S01 turn 15",
+      "basis_chunk_ids": [
+        "770417_RC1_BOMBAY_S01_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "770417_RC1_BOMBAY_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "outside India, there is no knowledge... their knowledge is as good as animals'.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_10_84_13"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "claim_text": "Knowledge confined to the bodily concept of life is, according to śāstra, animal-level knowledge; such real spiritual knowledge is largely absent outside India.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 15",
+      "basis_chunk_ids": [
+        "770417_RC1_BOMBAY_S01_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated but a rhetorical preaching generalization needing context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "770417_RC1_BOMBAY_S01_CL_003",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "if one thinks that 'I am this body,' then he is a go-khara.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_10_84_13"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "claim_text": "One who thinks the body (made of kapha, pitta, vāyu) is the self is, per SB 10.84.13, a go-khara — a cow and an ass.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 15",
+      "basis_chunk_ids": [
+        "770417_RC1_BOMBAY_S01_IC_003"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly supported by quoted verse and gloss.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "770417_RC1_BOMBAY_S01_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "this bodily concept of life is going on all over the world = 'I am Russian,' ... 'I am this,' 'I am that.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_10_84_13"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "claim_text": "Worldwide, people identify themselves by bodily designations (Russian, German, Hindu, Muslim), which is the mistaken bodily concept of life.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 15",
+      "basis_chunk_ids": [
+        "770417_RC1_BOMBAY_S01_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "770417_RC1_BOMBAY_S01_CL_005",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Within this body, there is dehī, the owner of the body... Kṛṣṇa... first instruction is that 'You are not this body.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "claim_text": "Per BG 2.13, within the material body there is the dehī, the owner of the body, distinct from it; Kṛṣṇa's first instruction is that one is not the body.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 15",
+      "basis_chunk_ids": [
+        "770417_RC1_BOMBAY_S01_IC_005"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly supported by quoted BG 2.13.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "770417_RC1_BOMBAY_S01_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "so many scholars, commentators on Bhagavad-gītā, but nobody understands this first line.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "claim_text": "Many scholars and commentators on Bhagavad-gītā fail to understand its very first line about the soul being distinct from the body.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 15",
+      "basis_chunk_ids": [
+        "770417_RC1_BOMBAY_S01_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated preaching assertion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "770417_RC1_BOMBAY_S01_CL_007",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Kṛṣṇa says, tathā dehāntara-prāptiḥ, there will be change of the body. So you accept or not accept, it doesn't matter. It will take.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "claim_text": "Change of the body (dehāntara-prāpti) is inevitable whether or not one accepts it, just as a young man inevitably becomes old; the dhīra is not bewildered by it.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 15",
+      "basis_chunk_ids": [
+        "770417_RC1_BOMBAY_S01_IC_007"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Ontology",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Supported by quoted BG 2.13 and explanation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "770417_RC1_BOMBAY_S01_CL_008",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "if I am eternal, na hanyate hanyamāne śarīre",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_2_20"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "claim_text": "The soul is eternal and is not slain when the body is slain (BG 2.20).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 15",
+      "basis_chunk_ids": [
+        "770417_RC1_BOMBAY_S01_IC_008"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jīva-tattva",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Supported by quoted BG 2.20.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "770417_RC1_BOMBAY_S01_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "'Never mind what body I am going to get next... Let me enjoy this body.' This is animal civilization.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_2_20"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "claim_text": "Since the soul is eternal, one's next body should be a prime concern; neglecting it and resolving only to enjoy the present body is animal civilization.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 15",
+      "basis_chunk_ids": [
+        "770417_RC1_BOMBAY_S01_IC_009"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Ethics and Character",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "770417_RC1_BOMBAY_S01_CL_010",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The dog... is not able to understand what is next life, what is rebirth... But a human being can understand... what is the difference between animal and human being?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "claim_text": "Unlike an animal such as a dog, a human being has the capacity to understand next life and rebirth; a human kept ignorant of this is no different from an animal.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 15",
+      "basis_chunk_ids": [
+        "770417_RC1_BOMBAY_S01_IC_010"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated analogy-based claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "770417_RC1_BOMBAY_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "source_node_id": "770417_RC1_BOMBAY_S01_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "770417_RC1_BOMBAY_S01_T015",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770417_RC1_BOMBAY_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "source_node_id": "770417_RC1_BOMBAY_S01_T015",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "770417_RC1_BOMBAY_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda states the mission.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770417_RC1_BOMBAY_S01_REL_003",
+      "applies_to_verse_ids": [
+        "SB_10_84_13"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "source_node_id": "770417_RC1_BOMBAY_S01_T015",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "770417_RC1_BOMBAY_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770417_RC1_BOMBAY_S01_REL_004",
+      "applies_to_verse_ids": [
+        "SB_10_84_13"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "source_node_id": "770417_RC1_BOMBAY_S01_T015",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "770417_RC1_BOMBAY_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted verbatim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770417_RC1_BOMBAY_S01_REL_005",
+      "applies_to_verse_ids": [
+        "SB_10_84_13"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "source_node_id": "770417_RC1_BOMBAY_S01_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "770417_RC1_BOMBAY_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse directly supports the go-khara claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770417_RC1_BOMBAY_S01_REL_006",
+      "applies_to_verse_ids": [
+        "SB_10_84_13"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_BodilyConceptOfLife",
+      "source_node_type": "Concept",
+      "relationship_type": "RESULTS_IN",
+      "target_node_id": "Concept_GoKhara",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse states bodily identification makes one a go-khara.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770417_RC1_BOMBAY_S01_REL_007",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "source_node_id": "770417_RC1_BOMBAY_S01_T015",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "770417_RC1_BOMBAY_S01_CIT_002",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "BG 2.13 phrases quoted.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770417_RC1_BOMBAY_S01_REL_008",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "source_node_id": "770417_RC1_BOMBAY_S01_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "770417_RC1_BOMBAY_S01_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse supports soul-body distinction.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770417_RC1_BOMBAY_S01_REL_009",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_IndividualSoul",
+      "source_node_type": "Concept",
+      "relationship_type": "DISTINCT_FROM",
+      "target_node_id": "Concept_MaterialBody",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Soul is owner within body, distinct from it.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770417_RC1_BOMBAY_S01_REL_010",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "source_node_id": "770417_RC1_BOMBAY_S01_T015",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "770417_RC1_BOMBAY_S01_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda states inevitability of body change.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770417_RC1_BOMBAY_S01_REL_011",
+      "applies_to_verse_ids": [
+        "BG_2_20"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "source_node_id": "770417_RC1_BOMBAY_S01_T015",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "770417_RC1_BOMBAY_S01_CIT_003",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "BG 2.20 phrase quoted.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770417_RC1_BOMBAY_S01_REL_012",
+      "applies_to_verse_ids": [
+        "BG_2_20"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "source_node_id": "770417_RC1_BOMBAY_S01_CIT_003",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "770417_RC1_BOMBAY_S01_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse supports eternality of soul.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770417_RC1_BOMBAY_S01_REL_013",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_Dhira",
+      "source_node_type": "Concept",
+      "relationship_type": "NOT_BEWILDERED_BY",
+      "target_node_id": "Concept_Transmigration",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "From 'dhīras tatra na muhyati'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770417_RC1_BOMBAY_S01_REL_014",
+      "applies_to_verse_ids": [
+        "BG_2_20"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_EternalityOfSoul",
+      "source_node_type": "Concept",
+      "relationship_type": "ENABLES",
+      "target_node_id": "Concept_Transmigration",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "INFERRED_FROM_SOURCE",
+      "evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 74,
+      "confidence_band": "low",
+      "confidence_reason": "Inferred: because the soul is eternal, it transmigrates; direction reasonable but not verbatim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770417_RC1_BOMBAY_S01_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_HumanLifeDistinction",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_AnimalCivilization",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Human vs animal capacity contrasted in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770417_RC1_BOMBAY_S01_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "source_node_id": "770417_RC1_BOMBAY_S01_AN_002",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "770417_RC1_BOMBAY_S01_CL_010",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Dog analogy illustrates human/animal distinction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770417_RC1_BOMBAY_S01_REL_017",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "source_node_id": "770417_RC1_BOMBAY_S01_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "770417_RC1_BOMBAY_S01_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Youth-to-old-age analogy illustrates inevitability of bodily change.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770417_RC1_BOMBAY_S01_REL_018",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "source_node_id": "770417_RC1_BOMBAY_S01_CL_005",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "770417_RC1_BOMBAY_S01_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Soul-body distinction refutes bodily identification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770417_RC1_BOMBAY_S01_REL_019",
+      "applies_to_verse_ids": [
+        "BG_2_20"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "source_node_id": "770417_RC1_BOMBAY_S01_CL_009",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "770417_RC1_BOMBAY_S01_RV_002",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda condemns the neglect-next-body attitude.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770417_RC1_BOMBAY_S01_REL_020",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_Krishna",
+      "source_node_type": "Concept",
+      "relationship_type": "INSTRUCTS",
+      "target_node_id": "Concept_IndividualSoul",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṛṣṇa's first instruction concerns the soul's distinction from body.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Kṛṣṇa teaches that the dehī (soul) is not the body.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770417_RC1_BOMBAY_S01_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_CaitanyaMahaprabhu",
+      "source_node_type": "Concept",
+      "relationship_type": "ESTABLISHES",
+      "target_node_id": "Concept_DistributeVedicKnowledge",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "770417_RC1_BOMBAY_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda calls it Caitanya Mahāprabhu's mission.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770417_RC1_BOMBAY_S01_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "source_node_id": "770417_RC1_BOMBAY_S01_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_PLACE",
+      "target_node_id": "Place_Moscow",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 11",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Anecdote set in Moscow.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "770417_RC1_BOMBAY_S01_EV_001",
+      "applies_to_verse_ids": [
+        "SB_10_84_13"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 turn 15",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 10.84.13",
+      "raw_text_pointer": "yasyātma-buddhiḥ kuṇape tri-dhātuke ... sa eva go-kharaḥ",
+      "short_evidence_phrase": "sa eva go-kharaḥ",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted verbatim in the segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "770417_RC1_BOMBAY_S01_EV_002",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 turn 15",
+      "canonical_source_reference": "Bhagavad-gītā 2.13",
+      "raw_text_pointer": "Dehino 'smin yathā dehe kaumāraṁ yauvanaṁ jarā ... tathā dehāntara-prāptir dhīras tatra na muhyati",
+      "short_evidence_phrase": "dehāntara-prāptir dhīras tatra na muhyati",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verse phrases quoted in the segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "770417_RC1_BOMBAY_S01_EV_003",
+      "applies_to_verse_ids": [
+        "BG_2_20"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 turn 15",
+      "canonical_source_reference": "Bhagavad-gītā 2.20",
+      "raw_text_pointer": "na hanyate hanyamāne śarīre",
+      "short_evidence_phrase": "na hanyate hanyamāne śarīre",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verse phrase quoted in the segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "770417_RC1_BOMBAY_S01_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 15",
+      "canonical_source_reference": "Room Conversation, Bombay, 1977-04-17, segment 1, turn 15",
+      "raw_text_pointer": "our humble attempt is to distribute the sublime knowledge of India. This is Caitanya Mahāprabhu's mission.",
+      "short_evidence_phrase": "distribute the sublime knowledge of India",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda's direct statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "770417_RC1_BOMBAY_S01_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 15",
+      "canonical_source_reference": "Room Conversation, Bombay, 1977-04-17, segment 1, turn 15",
+      "raw_text_pointer": "'Let me enjoy this body.' This is animal civilization... a human being can understand... what is the difference between animal and human being?",
+      "short_evidence_phrase": "This is animal civilization",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda's direct statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "770417_RC1_BOMBAY_S01_CIT_001",
+      "applies_to_verse_ids": [
+        "SB_10_84_13"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 10.84.13",
+      "citation_text_or_pointer": "S01 turn 15, within Prabhupāda's teaching",
+      "quoted_text_as_appears": "yasyātma-buddhiḥ kuṇape tri-dhātuke\nsva-dhīḥ kalatrādiṣu bhauma ijya-dhīḥ\nyat-tīrtha-buddhiḥ salile na karhicij\njaneṣv abhijñeṣu sa eva go-kharaḥ",
+      "quoted_text_iast": "yasyātma-buddhiḥ kuṇape tri-dhātuke sva-dhīḥ kalatrādiṣu bhauma ijya-dhīḥ yat-tīrtha-buddhiḥ salile na karhicij janeṣv abhijñeṣu sa eva go-kharaḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "SB 10.84.13",
+      "appears_in_paragraph_id": "770417_RC1_BOMBAY_S01_P002",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "770417_RC1_BOMBAY_S01_T015"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "770417_RC1_BOMBAY_S01_CL_003",
+        "770417_RC1_BOMBAY_S01_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_GoKhara",
+        "Concept_BodilyConceptOfLife"
+      ],
+      "normalized_reference_candidate": "SB_10_84_13",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (with Śrīla Prabhupāda's translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "yasyātma-buddhiḥ kuṇape tri-dhātuke",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Srimad-Bhagavatam",
+      "canonical_passage_candidate_id": "SB_10_84_13",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted verbatim with explicit SB 10.84.13 marker.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "770417_RC1_BOMBAY_S01_CIT_002",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 2.13",
+      "citation_text_or_pointer": "S01 turn 15, within Prabhupāda's teaching",
+      "quoted_text_as_appears": "Dehino 'smin yathā dehe kaumāraṁ yauvanaṁ jarā ... Tathā dehāntara-prāptir dhīras tatra na muhyati",
+      "quoted_text_iast": "dehino 'smin yathā dehe kaumāraṁ yauvanaṁ jarā tathā dehāntara-prāptir dhīras tatra na muhyati",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 2.13",
+      "appears_in_paragraph_id": "770417_RC1_BOMBAY_S01_P002",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "770417_RC1_BOMBAY_S01_T015"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "770417_RC1_BOMBAY_S01_CL_005",
+        "770417_RC1_BOMBAY_S01_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_IndividualSoul",
+        "Concept_MaterialBody",
+        "Concept_Transmigration",
+        "Concept_Dhira"
+      ],
+      "normalized_reference_candidate": "BG_2_13",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇa (Bhagavad-gītā; Śrīla Prabhupāda's translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "dehino 'smin yathā dehe",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gita As It Is",
+      "canonical_passage_candidate_id": "BG_2_13",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Two phrases of BG 2.13 quoted with explicit marker.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "770417_RC1_BOMBAY_S01_CIT_003",
+      "applies_to_verse_ids": [
+        "BG_2_20"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 2.20",
+      "citation_text_or_pointer": "S01 turn 15, within Prabhupāda's teaching",
+      "quoted_text_as_appears": "na hanyate hanyamāne śarīre",
+      "quoted_text_iast": "na hanyate hanyamāne śarīre",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 2.20",
+      "appears_in_paragraph_id": "770417_RC1_BOMBAY_S01_P002",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "770417_RC1_BOMBAY_S01_T015"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "770417_RC1_BOMBAY_S01_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_EternalityOfSoul"
+      ],
+      "normalized_reference_candidate": "BG_2_20",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇa (Bhagavad-gītā; Śrīla Prabhupāda's translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "na hanyate hanyamāne śarīre",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gita As It Is",
+      "canonical_passage_candidate_id": "BG_2_20",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Phrase of BG 2.20 quoted with explicit marker.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "770417_RC1_BOMBAY_S01_AN_001",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Young man inevitably becoming old man",
+      "source_domain": "Observable bodily aging",
+      "target_domain": "Inevitability of transmigration / change of body",
+      "analogy_summary": "Just as a young man will certainly become an old man whether he accepts it or not, so the soul will certainly change its body; acceptance or denial does not affect the fact.",
+      "illustrates_claim_ids": [
+        "770417_RC1_BOMBAY_S01_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_Transmigration",
+        "Concept_MaterialBody"
+      ],
+      "source_text_reference": "S01 turn 15",
+      "limitations": "Aging within one body is a visible certainty; change into a wholly new body after death is not directly observable, so the analogy argues inevitability, not identical visibility.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy explicitly drawn by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "770417_RC1_BOMBAY_S01_AN_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "example_comparison",
+      "title_or_label": "Dog unable to understand rebirth",
+      "source_domain": "Animal (dog) consciousness",
+      "target_domain": "Human neglect of knowledge of rebirth / next life",
+      "analogy_summary": "A dog barking and jumping at night cannot understand next life or rebirth; a human being can understand, but a human kept in that darkness becomes no different from the animal.",
+      "illustrates_claim_ids": [
+        "770417_RC1_BOMBAY_S01_CL_010"
+      ],
+      "related_concept_ids": [
+        "Concept_HumanLifeDistinction",
+        "Concept_AnimalCivilization"
+      ],
+      "source_text_reference": "S01 turn 15",
+      "limitations": "The comparison concerns cognitive capacity for self-knowledge, not all faculties; it does not claim animals and ignorant humans are identical in every respect.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Comparison explicitly drawn by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "770417_RC1_BOMBAY_S01_RV_001",
+      "applies_to_verse_ids": [
+        "BG_2_13",
+        "SB_10_84_13"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "I am this body (bodily concept of life)",
+      "view_summary": "The view that the self is the material body, expressed as identifications like 'I am Russian / German / Hindu / Muslim.'",
+      "who_or_what_holds_view": "People in general worldwide absorbed in bodily/national/religious designations",
+      "refuted_by_claim_ids": [
+        "770417_RC1_BOMBAY_S01_CL_005",
+        "770417_RC1_BOMBAY_S01_CL_003"
+      ],
+      "corrected_view_claim_ids": [
+        "770417_RC1_BOMBAY_S01_CL_005"
+      ],
+      "source_text_reference": "S01 turn 15",
+      "refutation_reason": "BG 2.13 teaches the dehī (soul) is the owner within the body and distinct from it; SB 10.84.13 calls one who identifies the body as self a go-khara.",
+      "domain_tags": [
+        "Ontology",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly marked as the mistaken view being corrected.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "770417_RC1_BOMBAY_S01_RV_002",
+      "applies_to_verse_ids": [
+        "BG_2_20"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Never mind the next body; let me enjoy this body",
+      "view_summary": "The attitude of not caring about one's next body and seeking only to enjoy the present one.",
+      "who_or_what_holds_view": "People in 'animal civilization'",
+      "refuted_by_claim_ids": [
+        "770417_RC1_BOMBAY_S01_CL_009"
+      ],
+      "corrected_view_claim_ids": [
+        "770417_RC1_BOMBAY_S01_CL_009"
+      ],
+      "source_text_reference": "S01 turn 15",
+      "refutation_reason": "Since the soul is eternal (BG 2.20), the next body matters; ignoring it is condemned as animal civilization.",
+      "domain_tags": [
+        "Eschatology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Marked as the attitude being condemned.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "770417_RC1_BOMBAY_S01_PC_001",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "process_chain_scope": "quoted_scripture",
+      "title": "Bodily change through life stages and change of body",
+      "process_type": "ontological_temporal_sequence",
+      "source_text_reference": "S01 turn 15",
+      "central_claim_id": "770417_RC1_BOMBAY_S01_CL_007",
+      "related_concept_ids": [
+        "Concept_IndividualSoul",
+        "Concept_MaterialBody",
+        "Concept_Transmigration"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology",
+        "Jīva-tattva"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "770417_RC1_BOMBAY_S01_PC_001_STEP_001",
+          "step_label": "childhood (kaumāra)",
+          "step_description": "The embodied soul (dehī) passes through childhood.",
+          "source_text_reference": "S01 turn 15 (BG 2.13 'kaumāraṁ')",
+          "related_concept_ids": [
+            "Concept_IndividualSoul"
+          ],
+          "leads_to_step_id": "770417_RC1_BOMBAY_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "770417_RC1_BOMBAY_S01_PC_001_STEP_002",
+          "step_label": "youth (yauvana)",
+          "step_description": "It passes through youth.",
+          "source_text_reference": "S01 turn 15 (BG 2.13 'yauvanaṁ')",
+          "related_concept_ids": [
+            "Concept_MaterialBody"
+          ],
+          "leads_to_step_id": "770417_RC1_BOMBAY_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "770417_RC1_BOMBAY_S01_PC_001_STEP_003",
+          "step_label": "old age (jarā)",
+          "step_description": "It passes through old age — the young man inevitably becomes an old man.",
+          "source_text_reference": "S01 turn 15 (BG 2.13 'jarā'; 'you must be an old man')",
+          "related_concept_ids": [
+            "Concept_MaterialBody"
+          ],
+          "leads_to_step_id": "770417_RC1_BOMBAY_S01_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "770417_RC1_BOMBAY_S01_PC_001_STEP_004",
+          "step_label": "change of body (dehāntara-prāpti)",
+          "step_description": "After the present body, the soul attains another body; the soul itself is eternal (na hanyate).",
+          "source_text_reference": "S01 turn 15 (BG 2.13 'dehāntara-prāptiḥ'; BG 2.20)",
+          "related_concept_ids": [
+            "Concept_Transmigration",
+            "Concept_EternalityOfSoul"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Sequence directly stated via BG 2.13 recited and explained in the segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "770417_RC1_BOMBAY_S01_INS_001",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Understand Kṛṣṇa's first instruction that you are not the body: within the body is the dehī, the soul, the owner of the body, distinct from it.",
+      "basis_claim_ids": [
+        "770417_RC1_BOMBAY_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_IndividualSoul",
+        "Concept_MaterialBody"
+      ],
+      "source_text_reference": "S01 turn 15",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "study_material"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Directly implied as the first principle to accept.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "770417_RC1_BOMBAY_S01_INS_002",
+      "applies_to_verse_ids": [
+        "BG_2_20"
+      ],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "As a human being, use your distinctive capacity to inquire about rebirth and the next body rather than, like an animal, neglecting it to merely enjoy the present body.",
+      "basis_claim_ids": [
+        "770417_RC1_BOMBAY_S01_CL_009",
+        "770417_RC1_BOMBAY_S01_CL_010"
+      ],
+      "related_concept_ids": [
+        "Concept_HumanLifeDistinction",
+        "Concept_AnimalCivilization"
+      ],
+      "source_text_reference": "S01 turn 15",
+      "application_domains": [
+        "preaching_content",
+        "spiritual_counseling",
+        "class_material"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied conclusion of the human/animal contrast.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "770417_RC1_BOMBAY_S01_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770417_RC1_BOMBAY_S01"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "biography_memory",
+      "title_or_short_label": "Prabhupāda recalls his Moscow visit",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda recalls that he too was in Moscow, walking in Red Square where Lenin's tomb is, and staying at the National Hotel.",
+      "characters_or_persons": [
+        "Śrīla Prabhupāda"
+      ],
+      "places": [
+        "Moscow",
+        "Red Square",
+        "National Hotel"
+      ],
+      "time_context": "Prabhupāda's prior visit to Moscow (recalled in 1977)",
+      "source_text_reference": "S01 turn 11",
+      "teaching_purpose": "gives_history",
+      "related_claim_ids": [],
+      "related_concept_ids": [
+        "Place_Moscow"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "770417_RC1_BOMBAY_S01_IC_000"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "senior_review_required": false,
+      "confidence_reason": "Personal recollection stated directly; contextual only.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXT`RACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "A conversational travel recollection; not a doctrinal source.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Ontology",
+    "Jīva-tattva",
+    "Eschatology",
+    "Epistemology",
+    "Anthropology of Life Forms",
+    "Preaching and Mission Layer",
+    "Modern Commentary Layer",
+    "Comparative Philosophy",
+    "Psychology",
+    "Consciousness Studies"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "770417_RC1_BOMBAY_S01_SF_001",
+      "topic": "jīva-tattva (soul distinct from body, transmigration, eternality)",
+      "reason": "Core soul-body ontology discussed; sensitive doctrinal area requiring senior review.",
+      "senior_review_required": true,
+      "related_node_ids": [
+        "770417_RC1_BOMBAY_S01_CL_005",
+        "770417_RC1_BOMBAY_S01_CL_007",
+        "770417_RC1_BOMBAY_S01_CL_008",
+        "Concept_IndividualSoul",
+        "Concept_Transmigration"
+      ],
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "770417_RC1_BOMBAY_S01_SF_002",
+      "topic": "authority inheritance (P0C conversational)",
+      "reason": "Unit is a room conversation (P0C); conversational statements may support but not define siddhānta even when scripturally grounded.",
+      "senior_review_required": true,
+      "related_node_ids": [
+        "770417_RC1_BOMBAY_S01_SEG"
+      ],
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "question_nodes",
+      "layer_or_field": "question_nodes",
+      "description": "No audience doctrinal question occurs in this segment; Prabhupāda's own questions (e.g. 'How long you were in Russia?') are logistical, not doctrinal Q&A, so no Question/Answer nodes were created.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "answer_nodes",
+      "layer_or_field": "answer_nodes",
+      "description": "No doctrinal answer-to-audience-question structure present in this target segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "Timestamps not provided in input; timestamp_status PENDING_ALIGNMENT with turn/segment ids preserved.",
+      "impact": "low",
+      "action_required": "later timestamp alignment"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment treats jīva-tattva (soul-body distinction, transmigration, eternality of the soul); soul-related claims, concepts and relationships carry senior_review_required true.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "Input speaker_turns carried authority_code P0B for Prabhupāda turns, but the manifest/lecture metadata authority_profile for this RC (room conversation) unit is P0C. Per the mandatory authority-inheritance rule, all emitted nodes use P0C (can_define_siddhanta false, can_support_siddhanta true); the P0B on the input turns was NOT propagated.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "question_nodes and answer_nodes empty: no doctrinal audience Q&A in this segment (see source_gap_report).",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "CL_002 ('outside India no knowledge... as good as animals') is a context-sensitive preaching generalization; confidence reduced and medium review assigned.",
+      "severity": "low",
+      "review_required": true
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 14,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 10,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Input turn authority (P0B) overridden to manifest authority (P0C) per inheritance rule; authority_metadata_status WARNING flags this discrepancy for human confirmation."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "770417_RC1_BOMBAY_S01_XL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "770417_RC1_BOMBAY_S01_CL_001",
+      "to_segment_id": "770417_RC1_BOMBAY_S02",
+      "to_reference_hint": "S02: 'So we are trying our humble way to give this knowledge to the world. That is Kṛṣṇa consciousness movement.' and Cc. Ādi 9.41 (para-upakāra) continue the mission theme.",
+      "evidence_span_or_pointer": "S01 turn 15 'our humble attempt is to distribute the sublime knowledge of India' → S02 opening",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Clear thematic continuation of the distribution-of-knowledge mission into S02.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "770417_RC1_BOMBAY_S01_XL_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "770417_RC1_BOMBAY_S01_CL_010",
+      "to_segment_id": "770417_RC1_BOMBAY_S07",
+      "to_reference_hint": "S06-S07: the ghostly-haunted (piśācī) analogy and BG 3.27 on the bewildered soul extend the 'animal/darkness/madman' theme of denying God and the soul.",
+      "evidence_span_or_pointer": "S01 turn 15 'what is the difference between animal and human being?' → S06/S07 madman/piśācī discussion",
+      "confidence_score_percent": 68,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Thematic linkage is plausible but spans several segments; needs reviewer confirmation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No schema-unrepresentable domain, node type, relationship type, or chunk/claim type emerged; all content mapped to existing ontology (ontology/jīva-tattva teaching, quoted scripture, refuted views, analogy, process chain, biography anecdote).",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "770417_RC1_BOMBAY_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Segment-scoped nodes use the 770417_RC1_BOMBAY_S01_ prefix; concept and person/place nodes use canonical registry IDs (Concept_*/Place_*) per the global concept registry rule."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "770417_RC1_BOMBAY_S01_REL_014 (ENABLES, inferred direction)",
+      "770417_RC1_BOMBAY_S01_REL_013 (NOT_BEWILDERED_BY, non-standard verb)"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "outside India, there is no knowledge... their knowledge is as good as animals'",
+        "risk": "Context-sensitive preaching generalization; could be misread as absolute if removed from context.",
+        "node_id": "770417_RC1_BOMBAY_S01_CL_002"
+      }
+    ],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Frame as: knowledge limited to the bodily concept of life is, per śāstra, animal-level knowledge — i.e. about the quality of knowledge, not an absolute geographic claim.",
+    "notes": "No critical siddhānta violation; soul/body distinction and transmigration are stated in line with Vaiṣṇava conclusion."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Confirm authority inheritance: manifest P0C was applied over input-turn P0B for all nodes.",
+      "Senior review of jīva-tattva claims (CL_005, CL_007, CL_008) and refuted view RV_001."
+    ],
+    "minor_improvements": [
+      "Align timestamps when available.",
+      "Normalize non-standard relationship verbs NOT_BEWILDERED_BY / ENABLES / RESULTS_IN against the controlled vocabulary."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

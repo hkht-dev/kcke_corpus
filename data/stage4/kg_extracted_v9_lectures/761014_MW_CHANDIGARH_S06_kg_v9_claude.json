@@ -1,0 +1,4215 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_761014_MW_CHANDIGARH_S06",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "761014_MW_CHANDIGARH_S06",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "761014_MW_CHANDIGARH.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_761014_MW_CHANDIGARH_S06",
+    "lecture_id": "761014_MW_CHANDIGARH",
+    "title": "Morning Walk",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "761014_MW_CHANDIGARH_S06",
+    "segment_index": 6,
+    "total_segments": 6,
+    "previous_segment_id": "761014_MW_CHANDIGARH_S05",
+    "next_segment_id": null,
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 761014_MW_CHANDIGARH_S06>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 761014_MW_CHANDIGARH_S06>>>",
+    "lecture_topic_refs": [
+      "BG_2_13"
+    ],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [
+      "BG_2_13"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": "Morning Walk",
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "mixed"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "Primarily English with quoted Sanskrit verses (BG 2.13, SB 3.31.1, Padma Purāṇa).",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); audience members (Indian men) as questioners",
+    "section_type": "qa_segment",
+    "date": "1976-10-14",
+    "place": "Chandigarh",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "761014_MW_CHANDIGARH / segment S06",
+    "canonical_source_reference": "Morning Walk, October 14, 1976, Chandigarh, segment 6",
+    "raw_text_ref": "761014_MW_CHANDIGARH_S06",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": "761014_MW_CHANDIGARH.txt",
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": "KCKE_pipeline",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "761014_MW_CHANDIGARH",
+    "lecture_title": "Morning Walk",
+    "date_iso": "1976-10-14",
+    "location": "Chandigarh",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "761014_MW_CHANDIGARH_S06",
+    "segment_index": 6,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Target segment S06 of Morning Walk, Chandigarh 1976-10-14 (see transcript between markers).",
+    "verse_refs": [
+      "SB_3_31_1"
+    ],
+    "segment_discussed_refs": [
+      "BG_2_13",
+      "SB_3_31_1"
+    ],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [
+      "BG_2_13"
+    ],
+    "basis_ref_confidence_score_percent": 85,
+    "speaker_turns": [
+      {
+        "turn_id": "761014_MW_CHANDIGARH_S06_T001",
+        "speaker": "Indian man (4)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "...therefore we have to depend upon these...",
+        "source_text_reference": "S06 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761014_MW_CHANDIGARH_S06_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, no. Kṛṣṇa did not write, but Kṛṣṇa spoke... Kṛṣṇa was speaking, and Sañjaya was noting, and that was written by Vyāsadeva in the Mahābhārata. So what is the difference?",
+        "source_text_reference": "S06 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761014_MW_CHANDIGARH_S06_T003",
+        "speaker": "Indian man (4)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That is one disclosure. That is one only Bhagavad-gītā.",
+        "source_text_reference": "S06 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761014_MW_CHANDIGARH_S06_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That is sufficient. First of all, you understand few lines of Bhagavad-gītā... one line, tathā dehāntara-prāptir dhīras tatra na muhyati, Bg. 2.13, if you simply understand this one line, your life will be successful.",
+        "source_text_reference": "S06 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761014_MW_CHANDIGARH_S06_T005",
+        "speaker": "Indian man (3)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Kindly explain this line.",
+        "source_text_reference": "S06 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761014_MW_CHANDIGARH_S06_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "This line, it is clear = that you have to change this body. Have you got any objection to take it?",
+        "source_text_reference": "S06 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761014_MW_CHANDIGARH_S06_T007",
+        "speaker": "Indian man (4)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "confirmation",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No.",
+        "source_text_reference": "S06 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761014_MW_CHANDIGARH_S06_T008",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Then why you are not serious... there are 8,400,000 different types of bodies. Which body I am going to get? Why you are not serious? We are spoiling our life.",
+        "source_text_reference": "S06 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761014_MW_CHANDIGARH_S06_T009",
+        "speaker": "Indian man (4)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That eight million, is that fixed thing...? So many animal species and genera have become extinct.",
+        "source_text_reference": "S06 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761014_MW_CHANDIGARH_S06_T010",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "mixed",
+        "text_or_pointer": "8,400,000 species. jalajā nava-lakṣāṇi sthāvarā lakṣa-viṁśati kṛmayo rudra-saṅkhyayaḥ pakṣīṇāṁ daśa-lakṣaṇam [Padma Purāṇa]. Everything is there.",
+        "source_text_reference": "S06 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761014_MW_CHANDIGARH_S06_T011",
+        "speaker": "Indian man (4)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Those that have become extinct, dinosaurs and those...",
+        "source_text_reference": "S06 turn 11",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761014_MW_CHANDIGARH_S06_T012",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That is rascals' theory. Nothing extinct.",
+        "source_text_reference": "S06 turn 12",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761014_MW_CHANDIGARH_S06_T013",
+        "speaker": "Indian man (4)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "This is not correct.",
+        "source_text_reference": "S06 turn 13",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761014_MW_CHANDIGARH_S06_T014",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "mixed",
+        "text_or_pointer": "No. Just like he says that man comes from monkey. Monkey is extinct?... Karmaṇā daiva-netreṇa jantur dehopapattaye, SB 3.31.1... according to your karma you'll get a body. Why it should be extinct?",
+        "source_text_reference": "S06 turn 14",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761014_MW_CHANDIGARH_S06_T015",
+        "speaker": "Indian man (4)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Because it is extinct. We find there are those..., fossilized...",
+        "source_text_reference": "S06 turn 15",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761014_MW_CHANDIGARH_S06_T016",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "You do not find. This is only... You simply repeat Darwin... You have taken Darwin as your authority. But you don't take authority Vedas. That is your fault.",
+        "source_text_reference": "S06 turn 16",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761014_MW_CHANDIGARH_S06_T017",
+        "speaker": "Indian man (4)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Darwin had drawn that theory from observations...",
+        "source_text_reference": "S06 turn 17",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761014_MW_CHANDIGARH_S06_T018",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Wherefrom he has drawn? He has speculated only, like a rascal... Speculation is no knowledge... Knowledge gathered from the authority, that is real knowledge.",
+        "source_text_reference": "S06 turn 18",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761014_MW_CHANDIGARH_S06_T019",
+        "speaker": "Indian man (8)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "With your comments or...?",
+        "source_text_reference": "S06 turn 19",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761014_MW_CHANDIGARH_S06_T020",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, comments means to explain the original verse.",
+        "source_text_reference": "S06 turn 20",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761014_MW_CHANDIGARH_S06_T021",
+        "speaker": "Indian man (8)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "You have explained also in that copy?",
+        "source_text_reference": "S06 turn 21",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761014_MW_CHANDIGARH_S06_T022",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes.",
+        "source_text_reference": "S06 turn 22",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761014_MW_CHANDIGARH_S06_T023",
+        "speaker": "Indian man (8)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "From where we can get, sir?",
+        "source_text_reference": "S06 turn 23",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761014_MW_CHANDIGARH_S06_T024",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "You can get from our temple here. Or from the paṇḍāl.",
+        "source_text_reference": "S06 turn 24",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "761014_MW_CHANDIGARH_S06",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_761014_MW_CHANDIGARH_S06",
+      "node_type": "LectureSegment",
+      "label": "Morning Walk Chandigarh 1976 — Segment 6",
+      "work_id": "761014_MW_CHANDIGARH",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 6,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_2_13",
+        "SB_3_31_1"
+      ],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "parent_node_id": "761014_MW_CHANDIGARH",
+      "source_text_reference": "S06",
+      "canonical_source_reference": "Morning Walk, 1976-10-14, Chandigarh, segment 6",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity explicit in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_761014_MW_CHANDIGARH_S06_ST_T002",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — scripture spoken and recorded",
+      "work_id": "761014_MW_CHANDIGARH",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "parent_node_id": "LECTURE_761014_MW_CHANDIGARH_S06",
+      "source_text_reference": "S06 turn 2",
+      "canonical_source_reference": "Morning Walk, 1976-10-14, Chandigarh, S06 T002",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_761014_MW_CHANDIGARH_S06_ST_T014",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — karma determines body / refutes extinction",
+      "work_id": "761014_MW_CHANDIGARH",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 14,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_3_31_1"
+      ],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "parent_node_id": "LECTURE_761014_MW_CHANDIGARH_S06",
+      "source_text_reference": "S06 turn 14",
+      "canonical_source_reference": "Morning Walk, 1976-10-14, Chandigarh, S06 T014",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_761014_MW_CHANDIGARH_S06_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Kṛṣṇa did not write, but Kṛṣṇa spoke... Kṛṣṇa was speaking, and Sañjaya was noting, and that was written by Vyāsadeva in the Mahābhārata. So what is the difference?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "parent_ref": "LECTURE_761014_MW_CHANDIGARH_S06_ST_T002",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "S06 turn 2",
+      "source_text_reference": "S06 turn 2",
+      "summary": "Kṛṣṇa spoke Bhagavad-gītā; a spoken teaching noted down and written is as authoritative as a directly written one.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_REL_001"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated in dialogue; interpretive framing of 'as good'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_761014_MW_CHANDIGARH_S06_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "First of all, you understand few lines of Bhagavad-gītā... one line, tathā dehāntara-prāptir dhīras tatra na muhyati, Bg. 2.13, if you simply understand this one line, your life will be successful.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "parent_ref": "LECTURE_761014_MW_CHANDIGARH_S06_ST_T004",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "S06 turn 4",
+      "source_text_reference": "S06 turn 4",
+      "summary": "Understanding even the single line of BG 2.13 (transmigration, dhīra not bewildered) makes one's life successful.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Epistemology",
+        "Ontology",
+        "Bhakti Science"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with verse citation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_761014_MW_CHANDIGARH_S06_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "This line, it is clear = that you have to change this body... there are 8,400,000 different types of bodies. Which body I am going to get? Why you are not serious? We are spoiling our life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "parent_ref": "LECTURE_761014_MW_CHANDIGARH_S06_ST_T008",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "S06 turns 6 & 8",
+      "source_text_reference": "S06 turns 6-8",
+      "summary": "BG 2.13 means one must change the body; one should be serious about which of the 8,400,000 species of body one will receive.",
+      "answers_questions": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_Q_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology",
+        "Psychology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_003",
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_761014_MW_CHANDIGARH_S06_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "8,400,000 species. jalajā nava-lakṣāṇi sthāvarā lakṣa-viṁśati kṛmayo rudra-saṅkhyayaḥ pakṣīṇāṁ daśa-lakṣaṇam [Padma Purāṇa]. Everything is there.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "parent_ref": "LECTURE_761014_MW_CHANDIGARH_S06_ST_T010",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "S06 turn 10",
+      "source_text_reference": "S06 turn 10",
+      "summary": "The 8,400,000 species of life are enumerated in the Padma Purāṇa (aquatics, immovables, insects, birds, etc.).",
+      "answers_questions": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_Q_002"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Anthropology of Life Forms",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted explicitly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_761014_MW_CHANDIGARH_S06_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "That is rascals' theory. Nothing extinct... man comes from monkey. Monkey is extinct?... There is no question of extinction.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "parent_ref": "LECTURE_761014_MW_CHANDIGARH_S06_ST_T014",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "S06 turns 12 & 14",
+      "source_text_reference": "S06 turns 12-14",
+      "summary": "No species of life becomes extinct; the theory of extinction and of man evolving from monkey is refuted.",
+      "answers_questions": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_Q_002"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Ontology",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "REFUTED_VIEW",
+      "claim_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_REL_009",
+        "LECTURE_761014_MW_CHANDIGARH_S06_REL_010"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated refutation in dialogue.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_761014_MW_CHANDIGARH_S06_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "there are first-class, second-class, third-class compartments. If you pay for the first class, you enter into first class... Karmaṇā daiva-netreṇa jantur dehopapattaye, SB 3.31.1... according to your karma you'll get a body.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_3_31_1"
+      ],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "parent_ref": "LECTURE_761014_MW_CHANDIGARH_S06_ST_T014",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "CAUSAL_CLAIM",
+      "chunk_text_or_pointer": "S06 turn 14",
+      "source_text_reference": "S06 turn 14",
+      "summary": "The living entity obtains a particular body according to its karma, as a passenger enters the compartment class he pays for (SB 3.31.1).",
+      "answers_questions": [],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Eschatology",
+        "Ontology"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_REL_007",
+        "LECTURE_761014_MW_CHANDIGARH_S06_REL_008"
+      ],
+      "process_chain_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with verse and analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_761014_MW_CHANDIGARH_S06_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "You simply repeat Darwin... You have taken Darwin as your authority. But you don't take authority Vedas... Speculation is no knowledge... Knowledge gathered from the authority, that is real knowledge.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "parent_ref": "LECTURE_761014_MW_CHANDIGARH_S06_ST_T016",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "S06 turns 16 & 18",
+      "source_text_reference": "S06 turns 16-18",
+      "summary": "Real knowledge comes from authority (the Vedas); speculation such as Darwin's is not knowledge.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Epistemology",
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_REL_011",
+        "LECTURE_761014_MW_CHANDIGARH_S06_REL_012"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_761014_MW_CHANDIGARH_S06_IC_008",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "No, comments means to explain the original verse.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "parent_ref": "LECTURE_761014_MW_CHANDIGARH_S06_ST_T020",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 8,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "S06 turn 20",
+      "source_text_reference": "S06 turn 20",
+      "summary": "A commentary (purport) means an explanation of the original verse.",
+      "answers_questions": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_Q_003"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Philology and Sanskrit Semantics"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_009"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated short definition.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_761014_MW_CHANDIGARH_S06_SKT_001",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "dehāntara-prāptiḥ",
+      "legacy_transliteration": null,
+      "base_form": "dehāntara-prāpti",
+      "english_gloss": "attainment/transference of another body (transmigration)",
+      "grammar_note": null,
+      "source_text_reference": "S06 turn 4 (BG 2.13)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Transmigration",
+        "Concept_MaterialBody"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_SKT_002"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term from quoted BG 2.13.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_761014_MW_CHANDIGARH_S06_SKT_002",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "dhīra",
+      "legacy_transliteration": null,
+      "base_form": "dhīra",
+      "english_gloss": "the sober one who is not bewildered (by the change of body)",
+      "grammar_note": null,
+      "source_text_reference": "S06 turn 4 (BG 2.13)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Dhira"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term from quoted BG 2.13.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_761014_MW_CHANDIGARH_S06_SKT_003",
+      "applies_to_verse_ids": [
+        "SB_3_31_1"
+      ],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "karmaṇā daiva-netreṇa",
+      "legacy_transliteration": null,
+      "base_form": "karma / daiva-netra",
+      "english_gloss": "by the result of work, under the supervision of divine authority (providence)",
+      "grammar_note": null,
+      "source_text_reference": "S06 turn 14 (SB 3.31.1)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Karma"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Phrase from quoted SB 3.31.1.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_BhagavadGita",
+      "label": "Bhagavad-gītā",
+      "type": "theological_entity",
+      "aliases": [
+        "Gītā"
+      ],
+      "sanskrit_labels": [
+        "Bhagavad-gītā"
+      ],
+      "description": "The scripture spoken by Kṛṣṇa, recorded by Sañjaya and written by Vyāsadeva in the Mahābhārata.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 2",
+        "S06 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "S06 turn 2",
+        "S06 turn 4"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_INS_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BhagavadGita",
+        "Concept_Gita"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly named.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Transmigration",
+      "label": "Transmigration of the soul",
+      "type": "ontological_entity",
+      "aliases": [
+        "dehāntara-prāpti",
+        "change of body"
+      ],
+      "sanskrit_labels": [
+        "dehāntara-prāptiḥ"
+      ],
+      "description": "The soul's passage from one body to another, as taught in BG 2.13.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 4",
+        "S06 turn 6"
+      ],
+      "source_occurrence_refs": [
+        "S06 turn 4",
+        "S06 turn 6",
+        "S06 turn 8"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology",
+        "Jiva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Transmigration",
+        "Concept_Reincarnation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central theme, verse-backed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialBody",
+      "label": "Material body",
+      "type": "ontological_entity",
+      "aliases": [
+        "deha",
+        "śarīra"
+      ],
+      "sanskrit_labels": [
+        "deha"
+      ],
+      "description": "The changeable physical body that the soul accepts and gives up.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 6",
+        "S06 turn 8"
+      ],
+      "source_occurrence_refs": [
+        "S06 turn 6",
+        "S06 turn 8"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_SKT_001"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialBody",
+        "Concept_PhysicalBody"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly referenced.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpeciesOfLife",
+      "label": "8,400,000 species of life",
+      "type": "domain_concept",
+      "aliases": [
+        "eighty-four lakh species",
+        "forms of life"
+      ],
+      "sanskrit_labels": [],
+      "description": "The 8,400,000 varieties of embodied life enumerated in the Padma Purāṇa.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 8",
+        "S06 turn 10"
+      ],
+      "source_occurrence_refs": [
+        "S06 turn 8",
+        "S06 turn 10",
+        "S06 turn 14"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Anthropology of Life Forms"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpeciesOfLife",
+        "Concept_8400000Species"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse-enumerated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Karma",
+      "label": "Karma",
+      "type": "domain_concept",
+      "aliases": [
+        "work",
+        "action"
+      ],
+      "sanskrit_labels": [
+        "karma"
+      ],
+      "description": "Fruitive action that, under divine supervision, determines the body the living entity next receives.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 14"
+      ],
+      "source_occurrence_refs": [
+        "S06 turn 14"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_SKT_003"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Karma"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse-backed statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Dhira",
+      "label": "Dhīra (sober, undisturbed person)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "sober person"
+      ],
+      "sanskrit_labels": [
+        "dhīra"
+      ],
+      "description": "One who, understanding transmigration, is not bewildered by the change of body (BG 2.13: dhīras tatra na muhyati).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "S06 turn 4"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_SKT_002"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Dhira"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "From quoted verse line.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AuthoritativeKnowledge",
+      "label": "Knowledge from authority (Vedas/paramparā)",
+      "type": "domain_concept",
+      "aliases": [
+        "Vedic authority",
+        "real knowledge"
+      ],
+      "sanskrit_labels": [],
+      "description": "Real knowledge received from authority (the Vedas), contrasted with speculation.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 16",
+        "S06 turn 18"
+      ],
+      "source_occurrence_refs": [
+        "S06 turn 16",
+        "S06 turn 18"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_INS_003"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AuthoritativeKnowledge",
+        "Concept_VedicAuthority"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Speculation",
+      "label": "Mental speculation (as non-knowledge)",
+      "type": "modern_concept",
+      "aliases": [
+        "speculation"
+      ],
+      "sanskrit_labels": [],
+      "description": "Conjecture not grounded in authority; held in the segment to be no knowledge.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 18"
+      ],
+      "source_occurrence_refs": [
+        "S06 turn 18"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Speculation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated contrast.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DarwinEvolutionTheory",
+      "label": "Darwinian theory of evolution (man from monkey)",
+      "type": "refuted_view",
+      "aliases": [
+        "theory of evolution",
+        "species extinction theory"
+      ],
+      "sanskrit_labels": [],
+      "description": "The theory that man evolved from monkey and that species become extinct — presented in the segment as speculation refuted by Vedic authority.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 14",
+        "S06 turn 16"
+      ],
+      "source_occurrence_refs": [
+        "S06 turn 12",
+        "S06 turn 14",
+        "S06 turn 16"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DarwinEvolutionTheory"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": false,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Refuted view explicitly discussed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa",
+      "type": "person",
+      "aliases": [
+        "Lord Kṛṣṇa"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa"
+      ],
+      "description": "The Supreme Lord who spoke the Bhagavad-gītā; accepted as the supreme authority/ācārya.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "S06 turn 2"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Sanjaya",
+      "label": "Sañjaya",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [
+        "Sañjaya"
+      ],
+      "description": "The one who heard and noted down the Bhagavad-gītā as Kṛṣṇa spoke it.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "S06 turn 2"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Sanjaya"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Vyasadeva",
+      "label": "Vyāsadeva",
+      "type": "person",
+      "aliases": [
+        "Vyāsa"
+      ],
+      "sanskrit_labels": [
+        "Vyāsadeva"
+      ],
+      "description": "The sage who wrote down the Bhagavad-gītā within the Mahābhārata.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "S06 turn 2"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Vyasadeva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_CharlesDarwin",
+      "label": "Darwin",
+      "type": "person",
+      "aliases": [
+        "Charles Darwin"
+      ],
+      "sanskrit_labels": [],
+      "description": "Modern naturalist whose theory of evolution (man from monkey) is cited and refuted in the segment.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 16"
+      ],
+      "source_occurrence_refs": [
+        "S06 turn 14",
+        "S06 turn 16",
+        "S06 turn 18"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_CharlesDarwin"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Chandigarh",
+      "label": "Chandigarh",
+      "type": "place",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "City used as the starting point in the journey analogy.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 8"
+      ],
+      "source_occurrence_refs": [
+        "S06 turn 8"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Chandigarh"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named in analogy.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Delhi",
+      "label": "Delhi",
+      "type": "place",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "City used as the destination in the journey analogy.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 8"
+      ],
+      "source_occurrence_refs": [
+        "S06 turn 8"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Delhi"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named in analogy.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_761014_MW_CHANDIGARH_S06_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Kṛṣṇa did not write, but Kṛṣṇa spoke... Kṛṣṇa was speaking, and Sañjaya was noting, and that was written by Vyāsadeva in the Mahābhārata. So what is the difference?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "claim_text": "Kṛṣṇa spoke the Bhagavad-gītā, which Sañjaya noted and Vyāsadeva recorded in the Mahābhārata; a spoken teaching accurately noted down is as authoritative as one written by its speaker.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 turn 2",
+      "basis_chunk_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_EV_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated in dialogue.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_761014_MW_CHANDIGARH_S06_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "if you simply understand this one line, your life will be successful.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "claim_text": "If one simply understands the single line of BG 2.13 (tathā dehāntara-prāptir dhīras tatra na muhyati), one's life becomes successful.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 turn 4",
+      "basis_chunk_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_761014_MW_CHANDIGARH_S06_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "This line, it is clear = that you have to change this body.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "claim_text": "The clear meaning of BG 2.13 is that the living being must change its body (transmigration).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 turn 6",
+      "basis_chunk_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated, verse-backed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_761014_MW_CHANDIGARH_S06_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Then why you are not serious... there are 8,400,000 different types of bodies. Which body I am going to get?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "claim_text": "Because there are 8,400,000 types of bodies, one should be serious about which body one will attain after death; neglecting this spoils human life.",
+      "claim_type": "practical",
+      "source_text_reference": "S06 turn 8",
+      "basis_chunk_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_EV_003"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Psychology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_761014_MW_CHANDIGARH_S06_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "8,400,000 species. jalajā nava-lakṣāṇi... [Padma Purāṇa]. Everything is there.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "claim_text": "There are 8,400,000 species of life, enumerated in the Padma Purāṇa (900,000 aquatics, 2,000,000 plants, 1,100,000 insects, 1,000,000 birds, etc.).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 turn 10",
+      "basis_chunk_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_IC_004"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_EV_003"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse quoted; numeric breakdown partly standard knowledge.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_761014_MW_CHANDIGARH_S06_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Nothing extinct... There is no question of extinction.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "claim_text": "No species of life becomes extinct; the species always exist, and bodies are obtained according to karma, not lost through extinction.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 turns 12 & 14",
+      "basis_chunk_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_EV_004"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Ontology",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated; contested modern-science topic needing review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_761014_MW_CHANDIGARH_S06_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "Karmaṇā daiva-netreṇa jantur dehopapattaye... according to your karma you'll get a body.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_3_31_1"
+      ],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "claim_text": "The living entity receives its body according to its karma under divine supervision (SB 3.31.1), just as a passenger enters whichever compartment class he pays for.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 turn 14",
+      "basis_chunk_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_IC_006"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_EV_004"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Eschatology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse-backed statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_761014_MW_CHANDIGARH_S06_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Speculation is no knowledge... Knowledge gathered from the authority, that is real knowledge.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "claim_text": "Real knowledge is received from authority (the Vedas); speculation, such as Darwin's theory drawn from observation, is not knowledge.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 turns 16 & 18",
+      "basis_chunk_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_EV_005"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_761014_MW_CHANDIGARH_S06_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "comments means to explain the original verse.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "claim_text": "A commentary means the explanation of the original verse.",
+      "claim_type": "lexical",
+      "source_text_reference": "S06 turn 20",
+      "basis_chunk_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_IC_008"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_761014_MW_CHANDIGARH_S06_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "source_node_id": "LECTURE_761014_MW_CHANDIGARH_S06_ST_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_761014_MW_CHANDIGARH_S06_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_EV_001"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct attribution.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_761014_MW_CHANDIGARH_S06_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "source_node_id": "Concept_BhagavadGita",
+      "source_node_type": "Concept",
+      "relationship_type": "SPOKEN_BY",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_761014_MW_CHANDIGARH_S06_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "source_node_id": "LECTURE_761014_MW_CHANDIGARH_S06_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "SUPPORTS_CLAIM",
+      "target_node_id": "LECTURE_761014_MW_CHANDIGARH_S06_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 2",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Narration supports the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_761014_MW_CHANDIGARH_S06_REL_004",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "source_node_id": "LECTURE_761014_MW_CHANDIGARH_S06_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_761014_MW_CHANDIGARH_S06_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse directly cited to support claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source (BG 2.13) authority is P0A; the conversational use remains P0C.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_761014_MW_CHANDIGARH_S06_REL_005",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "source_node_id": "LECTURE_761014_MW_CHANDIGARH_S06_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_Transmigration",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse describes transmigration.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_761014_MW_CHANDIGARH_S06_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "source_node_id": "LECTURE_761014_MW_CHANDIGARH_S06_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_761014_MW_CHANDIGARH_S06_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 10",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_EV_003"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Padma Purāṇa verse enumerates species.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_761014_MW_CHANDIGARH_S06_REL_007",
+      "applies_to_verse_ids": [
+        "SB_3_31_1"
+      ],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "source_node_id": "LECTURE_761014_MW_CHANDIGARH_S06_CIT_003",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_761014_MW_CHANDIGARH_S06_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 14",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_EV_004"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "SB 3.31.1 cited to support karma-body claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_761014_MW_CHANDIGARH_S06_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "source_node_id": "Concept_Karma",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_MaterialBody",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 14",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_EV_004"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Karma determines the body received.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_761014_MW_CHANDIGARH_S06_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "source_node_id": "LECTURE_761014_MW_CHANDIGARH_S06_CL_006",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_761014_MW_CHANDIGARH_S06_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S06 turns 12 & 14",
+      "evidence_type": "REFUTED_VIEW",
+      "evidence_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_EV_004"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit refutation of extinction.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_761014_MW_CHANDIGARH_S06_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "source_node_id": "LECTURE_761014_MW_CHANDIGARH_S06_CL_007",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_761014_MW_CHANDIGARH_S06_RV_002",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S06 turn 14",
+      "evidence_type": "REFUTED_VIEW",
+      "evidence_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_EV_004"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Karma-body teaching refutes evolution/extinction.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_761014_MW_CHANDIGARH_S06_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "source_node_id": "LECTURE_761014_MW_CHANDIGARH_S06_CL_008",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_761014_MW_CHANDIGARH_S06_RV_003",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S06 turns 16 & 18",
+      "evidence_type": "REFUTED_VIEW",
+      "evidence_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_EV_005"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit: speculation is no knowledge.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_761014_MW_CHANDIGARH_S06_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "source_node_id": "Concept_AuthoritativeKnowledge",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_Speculation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 18",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_EV_005"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit contrast.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_761014_MW_CHANDIGARH_S06_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "source_node_id": "Concept_CharlesDarwin",
+      "source_node_type": "Concept",
+      "relationship_type": "PROPOUNDS",
+      "target_node_id": "Concept_DarwinEvolutionTheory",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turns 14-18",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_EV_005"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Theory attributed to Darwin in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_761014_MW_CHANDIGARH_S06_REL_014",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "source_node_id": "Concept_Dhira",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "LECTURE_761014_MW_CHANDIGARH_S06_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S06 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_EV_002"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Ontology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "dhīra defined in verse line.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_761014_MW_CHANDIGARH_S06_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "source_node_id": "Concept_Transmigration",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_MaterialBody",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turns 6 & 8",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Transmigration entails change of body.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_761014_MW_CHANDIGARH_S06_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "source_node_id": "LECTURE_761014_MW_CHANDIGARH_S06_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_761014_MW_CHANDIGARH_S06_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 14",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Compartment analogy illustrates karma-body.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_761014_MW_CHANDIGARH_S06_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "source_node_id": "LECTURE_761014_MW_CHANDIGARH_S06_AN_002",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_761014_MW_CHANDIGARH_S06_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 8",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Journey analogy illustrates needed seriousness.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_761014_MW_CHANDIGARH_S06_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "source_node_id": "LECTURE_761014_MW_CHANDIGARH_S06_AN_002",
+      "source_node_type": "Analogy",
+      "relationship_type": "HAS_PLACE",
+      "target_node_id": "Concept_Chandigarh",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 8",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Place named in analogy.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_761014_MW_CHANDIGARH_S06_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "source_node_id": "LECTURE_761014_MW_CHANDIGARH_S06_AN_002",
+      "source_node_type": "Analogy",
+      "relationship_type": "HAS_PLACE",
+      "target_node_id": "Concept_Delhi",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 8",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Place named in analogy.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_761014_MW_CHANDIGARH_S06_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "source_node_id": "LECTURE_761014_MW_CHANDIGARH_S06_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Sanjaya",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 2",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Sañjaya named as noting the Gītā.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_761014_MW_CHANDIGARH_S06_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "source_node_id": "LECTURE_761014_MW_CHANDIGARH_S06_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Vyasadeva",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 2",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Vyāsadeva named as writer.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_761014_MW_CHANDIGARH_S06_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "source_node_id": "LECTURE_761014_MW_CHANDIGARH_S06_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 2",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Kṛṣṇa named as speaker of the Gītā.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_761014_MW_CHANDIGARH_S06_REL_023",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "source_node_id": "LECTURE_761014_MW_CHANDIGARH_S06_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_761014_MW_CHANDIGARH_S06_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S06 turns 5-8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Question explicitly answered.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_761014_MW_CHANDIGARH_S06_REL_024",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "source_node_id": "Concept_Karma",
+      "source_node_type": "Concept",
+      "relationship_type": "DISTINGUISHES",
+      "target_node_id": "Concept_SpeciesOfLife",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 14",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_EV_004"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Karma allots which of the species one enters.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_761014_MW_CHANDIGARH_S06_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S06 turn 2",
+      "canonical_source_reference": "Morning Walk, 1976-10-14, Chandigarh, S06 T002",
+      "raw_text_pointer": "Kṛṣṇa was speaking, and Sañjaya was noting, and that was written by Vyāsadeva in the Mahābhārata.",
+      "short_evidence_phrase": "Kṛṣṇa spoke; Sañjaya noted; Vyāsadeva wrote",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_761014_MW_CHANDIGARH_S06_EV_002",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S06 turn 4",
+      "canonical_source_reference": "Bhagavad-gītā 2.13",
+      "raw_text_pointer": "tathā dehāntara-prāptir dhīras tatra na muhyati",
+      "short_evidence_phrase": "dhīras tatra na muhyati (BG 2.13)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted verbatim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_761014_MW_CHANDIGARH_S06_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S06 turn 10",
+      "canonical_source_reference": "Padma Purāṇa (species enumeration verse)",
+      "raw_text_pointer": "jalajā nava-lakṣāṇi sthāvarā lakṣa-viṁśati kṛmayo rudra-saṅkhyayaḥ pakṣīṇāṁ daśa-lakṣaṇam",
+      "short_evidence_phrase": "8,400,000 species enumeration",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted verbatim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_761014_MW_CHANDIGARH_S06_EV_004",
+      "applies_to_verse_ids": [
+        "SB_3_31_1"
+      ],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S06 turn 14",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 3.31.1",
+      "raw_text_pointer": "karmaṇā daiva-netreṇa jantur dehopapattaye",
+      "short_evidence_phrase": "body by karma under divine supervision (SB 3.31.1)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted verbatim (partial line).",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_761014_MW_CHANDIGARH_S06_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S06 turn 18",
+      "canonical_source_reference": "Morning Walk, 1976-10-14, Chandigarh, S06 T018",
+      "raw_text_pointer": "Speculation is no knowledge... Knowledge gathered from the authority, that is real knowledge.",
+      "short_evidence_phrase": "speculation is no knowledge; authority is real knowledge",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_761014_MW_CHANDIGARH_S06_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 2.13",
+      "citation_text_or_pointer": "S06 turn 4",
+      "quoted_text_as_appears": "tathā dehāntara-prāptir dhīras tatra na muhyati",
+      "quoted_text_iast": "tathā dehāntara-prāptir dhīras tatra na muhyati",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 2.13",
+      "appears_in_paragraph_id": "LECTURE_761014_MW_CHANDIGARH_S06_ST_T004",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_ST_T004"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_002",
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_Transmigration",
+        "Concept_Dhira"
+      ],
+      "normalized_reference_candidate": "BG_2_13",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇa (spoken); Vyāsadeva (compiler); Śrīla Prabhupāda (translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "tathā dehāntara-prāptir",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_2_13",
+      "linked_prabhupada_translation_node_candidate_id": "BG_2_13_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_2_13_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S06 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted with explicit marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_761014_MW_CHANDIGARH_S06_CIT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Padma Purāṇa",
+      "source_reference": "Padma Purāṇa (species enumeration)",
+      "citation_text_or_pointer": "S06 turn 10",
+      "quoted_text_as_appears": "jalajā nava-lakṣāṇi sthāvarā lakṣa-viṁśati kṛmayo rudra-saṅkhyayaḥ pakṣīṇāṁ daśa-lakṣaṇam",
+      "quoted_text_iast": "jalajā nava-lakṣāṇi sthāvarā lakṣa-viṁśati kṛmayo rudra-saṅkhyayaḥ pakṣīṇāṁ daśa-lakṣaṇam",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "[Padma Purāṇa]",
+      "appears_in_paragraph_id": "LECTURE_761014_MW_CHANDIGARH_S06_ST_T010",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_ST_T010"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_SpeciesOfLife"
+      ],
+      "normalized_reference_candidate": "PADMA_PURANA_SPECIES_VERSE",
+      "quoted_source_work_type": "purana",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": "Vyāsadeva (attributed)",
+      "quoted_source_tradition": "other",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "jalajā nava-lakṣāṇi",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": "Padma Purāṇa",
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 80,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S06 turn 10",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse quoted with Purāṇa marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_761014_MW_CHANDIGARH_S06_CIT_003",
+      "applies_to_verse_ids": [
+        "SB_3_31_1"
+      ],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 3.31.1",
+      "citation_text_or_pointer": "S06 turn 14",
+      "quoted_text_as_appears": "Karmaṇā daiva-netreṇa jantur dehopapattaye",
+      "quoted_text_iast": "karmaṇā daiva-netreṇa jantur dehopapattaye",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "SB 3.31.1",
+      "appears_in_paragraph_id": "LECTURE_761014_MW_CHANDIGARH_S06_ST_T014",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_ST_T014"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_Karma",
+        "Concept_MaterialBody"
+      ],
+      "normalized_reference_candidate": "SB_3_31_1",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (compiler); Śrīla Prabhupāda (translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "karmaṇā daiva-netreṇa",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_3_31_1",
+      "linked_prabhupada_translation_node_candidate_id": "SB_3_31_1_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_3_31_1_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S06 turn 14",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted with explicit marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_761014_MW_CHANDIGARH_S06_AN_001",
+      "applies_to_verse_ids": [
+        "SB_3_31_1"
+      ],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Train compartment classes and the body received by karma",
+      "source_domain": "Railway travel (first/second/third-class compartments; you enter the class you pay for)",
+      "target_domain": "Obtaining a species of body according to one's karma",
+      "analogy_summary": "Just as a passenger enters whichever compartment class he has paid for, the living entity receives whichever type of body his karma warrants; no class (species) becomes extinct.",
+      "illustrates_claim_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_007",
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_Karma",
+        "Concept_SpeciesOfLife",
+        "Concept_MaterialBody"
+      ],
+      "source_text_reference": "S06 turn 14",
+      "limitations": "An analogy of grading by payment; it does not detail the mechanics of subtle-body transfer or divine supervision beyond the karmic allotment.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit comparison in transcript.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "LECTURE_761014_MW_CHANDIGARH_S06_AN_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Preparing for a journey from Chandigarh to Delhi",
+      "source_domain": "Travel: going from Chandigarh to Delhi requires many arrangements",
+      "target_domain": "Preparing seriously for the change of body (next life)",
+      "analogy_summary": "Just as traveling from Chandigarh to Delhi requires careful arrangement, one should seriously prepare for the inevitable change of body, which is neglected.",
+      "illustrates_claim_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_Chandigarh",
+        "Concept_Delhi",
+        "Concept_Transmigration"
+      ],
+      "source_text_reference": "S06 turn 8",
+      "limitations": "Illustrates the need for preparation only; does not specify the actual means of preparation (which is devotional practice).",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit comparison in transcript.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_761014_MW_CHANDIGARH_S06_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Species of life have become extinct",
+      "view_summary": "That many animal species and genera (e.g. dinosaurs) have become extinct.",
+      "who_or_what_holds_view": "Audience member (Indian man 4), representing modern science",
+      "refuted_by_claim_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_006"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_007"
+      ],
+      "source_text_reference": "S06 turns 9-14",
+      "refutation_reason": "The 8,400,000 species always exist; bodies are obtained according to karma, so there is no question of a species becoming extinct.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "View and refutation both explicit.",
+      "senior_review_required": false,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "LECTURE_761014_MW_CHANDIGARH_S06_RV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Man evolved from monkey (Darwinian evolution)",
+      "view_summary": "That the human being evolved from the monkey, as per Darwin's theory of evolution.",
+      "who_or_what_holds_view": "Charles Darwin / modern evolutionary science (cited by the audience)",
+      "refuted_by_claim_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_007"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_007"
+      ],
+      "source_text_reference": "S06 turn 14",
+      "refutation_reason": "If man came from monkey, monkeys are not extinct; species are permanent and bodies are allotted by karma, so evolution-by-extinction is unfounded.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "View and refutation both explicit.",
+      "senior_review_required": false,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "LECTURE_761014_MW_CHANDIGARH_S06_RV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Speculation/observation is knowledge",
+      "view_summary": "That a theory drawn from observation and speculation (as Darwin's) constitutes knowledge.",
+      "who_or_what_holds_view": "Audience member / Darwin",
+      "refuted_by_claim_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_008"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_008"
+      ],
+      "source_text_reference": "S06 turns 16-18",
+      "refutation_reason": "Speculation is no knowledge; real knowledge is received from authority (the Vedas).",
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "View and refutation both explicit.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_761014_MW_CHANDIGARH_S06_PC_001",
+      "applies_to_verse_ids": [
+        "SB_3_31_1"
+      ],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "Karma determining the next body",
+      "process_type": "karmic_causal_sequence",
+      "source_text_reference": "S06 turn 14",
+      "central_claim_id": "LECTURE_761014_MW_CHANDIGARH_S06_CL_007",
+      "related_concept_ids": [
+        "Concept_Karma",
+        "Concept_SpeciesOfLife",
+        "Concept_MaterialBody"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Dharma and Duty",
+        "Ontology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_761014_MW_CHANDIGARH_S06_PC_001_STEP_001",
+          "step_label": "performs karma",
+          "step_description": "The living entity acts and accumulates karma in the present life.",
+          "source_text_reference": "S06 turn 14",
+          "related_concept_ids": [
+            "Concept_Karma"
+          ],
+          "leads_to_step_id": "LECTURE_761014_MW_CHANDIGARH_S06_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_761014_MW_CHANDIGARH_S06_PC_001_STEP_002",
+          "step_label": "graded under divine supervision",
+          "step_description": "Under divine supervision (daiva-netra), the karma qualifies the entity for a particular grade of body, like paying for a compartment class.",
+          "source_text_reference": "S06 turn 14",
+          "related_concept_ids": [
+            "Concept_Karma"
+          ],
+          "leads_to_step_id": "LECTURE_761014_MW_CHANDIGARH_S06_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_761014_MW_CHANDIGARH_S06_PC_001_STEP_003",
+          "step_label": "receives corresponding body",
+          "step_description": "The entity obtains a corresponding body from among the 8,400,000 species according to that karma.",
+          "source_text_reference": "S06 turn 14",
+          "related_concept_ids": [
+            "Concept_SpeciesOfLife",
+            "Concept_MaterialBody"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence implied by SB 3.31.1 and the compartment analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_761014_MW_CHANDIGARH_S06_INS_001",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "First thoroughly understand even a single line of the Bhagavad-gītā (e.g. BG 2.13 on transmigration) before moving on to other verses.",
+      "basis_claim_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_BhagavadGita",
+        "Concept_Transmigration"
+      ],
+      "source_text_reference": "S06 turn 4",
+      "application_domains": [
+        "study_material",
+        "devotee_training",
+        "preaching_content"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_761014_MW_CHANDIGARH_S06_INS_002",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Be serious about what kind of body you will receive after death, since there are 8,400,000 species; do not spoil the human life by neglecting this.",
+      "basis_claim_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_Transmigration",
+        "Concept_SpeciesOfLife"
+      ],
+      "source_text_reference": "S06 turn 8",
+      "application_domains": [
+        "spiritual_counseling",
+        "preaching_content",
+        "class_material"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly exhorted in dialogue.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_761014_MW_CHANDIGARH_S06_INS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "authority_instruction",
+      "instruction": "Accept real knowledge from authority (the Vedas), not from mental speculation such as Darwin's theory.",
+      "basis_claim_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_AuthoritativeKnowledge",
+        "Concept_Speculation"
+      ],
+      "source_text_reference": "S06 turns 16-18",
+      "application_domains": [
+        "epistemology",
+        "preaching_content",
+        "devotee_training"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_761014_MW_CHANDIGARH_S06_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "scriptural_episode",
+      "title_or_short_label": "Kṛṣṇa spoke the Gītā; Sañjaya noted it; Vyāsadeva recorded it",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Śrīla Prabhupāda recounts how the Bhagavad-gītā, though not written by Kṛṣṇa, was spoken by Him, heard and noted by Sañjaya, and written by Vyāsadeva within the Mahābhārata — hence its authority is intact.",
+      "characters_or_persons": [
+        "Kṛṣṇa",
+        "Sañjaya",
+        "Vyāsadeva"
+      ],
+      "places": [],
+      "time_context": "Mahābhārata era (narrated in 1976)",
+      "source_text_reference": "S06 turn 2",
+      "teaching_purpose": "supports_preaching",
+      "related_claim_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_BhagavadGita",
+        "Concept_Krishna",
+        "Concept_Sanjaya",
+        "Concept_Vyasadeva"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_IC_001"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Narration explicit in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": true,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "strong_supporting_authority",
+      "limitations": "A brief recounting establishing scriptural transmission; not a full narrative.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Epistemology",
+    "Ontology",
+    "Eschatology",
+    "Jiva-tattva",
+    "Cosmology",
+    "Anthropology of Life Forms",
+    "Comparative Philosophy",
+    "Modern Commentary Layer",
+    "Hermeneutics and Interpretation",
+    "Dharma and Duty",
+    "Theology / Bhagavat-tattva",
+    "Scriptural Citation Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_761014_MW_CHANDIGARH_S06_SVF_001",
+      "topic": "Rejection of species extinction / Darwinian evolution",
+      "detail": "Prabhupāda's refutation of species extinction and evolution is a strong apologetic point touching modern science; recommend review for public/preaching framing.",
+      "related_node_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_006",
+        "LECTURE_761014_MW_CHANDIGARH_S06_RV_001",
+        "LECTURE_761014_MW_CHANDIGARH_S06_RV_002"
+      ],
+      "senior_review_required": false,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "timestamp_start/timestamp_end",
+      "description": "No timestamps supplied; timestamp_status is PENDING_ALIGNMENT.",
+      "impact": "none_for_transcript_first",
+      "action_required": "align_later"
+    },
+    {
+      "gap_type": "char_offsets",
+      "layer_or_field": "char_start/char_end",
+      "description": "Character offsets not supplied in input for the segment.",
+      "impact": "low",
+      "action_required": "populate_in_postprocessing"
+    },
+    {
+      "gap_type": "quoted_translation",
+      "layer_or_field": "scriptural_source_nodes.quoted_translation",
+      "description": "Quoted verses (BG 2.13, SB 3.31.1, Padma Purāṇa) were recited in Sanskrit without their English translations in this segment.",
+      "impact": "none",
+      "action_required": "link_canonical_translation_in_registry"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Input speaker_turns carried authority_code P0B for Prabhupāda, but this is a Morning Walk (MW) unit whose manifest authority_profile is P0C; per the mandatory inherited-authority rule, all Prabhupāda-authored extracted nodes are emitted as P0C (can_define_siddhanta=false). Quoted scriptures retain their own quoted-source authority (P0A/S1).",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment refutes Darwinian evolution and species extinction and discusses Kṛṣṇa as speaker of the Gītā; flagged for normal review though not in the ultra-sensitive rasa/guru-tattva category.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "CROSS_SEGMENT_ANSWER_PENDING",
+      "detail": "BG 2.13 (tathā dehāntara-prāptir) discussed here was also quoted/discussed in earlier segments S01 and S04; continuity recorded as cross_segment_link_candidate.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "SCRIPT_TYPE_NOTE",
+      "detail": "Quoted Sanskrit verses appear in IAST (Latin script), not Devanagari; quoted_text_devanagari left null.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 4,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 4,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Prabhupāda node authority normalized to P0C per MW manifest despite P0B in input turns."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_761014_MW_CHANDIGARH_S06_Q_001",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "761014_MW_CHANDIGARH_S06_T005",
+      "question_text_or_pointer": "Kindly explain this line. (BG 2.13)",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S06 turn 5",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_761014_MW_CHANDIGARH_S06_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "761014_MW_CHANDIGARH_S06_T009",
+      "question_text_or_pointer": "Is the 8,400,000 figure fixed, given that species and genera have become extinct?",
+      "question_type": "objection",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S06 turns 9, 11, 13, 15, 17",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit objection sustained across several turns.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_761014_MW_CHANDIGARH_S06_Q_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "761014_MW_CHANDIGARH_S06_T019",
+      "question_text_or_pointer": "Are the published books with your comments/explanation, and from where can we get them?",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_ANS_003"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S06 turns 19, 21, 23",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit practical question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_761014_MW_CHANDIGARH_S06_ANS_001",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "answered_by_turn_id": "761014_MW_CHANDIGARH_S06_T006",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_003",
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_004"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S06 turns 6 & 8",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer to the request to explain BG 2.13.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_761014_MW_CHANDIGARH_S06_ANS_002",
+      "applies_to_verse_ids": [
+        "SB_3_31_1"
+      ],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "answered_by_turn_id": "761014_MW_CHANDIGARH_S06_T014",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_Q_002"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_005",
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_006",
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_007",
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_008"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S06 turns 10-18",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Sustained answer refuting extinction/evolution.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_761014_MW_CHANDIGARH_S06_ANS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761014_MW_CHANDIGARH_S06"
+      ],
+      "answered_by_turn_id": "761014_MW_CHANDIGARH_S06_T024",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_Q_003"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_761014_MW_CHANDIGARH_S06_CL_009"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S06 turns 20, 22, 24",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct practical answer.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_761014_MW_CHANDIGARH_S06_XL_001",
+      "link_type": "refers_back_to",
+      "from_node_id": "LECTURE_761014_MW_CHANDIGARH_S06_CIT_001",
+      "to_segment_id": "761014_MW_CHANDIGARH_S01",
+      "to_reference_hint": "BG 2.13 (dehino 'smin yathā dehe...) quoted and discussed in S01",
+      "evidence_span_or_pointer": "S06 turn 4 cites BG 2.13; the same verse opens the discussion in S01.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Same verse carried across segments.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_761014_MW_CHANDIGARH_S06_XL_002",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_761014_MW_CHANDIGARH_S06_CL_003",
+      "to_segment_id": "761014_MW_CHANDIGARH_S04",
+      "to_reference_hint": "Transmigration / BG 2.13 and mūḍha discussion in S04",
+      "evidence_span_or_pointer": "The transmigration teaching on BG 2.13 continues the S04 discussion of the same verse and the 'mūḍha' who do not believe in next birth.",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Topic continuity across segments.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No unrepresentable domains, node types, relationship types, or chunk/claim types emerged; the segment is covered by the existing schema (epistemology, eschatology, karma, modern-science refutation).",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_761014_MW_CHANDIGARH_S06",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept node IDs use the shared global registry prefix (Concept_*) per the global concept registry rule; all segment-local node IDs use the LECTURE_761014_MW_CHANDIGARH_S06_ prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "low",
+    "senior_review_required": false,
+    "safe_rewording_suggestion": null,
+    "notes": "Refutation of evolution/extinction is apologetic rather than doctrinally risky; no collapse of jīva/Paramātmā/Bhagavān distinctions in this segment."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Reconcile the P0B-in-input vs P0C-manifest authority for Prabhupāda turns during human review.",
+      "Populate char offsets and timestamps when alignment data becomes available."
+    ],
+    "minor_improvements": [
+      "Attach canonical English translations to the three quoted-verse nodes from the citation registry."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

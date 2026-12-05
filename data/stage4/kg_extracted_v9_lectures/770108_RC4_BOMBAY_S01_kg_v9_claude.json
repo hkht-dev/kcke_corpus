@@ -1,0 +1,3126 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_770108_RC4_BOMBAY_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "770108_RC4_BOMBAY_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "770108_RC4_BOMBAY.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_770108_RC4_BOMBAY_S01",
+    "lecture_id": "770108_RC4_BOMBAY",
+    "title": "Room Conversation",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "770108_RC4_BOMBAY_S01",
+    "segment_index": 1,
+    "total_segments": 5,
+    "previous_segment_id": null,
+    "next_segment_id": "770108_RC4_BOMBAY_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 770108_RC4_BOMBAY_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 770108_RC4_BOMBAY_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with quoted Sanskrit (Śrīmad-Bhāgavatam verses) and quoted Bengali (Narottama dāsa Ṭhākura song) within the speech.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); audience: Girirāja, Pradyumna",
+    "section_type": "qa_segment",
+    "date": "1977-01-08",
+    "place": "Bombay",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "770108_RC4_BOMBAY / Room Conversation / Segment S01",
+    "canonical_source_reference": "Room Conversation, Bombay, 8 January 1977, Segment 1",
+    "raw_text_ref": "LECTURE_770108_RC4_BOMBAY_S01 target segment",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": "KCKE pipeline manifest",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "770108_RC4_BOMBAY",
+    "lecture_title": "Room Conversation",
+    "date_iso": "1977-01-08",
+    "location": "Bombay",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "770108_RC4_BOMBAY_S01",
+    "segment_index": 1,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "NOT_AVAILABLE",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Prabhupāda: India is still for monarchy... (full target segment as delimited). Ends at Pradyumna quoting SB 9.22.8 and asking about 'jīva jīva'.",
+    "verse_refs": [
+      "SB_5_18_12",
+      "SB_9_22_8"
+    ],
+    "segment_discussed_refs": [
+      "SB_5_18_12",
+      "SB_9_22_8"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [
+      "SB_5_18_12",
+      "SB_9_22_8"
+    ],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "770108_RC4_BOMBAY_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "India is still for monarchy, not for democracy... She must be a pure devotee... She has respect for our movement... They are in power.",
+        "source_text_reference": "S01 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770108_RC4_BOMBAY_S01_T002",
+        "speaker": "Girirāja",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "confirmation",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That's true.",
+        "source_text_reference": "S01 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770108_RC4_BOMBAY_S01_T003",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "If I am in power, give the dog a bad name and hang it... The same story, the lion and the lamb... 'Might is right.' There has been so much propaganda and CIA, this Communist propaganda, this Blitz propaganda...",
+        "source_text_reference": "S01 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770108_RC4_BOMBAY_S01_T004",
+        "speaker": "Girirāja",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Bhavānanda.",
+        "source_text_reference": "S01 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770108_RC4_BOMBAY_S01_T005",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Bhavānanda. Nothing was done.",
+        "source_text_reference": "S01 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770108_RC4_BOMBAY_S01_T006",
+        "speaker": "Girirāja",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "confirmation",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. It's true.",
+        "source_text_reference": "S01 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770108_RC4_BOMBAY_S01_T007",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "And Lalitā says that 'I know Swāmījī is very exalted...' But what can I do? 'Come anyone.' Who is bad, who is good I do not know. But I know even bad man comes, he becomes a good man...",
+        "source_text_reference": "S01 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770108_RC4_BOMBAY_S01_T008",
+        "speaker": "Girirāja",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Lord Caitanya also welcomed.",
+        "source_text_reference": "S01 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770108_RC4_BOMBAY_S01_T009",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "other",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Hmm?",
+        "source_text_reference": "S01 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770108_RC4_BOMBAY_S01_T010",
+        "speaker": "Girirāja",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Lord Caitanya welcomed everyone.",
+        "source_text_reference": "S01 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770108_RC4_BOMBAY_S01_T011",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Lord Caitanya's movement is pāpī tāpī yata chilo hari-nāme uddharilo. All sinful men, all suffering humanity, simply by chanting Hare Kṛṣṇa... Tāra sākṣī jagāi mādhāi... This is Narottama dāsa Ṭhākura's song. So you have to ask anything?",
+        "source_text_reference": "S01 turn 11",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770108_RC4_BOMBAY_S01_T012",
+        "speaker": "Pradyumna",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Just one thing... about that Jarāsandha... the story in Mahābhārata is that one half came from one wife and another half came from another.",
+        "source_text_reference": "S01 turn 12",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770108_RC4_BOMBAY_S01_T013",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "confirmation",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes.",
+        "source_text_reference": "S01 turn 13",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770108_RC4_BOMBAY_S01_T014",
+        "speaker": "Pradyumna",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "And it said, anyasyām api bhāryāyāṁ śakale dve bṛhadrathāt... SB 9.22.8... And they're joined by Jarā. Jīva jīveti krīḍantyā jarāsandho 'bhavat sutaḥ. So jīva jīva? Become...",
+        "source_text_reference": "S01 turn 14",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "LECTURE_770108_RC4_BOMBAY_S01",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_770108_RC4_BOMBAY_S01",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation Bombay 1977-01-08 Segment 1",
+      "work_id": "770108_RC4_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_5_18_12",
+        "SB_9_22_8"
+      ],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "parent_node_id": "770108_RC4_BOMBAY",
+      "source_text_reference": "Segment S01",
+      "canonical_source_reference": "Room Conversation, Bombay, 8 January 1977, Segment 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity explicitly delimited by markers.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_770108_RC4_BOMBAY_S01_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn (monarchy / ideal devotee ruler)",
+      "work_id": "770108_RC4_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_5_18_12"
+      ],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "parent_node_id": "LECTURE_770108_RC4_BOMBAY_S01",
+      "source_text_reference": "S01 turn 1",
+      "canonical_source_reference": "Room Conversation, Bombay, 8 January 1977",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_770108_RC4_BOMBAY_S01_T011",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn (Caitanya movement / Narottama song)",
+      "work_id": "770108_RC4_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 11,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "parent_node_id": "LECTURE_770108_RC4_BOMBAY_S01",
+      "source_text_reference": "S01 turn 11",
+      "canonical_source_reference": "Room Conversation, Bombay, 8 January 1977",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; touches deliverance/soteriology.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_770108_RC4_BOMBAY_S01_CIT_001",
+      "node_type": "ScripturalCitation",
+      "label": "SB 5.18.12 yasyāsti bhaktir bhagavaty akiñcanā",
+      "work_id": "SB",
+      "chapter_id": "SB_5_18",
+      "verse_id": "SB_5_18_12",
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_5_18_12"
+      ],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "parent_node_id": "LECTURE_770108_RC4_BOMBAY_S01_T001",
+      "source_text_reference": "S01 turn 1",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 5.18.12",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse fragment quoted with explicit SB 5.18.12 marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_770108_RC4_BOMBAY_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "India is still for monarchy, not for democracy. They would like. If they get ideal king, they'll accept it.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "parent_ref": "LECTURE_770108_RC4_BOMBAY_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "India is still for monarchy, not for democracy... If they get ideal king, they'll accept it.",
+      "source_text_reference": "S01 turn 1",
+      "summary": "Prabhupāda observes that India is still oriented toward monarchy and would accept an ideal king.",
+      "answers_questions": [
+        "What form of governance does India still favor?"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Sociology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_REL_001"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn 1",
+      "addressed_to": "Girirāja",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated conversational opinion; context-bound socio-political remark.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_770108_RC4_BOMBAY_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "So if you can, and if she's serious, let her become ideal. The people will worship him like God. But she must be sincere... Yasyāsti bhaktir bhagavaty akiñcanā. She must be a pure devotee, then everything will...",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_5_18_12"
+      ],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "parent_ref": "LECTURE_770108_RC4_BOMBAY_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "...let her become ideal. The people will worship him like God. But she must be sincere... pure devotee...",
+      "source_text_reference": "S01 turn 1",
+      "summary": "An ideal ruler must be a sincere pure devotee; then the people will worship such a ruler like God — grounded in SB 5.18.12 (one who has unflinching devotion possesses all good qualities).",
+      "answers_questions": [
+        "What qualifies a ruler to be worshiped by the people?"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Bhakti Science",
+        "Ethics and Character"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_REL_002",
+        "LECTURE_770108_RC4_BOMBAY_S01_REL_003",
+        "LECTURE_770108_RC4_BOMBAY_S01_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn 1",
+      "addressed_to": "Girirāja",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated and supported by a quoted verse fragment, but applied to a specific contextual situation (a political figure).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_770108_RC4_BOMBAY_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "If I am in power, give the dog a bad name and hang it. Who is going to check me? The same story, the lion and the lamb... 'Might is right.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "parent_ref": "LECTURE_770108_RC4_BOMBAY_S01_T003",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "...give the dog a bad name and hang it... the lion and the lamb... 'Might is right.' There has been so much propaganda...",
+      "source_text_reference": "S01 turn 3",
+      "summary": "Those in power operate by 'might is right' and can act arbitrarily without check; illustrated by the lion-and-lamb fable and the proverb of giving a dog a bad name.",
+      "answers_questions": [
+        "How do those in power behave when unchecked?"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Sociology",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "claim_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_REL_005",
+        "LECTURE_770108_RC4_BOMBAY_S01_REL_006",
+        "LECTURE_770108_RC4_BOMBAY_S01_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_ST_001"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn 3",
+      "addressed_to": "Girirāja",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Fable and principle directly narrated by the speaker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_770108_RC4_BOMBAY_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "But what can I do? I will, 'Come anyone.' Who is bad, who is good I do not know. But I know even bad man comes, he becomes a good man. That I know.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "parent_ref": "LECTURE_770108_RC4_BOMBAY_S01_T007",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "'Come anyone.' ... even bad man comes, he becomes a good man. ... How can I discriminate who is bad or who is good?",
+      "source_text_reference": "S01 turn 7",
+      "summary": "Everyone is welcomed into the movement without discrimination, because even a bad man who comes becomes a good man.",
+      "answers_questions": [
+        "Why welcome everyone regardless of their apparent character?"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn 7",
+      "addressed_to": "Girirāja",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated principle of open-hearted preaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_770108_RC4_BOMBAY_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Lord Caitanya's movement is pāpī tāpī yata chilo hari-nāme uddharilo. All sinful men, all suffering humanity, simply by chanting Hare Kṛṣṇa, they were... Tāra sākṣī jagāi mādhāi. You see the Jagāi-Mādhāi, how they became Vaiṣṇava. This is Narottama dāsa Ṭhākura's song.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "parent_ref": "LECTURE_770108_RC4_BOMBAY_S01_T011",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Lord Caitanya's movement... All sinful men, all suffering humanity, simply by chanting Hare Kṛṣṇa... the Jagāi-Mādhāi, how they became Vaiṣṇava. This is Narottama dāsa Ṭhākura's song.",
+      "source_text_reference": "S01 turn 11",
+      "summary": "Lord Caitanya's movement delivered all sinful and suffering people simply by chanting Hare Kṛṣṇa, the witnesses being Jagāi and Mādhāi who became Vaiṣṇavas — grounded in Narottama dāsa Ṭhākura's song.",
+      "answers_questions": [
+        "How does Lord Caitanya's movement deliver even sinful people?",
+        "What is the proof that chanting delivers the fallen?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology",
+        "Preaching and Mission Layer",
+        "History / Sacred History"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_CL_005",
+        "LECTURE_770108_RC4_BOMBAY_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_REL_009",
+        "LECTURE_770108_RC4_BOMBAY_S01_REL_010",
+        "LECTURE_770108_RC4_BOMBAY_S01_REL_011",
+        "LECTURE_770108_RC4_BOMBAY_S01_REL_012"
+      ],
+      "process_chain_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_ST_002"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn 11",
+      "addressed_to": "Girirāja",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated and supported by a quoted ācārya song and the Jagāi-Mādhāi example; soteriology-sensitive so flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_770108_RC4_BOMBAY_S01_ST_bhakti",
+      "applies_to_verse_ids": [
+        "SB_5_18_12"
+      ],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "bhakti",
+      "legacy_transliteration": null,
+      "base_form": "bhakti",
+      "english_gloss": "devotion; devotional service (here akiñcana bhakti, unflinching/unalloyed devotion)",
+      "grammar_note": "From 'yasyāsti bhaktir bhagavaty akiñcanā'.",
+      "source_text_reference": "S01 turn 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_PureDevotee"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term quoted from SB 5.18.12 fragment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_770108_RC4_BOMBAY_S01_ST_vaisnava",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "vaiṣṇava",
+      "legacy_transliteration": null,
+      "base_form": "vaiṣṇava",
+      "english_gloss": "a devotee of Viṣṇu/Kṛṣṇa",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 11",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_PureDevotee",
+        "Concept_DeliveranceOfTheSinful"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Term spoken in context of Jagāi-Mādhāi becoming Vaiṣṇava.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_IdealRuler",
+      "label": "Ideal Ruler / Ideal King",
+      "type": "domain_concept",
+      "aliases": [
+        "ideal king",
+        "ideal monarch"
+      ],
+      "sanskrit_labels": [],
+      "description": "A ruler whom the people will accept and worship because of genuine qualification.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_770108_RC4_BOMBAY_S01_IC_001",
+        "LECTURE_770108_RC4_BOMBAY_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_IdealKing",
+        "Concept_RajarsiLeader"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept directly discussed; merge candidate pending registry resolution.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PureDevotee",
+      "label": "Pure Devotee",
+      "type": "theological_entity",
+      "aliases": [
+        "sincere devotee",
+        "akiñcana bhakta"
+      ],
+      "sanskrit_labels": [
+        "bhakti",
+        "akiñcana"
+      ],
+      "description": "One possessing unflinching, unalloyed devotion to the Supreme Lord, thereby possessing all good qualities (per SB 5.18.12).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_770108_RC4_BOMBAY_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_770108_RC4_BOMBAY_S01_ST_bhakti"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_PureDevotionalService",
+        "Concept_Bhakta"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept central to the ruler claim and grounded in quoted verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MightIsRight",
+      "label": "Might Is Right (arbitrary power)",
+      "type": "modern_concept",
+      "aliases": [
+        "law of the jungle",
+        "rule of the strong"
+      ],
+      "sanskrit_labels": [],
+      "description": "The principle that whoever holds power can act arbitrarily and justify it, without being checked.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_770108_RC4_BOMBAY_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MightIsRight"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named and illustrated by a fable.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ChantingTheHolyName",
+      "label": "Chanting the Holy Name (Hare Kṛṣṇa)",
+      "type": "practice",
+      "aliases": [
+        "hari-nāma",
+        "saṅkīrtana",
+        "chanting Hare Kṛṣṇa"
+      ],
+      "sanskrit_labels": [
+        "hari-nāma"
+      ],
+      "description": "The devotional practice of chanting the holy names of the Lord, the process by which Lord Caitanya's movement delivers the fallen.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 11"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_770108_RC4_BOMBAY_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HarinamaSankirtana",
+        "Concept_ChantingHolyName"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Core practice named; soteriology-linked so flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DeliveranceOfTheSinful",
+      "label": "Deliverance of the Sinful and Suffering",
+      "type": "state",
+      "aliases": [
+        "uddhāra of pāpī-tāpī",
+        "upliftment of the fallen"
+      ],
+      "sanskrit_labels": [
+        "pāpī",
+        "tāpī"
+      ],
+      "description": "The uplifting/liberation of all sinful and suffering people, as effected by Lord Caitanya's movement through chanting.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 11"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_770108_RC4_BOMBAY_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_770108_RC4_BOMBAY_S01_ST_vaisnava"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DeliveranceOfFallenSouls"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Soteriology-sensitive concept directly stated; senior review required.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LordCaitanyaMovement",
+      "label": "Lord Caitanya's Movement (Saṅkīrtana Movement)",
+      "type": "domain_concept",
+      "aliases": [
+        "Caitanya's saṅkīrtana movement",
+        "Hare Kṛṣṇa movement"
+      ],
+      "sanskrit_labels": [],
+      "description": "The movement inaugurated by Lord Caitanya that delivers the fallen through congregational chanting of the holy name.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 11"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_770108_RC4_BOMBAY_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Preaching and Mission Layer",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SankirtanaMovement"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Movement explicitly named.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_LordCaitanya",
+      "label": "Lord Caitanya (Śrī Caitanya Mahāprabhu)",
+      "type": "person",
+      "aliases": [
+        "Caitanya Mahāprabhu",
+        "Lord Caitanya"
+      ],
+      "sanskrit_labels": [],
+      "description": "The inaugurator of the saṅkīrtana movement referenced by Prabhupāda as welcoming and delivering everyone.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 11"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_770108_RC4_BOMBAY_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_CaitanyaMahaprabhu"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_NarottamaDasaThakura",
+      "label": "Narottama dāsa Ṭhākura",
+      "type": "person",
+      "aliases": [
+        "Narottama dāsa Ṭhākura"
+      ],
+      "sanskrit_labels": [],
+      "description": "Gauḍīya Vaiṣṇava ācārya, author of the song quoted (Hari Hari Biphale) containing 'pāpī tāpī yata chilo hari-nāme uddharilo'.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 11"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_770108_RC4_BOMBAY_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Aesthetics and Divine Art"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_NarottamaDasaThakura"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly as author of the song.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_JagaiMadhai",
+      "label": "Jagāi and Mādhāi",
+      "type": "person",
+      "aliases": [
+        "Jagāi-Mādhāi"
+      ],
+      "sanskrit_labels": [],
+      "description": "Two notorious sinners of Lord Caitanya's time who became Vaiṣṇavas, cited as the witnesses/proof of deliverance through the holy name.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 11"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_770108_RC4_BOMBAY_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_JagaiAndMadhai"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly as example.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_770108_RC4_BOMBAY_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "India is still for monarchy, not for democracy... If they get ideal king, they'll accept it.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "claim_text": "India is still inclined toward monarchy rather than democracy, and the people would accept an ideal king.",
+      "claim_type": "sociological",
+      "source_text_reference": "S01 turn 1",
+      "basis_chunk_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Sociology"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn 1",
+      "addressed_to": "Girirāja",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated conversational observation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_770108_RC4_BOMBAY_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "She must be sincere... Yasyāsti bhaktir bhagavaty akiñcanā... She must be a pure devotee... The people will worship him like God.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_5_18_12"
+      ],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "claim_text": "For a ruler to be worshiped by the people like God, that ruler must be sincere — a pure devotee — since one who has unflinching devotion to the Lord possesses all good qualities.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 1",
+      "basis_chunk_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_IC_002"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Leadership and Political Science",
+        "Ethics and Character"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn 1",
+      "addressed_to": "Girirāja",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated and grounded in quoted SB 5.18.12 fragment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_770108_RC4_BOMBAY_S01_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "If I am in power... Who is going to check me?... 'Might is right.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "claim_text": "Those who hold power operate by the principle of 'might is right' — acting arbitrarily on any pretext because no one can check them.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S01 turn 3",
+      "basis_chunk_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_IC_003"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Modern Commentary Layer"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn 3",
+      "addressed_to": "Girirāja",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated and illustrated by a fable.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_770108_RC4_BOMBAY_S01_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "even bad man comes, he becomes a good man. That I know.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "claim_text": "Everyone should be welcomed without discrimination, because even a bad man who comes to the movement becomes a good man.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 7",
+      "basis_chunk_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Consciousness Studies",
+        "Bhakti Science"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn 7",
+      "addressed_to": "Girirāja",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated preaching principle.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_770108_RC4_BOMBAY_S01_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "All sinful men, all suffering humanity, simply by chanting Hare Kṛṣṇa, they were [delivered].",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "claim_text": "Lord Caitanya's movement delivered all sinful men and all suffering humanity simply by chanting Hare Kṛṣṇa.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 11",
+      "basis_chunk_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_IC_005"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science",
+        "Preaching and Mission Layer"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn 11",
+      "addressed_to": "Girirāja",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated, grounded in Narottama dāsa Ṭhākura's song; soteriology-sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_770108_RC4_BOMBAY_S01_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "You see the Jagāi-Mādhāi, how they became Vaiṣṇava.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "claim_text": "Jagāi and Mādhāi are the witnesses/proof of deliverance through the holy name: they became Vaiṣṇavas.",
+      "claim_type": "historical",
+      "source_text_reference": "S01 turn 11",
+      "basis_chunk_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_IC_005"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_EV_004"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Soteriology"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn 11",
+      "addressed_to": "Girirāja",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated historical example supporting the deliverance claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_770108_RC4_BOMBAY_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770108_RC4_BOMBAY_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_770108_RC4_BOMBAY_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn explicitly states the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770108_RC4_BOMBAY_S01_REL_002",
+      "applies_to_verse_ids": [
+        "SB_5_18_12"
+      ],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770108_RC4_BOMBAY_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_770108_RC4_BOMBAY_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn states the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770108_RC4_BOMBAY_S01_REL_003",
+      "applies_to_verse_ids": [
+        "SB_5_18_12"
+      ],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770108_RC4_BOMBAY_S01_SSN_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_770108_RC4_BOMBAY_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 1 (SB 5.18.12)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted verse supports the pure-devotee qualification claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Citation carries its own quoted-source authority (P0A); the surrounding conversational claim remains P0C.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770108_RC4_BOMBAY_S01_REL_004",
+      "applies_to_verse_ids": [
+        "SB_5_18_12"
+      ],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770108_RC4_BOMBAY_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_770108_RC4_BOMBAY_S01_SSN_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda quotes SB 5.18.12 fragment in this turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770108_RC4_BOMBAY_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770108_RC4_BOMBAY_S01_T003",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_770108_RC4_BOMBAY_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn states the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770108_RC4_BOMBAY_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770108_RC4_BOMBAY_S01_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_770108_RC4_BOMBAY_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Lion-lamb fable illustrates the 'might is right' claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770108_RC4_BOMBAY_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770108_RC4_BOMBAY_S01_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "Concept_MightIsRight",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "'Give a dog a bad name and hang it' proverb illustrates arbitrary power.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770108_RC4_BOMBAY_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770108_RC4_BOMBAY_S01_T007",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_770108_RC4_BOMBAY_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 7",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn states the welcoming/transformation claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770108_RC4_BOMBAY_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770108_RC4_BOMBAY_S01_T011",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_770108_RC4_BOMBAY_S01_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 11",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn states the deliverance claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770108_RC4_BOMBAY_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770108_RC4_BOMBAY_S01_SSN_SONG_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_770108_RC4_BOMBAY_S01_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 11 (Narottama song)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "S2",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted ācārya song supports the deliverance claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770108_RC4_BOMBAY_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770108_RC4_BOMBAY_S01_T011",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_770108_RC4_BOMBAY_S01_SSN_SONG_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn 11",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Aesthetics and Divine Art"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda quotes Narottama dāsa Ṭhākura's song.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770108_RC4_BOMBAY_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770108_RC4_BOMBAY_S01_ST_002",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "SUPPORTS_CLAIM",
+      "target_node_id": "LECTURE_770108_RC4_BOMBAY_S01_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 11",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_EV_004"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Jagāi-Mādhāi example cited as proof of deliverance.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770108_RC4_BOMBAY_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_IdealRuler",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_PureDevotee",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda qualifies the ideal ruler as necessarily a pure devotee.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770108_RC4_BOMBAY_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_ChantingTheHolyName",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_DeliveranceOfTheSinful",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 11",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Chanting the holy name leads to deliverance of the sinful per this teaching.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770108_RC4_BOMBAY_S01_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "source_node_id": "Person_LordCaitanya",
+      "source_node_type": "Concept",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_ChantingTheHolyName",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 11",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Lord Caitanya's movement is characterized by chanting the holy name.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770108_RC4_BOMBAY_S01_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_LordCaitanyaMovement",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_DeliveranceOfTheSinful",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 11",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "The movement's effect is the deliverance of the fallen.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770108_RC4_BOMBAY_S01_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770108_RC4_BOMBAY_S01_SSN_SONG_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SPOKEN_BY",
+      "target_node_id": "Person_NarottamaDasaThakura",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 11",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Aesthetics and Divine Art",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda explicitly attributes the song to Narottama dāsa Ṭhākura.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770108_RC4_BOMBAY_S01_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770108_RC4_BOMBAY_S01_ST_002",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Person_JagaiMadhai",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 11",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_EV_004"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Jagāi-Mādhāi are the characters of the referenced episode.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_770108_RC4_BOMBAY_S01_REL_019",
+      "applies_to_verse_ids": [
+        "SB_5_18_12",
+        "SB_9_22_8"
+      ],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "source_node_id": "LECTURE_770108_RC4_BOMBAY_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_770108_RC4_BOMBAY_S01_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "Segment S01",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_770108_RC4_BOMBAY_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 1",
+      "canonical_source_reference": "Room Conversation, Bombay, 8 January 1977",
+      "raw_text_pointer": "India is still for monarchy, not for democracy... If they get ideal king, they'll accept it.",
+      "short_evidence_phrase": "India is still for monarchy",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_770108_RC4_BOMBAY_S01_EV_002",
+      "applies_to_verse_ids": [
+        "SB_5_18_12"
+      ],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 1",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 5.18.12 (quoted) within Room Conversation",
+      "raw_text_pointer": "She must be sincere... Yasyāsti bhaktir bhagavaty akiñcanā... She must be a pure devotee...",
+      "short_evidence_phrase": "yasyāsti bhaktir bhagavaty akiñcanā — pure devotee",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted verse fragment with explicit reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_770108_RC4_BOMBAY_S01_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 3",
+      "canonical_source_reference": "Room Conversation, Bombay, 8 January 1977",
+      "raw_text_pointer": "The same story, the lion and the lamb... 'Might is right.'",
+      "short_evidence_phrase": "lion and lamb — might is right",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation of fable and principle.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_770108_RC4_BOMBAY_S01_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 11",
+      "canonical_source_reference": "Room Conversation, Bombay, 8 January 1977 (quoting Narottama dāsa Ṭhākura)",
+      "raw_text_pointer": "pāpī tāpī yata chilo hari-nāme uddharilo... Tāra sākṣī jagāi mādhāi... how they became Vaiṣṇava.",
+      "short_evidence_phrase": "pāpī tāpī yata chilo hari-nāme uddharilo; witness Jagāi-Mādhāi",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S2",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 84,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted ācārya song plus named historical example.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_770108_RC4_BOMBAY_S01_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 7",
+      "canonical_source_reference": "Room Conversation, Bombay, 8 January 1977",
+      "raw_text_pointer": "even bad man comes, he becomes a good man. That I know.",
+      "short_evidence_phrase": "even bad man becomes good man",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_770108_RC4_BOMBAY_S01_SSN_CIT_001",
+      "applies_to_verse_ids": [
+        "SB_5_18_12"
+      ],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 5.18.12",
+      "citation_text_or_pointer": "Yasyāsti bhaktir bhagavaty akiñcanā (fragment quoted in S01 turn 1)",
+      "quoted_text_as_appears": "Yasyāsti bhaktir bhagavaty akiñcanā",
+      "quoted_text_iast": "yasyāsti bhaktir bhagavaty akiñcanā",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "SB 5.18.12",
+      "appears_in_paragraph_id": "LECTURE_770108_RC4_BOMBAY_S01_T001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_PureDevotee"
+      ],
+      "normalized_reference_candidate": "SB_5_18_12",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva / Śukadeva Gosvāmī (translated with commentary by Śrīla Prabhupāda)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "yasyāsti bhaktir",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Srimad-Bhagavatam",
+      "canonical_passage_candidate_id": "SB_5_18_12",
+      "linked_prabhupada_translation_node_candidate_id": "SB_5_18_12_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_5_18_12_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 80,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse fragment with explicit SB 5.18.12 marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_770108_RC4_BOMBAY_S01_SSN_SONG_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Hari Hari Biphale (Narottama dāsa Ṭhākura)",
+      "source_reference": "Narottama dāsa Ṭhākura, 'Hari Hari Biphale' — line 'pāpī tāpī yata chilo hari-nāme uddharilo / tāra sākṣī jagāi mādhāi'",
+      "citation_text_or_pointer": "pāpī tāpī yata chilo hari-nāme uddharilo ... Tāra sākṣī jagāi mādhāi (quoted in S01 turn 11)",
+      "quoted_text_as_appears": "pāpī tāpī yata chilo hari-nāme uddharilo ... Tāra sākṣī jagāi mādhāi",
+      "quoted_text_iast": "pāpī tāpī yata chilo hari-nāme uddharilo / tāra sākṣī jagāi mādhāi",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "All the sinful and suffering were delivered by the holy name; the witness of this is Jagāi and Mādhāi.",
+      "citation_marker_text": "This is Narottama dāsa Ṭhākura's song. (Hari Hari Biphale)",
+      "appears_in_paragraph_id": "LECTURE_770108_RC4_BOMBAY_S01_T011",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_T011"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_DeliveranceOfTheSinful",
+        "Concept_ChantingTheHolyName",
+        "Person_JagaiMadhai"
+      ],
+      "normalized_reference_candidate": "NarottamaDasa_HariHariBiphale",
+      "quoted_source_work_type": "acarya_song",
+      "quoted_source_category": "acarya_song",
+      "quoted_source_author_name": "Narottama dāsa Ṭhākura",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Bengali",
+      "quoted_text_language_code": "bn",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "Gauḍīya Vaiṣṇava bhajan/prayer song",
+      "quoted_source_opening_words": "pāpī tāpī yata chilo",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": "Hari Hari Biphale (Prārthanā / Narottama dāsa Ṭhākura songs)",
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 78,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 11",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S2",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Song line quoted and explicitly attributed to Narottama dāsa Ṭhākura.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "S2",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_770108_RC4_BOMBAY_S01_SSN_CIT_002",
+      "applies_to_verse_ids": [
+        "SB_9_22_8"
+      ],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 9.22.8",
+      "citation_text_or_pointer": "anyasyām api bhāryāyāṁ śakale dve bṛhadrathāt / ye mātrā bahir utsṛṣṭe jarayā cābhisandhite (read by Pradyumna in S01 turn 14)",
+      "quoted_text_as_appears": "anyasyām api bhāryāyāṁ\nśakale dve bṛhadrathāt\nye mātrā bahir utsṛṣṭe\njarayā cābhisandhite",
+      "quoted_text_iast": "anyasyām api bhāryāyāṁ śakale dve bṛhadrathāt / ye mātrā bahir utsṛṣṭe jarayā cābhisandhite",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "In the womb of two other wives, two parts were begotten from Bṛhadratha. The mothers, seeing such parts, rejected them. Later the she-demon Jarā joined the parts.",
+      "citation_marker_text": "SB 9.22.8",
+      "appears_in_paragraph_id": "LECTURE_770108_RC4_BOMBAY_S01_T014",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_T014"
+      ],
+      "citation_function": "other",
+      "supports_claim_ids": [],
+      "related_concept_ids": [],
+      "normalized_reference_candidate": "SB_9_22_8",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva / Śukadeva Gosvāmī (translated with commentary by Śrīla Prabhupāda)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "anyasyām api bhāryāyāṁ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Srimad-Bhagavatam",
+      "canonical_passage_candidate_id": "SB_9_22_8",
+      "linked_prabhupada_translation_node_candidate_id": "SB_9_22_8_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_9_22_8_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 82,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 14",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Full verse read aloud by an audience member (Pradyumna) with explicit SB 9.22.8 marker; it is part of his question, not a Prabhupāda teaching claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_770108_RC4_BOMBAY_S01_AN_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "cultural_example",
+      "title_or_label": "Give the dog a bad name and hang it",
+      "source_domain": "proverbial condemnation of a dog on a false pretext",
+      "target_domain": "those in power arbitrarily condemning/punishing on any pretext",
+      "analogy_summary": "Just as one gives a dog a bad name in order to justify hanging it, those in power fabricate a pretext to justify arbitrary action against the weak.",
+      "illustrates_claim_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_MightIsRight"
+      ],
+      "source_text_reference": "S01 turn 3",
+      "limitations": "A proverb illustrating arbitrary power; not a doctrinal statement.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Idiom used by the speaker to illustrate arbitrary power.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_770108_RC4_BOMBAY_S01_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "Deliverance of the sinful through chanting the holy name",
+      "process_type": "spiritual_progression",
+      "source_text_reference": "S01 turn 11",
+      "central_claim_id": "LECTURE_770108_RC4_BOMBAY_S01_CL_005",
+      "related_concept_ids": [
+        "Concept_ChantingTheHolyName",
+        "Concept_DeliveranceOfTheSinful",
+        "Person_JagaiMadhai"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_770108_RC4_BOMBAY_S01_PC_001_STEP_001",
+          "step_label": "sinful and suffering humanity",
+          "step_description": "All sinful men and all suffering humanity (pāpī tāpī) are the starting condition.",
+          "source_text_reference": "S01 turn 11",
+          "related_concept_ids": [
+            "Concept_DeliveranceOfTheSinful"
+          ],
+          "leads_to_step_id": "LECTURE_770108_RC4_BOMBAY_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_770108_RC4_BOMBAY_S01_PC_001_STEP_002",
+          "step_label": "chanting Hare Kṛṣṇa (holy name)",
+          "step_description": "Simply by chanting the holy name of the Lord (hari-nāma).",
+          "source_text_reference": "S01 turn 11",
+          "related_concept_ids": [
+            "Concept_ChantingTheHolyName"
+          ],
+          "leads_to_step_id": "LECTURE_770108_RC4_BOMBAY_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_770108_RC4_BOMBAY_S01_PC_001_STEP_003",
+          "step_label": "delivered / became Vaiṣṇava",
+          "step_description": "They were delivered and became Vaiṣṇavas (e.g. Jagāi-Mādhāi as witness).",
+          "source_text_reference": "S01 turn 11",
+          "related_concept_ids": [
+            "Concept_DeliveranceOfTheSinful",
+            "Person_JagaiMadhai"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence directly stated, grounded in ācārya song and historical example; soteriology-sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_770108_RC4_BOMBAY_S01_INS_001",
+      "applies_to_verse_ids": [
+        "SB_5_18_12"
+      ],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "understanding_instruction",
+      "instruction": "To be worthy of being worshiped as an ideal ruler, one must become sincere — a pure devotee of the Lord — since such a person possesses all good qualities.",
+      "basis_claim_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_IdealRuler",
+        "Concept_PureDevotee"
+      ],
+      "source_text_reference": "S01 turn 1",
+      "application_domains": [
+        "leadership",
+        "devotee_training",
+        "preaching_content"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied conduct instruction grounded in the ruler claim; context-bound.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_770108_RC4_BOMBAY_S01_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "Welcome everyone into the movement without discriminating who is good or bad, because even a bad man who comes becomes a good man.",
+      "basis_claim_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_LordCaitanyaMovement"
+      ],
+      "source_text_reference": "S01 turn 7",
+      "application_domains": [
+        "preaching_content",
+        "devotee_training"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 83,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Preaching instruction directly implied by the stated principle.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_770108_RC4_BOMBAY_S01_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "preaching_example",
+      "title_or_short_label": "The lion and the lamb",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "A lion drinking upstream and a lamb drinking downstream; the lion picks a quarrel ('you are muddying my water') though the lamb is downstream, then jumps over and kills it — showing that for the strong it is easy to destroy the weak on any pretext ('might is right').",
+      "characters_or_persons": [
+        "lion",
+        "lamb"
+      ],
+      "places": [],
+      "time_context": null,
+      "source_text_reference": "S01 turn 3",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_MightIsRight"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_IC_003"
+      ],
+      "related_analogy_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_AN_001"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Fable narrated directly by the speaker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Illustrative fable about arbitrary power, not a doctrinal conclusion.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "LECTURE_770108_RC4_BOMBAY_S01_ST_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "lila_reference",
+      "title_or_short_label": "Jagāi and Mādhāi became Vaiṣṇavas",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda references the deliverance of the two notorious sinners Jagāi and Mādhāi, who became Vaiṣṇavas during Lord Caitanya's movement, as the witness/proof that the holy name delivers the fallen.",
+      "characters_or_persons": [
+        "Jagāi",
+        "Mādhāi",
+        "Lord Caitanya"
+      ],
+      "places": [],
+      "time_context": "era of Lord Caitanya",
+      "source_text_reference": "S01 turn 11",
+      "teaching_purpose": "supports_preaching",
+      "related_claim_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_CL_005",
+        "LECTURE_770108_RC4_BOMBAY_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Person_JagaiMadhai",
+        "Concept_DeliveranceOfTheSinful",
+        "Concept_LordCaitanyaMovement"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_IC_005"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "senior_review_required": true,
+      "confidence_reason": "Referenced (not fully narrated) as proof of deliverance; soteriology-sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": true,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "strong_supporting_authority",
+      "limitations": "Referenced briefly; grounded in the quoted ācārya song (S2). Not independently siddhānta-defining.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Leadership and Political Science",
+    "Bhakti Science",
+    "Soteriology",
+    "Sociology",
+    "Preaching and Mission Layer",
+    "History / Sacred History",
+    "Ethics and Character",
+    "Modern Commentary Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_770108_RC4_BOMBAY_S01_SDF_001",
+      "topic": "deliverance/liberation through chanting the holy name",
+      "related_node_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_CL_005",
+        "LECTURE_770108_RC4_BOMBAY_S01_PC_001",
+        "Concept_DeliveranceOfTheSinful"
+      ],
+      "reason": "Soteriology (liberation/deliverance) is a sensitive topic requiring senior review per universal doctrinal rules.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "refuted_views",
+      "layer_or_field": "refuted_views",
+      "description": "No formal refuted doctrinal view is presented in this segment; 'might is right' is socio-political commentary, not a doctrine being refuted.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "answer_nodes",
+      "layer_or_field": "answer_nodes",
+      "description": "Pradyumna's question about the meaning of 'jīva jīva' (Jarāsandha) is asked at the very end of this target segment; Prabhupāda's answer falls in Segment S02 (read-only context) and is therefore not emitted here. Recorded as a cross_segment_link_candidate.",
+      "impact": "low",
+      "action_required": "resolve in later cross-segment linking pass"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "No timestamps available in the source; char offsets not supplied. Confidence not penalized per transcript-first rule, but segment ids used for stable linkage.",
+      "impact": "low",
+      "action_required": "align timestamps in a later pass"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Input speaker_turns and target metadata carried authority_code P0B for Prabhupāda turns, but the lecture manifest (room conversation, RC*) authority_code is P0C with can_define_siddhanta=false. Per the mandatory inherited-authority rule for RC/MW/IV units, all Prabhupāda-derived nodes were emitted as P0C (SRILA_PRABHUPADA_PRIMARY), not P0B. Flagged for human confirmation.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Deliverance/liberation (soteriology) is discussed in the Caitanya-movement teaching; relevant nodes set senior_review_required=true.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "CROSS_SEGMENT_ANSWER_PENDING",
+      "detail": "Pradyumna's question on 'jīva jīva' / Jarāsandha (SB 9.22.8) is answered in Segment S02, outside the target markers. Emitted as cross_segment_link_candidate, not as a finished edge or answer node.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "SCRIPT_TYPE_NOTE",
+      "detail": "Quoted Sanskrit (SB 5.18.12, SB 9.22.8) and Bengali (Narottama song) appear in Latin/IAST transliteration within an English conversation; preserved as quoted-source nodes, not Devanagari/Bengali script.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "Segment opens with [indistinct] [break] markers; no extractable content lost beyond the audible teaching.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": true,
+    "warnings": [
+      "Prabhupāda turn authority normalized from input P0B to manifest-inherited P0C."
+    ]
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 6,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 4,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [
+      "Authority normalization P0B→P0C per RC* inheritance rule."
+    ],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "NOT_AVAILABLE",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "PASS",
+    "blocking_issues": [],
+    "warnings": [
+      "Soteriology-sensitive claims flagged for senior review; authority inheritance normalization applied."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_770108_RC4_BOMBAY_S01_Q_001",
+      "applies_to_verse_ids": [
+        "SB_9_22_8"
+      ],
+      "applies_to_segment_ids": [
+        "770108_RC4_BOMBAY_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "770108_RC4_BOMBAY_S01_T012",
+      "question_text_or_pointer": "About Jarāsandha: the text says 'one wife', but the Mahābhārata story is that each half came from a different wife — and what does 'jīva jīva' (SB 9.22.8) mean?",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [],
+      "cross_segment_answer_candidate_ids": [
+        "LECTURE_770108_RC4_BOMBAY_S01_CSL_001"
+      ],
+      "source_text_reference": "S01 turns 12 and 14",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Audience question explicitly posed; its answer continues into Segment S02.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_770108_RC4_BOMBAY_S01_CSL_001",
+      "link_type": "question_answered_by",
+      "from_node_id": "LECTURE_770108_RC4_BOMBAY_S01_Q_001",
+      "to_segment_id": "770108_RC4_BOMBAY_S02",
+      "to_reference_hint": "Prabhupāda explains 'jīva jīva' = 'Become alive / Get into life' and the joining of Jarāsandha's parts (SB 9.22.8).",
+      "evidence_span_or_pointer": "S01 turn 14 ends with 'So jīva jīva? Become...'; the answer begins S02 'Prabhupāda: Become alive.'",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "The question's answer directly continues at the start of Segment S02.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "Nothing beyond the registered schema; the segment is socio-political commentary plus a bhakti/soteriology teaching, all representable by existing domains, node types, and relationship verbs.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_770108_RC4_BOMBAY_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept/person IDs use canonical registry-style prefixes (Concept_/Person_) per P0.5 rather than the segment prefix, consistent with the global concept registry requirement; all segment-scoped structural, claim, chunk, relationship, evidence, citation, story, process, instruction, question, and cross-link IDs use the LECTURE_770108_RC4_BOMBAY_S01 prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "All sinful men, all suffering humanity, simply by chanting Hare Kṛṣṇa, they were [delivered]",
+        "why_risky": "Soteriology/liberation claim; correct per Gauḍīya conclusion but sensitive and context-dependent (implies seriousness/sincerity of chanting).",
+        "handling": "Marked senior_review_required; grounded in Narottama dāsa Ṭhākura's song and Jagāi-Mādhāi example."
+      }
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Retain as a faithful statement of Lord Caitanya's saṅkīrtana movement delivering the fallen through chanting the holy name; present with the scriptural basis (Narottama dāsa Ṭhākura) and historical witness (Jagāi-Mādhāi).",
+    "notes": "No doctrinal error detected; standard Gauḍīya Vaiṣṇava teaching, flagged only for sensitivity."
+  },
+  "repair_log": [
+    {
+      "issue_type": "missing_required_field",
+      "original_value": "Prabhupāda speaker_turns authority_code: P0B (from input)",
+      "corrected_value": "P0C (manifest-inherited for RC* room conversation)",
+      "reason": "Mandatory inherited-authority rule: RC/MW/IV units are P0C, can_define_siddhanta=false; P0B would wrongly elevate conversational authority.",
+      "review_required": true
+    }
+  ],
+  "postprocessing_status": "AUTO_REPAIRS_APPLIED_NEEDS_REVIEW",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Human confirmation of P0B→P0C authority normalization for this room conversation.",
+      "Senior review of soteriology-sensitive deliverance claim and process chain."
+    ],
+    "minor_improvements": [
+      "Timestamp alignment pending.",
+      "Cross-segment resolution of the Jarāsandha 'jīva jīva' answer in S02."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

@@ -1,0 +1,4321 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_761205_RC1_HYDERABAD_S05",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "761205_RC1_HYDERABAD_S05",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "761205_RC1_HYDERABAD.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_761205_RC1_HYDERABAD_S05",
+    "lecture_id": "761205_RC1_HYDERABAD",
+    "title": "Room Conversation",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "761205_RC1_HYDERABAD_S05",
+    "segment_index": 5,
+    "total_segments": 14,
+    "previous_segment_id": "761205_RC1_HYDERABAD_S04",
+    "next_segment_id": "761205_RC1_HYDERABAD_S06",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 761205_RC1_HYDERABAD_S05>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 761205_RC1_HYDERABAD_S05>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "inferred_from_context",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "mixed"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English room conversation with quoted Sanskrit (IAST) verses from Bhagavad-gītā",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); audience guests and devotees (non-authoritative)",
+    "section_type": "qa_segment",
+    "date": "1976-12-05",
+    "place": "Hyderabad",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "761205_RC1_HYDERABAD / segment S05",
+    "canonical_source_reference": "Room Conversation, Hyderabad, December 5, 1976, segment 5",
+    "raw_text_ref": "761205_RC1_HYDERABAD_S05",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "unknown",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "761205_RC1_HYDERABAD",
+    "lecture_title": "Room Conversation",
+    "date_iso": "1976-12-05",
+    "location": "Hyderabad",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "761205_RC1_HYDERABAD_S05",
+    "segment_index": 5,
+    "boundary_type": "speaker_turn_block",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Guest (3): Where is soul? ... Prabhupāda: ... Don't act like a monkey. That is better. What is that?",
+    "verse_refs": [],
+    "segment_discussed_refs": [
+      "BG_18_61",
+      "BG_4_13",
+      "BG_18_66",
+      "BG_3_8"
+    ],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [
+      "BG_18_61",
+      "BG_3_8",
+      "BG_4_13",
+      "BG_18_66"
+    ],
+    "basis_ref_confidence_score_percent": 85,
+    "speaker_turns": [
+      {
+        "turn_id": "761205_RC1_HYDERABAD_S05_T001",
+        "speaker": "Guest (3) [Indian man]",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Where is soul?",
+        "source_text_reference": "S05 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761205_RC1_HYDERABAD_S05_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "clarification",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Hmm?",
+        "source_text_reference": "S05 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761205_RC1_HYDERABAD_S05_T003",
+        "speaker": "Jagad-guru",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "He is asking where is the soul.",
+        "source_text_reference": "S05 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761205_RC1_HYDERABAD_S05_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Can you see? So soul is within the heart. When the soul goes away... The cause is that the heart, when it goes away, then the machine stops.",
+        "source_text_reference": "S05 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761205_RC1_HYDERABAD_S05_T005",
+        "speaker": "Guest (3)",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "God is within the soul also.",
+        "source_text_reference": "S05 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761205_RC1_HYDERABAD_S05_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. God is along with you. Īśvaraḥ sarva-bhūtānāṁ hṛd-deśe arjuna tiṣṭhati Bg. 18.61. He is there.",
+        "source_text_reference": "S05 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761205_RC1_HYDERABAD_S05_T007",
+        "speaker": "Guest (4) [Indian man]",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Swāmījī, in Bhagavad-gītā it is telling karma also and surrendering also. Now, how it is possible? In karma-kāṇḍa [indistinct].",
+        "source_text_reference": "S05 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761205_RC1_HYDERABAD_S05_T008",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Karma, if you do... Just like we are preaching so many people to surrender to Kṛṣṇa, but they will not do it... these boys, they have surrendered, but you have not surrendered.",
+        "source_text_reference": "S05 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761205_RC1_HYDERABAD_S05_T009",
+        "speaker": "Guest (4)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "[indistinct]",
+        "source_text_reference": "S05 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761205_RC1_HYDERABAD_S05_T010",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "First of all try to understand... The free will is there. If you don't surrender... niyataṁ kuru karma... cātur-varṇyaṁ mayā sṛṣṭaṁ... sarva-dharmān parityajya... [verse Bg. 3.8]",
+        "source_text_reference": "S05 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761205_RC1_HYDERABAD_S05_T011",
+        "speaker": "Devotee (3)",
+        "speaker_role": "reader",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "reader_context",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Should I read the translation?",
+        "source_text_reference": "S05 turn 11",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761205_RC1_HYDERABAD_S05_T012",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "other",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes.",
+        "source_text_reference": "S05 turn 12",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761205_RC1_HYDERABAD_S05_T013",
+        "speaker": "Devotee (3)",
+        "speaker_role": "reader",
+        "is_authoritative_teaching": false,
+        "turn_function": "reading",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "reader_context",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "\"Perform your prescribed duties, for action is better than inaction.\"",
+        "source_text_reference": "S05 turn 13",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761205_RC1_HYDERABAD_S05_T014",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "But if you have no prescribed duties, then you are animal. Just like monkey... Don't act like a monkey. That is better. What is that?",
+        "source_text_reference": "S05 turn 14",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "761205_RC1_HYDERABAD_S05",
+    "paragraphs": [
+      {
+        "paragraph_id": "761205_RC1_HYDERABAD_S05_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "T004 Prabhupāda answer on soul in heart and heart-failure/machine",
+        "source_text_reference": "S05 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "761205_RC1_HYDERABAD_S05_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "T006 Prabhupāda answer: God along with you, BG 18.61",
+        "source_text_reference": "S05 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "761205_RC1_HYDERABAD_S05_P003",
+        "paragraph_number": 3,
+        "paragraph_text_or_pointer": "T008 Prabhupāda on preaching surrender; not everyone surrenders",
+        "source_text_reference": "S05 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "761205_RC1_HYDERABAD_S05_P004",
+        "paragraph_number": 4,
+        "paragraph_text_or_pointer": "T010 Prabhupāda on free will, prescribed duty, four divisions, surrender, BG 3.8",
+        "source_text_reference": "S05 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "761205_RC1_HYDERABAD_S05_P005",
+        "paragraph_number": 5,
+        "paragraph_text_or_pointer": "T014 Prabhupāda on action vs inaction, monkey analogy",
+        "source_text_reference": "S05 turn 14",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_761205_RC1_HYDERABAD_S05",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation Hyderabad 1976-12-05 Segment 5",
+      "work_id": "761205_RC1_HYDERABAD",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 5,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_18_61",
+        "BG_4_13",
+        "BG_18_66",
+        "BG_3_8"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "parent_node_id": "761205_RC1_HYDERABAD",
+      "source_text_reference": "S05",
+      "canonical_source_reference": "Room Conversation, Hyderabad, Dec 5 1976, segment 5",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity explicit in manifest and markers.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "761205_RC1_HYDERABAD_S05_T004",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: soul within heart",
+      "work_id": "761205_RC1_HYDERABAD",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "parent_node_id": "LECTURE_761205_RC1_HYDERABAD_S05",
+      "source_text_reference": "S05 turn 4",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "761205_RC1_HYDERABAD_S05_T006",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: God along with you (BG 18.61)",
+      "work_id": "761205_RC1_HYDERABAD",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 6,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_18_61"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "parent_node_id": "LECTURE_761205_RC1_HYDERABAD_S05",
+      "source_text_reference": "S05 turn 6",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn with citation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "761205_RC1_HYDERABAD_S05_T008",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: not everyone surrenders",
+      "work_id": "761205_RC1_HYDERABAD",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 8,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "parent_node_id": "LECTURE_761205_RC1_HYDERABAD_S05",
+      "source_text_reference": "S05 turn 8",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "761205_RC1_HYDERABAD_S05_T010",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: free will, prescribed duty, surrender (BG 3.8/4.13/18.66)",
+      "work_id": "761205_RC1_HYDERABAD",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 10,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_3_8",
+        "BG_4_13",
+        "BG_18_66"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "parent_node_id": "LECTURE_761205_RC1_HYDERABAD_S05",
+      "source_text_reference": "S05 turn 10",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn with verse citations.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "761205_RC1_HYDERABAD_S05_T014",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: action vs inaction, monkey",
+      "work_id": "761205_RC1_HYDERABAD",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 14,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_3_8"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "parent_node_id": "LECTURE_761205_RC1_HYDERABAD_S05",
+      "source_text_reference": "S05 turn 14",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "761205_RC1_HYDERABAD_S05_T001",
+      "node_type": "Question",
+      "label": "Guest(3): Where is soul?",
+      "work_id": "761205_RC1_HYDERABAD",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "parent_node_id": "LECTURE_761205_RC1_HYDERABAD_S05",
+      "source_text_reference": "S05 turn 1",
+      "canonical_source_reference": null,
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "761205_RC1_HYDERABAD_S05_T007",
+      "node_type": "Question",
+      "label": "Guest(4): karma and surrender both in Gita?",
+      "work_id": "761205_RC1_HYDERABAD",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 7,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "parent_node_id": "LECTURE_761205_RC1_HYDERABAD_S05",
+      "source_text_reference": "S05 turn 7",
+      "canonical_source_reference": null,
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question (partly indistinct).",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "761205_RC1_HYDERABAD_S05_CIT_001",
+      "node_type": "ScripturalCitation",
+      "label": "BG 18.61 quoted",
+      "work_id": "BG",
+      "chapter_id": "BG_18",
+      "verse_id": "BG_18_61",
+      "sequence_number": 0,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_18_61"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "parent_node_id": "761205_RC1_HYDERABAD_S05_T006",
+      "source_text_reference": "S05 turn 6",
+      "canonical_source_reference": "Bhagavad-gītā 18.61",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly quoted with reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "761205_RC1_HYDERABAD_S05_CIT_004",
+      "node_type": "ScripturalCitation",
+      "label": "BG 3.8 quoted (full)",
+      "work_id": "BG",
+      "chapter_id": "BG_03",
+      "verse_id": "BG_3_8",
+      "sequence_number": 0,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_3_8"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "parent_node_id": "761205_RC1_HYDERABAD_S05_T010",
+      "source_text_reference": "S05 turn 10",
+      "canonical_source_reference": "Bhagavad-gītā 3.8",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 97,
+      "confidence_band": "high",
+      "confidence_reason": "Full verse quoted and translated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "761205_RC1_HYDERABAD_S05_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So soul is within the heart.",
+      "english_rendering_for_retrieval": "The soul is situated within the heart.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "parent_ref": "761205_RC1_HYDERABAD_S05_T004",
+      "parent_paragraph_id": "761205_RC1_HYDERABAD_S05_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Can you see? So soul is within the heart.",
+      "source_text_reference": "S05 turn 4",
+      "summary": "The soul is located within the heart.",
+      "answers_questions": [
+        "761205_RC1_HYDERABAD_S05_Q_001"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "761205_RC1_HYDERABAD_S05_CL_001"
+      ],
+      "relationship_ids": [
+        "761205_RC1_HYDERABAD_S05_REL_001"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct clear statement; jiva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "761205_RC1_HYDERABAD_S05_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "When the soul goes away ... everything is there, and still, you say 'heart failure'.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "parent_ref": "761205_RC1_HYDERABAD_S05_T004",
+      "parent_paragraph_id": "761205_RC1_HYDERABAD_S05_P001",
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "When the soul goes away, you cannot explain what happened. You say 'heart failure.' ... The nerves and the bones and the muscle and the blood, everything is there, and still, you say that 'It stopped.'",
+      "source_text_reference": "S05 turn 4",
+      "summary": "At death all bodily components remain but the body stops because the soul has departed; materialists label it 'heart failure' without knowing the real cause.",
+      "answers_questions": [
+        "761205_RC1_HYDERABAD_S05_Q_001"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology",
+        "Eschatology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "761205_RC1_HYDERABAD_S05_CL_002"
+      ],
+      "relationship_ids": [
+        "761205_RC1_HYDERABAD_S05_REL_002",
+        "761205_RC1_HYDERABAD_S05_REL_010"
+      ],
+      "process_chain_ids": [
+        "761205_RC1_HYDERABAD_S05_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear teaching; jiva-tattva/eschatology sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "761205_RC1_HYDERABAD_S05_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "just like machine is running, but somehow or other stopped ... The cause is that the heart, when it goes away, then the machine stops.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "parent_ref": "761205_RC1_HYDERABAD_S05_T004",
+      "parent_paragraph_id": "761205_RC1_HYDERABAD_S05_P001",
+      "chunk_sequence_number": 3,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "So just like machine is running, but somehow or other stopped, but you do not know what is the cause of stopping. The cause is that the heart, when it goes away, then the machine stops.",
+      "source_text_reference": "S05 turn 4",
+      "summary": "The body is compared to a machine that stops when the soul (the cause of its functioning) departs.",
+      "answers_questions": [
+        "761205_RC1_HYDERABAD_S05_Q_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "761205_RC1_HYDERABAD_S05_CL_002"
+      ],
+      "relationship_ids": [
+        "761205_RC1_HYDERABAD_S05_REL_010"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "761205_RC1_HYDERABAD_S05_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "God is along with you. Īśvaraḥ sarva-bhūtānāṁ hṛd-deśe arjuna tiṣṭhati Bg. 18.61. He is there.",
+      "english_rendering_for_retrieval": "God (Paramātmā) is present with the living entity, situated in the heart.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_61"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "parent_ref": "761205_RC1_HYDERABAD_S05_T006",
+      "parent_paragraph_id": "761205_RC1_HYDERABAD_S05_P002",
+      "chunk_sequence_number": 4,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Yes. God is along with you. Īśvaraḥ sarva-bhūtānāṁ hṛd-deśe arjuna tiṣṭhati Bg. 18.61. He is there.",
+      "source_text_reference": "S05 turn 6",
+      "summary": "God (the Supersoul) is present along with the living entity, situated in the heart, as stated in BG 18.61.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Jiva-tattva",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "761205_RC1_HYDERABAD_S05_CL_003"
+      ],
+      "relationship_ids": [
+        "761205_RC1_HYDERABAD_S05_REL_003",
+        "761205_RC1_HYDERABAD_S05_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement with verse citation; Paramātmā-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "761205_RC1_HYDERABAD_S05_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "The free will is there. If you don't surrender ... Now it is up to you to make your selection.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_66"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "parent_ref": "761205_RC1_HYDERABAD_S05_T010",
+      "parent_paragraph_id": "761205_RC1_HYDERABAD_S05_P004",
+      "chunk_sequence_number": 5,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "The free will is there. If you don't surrender... But if you are intelligent, then Kṛṣṇa says, sarva-dharmān parityajya mām ekam Bg. 18.66... Kṛṣṇa is giving all facilities. Now it is up to you to make your selection.",
+      "source_text_reference": "S05 turn 10",
+      "summary": "The living entity has free will; the intelligent surrender fully to Kṛṣṇa while the less intelligent perform prescribed duty; Kṛṣṇa gives the facility and the choice is one's own.",
+      "answers_questions": [
+        "761205_RC1_HYDERABAD_S05_Q_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Dharma and Duty",
+        "Psychology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "761205_RC1_HYDERABAD_S05_CL_004",
+        "761205_RC1_HYDERABAD_S05_CL_006"
+      ],
+      "relationship_ids": [
+        "761205_RC1_HYDERABAD_S05_REL_004",
+        "761205_RC1_HYDERABAD_S05_REL_006",
+        "761205_RC1_HYDERABAD_S05_REL_012"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "761205_RC1_HYDERABAD_S05_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct teaching with verse; surrender/bhakti sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "761205_RC1_HYDERABAD_S05_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Kṛṣṇa says, niyataṁ kuru karma tvaṁ karma jyāyo hy akarmaṇaḥ: 'Instead of sitting idly, better you do your prescribed duty.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_3_8"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "parent_ref": "761205_RC1_HYDERABAD_S05_T010",
+      "parent_paragraph_id": "761205_RC1_HYDERABAD_S05_P004",
+      "chunk_sequence_number": 6,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "If you don't surrender, then, Kṛṣṇa says, niyataṁ kuru karma tvaṁ karma jyāyo hy akarmaṇaḥ: 'Instead of sitting idly, better you do your prescribed duty.'",
+      "source_text_reference": "S05 turn 10",
+      "summary": "If one does not surrender, Kṛṣṇa instructs one to perform prescribed duty rather than remain idle (BG 3.8).",
+      "answers_questions": [
+        "761205_RC1_HYDERABAD_S05_Q_002"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Ethics and Character"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "761205_RC1_HYDERABAD_S05_CL_005"
+      ],
+      "relationship_ids": [
+        "761205_RC1_HYDERABAD_S05_REL_005",
+        "761205_RC1_HYDERABAD_S05_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "761205_RC1_HYDERABAD_S05_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct teaching backed by quoted verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "761205_RC1_HYDERABAD_S05_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "prescribed duty is cātur-varṇyaṁ mayā sṛṣṭaṁ guṇa-karma-vibhāgaśaḥ Bg. 4.13. According to guṇa and karma, there are four divisions.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_4_13"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "parent_ref": "761205_RC1_HYDERABAD_S05_T010",
+      "parent_paragraph_id": "761205_RC1_HYDERABAD_S05_P004",
+      "chunk_sequence_number": 7,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "So prescribed duty is cātur-varṇyaṁ mayā sṛṣṭaṁ guṇa-karma-vibhāgaśaḥ Bg. 4.13. According to guṇa and karma, there are four divisions. So if you are in the first-class division as brāhmaṇa, you do the brāhmaṇa's work. If you are a kṣatriya, you do the kṣatriya's...",
+      "source_text_reference": "S05 turn 10",
+      "summary": "Prescribed duty is organized by the four divisions (cātur-varṇya) created according to one's guṇa (quality) and karma (work), per BG 4.13.",
+      "answers_questions": [
+        "761205_RC1_HYDERABAD_S05_Q_002"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "761205_RC1_HYDERABAD_S05_CL_007"
+      ],
+      "relationship_ids": [
+        "761205_RC1_HYDERABAD_S05_REL_007",
+        "761205_RC1_HYDERABAD_S05_REL_008",
+        "761205_RC1_HYDERABAD_S05_REL_014"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct teaching backed by quoted verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "761205_RC1_HYDERABAD_S05_IC_008",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "But if you have no prescribed duties, then you are animal. Just like monkey ... Don't act like a monkey.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_3_8"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "parent_ref": "761205_RC1_HYDERABAD_S05_T014",
+      "parent_paragraph_id": "761205_RC1_HYDERABAD_S05_P005",
+      "chunk_sequence_number": 8,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "But if you have no prescribed duties, then you are animal. Just like monkey. What is his duty? He is jumping simply and creating havoc... Therefore it is said, niyataṁ kuru karma tvam: 'Act on your prescribed duties.' Don't act like a monkey.",
+      "source_text_reference": "S05 turn 14",
+      "summary": "Without prescribed duties a human acts like an animal — like a busy but purposeless monkey creating disturbance; hence one must act on prescribed duties (BG 3.8).",
+      "answers_questions": [],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Ethics and Character",
+        "Psychology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "761205_RC1_HYDERABAD_S05_CL_008"
+      ],
+      "relationship_ids": [
+        "761205_RC1_HYDERABAD_S05_REL_009",
+        "761205_RC1_HYDERABAD_S05_REL_015"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "761205_RC1_HYDERABAD_S05_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Clear teaching with analogy.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "761205_RC1_HYDERABAD_S05_ST_001",
+      "applies_to_verse_ids": [
+        "BG_3_8"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "niyata-karma",
+      "legacy_transliteration": null,
+      "base_form": "niyata-karma",
+      "english_gloss": "prescribed/regulated duty",
+      "grammar_note": "from niyataṁ kuru karma (BG 3.8)",
+      "source_text_reference": "S05 turn 10",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_PrescribedDuty"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken and explained.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "761205_RC1_HYDERABAD_S05_ST_002",
+      "applies_to_verse_ids": [
+        "BG_4_13"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "cātur-varṇya",
+      "legacy_transliteration": null,
+      "base_form": "cātur-varṇya",
+      "english_gloss": "the four divisions/orders of society",
+      "grammar_note": "from cātur-varṇyaṁ mayā sṛṣṭam (BG 4.13)",
+      "source_text_reference": "S05 turn 10",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_FourVarnas"
+      ],
+      "related_sanskrit_terms": [
+        "761205_RC1_HYDERABAD_S05_ST_003",
+        "761205_RC1_HYDERABAD_S05_ST_004"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken and explained.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "761205_RC1_HYDERABAD_S05_ST_003",
+      "applies_to_verse_ids": [
+        "BG_4_13"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "guṇa",
+      "legacy_transliteration": null,
+      "base_form": "guṇa",
+      "english_gloss": "quality (mode of material nature)",
+      "grammar_note": "criterion for the four divisions",
+      "source_text_reference": "S05 turn 10",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_FourVarnas"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "761205_RC1_HYDERABAD_S05_ST_004",
+      "applies_to_verse_ids": [
+        "BG_4_13"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "karma",
+      "legacy_transliteration": null,
+      "base_form": "karma",
+      "english_gloss": "work/activity",
+      "grammar_note": "criterion for the four divisions; also 'action'",
+      "source_text_reference": "S05 turn 10",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_FourVarnas",
+        "Concept_Action"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "761205_RC1_HYDERABAD_S05_ST_005",
+      "applies_to_verse_ids": [
+        "BG_18_66"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "sarva-dharmān parityajya",
+      "legacy_transliteration": null,
+      "base_form": "sarva-dharma-parityāga",
+      "english_gloss": "abandoning all varieties of religion/duty (full surrender)",
+      "grammar_note": "from BG 18.66",
+      "source_text_reference": "S05 turn 10",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_SurrenderToKrishna"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Phrase spoken partially.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "761205_RC1_HYDERABAD_S05_ST_006",
+      "applies_to_verse_ids": [
+        "BG_18_61"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "īśvara",
+      "legacy_transliteration": null,
+      "base_form": "īśvara",
+      "english_gloss": "the Supreme Lord / controller (here the Supersoul, Paramātmā)",
+      "grammar_note": "from īśvaraḥ sarva-bhūtānām (BG 18.61)",
+      "source_text_reference": "S05 turn 6",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Supersoul"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Term quoted within verse.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_IndividualSoul",
+      "label": "Individual soul (ātmā/jīva)",
+      "type": "ontological_entity",
+      "aliases": [
+        "soul",
+        "jīva",
+        "ātmā"
+      ],
+      "sanskrit_labels": [
+        "ātmā",
+        "jīva"
+      ],
+      "description": "The spiritual living entity situated within the heart, whose departure causes the body to stop functioning.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "761205_RC1_HYDERABAD_S05_IC_001",
+        "761205_RC1_HYDERABAD_S05_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "761205_RC1_HYDERABAD_S05_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "761205_RC1_HYDERABAD_S05_EV_001"
+      ],
+      "related_process_chain_ids": [
+        "761205_RC1_HYDERABAD_S05_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_IndividualSoul",
+        "Concept_Jiva",
+        "Concept_Atma"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Core jiva-tattva concept; per-segment merge needed.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Heart",
+      "label": "Heart (seat of the soul)",
+      "type": "ontological_entity",
+      "aliases": [
+        "hṛd-deśa",
+        "within the heart"
+      ],
+      "sanskrit_labels": [
+        "hṛd-deśa"
+      ],
+      "description": "The location within the body where both the individual soul and the Supersoul are situated.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 4",
+        "S05 turn 6"
+      ],
+      "source_occurrence_refs": [
+        "761205_RC1_HYDERABAD_S05_IC_001",
+        "761205_RC1_HYDERABAD_S05_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "761205_RC1_HYDERABAD_S05_CL_001"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Heart"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated location.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Supersoul",
+      "label": "Supersoul (Paramātmā / Īśvara)",
+      "type": "theological_entity",
+      "aliases": [
+        "Paramātmā",
+        "God within the heart",
+        "Īśvara"
+      ],
+      "sanskrit_labels": [
+        "paramātmā",
+        "īśvara"
+      ],
+      "description": "God present along with every living entity, situated in the heart, as stated in BG 18.61.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 6"
+      ],
+      "source_occurrence_refs": [
+        "761205_RC1_HYDERABAD_S05_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "761205_RC1_HYDERABAD_S05_ST_006"
+      ],
+      "defined_by_claim_ids": [
+        "761205_RC1_HYDERABAD_S05_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "761205_RC1_HYDERABAD_S05_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Jiva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Supersoul",
+        "Concept_Paramatma"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Paramātmā-tattva sensitive; backed by verse.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa",
+      "type": "person",
+      "aliases": [
+        "Kṛṣṇa",
+        "the Supreme Lord"
+      ],
+      "sanskrit_labels": [
+        "kṛṣṇa"
+      ],
+      "description": "The Supreme Personality of Godhead, who speaks the Bhagavad-gītā, prescribes duty and calls for surrender.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 10"
+      ],
+      "source_occurrence_refs": [
+        "761205_RC1_HYDERABAD_S05_IC_005",
+        "761205_RC1_HYDERABAD_S05_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named person; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Arjuna",
+      "label": "Arjuna",
+      "type": "person",
+      "aliases": [
+        "Arjuna"
+      ],
+      "sanskrit_labels": [
+        "arjuna"
+      ],
+      "description": "The recipient of Kṛṣṇa's instruction in the Bhagavad-gītā, addressed in BG 18.61.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 6"
+      ],
+      "source_occurrence_refs": [
+        "761205_RC1_HYDERABAD_S05_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Arjuna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named within quoted verse.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FreeWill",
+      "label": "Free will of the living entity",
+      "type": "domain_concept",
+      "aliases": [
+        "free will",
+        "independence",
+        "selection"
+      ],
+      "sanskrit_labels": [],
+      "description": "The living entity's capacity to choose whether or not to surrender to Kṛṣṇa; Kṛṣṇa does not force.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 10"
+      ],
+      "source_occurrence_refs": [
+        "761205_RC1_HYDERABAD_S05_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "761205_RC1_HYDERABAD_S05_CL_004"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FreeWill"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SurrenderToKrishna",
+      "label": "Surrender to Kṛṣṇa",
+      "type": "practice",
+      "aliases": [
+        "surrender",
+        "śaraṇāgati",
+        "sarva-dharmān parityajya"
+      ],
+      "sanskrit_labels": [
+        "śaraṇāgati"
+      ],
+      "description": "Full surrender unto Kṛṣṇa, the option recommended for the intelligent, giving up all other duties (BG 18.66).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 10"
+      ],
+      "source_occurrence_refs": [
+        "761205_RC1_HYDERABAD_S05_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "761205_RC1_HYDERABAD_S05_ST_005"
+      ],
+      "defined_by_claim_ids": [
+        "761205_RC1_HYDERABAD_S05_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "761205_RC1_HYDERABAD_S05_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "761205_RC1_HYDERABAD_S05_INS_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SurrenderToKrishna",
+        "Concept_Saranagati"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Bhakti/surrender sensitive; backed by verse.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PrescribedDuty",
+      "label": "Prescribed duty (niyata-karma)",
+      "type": "domain_concept",
+      "aliases": [
+        "prescribed duty",
+        "niyata-karma",
+        "regulated work"
+      ],
+      "sanskrit_labels": [
+        "niyata-karma"
+      ],
+      "description": "The regulated duty Kṛṣṇa enjoins for those who do not surrender, better than idleness or inaction (BG 3.8).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 10",
+        "S05 turn 14"
+      ],
+      "source_occurrence_refs": [
+        "761205_RC1_HYDERABAD_S05_IC_006",
+        "761205_RC1_HYDERABAD_S05_IC_008"
+      ],
+      "related_sanskrit_terms": [
+        "761205_RC1_HYDERABAD_S05_ST_001"
+      ],
+      "defined_by_claim_ids": [
+        "761205_RC1_HYDERABAD_S05_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "761205_RC1_HYDERABAD_S05_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "761205_RC1_HYDERABAD_S05_INS_001",
+        "761205_RC1_HYDERABAD_S05_INS_003"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_PrescribedDuty",
+        "Concept_NiyataKarma"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central concept of the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FourVarnas",
+      "label": "Four divisions of society (cātur-varṇya)",
+      "type": "domain_concept",
+      "aliases": [
+        "cātur-varṇya",
+        "four varṇas",
+        "four divisions"
+      ],
+      "sanskrit_labels": [
+        "cātur-varṇya"
+      ],
+      "description": "The four social divisions (brāhmaṇa, kṣatriya, vaiśya, śūdra) created by Kṛṣṇa according to guṇa and karma, within which prescribed duties fall (BG 4.13).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 10"
+      ],
+      "source_occurrence_refs": [
+        "761205_RC1_HYDERABAD_S05_IC_007"
+      ],
+      "related_sanskrit_terms": [
+        "761205_RC1_HYDERABAD_S05_ST_002",
+        "761205_RC1_HYDERABAD_S05_ST_003",
+        "761205_RC1_HYDERABAD_S05_ST_004"
+      ],
+      "defined_by_claim_ids": [
+        "761205_RC1_HYDERABAD_S05_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "761205_RC1_HYDERABAD_S05_EV_007"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FourVarnas",
+        "Concept_Varnashrama"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Stated with verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialBody",
+      "label": "Material body",
+      "type": "ontological_entity",
+      "aliases": [
+        "body",
+        "machine"
+      ],
+      "sanskrit_labels": [],
+      "description": "The material body, likened to a machine that functions only while the soul is present and stops when the soul departs.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "761205_RC1_HYDERABAD_S05_IC_002",
+        "761205_RC1_HYDERABAD_S05_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "761205_RC1_HYDERABAD_S05_CL_002"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "761205_RC1_HYDERABAD_S05_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialBody"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Body/machine distinction stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Intelligence",
+      "label": "Intelligence (as basis for surrender)",
+      "type": "domain_concept",
+      "aliases": [
+        "intelligent",
+        "intelligence"
+      ],
+      "sanskrit_labels": [],
+      "description": "The discrimination that leads one to choose full surrender to Kṛṣṇa rather than mere prescribed duty.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 10"
+      ],
+      "source_occurrence_refs": [
+        "761205_RC1_HYDERABAD_S05_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "761205_RC1_HYDERABAD_S05_CL_006"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Intelligence"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated as condition for surrender.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Action",
+      "label": "Action (karma, superior to inaction)",
+      "type": "domain_concept",
+      "aliases": [
+        "action",
+        "work",
+        "activity"
+      ],
+      "sanskrit_labels": [
+        "karma"
+      ],
+      "description": "Prescribed action, which is better than inaction; even bodily maintenance is impossible without work (BG 3.8).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 13",
+        "S05 turn 14"
+      ],
+      "source_occurrence_refs": [
+        "761205_RC1_HYDERABAD_S05_IC_008"
+      ],
+      "related_sanskrit_terms": [
+        "761205_RC1_HYDERABAD_S05_ST_004"
+      ],
+      "defined_by_claim_ids": [
+        "761205_RC1_HYDERABAD_S05_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "761205_RC1_HYDERABAD_S05_EV_008"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "761205_RC1_HYDERABAD_S05_INS_003"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Action",
+        "Concept_Karma"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Backed by BG 3.8.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "761205_RC1_HYDERABAD_S05_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So soul is within the heart.",
+      "english_rendering_for_retrieval": "The soul is situated within the heart.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "claim_text": "The individual soul is situated within the heart.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 turn 4",
+      "basis_chunk_ids": [
+        "761205_RC1_HYDERABAD_S05_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "761205_RC1_HYDERABAD_S05_EV_001"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement; conversational authority cannot define siddhanta; jiva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "761205_RC1_HYDERABAD_S05_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "When the soul goes away ... The cause is that the heart, when it goes away, then the machine stops.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "claim_text": "At death the bodily components (nerves, bones, muscle, blood) all remain, but the body stops functioning because the soul has departed; materialists call it 'heart failure' without knowing the real cause.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 turn 4",
+      "basis_chunk_ids": [
+        "761205_RC1_HYDERABAD_S05_IC_002",
+        "761205_RC1_HYDERABAD_S05_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "761205_RC1_HYDERABAD_S05_EV_002"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear teaching; sensitive and conversational.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "761205_RC1_HYDERABAD_S05_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "God is along with you. Īśvaraḥ sarva-bhūtānāṁ hṛd-deśe arjuna tiṣṭhati Bg. 18.61.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_61"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "claim_text": "God (the Supersoul) is present along with every living entity, situated in the heart, as confirmed in BG 18.61.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 turn 6",
+      "basis_chunk_ids": [
+        "761205_RC1_HYDERABAD_S05_IC_004"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761205_RC1_HYDERABAD_S05_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Backed by quoted verse; Paramātmā-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "761205_RC1_HYDERABAD_S05_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The free will is there ... Now it is up to you to make your selection.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "claim_text": "The living entity has free will; Kṛṣṇa gives all facilities but does not force, so the choice to surrender or not is one's own.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 turn 10",
+      "basis_chunk_ids": [
+        "761205_RC1_HYDERABAD_S05_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "761205_RC1_HYDERABAD_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Consciousness Studies",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct conversational teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "761205_RC1_HYDERABAD_S05_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "niyataṁ kuru karma tvaṁ karma jyāyo hy akarmaṇaḥ: 'Instead of sitting idly, better you do your prescribed duty.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_3_8"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "claim_text": "For those who do not surrender, Kṛṣṇa enjoins performing one's prescribed duty rather than sitting idle, since action is better than inaction (BG 3.8).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 turn 10",
+      "basis_chunk_ids": [
+        "761205_RC1_HYDERABAD_S05_IC_006"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761205_RC1_HYDERABAD_S05_EV_005"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Backed by quoted verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "761205_RC1_HYDERABAD_S05_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "if you are intelligent, then Kṛṣṇa says, sarva-dharmān parityajya mām ekam Bg. 18.66 ... If you are intelligent, you'll surrender; if you are not intelligent, be engaged in your karma.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_66"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "claim_text": "The intelligent give up everything and surrender fully to Kṛṣṇa (BG 18.66), while the less intelligent should remain engaged in their prescribed duty.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 turn 10",
+      "basis_chunk_ids": [
+        "761205_RC1_HYDERABAD_S05_IC_005"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761205_RC1_HYDERABAD_S05_EV_006"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Backed by quoted verse; surrender/bhakti sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "761205_RC1_HYDERABAD_S05_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "cātur-varṇyaṁ mayā sṛṣṭaṁ guṇa-karma-vibhāgaśaḥ Bg. 4.13. According to guṇa and karma, there are four divisions.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_4_13"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "claim_text": "Prescribed duty is organized within the four divisions of society (cātur-varṇya) created by Kṛṣṇa according to quality (guṇa) and work (karma), per BG 4.13; a brāhmaṇa does brāhmaṇa's work, a kṣatriya the kṣatriya's.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 turn 10",
+      "basis_chunk_ids": [
+        "761205_RC1_HYDERABAD_S05_IC_007"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761205_RC1_HYDERABAD_S05_EV_007"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Backed by quoted verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "761205_RC1_HYDERABAD_S05_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "if you have no prescribed duties, then you are animal. Just like monkey ... Don't act like a monkey.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_3_8"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "claim_text": "A human without prescribed duty acts like an animal — busy like a monkey but merely creating disturbance; therefore one must act on prescribed duties, action being better than inaction.",
+      "claim_type": "practical",
+      "source_text_reference": "S05 turn 14",
+      "basis_chunk_ids": [
+        "761205_RC1_HYDERABAD_S05_IC_008"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "761205_RC1_HYDERABAD_S05_EV_008"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Ethics and Character",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear teaching with analogy; backed by BG 3.8.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "761205_RC1_HYDERABAD_S05_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "source_node_id": "Concept_IndividualSoul",
+      "source_node_type": "concept",
+      "relationship_type": "LOCATED_IN",
+      "target_node_id": "Concept_Heart",
+      "target_node_type": "concept",
+      "source_text_reference": "S05 turn 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "761205_RC1_HYDERABAD_S05_EV_001"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761205_RC1_HYDERABAD_S05_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "source_node_id": "Concept_IndividualSoul",
+      "source_node_type": "concept",
+      "relationship_type": "ANIMATES",
+      "target_node_id": "Concept_MaterialBody",
+      "target_node_type": "concept",
+      "source_text_reference": "S05 turn 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "761205_RC1_HYDERABAD_S05_EV_002"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Body functions only while soul present.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761205_RC1_HYDERABAD_S05_REL_003",
+      "applies_to_verse_ids": [
+        "BG_18_61"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "source_node_id": "Concept_Supersoul",
+      "source_node_type": "concept",
+      "relationship_type": "RESIDES_IN",
+      "target_node_id": "Concept_Heart",
+      "target_node_type": "concept",
+      "source_text_reference": "S05 turn 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761205_RC1_HYDERABAD_S05_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Backed by BG 18.61.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761205_RC1_HYDERABAD_S05_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "source_node_id": "Concept_IndividualSoul",
+      "source_node_type": "concept",
+      "relationship_type": "POSSESSES",
+      "target_node_id": "Concept_FreeWill",
+      "target_node_type": "concept",
+      "source_text_reference": "S05 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "761205_RC1_HYDERABAD_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "'The free will is there.'",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761205_RC1_HYDERABAD_S05_REL_005",
+      "applies_to_verse_ids": [
+        "BG_3_8"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "source_node_id": "Concept_Krishna",
+      "source_node_type": "concept",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_PrescribedDuty",
+      "target_node_type": "concept",
+      "source_text_reference": "S05 turn 10",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761205_RC1_HYDERABAD_S05_EV_005"
+      ],
+      "domain_tags": [
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Kṛṣṇa says niyataṁ kuru karma.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761205_RC1_HYDERABAD_S05_REL_006",
+      "applies_to_verse_ids": [
+        "BG_18_66"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "source_node_id": "Concept_Intelligence",
+      "source_node_type": "concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_SurrenderToKrishna",
+      "target_node_type": "concept",
+      "source_text_reference": "S05 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "761205_RC1_HYDERABAD_S05_EV_006"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "'If you are intelligent, you'll surrender.'",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761205_RC1_HYDERABAD_S05_REL_007",
+      "applies_to_verse_ids": [
+        "BG_4_13"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "source_node_id": "Concept_PrescribedDuty",
+      "source_node_type": "concept",
+      "relationship_type": "ORGANIZED_WITHIN",
+      "target_node_id": "Concept_FourVarnas",
+      "target_node_type": "concept",
+      "source_text_reference": "S05 turn 10",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761205_RC1_HYDERABAD_S05_EV_007"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prescribed duty defined by the four divisions.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761205_RC1_HYDERABAD_S05_REL_008",
+      "applies_to_verse_ids": [
+        "BG_4_13"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "source_node_id": "Concept_Krishna",
+      "source_node_type": "concept",
+      "relationship_type": "CREATES",
+      "target_node_id": "Concept_FourVarnas",
+      "target_node_type": "concept",
+      "source_text_reference": "S05 turn 10",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761205_RC1_HYDERABAD_S05_EV_007"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "cātur-varṇyaṁ mayā sṛṣṭam = created by Me.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761205_RC1_HYDERABAD_S05_REL_009",
+      "applies_to_verse_ids": [
+        "BG_3_8"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "source_node_id": "Concept_Action",
+      "source_node_type": "concept",
+      "relationship_type": "SUPERIOR_TO",
+      "target_node_id": "Concept_PrescribedDuty",
+      "target_node_type": "concept",
+      "source_text_reference": "S05 turn 14",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761205_RC1_HYDERABAD_S05_EV_008"
+      ],
+      "domain_tags": [
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Action (prescribed work) better than inaction; direction reflects 'action is better than inaction'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": "Represents 'action is better than inaction' (BG 3.8).",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761205_RC1_HYDERABAD_S05_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "source_node_id": "761205_RC1_HYDERABAD_S05_AN_001",
+      "source_node_type": "analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "761205_RC1_HYDERABAD_S05_CL_002",
+      "target_node_type": "claim",
+      "source_text_reference": "S05 turn 4",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "761205_RC1_HYDERABAD_S05_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Machine analogy explicitly illustrates the soul/body claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761205_RC1_HYDERABAD_S05_REL_011",
+      "applies_to_verse_ids": [
+        "BG_18_61"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "source_node_id": "761205_RC1_HYDERABAD_S05_SSN_001",
+      "source_node_type": "scriptural_source_node",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "761205_RC1_HYDERABAD_S05_CL_003",
+      "target_node_type": "claim",
+      "source_text_reference": "S05 turn 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761205_RC1_HYDERABAD_S05_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "BG 18.61 cited to support Supersoul-in-heart claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority P0A; the surrounding conversational claim remains P0C.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761205_RC1_HYDERABAD_S05_REL_012",
+      "applies_to_verse_ids": [
+        "BG_18_66"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "source_node_id": "761205_RC1_HYDERABAD_S05_SSN_003",
+      "source_node_type": "scriptural_source_node",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "761205_RC1_HYDERABAD_S05_CL_006",
+      "target_node_type": "claim",
+      "source_text_reference": "S05 turn 10",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761205_RC1_HYDERABAD_S05_EV_006"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "BG 18.66 cited to support surrender claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761205_RC1_HYDERABAD_S05_REL_013",
+      "applies_to_verse_ids": [
+        "BG_3_8"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "source_node_id": "761205_RC1_HYDERABAD_S05_SSN_004",
+      "source_node_type": "scriptural_source_node",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "761205_RC1_HYDERABAD_S05_CL_005",
+      "target_node_type": "claim",
+      "source_text_reference": "S05 turn 10",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761205_RC1_HYDERABAD_S05_EV_005"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "BG 3.8 full verse cited to support prescribed-duty claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761205_RC1_HYDERABAD_S05_REL_014",
+      "applies_to_verse_ids": [
+        "BG_4_13"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "source_node_id": "761205_RC1_HYDERABAD_S05_SSN_002",
+      "source_node_type": "scriptural_source_node",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "761205_RC1_HYDERABAD_S05_CL_007",
+      "target_node_type": "claim",
+      "source_text_reference": "S05 turn 10",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761205_RC1_HYDERABAD_S05_EV_007"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Sociology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "BG 4.13 cited to support four-divisions claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761205_RC1_HYDERABAD_S05_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "source_node_id": "761205_RC1_HYDERABAD_S05_AN_002",
+      "source_node_type": "analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "761205_RC1_HYDERABAD_S05_CL_008",
+      "target_node_type": "claim",
+      "source_text_reference": "S05 turn 14",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "761205_RC1_HYDERABAD_S05_EV_008"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Monkey analogy illustrates purposeless activity without prescribed duty.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761205_RC1_HYDERABAD_S05_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "source_node_id": "LECTURE_761205_RC1_HYDERABAD_S05",
+      "source_node_type": "source_structure_node",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "761205_RC1_HYDERABAD_S05_T004",
+      "target_node_type": "source_structure_node",
+      "source_text_reference": "S05 turn 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment contains the speaker turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761205_RC1_HYDERABAD_S05_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "source_node_id": "761205_RC1_HYDERABAD_S05_T004",
+      "source_node_type": "source_structure_node",
+      "relationship_type": "STATES",
+      "target_node_id": "761205_RC1_HYDERABAD_S05_CL_001",
+      "target_node_type": "claim",
+      "source_text_reference": "S05 turn 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "761205_RC1_HYDERABAD_S05_EV_001"
+      ],
+      "domain_tags": [
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda turn asserts the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761205_RC1_HYDERABAD_S05_REL_018",
+      "applies_to_verse_ids": [
+        "BG_18_61"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "source_node_id": "761205_RC1_HYDERABAD_S05_T006",
+      "source_node_type": "source_structure_node",
+      "relationship_type": "QUOTES",
+      "target_node_id": "761205_RC1_HYDERABAD_S05_SSN_001",
+      "target_node_type": "scriptural_source_node",
+      "source_text_reference": "S05 turn 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761205_RC1_HYDERABAD_S05_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly quoted in this turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761205_RC1_HYDERABAD_S05_REL_019",
+      "applies_to_verse_ids": [
+        "BG_3_8"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "source_node_id": "761205_RC1_HYDERABAD_S05_T010",
+      "source_node_type": "source_structure_node",
+      "relationship_type": "QUOTES",
+      "target_node_id": "761205_RC1_HYDERABAD_S05_SSN_004",
+      "target_node_type": "scriptural_source_node",
+      "source_text_reference": "S05 turn 10",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761205_RC1_HYDERABAD_S05_EV_005"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Full verse quoted in this turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761205_RC1_HYDERABAD_S05_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "source_node_id": "761205_RC1_HYDERABAD_S05_Q_001",
+      "source_node_type": "question_node",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "761205_RC1_HYDERABAD_S05_ANS_001",
+      "target_node_type": "answer_node",
+      "source_text_reference": "S05 turns 1-4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Question 'Where is soul?' answered by Prabhupāda in-segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761205_RC1_HYDERABAD_S05_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "source_node_id": "761205_RC1_HYDERABAD_S05_Q_002",
+      "source_node_type": "question_node",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "761205_RC1_HYDERABAD_S05_ANS_002",
+      "target_node_type": "answer_node",
+      "source_text_reference": "S05 turns 7-10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Question on karma vs surrender answered by Prabhupāda in-segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761205_RC1_HYDERABAD_S05_REL_022",
+      "applies_to_verse_ids": [
+        "BG_18_61"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "source_node_id": "761205_RC1_HYDERABAD_S05_SSN_001",
+      "source_node_type": "scriptural_source_node",
+      "relationship_type": "REFERENCES",
+      "target_node_id": "Concept_Arjuna",
+      "target_node_type": "concept",
+      "source_text_reference": "S05 turn 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761205_RC1_HYDERABAD_S05_EV_003"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 18.61 addresses Arjuna.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "761205_RC1_HYDERABAD_S05_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S05 turn 4",
+      "canonical_source_reference": "Room Conversation, Hyderabad, Dec 5 1976, S05",
+      "raw_text_pointer": "So soul is within the heart.",
+      "short_evidence_phrase": "soul is within the heart",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim statement.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "761205_RC1_HYDERABAD_S05_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S05 turn 4",
+      "canonical_source_reference": "Room Conversation, Hyderabad, Dec 5 1976, S05",
+      "raw_text_pointer": "The cause is that the heart, when it goes away, then the machine stops.",
+      "short_evidence_phrase": "machine stops when soul departs",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim statement with analogy.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "761205_RC1_HYDERABAD_S05_EV_003",
+      "applies_to_verse_ids": [
+        "BG_18_61"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S05 turn 6",
+      "canonical_source_reference": "Bhagavad-gītā 18.61 (quoted in conversation)",
+      "raw_text_pointer": "Īśvaraḥ sarva-bhūtānāṁ hṛd-deśe arjuna tiṣṭhati Bg. 18.61",
+      "short_evidence_phrase": "īśvaraḥ sarva-bhūtānāṁ hṛd-deśe",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted with reference.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "761205_RC1_HYDERABAD_S05_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S05 turn 10",
+      "canonical_source_reference": "Room Conversation, Hyderabad, Dec 5 1976, S05",
+      "raw_text_pointer": "The free will is there ... Now it is up to you to make your selection.",
+      "short_evidence_phrase": "free will is there",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "761205_RC1_HYDERABAD_S05_EV_005",
+      "applies_to_verse_ids": [
+        "BG_3_8"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S05 turn 10",
+      "canonical_source_reference": "Bhagavad-gītā 3.8 (quoted in conversation)",
+      "raw_text_pointer": "niyataṁ kuru karma tvaṁ karma jyāyo hy akarmaṇaḥ ...",
+      "short_evidence_phrase": "niyataṁ kuru karma tvam",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Full verse quoted with reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "761205_RC1_HYDERABAD_S05_EV_006",
+      "applies_to_verse_ids": [
+        "BG_18_66"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S05 turn 10",
+      "canonical_source_reference": "Bhagavad-gītā 18.66 (quoted partially in conversation)",
+      "raw_text_pointer": "sarva-dharmān parityajya mām ekam Bg. 18.66",
+      "short_evidence_phrase": "sarva-dharmān parityajya",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Partial verse quoted with reference.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "761205_RC1_HYDERABAD_S05_EV_007",
+      "applies_to_verse_ids": [
+        "BG_4_13"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S05 turn 10",
+      "canonical_source_reference": "Bhagavad-gītā 4.13 (quoted partially in conversation)",
+      "raw_text_pointer": "cātur-varṇyaṁ mayā sṛṣṭaṁ guṇa-karma-vibhāgaśaḥ Bg. 4.13",
+      "short_evidence_phrase": "cātur-varṇyaṁ mayā sṛṣṭam",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Partial verse quoted with reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "761205_RC1_HYDERABAD_S05_EV_008",
+      "applies_to_verse_ids": [
+        "BG_3_8"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S05 turn 14",
+      "canonical_source_reference": "Room Conversation, Hyderabad, Dec 5 1976, S05",
+      "raw_text_pointer": "if you have no prescribed duties, then you are animal. Just like monkey ... Don't act like a monkey.",
+      "short_evidence_phrase": "don't act like a monkey",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim statement with analogy.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "761205_RC1_HYDERABAD_S05_SSN_001",
+      "applies_to_verse_ids": [
+        "BG_18_61"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 18.61",
+      "citation_text_or_pointer": "S05 turn 6",
+      "quoted_text_as_appears": "Īśvaraḥ sarva-bhūtānāṁ hṛd-deśe arjuna tiṣṭhati",
+      "quoted_text_iast": "īśvaraḥ sarva-bhūtānāṁ hṛd-deśe 'rjuna tiṣṭhati",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 18.61",
+      "appears_in_paragraph_id": "761205_RC1_HYDERABAD_S05_P002",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "761205_RC1_HYDERABAD_S05_T006"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "761205_RC1_HYDERABAD_S05_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_Supersoul",
+        "Concept_Arjuna",
+        "Concept_Heart"
+      ],
+      "normalized_reference_candidate": "BG_18_61",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport); spoken by Kṛṣṇa",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "īśvaraḥ sarva-bhūtānām",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_18_61",
+      "linked_prabhupada_translation_node_candidate_id": "BG_18_61_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_18_61_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_18_61"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S05 turn 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verse clearly quoted with reference.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "761205_RC1_HYDERABAD_S05_SSN_002",
+      "applies_to_verse_ids": [
+        "BG_4_13"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 4.13",
+      "citation_text_or_pointer": "S05 turn 10",
+      "quoted_text_as_appears": "cātur-varṇyaṁ mayā sṛṣṭaṁ guṇa-karma-vibhāgaśaḥ",
+      "quoted_text_iast": "cātur-varṇyaṁ mayā sṛṣṭaṁ guṇa-karma-vibhāgaśaḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 4.13",
+      "appears_in_paragraph_id": "761205_RC1_HYDERABAD_S05_P004",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "761205_RC1_HYDERABAD_S05_T010"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "761205_RC1_HYDERABAD_S05_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_FourVarnas",
+        "Concept_Krishna"
+      ],
+      "normalized_reference_candidate": "BG_4_13",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport); spoken by Kṛṣṇa",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "cātur-varṇyaṁ mayā sṛṣṭam",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_4_13",
+      "linked_prabhupada_translation_node_candidate_id": "BG_4_13_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_4_13_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_4_13"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S05 turn 10",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted with reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "761205_RC1_HYDERABAD_S05_SSN_003",
+      "applies_to_verse_ids": [
+        "BG_18_66"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 18.66",
+      "citation_text_or_pointer": "S05 turn 10",
+      "quoted_text_as_appears": "sarva-dharmān parityajya mām ekam",
+      "quoted_text_iast": "sarva-dharmān parityajya mām ekaṁ (śaraṇaṁ vraja)",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 18.66",
+      "appears_in_paragraph_id": "761205_RC1_HYDERABAD_S05_P004",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "761205_RC1_HYDERABAD_S05_T010"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "761205_RC1_HYDERABAD_S05_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_SurrenderToKrishna",
+        "Concept_Krishna"
+      ],
+      "normalized_reference_candidate": "BG_18_66",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport); spoken by Kṛṣṇa",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "sarva-dharmān parityajya",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_18_66",
+      "linked_prabhupada_translation_node_candidate_id": "BG_18_66_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_18_66_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_18_66"
+      ],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S05 turn 10",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Partial verse quoted with reference.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "761205_RC1_HYDERABAD_S05_SSN_004",
+      "applies_to_verse_ids": [
+        "BG_3_8"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 3.8",
+      "citation_text_or_pointer": "S05 turn 10",
+      "quoted_text_as_appears": "niyataṁ kuru karma tvaṁ karma jyāyo hy akarmaṇaḥ śarīra-yātrāpi ca te na prasiddhyed akarmaṇaḥ",
+      "quoted_text_iast": "niyataṁ kuru karma tvaṁ karma jyāyo hy akarmaṇaḥ śarīra-yātrāpi ca te na prasiddhyed akarmaṇaḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Perform your prescribed duties, for action is better than inaction. A man cannot even maintain his physical body without work.",
+      "citation_marker_text": "Bg. 3.8",
+      "appears_in_paragraph_id": "761205_RC1_HYDERABAD_S05_P004",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "761205_RC1_HYDERABAD_S05_T010",
+        "761205_RC1_HYDERABAD_S05_T013",
+        "761205_RC1_HYDERABAD_S05_T014"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "761205_RC1_HYDERABAD_S05_CL_005",
+        "761205_RC1_HYDERABAD_S05_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_PrescribedDuty",
+        "Concept_Action",
+        "Concept_Krishna"
+      ],
+      "normalized_reference_candidate": "BG_3_8",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport); spoken by Kṛṣṇa",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "anuṣṭubh",
+      "quoted_source_opening_words": "niyataṁ kuru karma tvam",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_3_8",
+      "linked_prabhupada_translation_node_candidate_id": "BG_3_8_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_3_8_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_3_8"
+      ],
+      "normalization_confidence_score_percent": 95,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S05 turn 10 (verse) and turn 13 (translation read)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Full verse quoted and Prabhupāda's translation read aloud.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "761205_RC1_HYDERABAD_S05_AN_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Body as a stopped machine",
+      "source_domain": "a running machine that suddenly stops",
+      "target_domain": "the material body ceasing to function at death",
+      "analogy_summary": "The body is like a machine that keeps running until the cause of its running (the soul) is withdrawn; when the soul departs the body stops, though all its parts remain, and materialists merely call it 'heart failure'.",
+      "illustrates_claim_ids": [
+        "761205_RC1_HYDERABAD_S05_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_MaterialBody",
+        "Concept_IndividualSoul"
+      ],
+      "source_text_reference": "S05 turn 4",
+      "limitations": "A machine is lifeless throughout; the analogy illustrates only that an unseen cause (the soul) animates the body, not that the body is literally a manufactured mechanism or that the soul is a mechanical part.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit comparison.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "761205_RC1_HYDERABAD_S05_AN_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "The busy but purposeless monkey",
+      "source_domain": "a monkey jumping about and creating havoc",
+      "target_domain": "a human who works without any prescribed duty",
+      "analogy_summary": "A human without prescribed duties is like a monkey — constantly busy and jumping about, yet merely creating disturbance with no meaningful purpose; hence one must act on prescribed duties rather than 'act like a monkey'.",
+      "illustrates_claim_ids": [
+        "761205_RC1_HYDERABAD_S05_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_PrescribedDuty",
+        "Concept_Action"
+      ],
+      "source_text_reference": "S05 turn 14",
+      "limitations": "The comparison targets purposeless restless activity, not every behaviour of monkeys; it does not imply all human work without a title is worthless, only that dutiless activity lacks higher purpose.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit comparison.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "761205_RC1_HYDERABAD_S05_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Death is merely mechanical 'heart failure'",
+      "view_summary": "The materialistic view that death is adequately explained by 'heart failure' or mechanical breakdown, with all the body's parts intact but simply stopped, without reference to the soul.",
+      "who_or_what_holds_view": "Materialists / those lacking knowledge of the soul ('you say heart failure')",
+      "refuted_by_claim_ids": [
+        "761205_RC1_HYDERABAD_S05_CL_002"
+      ],
+      "corrected_view_claim_ids": [
+        "761205_RC1_HYDERABAD_S05_CL_001",
+        "761205_RC1_HYDERABAD_S05_CL_002"
+      ],
+      "source_text_reference": "S05 turn 4",
+      "refutation_reason": "The real cause of the body stopping is the departure of the soul from the heart, not a mere mechanical failure; the materialist cannot explain why the intact body stops.",
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Implicitly refuted; modeled as refuted view, not accepted doctrine.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "761205_RC1_HYDERABAD_S05_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "Departure of the soul and cessation of the body",
+      "process_type": "causal_sequence",
+      "source_text_reference": "S05 turn 4",
+      "central_claim_id": "761205_RC1_HYDERABAD_S05_CL_002",
+      "related_concept_ids": [
+        "Concept_IndividualSoul",
+        "Concept_Heart",
+        "Concept_MaterialBody"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology",
+        "Eschatology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "761205_RC1_HYDERABAD_S05_PC_001_STEP_001",
+          "step_label": "soul present in heart",
+          "step_description": "The soul resides within the heart and the body (machine) is running.",
+          "source_text_reference": "S05 turn 4",
+          "related_concept_ids": [
+            "Concept_IndividualSoul",
+            "Concept_Heart"
+          ],
+          "leads_to_step_id": "761205_RC1_HYDERABAD_S05_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "761205_RC1_HYDERABAD_S05_PC_001_STEP_002",
+          "step_label": "soul departs",
+          "step_description": "The soul goes away from the heart.",
+          "source_text_reference": "S05 turn 4",
+          "related_concept_ids": [
+            "Concept_IndividualSoul"
+          ],
+          "leads_to_step_id": "761205_RC1_HYDERABAD_S05_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "761205_RC1_HYDERABAD_S05_PC_001_STEP_003",
+          "step_label": "body stops",
+          "step_description": "The body stops functioning though all its components remain; labeled 'heart failure'.",
+          "source_text_reference": "S05 turn 4",
+          "related_concept_ids": [
+            "Concept_MaterialBody"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Causal sequence explicitly described.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "761205_RC1_HYDERABAD_S05_INS_001",
+      "applies_to_verse_ids": [
+        "BG_3_8"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "If you do not surrender, perform your prescribed duty nicely rather than sitting idle (niyataṁ kuru karma).",
+      "basis_claim_ids": [
+        "761205_RC1_HYDERABAD_S05_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_PrescribedDuty"
+      ],
+      "source_text_reference": "S05 turn 10",
+      "application_domains": [
+        "devotee_training",
+        "class_material",
+        "ethics"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct instruction backed by BG 3.8.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "761205_RC1_HYDERABAD_S05_INS_002",
+      "applies_to_verse_ids": [
+        "BG_18_66"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "If you are intelligent, give up everything and simply surrender unto Kṛṣṇa (sarva-dharmān parityajya).",
+      "basis_claim_ids": [
+        "761205_RC1_HYDERABAD_S05_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_SurrenderToKrishna",
+        "Concept_Intelligence"
+      ],
+      "source_text_reference": "S05 turn 10",
+      "application_domains": [
+        "preaching_content",
+        "devotee_training",
+        "bhakti"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct instruction backed by BG 18.66; surrender-sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "761205_RC1_HYDERABAD_S05_INS_003",
+      "applies_to_verse_ids": [
+        "BG_3_8"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "avoidance_instruction",
+      "instruction": "Do not act like a monkey (busy but purposeless); classify yourself by quality among the four divisions and act on your prescribed duty.",
+      "basis_claim_ids": [
+        "761205_RC1_HYDERABAD_S05_CL_008",
+        "761205_RC1_HYDERABAD_S05_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_PrescribedDuty",
+        "Concept_FourVarnas",
+        "Concept_Action"
+      ],
+      "source_text_reference": "S05 turn 14",
+      "application_domains": [
+        "ethics",
+        "class_material",
+        "devotee_training"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct exhortation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "761205_RC1_HYDERABAD_S05_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "preaching_example",
+      "title_or_short_label": "The boys have surrendered, but you have not",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda points to the present situation: the same instruction 'Surrender to Kṛṣṇa' is preached to everyone, yet his disciple boys have surrendered while the questioning guests have not — illustrating that surrender depends on free will and is not accepted by everyone.",
+      "characters_or_persons": [
+        "Śrīla Prabhupāda",
+        "the disciple boys",
+        "the audience guests"
+      ],
+      "places": [
+        "Hyderabad (room conversation)"
+      ],
+      "time_context": "present moment of the conversation (Dec 5, 1976)",
+      "source_text_reference": "S05 turn 8",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "761205_RC1_HYDERABAD_S05_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_SurrenderToKrishna",
+        "Concept_FreeWill"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "761205_RC1_HYDERABAD_S05_IC_005"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Bhakti Science",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Present-situation preaching example given by Prabhupāda; contextual.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Illustrative of free-will dependence of surrender; not an independent doctrinal proof.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Jiva-tattva",
+    "Ontology",
+    "Theology / Bhagavat-tattva",
+    "Eschatology",
+    "Dharma and Duty",
+    "Sociology",
+    "Bhakti Science",
+    "Soteriology",
+    "Psychology",
+    "Ethics and Character",
+    "Scriptural Citation Layer",
+    "Comparative Philosophy",
+    "Preaching and Mission Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "761205_RC1_HYDERABAD_S05_SF_001",
+      "topic": "jiva-tattva (soul located in heart; soul distinct from body)",
+      "related_node_ids": [
+        "761205_RC1_HYDERABAD_S05_CL_001",
+        "761205_RC1_HYDERABAD_S05_CL_002",
+        "Concept_IndividualSoul"
+      ],
+      "reason": "Sensitive jīva-tattva topic; conversational authority cannot define siddhānta.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "761205_RC1_HYDERABAD_S05_SF_002",
+      "topic": "Kṛṣṇa-tattva / Paramātmā-tattva (God/Supersoul within the heart)",
+      "related_node_ids": [
+        "761205_RC1_HYDERABAD_S05_CL_003",
+        "Concept_Supersoul",
+        "Concept_Krishna"
+      ],
+      "reason": "Sensitive Kṛṣṇa-tattva/Paramātmā-tattva topic.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "761205_RC1_HYDERABAD_S05_SF_003",
+      "topic": "surrender / bhakti-tattva (full surrender for the intelligent)",
+      "related_node_ids": [
+        "761205_RC1_HYDERABAD_S05_CL_006",
+        "Concept_SurrenderToKrishna"
+      ],
+      "reason": "Bhakti/surrender conclusion; senior review advised.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "timestamp",
+      "layer_or_field": "source_hierarchy.timestamp_start/timestamp_end",
+      "description": "No timestamps supplied; timestamp_status PENDING_ALIGNMENT. Transcript offsets not provided in manifest either; segment id and turn ids used for alignment.",
+      "impact": "low",
+      "action_required": "Align timestamps/char offsets in a later pass without re-extraction."
+    },
+    {
+      "gap_type": "char_offsets",
+      "layer_or_field": "char_start/char_end",
+      "description": "Character offsets not supplied in the manifest for the segment or paragraphs.",
+      "impact": "low",
+      "action_required": "Populate char offsets during alignment."
+    },
+    {
+      "gap_type": "input_file_trace",
+      "layer_or_field": "input_file_trace",
+      "description": "No input file name/hash supplied; traceability limited to segment/turn ids.",
+      "impact": "low",
+      "action_required": "Attach input-file provenance in pipeline."
+    },
+    {
+      "gap_type": "indistinct_audio",
+      "layer_or_field": "speaker_turns T009 and T007 (karma-kāṇḍa portion)",
+      "description": "Part of Guest (4)'s question (T007) and his follow-up (T009) are marked [indistinct], limiting full reconstruction of the question.",
+      "impact": "medium",
+      "action_required": "Verify against audio; question intent inferred from Prabhupāda's answer."
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment covers jīva-tattva (soul in heart), Paramātmā-tattva (God in heart), and surrender/bhakti; multiple nodes flagged senior_review_required.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "Statements are genuine Śrīla Prabhupāda utterances backed by quoted BG verses; a human may wish to consider higher supporting weight. Per the non-negotiable inheritance rule the unit authority is kept at P0C (conversational) and not raised.",
+      "severity": "info",
+      "review_required": true
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "[indistinct] markers appear in Guest (4) turns T007 and T009.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "Segment ends mid-thought with Prabhupāda's 'What is that?' which continues into S06 where the devotee reads the BG 3.8 purport; captured as a cross-segment link candidate.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "INFERRED_RELATIONSHIP",
+      "detail": "REL_009 (Action SUPERIOR_TO PrescribedDuty) represents 'action is better than inaction' (BG 3.8); direction/semantics flagged for verification.",
+      "severity": "low",
+      "review_required": true
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 9,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 7,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Sensitive doctrinal topics (jīva-tattva, Paramātmā, surrender) require senior review before canonical import.",
+      "Input-file provenance and timestamps/char offsets are not supplied."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "761205_RC1_HYDERABAD_S05_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "761205_RC1_HYDERABAD_S05_T001",
+      "question_text_or_pointer": "Where is soul?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "761205_RC1_HYDERABAD_S05_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S05 turn 1 (restated by Jagad-guru turn 3)",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "761205_RC1_HYDERABAD_S05_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "761205_RC1_HYDERABAD_S05_T007",
+      "question_text_or_pointer": "In Bhagavad-gītā it teaches karma also and surrender also — how is it possible (in karma-kāṇḍa)?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "761205_RC1_HYDERABAD_S05_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S05 turn 7",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Audience question partly indistinct; intent reconstructed from answer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "761205_RC1_HYDERABAD_S05_ANS_001",
+      "applies_to_verse_ids": [
+        "BG_18_61"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "answered_by_turn_id": "761205_RC1_HYDERABAD_S05_T004",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "761205_RC1_HYDERABAD_S05_Q_001"
+      ],
+      "basis_claim_ids": [
+        "761205_RC1_HYDERABAD_S05_CL_001",
+        "761205_RC1_HYDERABAD_S05_CL_002",
+        "761205_RC1_HYDERABAD_S05_CL_003"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S05 turns 4 and 6",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda directly answers location of soul (and God) in the heart.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "761205_RC1_HYDERABAD_S05_ANS_002",
+      "applies_to_verse_ids": [
+        "BG_3_8",
+        "BG_4_13",
+        "BG_18_66"
+      ],
+      "applies_to_segment_ids": [
+        "761205_RC1_HYDERABAD_S05"
+      ],
+      "answered_by_turn_id": "761205_RC1_HYDERABAD_S05_T010",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "761205_RC1_HYDERABAD_S05_Q_002"
+      ],
+      "basis_claim_ids": [
+        "761205_RC1_HYDERABAD_S05_CL_004",
+        "761205_RC1_HYDERABAD_S05_CL_005",
+        "761205_RC1_HYDERABAD_S05_CL_006",
+        "761205_RC1_HYDERABAD_S05_CL_007"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S05 turns 8, 10, 14",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda reconciles karma and surrender via free will: unintelligent do prescribed duty, intelligent surrender.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "761205_RC1_HYDERABAD_S05_XL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "761205_RC1_HYDERABAD_S05_T014",
+      "to_segment_id": "761205_RC1_HYDERABAD_S06",
+      "to_reference_hint": "Devotee reads BG 3.8 purport; Prabhupāda continues on prescribed duty and the most confidential knowledge (surrender)",
+      "evidence_span_or_pointer": "S05 turn 14 ends 'What is that?' leading into S06 reading of the BG 3.8 purport.",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit mid-sentence continuation across the segment boundary.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "761205_RC1_HYDERABAD_S05_XL_002",
+      "link_type": "topic_continued_from",
+      "from_node_id": "761205_RC1_HYDERABAD_S05_T008",
+      "to_segment_id": "761205_RC1_HYDERABAD_S03",
+      "to_reference_hint": "Earlier discussion that anyone can surrender immediately by free will; the surrender theme continues here.",
+      "evidence_span_or_pointer": "S05 turn 8 'these boys, they have surrendered, but you have not surrendered' echoes the surrender/free-will discussion of S03.",
+      "confidence_score_percent": 78,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Thematic continuity with earlier surrender discussion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No material in this target segment requires a new domain, node type, relationship type, or chunk/claim type; all content maps to existing registered schema (jīva/Paramātmā ontology, dharma/duty, bhakti surrender, scripture citation).",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_761205_RC1_HYDERABAD_S05",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Segment-scoped node ids use the 761205_RC1_HYDERABAD_S05_ prefix; canonical concept ids (Concept_*) and verse refs (BG_*) are intentionally registry-scoped, not segment-prefixed, per the global concept/citation registry model."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "761205_RC1_HYDERABAD_S05_REL_009"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": null,
+    "notes": "No risky-registry phrase present. Sensitive tattva content (soul in heart, Paramātmā in heart, surrender) is source-grounded and kept at conversational P0C authority; routed to senior review rather than treated as siddhānta-defining."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Confirm BG 18.66 and BG 4.13 partial quotes against canonical text during citation normalization.",
+      "Verify direction/semantics of REL_009 ('action is better than inaction')."
+    ],
+    "minor_improvements": [
+      "Add char offsets and input-file provenance when available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

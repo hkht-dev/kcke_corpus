@@ -1,0 +1,4748 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_761010_SB_UNKNOWN_ALIGARH_S10",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 99,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "761010_SB_UNKNOWN_ALIGARH_S10",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "761010_SB_UNKNOWN_ALIGARH.json",
+    "prompt_version": "05_LECTURE_AUDIO_COMPLETE_PROMPT_v9_4"
+  },
+  "source_record": {
+    "source_id": "LECTURE_761010_SB_UNKNOWN_ALIGARH_S10",
+    "lecture_id": "761010_SB_UNKNOWN_ALIGARH",
+    "title": "Lecture SB 01.02.06 (Hindi) — Q&A segment on dhyāna-yoga, nivṛtti and pure bhakti",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "761010_SB_UNKNOWN_ALIGARH_S10",
+    "segment_index": 10,
+    "total_segments": 24,
+    "previous_segment_id": "761010_SB_UNKNOWN_ALIGARH_S09",
+    "next_segment_id": "761010_SB_UNKNOWN_ALIGARH_S11",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 761010_SB_UNKNOWN_ALIGARH_S10>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 761010_SB_UNKNOWN_ALIGARH_S10>>>",
+    "lecture_topic_refs": [
+      "SB_1_2_6"
+    ],
+    "lecture_category_type": "regular_scripture_class",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "verse_based",
+    "lecture_basis_refs": [
+      "SB_1_2_6"
+    ],
+    "lecture_basis_detection_source": "metadata",
+    "lecture_category_confidence_score_percent": 90,
+    "lecture_basis_confidence_score_percent": 85,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": "unclear",
+      "audience_type": "mixed"
+    },
+    "lecture_language": "Hindi",
+    "lecture_language_code": "hi",
+    "transcript_script": "Latin",
+    "lecture_language_note": "Original lecture in Hindi; this target segment supplied as an English translation (transcript marked 'Translated from Hindi into English'). Quoted Sanskrit verses retained in IAST. Native Devanagari of this segment appears in context segment S22.",
+    "translation_available": true,
+    "translation_language_code": "en",
+    "translation_is_ai_generated": false,
+    "book_context_code": "SB",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); unnamed audience questioners",
+    "section_type": "qa_segment",
+    "date": "1976-10-10",
+    "place": "Aligarh",
+    "language": "Hindi",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "761010_SB_UNKNOWN_ALIGARH segment S10",
+    "canonical_source_reference": "Śrīla Prabhupāda Lecture, Śrīmad-Bhāgavatam 1.2.6, Aligarh, 10 October 1976, segment 10 (Q&A)",
+    "raw_text_ref": "TARGET SEGMENT 761010_SB_UNKNOWN_ALIGARH_S10",
+    "verification_status": "needs_review",
+    "authority_code": "P0B",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": true,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "761010_SB_UNKNOWN_ALIGARH",
+    "lecture_title": "Lecture SB 01.02.06 (Hindi)",
+    "date_iso": "1976-10-10",
+    "location": "Aligarh",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "761010_SB_UNKNOWN_ALIGARH_S10",
+    "segment_index": 10,
+    "boundary_type": "qa_block",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Target-segment Q&A covering: devotional service recommended even for those with material/liberation/yogic desires; dhyāna-yoga impracticable in Kali-yuga and replaced by hari-kīrtana; chanter of Hare Kṛṣṇa is topmost yogī; no fixed time rule for sādhana; para-dharma as nivṛtti versus pravṛtti; bhakti as path of detachment; attachment transferred to the higher occupation; jñāna-miśra bhakti versus pure (śuddha) bhakti beyond jñāna.",
+    "verse_refs": [
+      "SB_12_3_52",
+      "BG_6_47",
+      "SB_12_13_1",
+      "CC_ANTYA_20_16",
+      "SB_1_2_6",
+      "SB_11_2_42",
+      "BG_2_59"
+    ],
+    "segment_discussed_refs": [
+      "SB_1_2_6"
+    ],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [
+      "SB_1_2_6"
+    ],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "761010_SB_UNKNOWN_ALIGARH_S10_T001",
+        "speaker": "Audience",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "... (indistinct)",
+        "source_text_reference": "S10 turn 1 (Audience, indistinct)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761010_SB_UNKNOWN_ALIGARH_S10_T002",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That's why all scriptures recommend that if you desire material enjoyment, liberation, yogic perfections, even then you perform devotional service and for the devotee there is no question at all, he will do devotional service anyway.",
+        "source_text_reference": "S10 turn 2 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761010_SB_UNKNOWN_ALIGARH_S10_T003",
+        "speaker": "Audience",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Mahārāja, please tell us a little about dhyana yoga.",
+        "source_text_reference": "S10 turn 3 (Audience)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761010_SB_UNKNOWN_ALIGARH_S10_T004",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Dhyana yoga one thing is that it cannot be performed in this Kaliyuga. kṛte yad dhyāyato viṣṇuṁ (SB 12.3.52) ... (SB 12.3.52 full verse) ... The meditation performed through hari-kirtana, that is best. yoginām api (BG 6.47) ... dhyānāvasthita-tad-gatena manasā paśyanti yaṁ yogino (SB 12.13.1) ... (BG 6.47 full verse) ... One who constantly meditates on the form of the Lord, on Kṛṣṇā, he is the top most yogi. So by chanting the Hare Kṛṣṇā mantra, we are constantly meditating on the Lord, he is the top most yogi. No one is a greater meditator than him.",
+        "source_text_reference": "S10 turn 4 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761010_SB_UNKNOWN_ALIGARH_S10_T005",
+        "speaker": "Audience",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "If we meditate on Lord Kṛṣṇā?",
+        "source_text_reference": "S10 turn 5 (Audience)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761010_SB_UNKNOWN_ALIGARH_S10_T006",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That is what I am saying. (laughter) You will become the top most yogi. (laughter)",
+        "source_text_reference": "S10 turn 6 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761010_SB_UNKNOWN_ALIGARH_S10_T007",
+        "speaker": "Audience",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Mahārāja ji, what is the time appropriate for doing for sadhana . . .",
+        "source_text_reference": "S10 turn 7 (Audience)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761010_SB_UNKNOWN_ALIGARH_S10_T008",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Niyamitaḥ smaraṇe na kālaḥ (CC Antya 20.16, Śikṣāṣṭaka 2), there is no hard and fast rule, constantly chant Hare Kṛṣṇā. It is wide open.",
+        "source_text_reference": "S10 turn 8 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761010_SB_UNKNOWN_ALIGARH_S10_T009",
+        "speaker": "Audience",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "(indistinct) . . . this preaching of yours is more on the lines of nivrtti. Is it not possible that a man of this material world also achieve the Lord? So is that pravrtti or nivrtti?",
+        "source_text_reference": "S10 turn 9 (Audience)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761010_SB_UNKNOWN_ALIGARH_S10_T010",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That is why I had begun, sa vai puṁsāṁ paro dharmo, paro dharma (supreme occupation) stands for nivrtti (detachment). And pravrtii path is not paro dharma, it is apara dharma. And we are talking about para dharma. sa vai puṁsāṁ paro dharmo yato bhaktir adhokṣaje. There are two kinds of dharma, pravrtii and nivrtti. Pravrittir esha bhutanam nivrittis tu maha-phalam, so we have to accept nivrtti based dharma.",
+        "source_text_reference": "S10 turn 10 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761010_SB_UNKNOWN_ALIGARH_S10_T011",
+        "speaker": "Audience",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "So devotional service is not a path of attachment.",
+        "source_text_reference": "S10 turn 11 (Audience)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761010_SB_UNKNOWN_ALIGARH_S10_T012",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, no, devotional service is not based on attachment. Bhaktiḥ pareśānubhavo viraktir anyatra ca (SB 11.2.42), then it is path of detachment.",
+        "source_text_reference": "S10 turn 12 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761010_SB_UNKNOWN_ALIGARH_S10_T013",
+        "speaker": "Audience",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "The topic of bhagavata is based on path of nivrtii . . .",
+        "source_text_reference": "S10 turn 13 (Audience)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761010_SB_UNKNOWN_ALIGARH_S10_T014",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Attachment will be there, raga, there is attachment for one aspect, lowly attachment, you have to give that up and take up attachment for higher occupation, that is real attachment. paraṁ dṛṣṭvā nivartate (BG 2.59).",
+        "source_text_reference": "S10 turn 14 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761010_SB_UNKNOWN_ALIGARH_S10_T015",
+        "speaker": "Audience",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Mahārāja ji is it not a fact that the jnana path of Vedanta has been combined with the bhakti path and stated with this pravrtii and nivrtti . . .",
+        "source_text_reference": "S10 turn 15 (Audience)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761010_SB_UNKNOWN_ALIGARH_S10_T016",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes that is called jnana misra bhakti, but pure bhakti or suddha bhakti is beyond jnana also.",
+        "source_text_reference": "S10 turn 16 (Prabhupāda)",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "761010_SB_UNKNOWN_ALIGARH_S10",
+    "paragraphs": [
+      {
+        "paragraph_id": "761010_SB_UNKNOWN_ALIGARH_S10_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "Prabhupāda's dhyāna-yoga answer with SB 12.3.52, BG 6.47, SB 12.13.1 quotations.",
+        "source_text_reference": "S10 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "761010_SB_UNKNOWN_ALIGARH_S10_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "Prabhupāda's nivṛtti/pravṛtti and śuddha-bhakti answers with SB 1.2.6, SB 11.2.42, BG 2.59 quotations.",
+        "source_text_reference": "S10 turns 10-16",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_SEG",
+      "node_type": "LectureSegment",
+      "label": "Lecture segment S10 (Q&A on dhyāna-yoga, nivṛtti, pure bhakti)",
+      "work_id": "761010_SB_UNKNOWN_ALIGARH",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 10,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "parent_node_id": "761010_SB_UNKNOWN_ALIGARH",
+      "source_text_reference": "TARGET SEGMENT S10",
+      "canonical_source_reference": "SB 1.2.6 Lecture, Aligarh, 1976-10-10, segment 10",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries explicit in input markers.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "761010_SB_UNKNOWN_ALIGARH_S10_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "That's why all scriptures recommend that if you desire material enjoyment, liberation, yogic perfections, even then you perform devotional service and for the devotee there is no question at all, he will do devotional service anyway.",
+      "english_rendering_for_retrieval": "All scriptures recommend devotional service even for those seeking material enjoyment, liberation, or yogic perfection; the devotee performs it unconditionally.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "parent_ref": "761010_SB_UNKNOWN_ALIGARH_S10_T002",
+      "parent_paragraph_id": "761010_SB_UNKNOWN_ALIGARH_S10_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "APPLICATION",
+      "chunk_text_or_pointer": "That's why all scriptures recommend that if you desire material enjoyment, liberation, yogic perfections, even then you perform devotional service and for the devotee there is no question at all, he will do devotional service anyway.",
+      "source_text_reference": "S10 turn 2 (Prabhupāda)",
+      "summary": "Devotional service is universally recommended regardless of one's desires; the devotee performs it unconditionally.",
+      "answers_questions": [
+        "Should even desiring persons perform devotional service?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_001"
+      ],
+      "relationship_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_REL_001"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly and clearly stated by Prabhupāda; transcript offsets present though timestamps pending.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "761010_SB_UNKNOWN_ALIGARH_S10_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Dhyana yoga one thing is that it cannot be performed in this Kaliyuga ... krte yuga or Satya yuga in that age dhyana dharana pranayama asana could be performed. But now this is not possible.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "parent_ref": "761010_SB_UNKNOWN_ALIGARH_S10_T004",
+      "parent_paragraph_id": "761010_SB_UNKNOWN_ALIGARH_S10_P001",
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Dhyana yoga one thing is that it cannot be performed in this Kaliyuga. kṛte yad dhyāyato viṣṇuṁ (SB 12.3.52), krte yuga or Satya yuga in that age dhyana dharana pranayama asana could be performed. But now this is not possible.",
+      "source_text_reference": "S10 turn 4 (Prabhupāda)",
+      "summary": "Dhyāna-yoga (with dhāraṇā, prāṇāyāma, āsana) was feasible in Satya-yuga but cannot be practised in Kali-yuga.",
+      "answers_questions": [
+        "Can dhyāna-yoga be practised now?"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Cosmology",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_002"
+      ],
+      "relationship_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_REL_002"
+      ],
+      "process_chain_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly stated and backed by quoted SB 12.3.52.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "761010_SB_UNKNOWN_ALIGARH_S10_IC_003",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "The meditation performed through hari-kirtana, that is best.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "parent_ref": "761010_SB_UNKNOWN_ALIGARH_S10_T004",
+      "parent_paragraph_id": "761010_SB_UNKNOWN_ALIGARH_S10_P001",
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "The meditation performed through hari-kirtana, that is best. ... dhyānāvasthita-tad-gatena manasā paśyanti yaṁ yogino (SB 12.13.1), the yogis perform dhyana or meditation.",
+      "source_text_reference": "S10 turn 4 (Prabhupāda)",
+      "summary": "In Kali-yuga the recommended and best meditation is through hari-kīrtana (chanting the holy name).",
+      "answers_questions": [
+        "What replaces dhyāna in Kali-yuga?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_003"
+      ],
+      "relationship_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_REL_003",
+        "761010_SB_UNKNOWN_ALIGARH_S10_REL_004"
+      ],
+      "process_chain_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly taught and supported by quoted SB 12.3.52 / SB 12.13.1.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "761010_SB_UNKNOWN_ALIGARH_S10_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "One who constantly meditates on the form of the Lord, on Kṛṣṇā, he is the top most yogi. So by chanting the Hare Kṛṣṇā mantra, we are constantly meditating on the Lord, he is the top most yogi. No one is a greater meditator than him.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "parent_ref": "761010_SB_UNKNOWN_ALIGARH_S10_T004",
+      "parent_paragraph_id": "761010_SB_UNKNOWN_ALIGARH_S10_P001",
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "yoginām api sarveṣāṁ mad-gatenāntar-ātmanā śraddhāvān bhajate yo māṁ sa me yukta-tamo mataḥ (BG 6.47) — One who constantly meditates on the form of the Lord, on Kṛṣṇā, he is the top most yogi. So by chanting the Hare Kṛṣṇā mantra, we are constantly meditating on the Lord, he is the top most yogi. No one is a greater meditator than him.",
+      "source_text_reference": "S10 turn 4 (Prabhupāda)",
+      "summary": "One who constantly meditates on Kṛṣṇa is the topmost yogī; by chanting Hare Kṛṣṇa one is such a topmost yogī.",
+      "answers_questions": [
+        "Who is the topmost yogī?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_004"
+      ],
+      "relationship_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_REL_005",
+        "761010_SB_UNKNOWN_ALIGARH_S10_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Direct teaching backed by quoted BG 6.47 (Prabhupāda's own translation range).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "761010_SB_UNKNOWN_ALIGARH_S10_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Niyamitaḥ smaraṇe na kālaḥ ... there is no hard and fast rule, constantly chant Hare Kṛṣṇā. It is wide open.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "parent_ref": "761010_SB_UNKNOWN_ALIGARH_S10_T008",
+      "parent_paragraph_id": "761010_SB_UNKNOWN_ALIGARH_S10_P002",
+      "chunk_sequence_number": 5,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Niyamitaḥ smaraṇe na kālaḥ (CC Antya 20.16, Śikṣāṣṭaka 2), there is no hard and fast rule, constantly chant Hare Kṛṣṇā. It is wide open.",
+      "source_text_reference": "S10 turn 8 (Prabhupāda)",
+      "summary": "There is no fixed time-rule for remembering/chanting; one should constantly chant Hare Kṛṣṇa — the practice is wide open.",
+      "answers_questions": [
+        "What is the appropriate time for sādhana?"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_005"
+      ],
+      "relationship_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_REL_007",
+        "761010_SB_UNKNOWN_ALIGARH_S10_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated and backed by Śikṣāṣṭaka 2 / CC Antya 20.16 citation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "761010_SB_UNKNOWN_ALIGARH_S10_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "paro dharma (supreme occupation) stands for nivrtti (detachment). And pravrtii path is not paro dharma, it is apara dharma ... There are two kinds of dharma, pravrtii and nivrtti ... so we have to accept nivrtti based dharma.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "parent_ref": "761010_SB_UNKNOWN_ALIGARH_S10_T010",
+      "parent_paragraph_id": "761010_SB_UNKNOWN_ALIGARH_S10_P002",
+      "chunk_sequence_number": 6,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "That is why I had begun, sa vai puṁsāṁ paro dharmo, paro dharma (supreme occupation) stands for nivrtti (detachment). And pravrtii path is not paro dharma, it is apara dharma. And we are talking about para dharma. sa vai puṁsāṁ paro dharmo yato bhaktir adhokṣaje. There are two kinds of dharma, pravrtii and nivrtti. Pravrittir esha bhutanam nivrittis tu maha-phalam, so we have to accept nivrtti based dharma.",
+      "source_text_reference": "S10 turn 10 (Prabhupāda)",
+      "summary": "Para-dharma (the supreme occupation of SB 1.2.6) means nivṛtti/detachment; the pravṛtti path is apara-dharma; one must accept nivṛtti-based dharma.",
+      "answers_questions": [
+        "Is this teaching pravṛtti or nivṛtti?"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Bhakti Science",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_006"
+      ],
+      "relationship_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_REL_009",
+        "761010_SB_UNKNOWN_ALIGARH_S10_REL_010",
+        "761010_SB_UNKNOWN_ALIGARH_S10_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated; one supporting verse (Pravṛttir eṣā...) has uncertain source reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "761010_SB_UNKNOWN_ALIGARH_S10_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "No, no, devotional service is not based on attachment. Bhaktiḥ pareśānubhavo viraktir anyatra ca (SB 11.2.42), then it is path of detachment.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "parent_ref": "761010_SB_UNKNOWN_ALIGARH_S10_T012",
+      "parent_paragraph_id": "761010_SB_UNKNOWN_ALIGARH_S10_P002",
+      "chunk_sequence_number": 7,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "No, no, devotional service is not based on attachment. Bhaktiḥ pareśānubhavo viraktir anyatra ca (SB 11.2.42), then it is path of detachment.",
+      "source_text_reference": "S10 turn 12 (Prabhupāda)",
+      "summary": "Devotional service is not based on material attachment; it manifests detachment (virakti) from everything other than the Lord.",
+      "answers_questions": [
+        "Is devotional service a path of attachment?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Spiritual Psychology of Love",
+        "Psychology"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_007"
+      ],
+      "relationship_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_REL_012",
+        "761010_SB_UNKNOWN_ALIGARH_S10_REL_013",
+        "761010_SB_UNKNOWN_ALIGARH_S10_REL_017"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct correction backed by quoted SB 11.2.42.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "761010_SB_UNKNOWN_ALIGARH_S10_IC_008",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Attachment will be there, raga, there is attachment for one aspect, lowly attachment, you have to give that up and take up attachment for higher occupation, that is real attachment. paraṁ dṛṣṭvā nivartate (BG 2.59).",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "parent_ref": "761010_SB_UNKNOWN_ALIGARH_S10_T014",
+      "parent_paragraph_id": "761010_SB_UNKNOWN_ALIGARH_S10_P002",
+      "chunk_sequence_number": 8,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Attachment will be there, raga, there is attachment for one aspect, lowly attachment, you have to give that up and take up attachment for higher occupation, that is real attachment. paraṁ dṛṣṭvā nivartate (BG 2.59).",
+      "source_text_reference": "S10 turn 14 (Prabhupāda)",
+      "summary": "Attachment (rāga) remains; one must give up lower material attachment and transfer it to the higher occupation — lower taste ceases on experiencing the superior (BG 2.59).",
+      "answers_questions": [
+        "Does bhakti abolish attachment entirely?"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Bhakti Science",
+        "Spiritual Psychology of Love"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_008"
+      ],
+      "relationship_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_REL_014",
+        "761010_SB_UNKNOWN_ALIGARH_S10_REL_015"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_INS_004"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated with BG 2.59 support; some interpretive nuance on 'real attachment'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "761010_SB_UNKNOWN_ALIGARH_S10_IC_009",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Yes that is called jnana misra bhakti, but pure bhakti or suddha bhakti is beyond jnana also.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "parent_ref": "761010_SB_UNKNOWN_ALIGARH_S10_T016",
+      "parent_paragraph_id": "761010_SB_UNKNOWN_ALIGARH_S10_P002",
+      "chunk_sequence_number": 9,
+      "chunk_type": "SIDDHANTA_CONCLUSION",
+      "chunk_text_or_pointer": "Yes that is called jnana misra bhakti, but pure bhakti or suddha bhakti is beyond jnana also.",
+      "source_text_reference": "S10 turn 16 (Prabhupāda)",
+      "summary": "Combining the jñāna path with bhakti is jñāna-miśra bhakti; pure (śuddha) bhakti is beyond even jñāna.",
+      "answers_questions": [
+        "Is Vedānta's jñāna path combined with bhakti here?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Comparative Philosophy",
+        "Soteriology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_009"
+      ],
+      "relationship_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_REL_016"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear siddhāntic statement on pure bhakti; sensitive bhakti-tattva topic flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "761010_SB_UNKNOWN_ALIGARH_S10_SKT_001",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "dhyāna-yoga",
+      "legacy_transliteration": "dhyana yoga",
+      "base_form": "dhyāna-yoga",
+      "english_gloss": "the yoga of meditation",
+      "grammar_note": null,
+      "source_text_reference": "S10 turn 4",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_DhyanaYoga"
+      ],
+      "related_sanskrit_terms": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_SKT_002"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term used explicitly multiple times.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "761010_SB_UNKNOWN_ALIGARH_S10_SKT_002",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "hari-kīrtana",
+      "legacy_transliteration": "hari-kirtana",
+      "base_form": "hari-kīrtana",
+      "english_gloss": "congregational chanting of the holy names of Hari (the Lord)",
+      "grammar_note": null,
+      "source_text_reference": "S10 turn 4",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_HariKirtana",
+        "Concept_HareKrishnaMantra"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term used explicitly as the Kali-yuga method.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "761010_SB_UNKNOWN_ALIGARH_S10_SKT_003",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "nivṛtti",
+      "legacy_transliteration": "nivrtti",
+      "base_form": "nivṛtti",
+      "english_gloss": "detachment / the path of turning away from material activity",
+      "grammar_note": null,
+      "source_text_reference": "S10 turn 10",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Nivrtti",
+        "Concept_ParaDharma"
+      ],
+      "related_sanskrit_terms": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_SKT_004"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Defined explicitly as detachment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "761010_SB_UNKNOWN_ALIGARH_S10_SKT_004",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "pravṛtti",
+      "legacy_transliteration": "pravrtti",
+      "base_form": "pravṛtti",
+      "english_gloss": "the path of engagement in / inclination toward material activity",
+      "grammar_note": null,
+      "source_text_reference": "S10 turn 10",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Pravrtti",
+        "Concept_AparaDharma"
+      ],
+      "related_sanskrit_terms": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_SKT_003"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Contrasted explicitly with nivṛtti as apara-dharma.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "761010_SB_UNKNOWN_ALIGARH_S10_SKT_005",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "śuddha-bhakti",
+      "legacy_transliteration": "suddha bhakti",
+      "base_form": "śuddha-bhakti",
+      "english_gloss": "pure devotional service (beyond jñāna)",
+      "grammar_note": null,
+      "source_text_reference": "S10 turn 16",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_SuddhaBhakti",
+        "Concept_JnanaMisraBhakti"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term explicitly defined in contrast to jñāna-miśra bhakti.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_DhyanaYoga",
+      "label": "Dhyāna-yoga (yoga of meditation)",
+      "type": "practice",
+      "aliases": [
+        "meditation yoga",
+        "aṣṭāṅga-yoga practice"
+      ],
+      "sanskrit_labels": [
+        "dhyāna-yoga"
+      ],
+      "description": "The meditational yoga system (with dhāraṇā, prāṇāyāma, āsana) practicable in Satya-yuga but not feasible in Kali-yuga.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S10 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_EV_001"
+      ],
+      "related_process_chain_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DhyanaYoga",
+        "Concept_AshtangaYoga",
+        "Concept_Meditation"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly referenced; per-segment registry merge pending.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HariKirtana",
+      "label": "Hari-kīrtana / chanting the holy name",
+      "type": "practice",
+      "aliases": [
+        "kīrtana",
+        "saṅkīrtana",
+        "chanting"
+      ],
+      "sanskrit_labels": [
+        "hari-kīrtana"
+      ],
+      "description": "Congregational chanting of the holy names of the Lord; the prescribed and best meditation for Kali-yuga.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S10 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_EV_001"
+      ],
+      "related_process_chain_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_PC_001"
+      ],
+      "related_instruction_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_INS_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HariKirtana",
+        "Concept_HolyNameChanting"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central concept, clearly supported by quoted verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HareKrishnaMantra",
+      "label": "Hare Kṛṣṇa mahā-mantra",
+      "type": "practice",
+      "aliases": [
+        "Hare Krishna mantra",
+        "mahā-mantra"
+      ],
+      "sanskrit_labels": [
+        "Hare Kṛṣṇa mantra"
+      ],
+      "description": "The mantra whose constant chanting constitutes meditation on the Lord, making the chanter the topmost yogī.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S10 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_IC_004",
+        "761010_SB_UNKNOWN_ALIGARH_S10_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_INS_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HareKrishnaMantra",
+        "Concept_MahaMantra"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit and central.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_TopmostYogi",
+      "label": "Topmost yogī (yukta-tama)",
+      "type": "state",
+      "aliases": [
+        "best yogi",
+        "yukta-tama"
+      ],
+      "sanskrit_labels": [
+        "yukta-tama"
+      ],
+      "description": "The highest class of yogī: one who with faith abides in the Lord within and constantly meditates on Kṛṣṇa — achieved through chanting.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S10 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_TopmostYogi"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly described via BG 6.47.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ParaDharma",
+      "label": "Para-dharma (supreme occupation)",
+      "type": "domain_concept",
+      "aliases": [
+        "supreme occupation",
+        "superior religion"
+      ],
+      "sanskrit_labels": [
+        "para-dharma"
+      ],
+      "description": "The supreme occupational duty (SB 1.2.6) identified with nivṛtti (detachment), by which one attains causeless devotion to the Lord.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S10 turn 10"
+      ],
+      "source_occurrence_refs": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_SKT_003"
+      ],
+      "defined_by_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_INS_003"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ParaDharma",
+        "Concept_BhagavataDharma"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly defined; equating para-dharma strictly with nivṛtti is context-sensitive.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Nivrtti",
+      "label": "Nivṛtti (detachment path)",
+      "type": "domain_concept",
+      "aliases": [
+        "detachment",
+        "renunciation path"
+      ],
+      "sanskrit_labels": [
+        "nivṛtti"
+      ],
+      "description": "The path of turning away from material activity; identified with para-dharma and yielding the great result (mahā-phala).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S10 turn 10"
+      ],
+      "source_occurrence_refs": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_SKT_003"
+      ],
+      "defined_by_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_006"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_INS_003"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Nivrtti"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly defined as detachment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Pravrtti",
+      "label": "Pravṛtti (engagement path) — apara-dharma",
+      "type": "domain_concept",
+      "aliases": [
+        "inclination path",
+        "apara-dharma"
+      ],
+      "sanskrit_labels": [
+        "pravṛtti",
+        "apara-dharma"
+      ],
+      "description": "The path of material engagement; classified as apara-dharma (inferior occupation), not the supreme occupation.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S10 turn 10"
+      ],
+      "source_occurrence_refs": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_SKT_004"
+      ],
+      "defined_by_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_006"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Pravrtti",
+        "Concept_AparaDharma"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly contrasted with nivṛtti.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AparaDharma",
+      "label": "Apara-dharma (inferior occupation)",
+      "type": "domain_concept",
+      "aliases": [
+        "inferior religion"
+      ],
+      "sanskrit_labels": [
+        "apara-dharma"
+      ],
+      "description": "Inferior occupational duty associated with the pravṛtti path; not the supreme occupation (para-dharma).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S10 turn 10"
+      ],
+      "source_occurrence_refs": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_SKT_004"
+      ],
+      "defined_by_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_006"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AparaDharma",
+        "Concept_Pravrtti"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly as pravṛtti's classification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DevotionalService",
+      "label": "Devotional service (bhakti)",
+      "type": "practice",
+      "aliases": [
+        "bhakti",
+        "bhakti-yoga"
+      ],
+      "sanskrit_labels": [
+        "bhakti"
+      ],
+      "description": "Service to the Supreme Lord; here characterized as not based on material attachment but as a path of detachment (virakti).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S10 turn 12"
+      ],
+      "source_occurrence_refs": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_IC_001",
+        "761010_SB_UNKNOWN_ALIGARH_S10_IC_007"
+      ],
+      "related_sanskrit_terms": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_SKT_005"
+      ],
+      "defined_by_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_INS_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DevotionalService",
+        "Concept_Bhakti"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central concept clearly described.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SuddhaBhakti",
+      "label": "Śuddha-bhakti (pure devotional service)",
+      "type": "state",
+      "aliases": [
+        "pure bhakti",
+        "pure devotion"
+      ],
+      "sanskrit_labels": [
+        "śuddha-bhakti"
+      ],
+      "description": "Pure devotional service which transcends even jñāna; distinguished from jñāna-miśra bhakti.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S10 turn 16"
+      ],
+      "source_occurrence_refs": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_IC_009"
+      ],
+      "related_sanskrit_terms": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_SKT_005"
+      ],
+      "defined_by_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_009"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SuddhaBhakti",
+        "Concept_PureDevotion"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Sensitive bhakti-tattva; clearly stated but flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_JnanaMisraBhakti",
+      "label": "Jñāna-miśra bhakti (devotion mixed with knowledge)",
+      "type": "process",
+      "aliases": [
+        "knowledge-mixed devotion"
+      ],
+      "sanskrit_labels": [
+        "jñāna-miśra bhakti"
+      ],
+      "description": "Devotional service combined with the jñāna path of Vedānta; inferior to pure (śuddha) bhakti.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S10 turn 16"
+      ],
+      "source_occurrence_refs": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_IC_009"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_009"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_JnanaMisraBhakti"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly; sensitive tattva distinction.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Attachment_Raga",
+      "label": "Attachment (rāga)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "raga",
+        "material attachment"
+      ],
+      "sanskrit_labels": [
+        "rāga"
+      ],
+      "description": "Attachment of the mind; must be redirected from lower material objects to the higher occupation (the Lord).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S10 turn 14"
+      ],
+      "source_occurrence_refs": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_IC_008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_INS_004"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Spiritual Psychology of Love"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Attachment_Raga",
+        "Concept_Attachment"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly discussed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KaliYuga",
+      "label": "Kali-yuga",
+      "type": "modern_concept",
+      "aliases": [
+        "age of quarrel"
+      ],
+      "sanskrit_labels": [
+        "kali-yuga"
+      ],
+      "description": "The present age, in which dhyāna-yoga is not practicable and hari-kīrtana is the recommended process.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S10 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_EV_001"
+      ],
+      "related_process_chain_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KaliYuga"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit named age.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "761010_SB_UNKNOWN_ALIGARH_S10_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "all scriptures recommend that if you desire material enjoyment, liberation, yogic perfections, even then you perform devotional service",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "claim_text": "All scriptures recommend that even one desiring material enjoyment, liberation, or yogic perfection should perform devotional service; the devotee performs devotional service unconditionally.",
+      "claim_type": "practical",
+      "source_text_reference": "S10 turn 2 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_EV_007"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "761010_SB_UNKNOWN_ALIGARH_S10_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Dhyana yoga one thing is that it cannot be performed in this Kaliyuga ... in Satya yuga ... could be performed. But now this is not possible.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "claim_text": "Dhyāna-yoga (including dhāraṇā, prāṇāyāma, āsana) was practicable in Satya-yuga but cannot be performed in Kali-yuga.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S10 turn 4 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_IC_002"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_EV_001"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Cosmology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit and supported by SB 12.3.52.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "761010_SB_UNKNOWN_ALIGARH_S10_CL_003",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The meditation performed through hari-kirtana, that is best.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "claim_text": "In Kali-yuga the prescribed and best form of meditation on Viṣṇu is accomplished through hari-kīrtana (chanting the holy name).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S10 turn 4 (Prabhupāda), SB 12.3.52",
+      "basis_chunk_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_IC_003"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Supported by quoted SB 12.3.52 and SB 12.13.1.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "761010_SB_UNKNOWN_ALIGARH_S10_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "One who constantly meditates on the form of the Lord ... is the top most yogi. So by chanting the Hare Kṛṣṇā mantra, we are constantly meditating on the Lord, he is the top most yogi.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "claim_text": "One who constantly meditates on Kṛṣṇa's form is the topmost yogī; by chanting the Hare Kṛṣṇa mantra one constantly meditates on the Lord and thus becomes the topmost yogī, than whom there is no greater meditator.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S10 turn 4 (Prabhupāda), BG 6.47",
+      "basis_chunk_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_IC_004"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Direct teaching backed by BG 6.47.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "761010_SB_UNKNOWN_ALIGARH_S10_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Niyamitaḥ smaraṇe na kālaḥ ... there is no hard and fast rule, constantly chant Hare Kṛṣṇā. It is wide open.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "claim_text": "There is no fixed time-rule for remembering/chanting the holy name; one should chant Hare Kṛṣṇa constantly, as the practice is wide open.",
+      "claim_type": "practical",
+      "source_text_reference": "S10 turn 8 (Prabhupāda), Śikṣāṣṭaka 2 / CC Antya 20.16",
+      "basis_chunk_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_IC_005"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_EV_003"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct, supported by Śikṣāṣṭaka 2.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "761010_SB_UNKNOWN_ALIGARH_S10_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "paro dharma (supreme occupation) stands for nivrtti (detachment). And pravrtii path is not paro dharma, it is apara dharma ... so we have to accept nivrtti based dharma.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "claim_text": "Para-dharma (the supreme occupation of SB 1.2.6) means nivṛtti (detachment); the pravṛtti path is apara-dharma (inferior); there are two kinds of dharma (pravṛtti and nivṛtti) and one must accept nivṛtti-based dharma.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S10 turn 10 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_EV_004"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Bhakti Science",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated; supporting verse (Pravṛttir eṣā...) has uncertain reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "761010_SB_UNKNOWN_ALIGARH_S10_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "devotional service is not based on attachment. Bhaktiḥ pareśānubhavo viraktir anyatra ca (SB 11.2.42), then it is path of detachment.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "claim_text": "Devotional service is not based on material attachment; according to SB 11.2.42 it brings realization of the Supreme accompanied by detachment (virakti) from everything else, so it is a path of detachment.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S10 turn 12 (Prabhupāda), SB 11.2.42",
+      "basis_chunk_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_IC_007"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Spiritual Psychology of Love",
+        "Psychology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct correction backed by SB 11.2.42.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "761010_SB_UNKNOWN_ALIGARH_S10_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Attachment will be there, raga ... you have to give that up and take up attachment for higher occupation, that is real attachment. paraṁ dṛṣṭvā nivartate (BG 2.59).",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "claim_text": "Attachment (rāga) remains, but one must give up lower material attachment and transfer it to the higher occupation (the Lord) — that is real attachment; on experiencing the superior, the lower taste ceases (BG 2.59).",
+      "claim_type": "psychological",
+      "source_text_reference": "S10 turn 14 (Prabhupāda), BG 2.59",
+      "basis_chunk_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_IC_008"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_EV_006"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Bhakti Science",
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear teaching backed by BG 2.59.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "761010_SB_UNKNOWN_ALIGARH_S10_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "that is called jnana misra bhakti, but pure bhakti or suddha bhakti is beyond jnana also.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "claim_text": "Combining the jñāna path of Vedānta with bhakti is called jñāna-miśra bhakti, but pure (śuddha) bhakti is beyond even jñāna.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S10 turn 16 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_IC_009"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_EV_008"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Comparative Philosophy",
+        "Soteriology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Sensitive bhakti-tattva conclusion; clearly stated, flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S10_REL_001",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S10 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_EV_007"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn explicitly states this claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S10_REL_002",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S10 turn 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_EV_001"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Turn states the Kali-yuga dhyāna claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S10_REL_003",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S10 turn 4 (SB 12.3.52)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_EV_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted in full within the turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S10_REL_004",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "SB 12.3.52",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_EV_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Quoted verse directly supports hari-kīrtana claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S10_REL_005",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_CIT_003",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S10 turn 4 (BG 6.47)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "BG 6.47 quoted in full.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S10_REL_006",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_CIT_003",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "BG 6.47",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "BG 6.47 defines topmost yogī claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S10_REL_007",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_T008",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_CIT_004",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S10 turn 8 (Śikṣāṣṭaka 2 / CC Antya 20.16)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Śikṣāṣṭaka line quoted partially.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S10_REL_008",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_CIT_004",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "Śikṣāṣṭaka 2 / CC Antya 20.16",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse supports 'no hard and fast rule' claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S10_REL_009",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_T010",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S10 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_EV_004"
+      ],
+      "domain_tags": [
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn states the para-dharma/nivṛtti claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S10_REL_010",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "source_node_id": "Concept_Nivrtti",
+      "source_node_type": "Concept",
+      "relationship_type": "DISTINCT_FROM",
+      "target_node_id": "Concept_Pravrtti",
+      "target_node_type": "Concept",
+      "source_text_reference": "S10 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_EV_004"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Two kinds of dharma explicitly distinguished.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S10_REL_011",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "source_node_id": "Concept_ParaDharma",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_Nivrtti",
+      "target_node_type": "Concept",
+      "source_text_reference": "S10 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_EV_004"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Para-dharma explicitly equated with nivṛtti.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S10_REL_012",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_T012",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S10 turn 12",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn states devotional-service-as-detachment claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S10_REL_013",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_CIT_005",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "SB 11.2.42",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_EV_005"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "SB 11.2.42 supports detachment claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S10_REL_014",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_T014",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S10 turn 14",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_EV_006"
+      ],
+      "domain_tags": [
+        "Psychology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn states attachment-transfer claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S10_REL_015",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_CIT_006",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "BG 2.59",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_EV_006"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Psychology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "BG 2.59 (paraṁ dṛṣṭvā nivartate) supports higher-taste transfer.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S10_REL_016",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_T016",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "S10 turn 16",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_EV_008"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn states śuddha-bhakti-beyond-jñāna conclusion; sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S10_REL_017",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_CL_007",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_RV_002",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S10 turn 12",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim directly refutes the view that bhakti is a path of attachment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S10_REL_018",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_CL_006",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S10 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_EV_004"
+      ],
+      "domain_tags": [
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim refutes the view that the pravṛtti path is para-dharma.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S10_REL_019",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_T004",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment of speaker turn in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S10_REL_020",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S10 turns 3-4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Dhyāna-yoga question answered in the same segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S10_REL_021",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_INS_002",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_HariKirtana",
+      "target_node_type": "Concept",
+      "source_text_reference": "S10 turn 8",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_EV_003"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction to constantly chant prescribes the practice of hari-kīrtana.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "761010_SB_UNKNOWN_ALIGARH_S10_EV_001",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S10 turn 4 (SB 12.3.52 quoted)",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 12.3.52",
+      "raw_text_pointer": "kṛte yad dhyāyato viṣṇuṁ tretāyāṁ yajato makhaiḥ dvāpare paricaryāyāṁ kalau tad dhari-kīrtanāt",
+      "short_evidence_phrase": "kalau tad dhari-kīrtanāt",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 93,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted verbatim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "761010_SB_UNKNOWN_ALIGARH_S10_EV_002",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S10 turn 4 (BG 6.47 quoted)",
+      "canonical_source_reference": "Bhagavad-gītā 6.47",
+      "raw_text_pointer": "yoginām api sarveṣāṁ mad-gatenāntar-ātmanā śraddhāvān bhajate yo māṁ sa me yukta-tamo mataḥ",
+      "short_evidence_phrase": "sa me yukta-tamo mataḥ",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 93,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted verbatim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "761010_SB_UNKNOWN_ALIGARH_S10_EV_003",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S10 turn 8 (Śikṣāṣṭaka 2 / CC Antya 20.16)",
+      "canonical_source_reference": "Śikṣāṣṭaka 2 (Caitanya-caritāmṛta Antya 20.16)",
+      "raw_text_pointer": "niyamitaḥ smaraṇe na kālaḥ",
+      "short_evidence_phrase": "niyamitaḥ smaraṇe na kālaḥ",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Partial line quoted with reference.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "761010_SB_UNKNOWN_ALIGARH_S10_EV_004",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S10 turn 10",
+      "canonical_source_reference": "SB 1.2.6 Lecture, Aligarh, 1976-10-10, segment 10, turn 10",
+      "raw_text_pointer": "paro dharma (supreme occupation) stands for nivrtti (detachment) ... so we have to accept nivrtti based dharma.",
+      "short_evidence_phrase": "para dharma stands for nivrtti",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 87,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct spoken statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "761010_SB_UNKNOWN_ALIGARH_S10_EV_005",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S10 turn 12 (SB 11.2.42)",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 11.2.42",
+      "raw_text_pointer": "bhaktiḥ pareśānubhavo viraktir anyatra ca",
+      "short_evidence_phrase": "viraktir anyatra ca",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Partial verse quoted with reference.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "761010_SB_UNKNOWN_ALIGARH_S10_EV_006",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S10 turn 14 (BG 2.59)",
+      "canonical_source_reference": "Bhagavad-gītā 2.59",
+      "raw_text_pointer": "paraṁ dṛṣṭvā nivartate",
+      "short_evidence_phrase": "paraṁ dṛṣṭvā nivartate",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Partial verse quoted with reference.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "761010_SB_UNKNOWN_ALIGARH_S10_EV_007",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S10 turn 2",
+      "canonical_source_reference": "SB 1.2.6 Lecture, Aligarh, 1976-10-10, segment 10, turn 2",
+      "raw_text_pointer": "all scriptures recommend that if you desire material enjoyment, liberation, yogic perfections, even then you perform devotional service",
+      "short_evidence_phrase": "even then you perform devotional service",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct spoken statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "761010_SB_UNKNOWN_ALIGARH_S10_EV_008",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S10 turn 16",
+      "canonical_source_reference": "SB 1.2.6 Lecture, Aligarh, 1976-10-10, segment 10, turn 16",
+      "raw_text_pointer": "that is called jnana misra bhakti, but pure bhakti or suddha bhakti is beyond jnana also.",
+      "short_evidence_phrase": "suddha bhakti is beyond jnana",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct spoken siddhāntic statement; sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_CIT_001",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 12.3.52",
+      "citation_text_or_pointer": "S10 turn 4",
+      "quoted_text_as_appears": "kṛte yad dhyāyato viṣṇuṁ tretāyāṁ yajato makhaiḥ dvāpare paricaryāyāṁ kalau tad dhari-kīrtanāt",
+      "quoted_text_iast": "kṛte yad dhyāyato viṣṇuṁ tretāyāṁ yajato makhaiḥ dvāpare paricaryāyāṁ kalau tad dhari-kīrtanāt",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "What was obtained in Satya-yuga by meditating on Viṣṇu, in Tretā by sacrifices, in Dvāpara by temple worship, is obtained in Kali-yuga by chanting the name of Hari.",
+      "citation_marker_text": "(SB 12.3.52)",
+      "appears_in_paragraph_id": "761010_SB_UNKNOWN_ALIGARH_S10_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_T004"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_002",
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_HariKirtana",
+        "Concept_KaliYuga",
+        "Concept_DhyanaYoga"
+      ],
+      "normalized_reference_candidate": "SB_12_3_52",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (Prabhupāda-translated)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "kṛte yad dhyāyato viṣṇuṁ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_12_3_52",
+      "linked_prabhupada_translation_node_candidate_id": "SB_12_3_52_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_12_3_52_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S10 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Full verse quoted with explicit marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_CIT_002",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 12.13.1",
+      "citation_text_or_pointer": "S10 turn 4",
+      "quoted_text_as_appears": "dhyānāvasthita-tad-gatena manasā paśyanti yaṁ yogino",
+      "quoted_text_iast": "dhyānāvasthita-tad-gatena manasā paśyanti yaṁ yogino",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "whom the yogīs, their minds absorbed in meditation, behold",
+      "citation_marker_text": "(SB 12.13.1)",
+      "appears_in_paragraph_id": "761010_SB_UNKNOWN_ALIGARH_S10_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_T004"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_DhyanaYoga"
+      ],
+      "normalized_reference_candidate": "SB_12_13_1",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (Prabhupāda-translated)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "dhyānāvasthita-tad-gatena",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_12_13_1",
+      "linked_prabhupada_translation_node_candidate_id": "SB_12_13_1_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S10 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Partial verse quoted with explicit marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_CIT_003",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 6.47",
+      "citation_text_or_pointer": "S10 turn 4",
+      "quoted_text_as_appears": "yoginām api sarveṣāṁ mad-gatenāntar-ātmanā śraddhāvān bhajate yo māṁ sa me yukta-tamo mataḥ",
+      "quoted_text_iast": "yoginām api sarveṣāṁ mad-gatenāntar-ātmanā śraddhāvān bhajate yo māṁ sa me yukta-tamo mataḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Of all yogīs, one who abides in Me with faith, worshiping Me in loving service, is most intimately united with Me and is the highest of all.",
+      "citation_marker_text": "(BG 6.47)",
+      "appears_in_paragraph_id": "761010_SB_UNKNOWN_ALIGARH_S10_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_T004"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_TopmostYogi",
+        "Concept_HareKrishnaMantra"
+      ],
+      "normalized_reference_candidate": "BG_6_47",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇa / Vyāsadeva (Prabhupāda-translated)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "yoginām api sarveṣāṁ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_6_47",
+      "linked_prabhupada_translation_node_candidate_id": "BG_6_47_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_6_47_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 92,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S10 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Full verse quoted with explicit marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_CIT_004",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrī Śikṣāṣṭaka (via Caitanya-caritāmṛta)",
+      "source_reference": "CC Antya 20.16 / Śikṣāṣṭaka 2",
+      "citation_text_or_pointer": "S10 turn 8",
+      "quoted_text_as_appears": "Niyamitaḥ smaraṇe na kālaḥ",
+      "quoted_text_iast": "niyamitaḥ smaraṇe na kālaḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "there are no hard and fast rules for the time of remembering (chanting)",
+      "citation_marker_text": "(CC Antya 20.16, Śikṣāṣṭaka 2)",
+      "appears_in_paragraph_id": "761010_SB_UNKNOWN_ALIGARH_S10_P002",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_T008"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_HareKrishnaMantra",
+        "Concept_HariKirtana"
+      ],
+      "normalized_reference_candidate": "CC_ANTYA_20_16",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrī Caitanya Mahāprabhu (Śikṣāṣṭaka); Prabhupāda-translated CC",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "niyamitaḥ smaraṇe na kālaḥ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Caitanya-caritāmṛta (Antya-līlā)",
+      "canonical_passage_candidate_id": "CC_ANTYA_20_16",
+      "linked_prabhupada_translation_node_candidate_id": "CC_ANTYA_20_16_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S10 turn 8",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Partial Śikṣāṣṭaka line quoted with explicit marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_CIT_005",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 11.2.42",
+      "citation_text_or_pointer": "S10 turn 12",
+      "quoted_text_as_appears": "Bhaktiḥ pareśānubhavo viraktir anyatra ca",
+      "quoted_text_iast": "bhaktiḥ pareśānubhavo viraktir anyatra ca",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Devotion, direct experience of the Supreme Lord, and detachment from other things — these three occur simultaneously.",
+      "citation_marker_text": "(SB 11.2.42)",
+      "appears_in_paragraph_id": "761010_SB_UNKNOWN_ALIGARH_S10_P002",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_T012"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_DevotionalService",
+        "Concept_Nivrtti"
+      ],
+      "normalized_reference_candidate": "SB_11_2_42",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (Prabhupāda-translated)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "bhaktiḥ pareśānubhavo",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_11_2_42",
+      "linked_prabhupada_translation_node_candidate_id": "SB_11_2_42_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_11_2_42_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S10 turn 12",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Partial verse quoted with explicit marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_CIT_006",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 2.59",
+      "citation_text_or_pointer": "S10 turn 14",
+      "quoted_text_as_appears": "paraṁ dṛṣṭvā nivartate",
+      "quoted_text_iast": "paraṁ dṛṣṭvā nivartate",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "but ceasing (from lower taste) by experiencing a higher taste",
+      "citation_marker_text": "(BG 2.59)",
+      "appears_in_paragraph_id": "761010_SB_UNKNOWN_ALIGARH_S10_P002",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_T014"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_Attachment_Raga",
+        "Concept_DevotionalService"
+      ],
+      "normalized_reference_candidate": "BG_2_59",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇa / Vyāsadeva (Prabhupāda-translated)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "paraṁ dṛṣṭvā nivartate",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_2_59",
+      "linked_prabhupada_translation_node_candidate_id": "BG_2_59_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_2_59_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S10 turn 14",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Partial verse quoted with explicit marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_CIT_007",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam (lecture basis verse)",
+      "source_reference": "SB 1.2.6 (partial)",
+      "citation_text_or_pointer": "S10 turn 10",
+      "quoted_text_as_appears": "sa vai puṁsāṁ paro dharmo yato bhaktir adhokṣaje",
+      "quoted_text_iast": "sa vai puṁsāṁ paro dharmo yato bhaktir adhokṣaje",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "The supreme occupation (dharma) for all humanity is that by which one attains loving devotional service to the transcendent Lord.",
+      "citation_marker_text": "sa vai puṁsāṁ paro dharmo yato bhaktir adhokṣaje",
+      "appears_in_paragraph_id": "761010_SB_UNKNOWN_ALIGARH_S10_P002",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_T010"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_ParaDharma",
+        "Concept_Nivrtti"
+      ],
+      "normalized_reference_candidate": "SB_1_2_6",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (Prabhupāda-translated)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "sa vai puṁsāṁ paro dharmo",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_1_2_6",
+      "linked_prabhupada_translation_node_candidate_id": "SB_1_2_6_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_1_2_6_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S10 turn 10",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Lecture basis verse actually re-quoted in this segment (not merely the title range).",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_CIT_008",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Unidentified smṛti/purāṇa verse (as quoted)",
+      "source_reference": "Unverified — 'Pravṛttir eṣā bhūtānāṁ nivṛttis tu mahā-phalam'",
+      "citation_text_or_pointer": "S10 turn 10",
+      "quoted_text_as_appears": "Pravrittir esha bhutanam nivrittis tu maha-phalam",
+      "quoted_text_iast": "pravṛttir eṣā bhūtānāṁ nivṛttis tu mahā-phalam",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "This (pravṛtti, engagement) is the way of living beings, but nivṛtti (abstention) yields the great result.",
+      "citation_marker_text": "Pravrittir esha bhutanam nivrittis tu maha-phalam",
+      "appears_in_paragraph_id": "761010_SB_UNKNOWN_ALIGARH_S10_P002",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_T010"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_Nivrtti",
+        "Concept_Pravrtti"
+      ],
+      "normalized_reference_candidate": null,
+      "quoted_source_work_type": "uncertain",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "unknown",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "pravṛttir eṣā bhūtānāṁ",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": null,
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 45,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S10 turn 10",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S3",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 55,
+      "confidence_band": "very_low",
+      "confidence_reason": "Verse quoted without a reference marker; source work undetermined, needs source verification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S3",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [],
+  "refuted_views": [
+    {
+      "refuted_view_id": "761010_SB_UNKNOWN_ALIGARH_S10_RV_001",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "The pravṛtti (engagement) path is the supreme occupation (para-dharma)",
+      "view_summary": "The view, implied in the audience's question, that the path of material engagement (pravṛtti) could itself be the supreme occupational duty by which one attains the Lord.",
+      "who_or_what_holds_view": "Audience questioner (implied in the pravṛtti/nivṛtti question)",
+      "refuted_by_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_006"
+      ],
+      "corrected_view_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_006"
+      ],
+      "source_text_reference": "S10 turn 10",
+      "refutation_reason": "Prabhupāda clarifies that para-dharma stands for nivṛtti; the pravṛtti path is apara-dharma, not the supreme occupation.",
+      "domain_tags": [
+        "Dharma and Duty",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly corrected; the refuted view is an implication of the question rather than an explicit assertion.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "761010_SB_UNKNOWN_ALIGARH_S10_RV_002",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Devotional service is a path of (material) attachment",
+      "view_summary": "The view, raised by the audience, that bhakti/devotional service is based on attachment.",
+      "who_or_what_holds_view": "Audience questioner",
+      "refuted_by_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_007"
+      ],
+      "corrected_view_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_007",
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_008"
+      ],
+      "source_text_reference": "S10 turns 11-12",
+      "refutation_reason": "Prabhupāda states devotional service is not based on material attachment; per SB 11.2.42 it is a path of detachment, though attachment is transferred to the higher occupation.",
+      "domain_tags": [
+        "Bhakti Science",
+        "Psychology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly corrected by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "761010_SB_UNKNOWN_ALIGARH_S10_PC_001",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "process_chain_scope": "quoted_scripture",
+      "title": "Yuga-dharma: the recommended process of God-realization for each age",
+      "process_type": "ontological_temporal_sequence",
+      "source_text_reference": "S10 turn 4 (SB 12.3.52)",
+      "central_claim_id": "761010_SB_UNKNOWN_ALIGARH_S10_CL_003",
+      "related_concept_ids": [
+        "Concept_DhyanaYoga",
+        "Concept_HariKirtana",
+        "Concept_KaliYuga"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "761010_SB_UNKNOWN_ALIGARH_S10_PC_001_STEP_001",
+          "step_label": "Satya-yuga — meditation (dhyāna)",
+          "step_description": "In Satya-yuga the result was obtained by meditating on Viṣṇu (dhyāna, with dhāraṇā, prāṇāyāma, āsana).",
+          "source_text_reference": "SB 12.3.52 (kṛte yad dhyāyato viṣṇuṁ)",
+          "related_concept_ids": [
+            "Concept_DhyanaYoga"
+          ],
+          "leads_to_step_id": "761010_SB_UNKNOWN_ALIGARH_S10_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "761010_SB_UNKNOWN_ALIGARH_S10_PC_001_STEP_002",
+          "step_label": "Tretā-yuga — sacrifice (yajña)",
+          "step_description": "In Tretā-yuga the same result was obtained by performing great sacrifices.",
+          "source_text_reference": "SB 12.3.52 (tretāyāṁ yajato makhaiḥ)",
+          "related_concept_ids": [],
+          "leads_to_step_id": "761010_SB_UNKNOWN_ALIGARH_S10_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "761010_SB_UNKNOWN_ALIGARH_S10_PC_001_STEP_003",
+          "step_label": "Dvāpara-yuga — temple worship (paricaryā)",
+          "step_description": "In Dvāpara-yuga the result was obtained by opulent worship/service of the Deity.",
+          "source_text_reference": "SB 12.3.52 (dvāpare paricaryāyāṁ)",
+          "related_concept_ids": [],
+          "leads_to_step_id": "761010_SB_UNKNOWN_ALIGARH_S10_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "761010_SB_UNKNOWN_ALIGARH_S10_PC_001_STEP_004",
+          "step_label": "Kali-yuga — chanting (hari-kīrtana)",
+          "step_description": "In Kali-yuga the same result is obtained by hari-kīrtana, chanting the holy name — the best and only feasible process now.",
+          "source_text_reference": "SB 12.3.52 (kalau tad dhari-kīrtanāt)",
+          "related_concept_ids": [
+            "Concept_HariKirtana",
+            "Concept_HareKrishnaMantra"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Sequence explicitly given in quoted SB 12.3.52.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "761010_SB_UNKNOWN_ALIGARH_S10_INS_001",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Perform devotional service even if you harbor desires for material enjoyment, liberation, or yogic perfection; the devotee should perform it unconditionally.",
+      "basis_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_DevotionalService"
+      ],
+      "source_text_reference": "S10 turn 2",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated practical recommendation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "761010_SB_UNKNOWN_ALIGARH_S10_INS_002",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Constantly chant Hare Kṛṣṇa; there is no hard and fast rule about the time for remembering/chanting — the practice is wide open.",
+      "basis_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_HareKrishnaMantra",
+        "Concept_HariKirtana"
+      ],
+      "source_text_reference": "S10 turn 8",
+      "application_domains": [
+        "devotee_training",
+        "sadhana_practice",
+        "preaching_content"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct instruction backed by Śikṣāṣṭaka 2.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "761010_SB_UNKNOWN_ALIGARH_S10_INS_003",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Accept the nivṛtti-based dharma (the path of detachment, para-dharma), not the pravṛtti path which is apara-dharma.",
+      "basis_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_Nivrtti",
+        "Concept_ParaDharma"
+      ],
+      "source_text_reference": "S10 turn 10",
+      "application_domains": [
+        "devotee_training",
+        "study_material",
+        "preaching_content"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct instruction; context-sensitive doctrinal framing.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "761010_SB_UNKNOWN_ALIGARH_S10_INS_004",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Give up lower material attachment (rāga) and redirect it toward the higher occupation (service of the Lord) — this transferred attachment is real attachment.",
+      "basis_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_Attachment_Raga",
+        "Concept_DevotionalService"
+      ],
+      "source_text_reference": "S10 turn 14",
+      "application_domains": [
+        "spiritual_counseling",
+        "devotee_training",
+        "preaching_content"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct instruction supported by BG 2.59.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "761010_SB_UNKNOWN_ALIGARH_S10_ST_001",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "dialogue_context",
+      "title_or_short_label": "Aligarh audience Q&A: dhyāna-yoga, nivṛtti vs pravṛtti, pure bhakti",
+      "narrator_or_speaker": "Śrīla Prabhupāda (answering audience questions)",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "An interactive Q&A in which audience members ask about dhyāna-yoga, the right time for sādhana, whether the teaching is pravṛtti or nivṛtti, whether bhakti is a path of attachment, and the relation of Vedānta's jñāna path to bhakti; Prabhupāda answers each, establishing hari-kīrtana as the Kali-yuga process, para-dharma as nivṛtti, bhakti as detachment, and śuddha-bhakti as beyond jñāna.",
+      "characters_or_persons": [
+        "Śrīla Prabhupāda",
+        "Aligarh audience members"
+      ],
+      "places": [
+        "Aligarh"
+      ],
+      "time_context": "1976-10-10, during the SB 1.2.6 lecture Q&A",
+      "source_text_reference": "S10 turns 1-16",
+      "teaching_purpose": "establishes_dialogue_context",
+      "related_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_002",
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_006",
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_007",
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_DhyanaYoga",
+        "Concept_HariKirtana",
+        "Concept_Nivrtti",
+        "Concept_SuddhaBhakti"
+      ],
+      "related_verse_ids": [
+        "SB_12_3_52",
+        "BG_6_47",
+        "SB_11_2_42",
+        "BG_2_59"
+      ],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_IC_002",
+        "761010_SB_UNKNOWN_ALIGARH_S10_IC_006",
+        "761010_SB_UNKNOWN_ALIGARH_S10_IC_007",
+        "761010_SB_UNKNOWN_ALIGARH_S10_IC_009"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Dialogue context clearly present in the segment turns.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": true,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "strong_supporting_authority",
+      "limitations": "This is dialogue context; doctrinal weight rests on the linked Prabhupāda claims and scriptural citations, not on the dialogue framing itself.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Bhakti Science",
+    "Sādhana and Practice",
+    "Dharma and Duty",
+    "Comparative Philosophy",
+    "Psychology",
+    "Cosmology",
+    "Consciousness Studies",
+    "Soteriology",
+    "Scriptural Citation Layer",
+    "Spiritual Psychology of Love"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "761010_SB_UNKNOWN_ALIGARH_S10_SF_001",
+      "topic": "jīva-tattva / bhakti-tattva — śuddha-bhakti beyond jñāna",
+      "related_node_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_009",
+        "Concept_SuddhaBhakti",
+        "Concept_JnanaMisraBhakti"
+      ],
+      "reason": "Pure (śuddha) bhakti and its relation to jñāna is a sensitive bhakti-tattva topic requiring senior review.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_id": "761010_SB_UNKNOWN_ALIGARH_S10_GAP_001",
+      "gap_type": "timestamps_missing",
+      "description": "timestamp_start and timestamp_end are null; timestamp_status is PENDING_ALIGNMENT. Char offsets also not supplied in input; segment identity preserved via segment_id/segment_index.",
+      "impact": "Low — transcript-first processing acceptable; no confidence penalty applied.",
+      "review_priority": "P3_LOW"
+    },
+    {
+      "gap_id": "761010_SB_UNKNOWN_ALIGARH_S10_GAP_002",
+      "gap_type": "unverified_citation_reference",
+      "description": "The verse 'Pravṛttir eṣā bhūtānāṁ nivṛttis tu mahā-phalam' is quoted without a source marker; its canonical work could not be determined from the target segment.",
+      "impact": "Medium — supporting citation for CL_006 flagged NEEDS_SOURCE_VERIFICATION.",
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "gap_id": "761010_SB_UNKNOWN_ALIGARH_S10_GAP_003",
+      "gap_type": "char_offsets_missing",
+      "description": "Paragraph char_start/char_end for quoted scripture occurrences not available in input; recorded as null.",
+      "impact": "Low — paragraph ids recorded for placement.",
+      "review_priority": "P3_LOW"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "warning_type": "UNVERIFIED_SCRIPTURAL_REFERENCE",
+      "node_id": "761010_SB_UNKNOWN_ALIGARH_S10_CIT_008",
+      "issue": "Quoted verse 'Pravṛttir eṣā bhūtānāṁ...' lacks a source reference; assigned S3 and NEEDS_SOURCE_VERIFICATION.",
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "warning_type": "EMPTY_ARRAY_WITH_REASON",
+      "node_id": "analogies",
+      "issue": "No analogies present; the segment contrasts and defines concepts via dialogue and scripture but contains no comparison-based analogy.",
+      "review_priority": "P3_LOW"
+    },
+    {
+      "warning_type": "SENSITIVE_TOPIC",
+      "node_id": "761010_SB_UNKNOWN_ALIGARH_S10_CL_009",
+      "issue": "Śuddha-bhakti/jñāna-miśra bhakti is bhakti-tattva sensitive; senior_review_required set true.",
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 3,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 4,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "PASS",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "One quoted verse (Pravṛttir eṣā...) is of unverified source; bhakti-tattva sensitivity flagged on śuddha-bhakti claim."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "761010_SB_UNKNOWN_ALIGARH_S10_Q_001",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "761010_SB_UNKNOWN_ALIGARH_S10_T003",
+      "question_text_or_pointer": "Mahārāja, please tell us a little about dhyana yoga.",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S10 turn 3",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "761010_SB_UNKNOWN_ALIGARH_S10_Q_002",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "761010_SB_UNKNOWN_ALIGARH_S10_T005",
+      "question_text_or_pointer": "If we meditate on Lord Kṛṣṇā?",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S10 turn 5",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "761010_SB_UNKNOWN_ALIGARH_S10_Q_003",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "761010_SB_UNKNOWN_ALIGARH_S10_T007",
+      "question_text_or_pointer": "Mahārāja ji, what is the time appropriate for doing for sadhana . . .",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_ANS_003"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S10 turn 7",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "761010_SB_UNKNOWN_ALIGARH_S10_Q_004",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "761010_SB_UNKNOWN_ALIGARH_S10_T009",
+      "question_text_or_pointer": "This preaching of yours is more on the lines of nivrtti. Is it possible a man of this material world also achieve the Lord? Is that pravrtti or nivrtti?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_ANS_004"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S10 turn 9",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Partly indistinct but core question clear.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "761010_SB_UNKNOWN_ALIGARH_S10_Q_005",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "761010_SB_UNKNOWN_ALIGARH_S10_T011",
+      "question_text_or_pointer": "So devotional service is not a path of attachment.",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_ANS_005"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S10 turn 11",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated as a confirmation-seeking question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "761010_SB_UNKNOWN_ALIGARH_S10_Q_006",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "761010_SB_UNKNOWN_ALIGARH_S10_T013",
+      "question_text_or_pointer": "The topic of bhagavata is based on path of nivrtii . . .",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_ANS_006"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S10 turn 13",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Partly trailing/indistinct; core intent clear.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "761010_SB_UNKNOWN_ALIGARH_S10_Q_007",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "761010_SB_UNKNOWN_ALIGARH_S10_T015",
+      "question_text_or_pointer": "Is it not a fact that the jnana path of Vedanta has been combined with the bhakti path and stated with this pravrtii and nivrtti . . .",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_ANS_007"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S10 turn 15",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Core philosophical question clear.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "761010_SB_UNKNOWN_ALIGARH_S10_ANS_001",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "answered_by_turn_id": "761010_SB_UNKNOWN_ALIGARH_S10_T004",
+      "speaker": "Śrīla Prabhupāda",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_Q_001"
+      ],
+      "basis_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_002",
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_003",
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_004"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S10 turn 4",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Clear answer to dhyāna-yoga question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "761010_SB_UNKNOWN_ALIGARH_S10_ANS_002",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "answered_by_turn_id": "761010_SB_UNKNOWN_ALIGARH_S10_T006",
+      "speaker": "Śrīla Prabhupāda",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_Q_002"
+      ],
+      "basis_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_004"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S10 turn 6",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Confirms chanting = becoming topmost yogī.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "761010_SB_UNKNOWN_ALIGARH_S10_ANS_003",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "answered_by_turn_id": "761010_SB_UNKNOWN_ALIGARH_S10_T008",
+      "speaker": "Śrīla Prabhupāda",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_Q_003"
+      ],
+      "basis_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_005"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S10 turn 8",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Clear answer on timing of sādhana.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "761010_SB_UNKNOWN_ALIGARH_S10_ANS_004",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "answered_by_turn_id": "761010_SB_UNKNOWN_ALIGARH_S10_T010",
+      "speaker": "Śrīla Prabhupāda",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_Q_004"
+      ],
+      "basis_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_006"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S10 turn 10",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear answer: para-dharma is nivṛtti.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "761010_SB_UNKNOWN_ALIGARH_S10_ANS_005",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "answered_by_turn_id": "761010_SB_UNKNOWN_ALIGARH_S10_T012",
+      "speaker": "Śrīla Prabhupāda",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_Q_005"
+      ],
+      "basis_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_007"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S10 turn 12",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Clear answer confirming bhakti as detachment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "761010_SB_UNKNOWN_ALIGARH_S10_ANS_006",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "answered_by_turn_id": "761010_SB_UNKNOWN_ALIGARH_S10_T014",
+      "speaker": "Śrīla Prabhupāda",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_Q_006"
+      ],
+      "basis_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_008"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S10 turn 14",
+      "confidence_score_percent": 87,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear answer on transfer of attachment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "761010_SB_UNKNOWN_ALIGARH_S10_ANS_007",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10"
+      ],
+      "answered_by_turn_id": "761010_SB_UNKNOWN_ALIGARH_S10_T016",
+      "speaker": "Śrīla Prabhupāda",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_Q_007"
+      ],
+      "basis_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S10_CL_009"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S10 turn 16",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear answer; bhakti-tattva sensitivity flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "761010_SB_UNKNOWN_ALIGARH_S10_XL_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_CL_001",
+      "to_segment_id": "761010_SB_UNKNOWN_ALIGARH_S09",
+      "to_reference_hint": "Prior Q&A on bhukti-mukti-siddhi-kāmī / Dhruva Mahārāja; 'That's why all scriptures recommend...' continues that thread.",
+      "evidence_span_or_pointer": "S10 turn 2: 'That's why all scriptures recommend that if you desire material enjoyment, liberation, yogic perfections...'",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "'That's why' explicitly refers back to the previous segment's discussion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "761010_SB_UNKNOWN_ALIGARH_S10_XL_002",
+      "link_type": "topic_continued_from",
+      "from_node_id": "761010_SB_UNKNOWN_ALIGARH_S10_CL_006",
+      "to_segment_id": "761010_SB_UNKNOWN_ALIGARH_S01",
+      "to_reference_hint": "SB 1.2.6 (sa vai puṁsāṁ paro dharmo) — the lecture's basis verse, introduced at the lecture's beginning ('That is why I had begun...').",
+      "evidence_span_or_pointer": "S10 turn 10: 'That is why I had begun, sa vai puṁsāṁ paro dharmo...'",
+      "confidence_score_percent": 78,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda explicitly refers back to how the lecture began.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No novel domains, node types, relationship types, or chunk/claim types required; all content maps to existing schema (yuga-dharma sequence fits ontological_temporal_sequence; pravṛtti/nivṛtti fit domain concepts).",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_761010_SB_UNKNOWN_ALIGARH_S10",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Canonical concept IDs (e.g. Concept_HariKirtana) intentionally use the global-registry naming convention rather than the segment prefix, per P0.5; all segment-local nodes use the 761010_SB_UNKNOWN_ALIGARH_S10 prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "pure bhakti or suddha bhakti is beyond jnana also",
+        "why_risky": "Bhakti-tattva conclusion on the relation of pure devotion to knowledge; context-sensitive.",
+        "handling": "Flagged senior_review_required on CL_009 / Concept_SuddhaBhakti; faithfully reproduces Prabhupāda's statement."
+      }
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": null,
+    "notes": "No doctrinal rule violated; audience statements kept non-authoritative; refuted views marked as RefutedView, not accepted doctrine."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Verify the source of the verse 'Pravṛttir eṣā bhūtānāṁ nivṛttis tu mahā-phalam' (currently S3 / NEEDS_SOURCE_VERIFICATION).",
+      "Senior review of the śuddha-bhakti vs jñāna-miśra bhakti conclusion."
+    ],
+    "minor_improvements": [
+      "Align timestamps and char offsets when available (currently PENDING_ALIGNMENT)."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

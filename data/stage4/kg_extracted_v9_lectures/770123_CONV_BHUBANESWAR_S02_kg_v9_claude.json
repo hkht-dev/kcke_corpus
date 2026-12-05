@@ -1,0 +1,4638 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "770123_CONV_BHUBANESWAR_S02",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 90,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "770123_CONV_BHUBANESWAR_S02",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "770123_CONV_BHUBANESWAR.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_770123_CONV_BHUBANESWAR_S02",
+    "lecture_id": "770123_CONV_BHUBANESWAR",
+    "title": "Evening Darśana",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "770123_CONV_BHUBANESWAR_S02",
+    "segment_index": 2,
+    "total_segments": 3,
+    "previous_segment_id": "770123_CONV_BHUBANESWAR_S01",
+    "next_segment_id": "770123_CONV_BHUBANESWAR_S03",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 770123_CONV_BHUBANESWAR_S02>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 770123_CONV_BHUBANESWAR_S02>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 80,
+    "lecture_basis_confidence_score_percent": 75,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": "Evening Darśana",
+      "deity_or_person_honored": null,
+      "ceremony_stage": "main_talk",
+      "audience_type": "mixed"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with Sanskrit verses/phrases quoted (BG 4.13, SB 1.1.10, kalau śūdra-sambhavāḥ, vṛttam eva tu kāraṇam) and occasional Bengali/Hindi terms.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); multiple Indian guests and Mr. Pandiya as audience",
+    "section_type": "lecture_segment",
+    "date": "1977-01-23",
+    "place": "Bhubaneswar",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "770123_CONV_BHUBANESWAR / segment S02",
+    "canonical_source_reference": "Evening Darśana, Bhubaneswar, January 23, 1977 — segment 2",
+    "raw_text_ref": "770123_CONV_BHUBANESWAR_S02 transcript",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "770123_CONV_BHUBANESWAR",
+    "lecture_title": "Evening Darśana",
+    "date_iso": "1977-01-23",
+    "location": "Bhubaneswar",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "770123_CONV_BHUBANESWAR_S02",
+    "segment_index": 2,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": null,
+    "verse_refs": [
+      "SB_1_1_10"
+    ],
+    "segment_discussed_refs": [
+      "BG_4_13",
+      "SB_1_1_10"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [
+      "BG_4_13",
+      "SB_1_1_10"
+    ],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "770123_CONV_BHUBANESWAR_S02_T001",
+        "speaker": "Indian man (1)",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Exactly. We Indian people, we know what is religion, not politics. We're not after politics so much.",
+        "source_text_reference": "S02 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770123_CONV_BHUBANESWAR_S02_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No. Politics is there. Politics means formerly the brāhmaṇas were the guide = teacher of the society, guide of the society. Brahminical culture. The brāhmaṇas were not interested in politics. They would give advice to the kṣatriyas, and the kṣatriyas would administer. Brāhmaṇas were not interested to take politics, from time immemorial, even during the time of Mahārāja Pṛthu. Not that the kṣatriyas were irresponsible. No. They were taking guidance from the learned brāhmaṇas, saintly persons, and they were ruling over. Mahārāja Yudhiṣṭhira was doing that. Mahārāja Parīkṣit was doing that. Lord Rāmacandra also.",
+        "source_text_reference": "S02 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770123_CONV_BHUBANESWAR_S02_T003",
+        "speaker": "Indian man (3)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "During the present day, sir, to whom we will treat as brāhmaṇa, kṣatriya and vaiśya and śūdra?",
+        "source_text_reference": "S02 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770123_CONV_BHUBANESWAR_S02_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That I was explaining. According to the symptom.",
+        "source_text_reference": "S02 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770123_CONV_BHUBANESWAR_S02_T005",
+        "speaker": "Indian man (2)",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "reading",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "sa",
+        "turn_script": "Latin",
+        "text_or_pointer": "Cātur-varnyam mayā sṛṣṭaṁ guṇa-karma-vibhāgaśaḥ (Bg. 4.13).",
+        "source_text_reference": "S02 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770123_CONV_BHUBANESWAR_S02_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "So actual...",
+        "source_text_reference": "S02 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770123_CONV_BHUBANESWAR_S02_T007",
+        "speaker": "Mr. Pandiya",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "reading",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "sa",
+        "turn_script": "Latin",
+        "text_or_pointer": "Vṛttam eva tu kāraṇam.",
+        "source_text_reference": "S02 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770123_CONV_BHUBANESWAR_S02_T008",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. Unfortunately, at the present moment there is no brāhmaṇa. Kalau śūdra-sambhavāḥ.",
+        "source_text_reference": "S02 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770123_CONV_BHUBANESWAR_S02_T009",
+        "speaker": "Indian man (4)",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "During Pratāparudra's time, his rāja-guru was Kavi Jiya-devācārya[?].",
+        "source_text_reference": "S02 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770123_CONV_BHUBANESWAR_S02_T010",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "confirmation",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. Every king.",
+        "source_text_reference": "S02 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770123_CONV_BHUBANESWAR_S02_T011",
+        "speaker": "Indian man (4)",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "And he was his preceptor and minister.",
+        "source_text_reference": "S02 turn 11",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770123_CONV_BHUBANESWAR_S02_T012",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "The Sarvabhauma Bhaṭṭācārya also was.",
+        "source_text_reference": "S02 turn 12",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770123_CONV_BHUBANESWAR_S02_T013",
+        "speaker": "Indian man (4)",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "[indistinct] to Sarvabhauma Bhaṭṭācārya.",
+        "source_text_reference": "S02 turn 13",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770123_CONV_BHUBANESWAR_S02_T014",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "confirmation",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes.",
+        "source_text_reference": "S02 turn 14",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770123_CONV_BHUBANESWAR_S02_T015",
+        "speaker": "Indian man (4)",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "He wrote Bhakti-bhāgavata Mahā-kavya ... containing thirty-two cantos, each canto containing about two hundred ślokas.",
+        "source_text_reference": "S02 turn 15",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770123_CONV_BHUBANESWAR_S02_T016",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "other",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Big work.",
+        "source_text_reference": "S02 turn 16",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770123_CONV_BHUBANESWAR_S02_T017",
+        "speaker": "Indian man (4)",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "And recently we have taken up the editing of this manuscript from our...",
+        "source_text_reference": "S02 turn 17",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770123_CONV_BHUBANESWAR_S02_T018",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "other",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Oh. It was in manuscript.",
+        "source_text_reference": "S02 turn 18",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770123_CONV_BHUBANESWAR_S02_T019",
+        "speaker": "Indian man (4)",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "confirmation",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes.",
+        "source_text_reference": "S02 turn 19",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770123_CONV_BHUBANESWAR_S02_T020",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "The brāhmaṇas were so learned at that time. Therefore brāhmaṇas were addressed as Paṇḍita, Paṇḍitjī. Still they're addressed. Brāhmaṇas were addressed as Paṇḍita, kṣatriyas were addressed as Ṭhākura, vaiśyas were addressed as Mahājana, and śūdras were addressed as Chaudhuri.",
+        "source_text_reference": "S02 turn 20",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770123_CONV_BHUBANESWAR_S02_T021",
+        "speaker": "Indian man (1)",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Chaudhuri.",
+        "source_text_reference": "S02 turn 21",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770123_CONV_BHUBANESWAR_S02_T022",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes, they're still. In northern India this is the etiquette.",
+        "source_text_reference": "S02 turn 22",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770123_CONV_BHUBANESWAR_S02_T023",
+        "speaker": "Indian man (2)",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "But, sir, now these things are so complicated only the title indicates the caste.",
+        "source_text_reference": "S02 turn 23",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770123_CONV_BHUBANESWAR_S02_T024",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, no. Nowadays it is topsy-turvied. There is no system, Kali-yuga.",
+        "source_text_reference": "S02 turn 24",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770123_CONV_BHUBANESWAR_S02_T025",
+        "speaker": "Indian man (1)",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Today somebody is a brāhmaṇa, tomorrow he's kṣatriya, and day after tomorrow he's something else.",
+        "source_text_reference": "S02 turn 25",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "770123_CONV_BHUBANESWAR_S02_T026",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Udaraṁ bharatā. Dakṣyaṁ udaraṁ bhāratā. Bās. Kali-yuga. Somehow or other, if you can fill up your bellies, then you are very expert... Mandāḥ sumanda-matayo manda-bhāgyā (SB 1.1.10). All unfortunate. They have no certainty... In Western countries they have voluntarily given up regulative life, the hippies... the government maintains. If you have no engagement, the government will give you at least twenty-five dollars per week. Is it not?",
+        "source_text_reference": "S02 turn 26",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "770123_CONV_BHUBANESWAR_S02",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "770123_CONV_BHUBANESWAR_S02",
+      "node_type": "LectureSegment",
+      "label": "Evening Darśana Bhubaneswar — Segment 2",
+      "work_id": "770123_CONV_BHUBANESWAR",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_4_13",
+        "SB_1_1_10"
+      ],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "parent_node_id": "770123_CONV_BHUBANESWAR",
+      "source_text_reference": "Segment S02",
+      "canonical_source_reference": "Evening Darśana, Bhubaneswar, 1977-01-23, segment 2",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment boundaries explicitly marked in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "770123_CONV_BHUBANESWAR_S02_T002",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — brāhmaṇas guide, kṣatriyas administer",
+      "work_id": "770123_CONV_BHUBANESWAR",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "parent_node_id": "770123_CONV_BHUBANESWAR_S02",
+      "source_text_reference": "S02 turn 2",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "770123_CONV_BHUBANESWAR_S02_T003",
+      "node_type": "SpeakerTurn",
+      "label": "Audience question — who is brāhmaṇa today?",
+      "work_id": "770123_CONV_BHUBANESWAR",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 3,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "parent_node_id": "770123_CONV_BHUBANESWAR_S02",
+      "source_text_reference": "S02 turn 3",
+      "canonical_source_reference": null,
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "770123_CONV_BHUBANESWAR_S02_T004",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — varṇa according to symptom",
+      "work_id": "770123_CONV_BHUBANESWAR",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "parent_node_id": "770123_CONV_BHUBANESWAR_S02",
+      "source_text_reference": "S02 turn 4",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda answer turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "770123_CONV_BHUBANESWAR_S02_T005",
+      "node_type": "SpeakerTurn",
+      "label": "Audience recites BG 4.13",
+      "work_id": "770123_CONV_BHUBANESWAR",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 5,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_4_13"
+      ],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "parent_node_id": "770123_CONV_BHUBANESWAR_S02",
+      "source_text_reference": "S02 turn 5",
+      "canonical_source_reference": null,
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience recitation of a verse.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "770123_CONV_BHUBANESWAR_S02_T007",
+      "node_type": "SpeakerTurn",
+      "label": "Mr. Pandiya — vṛttam eva tu kāraṇam",
+      "work_id": "770123_CONV_BHUBANESWAR",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 7,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "parent_node_id": "770123_CONV_BHUBANESWAR_S02",
+      "source_text_reference": "S02 turn 7",
+      "canonical_source_reference": null,
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience phrase.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "770123_CONV_BHUBANESWAR_S02_T008",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — no brāhmaṇa now, kalau śūdra-sambhavāḥ",
+      "work_id": "770123_CONV_BHUBANESWAR",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 8,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "parent_node_id": "770123_CONV_BHUBANESWAR_S02",
+      "source_text_reference": "S02 turn 8",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "770123_CONV_BHUBANESWAR_S02_T012",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — Sarvabhauma Bhaṭṭācārya also a preceptor",
+      "work_id": "770123_CONV_BHUBANESWAR",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 12,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "parent_node_id": "770123_CONV_BHUBANESWAR_S02",
+      "source_text_reference": "S02 turn 12",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Short confirmatory teaching turn within dialogue.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "770123_CONV_BHUBANESWAR_S02_T020",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — traditional titles of four varṇas",
+      "work_id": "770123_CONV_BHUBANESWAR",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 20,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "parent_node_id": "770123_CONV_BHUBANESWAR_S02",
+      "source_text_reference": "S02 turn 20",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "770123_CONV_BHUBANESWAR_S02_T024",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — system topsy-turvy in Kali-yuga",
+      "work_id": "770123_CONV_BHUBANESWAR",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 24,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "parent_node_id": "770123_CONV_BHUBANESWAR_S02",
+      "source_text_reference": "S02 turn 24",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "770123_CONV_BHUBANESWAR_S02_T026",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — Kali-yuga belly-filling, SB 1.1.10, hippies",
+      "work_id": "770123_CONV_BHUBANESWAR",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 26,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_1_1_10"
+      ],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "parent_node_id": "770123_CONV_BHUBANESWAR_S02",
+      "source_text_reference": "S02 turn 26",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "770123_CONV_BHUBANESWAR_S02_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Politics means formerly the brāhmaṇas were the guide = teacher of the society... The brāhmaṇas were not interested in politics. They would give advice to the kṣatriyas, and the kṣatriyas would administer.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "parent_ref": "770123_CONV_BHUBANESWAR_S02_T002",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Brāhmaṇas were the guides/teachers of society (brahminical culture); not interested in politics themselves, they advised the kṣatriyas, who administered.",
+      "source_text_reference": "S02 turn 2",
+      "summary": "Division of social function: brāhmaṇas guide/advise; kṣatriyas administer.",
+      "answers_questions": [
+        "What was the role of brāhmaṇas and kṣatriyas in society/politics?"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Leadership and Political Science",
+        "Dharma and Duty"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "770123_CONV_BHUBANESWAR_S02_CL_001",
+        "770123_CONV_BHUBANESWAR_S02_CL_002"
+      ],
+      "relationship_ids": [
+        "770123_CONV_BHUBANESWAR_S02_REL_001",
+        "770123_CONV_BHUBANESWAR_S02_REL_002"
+      ],
+      "process_chain_ids": [
+        "770123_CONV_BHUBANESWAR_S02_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear statement; conversational tier reduces canonical weight.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "770123_CONV_BHUBANESWAR_S02_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "They were taking guidance from the learned brāhmaṇas, saintly persons, and they were ruling over. Mahārāja Yudhiṣṭhira... Mahārāja Parīkṣit... Lord Rāmacandra also.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "parent_ref": "770123_CONV_BHUBANESWAR_S02_T002",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Responsible kings ruled by taking guidance from learned brāhmaṇas; from time immemorial (Mahārāja Pṛthu) through Yudhiṣṭhira, Parīkṣit, and Lord Rāmacandra.",
+      "source_text_reference": "S02 turn 2",
+      "summary": "Ideal kings ruled under brahminical guidance, exemplified by famous kings.",
+      "answers_questions": [
+        "How did ideal kings rule?"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "History / Sacred History",
+        "Dharma and Duty"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "770123_CONV_BHUBANESWAR_S02_CL_003"
+      ],
+      "relationship_ids": [
+        "770123_CONV_BHUBANESWAR_S02_REL_003",
+        "770123_CONV_BHUBANESWAR_S02_REL_010",
+        "770123_CONV_BHUBANESWAR_S02_REL_011",
+        "770123_CONV_BHUBANESWAR_S02_REL_012",
+        "770123_CONV_BHUBANESWAR_S02_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "770123_CONV_BHUBANESWAR_S02_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear historical teaching; named exemplars.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "770123_CONV_BHUBANESWAR_S02_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "That I was explaining. According to the symptom. ... Unfortunately, at the present moment there is no brāhmaṇa. Kalau śūdra-sambhavāḥ.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "parent_ref": "770123_CONV_BHUBANESWAR_S02_T004",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Varṇa is to be recognized according to symptom (quality/work); at present there is effectively no brāhmaṇa — in Kali-yuga people are born as śūdras.",
+      "source_text_reference": "S02 turns 4 and 8",
+      "summary": "Varṇa by symptom (guṇa-karma); present age lacks true brāhmaṇas.",
+      "answers_questions": [
+        "Who should be treated as brāhmaṇa, kṣatriya, vaiśya, śūdra today?"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty",
+        "Cosmology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "770123_CONV_BHUBANESWAR_S02_CL_004",
+        "770123_CONV_BHUBANESWAR_S02_CL_005"
+      ],
+      "relationship_ids": [
+        "770123_CONV_BHUBANESWAR_S02_REL_004",
+        "770123_CONV_BHUBANESWAR_S02_REL_005",
+        "770123_CONV_BHUBANESWAR_S02_REL_006",
+        "770123_CONV_BHUBANESWAR_S02_REL_014"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "770123_CONV_BHUBANESWAR_S02_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct answer plus scriptural phrase; conversational tier.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "770123_CONV_BHUBANESWAR_S02_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Brāhmaṇas were addressed as Paṇḍita, kṣatriyas were addressed as Ṭhākura, vaiśyas were addressed as Mahājana, and śūdras were addressed as Chaudhuri.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "parent_ref": "770123_CONV_BHUBANESWAR_S02_T020",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "Because brāhmaṇas were very learned they were addressed as Paṇḍita; traditional honorific titles: brāhmaṇa=Paṇḍita, kṣatriya=Ṭhākura, vaiśya=Mahājana, śūdra=Chaudhuri — still used as etiquette in northern India.",
+      "source_text_reference": "S02 turns 20 and 22",
+      "summary": "Traditional honorific titles of the four varṇas, still current in northern India.",
+      "answers_questions": [
+        "What were the traditional titles of the four varṇas?"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Philology and Sanskrit Semantics",
+        "History / Sacred History"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "770123_CONV_BHUBANESWAR_S02_CL_006",
+        "770123_CONV_BHUBANESWAR_S02_CL_007"
+      ],
+      "relationship_ids": [
+        "770123_CONV_BHUBANESWAR_S02_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Cultural/etiquette information, directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "770123_CONV_BHUBANESWAR_S02_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Nowadays it is topsy-turvied. There is no system, Kali-yuga.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "parent_ref": "770123_CONV_BHUBANESWAR_S02_T024",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "MODERN_CRITIQUE",
+      "chunk_text_or_pointer": "At present the varṇa arrangement is topsy-turvy; there is no proper system, a symptom of Kali-yuga.",
+      "source_text_reference": "S02 turn 24",
+      "summary": "Present-day varṇa system is disordered due to Kali-yuga.",
+      "answers_questions": [
+        "Why does the varṇa system not function properly today?"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Modern Commentary Layer",
+        "Cosmology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "770123_CONV_BHUBANESWAR_S02_CL_008"
+      ],
+      "relationship_ids": [
+        "770123_CONV_BHUBANESWAR_S02_REL_008",
+        "770123_CONV_BHUBANESWAR_S02_REL_015"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct diagnostic statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "770123_CONV_BHUBANESWAR_S02_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Somehow or other, if you can fill up your bellies, then you are very expert... Mandāḥ sumanda-matayo manda-bhāgyā. All unfortunate. They have no certainty.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_1_10"
+      ],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "parent_ref": "770123_CONV_BHUBANESWAR_S02_T026",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "In Kali-yuga one who can merely fill his belly or maintain his family is considered expert (dakṣa); these symptoms — people being slow, misled and unfortunate with no certainty — are described in Śrīmad-Bhāgavatam.",
+      "source_text_reference": "S02 turn 26",
+      "summary": "Kali-yuga symptom: mere maintenance counted as expertise; people unfortunate and uncertain.",
+      "answers_questions": [
+        "What are the symptoms of Kali-yuga regarding livelihood?"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Sociology",
+        "Scriptural Citation Layer",
+        "Psychology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "770123_CONV_BHUBANESWAR_S02_CL_009",
+        "770123_CONV_BHUBANESWAR_S02_CL_010"
+      ],
+      "relationship_ids": [
+        "770123_CONV_BHUBANESWAR_S02_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct teaching backed by a scriptural phrase (SB 1.1.10).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "770123_CONV_BHUBANESWAR_S02_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "In Western countries they have voluntarily given up regulative life, the hippies... the government maintains. If you have no engagement, the government will give you at least twenty-five dollars per week.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "parent_ref": "770123_CONV_BHUBANESWAR_S02_T026",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "MODERN_CRITIQUE",
+      "chunk_text_or_pointer": "In Western countries, especially America, hippies from rich families voluntarily gave up regulated life and accepted poverty, with no certainty of food or shelter, even though the government maintains the unemployed with at least twenty-five dollars per week.",
+      "source_text_reference": "S02 turn 26",
+      "summary": "Western hippies voluntarily accept poverty and uncertainty despite affluence and government support.",
+      "answers_questions": [
+        "How does Kali-yuga uncertainty manifest in the affluent West?"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Sociology",
+        "Economics",
+        "Psychology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "770123_CONV_BHUBANESWAR_S02_CL_011"
+      ],
+      "relationship_ids": [
+        "770123_CONV_BHUBANESWAR_S02_REL_016"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "770123_CONV_BHUBANESWAR_S02_ST_002"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Observational socio-economic example, directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "770123_CONV_BHUBANESWAR_S02_IC_008",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "The Sarvabhauma Bhaṭṭācārya also was.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "parent_ref": "770123_CONV_BHUBANESWAR_S02_T012",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 8,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Sarvabhauma Bhaṭṭācārya was also a royal preceptor (rāja-guru), affirming that every king had a learned brāhmaṇa preceptor.",
+      "source_text_reference": "S02 turns 10 and 12",
+      "summary": "Sarvabhauma Bhaṭṭācārya was also a royal preceptor.",
+      "answers_questions": [
+        "Who else served as a royal preceptor?"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Leadership and Political Science"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "770123_CONV_BHUBANESWAR_S02_CL_012"
+      ],
+      "relationship_ids": [
+        "770123_CONV_BHUBANESWAR_S02_REL_017"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Short elliptical turn responding to audience-supplied context; meaning inferred from dialogue.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "770123_CONV_BHUBANESWAR_S02_SKT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "brāhmaṇa",
+      "legacy_transliteration": null,
+      "base_form": "brāhmaṇa",
+      "english_gloss": "the intellectual/priestly class; learned teacher-guide of society",
+      "grammar_note": null,
+      "source_text_reference": "S02 turns 2, 8, 20",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Brahmana"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Core term used repeatedly.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "770123_CONV_BHUBANESWAR_S02_SKT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "kṣatriya",
+      "legacy_transliteration": null,
+      "base_form": "kṣatriya",
+      "english_gloss": "the administrative/warrior class; ruler",
+      "grammar_note": null,
+      "source_text_reference": "S02 turns 2, 20",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Kshatriya"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Core term used repeatedly.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "770123_CONV_BHUBANESWAR_S02_SKT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "vaiśya",
+      "legacy_transliteration": null,
+      "base_form": "vaiśya",
+      "english_gloss": "the mercantile/agricultural class",
+      "grammar_note": null,
+      "source_text_reference": "S02 turns 3, 20",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Vaishya"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Core term.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "770123_CONV_BHUBANESWAR_S02_SKT_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "śūdra",
+      "legacy_transliteration": null,
+      "base_form": "śūdra",
+      "english_gloss": "the laborer/servant class",
+      "grammar_note": null,
+      "source_text_reference": "S02 turns 3, 8, 20",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Shudra"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Core term.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "770123_CONV_BHUBANESWAR_S02_SKT_005",
+      "applies_to_verse_ids": [
+        "BG_4_13"
+      ],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "guṇa-karma-vibhāgaśaḥ",
+      "legacy_transliteration": null,
+      "base_form": "guṇa-karma-vibhāga",
+      "english_gloss": "division according to quality and work",
+      "grammar_note": "Compound from BG 4.13 quoted in the segment.",
+      "source_text_reference": "S02 turn 5",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "guṇa",
+        "karma",
+        "vibhāga"
+      ],
+      "related_concepts": [
+        "Concept_GunaKarmaVibhaga"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "From quoted BG 4.13.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "770123_CONV_BHUBANESWAR_S02_SKT_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "kali-yuga",
+      "legacy_transliteration": null,
+      "base_form": "kali-yuga",
+      "english_gloss": "the present age of quarrel and degradation",
+      "grammar_note": null,
+      "source_text_reference": "S02 turns 8, 24, 26",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_KaliYuga"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Repeated key term.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "770123_CONV_BHUBANESWAR_S02_SKT_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "dakṣa",
+      "legacy_transliteration": "dakṣya",
+      "base_form": "dakṣa",
+      "english_gloss": "expert, competent (here: considered expert for mere bodily maintenance)",
+      "grammar_note": "Spoken as 'dakṣya' in the phrase 'dakṣyaṁ udaraṁ bhāratā'.",
+      "source_text_reference": "S02 turn 26",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Colloquial/partial phrasing; source phrase uncertain.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "770123_CONV_BHUBANESWAR_S02_SKT_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "rāja-guru",
+      "legacy_transliteration": null,
+      "base_form": "rāja-guru",
+      "english_gloss": "royal preceptor; the brāhmaṇa spiritual/advisory teacher of a king",
+      "grammar_note": null,
+      "source_text_reference": "S02 turns 9, 12",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "rāja",
+        "guru"
+      ],
+      "related_concepts": [
+        "Concept_Brahmana"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Term appears in audience context and Prabhupāda's affirmation.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Brahmana",
+      "label": "Brāhmaṇa",
+      "type": "domain_concept",
+      "aliases": [
+        "brahmin",
+        "Paṇḍita"
+      ],
+      "sanskrit_labels": [
+        "brāhmaṇa"
+      ],
+      "description": "The intellectual and priestly class; learned guides and teachers of society who advise the administration.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "S02 turns 2, 8, 20"
+      ],
+      "related_sanskrit_terms": [
+        "770123_CONV_BHUBANESWAR_S02_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "770123_CONV_BHUBANESWAR_S02_CL_001"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "770123_CONV_BHUBANESWAR_S02_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Brahmana",
+        "Concept_BrahmanaClass"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly described in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Kshatriya",
+      "label": "Kṣatriya",
+      "type": "domain_concept",
+      "aliases": [
+        "Ṭhākura"
+      ],
+      "sanskrit_labels": [
+        "kṣatriya"
+      ],
+      "description": "The administrative and warrior class; rulers who administer under the guidance of learned brāhmaṇas.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "S02 turns 2, 20"
+      ],
+      "related_sanskrit_terms": [
+        "770123_CONV_BHUBANESWAR_S02_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "770123_CONV_BHUBANESWAR_S02_CL_002"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "770123_CONV_BHUBANESWAR_S02_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Kshatriya"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly described in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Vaishya",
+      "label": "Vaiśya",
+      "type": "domain_concept",
+      "aliases": [
+        "Mahājana"
+      ],
+      "sanskrit_labels": [
+        "vaiśya"
+      ],
+      "description": "The mercantile/agricultural class in the fourfold varṇa division.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 20"
+      ],
+      "source_occurrence_refs": [
+        "S02 turns 3, 20"
+      ],
+      "related_sanskrit_terms": [
+        "770123_CONV_BHUBANESWAR_S02_SKT_003"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Economics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Vaishya"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named as part of the varṇa enumeration.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Shudra",
+      "label": "Śūdra",
+      "type": "domain_concept",
+      "aliases": [
+        "Chaudhuri"
+      ],
+      "sanskrit_labels": [
+        "śūdra"
+      ],
+      "description": "The laborer/servant class; in Kali-yuga people are said to be born śūdra (kalau śūdra-sambhavāḥ).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 20"
+      ],
+      "source_occurrence_refs": [
+        "S02 turns 3, 8, 20"
+      ],
+      "related_sanskrit_terms": [
+        "770123_CONV_BHUBANESWAR_S02_SKT_004"
+      ],
+      "defined_by_claim_ids": [
+        "770123_CONV_BHUBANESWAR_S02_CL_005"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Shudra"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named in the varṇa enumeration and Kali-yuga claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_VarnaSystem",
+      "label": "Varṇa system (cātur-varṇya)",
+      "type": "domain_concept",
+      "aliases": [
+        "four varṇas",
+        "cātur-varṇya",
+        "varṇāśrama (social dimension)"
+      ],
+      "sanskrit_labels": [
+        "cātur-varṇyam"
+      ],
+      "description": "The fourfold social division of brāhmaṇa, kṣatriya, vaiśya and śūdra, defined by quality and work (guṇa-karma).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turns 4, 5"
+      ],
+      "source_occurrence_refs": [
+        "S02 turns 3, 4, 5, 20, 24"
+      ],
+      "related_sanskrit_terms": [
+        "770123_CONV_BHUBANESWAR_S02_SKT_005"
+      ],
+      "defined_by_claim_ids": [
+        "770123_CONV_BHUBANESWAR_S02_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "770123_CONV_BHUBANESWAR_S02_INS_001"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_VarnaSystem",
+        "Concept_Varnashrama"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Central topic of the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_GunaKarmaVibhaga",
+      "label": "Division by quality and work (guṇa-karma-vibhāga)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "varṇa by symptom",
+        "determination by quality and activity"
+      ],
+      "sanskrit_labels": [
+        "guṇa-karma-vibhāgaśaḥ"
+      ],
+      "description": "The principle that the four varṇas are determined according to one's quality (guṇa) and work (karma) — i.e. by symptom — not merely by birth.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turns 4, 5"
+      ],
+      "source_occurrence_refs": [
+        "S02 turns 4, 5, 7"
+      ],
+      "related_sanskrit_terms": [
+        "770123_CONV_BHUBANESWAR_S02_SKT_005"
+      ],
+      "defined_by_claim_ids": [
+        "770123_CONV_BHUBANESWAR_S02_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "770123_CONV_BHUBANESWAR_S02_INS_001"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Sociology",
+        "Hermeneutics and Interpretation"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_GunaKarmaVibhaga"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Backed by quoted BG 4.13.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BrahminicalCulture",
+      "label": "Brahminical culture",
+      "type": "domain_concept",
+      "aliases": [
+        "brahminical society"
+      ],
+      "sanskrit_labels": [],
+      "description": "A society guided and taught by learned, saintly brāhmaṇas, in which the ruling kṣatriyas administer under their guidance.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "S02 turn 2"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "770123_CONV_BHUBANESWAR_S02_CL_001"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "770123_CONV_BHUBANESWAR_S02_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Leadership and Political Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BrahminicalCulture"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named and described.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KaliYuga",
+      "label": "Kali-yuga",
+      "type": "theological_entity",
+      "aliases": [
+        "the age of quarrel",
+        "present age"
+      ],
+      "sanskrit_labels": [
+        "kali-yuga"
+      ],
+      "description": "The present cosmic age of degradation, in which the varṇa system is disordered and people are unfortunate, short-lived in understanding and uncertain.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turns 24, 26"
+      ],
+      "source_occurrence_refs": [
+        "S02 turns 8, 24, 26"
+      ],
+      "related_sanskrit_terms": [
+        "770123_CONV_BHUBANESWAR_S02_SKT_006"
+      ],
+      "defined_by_claim_ids": [
+        "770123_CONV_BHUBANESWAR_S02_CL_008",
+        "770123_CONV_BHUBANESWAR_S02_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KaliYuga"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Key recurring concept, backed by SB 1.1.10.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaharajaPrthu",
+      "label": "Mahārāja Pṛthu",
+      "type": "person",
+      "aliases": [
+        "Pṛthu Mahārāja"
+      ],
+      "sanskrit_labels": [
+        "Pṛthu"
+      ],
+      "description": "An ancient ideal king cited as evidence that from time immemorial kṣatriya kings ruled under brahminical guidance.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S02 turn 2"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Leadership and Political Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaharajaPrthu"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named by Prabhupāda as an exemplar.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaharajaYudhisthira",
+      "label": "Mahārāja Yudhiṣṭhira",
+      "type": "person",
+      "aliases": [
+        "Yudhiṣṭhira"
+      ],
+      "sanskrit_labels": [
+        "Yudhiṣṭhira"
+      ],
+      "description": "Ideal king cited as ruling under the guidance of learned brāhmaṇas.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S02 turn 2"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Leadership and Political Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaharajaYudhisthira"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named by Prabhupāda as an exemplar.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaharajaPariksit",
+      "label": "Mahārāja Parīkṣit",
+      "type": "person",
+      "aliases": [
+        "Parīkṣit"
+      ],
+      "sanskrit_labels": [
+        "Parīkṣit"
+      ],
+      "description": "Ideal king cited as ruling under the guidance of learned brāhmaṇas.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S02 turn 2"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Leadership and Political Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaharajaPariksit"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named by Prabhupāda as an exemplar.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LordRamacandra",
+      "label": "Lord Rāmacandra",
+      "type": "theological_entity",
+      "aliases": [
+        "Rāmacandra",
+        "Lord Rāma"
+      ],
+      "sanskrit_labels": [
+        "Rāmacandra"
+      ],
+      "description": "Incarnation of the Lord as an ideal king, cited as ruling (as an ideal of royal governance) consistent with brahminical guidance.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S02 turn 2"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Theology / Bhagavat-tattva",
+        "Leadership and Political Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_LordRamacandra"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Named by Prabhupāda as an exemplar of ideal rule.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SarvabhaumaBhattacarya",
+      "label": "Sarvabhauma Bhaṭṭācārya",
+      "type": "person",
+      "aliases": [
+        "Sārvabhauma Bhaṭṭācārya"
+      ],
+      "sanskrit_labels": [
+        "Sarvabhauma Bhaṭṭācārya"
+      ],
+      "description": "A learned brāhmaṇa cited by Prabhupāda as having also served as a royal preceptor (rāja-guru).",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S02 turn 12"
+      ],
+      "related_sanskrit_terms": [
+        "770123_CONV_BHUBANESWAR_S02_SKT_008"
+      ],
+      "defined_by_claim_ids": [
+        "770123_CONV_BHUBANESWAR_S02_CL_012"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SarvabhaumaBhattacarya"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Mentioned in a short elliptical turn within dialogue.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "770123_CONV_BHUBANESWAR_S02_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "formerly the brāhmaṇas were the guide = teacher of the society, guide of the society. Brahminical culture.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "claim_text": "Formerly the brāhmaṇas were the guides and teachers of society (brahminical culture).",
+      "claim_type": "sociological",
+      "source_text_reference": "S02 turn 2",
+      "basis_chunk_ids": [
+        "770123_CONV_BHUBANESWAR_S02_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "770123_CONV_BHUBANESWAR_S02_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The brāhmaṇas were not interested in politics. They would give advice to the kṣatriyas, and the kṣatriyas would administer.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "claim_text": "Brāhmaṇas were not interested in politics themselves; they advised the kṣatriyas, who carried out administration.",
+      "claim_type": "sociological",
+      "source_text_reference": "S02 turn 2",
+      "basis_chunk_ids": [
+        "770123_CONV_BHUBANESWAR_S02_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "770123_CONV_BHUBANESWAR_S02_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "They were taking guidance from the learned brāhmaṇas, saintly persons, and they were ruling over. Mahārāja Yudhiṣṭhira... Mahārāja Parīkṣit... Lord Rāmacandra also.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "claim_text": "Responsible kṣatriya kings — from time immemorial (Mahārāja Pṛthu) through Yudhiṣṭhira, Parīkṣit and Lord Rāmacandra — ruled by taking guidance from learned, saintly brāhmaṇas.",
+      "claim_type": "historical",
+      "source_text_reference": "S02 turn 2",
+      "basis_chunk_ids": [
+        "770123_CONV_BHUBANESWAR_S02_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "History / Sacred History",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated with named exemplars.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "770123_CONV_BHUBANESWAR_S02_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "That I was explaining. According to the symptom.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_4_13"
+      ],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "claim_text": "A person is to be recognized as brāhmaṇa, kṣatriya, vaiśya or śūdra according to his symptom — i.e. his quality and work (guṇa-karma), as stated in BG 4.13.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 turns 4, 5, 7",
+      "basis_chunk_ids": [
+        "770123_CONV_BHUBANESWAR_S02_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Sociology",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Answer backed by quoted BG 4.13; conversational tier.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "770123_CONV_BHUBANESWAR_S02_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Unfortunately, at the present moment there is no brāhmaṇa. Kalau śūdra-sambhavāḥ.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "claim_text": "At present there is effectively no (true) brāhmaṇa; in Kali-yuga people are born as śūdras (kalau śūdra-sambhavāḥ).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 turn 8",
+      "basis_chunk_ids": [
+        "770123_CONV_BHUBANESWAR_S02_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_004"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Cosmology",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated with a smṛti phrase whose exact source needs verification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "770123_CONV_BHUBANESWAR_S02_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Brāhmaṇas were addressed as Paṇḍita, kṣatriyas were addressed as Ṭhākura, vaiśyas were addressed as Mahājana, and śūdras were addressed as Chaudhuri.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "claim_text": "Because brāhmaṇas were so learned they were addressed as Paṇḍita; traditionally brāhmaṇa=Paṇḍita, kṣatriya=Ṭhākura, vaiśya=Mahājana, śūdra=Chaudhuri.",
+      "claim_type": "historical",
+      "source_text_reference": "S02 turn 20",
+      "basis_chunk_ids": [
+        "770123_CONV_BHUBANESWAR_S02_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated cultural information.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "770123_CONV_BHUBANESWAR_S02_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Yes, they're still. In northern India this is the etiquette.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "claim_text": "These varṇa-based honorific titles are still used as etiquette in northern India.",
+      "claim_type": "historical",
+      "source_text_reference": "S02 turn 22",
+      "basis_chunk_ids": [
+        "770123_CONV_BHUBANESWAR_S02_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated observation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "770123_CONV_BHUBANESWAR_S02_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Nowadays it is topsy-turvied. There is no system, Kali-yuga.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "claim_text": "Today the varṇa arrangement is topsy-turvy with no proper system, which is a condition of Kali-yuga.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S02 turn 24",
+      "basis_chunk_ids": [
+        "770123_CONV_BHUBANESWAR_S02_IC_005"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Modern Commentary Layer",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated diagnosis.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "770123_CONV_BHUBANESWAR_S02_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Somehow or other, if you can fill up your bellies, then you are very expert. ... If you can maintain your family nicely, then you are dakṣya. These symptoms are there in the Śrīmad-Bhāgavatam.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "claim_text": "In Kali-yuga, one who can merely fill his belly or maintain his family is considered expert (dakṣa); these symptoms are described in the Śrīmad-Bhāgavatam.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 turn 26",
+      "basis_chunk_ids": [
+        "770123_CONV_BHUBANESWAR_S02_IC_006"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Sociology",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; references Bhāgavatam generally.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "770123_CONV_BHUBANESWAR_S02_CL_010",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Mandāḥ sumanda-matayo manda-bhāgyā. All unfortunate. They have no certainty.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_1_10"
+      ],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "claim_text": "The people of Kali-yuga are slow, misguided and unfortunate (mandāḥ sumanda-matayo manda-bhāgyā, SB 1.1.10), having no certainty in life.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 turn 26",
+      "basis_chunk_ids": [
+        "770123_CONV_BHUBANESWAR_S02_IC_006"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_006"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Psychology",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Backed by explicit SB 1.1.10 citation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "770123_CONV_BHUBANESWAR_S02_CL_011",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "In Western countries they have voluntarily given up regulative life, the hippies... the government maintains... at least twenty-five dollars per week.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "claim_text": "In the affluent West, especially America, the hippies — coming from rich families — voluntarily gave up regulated life and accepted poverty and uncertainty, even though the government maintains the unemployed with at least twenty-five dollars a week.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S02 turn 26",
+      "basis_chunk_ids": [
+        "770123_CONV_BHUBANESWAR_S02_IC_007"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_007"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Sociology",
+        "Economics",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Observational socio-economic statement; figures are approximate ('Is it not?').",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "770123_CONV_BHUBANESWAR_S02_CL_012",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The Sarvabhauma Bhaṭṭācārya also was. ... Yes. Every king.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "claim_text": "Sarvabhauma Bhaṭṭācārya also served as a royal preceptor, consistent with the pattern that every king had a learned brāhmaṇa preceptor.",
+      "claim_type": "historical",
+      "source_text_reference": "S02 turns 10, 12",
+      "basis_chunk_ids": [
+        "770123_CONV_BHUBANESWAR_S02_IC_008"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_008"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Elliptical turns; meaning assembled from audience-supplied context.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "770123_CONV_BHUBANESWAR_S02_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "source_node_id": "770123_CONV_BHUBANESWAR_S02_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "770123_CONV_BHUBANESWAR_S02_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct attribution.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770123_CONV_BHUBANESWAR_S02_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "source_node_id": "Concept_Brahmana",
+      "source_node_type": "Concept",
+      "relationship_type": "GUIDES",
+      "target_node_id": "Concept_Kshatriya",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "'give advice to the kṣatriyas' — brāhmaṇas guide kṣatriyas.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770123_CONV_BHUBANESWAR_S02_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "source_node_id": "770123_CONV_BHUBANESWAR_S02_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "770123_CONV_BHUBANESWAR_S02_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_001"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct attribution.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770123_CONV_BHUBANESWAR_S02_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "source_node_id": "770123_CONV_BHUBANESWAR_S02_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "770123_CONV_BHUBANESWAR_S02_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct answer attribution.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770123_CONV_BHUBANESWAR_S02_REL_005",
+      "applies_to_verse_ids": [
+        "BG_4_13"
+      ],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "source_node_id": "770123_CONV_BHUBANESWAR_S02_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "770123_CONV_BHUBANESWAR_S02_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 5",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 4.13 (guṇa-karma-vibhāgaśaḥ) supports the 'by symptom' claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Verse recited by an audience member; it still provides scriptural support for Prabhupāda's claim.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770123_CONV_BHUBANESWAR_S02_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "source_node_id": "770123_CONV_BHUBANESWAR_S02_T008",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "770123_CONV_BHUBANESWAR_S02_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 8",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_004"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct attribution.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770123_CONV_BHUBANESWAR_S02_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "source_node_id": "770123_CONV_BHUBANESWAR_S02_T020",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "770123_CONV_BHUBANESWAR_S02_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 20",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct attribution.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770123_CONV_BHUBANESWAR_S02_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "source_node_id": "770123_CONV_BHUBANESWAR_S02_T024",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "770123_CONV_BHUBANESWAR_S02_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 24",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct attribution.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770123_CONV_BHUBANESWAR_S02_REL_009",
+      "applies_to_verse_ids": [
+        "SB_1_1_10"
+      ],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "source_node_id": "770123_CONV_BHUBANESWAR_S02_CIT_004",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "770123_CONV_BHUBANESWAR_S02_CL_010",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 26",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_006"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 1.1.10 supports the Kali-yuga unfortunate-people claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770123_CONV_BHUBANESWAR_S02_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "source_node_id": "Concept_MaharajaYudhisthira",
+      "source_node_type": "Concept",
+      "relationship_type": "EXEMPLIFIES",
+      "target_node_id": "770123_CONV_BHUBANESWAR_S02_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_001"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Named as exemplar of ruling under brahminical guidance.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770123_CONV_BHUBANESWAR_S02_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "source_node_id": "Concept_MaharajaPariksit",
+      "source_node_type": "Concept",
+      "relationship_type": "EXEMPLIFIES",
+      "target_node_id": "770123_CONV_BHUBANESWAR_S02_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_001"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Named as exemplar.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770123_CONV_BHUBANESWAR_S02_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "source_node_id": "Concept_LordRamacandra",
+      "source_node_type": "Concept",
+      "relationship_type": "EXEMPLIFIES",
+      "target_node_id": "770123_CONV_BHUBANESWAR_S02_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_001"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Named as exemplar of ideal rule.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770123_CONV_BHUBANESWAR_S02_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "source_node_id": "Concept_MaharajaPrthu",
+      "source_node_type": "Concept",
+      "relationship_type": "EXEMPLIFIES",
+      "target_node_id": "770123_CONV_BHUBANESWAR_S02_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_001"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Cited for 'from time immemorial, even during the time of Mahārāja Pṛthu'.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770123_CONV_BHUBANESWAR_S02_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "source_node_id": "Concept_VarnaSystem",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_GunaKarmaVibhaga",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turns 4, 5",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Varṇa is defined by quality and work per BG 4.13 and 'according to the symptom'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770123_CONV_BHUBANESWAR_S02_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "source_node_id": "Concept_KaliYuga",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_BrahminicalCulture",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turns 8, 24",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Kali-yuga's lack of system is contrasted with the former brahminical order.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770123_CONV_BHUBANESWAR_S02_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "source_node_id": "770123_CONV_BHUBANESWAR_S02_T026",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "770123_CONV_BHUBANESWAR_S02_CL_011",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 26",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_007"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct attribution.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770123_CONV_BHUBANESWAR_S02_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "source_node_id": "Concept_SarvabhaumaBhattacarya",
+      "source_node_type": "Concept",
+      "relationship_type": "EXEMPLIFIES",
+      "target_node_id": "770123_CONV_BHUBANESWAR_S02_CL_012",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 12",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_008"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Short turn; link inferred from dialogue context.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770123_CONV_BHUBANESWAR_S02_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "source_node_id": "Concept_Brahmana",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_VarnaSystem",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turns 5, 20",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Brāhmaṇa is one of the four varṇas enumerated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770123_CONV_BHUBANESWAR_S02_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "source_node_id": "Concept_Kshatriya",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_VarnaSystem",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turns 5, 20",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṣatriya is one of the four varṇas enumerated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770123_CONV_BHUBANESWAR_S02_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "source_node_id": "Concept_Vaishya",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_VarnaSystem",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turns 5, 20",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta`_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Vaiśya is one of the four varṇas enumerated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770123_CONV_BHUBANESWAR_S02_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "source_node_id": "Concept_Shudra",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_VarnaSystem",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turns 5, 20",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Śūdra is one of the four varṇas enumerated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770123_CONV_BHUBANESWAR_S02_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "source_node_id": "Concept_BrahminicalCulture",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_Brahmana",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Brahminical culture is characterized by brāhmaṇas as society's guides.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770123_CONV_BHUBANESWAR_S02_REL_023",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "source_node_id": "770123_CONV_BHUBANESWAR_S02",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "770123_CONV_BHUBANESWAR_S02_T002",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S02",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770123_CONV_BHUBANESWAR_S02_REL_024",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "source_node_id": "770123_CONV_BHUBANESWAR_S02_T008",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "770123_CONV_BHUBANESWAR_S02_CIT_002",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S02 turn 8",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_004"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda quotes 'kalau śūdra-sambhavāḥ'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770123_CONV_BHUBANESWAR_S02_REL_025",
+      "applies_to_verse_ids": [
+        "SB_1_1_10"
+      ],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "source_node_id": "770123_CONV_BHUBANESWAR_S02_T026",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "770123_CONV_BHUBANESWAR_S02_CIT_004",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S02 turn 26",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "770123_CONV_BHUBANESWAR_S02_EV_006"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda quotes SB 1.1.10.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "770123_CONV_BHUBANESWAR_S02_REL_026",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "source_node_id": "770123_CONV_BHUBANESWAR_S02_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "770123_CONV_BHUBANESWAR_S02_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S02 turns 3, 4, 8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Audience question directly answered by Prabhupāda in the same segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "770123_CONV_BHUBANESWAR_S02_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S02 turn 2",
+      "canonical_source_reference": "Evening Darśana, Bhubaneswar, 1977-01-23, segment 2, Prabhupāda turn",
+      "raw_text_pointer": "S02_T002",
+      "short_evidence_phrase": "brāhmaṇas were the guide... give advice to the kṣatriyas, and the kṣatriyas would administer",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim Prabhupāda statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "770123_CONV_BHUBANESWAR_S02_EV_002",
+      "applies_to_verse_ids": [
+        "BG_4_13"
+      ],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S02 turns 4, 5",
+      "canonical_source_reference": "Bhagavad-gītā 4.13 (quoted)",
+      "raw_text_pointer": "S02_T005",
+      "short_evidence_phrase": "cātur-varnyam mayā sṛṣṭaṁ guṇa-karma-vibhāgaśaḥ; According to the symptom",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 4.13 quoted in support of varṇa by quality/work.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "770123_CONV_BHUBANESWAR_S02_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S02 turns 24, 26",
+      "canonical_source_reference": "Evening Darśana segment 2, Prabhupāda turns",
+      "raw_text_pointer": "S02_T024;S02_T026",
+      "short_evidence_phrase": "Nowadays it is topsy-turvied. There is no system, Kali-yuga.",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim Prabhupāda statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "770123_CONV_BHUBANESWAR_S02_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S02 turn 8",
+      "canonical_source_reference": "'kalau śūdra-sambhavāḥ' (smṛti phrase, source to verify)",
+      "raw_text_pointer": "S02_T008",
+      "short_evidence_phrase": "at the present moment there is no brāhmaṇa. Kalau śūdra-sambhavāḥ.",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S3",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 72,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Commonly cited smṛti phrase; exact textual source not stated.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "770123_CONV_BHUBANESWAR_S02_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S02 turns 20, 22",
+      "canonical_source_reference": "Evening Darśana segment 2, Prabhupāda turns",
+      "raw_text_pointer": "S02_T020;S02_T022",
+      "short_evidence_phrase": "brāhmaṇa=Paṇḍita, kṣatriya=Ṭhākura, vaiśya=Mahājana, śūdra=Chaudhuri",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim cultural statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "770123_CONV_BHUBANESWAR_S02_EV_006",
+      "applies_to_verse_ids": [
+        "SB_1_1_10"
+      ],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S02 turn 26",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 1.1.10 (quoted)",
+      "raw_text_pointer": "S02_T026",
+      "short_evidence_phrase": "mandāḥ sumanda-matayo manda-bhāgyā",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 1.1.10 explicitly cited by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "770123_CONV_BHUBANESWAR_S02_EV_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S02 turn 26",
+      "canonical_source_reference": "Evening Darśana segment 2, Prabhupāda turn",
+      "raw_text_pointer": "S02_T026",
+      "short_evidence_phrase": "In Western countries they have voluntarily given up regulative life, the hippies... the government maintains",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim observational statement; figures approximate.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "770123_CONV_BHUBANESWAR_S02_EV_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S02 turns 10, 12",
+      "canonical_source_reference": "Evening Darśana segment 2, Prabhupāda turns",
+      "raw_text_pointer": "S02_T010;S02_T012",
+      "short_evidence_phrase": "Every king. ... The Sarvabhauma Bhaṭṭācārya also was.",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 70,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Elliptical turns; sense assembled from dialogue.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "770123_CONV_BHUBANESWAR_S02_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_4_13"
+      ],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 4.13",
+      "citation_text_or_pointer": "S02 turn 5",
+      "quoted_text_as_appears": "Cātur-varnyam mayā sṛṣṭaṁ guṇa-karma-vibhāgaśaḥ",
+      "quoted_text_iast": "cātur-varṇyaṁ mayā sṛṣṭaṁ guṇa-karma-vibhāgaśaḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 4.13",
+      "appears_in_paragraph_id": "770123_CONV_BHUBANESWAR_S02_T005",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "770123_CONV_BHUBANESWAR_S02_T005"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "770123_CONV_BHUBANESWAR_S02_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_GunaKarmaVibhaga",
+        "Concept_VarnaSystem"
+      ],
+      "normalized_reference_candidate": "BG_4_13",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇa (spoken); Śrīla Prabhupāda (translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "cātur-varṇyaṁ mayā sṛṣṭaṁ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_4_13",
+      "linked_prabhupada_translation_node_candidate_id": "BG_4_13_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_4_13_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S02 turn 5",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear BG 4.13 quotation with reference marker; recited by audience member.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "770123_CONV_BHUBANESWAR_S02_CIT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Smṛti/Purāṇic phrase (source to verify)",
+      "source_reference": "kalau śūdra-sambhavāḥ",
+      "citation_text_or_pointer": "S02 turn 8",
+      "quoted_text_as_appears": "Kalau śūdra-sambhavāḥ",
+      "quoted_text_iast": "kalau śūdra-sambhavāḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "In the age of Kali, (people are) born as śūdras",
+      "citation_marker_text": null,
+      "appears_in_paragraph_id": "770123_CONV_BHUBANESWAR_S02_T008",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "770123_CONV_BHUBANESWAR_S02_T008"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "770123_CONV_BHUBANESWAR_S02_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_Shudra",
+        "Concept_KaliYuga"
+      ],
+      "normalized_reference_candidate": null,
+      "quoted_source_work_type": "smriti",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "kalau śūdra-sambhavāḥ",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": null,
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 55,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S02 turn 8",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S3",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Commonly cited phrase; exact textual source unverified.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S3",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "770123_CONV_BHUBANESWAR_S02_CIT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Smṛti verse phrase (source to verify)",
+      "source_reference": "vṛttam eva tu kāraṇam",
+      "citation_text_or_pointer": "S02 turn 7",
+      "quoted_text_as_appears": "Vṛttam eva tu kāraṇam",
+      "quoted_text_iast": "vṛttam eva tu kāraṇam",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "conduct alone is the cause (of determining varṇa)",
+      "citation_marker_text": null,
+      "appears_in_paragraph_id": "770123_CONV_BHUBANESWAR_S02_T007",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "770123_CONV_BHUBANESWAR_S02_T007"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "770123_CONV_BHUBANESWAR_S02_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_GunaKarmaVibhaga"
+      ],
+      "normalized_reference_candidate": null,
+      "quoted_source_work_type": "smriti",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "other",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "vṛttam eva tu kāraṇam",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": null,
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 50,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S02 turn 7",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S3",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 65,
+      "confidence_band": "low",
+      "confidence_reason": "Phrase recited by Mr. Pandiya (audience); exact source unverified. Detected by self-scan (not in input citation candidates).",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S3",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "770123_CONV_BHUBANESWAR_S02_CIT_004",
+      "applies_to_verse_ids": [
+        "SB_1_1_10"
+      ],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 1.1.10",
+      "citation_text_or_pointer": "S02 turn 26",
+      "quoted_text_as_appears": "Mandāḥ sumanda-matayo manda-bhāgyā",
+      "quoted_text_iast": "mandāḥ sumanda-matayo manda-bhāgyā hy upadrutāḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "SB 1.1.10",
+      "appears_in_paragraph_id": "770123_CONV_BHUBANESWAR_S02_T026",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "770123_CONV_BHUBANESWAR_S02_T026"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "770123_CONV_BHUBANESWAR_S02_CL_010"
+      ],
+      "related_concept_ids": [
+        "Concept_KaliYuga"
+      ],
+      "normalized_reference_candidate": "SB_1_1_10",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Vyāsadeva / Sūta Gosvāmī; Śrīla Prabhupāda (translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "mandāḥ sumanda-matayo",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_1_1_10",
+      "linked_prabhupada_translation_node_candidate_id": "SB_1_1_10_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_1_1_10_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S02 turn 26",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit SB 1.1.10 citation; matches input verse_refs.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [],
+  "refuted_views": [
+    {
+      "refuted_view_id": "770123_CONV_BHUBANESWAR_S02_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Religion and politics/governance are unrelated spheres",
+      "view_summary": "The audience position that Indians are concerned only with religion, not politics, as if proper governance stands apart from spiritual culture.",
+      "who_or_what_holds_view": "Indian man (1) (audience)",
+      "refuted_by_claim_ids": [
+        "770123_CONV_BHUBANESWAR_S02_CL_001",
+        "770123_CONV_BHUBANESWAR_S02_CL_002"
+      ],
+      "corrected_view_claim_ids": [
+        "770123_CONV_BHUBANESWAR_S02_CL_002",
+        "770123_CONV_BHUBANESWAR_S02_CL_003"
+      ],
+      "source_text_reference": "S02 turns 1, 2",
+      "refutation_reason": "Prabhupāda replies 'No. Politics is there' — governance existed but was properly conducted by kṣatriyas under the guidance of brāhmaṇas; politics is not separate from brahminical culture.",
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear corrective exchange, though mildly phrased.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "770123_CONV_BHUBANESWAR_S02_RV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Varṇa (caste) is determined merely by title/birth",
+      "view_summary": "The audience observation that nowadays only the hereditary title indicates the caste, implying varṇa equals title or birth.",
+      "who_or_what_holds_view": "Indian man (2) (audience); also reflected in Indian man (1)'s remark about shifting identities",
+      "refuted_by_claim_ids": [
+        "770123_CONV_BHUBANESWAR_S02_CL_004",
+        "770123_CONV_BHUBANESWAR_S02_CL_008"
+      ],
+      "corrected_view_claim_ids": [
+        "770123_CONV_BHUBANESWAR_S02_CL_004"
+      ],
+      "source_text_reference": "S02 turns 23, 24, 4",
+      "refutation_reason": "Prabhupāda holds that varṇa is 'according to the symptom' (guṇa-karma, BG 4.13); reliance on title/birth is a Kali-yuga distortion ('topsy-turvied... no system').",
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 76,
+      "confidence_band": "medium",
+      "confidence_reason": "Correction is implicit but clear from the exchange.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "770123_CONV_BHUBANESWAR_S02_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Brahminical model of governance",
+      "process_type": "instruction_sequence",
+      "source_text_reference": "S02 turn 2",
+      "central_claim_id": "770123_CONV_BHUBANESWAR_S02_CL_002",
+      "related_concept_ids": [
+        "Concept_Brahmana",
+        "Concept_Kshatriya",
+        "Concept_BrahminicalCulture"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Sociology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "770123_CONV_BHUBANESWAR_S02_PC_001_STEP_001",
+          "step_label": "brāhmaṇas give guidance",
+          "step_description": "Learned, saintly brāhmaṇas act as guides and teachers of society and give advice.",
+          "source_text_reference": "S02 turn 2",
+          "related_concept_ids": [
+            "Concept_Brahmana"
+          ],
+          "leads_to_step_id": "770123_CONV_BHUBANESWAR_S02_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "770123_CONV_BHUBANESWAR_S02_PC_001_STEP_002",
+          "step_label": "kṣatriyas take guidance and administer",
+          "step_description": "The kṣatriyas receive that guidance and carry out administration/ruling.",
+          "source_text_reference": "S02 turn 2",
+          "related_concept_ids": [
+            "Concept_Kshatriya"
+          ],
+          "leads_to_step_id": "770123_CONV_BHUBANESWAR_S02_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "770123_CONV_BHUBANESWAR_S02_PC_001_STEP_003",
+          "step_label": "society is justly ruled",
+          "step_description": "Society is governed responsibly — exemplified by kings such as Yudhiṣṭhira, Parīkṣit and Lord Rāmacandra.",
+          "source_text_reference": "S02 turn 2",
+          "related_concept_ids": [
+            "Concept_BrahminicalCulture"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Structural sequence directly described in one turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "770123_CONV_BHUBANESWAR_S02_INS_001",
+      "applies_to_verse_ids": [
+        "BG_4_13"
+      ],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Recognize a person's varṇa (brāhmaṇa, kṣatriya, vaiśya, śūdra) by his symptom — his quality and work (guṇa-karma) — rather than by hereditary title alone.",
+      "basis_claim_ids": [
+        "770123_CONV_BHUBANESWAR_S02_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_GunaKarmaVibhaga",
+        "Concept_VarnaSystem"
+      ],
+      "source_text_reference": "S02 turns 4, 5",
+      "application_domains": [
+        "devotee_training",
+        "study_material",
+        "preaching_content"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Answer directly implies this understanding-instruction, backed by BG 4.13.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "770123_CONV_BHUBANESWAR_S02_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "historical_event",
+      "title_or_short_label": "Ancient kings ruled under brahminical guidance",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "From time immemorial (Mahārāja Pṛthu) and through Mahārāja Yudhiṣṭhira, Mahārāja Parīkṣit and Lord Rāmacandra, responsible kings ruled by taking guidance from learned, saintly brāhmaṇas.",
+      "characters_or_persons": [
+        "Mahārāja Pṛthu",
+        "Mahārāja Yudhiṣṭhira",
+        "Mahārāja Parīkṣit",
+        "Lord Rāmacandra"
+      ],
+      "places": [],
+      "time_context": "from time immemorial",
+      "source_text_reference": "S02 turn 2",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "770123_CONV_BHUBANESWAR_S02_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_Brahmana",
+        "Concept_Kshatriya",
+        "Concept_MaharajaYudhisthira",
+        "Concept_MaharajaPariksit",
+        "Concept_LordRamacandra",
+        "Concept_MaharajaPrthu"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "770123_CONV_BHUBANESWAR_S02_IC_002"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Named historical exemplars given by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Conversational historical illustration; not a doctrinal definition.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "770123_CONV_BHUBANESWAR_S02_ST_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "preaching_example",
+      "title_or_short_label": "Western hippies voluntarily accept poverty",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "In affluent Western countries, especially America, young people from rich families (the hippies) voluntarily gave up regulated life and accepted poverty and uncertainty of food and shelter, even though the government maintains the unemployed with at least twenty-five dollars per week.",
+      "characters_or_persons": [
+        "the hippies"
+      ],
+      "places": [
+        "Europe",
+        "America"
+      ],
+      "time_context": "contemporary (1977)",
+      "source_text_reference": "S02 turn 26",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "770123_CONV_BHUBANESWAR_S02_CL_011"
+      ],
+      "related_concept_ids": [
+        "Concept_KaliYuga"
+      ],
+      "related_verse_ids": [
+        "SB_1_1_10"
+      ],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "770123_CONV_BHUBANESWAR_S02_IC_007"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Sociology",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Observational example used to illustrate Kali-yuga uncertainty.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Contemporary socio-economic observation; figures approximate.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Sociology",
+    "Leadership and Political Science",
+    "Dharma and Duty",
+    "Cosmology",
+    "History / Sacred History",
+    "Modern Commentary Layer",
+    "Scriptural Citation Layer",
+    "Economics",
+    "Psychology",
+    "Hermeneutics and Interpretation",
+    "Philology and Sanskrit Semantics"
+  ],
+  "siddhanta_validation_flags": [],
+  "source_gap_report": [
+    {
+      "gap_type": "analogies",
+      "layer_or_field": "analogies",
+      "description": "No comparison/analogy (as distinct from narrative example) appears in this segment; narrative material was captured as stories_or_events.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "Timestamps are null in the input (PENDING_ALIGNMENT); segment-prefixed IDs used so later alignment needs no re-extraction.",
+      "impact": "low",
+      "action_required": "align_timestamps_in_later_pass"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Authority conflict in input: lecture metadata authority_code is P0C (SRILA_PRABHUPADA_PRIMARY, conversational darśana) while the per-turn Prabhupāda speaker_turns carry P0B. Per the inheritance rule and the strong P0C guard for conversational units, all Prabhupāda-authored nodes were emitted as P0C (can_define_siddhanta=false) rather than P0B. Human review requested to confirm the correct tier.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "RISKY_SIDDHANTA_PHRASE",
+      "detail": "Phrase 'kalau śūdra-sambhavāḥ' and the determination of varṇa are doctrinally/socially sensitive; exact scriptural source of the phrase is unverified.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "SCRIPT_TYPE_NOTE",
+      "detail": "Quoted Sanskrit verses (BG 4.13, SB 1.1.10, kalau śūdra-sambhavāḥ, vṛttam eva tu kāraṇam) appear in Latin/IAST transliteration within an English transcript; Devanāgarī not present in source.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "Turn T004 'That I was explaining' refers back to an explanation of varṇa given earlier (segment S01 context); captured as a cross-segment link candidate, not extracted from context.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 6,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 4,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P2_MEDIUM",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority tier conflict (P0C vs P0B) flagged for human confirmation.",
+      "Two quoted phrases (kalau śūdra-sambhavāḥ, vṛttam eva tu kāraṇam) need source verification."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "770123_CONV_BHUBANESWAR_S02_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "770123_CONV_BHUBANESWAR_S02_T003",
+      "question_text_or_pointer": "During the present day, to whom shall we treat as brāhmaṇa, kṣatriya, vaiśya and śūdra?",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "770123_CONV_BHUBANESWAR_S02_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S02 turn 3",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "770123_CONV_BHUBANESWAR_S02_ANS_001",
+      "applies_to_verse_ids": [
+        "BG_4_13"
+      ],
+      "applies_to_segment_ids": [
+        "770123_CONV_BHUBANESWAR_S02"
+      ],
+      "answered_by_turn_id": "770123_CONV_BHUBANESWAR_S02_T004",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "770123_CONV_BHUBANESWAR_S02_Q_001"
+      ],
+      "basis_claim_ids": [
+        "770123_CONV_BHUBANESWAR_S02_CL_004",
+        "770123_CONV_BHUBANESWAR_S02_CL_005"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S02 turns 4, 8",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda answers 'According to the symptom', then notes the Kali-yuga absence of brāhmaṇas.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "770123_CONV_BHUBANESWAR_S02_XSL_001",
+      "link_type": "refers_back_to",
+      "from_node_id": "770123_CONV_BHUBANESWAR_S02_T004",
+      "to_segment_id": "770123_CONV_BHUBANESWAR_S01",
+      "to_reference_hint": "Prabhupāda's earlier explanation of varṇa by symptom ('That I was explaining')",
+      "evidence_span_or_pointer": "S02 turn 4: 'That I was explaining. According to the symptom.'",
+      "confidence_score_percent": 68,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Back-reference to prior explanation; exact prior location not in target segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "770123_CONV_BHUBANESWAR_S02_XSL_002",
+      "link_type": "topic_continued_from",
+      "from_node_id": "770123_CONV_BHUBANESWAR_S02_T001",
+      "to_segment_id": "770123_CONV_BHUBANESWAR_S01",
+      "to_reference_hint": "Continuation of the preceding discussion on reviving old Indian/Kṛṣṇa-conscious culture and greatness via spiritual advancement.",
+      "evidence_span_or_pointer": "S02 turn 1 ('We Indian people, we know what is religion, not politics') follows S01's culture-revival theme.",
+      "confidence_score_percent": 70,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Thematic continuity from S01.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No material in this target segment requires new domains, node types, relationship types, or chunk/claim types; all content maps to existing schema (varṇa sociology, Kali-yuga cosmology, scriptural citation, modern critique).",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_770123_CONV_BHUBANESWAR_S02",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "All source-structure, chunk, claim, relationship, evidence, citation, question, answer, story, instruction and process-chain IDs are prefixed with the segment id 770123_CONV_BHUBANESWAR_S02. Canonical concept IDs (Concept_*) intentionally use the global registry naming convention."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "kalau śūdra-sambhavāḥ (no true brāhmaṇa today)",
+      "varṇa determination 'according to the symptom'"
+    ],
+    "risk_level": "low",
+    "senior_review_required": false,
+    "safe_rewording_suggestion": "Present as Prabhupāda's conversational teaching (P0C) that varṇa is defined by quality and work (guṇa-karma, BG 4.13) and that proper brahminical standards are largely absent in Kali-yuga; do not universalize as a birth/caste doctrine.",
+    "notes": "Topic is socially sensitive but not among the rasa/guru/jīva/Kṛṣṇa/avatāra intimate-līlā list requiring senior review."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Confirm correct authority tier (P0C vs P0B) for this darśana unit.",
+      "Verify scriptural sources of 'kalau śūdra-sambhavāḥ' and 'vṛttam eva tu kāraṇam'."
+    ],
+    "minor_improvements": [
+      "Align timestamps when available.",
+      "Populate input_file_trace once source file metadata is supplied."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

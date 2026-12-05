@@ -1,0 +1,4581 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_761010_SB_UNKNOWN_ALIGARH_S08",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 99,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "761010_SB_UNKNOWN_ALIGARH_S08",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "761010_SB_UNKNOWN_ALIGARH.json",
+    "prompt_version": "05_LECTURE_AUDIO_COMPLETE_PROMPT_v9_4"
+  },
+  "source_record": {
+    "source_id": "LECTURE_761010_SB_UNKNOWN_ALIGARH_S08",
+    "lecture_id": "761010_SB_UNKNOWN_ALIGARH",
+    "title": "Lecture SB 01.02.06 (Hindi) — Aligarh — segment S08 (Q&A on kaitava dharma and desires)",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "761010_SB_UNKNOWN_ALIGARH_S08",
+    "segment_index": 8,
+    "total_segments": 24,
+    "previous_segment_id": "761010_SB_UNKNOWN_ALIGARH_S07",
+    "next_segment_id": "761010_SB_UNKNOWN_ALIGARH_S09",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 761010_SB_UNKNOWN_ALIGARH_S08>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 761010_SB_UNKNOWN_ALIGARH_S08>>>",
+    "lecture_topic_refs": [
+      "SB_1_2_6"
+    ],
+    "lecture_category_type": "regular_scripture_class",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "verse_based",
+    "lecture_basis_refs": [
+      "SB_1_2_6"
+    ],
+    "lecture_basis_detection_source": "metadata",
+    "lecture_category_confidence_score_percent": 90,
+    "lecture_basis_confidence_score_percent": 88,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 85,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": "conclusion",
+      "audience_type": "mixed"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "Target segment supplied in English (translated from Hindi per lecture metadata); a parallel Hindi/Devanagari version of this lecture exists in context segments S13–S24 but is NOT part of this target segment. Quoted verses retain Sanskrit/IAST transliteration.",
+    "translation_available": true,
+    "translation_language_code": "hi",
+    "translation_is_ai_generated": false,
+    "book_context_code": "SB",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); audience questioners (non-authoritative)",
+    "section_type": "qa_segment",
+    "date": "1976-10-10",
+    "place": "Aligarh",
+    "language": "en",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "761010_SB_UNKNOWN_ALIGARH / segment S08",
+    "canonical_source_reference": "Śrīla Prabhupāda Lecture on SB 1.2.6, Aligarh, 10 October 1976, segment S08 (Q&A)",
+    "raw_text_ref": "LECTURE_761010_SB_UNKNOWN_ALIGARH_S08 target-segment text",
+    "verification_status": "unverified",
+    "authority_code": "P0B",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": true,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "unknown",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "761010_SB_UNKNOWN_ALIGARH",
+    "lecture_title": "Lecture SB 01.02.06 (Hindi)",
+    "date_iso": "1976-10-10",
+    "location": "Aligarh",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "761010_SB_UNKNOWN_ALIGARH_S08",
+    "segment_index": 8,
+    "boundary_type": "qa_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Target segment S08: closing of lecture (CC 'krsna ye bhaje sei bada catur') followed by audience Q&A on kaitava dharma, fruitive desires, and the four classes of worshipers (karmi/jnani/yogi/bhakta), citing SB 1.2.6, BG 7.9, SB 2.3.10, CC Madhya 19.149.",
+    "verse_refs": [
+      "SB_1_2_6",
+      "BG_7_9",
+      "SB_2_3_10"
+    ],
+    "segment_discussed_refs": [
+      "SB_1_2_6",
+      "BG_7_9",
+      "SB_2_3_10"
+    ],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [
+      "SB_1_2_6"
+    ],
+    "basis_ref_confidence_score_percent": 85,
+    "speaker_turns": [
+      {
+        "turn_id": "761010_SB_UNKNOWN_ALIGARH_S08_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Hence the author of Caitanya Caritamrta says, krsna ye bhaje sei bada catur, one who worship Kṛṣṇā is intelligent, rest are all foolish, asses, that's all. Thank you very much. Hare Kṛṣṇā.",
+        "source_text_reference": "S08 turn 1 (segment opening/closing teaching)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761010_SB_UNKNOWN_ALIGARH_S08_T002",
+        "speaker": "Devotee",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Please ask some question, any of you gentlemen wants to question, any doubt, solution.",
+        "source_text_reference": "S08 turn 2 (devotee inviting questions)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761010_SB_UNKNOWN_ALIGARH_S08_T003",
+        "speaker": "Audience",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Please explain kaitava dharma more elaborately.",
+        "source_text_reference": "S08 turn 3 (audience question)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761010_SB_UNKNOWN_ALIGARH_S08_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Kaitava means that in which there is no gain, cheating, so why would you get entangled in cheating?",
+        "source_text_reference": "S08 turn 4 (Prabhupāda answer)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761010_SB_UNKNOWN_ALIGARH_S08_T005",
+        "speaker": "Audience",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Are fruitive desires included in that?",
+        "source_text_reference": "S08 turn 5 (audience question)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761010_SB_UNKNOWN_ALIGARH_S08_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Hmm?",
+        "source_text_reference": "S08 turn 6 (Prabhupāda asks for clarification)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761010_SB_UNKNOWN_ALIGARH_S08_T007",
+        "speaker": "Audience",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "The desires that we have—oh! Hanumanji, please fulfill this desire; Oh! Lord, fulfill this desire! I will worship you nicely. Is this also kaitava?",
+        "source_text_reference": "S08 turn 7 (audience question)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761010_SB_UNKNOWN_ALIGARH_S08_T008",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Ahaituky apratihatā (SB 1.2.6), that is why it is said, ahaituky, if you worship the Lord with these desires, then that is not devotional service. That is business. That you give me this much money and I will do the job.",
+        "source_text_reference": "S08 turn 8 (Prabhupāda answer, quotes SB 1.2.6)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761010_SB_UNKNOWN_ALIGARH_S08_T009",
+        "speaker": "Audience",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "sa",
+        "turn_script": "Latin",
+        "text_or_pointer": "Niskama.",
+        "source_text_reference": "S08 turn 9 (audience comment)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761010_SB_UNKNOWN_ALIGARH_S08_T010",
+        "speaker": "Audience",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "If I offer prasada for five annas, then our job will get done.",
+        "source_text_reference": "S08 turn 10 (audience comment/question)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761010_SB_UNKNOWN_ALIGARH_S08_T011",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That is business, that is not bhakti.",
+        "source_text_reference": "S08 turn 11 (Prabhupāda answer)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761010_SB_UNKNOWN_ALIGARH_S08_T012",
+        "speaker": "Audience",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "It is said: catur-vidhā bhajante māṁ janāḥ su-kṛtino 'rjuna, ārto jijñāsur arthārthī jñānī ca bharatarṣabha (BG 7.9). So this includes ārtaḥ one who wants to escape the dangers, and arthārthī one who wants to do business also.",
+        "source_text_reference": "S08 turn 12 (audience recites BG 7.9 and raises objection)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "761010_SB_UNKNOWN_ALIGARH_S08_T013",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "They are being referred to as su-kṛtino, pious persons. He is not a devotee. He is pious because somehow or another he has come to the shelter of the Lord. Just like if you come near a fire, you will definitely feel the heat. Similarly in the scriptures it is said that even if you have desires, you perform devotional service... akāmaḥ sarva-kāmo vā mokṣa-kāma udāra-dhīḥ tīvreṇa bhakti-yogena yajeta puruṣaṁ param (SB 2.3.10)... karmi, jnani, yogi, bhakta... bhukti-mukti-siddhi-kāmī—sakali 'aśānta (CC Madhya 19.149).",
+        "source_text_reference": "S08 turn 13 (Prabhupāda answer, quotes SB 2.3.10 and CC Madhya 19.149)",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "LECTURE_761010_SB_UNKNOWN_ALIGARH_S08 target text",
+    "paragraphs": [
+      {
+        "paragraph_id": "761010_SB_UNKNOWN_ALIGARH_S08_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "T013 teaching paragraph: su-kṛtina / pious vs devotee, fire analogy, SB 2.3.10, four classes of worshipers, CC Madhya 19.149.",
+        "source_text_reference": "S08 Prabhupāda final answer",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "761010_SB_UNKNOWN_ALIGARH_S08",
+      "node_type": "LectureSegment",
+      "label": "Lecture segment S08 (Q&A on kaitava dharma and desires)",
+      "work_id": "761010_SB_UNKNOWN_ALIGARH",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 8,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_1_2_6",
+        "BG_7_9",
+        "SB_2_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "parent_node_id": "761010_SB_UNKNOWN_ALIGARH",
+      "source_text_reference": "Target segment S08",
+      "canonical_source_reference": "Lecture SB 1.2.6, Aligarh, 10 Oct 1976, segment S08",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries explicitly marked in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn (CC krsna ye bhaje sei bada catur)",
+      "work_id": "761010_SB_UNKNOWN_ALIGARH",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "parent_node_id": "761010_SB_UNKNOWN_ALIGARH_S08",
+      "source_text_reference": "S08 turn 1",
+      "canonical_source_reference": null,
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker attribution to Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_T008",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda answer turn (SB 1.2.6 ahaituky)",
+      "work_id": "761010_SB_UNKNOWN_ALIGARH",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 8,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "parent_node_id": "761010_SB_UNKNOWN_ALIGARH_S08",
+      "source_text_reference": "S08 turn 8",
+      "canonical_source_reference": null,
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker attribution to Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_T013",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda answer turn (su-kṛtina, SB 2.3.10, four classes, CC Madhya 19.149)",
+      "work_id": "761010_SB_UNKNOWN_ALIGARH",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 13,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_7_9",
+        "SB_2_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "parent_node_id": "761010_SB_UNKNOWN_ALIGARH_S08",
+      "source_text_reference": "S08 turn 13",
+      "canonical_source_reference": null,
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker attribution to Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "761010_SB_UNKNOWN_ALIGARH_S08_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Hence the author of Caitanya Caritamrta says, krsna ye bhaje sei bada catur, one who worship Kṛṣṇā is intelligent, rest are all foolish, asses, that's all.",
+      "english_rendering_for_retrieval": "The author of Caitanya-caritāmṛta says one who worships Kṛṣṇa is intelligent, while the rest are foolish.",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "parent_ref": "761010_SB_UNKNOWN_ALIGARH_S08_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Hence the author of Caitanya Caritamrta says, krsna ye bhaje sei bada catur, one who worship Kṛṣṇā is intelligent, rest are all foolish, asses, that's all.",
+      "source_text_reference": "S08 turn 1",
+      "summary": "Worshiper of Kṛṣṇa is intelligent; others are foolish (CC citation).",
+      "answers_questions": [
+        "Who is truly intelligent?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_001"
+      ],
+      "relationship_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_REL_001",
+        "761010_SB_UNKNOWN_ALIGARH_S08_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda with CC citation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "761010_SB_UNKNOWN_ALIGARH_S08_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Kaitava means that in which there is no gain, cheating, so why would you get entangled in cheating?",
+      "english_rendering_for_retrieval": "Kaitava means that which has no gain — cheating; one should not get entangled in it.",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "parent_ref": "761010_SB_UNKNOWN_ALIGARH_S08_T004",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Kaitava means that in which there is no gain, cheating, so why would you get entangled in cheating?",
+      "source_text_reference": "S08 turn 4",
+      "summary": "Definition of kaitava: cheating / that in which there is no gain.",
+      "answers_questions": [
+        "What is kaitava dharma?"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Hermeneutics and Interpretation",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_002",
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_003"
+      ],
+      "relationship_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Direct definitional answer by Prabhupāda to audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "761010_SB_UNKNOWN_ALIGARH_S08_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Ahaituky apratihatā (SB 1.2.6), that is why it is said, ahaituky, if you worship the Lord with these desires, then that is not devotional service. That is business.",
+      "english_rendering_for_retrieval": "Devotional service is ahaituki (causeless); worshiping the Lord to fulfill material desires is business, not devotional service.",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "parent_ref": "761010_SB_UNKNOWN_ALIGARH_S08_T008",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Ahaituky apratihatā (SB 1.2.6), that is why it is said, ahaituky, if you worship the Lord with these desires, then that is not devotional service. That is business. That you give me this much money and I will do the job.",
+      "source_text_reference": "S08 turn 8",
+      "summary": "Motivated worship (with material desires) is business, not devotional service; bhakti is ahaituki.",
+      "answers_questions": [
+        "Is worshiping the Lord with material desires devotional service?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice",
+        "Ethics and Character"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_004",
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_005"
+      ],
+      "relationship_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_REL_004",
+        "761010_SB_UNKNOWN_ALIGARH_S08_REL_005",
+        "761010_SB_UNKNOWN_ALIGARH_S08_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda with SB 1.2.6 citation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "761010_SB_UNKNOWN_ALIGARH_S08_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "They are being referred to as su-kṛtino, pious persons. He is not a devotee. He is pious because somehow or another he has come to the shelter of the Lord. Just like if you come near a fire, you will definitely feel the heat.",
+      "english_rendering_for_retrieval": "Those who approach the Lord with desires are su-kṛtina (pious), not devotees; they are pious because they have come to the Lord's shelter, as one near fire feels heat.",
+      "applies_to_verse_ids": [
+        "BG_7_9"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "parent_ref": "761010_SB_UNKNOWN_ALIGARH_S08_T013",
+      "parent_paragraph_id": "761010_SB_UNKNOWN_ALIGARH_S08_P001",
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "They are being referred to as su-kṛtino, pious persons. He is not a devotee. He is pious because somehow or another he has come to the shelter of the Lord. Just like if you come near a fire, you will definitely feel the heat.",
+      "source_text_reference": "S08 turn 13",
+      "summary": "Those with desires who approach the Lord are pious (su-kṛtina) but not yet devotees; contact with the Lord benefits them like fire gives heat.",
+      "answers_questions": [
+        "Are the ārta and arthārthī of BG 7.9 devotees?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies",
+        "Epistemology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_006",
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_007"
+      ],
+      "relationship_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_REL_007",
+        "761010_SB_UNKNOWN_ALIGARH_S08_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; contains an analogy and interpretation of BG 7.9.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "761010_SB_UNKNOWN_ALIGARH_S08_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Similarly in the scriptures it is said that even if you have desires, you perform devotional service. In that way your desires will be fulfilled and you will gain devotional service also. akāmaḥ sarva-kāmo vā mokṣa-kāma udāra-dhīḥ tīvreṇa bhakti-yogena yajeta puruṣaṁ param (SB 2.3.10)",
+      "english_rendering_for_retrieval": "Scripture (SB 2.3.10) advises that whether one is desireless, full of material desires, or desiring liberation, one should worship the Supreme with intense bhakti-yoga.",
+      "applies_to_verse_ids": [
+        "SB_2_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "parent_ref": "761010_SB_UNKNOWN_ALIGARH_S08_T013",
+      "parent_paragraph_id": "761010_SB_UNKNOWN_ALIGARH_S08_P001",
+      "chunk_sequence_number": 5,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Similarly in the scriptures it is said that even if you have desires, you perform devotional service. In that way your desires will be fulfilled and you will gain devotional service also. akāmaḥ sarva-kāmo vā mokṣa-kāma udāra-dhīḥ tīvreṇa bhakti-yogena yajeta puruṣaṁ param (SB 2.3.10)",
+      "source_text_reference": "S08 turn 13",
+      "summary": "Even with desires, one should perform devotional service (SB 2.3.10); thereby desires are fulfilled and devotional service is gained.",
+      "answers_questions": [
+        "What should a person with desires do?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_008"
+      ],
+      "relationship_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_REL_009",
+        "761010_SB_UNKNOWN_ALIGARH_S08_REL_010"
+      ],
+      "process_chain_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_PC_001"
+      ],
+      "instruction_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda with SB 2.3.10 citation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "761010_SB_UNKNOWN_ALIGARH_S08_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "That is karmi, jnani, yogi, bhakta. So a karmi has desires. And jnani he also has desire, they want liberation... the karmi wants material benefits, wealth, beauty, wife, fame... And the yogi, he also wants perfection, asta siddhi... And the akama, he does not want anything, he is a devotee.",
+      "english_rendering_for_retrieval": "Four classes of worshipers: karmī (material gain), jñānī (liberation/oneness), yogī (mystic perfections/aṣṭa-siddhi), and akāma/bhakta (desireless devotee).",
+      "applies_to_verse_ids": [
+        "SB_2_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "parent_ref": "761010_SB_UNKNOWN_ALIGARH_S08_T013",
+      "parent_paragraph_id": "761010_SB_UNKNOWN_ALIGARH_S08_P001",
+      "chunk_sequence_number": 6,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "There are three types of people with desires... That is karmi, jnani, yogi, bhakta. So a karmi has desires. And jnani he also has desire, they want liberation. To become one with the Lord, he has also a demand. And the karmi wants material benefits, wealth, beauty, wife, fame, etc. and the jnani when he is fed up of all this... Then he says, forget all this, brahma satya jagat mithya... And the yogi, he also wants perfection, asta siddhi, aṇimā, laghimā, mahimā, prāpti, siddhi, vaśitva, īśitva... And the akama, he does not want anything, he is a devotee.",
+      "source_text_reference": "S08 turn 13",
+      "summary": "Classification of karmī (material desires), jñānī (desire for liberation/merging), yogī (desire for mystic perfections), and akāma devotee (no desire).",
+      "answers_questions": [
+        "What are the categories of persons according to their desires?"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Soteriology",
+        "Psychology",
+        "Bhakti Science"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_009",
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_010",
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_011",
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_012",
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_013"
+      ],
+      "relationship_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_REL_011",
+        "761010_SB_UNKNOWN_ALIGARH_S08_REL_012"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct classification; includes Māyāvāda 'oneness/merging' as the jñānī's goal — sensitive (Māyāvāda), flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "761010_SB_UNKNOWN_ALIGARH_S08_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So therefore the author of Caitanya Caritamrta says, bhukti-mukti-siddhi-kāmī—sakali 'aśānta (CC Madhya 19.149), those who want material enjoyment (bhukti) the karmis, and those who want liberation (mukti) the jnanis, and those who want yogic perfection the yogis, they are all not peaceful.",
+      "english_rendering_for_retrieval": "CC Madhya 19.149: those desiring material enjoyment (bhukti), liberation (mukti), or mystic perfection (siddhi) are all restless / not peaceful.",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "parent_ref": "761010_SB_UNKNOWN_ALIGARH_S08_T013",
+      "parent_paragraph_id": "761010_SB_UNKNOWN_ALIGARH_S08_P001",
+      "chunk_sequence_number": 7,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "bhukti-mukti-siddhi-kāmī—sakali 'aśānta (CC Madhya 19.149), those who want material enjoyment (bhukti) the karmis, and those who want liberation (mukti) the jnanis, and those who want yogic perfection the yogis, they are all not peaceful.",
+      "source_text_reference": "S08 turn 13",
+      "summary": "Those desiring bhukti, mukti, or siddhi are all restless (CC Madhya 19.149).",
+      "answers_questions": [
+        "Are seekers of enjoyment, liberation, or mystic power peaceful?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_014"
+      ],
+      "relationship_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_REL_013",
+        "761010_SB_UNKNOWN_ALIGARH_S08_REL_014"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct citation and explanation by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "761010_SB_UNKNOWN_ALIGARH_S08_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "kaitava",
+      "legacy_transliteration": "kaitava",
+      "base_form": "kaitava",
+      "english_gloss": "cheating; that in which there is no gain",
+      "grammar_note": null,
+      "source_text_reference": "S08 turn 4",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_KaitavaDharma"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term glossed directly by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "761010_SB_UNKNOWN_ALIGARH_S08_ST_002",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "ahaitukī",
+      "legacy_transliteration": "ahaituky",
+      "base_form": "ahaituka",
+      "english_gloss": "causeless; without material motive (describing devotional service)",
+      "grammar_note": null,
+      "source_text_reference": "S08 turn 8 (SB 1.2.6)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_AhaitukiBhakti",
+        "Concept_DevotionalService"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Cited and explained by Prabhupāda from SB 1.2.6.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "761010_SB_UNKNOWN_ALIGARH_S08_ST_003",
+      "applies_to_verse_ids": [
+        "BG_7_9"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "su-kṛtina",
+      "legacy_transliteration": "su-kṛtino",
+      "base_form": "su-kṛtin",
+      "english_gloss": "pious persons (those with accumulated pious credit)",
+      "grammar_note": null,
+      "source_text_reference": "S08 turn 13 (BG 7.9)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Sukrti"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Glossed directly by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "761010_SB_UNKNOWN_ALIGARH_S08_ST_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "akāma",
+      "legacy_transliteration": "akama",
+      "base_form": "akāma",
+      "english_gloss": "desireless; one who wants nothing (the devotee)",
+      "grammar_note": null,
+      "source_text_reference": "S08 turn 13",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_PureDevotee"
+      ],
+      "related_sanskrit_terms": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_ST_005"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Glossed directly by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "761010_SB_UNKNOWN_ALIGARH_S08_ST_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "niṣkāma",
+      "legacy_transliteration": "Niskama",
+      "base_form": "niṣkāma",
+      "english_gloss": "free from desire (offered by an audience member as equivalent to akāma)",
+      "grammar_note": null,
+      "source_text_reference": "S08 turn 9 (audience)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_PureDevotee"
+      ],
+      "related_sanskrit_terms": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_ST_004"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Term uttered by audience member; included as technical term occurrence, not Prabhupāda-authored gloss.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "761010_SB_UNKNOWN_ALIGARH_S08_ST_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "aṣṭa-siddhi",
+      "legacy_transliteration": "asta siddhi",
+      "base_form": "aṣṭa-siddhi",
+      "english_gloss": "the eight mystic perfections",
+      "grammar_note": "enumerated: aṇimā, laghimā, mahimā, prāpti, (prākāmya), īśitva, vaśitva (and others)",
+      "source_text_reference": "S08 turn 13",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "aṇimā",
+        "laghimā",
+        "mahimā",
+        "prāpti",
+        "siddhi",
+        "vaśitva",
+        "īśitva"
+      ],
+      "related_concepts": [
+        "Concept_AstaSiddhi",
+        "Concept_Yogi"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Enumerated by Prabhupāda; standard set of mystic perfections.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "761010_SB_UNKNOWN_ALIGARH_S08_ST_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "bhukti-mukti-siddhi-kāmī",
+      "legacy_transliteration": "bhukti-mukti-siddhi-kāmī",
+      "base_form": "bhukti-mukti-siddhi-kāmin",
+      "english_gloss": "those desiring material enjoyment, liberation, or mystic perfection",
+      "grammar_note": null,
+      "source_text_reference": "S08 turn 13 (CC Madhya 19.149)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "bhukti",
+        "mukti",
+        "siddhi",
+        "kāmī"
+      ],
+      "related_concepts": [
+        "Concept_BhuktiMuktiSiddhi",
+        "Concept_Karmi",
+        "Concept_Jnani",
+        "Concept_Yogi"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Cited and explained by Prabhupāda from CC.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "761010_SB_UNKNOWN_ALIGARH_S08_ST_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "bhakti",
+      "legacy_transliteration": "bhakti",
+      "base_form": "bhakti",
+      "english_gloss": "devotional service",
+      "grammar_note": null,
+      "source_text_reference": "S08 turn 11",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_DevotionalService"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term used contrastively with 'business' by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_KaitavaDharma",
+      "label": "Kaitava-dharma (cheating religion)",
+      "type": "refuted_view",
+      "aliases": [
+        "cheating religion",
+        "kaitava"
+      ],
+      "sanskrit_labels": [
+        "kaitava"
+      ],
+      "description": "Religion practiced with a cheating or self-interested motive, defined by Prabhupāda as that in which there is no (real) gain.",
+      "canonical_definition": "Religion motivated by material gain / cheating, rejected by the Bhāgavata.",
+      "definition_source_refs": [
+        "S08 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_ST_001"
+      ],
+      "defined_by_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_INS_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Hermeneutics and Interpretation"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_CheatingReligion",
+        "Concept_Kaitava"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Defined directly by Prabhupāda; registry merge pending.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DevotionalService",
+      "label": "Devotional service (bhakti)",
+      "type": "practice",
+      "aliases": [
+        "bhakti",
+        "bhakti-yoga",
+        "devotional service"
+      ],
+      "sanskrit_labels": [
+        "bhakti",
+        "bhakti-yoga"
+      ],
+      "description": "Service rendered to the Supreme Lord; contrasted in this segment with business-minded, motivated worship.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S08 turn 11"
+      ],
+      "source_occurrence_refs": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_IC_003",
+        "761010_SB_UNKNOWN_ALIGARH_S08_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_ST_008"
+      ],
+      "defined_by_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_004",
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_PC_001"
+      ],
+      "related_instruction_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_INS_002",
+        "761010_SB_UNKNOWN_ALIGARH_S08_INS_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Bhakti",
+        "Concept_BhaktiYoga"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central concept of segment; registry merge pending.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AhaitukiBhakti",
+      "label": "Ahaituki bhakti (causeless devotional service)",
+      "type": "practice",
+      "aliases": [
+        "causeless devotional service",
+        "unmotivated devotion"
+      ],
+      "sanskrit_labels": [
+        "ahaitukī bhakti"
+      ],
+      "description": "Devotional service free from material motive, as against motivated worship which Prabhupāda calls 'business'.",
+      "canonical_definition": "Devotional service without ulterior material motive (ahaituki).",
+      "definition_source_refs": [
+        "S08 turn 8"
+      ],
+      "source_occurrence_refs": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_ST_002"
+      ],
+      "defined_by_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_INS_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_CauselessDevotion"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Derived from SB 1.2.6 'ahaituky' explained by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Sukrti",
+      "label": "Su-kṛtina (pious persons)",
+      "type": "domain_concept",
+      "aliases": [
+        "pious persons",
+        "su-kṛtina"
+      ],
+      "sanskrit_labels": [
+        "su-kṛtin"
+      ],
+      "description": "Pious persons who approach the Lord (even with material motives); pious but not yet devotees.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S08 turn 13"
+      ],
+      "source_occurrence_refs": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_ST_003"
+      ],
+      "defined_by_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_PiousPersons"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explained by Prabhupāda from BG 7.9.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Karmi",
+      "label": "Karmī (fruitive worker)",
+      "type": "domain_concept",
+      "aliases": [
+        "fruitive worker",
+        "karmi"
+      ],
+      "sanskrit_labels": [
+        "karmī"
+      ],
+      "description": "One who desires material benefits — wealth, beauty, wife, fame.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S08 turn 13"
+      ],
+      "source_occurrence_refs": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FruitiveWorker"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly described by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Jnani",
+      "label": "Jñānī (speculative knowledge-seeker)",
+      "type": "domain_concept",
+      "aliases": [
+        "jnani",
+        "empiric philosopher"
+      ],
+      "sanskrit_labels": [
+        "jñānī"
+      ],
+      "description": "One who, fed up with material acquisition, desires liberation / to become one with God.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S08 turn 13"
+      ],
+      "source_occurrence_refs": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_011"
+      ],
+      "supported_by_evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Jnani_KnowledgeSeeker"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Involves Māyāvāda 'oneness/merging' goal — sensitive, flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Yogi",
+      "label": "Yogī (mystic perfection-seeker)",
+      "type": "domain_concept",
+      "aliases": [
+        "yogi",
+        "mystic"
+      ],
+      "sanskrit_labels": [
+        "yogī"
+      ],
+      "description": "One who desires mystic perfections (aṣṭa-siddhi).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S08 turn 13"
+      ],
+      "source_occurrence_refs": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_ST_006"
+      ],
+      "defined_by_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_012"
+      ],
+      "supported_by_evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MysticYogi"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly described by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PureDevotee",
+      "label": "Pure devotee (akāma bhakta)",
+      "type": "domain_concept",
+      "aliases": [
+        "akama",
+        "desireless devotee",
+        "bhakta"
+      ],
+      "sanskrit_labels": [
+        "akāma",
+        "bhakta"
+      ],
+      "description": "The devotee who desires nothing material; contrasted with karmī, jñānī, yogī.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S08 turn 13"
+      ],
+      "source_occurrence_refs": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_ST_004",
+        "761010_SB_UNKNOWN_ALIGARH_S08_ST_005"
+      ],
+      "defined_by_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_013"
+      ],
+      "supported_by_evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Bhakta",
+        "Concept_SuddhaBhakta"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly described by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AstaSiddhi",
+      "label": "Aṣṭa-siddhi (eight mystic perfections)",
+      "type": "domain_concept",
+      "aliases": [
+        "eight mystic perfections",
+        "mystic powers"
+      ],
+      "sanskrit_labels": [
+        "aṣṭa-siddhi",
+        "aṇimā",
+        "laghimā",
+        "mahimā",
+        "prāpti",
+        "vaśitva",
+        "īśitva"
+      ],
+      "description": "The set of mystic perfections sought by yogīs.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S08 turn 13"
+      ],
+      "source_occurrence_refs": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_ST_006"
+      ],
+      "defined_by_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_012"
+      ],
+      "supported_by_evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MysticPerfections"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Enumerated by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BhuktiMuktiSiddhi",
+      "label": "Bhukti-mukti-siddhi (enjoyment, liberation, mystic power)",
+      "type": "domain_concept",
+      "aliases": [
+        "bhukti-mukti-siddhi"
+      ],
+      "sanskrit_labels": [
+        "bhukti",
+        "mukti",
+        "siddhi"
+      ],
+      "description": "The three categories of material/spiritual-ambition goals whose seekers are restless.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S08 turn 13"
+      ],
+      "source_occurrence_refs": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_IC_007"
+      ],
+      "related_sanskrit_terms": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_ST_007"
+      ],
+      "defined_by_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_014"
+      ],
+      "supported_by_evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BhuktiMuktiSiddhiKami"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explained by Prabhupāda from CC Madhya 19.149.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa (Supreme Personality of Godhead)",
+      "type": "theological_entity",
+      "aliases": [
+        "Kṛṣṇa",
+        "the Lord"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa"
+      ],
+      "description": "The Supreme Lord, whose worshiper is called intelligent (CC citation).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S08 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SupremeLord",
+        "Concept_Bhagavan"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṛṣṇa-tattva is sensitive; flagged for senior review per doctrinal rule.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrsnadasaKaviraja",
+      "label": "Kṛṣṇadāsa Kavirāja Gosvāmī (author of Caitanya-caritāmṛta)",
+      "type": "person",
+      "aliases": [
+        "author of Caitanya Caritamrta"
+      ],
+      "sanskrit_labels": [],
+      "description": "The author of Śrī Caitanya-caritāmṛta, cited by Prabhupāda in this segment.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S08 turn 1",
+        "S08 turn 13"
+      ],
+      "source_occurrence_refs": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_IC_001",
+        "761010_SB_UNKNOWN_ALIGARH_S08_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Scriptural Citation Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Person_KrsnadasaKaviraja"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named as 'author of Caitanya Caritamrta'; canonical identity standard.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Hanuman",
+      "label": "Hanumān (Hanumanji)",
+      "type": "person",
+      "aliases": [
+        "Hanumanji"
+      ],
+      "sanskrit_labels": [
+        "Hanumān"
+      ],
+      "description": "Mentioned by an audience member as an example of a deity whom people petition to fulfill desires; appears only in audience (non-authoritative) context.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S08 turn 7"
+      ],
+      "source_occurrence_refs": [],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Person_Hanuman"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Named only within an audience utterance as an example; included as person node, not doctrinally used.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "761010_SB_UNKNOWN_ALIGARH_S08_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "krsna ye bhaje sei bada catur, one who worship Kṛṣṇā is intelligent, rest are all foolish",
+      "english_rendering_for_retrieval": "One who worships Kṛṣṇa is intelligent; all others are foolish.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "claim_text": "The worshiper of Kṛṣṇa is truly intelligent, whereas those who do not are foolish.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S08 turn 1",
+      "basis_chunk_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with CC citation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "761010_SB_UNKNOWN_ALIGARH_S08_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Kaitava means that in which there is no gain, cheating",
+      "english_rendering_for_retrieval": "Kaitava means that which yields no real gain — i.e. cheating.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "claim_text": "Kaitava means that in which there is no gain — i.e. cheating.",
+      "claim_type": "lexical",
+      "source_text_reference": "S08 turn 4",
+      "basis_chunk_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_002"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Direct definition by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "761010_SB_UNKNOWN_ALIGARH_S08_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "so why would you get entangled in cheating?",
+      "english_rendering_for_retrieval": "One should not get entangled in cheating (kaitava) religion.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "claim_text": "Since kaitava gives no real gain, one should not get entangled in it.",
+      "claim_type": "practical",
+      "source_text_reference": "S08 turn 4",
+      "basis_chunk_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_002"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly implied as rhetorical instruction by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "761010_SB_UNKNOWN_ALIGARH_S08_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "if you worship the Lord with these desires, then that is not devotional service. That is business.",
+      "english_rendering_for_retrieval": "Worshiping the Lord to fulfill material desires is not devotional service but business.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "claim_text": "Worshiping the Lord with material desires is not devotional service; it is business.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S08 turn 8",
+      "basis_chunk_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with SB 1.2.6 citation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "761010_SB_UNKNOWN_ALIGARH_S08_CL_005",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Ahaituky apratihatā (SB 1.2.6), that is why it is said, ahaituky",
+      "english_rendering_for_retrieval": "Real devotional service is ahaituki — causeless / without material motive.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "claim_text": "Genuine devotional service is ahaituki (causeless, free from material motive).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S08 turn 8 (SB 1.2.6)",
+      "basis_chunk_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_IC_003"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Drawn from SB 1.2.6 cited by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "761010_SB_UNKNOWN_ALIGARH_S08_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "They are being referred to as su-kṛtino, pious persons. He is not a devotee.",
+      "english_rendering_for_retrieval": "Those of BG 7.9 who approach the Lord with desires are called pious (su-kṛtina) but are not devotees.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_9"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "claim_text": "The ārta and arthārthī of BG 7.9 are su-kṛtina (pious persons), not yet devotees.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S08 turn 13",
+      "basis_chunk_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated in response to BG 7.9 objection.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "761010_SB_UNKNOWN_ALIGARH_S08_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "He is pious because somehow or another he has come to the shelter of the Lord. Just like if you come near a fire, you will definitely feel the heat.",
+      "english_rendering_for_retrieval": "One becomes pious by coming to the Lord's shelter, just as one near fire inevitably feels its heat.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_9"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "claim_text": "Even one who approaches the Lord with motives becomes pious because contact with the Lord benefits him, like fire gives heat to whoever comes near.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S08 turn 13",
+      "basis_chunk_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_IC_004"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated with fire analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "761010_SB_UNKNOWN_ALIGARH_S08_CL_008",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "even if you have desires, you perform devotional service. In that way your desires will be fulfilled and you will gain devotional service also. akāmaḥ sarva-kāmo vā...",
+      "english_rendering_for_retrieval": "Whether desireless, full of desires, or desiring liberation, one should worship the Supreme with intense devotional service (SB 2.3.10); then desires are fulfilled and devotional service is attained.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_2_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "claim_text": "Scripture directs that even one with material desires should perform devotional service; thereby both the desires are fulfilled and devotional service is attained.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S08 turn 13 (SB 2.3.10)",
+      "basis_chunk_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_IC_005"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with SB 2.3.10 citation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "761010_SB_UNKNOWN_ALIGARH_S08_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "That is karmi, jnani, yogi, bhakta.",
+      "english_rendering_for_retrieval": "Persons are classified as karmī, jñānī, yogī, and bhakta according to their desires.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_2_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "claim_text": "According to their desires, people fall into four classes: karmī, jñānī, yogī, and bhakta (devotee).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S08 turn 13",
+      "basis_chunk_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_IC_006"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_005"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Soteriology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct classification by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "761010_SB_UNKNOWN_ALIGARH_S08_CL_010",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "the karmi wants material benefits, wealth, beauty, wife, fame, etc.",
+      "english_rendering_for_retrieval": "The karmī desires material benefits — wealth, beauty, wife, fame.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "claim_text": "The karmī desires material benefits such as wealth, beauty, wife, and fame.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S08 turn 13",
+      "basis_chunk_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_IC_006"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_005"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "761010_SB_UNKNOWN_ALIGARH_S08_CL_011",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "jnani he also has desire, they want liberation. To become one with the Lord, he has also a demand... brahma satya jagat mithya",
+      "english_rendering_for_retrieval": "The jñānī, dissatisfied with material acquisition, desires liberation / to become one with God — itself a desire.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "claim_text": "The jñānī, fed up with fruitless material acquisition, desires liberation — to become one with God — which is itself a (material-rooted) demand.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S08 turn 13",
+      "basis_chunk_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_IC_006"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_005"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Soteriology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Touches Māyāvāda (oneness/merging, brahma satya jagat mithya) — sensitive; flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "761010_SB_UNKNOWN_ALIGARH_S08_CL_012",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "the yogi, he also wants perfection, asta siddhi, aṇimā, laghimā...",
+      "english_rendering_for_retrieval": "The yogī desires mystic perfections (aṣṭa-siddhi).",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "claim_text": "The yogī desires the eight mystic perfections (aṣṭa-siddhi: aṇimā, laghimā, mahimā, prāpti, etc.).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S08 turn 13",
+      "basis_chunk_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_IC_006"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_005"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated by Prabhupāda with enumeration.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "761010_SB_UNKNOWN_ALIGARH_S08_CL_013",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "the akama, he does not want anything, he is a devotee.",
+      "english_rendering_for_retrieval": "The akāma — one who wants nothing — is the devotee.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "claim_text": "The akāma — one who desires nothing material — is the (pure) devotee.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S08 turn 13",
+      "basis_chunk_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_IC_006"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "761010_SB_UNKNOWN_ALIGARH_S08_CL_014",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "bhukti-mukti-siddhi-kāmī—sakali 'aśānta ... they are all not peaceful.",
+      "english_rendering_for_retrieval": "Those desiring material enjoyment (bhukti), liberation (mukti), or mystic perfection (siddhi) are all restless.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "claim_text": "Those who desire enjoyment (karmī/bhukti), liberation (jñānī/mukti), or mystic perfection (yogī/siddhi) are all not peaceful.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S08 turn 13 (CC Madhya 19.149)",
+      "basis_chunk_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_IC_007"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_006"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with CC Madhya 19.149 citation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S08_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 turn 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda turn directly asserts the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S08_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 turn 1 (CC krsna ye bhaje sei bada catur)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "CC citation supports the intelligence-of-the-devotee claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S08_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 turn 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_002"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda turn defines kaitava.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S08_REL_004",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_T008",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 turn 8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda turn asserts motivated worship is business.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S08_REL_005",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_T008",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_CIT_002",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S08 turn 8 (SB 1.2.6)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda quotes SB 1.2.6 'ahaituky apratihatā'.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S08_REL_006",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 turn 8 (SB 1.2.6)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "SB 1.2.6 'ahaituky' supports the causeless-devotion claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S08_REL_007",
+      "applies_to_verse_ids": [
+        "BG_7_9"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_T013",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 turn 13",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda interprets BG 7.9 su-kṛtina.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S08_REL_008",
+      "applies_to_verse_ids": [
+        "BG_7_9"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 turn 13 (fire/heat analogy)",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Fire analogy illustrates the benefit of contact with the Lord.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S08_REL_009",
+      "applies_to_verse_ids": [
+        "SB_2_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_T013",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_CIT_004",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S08 turn 13 (SB 2.3.10)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_005"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda recites SB 2.3.10 in full.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S08_REL_010",
+      "applies_to_verse_ids": [
+        "SB_2_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_CIT_004",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 turn 13 (SB 2.3.10)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_005"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "SB 2.3.10 directly supports the 'worship with intense bhakti regardless of desire' claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S08_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_T013",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 turn 13",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_005"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the four-class classification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S08_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "source_node_id": "Concept_PureDevotee",
+      "source_node_type": "Concept",
+      "relationship_type": "DISTINCT_FROM",
+      "target_node_id": "Concept_Jnani",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 turn 13",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_005"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Soteriology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Devotee (akāma) is distinguished from jñānī who desires merging; sensitive (Māyāvāda contrast).",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S08_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_T013",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_CIT_005",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S08 turn 13 (CC Madhya 19.149)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_006"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda quotes CC Madhya 19.149.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S08_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_CIT_005",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_CL_014",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 turn 13 (CC Madhya 19.149)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_006"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Soteriology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "CC Madhya 19.149 supports the restlessness claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S08_REL_015",
+      "applies_to_verse_ids": [
+        "BG_7_9"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_T012",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_CIT_003",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S08 turn 12 (BG 7.9, recited by audience)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_007"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 7.9 recited by an audience member (quoting node is non-authoritative) but the quoted verse itself is P0A; Prabhupāda subsequently interprets it.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoting speaker is an audience member; quoting-context authority is non-authoritative, quoted source remains P0A.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S08_REL_016",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_CL_004",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_REFUTEDVIEW_002",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S08 turn 8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's claim refutes motivated worship as genuine devotion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S08_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_CL_014",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_REFUTEDVIEW_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S08 turn 13 (CC Madhya 19.149)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_006"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Restlessness of mukti-seekers refutes merging/oneness as the real goal; sensitive (Māyāvāda).",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S08_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S08 turns 3→4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_002"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Audience question on kaitava answered by Prabhupāda in the same segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S08_REL_019",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_Q_003",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_ANS_002",
+      "target_node_type": "Answer",
+      "source_text_reference": "S08 turns 7→8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Audience desire-question answered by Prabhupāda in the same segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S08_REL_020",
+      "applies_to_verse_ids": [
+        "BG_7_9"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_Q_005",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_ANS_004",
+      "target_node_type": "Answer",
+      "source_text_reference": "S08 turns 12→13",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Audience BG 7.9 objection answered by Prabhupāda in the same segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S08_REL_021",
+      "applies_to_verse_ids": [
+        "SB_2_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_INS_003",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_DevotionalService",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 turn 13 (SB 2.3.10)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_EV_005"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 2.3.10 instruction prescribes devotional service for all.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "761010_SB_UNKNOWN_ALIGARH_S08_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "source_node_id": "761010_SB_UNKNOWN_ALIGARH_S08",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_T013",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S08 turn 13",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Media and Communication"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment of speaker turn within segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "761010_SB_UNKNOWN_ALIGARH_S08_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S08 turn 1",
+      "canonical_source_reference": "CC (krsna ye bhaje sei bada catur), quoted in Lecture SB 1.2.6 Aligarh S08",
+      "raw_text_pointer": "Hence the author of Caitanya Caritamrta says, krsna ye bhaje sei bada catur...",
+      "short_evidence_phrase": "krsna ye bhaje sei bada catur",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation within Prabhupāda's turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "761010_SB_UNKNOWN_ALIGARH_S08_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S08 turn 4",
+      "canonical_source_reference": "Lecture SB 1.2.6 Aligarh S08, Prabhupāda defines kaitava",
+      "raw_text_pointer": "Kaitava means that in which there is no gain, cheating...",
+      "short_evidence_phrase": "Kaitava means that in which there is no gain, cheating",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct definitional statement by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "761010_SB_UNKNOWN_ALIGARH_S08_EV_003",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S08 turn 8",
+      "canonical_source_reference": "SB 1.2.6 (ahaituky apratihatā), quoted in Lecture SB 1.2.6 Aligarh S08",
+      "raw_text_pointer": "Ahaituky apratihatā (SB 1.2.6)... if you worship the Lord with these desires, then that is not devotional service. That is business.",
+      "short_evidence_phrase": "that is not devotional service. That is business.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement by Prabhupāda citing SB 1.2.6.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "761010_SB_UNKNOWN_ALIGARH_S08_EV_004",
+      "applies_to_verse_ids": [
+        "BG_7_9"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S08 turn 13",
+      "canonical_source_reference": "Lecture SB 1.2.6 Aligarh S08, Prabhupāda on su-kṛtina (BG 7.9) and fire analogy",
+      "raw_text_pointer": "They are being referred to as su-kṛtino, pious persons. He is not a devotee... Just like if you come near a fire, you will definitely feel the heat.",
+      "short_evidence_phrase": "pious persons... not a devotee... come near a fire, you feel the heat",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement with analogy by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "761010_SB_UNKNOWN_ALIGARH_S08_EV_005",
+      "applies_to_verse_ids": [
+        "SB_2_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S08 turn 13",
+      "canonical_source_reference": "SB 2.3.10 (akāmaḥ sarva-kāmo vā), quoted in Lecture SB 1.2.6 Aligarh S08, with four-class explanation",
+      "raw_text_pointer": "even if you have desires, you perform devotional service... akāmaḥ sarva-kāmo vā mokṣa-kāma udāra-dhīḥ... karmi, jnani, yogi, bhakta...",
+      "short_evidence_phrase": "even if you have desires, you perform devotional service",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct citation and explanation by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "761010_SB_UNKNOWN_ALIGARH_S08_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S08 turn 13",
+      "canonical_source_reference": "CC Madhya 19.149 (bhukti-mukti-siddhi-kāmī—sakali aśānta), quoted in Lecture SB 1.2.6 Aligarh S08",
+      "raw_text_pointer": "bhukti-mukti-siddhi-kāmī—sakali 'aśānta (CC Madhya 19.149)... they are all not peaceful.",
+      "short_evidence_phrase": "bhukti-mukti-siddhi-kāmī—sakali 'aśānta",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct citation and explanation by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "761010_SB_UNKNOWN_ALIGARH_S08_EV_007",
+      "applies_to_verse_ids": [
+        "BG_7_9"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S08 turn 12 (audience)",
+      "canonical_source_reference": "BG 7.9 (catur-vidhā bhajante māṁ), recited by an audience member in Lecture SB 1.2.6 Aligarh S08",
+      "raw_text_pointer": "catur-vidhā bhajante māṁ janāḥ su-kṛtino 'rjuna, ārto jijñāsur arthārthī jñānī ca bharatarṣabha (BG 7.9)",
+      "short_evidence_phrase": "catur-vidhā bhajante māṁ janāḥ su-kṛtino",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse recited by an audience member; quoted source is BG As It Is (P0A), quoting node non-authoritative.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_CIT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Śrī Caitanya-caritāmṛta",
+      "source_reference": "CC (krsna ye bhaje sei bada catur) — cf. CC Ādi 9.42",
+      "citation_text_or_pointer": "krsna ye bhaje sei bada catur",
+      "quoted_text_as_appears": "krsna ye bhaje sei bada catur",
+      "quoted_text_iast": "kṛṣṇa ye bhaje sei baḍa catura",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "one who worships Kṛṣṇa is intelligent (very clever)",
+      "citation_marker_text": "the author of Caitanya Caritamrta says",
+      "appears_in_paragraph_id": "761010_SB_UNKNOWN_ALIGARH_S08_T001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_Krishna",
+        "Concept_PureDevotee"
+      ],
+      "normalized_reference_candidate": "CC_ADI_9_42",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇadāsa Kavirāja Gosvāmī",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Bengali",
+      "quoted_text_language_code": "bn",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "krsna ye bhaje",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Caitanya-caritāmṛta",
+      "canonical_passage_candidate_id": "CC_ADI_9_42",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "CC_ADI_9_42"
+      ],
+      "normalization_confidence_score_percent": 65,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S08 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Paraphrase attributed to CC author; exact passage (likely CC Ādi 9.42) needs verification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_CIT_002",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 1.2.6",
+      "citation_text_or_pointer": "Ahaituky apratihatā",
+      "quoted_text_as_appears": "Ahaituky apratihatā",
+      "quoted_text_iast": "ahaituky apratihatā",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "[devotional service that is] causeless and uninterrupted",
+      "citation_marker_text": "(SB 1.2.6)",
+      "appears_in_paragraph_id": "761010_SB_UNKNOWN_ALIGARH_S08_T008",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_T008"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_004",
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_AhaitukiBhakti",
+        "Concept_DevotionalService"
+      ],
+      "normalized_reference_candidate": "SB_1_2_6",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (translation/purport by Śrīla Prabhupāda)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "ahaituky apratihatā",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_1_2_6",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_1_2_6"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S08 turn 8",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit SB 1.2.6 partial quote; this is the lecture's base verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_CIT_003",
+      "applies_to_verse_ids": [
+        "BG_7_9"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 7.9",
+      "citation_text_or_pointer": "catur-vidhā bhajante māṁ janāḥ su-kṛtino 'rjuna, ārto jijñāsur arthārthī jñānī ca bharatarṣabha",
+      "quoted_text_as_appears": "catur-vidhā bhajante māṁ janāḥ su-kṛtino 'rjuna ārto jijñāsur arthārthī jñānī ca bharatarṣabha",
+      "quoted_text_iast": "catur-vidhā bhajante māṁ janāḥ su-kṛtino 'rjuna ārto jijñāsur arthārthī jñānī ca bharatarṣabha",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Four kinds of pious men render devotional service to Me — the distressed, the desirer of wealth, the inquisitive, and he who is searching for knowledge.",
+      "citation_marker_text": "(BG 7.9)",
+      "appears_in_paragraph_id": "761010_SB_UNKNOWN_ALIGARH_S08_T012",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_T012",
+        "761010_SB_UNKNOWN_ALIGARH_S08_T013"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_Sukrti"
+      ],
+      "normalized_reference_candidate": "BG_7_9",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇa (Bhagavad-gītā; translation/purport by Śrīla Prabhupāda)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "anuṣṭubh",
+      "quoted_source_opening_words": "catur-vidhā bhajante māṁ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_7_9",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_7_9"
+      ],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S08 turn 12 (recited by audience)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Full BG 7.9 verse recited by an audience member; quoted source is P0A; quoting node is non-authoritative, though Prabhupāda interprets it in his answer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_CIT_004",
+      "applies_to_verse_ids": [
+        "SB_2_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 2.3.10",
+      "citation_text_or_pointer": "akāmaḥ sarva-kāmo vā mokṣa-kāma udāra-dhīḥ tīvreṇa bhakti-yogena yajeta puruṣaṁ param",
+      "quoted_text_as_appears": "akāmaḥ sarva-kāmo vā mokṣa-kāma udāra-dhīḥ tīvreṇa bhakti-yogena yajeta puruṣaṁ param",
+      "quoted_text_iast": "akāmaḥ sarva-kāmo vā mokṣa-kāma udāra-dhīḥ tīvreṇa bhakti-yogena yajeta puruṣaṁ param",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "A person who has broader intelligence, whether full of material desires, free from desires, or desiring liberation, must by all means worship the Supreme with intense devotional service.",
+      "citation_marker_text": "(SB 2.3.10)",
+      "appears_in_paragraph_id": "761010_SB_UNKNOWN_ALIGARH_S08_T013",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_T013"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_DevotionalService"
+      ],
+      "normalized_reference_candidate": "SB_2_3_10",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (translation/purport by Śrīla Prabhupāda)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "anuṣṭubh",
+      "quoted_source_opening_words": "akāmaḥ sarva-kāmo vā",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_2_3_10",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_2_3_10"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S08 turn 13",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Full SB 2.3.10 verse recited by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_CIT_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Śrī Caitanya-caritāmṛta",
+      "source_reference": "CC Madhya 19.149",
+      "citation_text_or_pointer": "bhukti-mukti-siddhi-kāmī—sakali 'aśānta",
+      "quoted_text_as_appears": "bhukti-mukti-siddhi-kāmī—sakali 'aśānta",
+      "quoted_text_iast": "bhukti-mukti-siddhi-kāmī—sakali 'aśānta",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Those who desire material enjoyment, liberation, or mystic perfection are all disturbed / not peaceful.",
+      "citation_marker_text": "(CC Madhya 19.149)",
+      "appears_in_paragraph_id": "761010_SB_UNKNOWN_ALIGARH_S08_T013",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_T013"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_014"
+      ],
+      "related_concept_ids": [
+        "Concept_BhuktiMuktiSiddhi"
+      ],
+      "normalized_reference_candidate": "CC_MADHYA_19_149",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇadāsa Kavirāja Gosvāmī",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Bengali",
+      "quoted_text_language_code": "bn",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "payāra",
+      "quoted_source_opening_words": "bhukti-mukti-siddhi-kāmī",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Caitanya-caritāmṛta",
+      "canonical_passage_candidate_id": "CC_MADHYA_19_149",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "CC_MADHYA_19_149"
+      ],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S08 turn 13",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Partial CC Madhya 19.149 quote recited by Prabhupāda with reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "761010_SB_UNKNOWN_ALIGARH_S08_ANALOGY_001",
+      "applies_to_verse_ids": [
+        "BG_7_9"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "lecture_analogy",
+      "title_or_label": "Fire and heat",
+      "source_domain": "physical experience (coming near fire inevitably gives heat)",
+      "target_domain": "approaching the Lord inevitably gives spiritual benefit / piety",
+      "analogy_summary": "Just as one who comes near a fire will certainly feel its heat, one who comes to the shelter of the Lord — even with material motives — inevitably derives benefit (becomes pious).",
+      "illustrates_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_Sukrti",
+        "Concept_DevotionalService"
+      ],
+      "source_text_reference": "S08 turn 13",
+      "limitations": "The analogy addresses unavoidable benefit of contact with the Lord; it does not equate a motivated worshiper (su-kṛtina) with a pure devotee, and should not be stretched to suggest motivated worship is itself bhakti.",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy explicitly stated by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "761010_SB_UNKNOWN_ALIGARH_S08_REFUTEDVIEW_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Liberation as becoming one with God (merging) is the real goal",
+      "view_summary": "The jñānī's aim of liberation — to 'become one with the Lord' (expressed as brahma satya jagat mithya) — treated as the ultimate goal.",
+      "who_or_what_holds_view": "jñānīs / Māyāvādī philosophers (as characterized by Prabhupāda)",
+      "refuted_by_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_014",
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_011"
+      ],
+      "corrected_view_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_013"
+      ],
+      "source_text_reference": "S08 turn 13",
+      "refutation_reason": "Desire for liberation/merging is itself a (restless) desire; those desiring mukti are 'sakali aśānta' (not peaceful), so merging is not the peaceful, complete goal — only the desireless devotee (akāma) is situated properly.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Soteriology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly presented as a non-peaceful, non-final goal; Māyāvāda-sensitive.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "761010_SB_UNKNOWN_ALIGARH_S08_REFUTEDVIEW_002",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Worshiping the Lord for material gain is genuine devotional service",
+      "view_summary": "The idea (raised by audience, e.g. 'offer prasada for five annas and the job gets done') that petitioning the Lord to fulfill material desires counts as devotional service.",
+      "who_or_what_holds_view": "audience / general motivated worshipers",
+      "refuted_by_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_004",
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_005"
+      ],
+      "corrected_view_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_005",
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_013"
+      ],
+      "source_text_reference": "S08 turns 7–11",
+      "refutation_reason": "Devotional service is ahaituki (SB 1.2.6); worship transacted for material return is 'business,' not bhakti.",
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly corrected by Prabhupāda ('That is business, that is not bhakti').",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "761010_SB_UNKNOWN_ALIGARH_S08_PC_001",
+      "applies_to_verse_ids": [
+        "SB_2_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "Motivated approach to the Lord progressing to devotional attainment",
+      "process_type": "spiritual_progression",
+      "source_text_reference": "S08 turn 13 (SB 2.3.10 + fire analogy)",
+      "central_claim_id": "761010_SB_UNKNOWN_ALIGARH_S08_CL_008",
+      "related_concept_ids": [
+        "Concept_DevotionalService",
+        "Concept_Sukrti"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "761010_SB_UNKNOWN_ALIGARH_S08_PC_001_STEP_001",
+          "step_label": "approach with desires",
+          "step_description": "A person with material desires approaches / comes to the shelter of the Lord.",
+          "source_text_reference": "S08 turn 13",
+          "related_concept_ids": [
+            "Concept_Sukrti"
+          ],
+          "leads_to_step_id": "761010_SB_UNKNOWN_ALIGARH_S08_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "761010_SB_UNKNOWN_ALIGARH_S08_PC_001_STEP_002",
+          "step_label": "perform devotional service",
+          "step_description": "Per SB 2.3.10, even with desires one performs devotional service to the Supreme with intense bhakti-yoga.",
+          "source_text_reference": "S08 turn 13 (SB 2.3.10)",
+          "related_concept_ids": [
+            "Concept_DevotionalService"
+          ],
+          "leads_to_step_id": "761010_SB_UNKNOWN_ALIGARH_S08_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "761010_SB_UNKNOWN_ALIGARH_S08_PC_001_STEP_003",
+          "step_label": "desires fulfilled and devotional service gained",
+          "step_description": "Thereby the desires are fulfilled and, more importantly, devotional service itself is gained.",
+          "source_text_reference": "S08 turn 13",
+          "related_concept_ids": [
+            "Concept_DevotionalService",
+            "Concept_PureDevotee"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence stated by Prabhupāda from SB 2.3.10.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "761010_SB_UNKNOWN_ALIGARH_S08_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "avoidance_instruction",
+      "instruction": "Do not get entangled in cheating (kaitava) religion, since it yields no real gain.",
+      "basis_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_002",
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_KaitavaDharma"
+      ],
+      "source_text_reference": "S08 turn 4",
+      "application_domains": [
+        "preaching_content",
+        "class_material",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly implied instruction by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "761010_SB_UNKNOWN_ALIGARH_S08_INS_002",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "avoidance_instruction",
+      "instruction": "Do not worship the Lord in order to fulfill material desires, because such motivated worship is business, not devotional service.",
+      "basis_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_004",
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_AhaitukiBhakti",
+        "Concept_DevotionalService"
+      ],
+      "source_text_reference": "S08 turns 8, 11",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "761010_SB_UNKNOWN_ALIGARH_S08_INS_003",
+      "applies_to_verse_ids": [
+        "SB_2_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Whether one is desireless, full of material desires, or desires liberation, one should by all means worship the Supreme with intense devotional service (bhakti-yoga).",
+      "basis_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_DevotionalService"
+      ],
+      "source_text_reference": "S08 turn 13 (SB 2.3.10)",
+      "application_domains": [
+        "preaching_content",
+        "devotee_training",
+        "class_material"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct scriptural instruction (SB 2.3.10) cited by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "761010_SB_UNKNOWN_ALIGARH_S08_STORY_001",
+      "applies_to_verse_ids": [
+        "SB_1_2_6",
+        "BG_7_9"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "dialogue_context",
+      "title_or_short_label": "Q&A on kaitava dharma and fruitive desires",
+      "narrator_or_speaker": "Śrīla Prabhupāda (answering audience)",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "In an interactive exchange, the audience asks for elaboration of kaitava dharma and whether petitioning the Lord for material desires (e.g. 'Hanumanji fulfill my desire', offering prasada 'for five annas' to get a job done) is also kaitava; Prabhupāda clarifies that such motivated worship is business, not bhakti, and that the ārta/arthārthī of BG 7.9 are pious (su-kṛtina) but not devotees.",
+      "characters_or_persons": [
+        "Śrīla Prabhupāda",
+        "audience questioners",
+        "a devotee (facilitator)"
+      ],
+      "places": [
+        "Aligarh"
+      ],
+      "time_context": "end of the SB 1.2.6 lecture, 10 October 1976",
+      "source_text_reference": "S08 turns 2–13",
+      "teaching_purpose": "establishes_dialogue_context",
+      "related_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_002",
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_004",
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_KaitavaDharma",
+        "Concept_DevotionalService",
+        "Concept_Sukrti"
+      ],
+      "related_verse_ids": [
+        "SB_1_2_6",
+        "BG_7_9",
+        "SB_2_3_10"
+      ],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_IC_002",
+        "761010_SB_UNKNOWN_ALIGARH_S08_IC_003",
+        "761010_SB_UNKNOWN_ALIGARH_S08_IC_004"
+      ],
+      "related_analogy_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_ANALOGY_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Media and Communication"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Dialogue context clearly present in the target segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": true,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "This is the dialogue frame of the teaching; doctrinal conclusions should be taken from the linked source-backed claims, not from the audience utterances within it.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Bhakti Science",
+    "Comparative Philosophy",
+    "Soteriology",
+    "Ethics and Character",
+    "Philology and Sanskrit Semantics",
+    "Hermeneutics and Interpretation",
+    "Psychology",
+    "Sādhana and Practice",
+    "Scriptural Citation Layer",
+    "Epistemology"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "761010_SB_UNKNOWN_ALIGARH_S08_SF_001",
+      "topic": "Māyāvāda / liberation as becoming one with God",
+      "where": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_011",
+        "761010_SB_UNKNOWN_ALIGARH_S08_REFUTEDVIEW_001",
+        "761010_SB_UNKNOWN_ALIGARH_S08_IC_006"
+      ],
+      "issue": "The jñānī's goal of merging/oneness (brahma satya jagat mithya) is a sensitive Māyāvāda topic; must be presented as a refuted/incomplete goal, not accepted doctrine.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "761010_SB_UNKNOWN_ALIGARH_S08_SF_002",
+      "topic": "Kṛṣṇa-tattva",
+      "where": [
+        "Concept_Krishna",
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_001"
+      ],
+      "issue": "Kṛṣṇa-tattva is a sensitive topic requiring senior review per the universal doctrinal rule.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_id": "761010_SB_UNKNOWN_ALIGARH_S08_GAP_001",
+      "gap_type": "speaker_turn_parse_discrepancy",
+      "description": "Input metadata listed a single speaker_turn (T001) with speaker label 'It is said in the scriptures' / role 'audience' carrying the SB 2.3.10 block; on reading the delimited target, that block is clearly part of Śrīla Prabhupāda's final answer turn. Extraction re-segmented the turns accordingly and attributed the SB 2.3.10 teaching to Prabhupāda (P0B).",
+      "impact": "low",
+      "action_taken": "Re-derived speaker turns from the delimited target text; recorded discrepancy."
+    },
+    {
+      "gap_id": "761010_SB_UNKNOWN_ALIGARH_S08_GAP_002",
+      "gap_type": "timestamp_missing",
+      "description": "No timestamps provided (timestamp_status PENDING_ALIGNMENT); char offsets also not supplied in input. Stable segment-prefixed IDs used so later alignment needs no re-extraction.",
+      "impact": "low",
+      "action_taken": "Used segment/turn IDs; confidence not penalized for missing timestamps."
+    },
+    {
+      "gap_id": "761010_SB_UNKNOWN_ALIGARH_S08_GAP_003",
+      "gap_type": "citation_exact_reference_uncertain",
+      "description": "CC 'krsna ye bhaje sei bada catur' is cited only as 'the author of Caitanya Caritamrta says' without a verse number; candidate CC Ādi 9.42 flagged for verification.",
+      "impact": "low",
+      "action_taken": "Set normalized_reference_candidate with NEEDS_SOURCE_VERIFICATION."
+    }
+  ],
+  "validation_warnings": [
+    {
+      "warning_type": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Māyāvāda (oneness/merging) and Kṛṣṇa-tattva present; relevant chunks, claims, concepts, and relationships carry senior_review_required: true.",
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "warning_type": "AUDIENCE_RECITED_SCRIPTURE",
+      "detail": "BG 7.9 (CIT_003) was recited by an audience member, not Prabhupāda; quoting_context_authority_code set to null while quoted_source remains P0A. Prabhupāda interprets it in his answer.",
+      "review_priority": "P2_MEDIUM"
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 6,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 5,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "PASS",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Sensitive Māyāvāda/Kṛṣṇa-tattva content flagged for senior review; BG 7.9 recited by audience (quoting context non-authoritative)."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "761010_SB_UNKNOWN_ALIGARH_S08_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "761010_SB_UNKNOWN_ALIGARH_S08_T003",
+      "question_text_or_pointer": "Please explain kaitava dharma more elaborately.",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S08 turn 3",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "761010_SB_UNKNOWN_ALIGARH_S08_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "761010_SB_UNKNOWN_ALIGARH_S08_T005",
+      "question_text_or_pointer": "Are fruitive desires included in that?",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S08 turn 5",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Audience follow-up question; answered after clarifying follow-up (T007).",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "761010_SB_UNKNOWN_ALIGARH_S08_Q_003",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "761010_SB_UNKNOWN_ALIGARH_S08_T007",
+      "question_text_or_pointer": "Petitioning the Lord (e.g. 'Hanumanji fulfill this desire') with a promise to worship — is this also kaitava?",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S08 turn 7",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience practical question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "761010_SB_UNKNOWN_ALIGARH_S08_Q_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "761010_SB_UNKNOWN_ALIGARH_S08_T010",
+      "question_text_or_pointer": "If I offer prasada for five annas, then our job will get done (is that valid)?",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_ANS_003"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S08 turn 10",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Audience remark posed as a case; answered directly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "761010_SB_UNKNOWN_ALIGARH_S08_Q_005",
+      "applies_to_verse_ids": [
+        "BG_7_9"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "761010_SB_UNKNOWN_ALIGARH_S08_T012",
+      "question_text_or_pointer": "BG 7.9 includes ārta (distressed) and arthārthī (desirer of wealth / businessman) — are they not also devotees?",
+      "question_type": "objection",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_ANS_004"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S08 turn 12",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Audience objection citing BG 7.9.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "761010_SB_UNKNOWN_ALIGARH_S08_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "answered_by_turn_id": "761010_SB_UNKNOWN_ALIGARH_S08_T004",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_Q_001"
+      ],
+      "basis_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_002",
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_003"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S08 turn 4",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer defining kaitava.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "761010_SB_UNKNOWN_ALIGARH_S08_ANS_002",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "answered_by_turn_id": "761010_SB_UNKNOWN_ALIGARH_S08_T008",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_Q_002",
+        "761010_SB_UNKNOWN_ALIGARH_S08_Q_003"
+      ],
+      "basis_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_004",
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_005"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S08 turn 8",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer citing SB 1.2.6 ahaituky.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "761010_SB_UNKNOWN_ALIGARH_S08_ANS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "answered_by_turn_id": "761010_SB_UNKNOWN_ALIGARH_S08_T011",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_Q_004"
+      ],
+      "basis_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_004"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S08 turn 11",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer: 'That is business, that is not bhakti.'",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "761010_SB_UNKNOWN_ALIGARH_S08_ANS_004",
+      "applies_to_verse_ids": [
+        "BG_7_9",
+        "SB_2_3_10"
+      ],
+      "applies_to_segment_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08"
+      ],
+      "answered_by_turn_id": "761010_SB_UNKNOWN_ALIGARH_S08_T013",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_Q_005"
+      ],
+      "basis_claim_ids": [
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_006",
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_007",
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_008",
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_009",
+        "761010_SB_UNKNOWN_ALIGARH_S08_CL_014"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S08 turn 13",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Comprehensive answer to the BG 7.9 objection, citing SB 2.3.10 and CC Madhya 19.149.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "761010_SB_UNKNOWN_ALIGARH_S08_XSEG_001",
+      "link_type": "refers_back_to",
+      "from_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_Q_001",
+      "to_segment_id": "761010_SB_UNKNOWN_ALIGARH_S04",
+      "to_reference_hint": "kaitava-dharma introduced via SB 1.1.2 (dharmaḥ projjhita-kaitavo 'tra) in S04 (and S16 Hindi)",
+      "evidence_span_or_pointer": "Audience: 'Please explain kaitava dharma more elaborately.' refers back to the kaitava theme established earlier in the lecture.",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Question explicitly asks to elaborate a term introduced in earlier segments.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "761010_SB_UNKNOWN_ALIGARH_S08_XSEG_002",
+      "link_type": "refers_back_to",
+      "from_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_CIT_002",
+      "to_segment_id": "761010_SB_UNKNOWN_ALIGARH_S01",
+      "to_reference_hint": "SB 1.2.6 (sa vai puṁsāṁ paro dharmo ... ahaituky apratihatā) is the lecture's base verse, recited in S01",
+      "evidence_span_or_pointer": "'Ahaituky apratihatā (SB 1.2.6)' continues the base verse first recited at the opening of the lecture.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Same base verse referenced across segments.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "761010_SB_UNKNOWN_ALIGARH_S08_XSEG_003",
+      "link_type": "topic_continued_in",
+      "from_node_id": "761010_SB_UNKNOWN_ALIGARH_S08_CL_014",
+      "to_segment_id": "761010_SB_UNKNOWN_ALIGARH_S09",
+      "to_reference_hint": "S09 continues the bhukti-mukti-siddhi / catur-vidhā bhajante theme with the Dhruva Mahārāja example (approaching the Lord with a motive and then wanting nothing)",
+      "evidence_span_or_pointer": "The classification of restless bhukti-mukti-siddhi seekers is continued in S09 via the Dhruva Mahārāja example.",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Next segment explicitly continues the same theme.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No novelty beyond current schema/domains: the segment's content (kaitava, ahaituki bhakti, four classes of worshipers, bhukti-mukti-siddhi) maps cleanly onto existing domains, node types, relationship types, and chunk/claim types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_761010_SB_UNKNOWN_ALIGARH_S08",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Node IDs use the 761010_SB_UNKNOWN_ALIGARH_S08_ prefix; concept nodes use canonical registry IDs (Concept_*) per global registry convention."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "To become one with the Lord (jñānī's goal of merging / brahma satya jagat mithya)",
+      "Worshiping the Lord with material desires treated as devotional service"
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Present merging/oneness strictly as the (refuted, restless) jñānī goal, not as accepted Vaiṣṇava Siddhanta; present motivated worship as 'business' corrected by ahaituki bhakti (SB 1.2.6).",
+    "notes": "Māyāvāda and Kṛṣṇa-tattva content flagged; handled via refuted_views and senior_review_required flags."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Senior review required for Māyāvāda (merging/oneness) and Kṛṣṇa-tattva content.",
+      "Verify exact CC references (krsna ye bhaje — likely CC Ādi 9.42; bhukti-mukti-siddhi-kāmī — CC Madhya 19.149)."
+    ],
+    "minor_improvements": [
+      "Align timestamps when available; add char offsets.",
+      "Confirm quoting-context authority handling for audience-recited BG 7.9."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}
