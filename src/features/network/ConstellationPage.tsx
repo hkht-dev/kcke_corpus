@@ -1,15 +1,20 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight, ChevronRight, Orbit, Search, Shuffle, Waypoints, X } from "lucide-react";
-import { Empty, ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
+import { ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
 import { VerseRef } from "@/components/RichText";
-import { useBooks, useCiteCounts, useLectureMap, useLectures, useLetterMap, useLetters, usePerson, usePlaces, useVerseChapter, useXref } from "@/lib/data";
+import { useBooks, useCiteCounts, useLectureMap, useLectures, useLetterMap, useLetters, usePeople, usePerson, usePlaces, useVerseChapter, useXref } from "@/lib/data";
 import { BOOK_TITLES, catLabel, divisionKey, fmtDate, fold, to, verseBook, verseLabel } from "@/lib/refs";
-import { inLens, useTimeLens } from "@/lib/store";
 import { cn } from "@/lib/cn";
+import { useLensFilter } from "@/features/shell/TimeLens";
+import { usePageTitle } from "@/features/shell/title";
+import { recordingsBySpeaker, talkDateLabel } from "@/features/lectures/lib";
+import { inLensLoose, letterDate, niceDate, plural, talkLooseDate } from "@/features/letters/lib";
+import { CHIP_ON, FacetRow } from "@/features/letters/parts";
+import { useRecipients } from "@/features/letters/recipients";
 import { ForceGraph, type FGHandle, type FGLink, type FGNode, type FGNote } from "./ForceGraph";
 import {
-  KIND_STYLE, clip, isKind, prettySlug, toConstellation, toPeopleNetwork, useDaysWhen, useLecturesWhen, useLettersWhen, usePeopleNet, usePersonPlace, useRelated,
+  KIND_STYLE, clip, isKind, prettySlug, toConstellation, toPeopleNetwork, useDaysWhen, useLecturesWhen, useLettersWhen, usePersonPlace, useRecordingNet, useRelated,
   type Kind, type NodeKind,
 } from "./lib";
 
@@ -17,12 +22,14 @@ import {
 interface Item { kind: NodeKind; id: string; label: string; sub?: string; w: number; date?: string | null; href?: string }
 interface Group { key: string; title: string; hint?: string; items: Item[] }
 interface EgoData { loading: boolean; error: unknown; missing: boolean; title: string; sub: string; snippet?: string; facts: [string, string][]; href: string; groups: Group[] }
+interface Centre { kind: Kind; id: string }
 
 const nid = (kind: NodeKind, id: string) => `${kind}:${id}`;
 const SHORT: Intl.DateTimeFormatOptions = { year: "numeric", month: "short", day: "numeric" };
 const join = (...p: (string | null | undefined | false)[]) => p.filter(Boolean).join(" · ");
 const DEFAULT_CAP = 24, STEP = 48, MAX_NODES = 250;
 const NO_CAPS: Record<string, number> = {};
+const LEDE = "Everything one verse, talk, letter, person or place touches in the corpus. Select a neighbour and it becomes the new centre.";
 
 function Glyph({ kind, className }: { kind: NodeKind; className?: string }) {
   const s = KIND_STYLE[kind], c = `var(${s.color})`;
@@ -38,21 +45,35 @@ function Glyph({ kind, className }: { kind: NodeKind; className?: string }) {
   );
 }
 
+/** A person's name as the people list writes it (with its diacritics); the bare slug only while that list is on its way. */
+function usePersonName() {
+  const people = usePeople();
+  const fallback = usePersonPlace().data?.names;
+  const map = useMemo(() => new Map((people.data ?? []).map((p) => [p.slug, p.name])), [people.data]);
+  const nameOf = useCallback((slug: string) => map.get(slug) ?? fallback?.[slug] ?? prettySlug(slug), [map, fallback]);
+  return { nameOf, loading: people.isLoading };
+}
+
 /** Display names for any entity, from whichever indexes are already loaded (falls back to the id). */
 function useLabels() {
-  const lectures = useLectureMap().data, letters = useLetterMap().data, places = usePlaces().data, names = usePersonPlace().data?.names;
+  const lectures = useLectureMap().data, letters = useLetterMap().data, places = usePlaces().data;
+  const { nameOf } = usePersonName();
   return useCallback((kind: Kind, id: string): string => {
     switch (kind) {
       case "verse": return verseLabel(id);
       case "talk": return lectures?.get(id)?.t ?? id;
       case "letter": { const l = letters?.get(id); return l ? `Letter to ${l.to}` : id; }
-      case "person": return names?.[id] ?? prettySlug(id);
+      case "person": return nameOf(id);
       case "place": return places?.find((p) => p.slug === id)?.name ?? prettySlug(id);
     }
-  }, [lectures, letters, places, names]);
+  }, [lectures, letters, places, nameOf]);
 }
 
-/** Everything directly connected to one entity, grouped by relation — all from the existing indexes. */
+/**
+ * Everything directly connected to one entity, grouped by relation — all from the existing indexes.
+ * Dates are shown with exactly as much as the source knows ("February 1972", "1966"). A recording that the archive
+ * keeps in two transcript files stands here once, under its first file.
+ */
 function useEgo(kind: Kind, id: string): EgoData {
   const lecRaw = useLectures(), letRaw = useLetters();
   const lectures = useLectureMap().data, letters = useLetterMap().data;
@@ -65,23 +86,31 @@ function useEgo(kind: Kind, id: string): EgoData {
   const places = usePlaces();
   const days = useDaysWhen(dated);
   const pp = usePersonPlace();
+  const { nameOf, loading: namesLoading } = usePersonName();
+  // everyone a letter is addressed to (letters.json files it under the first-named recipient only)
+  const rcp = useRecipients(kind === "letter" ? letters?.get(id) : undefined);
+  const rcpKey = kind !== "letter" ? "" : rcp.settled ? rcp.list.map((r) => `${r.slug}\t${r.name}`).join("\n") : null;
 
   return useMemo<EgoData>(() => {
     const base: EgoData = { loading: true, error: null, missing: false, title: "", sub: "", facts: [], href: "/", groups: [] };
     const fatal = lecRaw.error ?? letRaw.error;
     if (fatal) return { ...base, loading: false, error: fatal };
-    if (!lectures || !letters) return base;
-    const names = pp.data?.names ?? {};
+    if (!lectures || !letters || namesLoading) return base;
     const placeMap = new Map((places.data ?? []).map((p) => [p.slug, p]));
-    const talkItem = (lid: string, w = 1, note?: string): Item => { const l = lectures.get(lid); return { kind: "talk", id: lid, label: l?.t ?? lid, sub: join(l && fmtDate(l.d, SHORT), l?.loc, note), w, date: l?.d ?? null }; };
-    const letterItem = (tid: string, w = 1): Item => { const l = letters.get(tid); return { kind: "letter", id: tid, label: l ? `Letter to ${l.to}` : tid, sub: join(l && fmtDate(l.d, SHORT), l?.loc), w, date: l?.d ?? null }; };
+    /** the file a recording is shown under: the first file when this one is its second transcript */
+    const recOf = (lid: string) => { const d = lectures.get(lid)?.dupOf; return d && lectures.has(d) ? d : lid; };
+    const talkItem = (lid: string, w = 1, note?: string): Item => { const l = lectures.get(lid); return { kind: "talk", id: lid, label: l?.t ?? lid, sub: join(l && talkDateLabel(l, "short"), l?.loc, note), w, date: l ? talkLooseDate(l) : null }; };
+    const letterItem = (tid: string, w = 1): Item => { const l = letters.get(tid); const d = l ? letterDate(l) : null; return { kind: "letter", id: tid, label: l ? `Letter to ${l.to}` : tid, sub: join(l && niceDate(d, true), l?.loc), w, date: d }; };
     const verseItem = (vid: string, w = 1, note?: string): Item => ({ kind: "verse", id: vid, label: verseLabel(vid), sub: note, w });
-    const personItem = (slug: string, w = 1, note?: string, name?: string): Item => ({ kind: "person", id: slug, label: name ?? names[slug] ?? prettySlug(slug), sub: note, w });
+    const personItem = (slug: string, w = 1, note?: string, name?: string): Item => ({ kind: "person", id: slug, label: name ?? nameOf(slug), sub: note, w });
     const placeItem = (slug: string, w = 1, note?: string): Item => ({ kind: "place", id: slug, label: placeMap.get(slug)?.name ?? prettySlug(slug), sub: note ?? placeMap.get(slug)?.country, w });
     const sameDay = (d: string | null, selfKind: "L" | "T"): Group | null => {
       const day = d ? days.data?.[d] : undefined;
       if (!d || !day) return null;
-      const items = [...(day.L ?? []).filter((x) => selfKind !== "L" || x !== id).map((x) => talkItem(x)), ...(day.T ?? []).filter((x) => selfKind !== "T" || x !== id).map((x) => letterItem(x))];
+      const items = [
+        ...(day.L ?? []).filter((x) => (selfKind !== "L" || x !== id) && !lectures.get(x)?.dupOf).map((x) => talkItem(x)),
+        ...(day.T ?? []).filter((x) => selfKind !== "T" || x !== id).map((x) => letterItem(x)),
+      ];
       return { key: "day", title: `Same day, ${fmtDate(d, SHORT)}`, items };
     };
 
@@ -94,9 +123,13 @@ function useEgo(kind: Kind, id: string): EgoData {
         if (k === "L") segs.set(src, (segs.get(src) ?? 0) + 1);
         else if (k === "T") lettersCiting.push(src); else if (k === "B") chapters.push(src); else purports.push(src);
       }
+      // per recording: the passages of whichever of its files has the most
+      const recs = new Map<string, number>();
+      for (const [lid, n] of segs) { const r = recOf(lid); recs.set(r, Math.max(recs.get(r) ?? 0, n)); }
       const chapterInfo = new Map<string, { code: string; book: string; title: string }>();
       for (const b of books.data ?? []) for (const c of b.chapters) chapterInfo.set(c.id, { code: b.code, book: b.title, title: c.title || (c.n ? `Chapter ${c.n}` : c.id) });
-      const talks = [...segs.entries()].sort((x, y) => y[1] - x[1] || (lectures.get(x[0])?.d ?? "").localeCompare(lectures.get(y[0])?.d ?? ""));
+      const dateKey = (lid: string) => { const l = lectures.get(lid); return (l && talkLooseDate(l)) ?? "9999"; };
+      const talks = [...recs.entries()].sort((x, y) => y[1] - x[1] || dateKey(x[0]).localeCompare(dateKey(y[0])));
       const groups: Group[] = [
         { key: "talks", title: "Talks that cite it", hint: "most passages first", items: talks.map(([lid, n]) => talkItem(lid, n, n > 1 ? `${n} passages` : undefined)) },
         { key: "related", title: "Often quoted together", hint: "strongest first", items: (related.data ?? []).map(([v, score, n]) => verseItem(v, score, `together in ${n} places`)) },
@@ -106,7 +139,7 @@ function useEgo(kind: Kind, id: string): EgoData {
       ];
       const missing = !stub && !entries.length && !chapter.isLoading;
       return { loading: false, error: null, missing, title: verseLabel(id), sub: join(BOOK_TITLES[verseBook(id)], chapter.data?.title), snippet: stub?.tr,
-        facts: [["Citations", nf(entries.length)], ["Talks", nf(segs.size)], ["Letters", nf(new Set(lettersCiting).size)], ["Quoted with", nf(related.data?.length ?? 0)]], href: to.verse(id), groups };
+        facts: [["Citations", nf(entries.length)], ["Talks", nf(recs.size)], ["Letters", nf(new Set(lettersCiting).size)], ["Quoted with", nf(related.data?.length ?? 0)]], href: to.verse(id), groups };
     }
 
     if (kind === "talk") {
@@ -114,67 +147,77 @@ function useEgo(kind: Kind, id: string): EgoData {
       if (!l) return { ...base, loading: false, missing: true };
       if (days.isLoading) return base;
       const day = sameDay(l.d, "L");
+      const twins = l.dupOf ? [l.dupOf].filter((t) => lectures.has(t)) : [...lectures.values()].filter((x) => x.dupOf === id).map((x) => x.id);
       const groups: Group[] = [
-        { key: "verses", title: "Verses discussed", items: l.refs.map((v) => verseItem(v)) },
+        { key: "verses", title: "Verses cited", items: l.refs.map((v) => verseItem(v)) },
         { key: "speakers", title: "Also speaking", items: l.sp.map((s) => personItem(s)) },
         ...(l.place ? [{ key: "place", title: "Place", items: [placeItem(l.place)] }] : []),
+        ...(twins.length ? [{ key: "twin", title: "Same recording, other file", items: twins.map((t) => talkItem(t)) }] : []),
         ...(day ? [day] : []),
       ];
-      return { loading: false, error: null, missing: false, title: l.t, sub: join(fmtDate(l.d), l.loc, catLabel(l.cat)),
-        facts: [["Words", nf(l.wc)], ["Segments", nf(l.ns)], ["Verses", nf(l.refs.length)], ["Speakers", nf(l.sp.length)]], href: to.lecture(id), groups };
+      return { loading: false, error: null, missing: false, title: l.t, sub: join(talkDateLabel(l), l.loc, catLabel(l.cat)),
+        facts: [["Words", nf(l.wc)], ["Segments", nf(l.ns)], ["Verses cited", nf(l.refs.length)], ["Other speakers", nf(l.sp.length)]], href: to.lecture(id), groups };
     }
 
     if (kind === "letter") {
       const l = letters.get(id);
       if (!l) return { ...base, loading: false, missing: true };
-      if (days.isLoading) return base;
+      if (days.isLoading || rcpKey === null) return base;
       const day = sameDay(l.d, "T");
+      const named = rcpKey ? rcpKey.split("\n").map((row) => row.split("\t")) : [];
       const groups: Group[] = [
-        { key: "to", title: "Written to", items: [personItem(l.toSlug, 1, undefined, l.to)] },
+        { key: "to", title: "Written to", items: named.length ? named.map(([slug, name]) => personItem(slug, 1, undefined, name)) : [personItem(l.toSlug, 1, undefined, l.to)] },
         ...(l.place ? [{ key: "place", title: "Written from", items: [placeItem(l.place)] }] : []),
         { key: "verses", title: "Verses cited", items: l.refs.map((v) => verseItem(v)) },
         ...(day ? [day] : []),
       ];
-      return { loading: false, error: null, missing: false, title: `Letter to ${l.to}`, sub: join(fmtDate(l.d), l.loc), snippet: l.sn,
-        facts: [["Words", nf(l.wc)], ["Verses", nf(l.refs.length)]], href: to.letter(id), groups };
+      return { loading: false, error: null, missing: false, title: `Letter to ${l.to}`, sub: join(niceDate(letterDate(l)), l.loc), snippet: l.sn || undefined,
+        facts: [["Words", nf(l.wc)], ["Verses cited", nf(l.refs.length)]], href: to.letter(id), groups };
     }
 
     if (kind === "person") {
       if (person.isLoading) return base;
       const p = person.data;
       if (!p) return { ...base, loading: false, missing: true };
-      const co = new Map<string, number>(); const at = new Map<string, [number, number]>();
+      // the person's recordings: the two files of one recording count once, with the speakers of either
+      const recs = new Map<string, { sp: Set<string>; place: string | null }>();
       for (const lid of p.lectureIds) {
         const l = lectures.get(lid); if (!l) continue;
-        for (const s of l.sp) if (s !== id) co.set(s, (co.get(s) ?? 0) + 1);
-        if (l.place) { const v = at.get(l.place) ?? [0, 0]; v[1]++; at.set(l.place, v); }
+        const key = recOf(lid);
+        let r = recs.get(key); if (!r) recs.set(key, (r = { sp: new Set(), place: lectures.get(key)?.place ?? l.place }));
+        for (const s of l.sp) if (s !== id) r.sp.add(s);
+      }
+      const co = new Map<string, number>(); const at = new Map<string, [number, number]>();
+      for (const r of recs.values()) {
+        for (const s of r.sp) co.set(s, (co.get(s) ?? 0) + 1);
+        if (r.place) { const v = at.get(r.place) ?? [0, 0]; v[1]++; at.set(r.place, v); }
       }
       for (const tid of p.letterIds) { const l = letters.get(tid); if (l?.place) { const v = at.get(l.place) ?? [0, 0]; v[0]++; at.set(l.place, v); } }
       const groups: Group[] = [
-        { key: "letters", title: `Letters to ${p.name}`, hint: "in order of writing", items: p.letterIds.map((t) => { const l = letters.get(t); const it = letterItem(t, l?.wc ?? 1); return l ? { ...it, label: fmtDate(l.d, SHORT), sub: join(`Letter to ${l.to}`, l.loc) } : it; }) },
-        { key: "talks", title: `Talks with ${p.name}`, hint: "in order of date", items: p.lectureIds.map((t) => talkItem(t, lectures.get(t)?.wc ?? 1)) },
-        { key: "co", title: "Most often speaks alongside", items: [...co.entries()].sort((x, y) => y[1] - x[1]).slice(0, 14).map(([s, n]) => personItem(s, n, `${n} talk${n === 1 ? "" : "s"} together`)) },
-        { key: "places", title: "Places", items: [...at.entries()].sort((x, y) => y[1][0] + y[1][1] - x[1][0] - x[1][1]).slice(0, 8).map(([s, [a, b]]) => placeItem(s, a + b, join(a > 0 && `${a} letters sent from here`, b > 0 && `${b} talks`))) },
+        { key: "letters", title: `Letters to ${p.name}`, hint: "in order of writing", items: p.letterIds.map((t) => { const l = letters.get(t); const it = letterItem(t, l?.wc ?? 1); return l ? { ...it, label: niceDate(letterDate(l), true), sub: join(`Letter to ${l.to}`, l.loc) } : it; }) },
+        { key: "talks", title: `Talks with ${p.name}`, hint: "in order of date", items: [...recs.keys()].map((t) => talkItem(t, lectures.get(t)?.wc ?? 1)) },
+        { key: "co", title: "Most often speaks alongside", items: [...co.entries()].sort((x, y) => y[1] - x[1]).slice(0, 14).map(([s, n]) => personItem(s, n, `${plural(n, "talk")} together`)) },
+        { key: "places", title: "Places", items: [...at.entries()].sort((x, y) => y[1][0] + y[1][1] - x[1][0] - x[1][1]).slice(0, 8).map(([s, [a, b]]) => placeItem(s, a + b, join(a > 0 && `${plural(a, "letter")} written from here`, b > 0 && `${plural(b, "talk")} here`))) },
       ];
-      return { loading: false, error: null, missing: false, title: p.name, sub: join(`${nf(p.letters)} letters`, `${nf(p.talks)} talks`),
-        facts: [["Letters", nf(p.letters)], ["Talks", nf(p.talks)], ["First", fmtDate(p.first, { year: "numeric", month: "short" })], ["Last", fmtDate(p.last, { year: "numeric", month: "short" })]], href: to.person(id), groups };
+      return { loading: false, error: null, missing: false, title: p.name, sub: join(plural(p.letterIds.length, "letter"), plural(recs.size, "talk")),
+        facts: [["Letters", nf(p.letterIds.length)], ["Talks", nf(recs.size)], ["First", fmtDate(p.first, { year: "numeric", month: "short" })], ["Last", fmtDate(p.last, { year: "numeric", month: "short" })]], href: to.person(id), groups };
     }
 
     // place
     if (places.isLoading || pp.isLoading) return base;
     const pl = placeMap.get(id);
     if (!pl) return { ...base, loading: false, missing: true };
-    const talks = [...lectures.values()].filter((l) => l.place === id).sort((x, y) => y.wc - x.wc);
-    const written = [...letters.values()].filter((l) => l.place === id).sort((x, y) => (y.d ?? "").localeCompare(x.d ?? ""));
+    const talks = [...lectures.values()].filter((l) => l.place === id && !l.dupOf).sort((x, y) => y.wc - x.wc);
+    const written = [...letters.values()].filter((l) => l.place === id).sort((x, y) => (letterDate(y) ?? "").localeCompare(letterDate(x) ?? ""));
     const groups: Group[] = [
       { key: "talks", title: "Talks given here", hint: "longest first", items: talks.map((l) => talkItem(l.id, l.wc)) },
       { key: "letters", title: "Letters written here", hint: "most recent first", items: written.map((l) => letterItem(l.id, l.wc)) },
-      { key: "people", title: "People most connected", items: (pp.data?.places[id] ?? []).map(([s, a, b]) => personItem(s, a + b, join(a > 0 && `${a} letters from here`, b > 0 && `${b} talks here`))) },
+      { key: "people", title: "People most connected", items: (pp.data?.places[id] ?? []).map(([s, a, b]) => personItem(s, a + b, join(a > 0 && `${plural(a, "letter")} from here`, b > 0 && `${plural(b, "talk")} here`))) },
     ];
     return { loading: false, error: null, missing: false, title: pl.name, sub: join(pl.country, pl.first && pl.last && `${pl.first.slice(0, 4)}–${pl.last.slice(0, 4)}`),
-      facts: [["Talks", nf(pl.lectures)], ["Letters", nf(pl.letters)]], href: to.place(id), groups };
-  }, [kind, id, lecRaw.error, letRaw.error, lectures, letters, xref.data, xref.isLoading, related.data, related.isLoading, chapter.data, chapter.isLoading, books.data, books.isLoading,
-    person.data, person.isLoading, places.data, places.isLoading, days.data, days.isLoading, pp.data, pp.isLoading]);
+      facts: [["Talks", nf(talks.length)], ["Letters", nf(written.length)]], href: to.place(id), groups };
+  }, [kind, id, lecRaw.error, letRaw.error, lectures, letters, namesLoading, nameOf, xref.data, xref.isLoading, related.data, related.isLoading, chapter.data, chapter.isLoading, books.data, books.isLoading,
+    person.data, person.isLoading, places.data, places.isLoading, days.data, days.isLoading, pp.data, pp.isLoading, rcpKey]);
 }
 
 /** Each group gets a wedge of the circle (wider for bigger groups); its nodes fill rings outwards, most important nearest the centre. */
@@ -206,24 +249,154 @@ function wedgeLayout(sizes: number[], spacing = 30, r0 = 98) {
   return out;
 }
 
-/* ---------------------------------------------------------------- the ego graph page */
-function Ego({ kind, id }: { kind: Kind; id: string }) {
+/* ---------------------------------------------------------------- finding a starting point */
+interface Pick { kind: Kind; id: string; label: string; sub?: string }
+const norm = (s: string) => fold(s).replace(/[^a-z0-9]+/g, " ").trim();
+const ROW = "group flex w-full items-start gap-2.5 rounded-lg px-2 py-1.5 text-left hover:bg-raised focus-visible:outline-2 focus-visible:outline-accent max-sm:min-h-11 max-sm:items-center";
+
+/** One box for all five kinds. The lists of talks, letters and people are fetched when the reader starts to type. */
+function StartSearch({ className }: { className?: string }) {
+  const navigate = useNavigate();
+  const box = useRef<HTMLDivElement>(null);
+  const [q, setQ] = useState("");
+  const [open, setOpen] = useState(false);
+  const f = fold(q.trim()), active = f.length >= 2;
+  const cites = useCiteCounts(), places = usePlaces(), people = usePeople();
+  const lec = useLecturesWhen(active), letters = useLettersWhen(active);
+
+  const found = useMemo(() => {
+    if (!active) return [];
+    const nq = norm(q);
+    const heard = lec.data ? recordingsBySpeaker(lec.data) : null;
+    const verses = Object.entries(cites.data ?? {}).map(([id, n]) => ({ id, n, l: norm(verseLabel(id)) }))
+      .filter((v) => v.l.startsWith(nq) || v.l.includes(` ${nq}`) || norm(v.id).startsWith(nq))
+      .sort((a, b) => Number(b.l === nq) - Number(a.l === nq) || b.n - a.n).slice(0, 6)
+      .map((v): Pick => ({ kind: "verse", id: v.id, label: verseLabel(v.id), sub: v.n === 1 ? "cited once" : `cited ${nf(v.n)} times` }));
+    const persons = (people.data ?? []).filter((p) => fold(p.name).includes(f))
+      .map((p) => ({ p, talks: heard?.get(p.slug) ?? p.talks })).sort((a, b) => b.p.letters + b.talks - a.p.letters - a.talks).slice(0, 6)
+      .map(({ p, talks }): Pick => ({ kind: "person", id: p.slug, label: p.name, sub: join(p.letters > 0 && plural(p.letters, "letter"), talks > 0 && plural(talks, "talk")) }));
+    const spots = (places.data ?? []).filter((p) => fold(p.name).includes(f)).slice(0, 6).map((p): Pick => ({ kind: "place", id: p.slug, label: p.name, sub: p.country }));
+    const talks = (lec.data ?? []).filter((l) => !l.dupOf && (fold(l.t).includes(f) || fold(l.loc ?? "").includes(f) || (l.d ?? l.dp ?? "").startsWith(f))).sort((a, b) => b.wc - a.wc).slice(0, 6)
+      .map((l): Pick => ({ kind: "talk", id: l.id, label: l.t, sub: join(talkDateLabel(l, "short"), l.loc) }));
+    const mail = (letters.data ?? []).filter((l) => fold(l.to).includes(f) || (l.d ?? l.dp ?? "").startsWith(f)).sort((a, b) => b.wc - a.wc).slice(0, 6)
+      .map((l): Pick => ({ kind: "letter", id: l.id, label: `Letter to ${l.to}`, sub: join(niceDate(letterDate(l), true), l.loc) }));
+    return [
+      { title: "Verses", items: verses }, { title: "People", items: persons }, { title: "Places", items: spots },
+      { title: "Talks · longest first", items: talks }, { title: "Letters · longest first", items: mail },
+    ].filter((g) => g.items.length);
+  }, [active, q, f, cites.data, people.data, places.data, lec.data, letters.data]);
+  const first = found[0]?.items[0];
+  const waiting = active && (lec.isLoading || letters.isLoading || people.isLoading);
+  const shut = () => { setQ(""); setOpen(false); };
+
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
+    document.addEventListener("pointerdown", away);
+    return () => document.removeEventListener("pointerdown", away);
+  }, [open]);
+
+  const input = () => box.current?.querySelector<HTMLInputElement>("input");
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key === "Escape" && (q || open)) { shut(); input()?.focus(); return; }
+    if (!(active && open) || (e.key !== "ArrowDown" && e.key !== "ArrowUp")) return;
+    const rows = [...(box.current?.querySelectorAll<HTMLElement>("[data-pick]") ?? [])];
+    const next = rows.indexOf(document.activeElement as HTMLElement) + (e.key === "ArrowDown" ? 1 : -1);
+    e.preventDefault();
+    if (next < 0) input()?.focus(); else rows[Math.min(rows.length - 1, next)]?.focus();
+  };
+
+  return (
+    <div ref={box} className={cn("relative min-w-0", className)} onKeyDown={onKey}>
+      <label htmlFor="const-q" className="sr-only">Find a starting point: a verse, a person, a place, a talk or a letter</label>
+      <div className="flex items-center gap-2 rounded-full border border-line bg-surface pl-3.5 pr-1.5 focus-within:border-accent">
+        <Search className="size-4 shrink-0 text-faint" aria-hidden />
+        <input id="const-q" type="search" value={q} autoComplete="off" spellCheck={false}
+          onChange={(e) => { setQ(e.target.value); setOpen(true); }} onFocus={() => setOpen(true)}
+          onKeyDown={(e) => { if (e.key === "Enter" && first) { e.preventDefault(); shut(); navigate(toConstellation(first.kind, first.id)); } }}
+          placeholder="Find a starting point: Bg 2.13, a name, a place…"
+          className="h-10 w-full min-w-0 bg-transparent text-sm text-ink outline-none placeholder:text-faint max-sm:h-11 [&::-webkit-search-cancel-button]:hidden" />
+        {q && <button type="button" aria-label="Clear" onClick={() => { shut(); input()?.focus(); }} className="grid size-7 shrink-0 place-items-center rounded-full text-faint hover:text-ink max-sm:size-9"><X className="size-4" /></button>}
+      </div>
+      {active && open && (
+        <div className="scrollbar-thin absolute inset-x-0 top-full z-30 mt-1.5 max-h-[min(28rem,60vh)] overflow-auto rounded-2xl border border-line bg-surface p-1.5 shadow-e3" aria-live="polite">
+          {found.length === 0 && (
+            <p className="px-2.5 py-2 text-sm text-muted">{waiting ? "Searching talks, letters and people…" : <>Nothing matches “{q.trim()}”. Try a verse reference, a name, a place or a date such as 1973-07.</>}</p>
+          )}
+          {found.map((g) => (
+            <div key={g.title} role="group" aria-label={g.title}>
+              <div className="label px-2 pb-0.5 pt-2">{g.title}</div>
+              {g.items.map((p) => (
+                <Link key={nid(p.kind, p.id)} data-pick to={toConstellation(p.kind, p.id)} onClick={shut} className={cn(ROW, "focus-visible:bg-raised")}>
+                  <Glyph kind={p.kind} className="mt-1 max-sm:mt-0" />
+                  <span className="min-w-0 flex-1"><span className="block truncate text-sm text-ink group-hover:text-accent">{p.label}</span>{p.sub && <span className="block truncate text-xs text-muted">{p.sub}</span>}</span>
+                </Link>
+              ))}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Three short rows of well-connected starting points, under the picture on the landing page. */
+function Starts() {
+  const cites = useCiteCounts(), places = usePlaces(), net = useRecordingNet();
+  const lectures = useLectures().data, letters = useLetters().data;
+  const verses = useMemo(() => Object.entries(cites.data ?? {}).sort((a, b) => b[1] - a[1]).slice(0, 8), [cites.data]);
+  const people = useMemo(() => [...(net.data?.nodes ?? [])].sort((a, b) => b.letters + b.talks - a.letters - a.talks).slice(0, 8), [net.data]);
+  // talks (each recording once) and letters per place, counted from the two lists themselves
+  const spots = useMemo(() => {
+    if (!places.data || !lectures || !letters) return [];
+    const n = new Map<string, number>();
+    for (const l of lectures) if (l.place && !l.dupOf) n.set(l.place, (n.get(l.place) ?? 0) + 1);
+    for (const l of letters) if (l.place) n.set(l.place, (n.get(l.place) ?? 0) + 1);
+    return places.data.map((p) => ({ p, n: n.get(p.slug) ?? 0 })).filter((x) => x.n > 0).sort((a, b) => b.n - a.n).slice(0, 8);
+  }, [places.data, lectures, letters]);
+  if (!verses.length && !people.length && !spots.length) return null;
+  const chip = "chip shrink-0 !py-1 !text-sm !text-ink no-underline hover:!border-accent/60 hover:!text-accent max-sm:min-h-10 max-sm:!px-3";
+  const count = (n: number) => <span className="tabular-nums text-faint">{nf(n)}</span>;
+  return (
+    <section className="mt-10" aria-labelledby="starts-h">
+      <h2 id="starts-h" className="h-section">Other starting points</h2>
+      <p className="mt-1 max-w-3xl text-sm text-muted">The verses cited most often, the people with the most letters and talks, and the places with the most talks and letters. Each number is that count.</p>
+      <div className="mt-4 space-y-2">
+        {verses.length > 0 && <FacetRow label="Verses">{verses.map(([v, n]) => <Link key={v} to={toConstellation("verse", v)} className={chip}><Glyph kind="verse" />{verseLabel(v)}{count(n)}</Link>)}</FacetRow>}
+        {people.length > 0 && <FacetRow label="People">{people.map((p) => <Link key={p.id} to={toConstellation("person", p.id)} className={chip}><Glyph kind="person" />{p.name}{count(p.letters + p.talks)}</Link>)}</FacetRow>}
+        {spots.length > 0 && <FacetRow label="Places">{spots.map(({ p, n }) => <Link key={p.slug} to={toConstellation("place", p.slug)} className={chip}><Glyph kind="place" />{p.name}{count(n)}</Link>)}</FacetRow>}
+      </div>
+    </section>
+  );
+}
+
+/* ---------------------------------------------------------------- the page: one centre and everything it touches */
+function Ego({ kind, id, landing }: { kind: Kind; id: string; landing: boolean }) {
   const navigate = useNavigate();
   const graph = useRef<FGHandle>(null);
-  const lens = useTimeLens();
+  const trailRef = useRef<HTMLElement>(null);
+  const lens = useLensFilter();
   const labelOf = useLabels();
   const ego = useEgo(kind, id);
+  const cites = useCiteCounts(), places = usePlaces(), pp = usePersonPlace();
   const cid = nid(kind, id);
-  const [trail, setTrail] = useState<{ kind: Kind; id: string }[]>([]);
+  const [trail, setTrail] = useState<(Centre & { label?: string })[]>([]);
   const [capState, setCapState] = useState<{ ent: string; caps: Record<string, number> }>({ ent: "", caps: NO_CAPS });
   const [leaf, setLeaf] = useState<string | null>(null);
   const caps = capState.ent === cid ? capState.caps : NO_CAPS;
+  const title = ego.title || labelOf(kind, id);
+  usePageTitle(!landing && title, "Constellation");
 
   // breadcrumb trail of where the reader has been: revisiting an entry rewinds to it
   useEffect(() => {
     setTrail((tr) => { const i = tr.findIndex((e) => e.kind === kind && e.id === id); return i >= 0 ? tr.slice(0, i + 1) : [...tr, { kind, id }].slice(-14); });
     setLeaf(null);
   }, [kind, id]);
+  // a centre keeps the name its own record gave it (the indexes at hand may know only its id)
+  useEffect(() => {
+    if (ego.title) setTrail((tr) => (tr.some((e) => e.kind === kind && e.id === id && e.label !== ego.title) ? tr.map((e) => (e.kind === kind && e.id === id ? { ...e, label: ego.title } : e)) : tr));
+  }, [ego.title, kind, id]);
+  useEffect(() => { const el = trailRef.current; if (el) el.scrollLeft = el.scrollWidth; }, [trail.length]);
   const more = useCallback((key: string) => setCapState((s) => { const cur = s.ent === cid ? s.caps : NO_CAPS; return { ent: cid, caps: { ...cur, [key]: (cur[key] ?? DEFAULT_CAP) + STEP } }; }), [cid]);
 
   const built = useMemo(() => {
@@ -272,55 +445,52 @@ function Ego({ kind, id }: { kind: Kind; id: string }) {
     if (!it) return;
     if (it.kind === "chapter") setLeaf(k); else go(it.kind, it.id);
   }, [shown, more, go]);
+  /** any well-connected verse, person or place other than the one on screen */
+  const surprise = () => {
+    const pools: Centre[][] = [
+      Object.entries(cites.data ?? {}).sort((a, b) => b[1] - a[1]).slice(0, 150).map(([v]): Centre => ({ kind: "verse", id: v })),
+      Object.keys(pp.data?.people ?? {}).map((s): Centre => ({ kind: "person", id: s })),
+      (places.data ?? []).filter((p) => p.lectures + p.letters >= 10).map((p): Centre => ({ kind: "place", id: p.slug })),
+    ].map((pool) => pool.filter((c) => !(c.kind === kind && c.id === id))).filter((pool) => pool.length);
+    if (!pools.length) return;
+    const pool = pools[Math.floor(Math.random() * pools.length)], c = pool[Math.floor(Math.random() * pool.length)];
+    go(c.kind, c.id);
+  };
 
-  const lensOn = !!(lens.from || lens.to);
-  const nodeAlpha = useMemo(() => (lensOn ? (k: string) => { const d = shown.dates.get(k); return d === undefined || inLens(d, lens) ? 1 : 0.22; } : undefined), [lensOn, lens, shown]);
+  const nodeAlpha = useMemo(() => (lens.active ? (k: string) => { const d = shown.dates.get(k); return d === undefined || inLensLoose(d, lens) ? 1 : 0.22; } : undefined), [lens, shown]);
   const kindsShown = useMemo(() => { const s = new Set<NodeKind>([kind]); for (const it of shown.byNid.values()) s.add(it.kind); return (Object.keys(KIND_STYLE) as NodeKind[]).filter((k) => s.has(k)); }, [shown, kind]);
   const leafItem = leaf ? built.byNid.get(leaf) : undefined;
   const prev = trail.length > 1 ? trail[trail.length - 2] : null;
   const st = KIND_STYLE[kind];
-  const title = ego.title || labelOf(kind, id);
 
   return (
-    <Page wide className="py-6">
-      <header className="mb-4">
-        <nav className="mb-2 flex flex-wrap items-center gap-1 text-sm text-muted" aria-label="Breadcrumb">
-          <Link to={toConstellation()} className="hover:text-accent">Constellation</Link>
-          <ChevronRight className="size-3.5 text-faint" aria-hidden />
-          <span className="text-ink">{st.label}</span>
+    <Page wide>
+      <PageHeader eyebrow="Explore" title="Constellation" lede={LEDE}
+        actions={<>
+          <button type="button" onClick={surprise} className="btn max-sm:h-11"><Shuffle className="size-4" />Surprise me</button>
+          <Link to={toPeopleNetwork()} className="btn max-sm:h-11"><Waypoints className="size-4" />People network</Link>
+        </>} />
+
+      <div className="grid grid-cols-1 gap-x-4 gap-y-3 lg:grid-cols-[minmax(0,1fr)_360px]">
+        <StartSearch className="lg:col-start-2 lg:row-start-1" />
+        <nav ref={trailRef} aria-label="Where you have been" className="scrollbar-thin flex min-w-0 items-center gap-1.5 overflow-x-auto pb-1 lg:col-start-1 lg:row-start-1">
+          <button type="button" disabled={!prev} onClick={() => prev && go(prev.kind, prev.id)} aria-label="Back to the previous centre" className="btn btn-sm shrink-0 max-sm:h-11">
+            <ArrowLeft className="size-4" />Back
+          </button>
+          {trail.map((e, i) => {
+            const last = i === trail.length - 1;
+            return (
+              <span key={`${e.kind}:${e.id}`} className="flex shrink-0 items-center gap-1.5">
+                {i > 0 && <ChevronRight className="size-3.5 text-faint" aria-hidden />}
+                <button type="button" disabled={last} aria-current={last ? "true" : undefined} onClick={() => go(e.kind, e.id)}
+                  className={cn("chip max-w-52 !py-1 !text-sm max-sm:min-h-10 max-sm:!px-3", last ? CHIP_ON : "hover:!border-line-strong hover:!text-ink")}>
+                  <Glyph kind={e.kind} /><span className="truncate">{e.label ?? labelOf(e.kind, e.id)}</span>
+                </button>
+              </span>
+            );
+          })}
         </nav>
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div className="min-w-0">
-            <div className="mb-1 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent"><Glyph kind={kind} />Constellation of a {st.label.toLowerCase()}</div>
-            <h1 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{title}</h1>
-            {ego.sub && <p className="mt-1 text-muted">{ego.sub}</p>}
-          </div>
-          <Link to={ego.href} className={cn("inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-sm font-medium text-accent-ink", (ego.loading || ego.missing) && "pointer-events-none opacity-50")} aria-disabled={ego.loading || ego.missing}>
-            Open page<ArrowUpRight className="size-4" />
-          </Link>
-        </div>
-      </header>
 
-      <nav aria-label="Where you have been" className="scrollbar-thin mb-3 flex items-center gap-1.5 overflow-x-auto pb-1">
-        <button type="button" disabled={!prev} onClick={() => prev && go(prev.kind, prev.id)} aria-label="Back to the previous centre"
-          className="inline-flex shrink-0 items-center gap-1 rounded-full border border-line bg-surface px-3 py-1.5 text-sm text-muted hover:text-ink disabled:opacity-40">
-          <ArrowLeft className="size-4" />Back
-        </button>
-        {trail.map((e, i) => {
-          const last = i === trail.length - 1;
-          return (
-            <span key={`${e.kind}:${e.id}`} className="flex shrink-0 items-center gap-1.5">
-              {i > 0 && <ChevronRight className="size-3.5 text-faint" aria-hidden />}
-              <button type="button" disabled={last} aria-current={last ? "page" : undefined} onClick={() => go(e.kind, e.id)}
-                className={cn("inline-flex max-w-52 items-center gap-1.5 rounded-full border px-2.5 py-1 text-sm", last ? "border-accent/50 bg-accent-soft text-accent" : "border-line bg-surface text-muted hover:text-ink")}>
-                <Glyph kind={e.kind} /><span className="truncate">{labelOf(e.kind, e.id)}</span>
-              </button>
-            </span>
-          );
-        })}
-      </nav>
-
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="card relative overflow-hidden">
           <ForceGraph ref={graph} layout="target" nodes={shown.nodes} links={shown.links} notes={shown.notes} centerId={shown.cid} spawnFrom={shown.cid} selectedId={leaf}
             nodeAlpha={nodeAlpha} labelMinR={7} onNodeClick={onNode}
@@ -330,34 +500,37 @@ function Ego({ kind, id }: { kind: Kind; id: string }) {
             {kindsShown.map((k) => <li key={k} className="flex items-center gap-1.5"><Glyph kind={k} />{KIND_STYLE[k].label}</li>)}
           </ul>
           {ego.loading && <div className="pointer-events-none absolute inset-x-0 bottom-3 text-center text-xs text-muted">Gathering connections…</div>}
-          {lensOn && <div className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-accent-soft px-2.5 py-1 text-xs text-accent">items outside the time lens are faded</div>}
+          {lens.active && <div className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-accent-soft px-2.5 py-1 text-xs text-accent">items outside {lens.label} are faded</div>}
         </div>
 
-        <aside className="card flex min-h-0 flex-col overflow-hidden lg:max-h-[800px] lg:h-[72vh]">
+        <aside className="card flex min-h-0 flex-col overflow-hidden lg:h-[72vh] lg:max-h-[800px]" aria-label={`Connections of ${title}`}>
           {ego.error ? <div className="p-4"><ErrorState error={ego.error} /></div>
-            : ego.missing ? <div className="p-6 text-sm text-muted">Nothing in the corpus matches this {st.label.toLowerCase()}. <Link to={toConstellation()} className="text-accent underline">Pick another starting point</Link>.</div>
+            : ego.missing ? <div className="p-6 text-sm text-muted">Nothing in the corpus matches this {st.label.toLowerCase()}. <Link to={toConstellation()} className="text-accent underline">Start again from the most-cited verse</Link>, or find another starting point in the box above.</div>
             : ego.loading ? <Loading label="Gathering connections…" />
             : (
               <div className="scrollbar-thin min-h-0 flex-1 overflow-auto">
                 <div className="border-b border-line p-4">
-                  {ego.snippet && <p className="font-serif text-[15px] leading-relaxed text-ink">{clip(ego.snippet, 260)}</p>}
-                  <dl className={cn("grid grid-cols-2 gap-2", ego.snippet && "mt-3")}>
-                    {ego.facts.map(([k, v]) => <div key={k} className="rounded-xl bg-raised/60 px-3 py-2"><dt className="text-xs text-faint">{k}</dt><dd className="font-display text-lg tabular-nums text-ink">{v}</dd></div>)}
+                  <div className="label flex items-center gap-1.5"><Glyph kind={kind} />{st.label} at the centre</div>
+                  <h2 className="h-section mt-1 text-balance">{title}</h2>
+                  {ego.sub && <p className="mt-1 text-sm text-muted">{ego.sub}</p>}
+                  {landing && <p className="mt-2 text-sm text-muted">The page opens on the verse that is cited most often. Any other starting point can be found in the box above.</p>}
+                  {ego.snippet && <p className="mt-3 font-serif text-base leading-7 text-ink">{clip(ego.snippet, 260)}</p>}
+                  <dl className="mt-3 grid grid-cols-2 gap-2">
+                    {ego.facts.map(([k, v]) => <div key={k} className="rounded-xl bg-raised/50 px-3 py-2"><dt className="text-xs text-muted">{k}</dt><dd className="font-display text-lg font-semibold tabular-nums text-ink">{v}</dd></div>)}
                   </dl>
                   <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-                    <Link to={ego.href} className="inline-flex items-center gap-1 font-medium text-accent hover:underline">Open page<ArrowUpRight className="size-4" /></Link>
+                    <Link to={ego.href} className="btn btn-primary btn-sm max-sm:h-11">Open page<ArrowUpRight className="size-4" /></Link>
                     {kind === "verse" && <VerseRef id={id} className="text-sm">Peek at the verse</VerseRef>}
-                    {kind === "person" && <Link to={toPeopleNetwork()} className="inline-flex items-center gap-1 text-muted hover:text-accent"><Waypoints className="size-4" />People network</Link>}
                   </div>
                   {leafItem && (
-                    <div className="mt-3 flex items-start justify-between gap-2 rounded-xl border border-books/40 bg-books/10 p-3">
+                    <div className="mt-3 flex items-start justify-between gap-2 rounded-xl bg-raised/50 p-3">
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5 text-xs text-muted"><Glyph kind={leafItem.kind} />{KIND_STYLE[leafItem.kind].label}</div>
                         <div className="truncate font-medium text-ink">{leafItem.label}</div>
                         {leafItem.sub && <div className="truncate text-xs text-muted">{leafItem.sub}</div>}
                         {leafItem.href && <Link to={leafItem.href} className="mt-1 inline-flex items-center gap-1 text-sm text-accent hover:underline">Open page<ArrowUpRight className="size-3.5" /></Link>}
                       </div>
-                      <button type="button" aria-label="Dismiss" onClick={() => setLeaf(null)} className="text-faint hover:text-ink"><X className="size-4" /></button>
+                      <button type="button" aria-label="Dismiss" onClick={() => setLeaf(null)} className="grid size-7 shrink-0 place-items-center rounded-full text-faint hover:text-ink max-sm:size-11"><X className="size-4" /></button>
                     </div>
                   )}
                 </div>
@@ -366,32 +539,29 @@ function Ego({ kind, id }: { kind: Kind; id: string }) {
                   const n = built.counts[gi], hidden = g.items.length - n;
                   return (
                     <section key={g.key} className="border-b border-line p-2 last:border-b-0" aria-label={g.title}>
-                      <h2 className="flex items-baseline justify-between gap-2 px-2 pb-1 pt-2 text-xs font-medium uppercase tracking-wider text-faint">
-                        <span>{g.title}</span><span className="shrink-0 tabular-nums normal-case tracking-normal">{hidden > 0 ? `${n} of ${nf(g.items.length)}` : nf(g.items.length)}{g.hint ? ` · ${g.hint}` : ""}</span>
-                      </h2>
+                      <h3 className="label flex items-baseline justify-between gap-2 px-2 pb-1 pt-2">
+                        <span>{g.title}</span><span className="shrink-0 font-medium normal-case tracking-normal tabular-nums">{hidden > 0 ? `${n} of ${nf(g.items.length)}` : nf(g.items.length)}{g.hint ? ` · ${g.hint}` : ""}</span>
+                      </h3>
                       <ul>
                         {g.items.slice(0, n).map((it) => {
                           const body = (
                             <>
-                              <Glyph kind={it.kind} className="mt-1" />
+                              <Glyph kind={it.kind} className="mt-1 max-sm:mt-0" />
                               <span className="min-w-0 flex-1"><span className="block truncate text-sm text-ink group-hover:text-accent">{it.label}</span>{it.sub && <span className="block truncate text-xs text-muted">{it.sub}</span>}</span>
                             </>
                           );
-                          const cls = "group flex w-full items-start gap-2.5 rounded-lg px-2 py-1.5 text-left hover:bg-raised focus-visible:outline-2 focus-visible:outline-accent";
                           return (
                             <li key={nid(it.kind, it.id)}>
                               {it.kind === "chapter"
-                                ? (it.href ? <Link to={it.href} className={cls}>{body}</Link> : <div className={cls}>{body}</div>)
-                                : <button type="button" className={cls} onClick={() => go(it.kind as Kind, it.id)}>{body}</button>}
+                                ? (it.href ? <Link to={it.href} className={ROW}>{body}</Link> : <div className={ROW}>{body}</div>)
+                                : <button type="button" className={ROW} onClick={() => go(it.kind as Kind, it.id)}>{body}</button>}
                             </li>
                           );
                         })}
                       </ul>
-                      {hidden > 0 && (
-                        <button type="button" onClick={() => more(g.key)} disabled={built.capped} className="mx-2 mb-1 mt-1 rounded-full border border-line px-3 py-1 text-xs text-muted hover:text-accent disabled:opacity-50">
-                          {built.capped ? `+${nf(hidden)} more — the graph shows at most ${MAX_NODES}; open the page for all` : `Show ${nf(Math.min(STEP, hidden))} more of ${nf(hidden)}`}
-                        </button>
-                      )}
+                      {hidden > 0 && (built.capped
+                        ? <p className="px-2 pb-2 pt-1 text-xs text-muted">{nf(hidden)} more are not drawn: the graph holds at most {MAX_NODES} items. Open the page for all of them.</p>
+                        : <button type="button" onClick={() => more(g.key)} className="btn btn-sm mx-2 mb-1 mt-1 max-sm:h-11">Show {nf(Math.min(STEP, hidden))} more of {nf(hidden)}</button>)}
                     </section>
                   );
                 })}
@@ -399,116 +569,37 @@ function Ego({ kind, id }: { kind: Kind; id: string }) {
             )}
         </aside>
       </div>
-      <p className="mt-3 text-xs text-faint">Select any item to make it the new centre. Drag to pan, scroll or pinch to zoom, drag an item to move it. Every connection comes from the corpus indexes: citations, speakers, recipients, places and dates.</p>
-    </Page>
-  );
-}
-
-/* ---------------------------------------------------------------- picker */
-interface Pick { kind: Kind; id: string; label: string; sub?: string }
-const norm = (s: string) => fold(s).replace(/[^a-z0-9]+/g, " ").trim();
-
-function PickGrid({ title, items }: { title: string; items: Pick[] }) {
-  if (!items.length) return null;
-  return (
-    <section className="mt-8">
-      <h2 className="mb-3 font-display text-xl font-semibold text-ink">{title}</h2>
-      <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {items.map((p) => (
-          <li key={nid(p.kind, p.id)}>
-            <Link to={toConstellation(p.kind, p.id)} className="group flex items-start gap-2.5 rounded-xl border border-line bg-surface px-3 py-2.5 transition-colors hover:border-accent/50">
-              <Glyph kind={p.kind} className="mt-1.5" />
-              <span className="min-w-0"><span className="block truncate text-ink group-hover:text-accent">{p.label}</span>{p.sub && <span className="block truncate text-xs text-muted">{p.sub}</span>}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
-function Picker() {
-  const navigate = useNavigate();
-  const [q, setQ] = useState("");
-  const f = fold(q.trim()), active = f.length >= 2;
-  const cites = useCiteCounts(), net = usePeopleNet(), places = usePlaces();
-  const lec = useLecturesWhen(active), letters = useLettersWhen(active);
-  const verses = useMemo(() => Object.entries(cites.data ?? {}).sort((a, b) => b[1] - a[1]), [cites.data]);
-
-  const toVerse = ([id, n]: [string, number]): Pick => ({ kind: "verse", id, label: verseLabel(id), sub: `cited ${nf(n)} times` });
-  const featured = useMemo(() => ({
-    verses: verses.slice(0, 12).map(toVerse),
-    people: (net.data?.nodes ?? []).slice(0, 12).map((n): Pick => ({ kind: "person", id: n.id, label: n.name, sub: `${nf(n.letters)} letters · ${nf(n.talks)} talks` })),
-    places: (places.data ?? []).slice(0, 12).map((p): Pick => ({ kind: "place", id: p.slug, label: p.name, sub: `${nf(p.lectures)} talks · ${nf(p.letters)} letters` })),
-  }), [verses, net.data, places.data]);
-
-  const found = useMemo(() => {
-    if (!active) return null;
-    const nq = norm(q);
-    return {
-      verses: verses.filter(([id]) => { const l = norm(verseLabel(id)); return l.startsWith(nq) || l.includes(` ${nq}`) || norm(id).startsWith(nq); }).slice(0, 8).map(toVerse),
-      people: (net.data?.nodes ?? []).filter((n) => fold(n.name).includes(f)).slice(0, 8).map((n): Pick => ({ kind: "person", id: n.id, label: n.name, sub: `${nf(n.letters)} letters · ${nf(n.talks)} talks` })),
-      places: (places.data ?? []).filter((p) => fold(p.name).includes(f)).slice(0, 8).map((p): Pick => ({ kind: "place", id: p.slug, label: p.name, sub: p.country })),
-      talks: (lec.data ?? []).filter((l) => fold(l.t).includes(f) || fold(l.loc ?? "").includes(f) || (l.d ?? "").startsWith(f)).sort((a, b) => b.wc - a.wc).slice(0, 8)
-        .map((l): Pick => ({ kind: "talk", id: l.id, label: l.t, sub: join(fmtDate(l.d, SHORT), l.loc) })),
-      letters: (letters.data ?? []).filter((l) => fold(l.to).includes(f) || (l.d ?? "").startsWith(f)).sort((a, b) => b.wc - a.wc).slice(0, 8)
-        .map((l): Pick => ({ kind: "letter", id: l.id, label: `Letter to ${l.to}`, sub: join(fmtDate(l.d, SHORT), l.loc) })),
-    };
-  }, [active, q, f, verses, net.data, places.data, lec.data, letters.data]);
-  const nothing = found && !found.verses.length && !found.people.length && !found.places.length && !found.talks.length && !found.letters.length;
-  const surprise = () => {
-    const pool = [...featured.verses, ...featured.people, ...featured.places];
-    if (pool.length) { const p = pool[Math.floor(Math.random() * pool.length)]; navigate(toConstellation(p.kind, p.id)); }
-  };
-
-  return (
-    <Page>
-      <PageHeader eyebrow="Explore" title="Constellation"
-        lede="Start from any verse, talk, letter, person or place and see everything it touches. Select a neighbour and it becomes the new centre — wander as far as you like."
-        actions={<>
-          <button type="button" onClick={surprise} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-sm text-muted hover:text-ink"><Shuffle className="size-4" />Surprise me</button>
-          <Link to={toPeopleNetwork()} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-sm text-muted hover:text-ink"><Waypoints className="size-4" />People network</Link>
-        </>} />
-      <div className="flex items-center gap-3 rounded-2xl border border-line bg-surface px-4">
-        <Search className="size-5 shrink-0 text-faint" aria-hidden />
-        <input value={q} onChange={(e) => setQ(e.target.value)} autoFocus aria-label="Find a starting point" placeholder="Bg 2.13, Tamāla Kṛṣṇa, Vṛndāvana, a talk title, a recipient, 1973-07…"
-          className="h-13 w-full min-w-0 bg-transparent py-3.5 text-base text-ink outline-none placeholder:text-faint" />
-        {q && <button type="button" aria-label="Clear" onClick={() => setQ("")} className="text-faint hover:text-ink"><X className="size-5" /></button>}
-      </div>
-      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted" aria-label="Legend">
-        {(Object.keys(KIND_STYLE) as NodeKind[]).map((k) => <li key={k} className="flex items-center gap-1.5"><Glyph kind={k} />{KIND_STYLE[k].plural}</li>)}
-      </ul>
-      {found ? (
-        <>
-          {nothing && ((lec.isLoading || letters.isLoading) ? <Loading label="Searching talks and letters…" /> : <Empty>Nothing matches “{q.trim()}”. Try a verse reference, a name or a place.</Empty>)}
-          <PickGrid title="Verses" items={found.verses} />
-          <PickGrid title="People" items={found.people} />
-          <PickGrid title="Places" items={found.places} />
-          <PickGrid title="Talks" items={found.talks} />
-          <PickGrid title="Letters" items={found.letters} />
-        </>
-      ) : (
-        <>
-          {(cites.isLoading || net.isLoading || places.isLoading) && <Loading />}
-          <PickGrid title="Most-cited verses" items={featured.verses} />
-          <PickGrid title="People closest to the record" items={featured.people} />
-          <PickGrid title="Places" items={featured.places} />
-        </>
-      )}
+      <p className="mt-3 max-w-4xl text-xs text-faint">
+        Select any item to make it the new centre. To zoom, use the buttons, pinch, or hold Ctrl (⌘ on a Mac) while scrolling; drag the background to move the picture. On a touch screen, two fingers move and zoom.
+        Every connection comes from the corpus indexes: citations, speakers, recipients, places and dates. A recording that the archive keeps in two transcript files appears once.
+      </p>
+      {landing && <Starts />}
     </Page>
   );
 }
 
 export default function ConstellationPage() {
   const { kind, id } = useParams();
-  if (!kind || !id) return <Picker />;
-  if (!isKind(kind)) {
+  const landing = !kind || !id;
+  const cites = useCiteCounts();
+  // the landing page opens on the verse the corpus cites most often
+  const top = useMemo(() => { let best: string | null = null, n = 0; for (const [v, c] of Object.entries(cites.data ?? {})) if (c > n) { best = v; n = c; } return best; }, [cites.data]);
+  if (!landing && !isKind(kind)) {
     return (
-      <Page>
+      <Page wide>
         <PageHeader eyebrow="Explore" title="Constellation" lede={`“${kind}” is not something a constellation can be drawn around.`} />
-        <Link to={toConstellation()} className="inline-flex items-center gap-1.5 text-accent underline"><Orbit className="size-4" />Pick a starting point</Link>
+        <Link to={toConstellation()} className="btn"><Orbit className="size-4" />Open the constellation</Link>
       </Page>
     );
   }
-  return <Ego kind={kind} id={id} />;
+  const centre: Centre | null = landing ? (top ? { kind: "verse", id: top } : null) : { kind: kind as Kind, id: id as string };
+  if (!centre) {
+    return (
+      <Page wide>
+        <PageHeader eyebrow="Explore" title="Constellation" lede={LEDE} />
+        {cites.isLoading ? <Loading label="Finding the most-cited verse…" /> : <ErrorState error={cites.error ?? "The citation counts have not been generated yet."} />}
+      </Page>
+    );
+  }
+  return <Ego kind={centre.kind} id={centre.id} landing={landing} />;
 }

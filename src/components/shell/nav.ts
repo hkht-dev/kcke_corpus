@@ -73,7 +73,7 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { to: to.me(), label: "My Atlas", desc: "Reading time, streaks and saved items", icon: LayoutDashboard, tone: "accent" },
       { to: to.highlights(), label: "Highlights", desc: "Passages you have marked", icon: Highlighter, tone: "accent" },
-      { to: to.whatsNew(), label: "What's new", desc: "Recent additions and changes", icon: Sparkles, tone: "accent" },
+      { to: to.whatsNew(), label: "What’s new", desc: "Recent additions and changes", icon: Sparkles, tone: "accent" },
       { to: to.sources(), label: "Source files", desc: "Browse the original JSON, untouched", icon: Braces, tone: "accent" },
       { to: to.pipeline(), label: "Extraction coverage", desc: "Which texts have a knowledge file, and which are waiting", icon: Workflow, tone: "accent" },
       { to: to.openData(), label: "Open data", desc: "Download the indexes", icon: Database, tone: "accent" },

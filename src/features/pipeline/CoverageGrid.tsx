@@ -1,15 +1,16 @@
 /**
- * Coverage map of one collection: one cell per chapter / month / songbook (the fine "cell" group set) or one meter row
- * per year / book / folder (the coarse sets). Coverage is a state (complete · partial · none · not extracted yet) and is
- * drawn with shape as well as the status colours; the magnitudes (concepts, claims, size…) use one sequential hue.
- * Every cell is a button: click (or Enter) drills into the items table. The Table view carries the same numbers as rows.
+ * The maintainers' map of one collection (inside the closed "For maintainers" section): one cell per chapter / month /
+ * songbook (the fine "cell" group set) or one meter row per year / book / folder (the coarse sets). Coverage is a state
+ * (complete · partial · none · not extracted yet) and is drawn with shape as well as the status colours; the magnitudes
+ * (concepts, claims, size…) use one sequential hue. Every cell is a button: click (or Enter) opens the list of its texts.
+ * The Table view carries the same numbers as rows. The readers' picture of the gaps is in Gaps.tsx.
  */
 import { useMemo, useRef, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { X } from "lucide-react";
 import { nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { s4Bytes, s4Groups, s4Pct, type S4Collection, type S4Group, type S4GroupSet } from "@/lib/stage4";
-import { CoverageMeter, DataTable, Figure, Legend, TipRows, hatchStyle, useTip, type ChartView } from "./parts";
+import { COLL_SHORT, CoverageMeter, DataTable, Figure, Legend, SELECT, TipRows, hatchStyle, useTip, type ChartView } from "./parts";
 
 export type Metric = "coverage" | "concepts" | "claims" | "rels" | "bytes" | "files";
 export const METRICS: { value: Metric; label: string }[] = [
@@ -46,7 +47,7 @@ function cellStyle(g: S4Group, m: Metric, max: number, pending: boolean): { clas
 function tipFor(g: S4Group, coll: S4Collection, sectionLabel: string | undefined, pending: boolean) {
   const title = sectionLabel && sectionLabel !== g.label ? `${sectionLabel} · ${g.label}` : g.label;
   return (
-    <TipRows title={title} foot="Click to list these items"
+    <TipRows title={title} foot="Select to list these texts"
       rows={[
         ["Stage 3 files", nf(g.files)],
         ["With stage 4", pending ? "not extracted yet" : `${nf(g.complete)} (${s4Pct(g.complete, g.files)})`],
@@ -103,12 +104,12 @@ export function CoverageFigure({ coll, by, metric, selected, onSelect, onBy, onM
     <>
       {lead}
       <label className="inline-flex items-center gap-1.5 text-xs text-muted">Group by
-        <select value={set.by} onChange={(e) => onBy(e.target.value)} className="rounded-md border border-line bg-surface px-2 py-1.5 text-sm text-ink">
+        <select value={set.by} onChange={(e) => onBy(e.target.value)} className={SELECT}>
           {coll.groups.map((g) => <option key={g.by} value={g.by}>{g.label}</option>)}
         </select>
       </label>
       <label className="inline-flex items-center gap-1.5 text-xs text-muted">Show
-        <select value={metric} onChange={(e) => onMetric(e.target.value as Metric)} className="rounded-md border border-line bg-surface px-2 py-1.5 text-sm text-ink">
+        <select value={metric} onChange={(e) => onMetric(e.target.value as Metric)} className={SELECT}>
           {METRICS.map((m) => <option key={m.value} value={m.value}>{m.label}</option>)}
         </select>
       </label>
@@ -130,7 +131,7 @@ export function CoverageFigure({ coll, by, metric, selected, onSelect, onBy, onM
   );
 
   const table = (
-    <DataTable caption={`${coll.label} by ${set.label.toLowerCase()}: coverage and contents`} numeric={[2, 3, 4, 5, 6, 7, 8, 9, 10]}
+    <DataTable caption={`${COLL_SHORT[coll.key]} by ${set.label.toLowerCase()}: coverage and contents`} numeric={[2, 3, 4, 5, 6, 7, 8, 9, 10]}
       head={[set.label, "Within", "Stage 3 files", "Complete", "Partial", "None", `${coll.partPlural} found / expected`, "Concepts", "Claims", "Relationships", "Stage 4 size"]}
       rows={groups.map((g) => [
         <button key="b" type="button" onClick={() => onSelect(g.key, set.by)} className="text-left text-accent underline-offset-4 hover:underline">{g.label}</button>,
@@ -139,16 +140,16 @@ export function CoverageFigure({ coll, by, metric, selected, onSelect, onBy, onM
   );
 
   return (
-    <Figure title={`Coverage map · ${coll.label}`} view={view} onView={onView}
+    <Figure title={`Map of every ${set.label.toLowerCase()} · ${COLL_SHORT[coll.key]}`} view={view} onView={onView}
       lede={set.cell
-        ? <>One cell per {set.label.toLowerCase()}. {pending ? "Nothing in this collection has been extracted yet." : coll.none + coll.partial === 0 ? "Every cell is complete." : "Hollow and hatched cells are where stage 4 is missing."} Select a cell to list its items below.</>
-        : <>One row per {set.label.toLowerCase()}. Select a row to list its items below.</>}
+        ? <>One cell per {set.label.toLowerCase()}. {pending ? "Nothing in this collection has been extracted yet." : coll.none + coll.partial === 0 ? "Every cell is complete." : "Hollow and hatched cells are where stage 4 is missing."} Select a cell to open the list of its texts.</>
+        : <>One row per {set.label.toLowerCase()}. Select a row to open the list of its texts.</>}
       controls={controls} legend={legend} table={table}
       chart={<>{set.cell ? <Cells set={set} groups={groups} coll={coll} metric={metric} max={max} pending={pending} selected={selected} onSelect={onSelect} tip={tip} /> : <Bars set={set} groups={groups} coll={coll} metric={metric} max={max} pending={pending} selected={selected} onSelect={onSelect} />}{tip.node}</>}
       footer={sel ? (
         <span className="flex flex-wrap items-center gap-2 text-sm text-muted">
           <span className="font-medium text-ink">{sectionLabels.get(sel.section) && sectionLabels.get(sel.section) !== sel.label ? `${sectionLabels.get(sel.section)} · ` : ""}{sel.label}</span>
-          {pending ? `${nf(sel.files)} files, not extracted yet` : `${nf(sel.complete)} of ${nf(sel.files)} files have stage 4`} · listed in the table below
+          {pending ? `${nf(sel.files)} files, not extracted yet` : `${nf(sel.complete)} of ${nf(sel.files)} files have stage 4`}
           <button type="button" onClick={() => onSelect(null, set.by)} className="inline-flex items-center gap-1 rounded-full border border-line px-2 py-0.5 text-xs text-muted hover:border-accent/60 hover:text-accent"><X aria-hidden className="size-3" /> Clear</button>
         </span>
       ) : undefined} />
@@ -183,11 +184,11 @@ function Cells({ set, groups, coll, metric, max, pending, selected, onSelect, ti
   const wideLabels = !calendar && rows.some((r) => r.label.length > 6);
   const rowGrid = wideLabels ? "sm:grid-cols-[13rem_minmax(0,1fr)]" : "grid-cols-[3.75rem_minmax(0,1fr)]";
   return (
-    <div ref={box} role="group" aria-label={`${coll.label} by ${set.label.toLowerCase()}. Arrow keys move between cells, Enter lists the items.`} className="min-w-0">
+    <div ref={box} role="group" aria-label={`${COLL_SHORT[coll.key]} by ${set.label.toLowerCase()}. Arrow keys move between cells, Enter lists the texts.`} className="min-w-0">
       {calendar && (
         <div aria-hidden className={cn("mb-1 grid items-center gap-x-3", rowGrid)}>
           <span />
-          <span className="flex gap-0.5">{[...MONTH_INITIALS, ...(unknownMonth ? ["?"] : [])].map((m, i) => <span key={i} className="w-[1.125rem] text-center text-[10px] text-faint">{m}</span>)}</span>
+          <span className="flex gap-0.5">{[...MONTH_INITIALS, ...(unknownMonth ? ["?"] : [])].map((m, i) => <span key={i} className="w-[1.125rem] text-center text-[11px] text-faint">{m}</span>)}</span>
         </div>
       )}
       <div className="space-y-1">
@@ -228,7 +229,7 @@ function Bars({ set, groups, coll, metric, max, pending, selected, onSelect }: C
               className={cn("grid w-full grid-cols-[minmax(0,9rem)_minmax(0,1fr)_auto] items-center gap-3 rounded-lg px-2 py-1.5 text-left text-sm outline-none transition-colors hover:bg-raised/70 focus-visible:ring-2 focus-visible:ring-ring sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)_auto]", on && "bg-raised")}>
               <span className="truncate text-ink" title={g.label}>{g.label}</span>
               {metric === "coverage"
-                ? <CoverageMeter complete={g.complete} partial={g.partial} none={g.none} pending={pending} label={`${g.label}: ${STATE_WORDS[stateOf(g, pending)]}`} />
+                ? <CoverageMeter complete={g.complete} partial={g.partial} waiting={g.none} label={`${g.label}: ${STATE_WORDS[stateOf(g, pending)]}`} />
                 : <span aria-hidden className="block h-2.5 rounded-full bg-raised"><span className="block h-full rounded-full" style={{ width: `${max ? Math.max((v / max) * 100, v ? 1 : 0) : 0}%`, background: SEQ }} /></span>}
               <span className="text-right text-xs text-muted">
                 {metric === "coverage" ? (pending ? `${nf(g.files)} · not extracted yet` : `${nf(g.complete)} of ${nf(g.files)} · ${s4Pct(g.complete, g.files)}`) : fmt(v, metric)}

@@ -7,6 +7,7 @@ import { BOOK_SHORT, BOOK_TITLES, divisionKey, divisionLabel, to, verseBook, ver
 import type { VerseChapter } from "@/lib/types";
 import { ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
+import { heatScale, type HeatScale } from "@/features/reader/lib";
 import { ExploreNav, Seg, Tip, TipHint, TipRow, TipTitle, VizCard, useBox, usePalette, useTip, type Palette } from "./viz";
 
 const BOOKS = ["BG", "SB", "CC", "ISO", "NOI"] as const;
@@ -14,12 +15,14 @@ type Book = (typeof BOOKS)[number];
 interface Cell { id: string | null; label: string; n: number; tr?: string }
 interface Row { key: string; chapter: number; title: string; cells: Cell[]; exact: boolean; y: number; lines: number }
 
-/** One-hue ramp: empty → collection saffron → a deeper/brighter end, monotone in lightness in every theme. */
+/** Colour of one step of the citation scale (`heatScale` of the reader: at most five steps, level 0.2 … 1, each with its
+    range written in the legend). One hue, from the card surface to the verses colour, so the steps differ in lightness and
+    stay readable without colour vision; the first step is already clearly not the empty cell. */
 export function heatRamp(pal: Palette) {
-  const a = interpolateRgb(pal.raised, pal.verses), b = interpolateRgb(pal.verses, interpolateRgb(pal.verses, pal.ink)(0.4));
-  return (t: number) => (t <= 0.7 ? a(Math.max(0, t) / 0.7) : b(Math.min(1, (t - 0.7) / 0.3)));
+  const mix = interpolateRgb(pal.surface, pal.verses);
+  return (level: number) => (level > 0 ? mix(0.2 + 0.8 * Math.min(1, level)) : pal.raised);
 }
-export const heatT = (n: number, max: number) => (n > 0 ? 0.24 + 0.76 * (Math.log1p(n) / Math.log1p(Math.max(max, 2))) : 0);
+const range = (l: { from: number; to: number }) => (l.from === l.to ? nf(l.to) : `${nf(l.from)}–${nf(l.to)}`);
 
 const pad = (n: number, w: number) => String(n).padStart(w, "0");
 const guessId = (divKey: string, n: number) => `${divKey}_${pad(n, divKey.startsWith("SB") || divKey.startsWith("CC") ? 3 : 2)}`;
@@ -29,7 +32,7 @@ function exactLabel(id: string, label: string) {
   return m ? `${base}–${m[1]}` : base;
 }
 
-function Grid({ rowsIn, max, pal, hotId, onRowHover }: { rowsIn: Omit<Row, "y" | "lines">[]; max: number; pal: Palette; hotId: string | null; onRowHover: (key: string) => void }) {
+function Grid({ rowsIn, scale, pal, hotId, onRowHover }: { rowsIn: Omit<Row, "y" | "lines">[]; scale: HeatScale; pal: Palette; hotId: string | null; onRowHover: (key: string) => void }) {
   const [ref, width] = useBox();
   const canvas = useRef<HTMLCanvasElement | null>(null);
   const nav = useNavigate();
@@ -59,7 +62,7 @@ function Grid({ rowsIn, max, pal, hotId, onRowHover }: { rowsIn: Omit<Row, "y" |
     ctx.clearRect(0, 0, width, lay.height);
     const ramp = heatRamp(pal), { s, perLine } = lay, side = s - 1, rad = s >= 8 ? 2 : 1;
     const canRound = typeof ctx.roundRect === "function";
-    ctx.font = "10px Inter Variable, ui-sans-serif, system-ui, sans-serif";
+    ctx.font = "11px Inter Variable, ui-sans-serif, system-ui, sans-serif";
     ctx.textAlign = "right"; ctx.textBaseline = "middle";
     let ring: { x: number; y: number; accent: boolean }[] = [];
     lay.rows.forEach((row, ri) => {
@@ -67,7 +70,7 @@ function Grid({ rowsIn, max, pal, hotId, onRowHover }: { rowsIn: Omit<Row, "y" |
       ctx.fillText(String(row.chapter), gutter - 8, row.y + s / 2);
       for (let i = 0; i < row.cells.length; i++) {
         const cell = row.cells[i], x = gutter + (i % perLine) * s, y = row.y + Math.floor(i / perLine) * s;
-        ctx.fillStyle = cell.n > 0 ? ramp(heatT(cell.n, max)) : pal.raised;
+        ctx.fillStyle = ramp(scale.level(cell.n));
         if (canRound) { ctx.beginPath(); ctx.roundRect(x, y, side, side, rad); ctx.fill(); } else ctx.fillRect(x, y, side, side);
         if (hover?.r === ri && hover.i === i) ring.push({ x, y, accent: false });
         else if (hotId && cell.id === hotId) ring.push({ x, y, accent: true });
@@ -79,7 +82,7 @@ function Grid({ rowsIn, max, pal, hotId, onRowHover }: { rowsIn: Omit<Row, "y" |
       ctx.strokeRect(r.x - o, r.y - o, side + 2 * o, side + 2 * o);
     }
     ring = [];
-  }, [lay, pal, width, max, hover, hotId]);
+  }, [lay, pal, width, scale, hover, hotId]);
 
   const locate = (e: PointerEvent<HTMLCanvasElement> | React.MouseEvent<HTMLCanvasElement>) => {
     const b = e.currentTarget.getBoundingClientRect(), px = e.clientX - b.left, py = e.clientY - b.top, { s, perLine, rows } = lay;
@@ -99,7 +102,7 @@ function Grid({ rowsIn, max, pal, hotId, onRowHover }: { rowsIn: Omit<Row, "y" |
     setHover(hit);
     show(e, <>
       <TipTitle>{cell.label}</TipTitle>
-      <TipRow color={cell.n > 0 ? heatRamp(pal)(heatT(cell.n, max)) : pal.faint} label="Cited elsewhere" value={cell.n > 0 ? `${nf(cell.n)}×` : "not cited"} />
+      <TipRow color={cell.n > 0 ? heatRamp(pal)(scale.level(cell.n)) : pal.faint} label="Cited elsewhere" value={cell.n > 0 ? `${nf(cell.n)}×` : "not cited"} />
       {cell.tr && <div className="mt-1.5 font-serif text-[12px] leading-snug text-muted">{cell.tr.length > 170 ? `${cell.tr.slice(0, 170).trimEnd()}…` : cell.tr}</div>}
       <TipHint>{row.title ? `${divisionLabel(row.key)} · ${row.title}` : divisionLabel(row.key)}</TipHint>
     </>);
@@ -112,7 +115,7 @@ function Grid({ rowsIn, max, pal, hotId, onRowHover }: { rowsIn: Omit<Row, "y" |
   };
   return (
     <div ref={ref} className="w-full">
-      <canvas ref={canvas} role="img" aria-label="Grid of verses, one cell per verse and one row per chapter, shaded by citation count. The same figures are listed below the grid."
+      <canvas ref={canvas} role="img" aria-label="Grid of verses, one cell per verse and one row per chapter, shaded in steps by how often the verse is cited elsewhere. The chapters and their citation totals are listed below the grid."
         style={{ width: "100%", height: lay.height, display: "block", cursor: "pointer" }} onPointerMove={onMove} onPointerLeave={() => { setHover(null); hide(); }} onClick={onClick} />
       <Tip tip={tip} />
     </div>
@@ -179,7 +182,7 @@ export default function HeatPage() {
   const top = useMemo(() => (stats.data?.topCited ?? []).filter(([id]) => scope === "all" || verseBook(id) === book).slice(0, 25), [stats.data, scope, book]);
   const topMax = top[0]?.[1] ?? 1;
   const ramp = heatRamp(pal);
-  const stops = [1, 10, 100, 1000].filter((v) => v < bookMax).concat(bookMax > 1 ? [bookMax] : []);
+  const scale = useMemo(() => heatScale(bookMax), [bookMax]);
 
   return (
     <Page wide>
@@ -193,26 +196,23 @@ export default function HeatPage() {
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
         <VizCard title={<>{BOOK_TITLES[book]}{groups.length > 1 && group ? <span className="text-muted"> · {group.label}</span> : null}</>}
           sub={toc.data ? <span className="tabular-nums">{nf(summary.verses)} verse entries · {nf(summary.cited)} cited at least once · {nf(summary.total)} citations</span> : undefined}
-          footer={<>Rows are chapters (numbered at left); long chapters wrap. {small ? "" : "Hover a row to load its exact verse list. "}Click a cell to open the verse.</>}>
+          footer={<>Rows are chapters (numbered at left); long chapters wrap. The colour steps are spaced on a logarithmic scale, because a few verses are cited hundreds of times and most a handful; each step’s range is written in the legend. {small ? "" : "Hover a row to load its exact verse list. "}Select a cell to open the verse.</>}>
           {toc.isLoading || counts.isLoading ? <Loading label="Laying out verses…" /> : toc.error || !toc.data ? <ErrorState error={toc.error ?? "Table of contents not available yet"} /> : (
             <>
-              <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-muted" aria-hidden>
-                <span className="flex items-center gap-1.5"><span className="size-3 rounded-[3px]" style={{ background: pal.raised }} />not cited</span>
-                <span className="flex items-center gap-2">
-                  <span>cited</span>
-                  <span className="relative block h-3 w-40 rounded-[3px]" style={{ background: `linear-gradient(to right, ${[0.24, 0.4, 0.55, 0.7, 0.85, 1].map((t) => ramp(t)).join(",")})` }} />
-                </span>
-                {stops.map((v) => <span key={v} className="flex items-center gap-1 tabular-nums"><span className="size-3 rounded-[3px]" style={{ background: ramp(heatT(v, bookMax)) }} />{nf(v)}×</span>)}
-              </div>
-              <Grid rowsIn={rows} max={bookMax} pal={pal} hotId={hotId} onRowHover={(k) => { if (!small) setWanted((w) => (w.includes(k) ? w : [...w, k])); }} />
+              <ul className="mb-3 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-xs text-muted" aria-label="Colour steps: how often a verse is cited elsewhere in the teachings">
+                <li className="font-medium text-ink">Times cited</li>
+                <li className="flex items-center gap-1.5"><span className="size-3 rounded-[3px]" style={{ background: ramp(0) }} />not cited</li>
+                {scale.legend.map((l) => <li key={l.to} className="flex items-center gap-1.5 tabular-nums"><span className="size-3 rounded-[3px]" style={{ background: ramp(l.level) }} />{range(l)}</li>)}
+              </ul>
+              <Grid rowsIn={rows} scale={scale} pal={pal} hotId={hotId} onRowHover={(k) => { if (!small) setWanted((w) => (w.includes(k) ? w : [...w, k])); }} />
               <details className="mt-4 text-sm">
-                <summary className="cursor-pointer text-muted hover:text-ink">Chapters as a list</summary>
+                <summary className="inline-flex min-h-9 cursor-pointer items-center text-xs font-medium text-accent hover:underline">Show the chapters as a list</summary>
                 <ol className="mt-2 grid grid-cols-1 gap-x-6 sm:grid-cols-2">
                   {divisions.map((d) => (
                     <li key={d.key} className="flex items-baseline gap-2 border-t border-line py-1.5">
                       <span className="w-6 shrink-0 text-right tabular-nums text-faint">{d.chapter}</span>
                       <Link to={to.chapter(d.key)} className="min-w-0 flex-1 truncate text-ink hover:text-accent">{d.title || divisionLabel(d.key)}</Link>
-                      <span className="shrink-0 tabular-nums text-muted">{nf(d.cites)} cites</span>
+                      <span className="shrink-0 tabular-nums text-muted">{nf(d.cites)} {d.cites === 1 ? "citation" : "citations"}</span>
                     </li>
                   ))}
                 </ol>

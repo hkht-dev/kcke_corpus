@@ -4,16 +4,19 @@ import { persist } from "zustand/middleware";
 
 /* ------------------------------------------------------------------ sections */
 export type Section = "scriptures" | "books" | "talks" | "qa" | "letters" | "explore" | "other";
-export const SECTIONS: Section[] = ["scriptures", "books", "talks", "qa", "letters", "explore", "other"];
-/** Colour follows the section (never its rank); text beside the swatch stays in ink tokens. */
+/** Fixed display order: the four collections that have a part of the site of their own, then the rest. */
+export const SECTIONS: Section[] = ["scriptures", "books", "talks", "letters", "qa", "explore", "other"];
+/** What is not a collection has no collection colour (design rule R2): one quiet hue for all of it. */
+export const NEUTRAL = "var(--faint)";
+/** Colour follows the collection (never the rank); text beside the swatch stays in ink tokens. */
 export const SECTION_META: Record<Section, { label: string; color: string; to: string }> = {
   scriptures: { label: "Scriptures", color: "var(--c-verses)", to: "/read" },
   books: { label: "Books", color: "var(--c-books)", to: "/books" },
   talks: { label: "Talks", color: "var(--c-lectures)", to: "/lectures" },
-  qa: { label: "Q&A", color: "var(--c-convo)", to: "/qa" },
   letters: { label: "Letters", color: "var(--c-letters)", to: "/letters" },
-  explore: { label: "Explore", color: "var(--muted)", to: "/explore" },
-  other: { label: "Elsewhere", color: "var(--faint)", to: "/" },
+  qa: { label: "Questions", color: NEUTRAL, to: "/qa" },
+  explore: { label: "Explore", color: NEUTRAL, to: "/explore" },
+  other: { label: "Other pages", color: NEUTRAL, to: "/" },
 };
 const isSection = (s: string): s is Section => (SECTIONS as string[]).includes(s);
 
@@ -111,6 +114,8 @@ interface SavedState {
   toggle: (t: { kind: string; id: string; title: string; href: string }) => boolean;
   setNote: (kind: string, id: string, note: string) => void;
   remove: (kind: string, id: string) => void;
+  /** put back a bookmark that was just removed (undo): same title, note and date */
+  restore: (item: SavedItem) => void;
   markAllDirty: () => void;
   markPushed: (pushed: string[], deleted: string[]) => void;
   /** after a successful push the account is the truth; keep only local rows that are still unsent */
@@ -138,6 +143,12 @@ export const useSaved = create<SavedState>()(persist((set, get) => ({
     const k = savedKey(kind, id);
     return { items: s.items.filter((i) => keyOf(i) !== k), dirty: s.dirty.filter((x) => x !== k), removed: cap([...s.removed.filter((x) => x !== k), k]) };
   }),
+  restore: (item) => set((s) => {
+    const k = keyOf(item);
+    if (s.items.some((i) => keyOf(i) === k)) return s;
+    const items = [...s.items, item].sort((a, b) => b.savedAt - a.savedAt);
+    return { items, dirty: cap([...s.dirty.filter((x) => x !== k), k]), removed: s.removed.filter((x) => x !== k) };
+  }),
   markAllDirty: () => set((s) => ({ dirty: cap(s.items.map(keyOf), 5000) })),
   markPushed: (pushed, deleted) => set((s) => ({ dirty: s.dirty.filter((k) => !pushed.includes(k)), removed: s.removed.filter((k) => !deleted.includes(k)) })),
   replaceFromRemote: (remote) => set((s) => {
@@ -149,36 +160,50 @@ export const useSaved = create<SavedState>()(persist((set, get) => ({
   reset: () => set({ items: [], dirty: [], removed: [] }),
 }), { name: "vani-saved", version: 1 }));
 
-export const KIND_META: Record<string, { label: string; plural: string; color: string }> = {
-  verse: { label: "Verse", plural: "Verses", color: "var(--c-verses)" },
-  chapter: { label: "Chapter", plural: "Chapters", color: "var(--c-books)" },
-  lecture: { label: "Talk", plural: "Talks", color: "var(--c-lectures)" },
-  letter: { label: "Letter", plural: "Letters", color: "var(--c-letters)" },
-  qa: { label: "Q&A", plural: "Q&A", color: "var(--c-convo)" },
-  word: { label: "Word", plural: "Words", color: "var(--muted)" },
-  place: { label: "Place", plural: "Places", color: "var(--muted)" },
-  person: { label: "Person", plural: "People", color: "var(--muted)" },
-  day: { label: "Day", plural: "Days", color: "var(--muted)" },
-  song: { label: "Song", plural: "Songs", color: "var(--c-convo)" },
-  // knowledge pages — the kind strings are the ones saved by src/features/kg (ConceptPage and CATALOGS[...].kind),
-  // the colours are the tints those catalogues use themselves
-  concept: { label: "Concept", plural: "Concepts", color: "var(--accent)" },
-  "kg-question": { label: "Question", plural: "Questions", color: "var(--accent)" },
-  "kg-analogy": { label: "Analogy", plural: "Analogies", color: "var(--c-verses)" },
-  "kg-view": { label: "View answered", plural: "Views answered", color: "var(--c-letters)" },
-  "kg-process": { label: "Process", plural: "Processes", color: "var(--c-lectures)" },
-  "kg-instruction": { label: "Instruction", plural: "Instructions", color: "var(--c-books)" },
-  "kg-story": { label: "Story", plural: "Stories", color: "var(--c-convo)" },
+/**
+ * Kinds of saved item. `color` is set only for the five collections (design rule R2: verses, talks, letters, books,
+ * songs); everything else is neutral. `group` is the filter the kind falls under on /me, in the order of SAVED_GROUPS.
+ * The kind strings of the knowledge layer are the ones saved by src/features/kg (ConceptPage and CATALOGS[...].kind).
+ */
+export type SavedGroup = "verses" | "chapters" | "talks" | "letters" | "books" | "songs" | "questions" | "knowledge" | "people" | "places" | "words" | "days" | "other";
+export const SAVED_GROUPS: { id: SavedGroup; label: string }[] = [
+  { id: "verses", label: "Verses" }, { id: "chapters", label: "Chapters" }, { id: "talks", label: "Talks" }, { id: "letters", label: "Letters" },
+  { id: "books", label: "Books" }, { id: "songs", label: "Songs" }, { id: "questions", label: "Questions asked" }, { id: "knowledge", label: "Knowledge" },
+  { id: "people", label: "People" }, { id: "places", label: "Places" }, { id: "words", label: "Words" }, { id: "days", label: "Days" }, { id: "other", label: "Other" },
+];
+export interface KindMeta { label: string; plural: string; color: string; group: SavedGroup; /** from the AI-extracted knowledge layer */ kg?: boolean }
+export const KIND_META: Record<string, KindMeta> = {
+  verse: { label: "Verse", plural: "Verses", color: "var(--c-verses)", group: "verses" },
+  chapter: { label: "Chapter", plural: "Chapters", color: "var(--c-verses)", group: "chapters" },
+  lecture: { label: "Talk", plural: "Talks", color: "var(--c-lectures)", group: "talks" },
+  letter: { label: "Letter", plural: "Letters", color: "var(--c-letters)", group: "letters" },
+  song: { label: "Song", plural: "Songs", color: "var(--c-songs)", group: "songs" },
+  qa: { label: "Question asked", plural: "Questions asked", color: NEUTRAL, group: "questions" },
+  word: { label: "Word", plural: "Words", color: NEUTRAL, group: "words" },
+  place: { label: "Place", plural: "Places", color: NEUTRAL, group: "places" },
+  person: { label: "Person", plural: "People", color: NEUTRAL, group: "people" },
+  day: { label: "Day", plural: "Days", color: NEUTRAL, group: "days" },
+  concept: { label: "Concept", plural: "Concepts", color: NEUTRAL, group: "knowledge", kg: true },
+  "kg-question": { label: "Question", plural: "Questions", color: NEUTRAL, group: "knowledge", kg: true },
+  "kg-analogy": { label: "Analogy", plural: "Analogies", color: NEUTRAL, group: "knowledge", kg: true },
+  "kg-view": { label: "View answered", plural: "Views answered", color: NEUTRAL, group: "knowledge", kg: true },
+  "kg-process": { label: "Process", plural: "Processes", color: NEUTRAL, group: "knowledge", kg: true },
+  "kg-instruction": { label: "Instruction", plural: "Instructions", color: NEUTRAL, group: "knowledge", kg: true },
+  "kg-story": { label: "Story", plural: "Stories", color: NEUTRAL, group: "knowledge", kg: true },
 };
+/** A chapter of a prose book is saved with the same kind as a chapter of scripture; the address tells them apart. */
+const BOOK_CHAPTER: KindMeta = { label: "Book chapter", plural: "Book chapters", color: "var(--c-books)", group: "books" };
 /** A kind this table does not know yet still reads as words, never as a code: "kg-new_thing" → "New thing". */
 const plainKind = (kind: string) => {
   const s = kind.replace(/^kg-/, "").replace(/[-_]+/g, " ").trim();
   return s ? s[0].toUpperCase() + s.slice(1) : "Saved";
 };
-export const kindMeta = (kind: string) => {
+export const kindMeta = (kind: string, href?: string): KindMeta => {
+  if (kind === "chapter" && href?.startsWith("/books/")) return BOOK_CHAPTER;
   if (Object.prototype.hasOwnProperty.call(KIND_META, kind)) return KIND_META[kind];
   const label = plainKind(kind);
-  return { label, plural: label, color: "var(--faint)" };
+  const kg = kind.startsWith("kg-");
+  return { label, plural: label, color: NEUTRAL, group: kg ? "knowledge" : "other", kg };
 };
 
 /* ------------------------------------------------------------------ reading progress */
@@ -221,17 +246,40 @@ export const useProgress = create<ProgressState>()(persist((set, get) => ({
   reset: () => set({ books: {}, dirty: [] }),
 }), { name: "vani-progress", version: 1 }));
 
+/* ------------------------------------------------------------------ reading traces kept by other features */
+/**
+ * Kept in this browser only, by other parts of the site (never synced). They say what a reader was reading, so
+ * "Delete my data" removes these keys too and "Export my data" includes them (see ./mydata and ./sync).
+ */
+export const DEVICE_TRACES: { key: string; what: string }[] = [
+  { key: "vani-last", what: "the last text you opened" },
+  { key: "vani-reader-pos", what: "the verse you reached in each chapter" },
+  { key: "vani-talk-pos", what: "the passage you reached in each talk" },
+  { key: "vani-journeys", what: "the stops you visited on guided journeys" },
+  { key: "vani-palette-recent", what: "the pages you last opened from quick search" },
+];
+
 /* ------------------------------------------------------------------ formatting */
-/** 0m · 12m · 1h 05m */
+/**
+ * One rule for every figure of reading time: time that has been read is counted in WHOLE minutes completed (5 min 41 s
+ * reads "5 min"), time still to go is rounded up — so "5 min read" and "10 min to go" always add up to the goal.
+ */
+/** compact, for the header: 0m · 12m · 1h 05m */
 export function fmtDur(seconds: number): string {
   const m = Math.floor(seconds / 60);
   if (m < 60) return `${m}m`;
   return `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, "0")}m`;
 }
-/** "42 sec" · "12 min" · "1 h 5 min" — for tooltips and prose */
+/** hours and whole minutes read: { h: 1, m: 5 } */
+export const splitDur = (seconds: number) => { const m = Math.floor(Math.max(0, seconds) / 60); return { h: Math.floor(m / 60), m: m % 60 }; };
+/** "42 sec" · "12 min" · "1 h 5 min" — time read, in words */
 export function fmtLong(seconds: number): string {
-  if (seconds < 60) return `${Math.round(seconds)} sec`;
-  const m = Math.round(seconds / 60);
-  if (m < 60) return `${m} min`;
-  return `${Math.floor(m / 60)} h ${m % 60} min`;
+  if (seconds < 60) return `${Math.floor(Math.max(0, seconds))} sec`;
+  const { h, m } = splitDur(seconds);
+  return h ? `${h} h ${m} min` : `${m} min`;
+}
+/** "10 min" · "1 h 5 min" — time still to go, rounded up to the minute */
+export function fmtLeft(seconds: number): string {
+  const m = Math.ceil(Math.max(0, seconds) / 60);
+  return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`;
 }

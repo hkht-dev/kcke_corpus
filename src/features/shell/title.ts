@@ -1,7 +1,7 @@
 /**
  * The title of the browser tab.
  *
- * A page may name itself — `setPageTitle("Open data")` in an effect, or a plain `document.title = …` — and that title is
+ * A page may name itself — `usePageTitle("Open data")`, or a plain `document.title = …` in an effect — and that title is
  * kept for as long as the reader stays on that page. Every other page is named here:
  *   · a page of the site menu by its name in the menu ("Talks", "Globe"), so the tab says what the menu said;
  *   · any other page by its heading (`main h1`), which may arrive late and may change,
@@ -11,7 +11,7 @@
  *
  * The layout calls `useTabTitle(location.key)`; nothing else is needed.
  */
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { NAV_GROUPS } from "@/components/shell/nav";
 import { fmtDate } from "@/lib/refs";
 
@@ -23,11 +23,16 @@ export function pageTitle(...parts: (string | null | undefined | false)[]): stri
   return said.length ? `${said.join(" · ")} — ${SITE}` : SITE_TITLE;
 }
 
-/** For a page that names itself: `useEffect(() => setPageTitle("Open data"), [])`. Holds until the reader leaves the page. */
-export function setPageTitle(...parts: (string | null | undefined | false)[]) {
+/**
+ * For a page that names itself: `usePageTitle("Open data")`, `usePageTitle(query && `“${query}”`, "Search")`.
+ * The title holds until the reader leaves the page. (Set before the browser paints, so the heading's title never shows first.)
+ */
+export function usePageTitle(...parts: (string | null | undefined | false)[]) {
   const title = pageTitle(...parts);
-  own = { path: currentPath(), title };
-  if (document.title !== title) document.title = title;
+  useLayoutEffect(() => {
+    own = { path: currentPath(), title };
+    if (document.title !== title) document.title = title;
+  }, [title]);
 }
 
 /* ---------- what a page is called when it does not say ---------- */

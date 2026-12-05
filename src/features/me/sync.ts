@@ -7,7 +7,7 @@
  */
 import { create } from "zustand";
 import { getSession, supabase, supabaseRest } from "./supabase";
-import { savedKey, timeRows, useProgress, useSaved, useTime, type SavedItem, type TimeRow } from "./store";
+import { DEFAULT_GOAL, DEVICE_TRACES, savedKey, timeRows, useProgress, useSaved, useTime, type SavedItem, type TimeRow } from "./store";
 
 interface SyncStatus { syncing: boolean; lastSyncAt: number | null; error: string | null }
 export const useSyncStatus = create<SyncStatus>(() => ({ syncing: false, lastSyncAt: null, error: null }));
@@ -181,33 +181,76 @@ export function flushBeacon(): void {
   } catch { /* ignore */ }
 }
 
-/** "Delete my data": clears this device and, when signed in, every row of the account. */
-export async function deleteAllData(): Promise<{ remote: "deleted" | "skipped" | "failed"; error?: string }> {
-  let remote: "deleted" | "skipped" | "failed" = "skipped"; let error: string | undefined;
-  const session = getSession();
-  if (supabase && session) {
-    const uid = session.user.id;
-    const rpc = await supabase.rpc("delete_my_data");
-    if (rpc.error) {
-      const res = await Promise.all([
-        supabase.from("reading_time").delete().eq("user_id", uid),
-        supabase.from("saved_items").delete().eq("user_id", uid),
-        supabase.from("reading_progress").delete().eq("user_id", uid),
-      ]);
-      const failed = res.find((r) => r.error);
-      remote = failed ? "failed" : "deleted"; error = failed?.error ? msg(failed.error) : undefined;
-    } else remote = "deleted";
-    // Highlights and their notes are personal data too. Deleted here as well as in delete_my_data()
-    // (migration 0004), so the promise holds whichever version of the function the database runs.
-    const hl = await supabase.from("highlights").delete().eq("user_id", uid);
-    if (hl.error && remote !== "failed") { remote = "failed"; error = msg(hl.error); }
-  }
-  useTime.getState().reset(); useSaved.getState().reset(); useProgress.getState().reset();
-  try { localStorage.removeItem("vani-last"); } catch { /* ignore */ }
+export interface DeleteResult {
+  /**
+   * deleted  gone from the account and from this device
+   * skipped  no account in use: gone from this device
+   * partial  everything but the highlights is gone; the highlights could not be deleted from the account and are still here
+   * failed   the account could not be reached: NOTHING was deleted, here or there
+   */
+  remote: "deleted" | "skipped" | "partial" | "failed";
+  error?: string;
+}
+/**
+ * "Delete my data". With an account it is all or nothing: the account is emptied first, and this device only after
+ * that worked — a device cleared while the account still holds everything would simply fill up again at the next sync.
+ * What it removes is listed in ./mydata (the synced record and the reading traces other features keep in this browser);
+ * the look of the site and books saved for offline are not personal data and stay.
+ */
+export async function deleteAllData(): Promise<DeleteResult> {
+  let remote: DeleteResult["remote"] = "skipped"; let error: string | undefined;
+  // let a sync that is under way finish, and keep new ones out: rows it fetched before the delete must not come back
+  for (let i = 0; busy && i < 80; i++) await new Promise((r) => setTimeout(r, 100));
+  busy = true;
   try {
-    // another feature's store: emptied directly — its clear() would queue account deletions that were just done above
-    const { useHighlights } = await import("@/features/highlights/store");
-    if (remote !== "failed") useHighlights.setState({ items: [], dirty: {}, removed: {}, synced: {}, syncedUser: null });
-  } catch { /* the feature is not part of this build */ }
-  return { remote, error };
+    const session = getSession();
+    if (supabase && session) {
+      const uid = session.user.id;
+      if (typeof navigator !== "undefined" && navigator.onLine === false) return { remote: "failed", error: "this device is offline" };
+      let rpcError: unknown = null;
+      try { rpcError = (await supabase.rpc("delete_my_data")).error; } catch (e) { rpcError = e; }
+      if (rpcError) {
+        // older database without the function: delete table by table, and put the goal back as the function does
+        try {
+          const res = await Promise.all([
+            supabase.from("reading_time").delete().eq("user_id", uid),
+            supabase.from("saved_items").delete().eq("user_id", uid),
+            supabase.from("reading_progress").delete().eq("user_id", uid),
+            supabase.from("profiles").upsert({ id: uid, daily_goal_minutes: DEFAULT_GOAL }, { onConflict: "id" }),
+          ]);
+          const failed = res.find((r) => r.error);
+          if (failed?.error) error = msg(failed.error);
+        } catch (e) { error = msg(e); }
+        if (error) {
+          // some tables may have been emptied before the failure: send everything again at the next sync, so that
+          // "nothing was deleted" stays true for the account as well
+          useTime.setState((s) => ({ dirtyDays: Object.keys(s.days), goalDirty: true }));
+          useSaved.getState().markAllDirty(); useProgress.getState().markAllDirty();
+          return { remote: "failed", error };
+        }
+      }
+      remote = "deleted";
+      // Highlights and their notes are personal data too. Deleted here as well as in delete_my_data()
+      // (migration 0004), so the promise holds whichever version of the function the database runs.
+      try {
+        const hl = await supabase.from("highlights").delete().eq("user_id", uid);
+        if (hl.error) { remote = "partial"; error = msg(hl.error); }
+      } catch (e) { remote = "partial"; error = msg(e); }
+    }
+    useTime.getState().reset(); useSaved.getState().reset(); useProgress.getState().reset();
+    for (const { key } of DEVICE_TRACES) { try { localStorage.removeItem(key); } catch { /* ignore */ } }
+    try {
+      // the journeys keep their progress in a store of their own: empty it in memory too, or it would be written back
+      const { useProgress: journeys } = await import("@/features/journeys/progress");
+      journeys.setState({ p: {} });
+    } catch { /* the feature is not part of this build */ }
+    try {
+      // another feature's store: emptied directly — its clear() would queue account deletions that were just done above
+      const { useHighlights } = await import("@/features/highlights/store");
+      if (remote !== "partial") useHighlights.setState({ items: [], dirty: {}, removed: {}, synced: {}, syncedUser: null });
+    } catch { /* the feature is not part of this build */ }
+    return { remote, error };
+  } finally {
+    busy = false;
+  }
 }

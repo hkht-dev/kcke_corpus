@@ -99,8 +99,9 @@ function createEngine(canvas: HTMLCanvasElement, wrap: HTMLDivElement, ctx: Canv
         showHint(`Hold ${mac ? "⌘" : "Ctrl"} and scroll to zoom the graph`);
         return false;
       }
+      // a second finger that lands while the page is already scrolling cannot take the gesture over: leave it to the page
       const touches = (e as TouchEvent).touches;
-      if (touches) return touches.length > 1;
+      if (touches) return touches.length > 1 && e.cancelable;
       return !(e as MouseEvent).button;
     })
     // a pinch on a trackpad arrives as small Ctrl+wheel steps and is amplified; the notches of a real wheel are not
@@ -116,11 +117,12 @@ function createEngine(canvas: HTMLCanvasElement, wrap: HTMLDivElement, ctx: Canv
   canvas.addEventListener("touchstart", onTouchStart, { passive: true });
   canvas.addEventListener("touchmove", onTouchMove, { passive: true });
 
-  const pick = (px: number, py: number): SNode | null => {
+  /** the node under a point of the canvas; `slop` widens every mark by that many screen pixels (more for a finger) */
+  const pick = (px: number, py: number, slop = 5): SNode | null => {
     const [x, y] = t.invert([px, py]);
     let best: SNode | null = null, bd = Infinity;
     for (const n of snodes) {
-      const dx = (n.x ?? 0) - x, dy = (n.y ?? 0) - y, d2 = dx * dx + dy * dy, rr = n.d.r + 5 / t.k;
+      const dx = (n.x ?? 0) - x, dy = (n.y ?? 0) - y, d2 = dx * dx + dy * dy, rr = n.d.r + slop / t.k;
       if (d2 <= rr * rr && d2 < bd) { best = n; bd = d2; }
     }
     return best;
@@ -146,7 +148,7 @@ function createEngine(canvas: HTMLCanvasElement, wrap: HTMLDivElement, ctx: Canv
   // one place for choosing a node, whatever the pointer: the click (a mouse click, a pen or finger tap)
   const onClick = (e: MouseEvent) => {
     const rect = canvas.getBoundingClientRect();
-    const n = pick(e.clientX - rect.left, e.clientY - rect.top);
+    const n = pick(e.clientX - rect.left, e.clientY - rect.top, (e as PointerEvent).pointerType === "touch" ? 14 : 5);
     if (n) getProps().onNodeClick?.(n.id);
   };
   canvas.addEventListener("click", onClick);
@@ -346,7 +348,7 @@ function createEngine(canvas: HTMLCanvasElement, wrap: HTMLDivElement, ctx: Canv
       }
       if (drawn > 140 && pr < 4) continue;
       const big = pr >= 5;
-      const font = `${big ? 600 : 500} ${big ? 12.5 : 11}px ${sans}`; ctx.font = font;
+      const font = `${big ? 600 : 500} ${big ? 13 : 12}px ${sans}`; ctx.font = font;
       const text = n.d.label.length > 30 ? `${n.d.label.slice(0, 29)}…` : n.d.label;
       // under the mark; a label that would run into one already placed tries above, then right, then left of it
       const tw = measure(font, text), rr = n.d.r * t.k * (n.d.shape === "diamond" || n.d.shape === "triangle" ? 1.25 : 1);

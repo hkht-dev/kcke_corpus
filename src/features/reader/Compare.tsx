@@ -1,30 +1,41 @@
-/* /compare/:id — two or three talks on the same verse, side by side. */
+/* /compare/:id — two or three talks that cite the same verse, side by side.
+ *
+ * What the page is for: reading what was said about one verse on different days. So it shows, for each chosen talk,
+ * only the passages (segments) that cite the verse, as a dialogue with its speakers — the same turns as the talk page —
+ * and, between the columns, what else the chosen talks have in common: the other verses cited in all of them.
+ * The choice lives in the address (?a=…&b=…&c=…&n=3&all=1), so a comparison can be bookmarked or sent to a reader. */
 import { useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { ArrowUpRight, Minus, Plus } from "lucide-react";
 import { useLecture, useLectureMap, useVerse, useXref } from "@/lib/data";
 import type { LectureStub, RawSegment } from "@/lib/types";
-import { catLabel, fmtDate, rawPath, to, verseBook } from "@/lib/refs";
-import { ErrorState, Loading, Page, PageHeader } from "@/components/ui";
-import { Inline, RichText } from "@/components/RichText";
+import { catLabel, fmtDate, rawPath, to, verseBook, verseLabel } from "@/lib/refs";
+import { ErrorState, nf, Page, PageHeader } from "@/components/ui";
+import { Inline, RichText, VerseRef } from "@/components/RichText";
+import { RefContext, TurnView } from "@/features/lectures/Transcript";
+import { VERSE_CHIP, makeResolver, nameKey, parseTalk, readTime, voicesOf, type Turn, type Voice } from "@/features/lectures/lib";
 import { cn } from "@/lib/cn";
-import { btn, Eyebrow, Segmented, SizeControl, SourceLink } from "./bits";
+import { btn, Segmented, SourceLink } from "./bits";
+import { BodySkeleton, TextSkeleton } from "./skeleton";
 import { fullLabel, parseId, sameVerse, useDocTitle } from "./lib";
 
 interface Option { id: string; stub: LectureStub; segs: number[]; topical: boolean }
 const SLOTS = ["a", "b", "c"] as const;
+const COUNT_WORD = ["", "", "two", "three"];
 
-/** Is this lecture a class on the verse itself (rather than one that merely quotes it)? Lecture ids carry their topic: 681129_BG_2_13_LOS_ANGELES. */
-function isTopical(lectureId: string, title: string, verseId: string): boolean {
+/** Is this talk a class on the verse itself (rather than one that merely quotes it)? The index says so for most talks
+ *  (`tv`: the verses a class is about); the id and the title are the fallback: 681129_BG_2_13_LOS_ANGELES,
+ *  "Bhagavad-gītā 5.7–13". */
+function isTopical(stub: LectureStub, verseId: string): boolean {
+  if ((stub.tv ?? []).some((r) => sameVerse(r, verseId))) return true;
   const p = parseId(verseId);
   if (!p) return false;
-  const m = lectureId.match(/^\d+_(BG|SB|CC|ISO|NOI)_((?:ADI|MADHYA|ANTYA)_)?(\d+(?:_\d+)*)(?:_|$)/);
+  const m = stub.id.match(/^\d+_(BG|SB|CC|ISO|NOI)_((?:ADI|MADHYA|ANTYA)_)?(\d+(?:_\d+)*)(?:_|$)/);
   if (m && m[1] === p.book) {
     const ref = `${m[1]}_${m[2] ?? ""}${m[3]}`;
     if (sameVerse(ref, verseId)) return true;
   }
-  // title ranges such as "Bhagavad-gītā 5.7–13"
-  const t = title.match(/(\d+)\.(\d+)(?:\.(\d+))?\s*[–-]\s*(\d+)\s*$/);
+  const t = stub.t.match(/(\d+)\.(\d+)(?:\.(\d+))?\s*[–-]\s*(\d+)\s*$/);
   if (t && verseBook(verseId) === (m?.[1] ?? "")) {
     const head = [t[1], t[2], t[3]].filter(Boolean).map(Number);
     const start = head[head.length - 1], end = Number(t[4]);
@@ -33,6 +44,7 @@ function isTopical(lectureId: string, title: string, verseId: string): boolean {
   }
   return false;
 }
+const dateLine = (s: LectureStub, month: "long" | "short" = "long") => (s.d ? fmtDate(s.d, { year: "numeric", month, day: "numeric" }) : "Undated");
 
 export default function Compare() {
   const { id = "" } = useParams();
@@ -48,8 +60,11 @@ export default function Compare() {
     if (!x.data || !lm.data) return [];
     const by = new Map<string, number[]>();
     for (const [k, src, seg] of x.data) { if (k !== "L") continue; const a = by.get(src) ?? []; if (seg != null && !a.includes(seg)) a.push(seg); by.set(src, a); }
-    return [...by].flatMap(([lid, segs]) => { const stub = lm.data!.get(lid); return stub ? [{ id: lid, stub, segs: segs.sort((a, b) => a - b), topical: isTopical(lid, stub.t, id) }] : []; })
-      .sort((a, b) => Number(b.topical) - Number(a.topical) || b.segs.length - a.segs.length || (a.stub.d ?? "9").localeCompare(b.stub.d ?? "9"));
+    return [...by].flatMap(([lid, segs]) => {
+      const stub = lm.data!.get(lid);
+      if (!stub || (stub.dupOf && by.has(stub.dupOf))) return [];           // a second file of the same recording is not another talk
+      return [{ id: lid, stub, segs: segs.sort((a, b) => a - b), topical: isTopical(stub, id) }];
+    }).sort((a, b) => Number(b.topical) - Number(a.topical) || b.segs.length - a.segs.length || (a.stub.d ?? "9").localeCompare(b.stub.d ?? "9"));
   }, [x.data, lm.data, id]);
 
   const n = Math.min(Math.max(Number(sp.get("n")) || 2, 2), Math.min(3, Math.max(2, options.length)));
@@ -70,56 +85,84 @@ export default function Compare() {
     for (const [k, v] of Object.entries(kv)) { if (v == null) next.delete(k); else next.set(k, v); }
     setSp(next, { replace: true });
   };
+  /* what the chosen talks share besides this verse: the other verses cited in every one of them */
+  const shared = useMemo(() => {
+    const chosen = picks.filter((p): p is Option => !!p);
+    if (chosen.length < 2) return [];
+    const [first, ...rest] = chosen.map((p) => new Set(p.stub.refs ?? []));
+    return [...first].filter((r) => !sameVerse(r, id) && rest.every((s) => s.has(r)));
+  }, [picks, id]);
 
   const loading = x.isLoading || lm.isLoading;
   const dated = options.filter((o) => o.stub.d).map((o) => o.stub.d!).sort();
+  const classes = options.filter((o) => o.topical).length;
+  const col = Math.min(mobile, n - 1);
   return (
     <Page wide>
       <PageHeader
         crumbs={[{ label: "Scriptures", to: to.library() }, { label: label, to: to.verse(id) }, { label: "Compare talks" }]}
         eyebrow="Side by side"
         title={<>Talks on {label}</>}
-        lede={options.length ? <>Śrīla Prabhupāda spoke on this verse in <span className="tabular-nums text-ink">{options.length}</span> recorded talks{dated.length > 1 && <> between {fmtDate(dated[0], { year: "numeric" })} and {fmtDate(dated[dated.length - 1], { year: "numeric" })}</>}. Choose {n === 3 ? "three" : "two"} and read the relevant passages together.</> : undefined}
+        lede={options.length ? <>
+          <span className="tabular-nums text-ink">{nf(options.length)}</span> recorded {options.length === 1 ? "talk cites" : "talks cite"} this verse
+          {dated.length > 1 && dated[0].slice(0, 4) !== dated[dated.length - 1].slice(0, 4) && <>, from {dated[0].slice(0, 4)} to {dated[dated.length - 1].slice(0, 4)}</>}
+          {classes > 0 && classes < options.length && <>; <span className="tabular-nums text-ink">{nf(classes)}</span> of them {classes === 1 ? "is a class" : "are classes"} on the verse itself</>}.
+          {options.length > 1 && <> Choose {COUNT_WORD[n]} and read what was said about it, side by side.</>}
+        </> : undefined}
       />
 
       {verse.data && (
         <figure className="card mx-auto mb-8 max-w-3xl p-5 text-center sm:p-7">
           <div lang="sa-Latn" className="whitespace-pre-line font-serif text-lg italic leading-relaxed text-muted">{(verse.data.verse_text_iast || verse.data.verse_text || "").replace(/\n{2,}/g, "\n")}</div>
           <figcaption className="mt-4 text-pretty font-serif text-lg font-semibold leading-snug text-ink"><Inline text={verse.data.translation} /></figcaption>
-          <Link to={to.verse(id)} className="mt-3 inline-flex items-center gap-1 text-sm text-accent hover:underline">Open {label}<ArrowUpRight className="size-3.5" /></Link>
+          <Link to={to.verse(id)} className="mt-3 inline-flex items-center gap-1 text-sm text-accent hover:underline max-sm:min-h-11">Open {label}<ArrowUpRight className="size-3.5" aria-hidden /></Link>
         </figure>
       )}
 
-      {loading ? <Loading label="Finding talks on this verse…" />
+      {loading ? <BodySkeleton label="Finding the talks that cite this verse…" />
         : x.error ? <ErrorState error={x.error} />
         : options.length < 2 ? (
           <div className="card p-8 text-center text-muted">
             {options.length === 1 ? "Only one recorded talk cites this verse, so there is nothing to compare yet." : "No recorded talk cites this verse."}
-            <div className="mt-4 flex justify-center gap-2">
+            <div className="mt-4 flex flex-wrap justify-center gap-2">
               {options[0] && <Link to={to.lecture(options[0].id, options[0].segs[0])} className={btn}>Open the talk</Link>}
               <Link to={to.verse(id)} className={btn}>Back to the verse</Link>
             </div>
           </div>
         ) : (
           <>
-            <div className="mb-4 flex flex-wrap items-center gap-2">
+            <div className="mb-4 flex items-center gap-2">
               <Segmented label="Passages shown" value={whole ? "all" : "rel"} onChange={(v) => patch({ all: v === "all" ? "1" : null })}
-                options={[{ value: "rel", label: "Passages on the verse", title: "Only the segments that cite or discuss this verse" }, { value: "all", label: "Whole talks" }]} />
+                options={[
+                  { value: "rel", label: <><span className="sm:hidden">Passages</span><span className="max-sm:hidden">Passages on the verse</span></>, title: "Only the segments that cite or discuss this verse" },
+                  { value: "all", label: "Whole talks", title: "Every segment of each talk" },
+                ]} />
               {options.length > 2 && (
-                <button type="button" onClick={() => { patch({ n: n === 3 ? null : "3" }); setMobile(0); }} className={btn}>
-                  {n === 3 ? <Minus className="size-4" /> : <Plus className="size-4" />}{n === 3 ? "Two columns" : "Add a third talk"}
+                <button type="button" onClick={() => { patch({ n: n === 3 ? null : "3" }); setMobile(0); }} className={cn(btn, "ml-auto max-sm:min-h-11")}
+                  aria-label={n === 3 ? "Show two talks" : "Add a third talk"}>
+                  {n === 3 ? <Minus className="size-4" aria-hidden /> : <Plus className="size-4" aria-hidden />}
+                  <span className="max-sm:hidden">{n === 3 ? "Two talks" : "Add a third talk"}</span><span className="sm:hidden">{n === 3 ? "Two" : "Third talk"}</span>
                 </button>
               )}
-              <SizeControl className="ml-auto" />
             </div>
-            <div className="mb-3 md:hidden">
-              <Segmented label="Column shown" value={String(mobile)} onChange={(v) => setMobile(Number(v))} className="w-full [&>button]:flex-1 [&>button]:justify-center"
-                options={picks.map((p, i) => ({ value: String(i), label: p ? fmtDate(p.stub.d, { year: "numeric", month: "short" }) : `Talk ${i + 1}` }))} />
+
+            {shared.length > 0 && (
+              <div className="mb-5 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-sm text-muted">
+                <span className="label mr-1">Also cited in {n === 3 && picks[2] ? "all three" : "both"} talks</span>
+                {shared.slice(0, 10).map((r) => <VerseRef key={r} id={r} className={VERSE_CHIP}>{verseLabel(r)}</VerseRef>)}
+                {shared.length > 10 && <span className="text-xs tabular-nums text-faint">and {nf(shared.length - 10)} more</span>}
+              </div>
+            )}
+
+            {/* a phone shows one talk at a time; the switch stays in reach while the passage scrolls */}
+            <div className="sticky top-14 z-10 -mx-4 mb-3 border-b border-line bg-bg/95 px-4 py-2 backdrop-blur md:hidden">
+              <Segmented label="Talk shown" value={String(col)} onChange={(v) => setMobile(Number(v))} className="w-full [&>button]:flex-1 [&>button]:justify-center"
+                options={picks.map((p, i) => ({ value: String(i), label: p?.stub.d ? fmtDate(p.stub.d, { year: "numeric", month: "short" }) : `Talk ${i + 1}` }))} />
             </div>
             <div className={cn("grid grid-cols-1 gap-5 md:gap-6", n === 3 ? "md:grid-cols-3" : "md:grid-cols-2")}>
               {picks.map((p, i) => (
-                <Column key={`${i}-${p?.id}`} slot={i} option={p} options={options} taken={picks.filter((o, j) => j !== i && o).map((o) => o!.id)} verseId={id} whole={whole}
-                  onPick={(lid) => patch({ [SLOTS[i]]: lid })} className={i === mobile ? "" : "hidden md:block"} />
+                <Column key={`${i}-${p?.id}`} slot={i} option={p} options={options} taken={picks.filter((o, j) => j !== i && o).map((o) => o!.id)} verseId={id} verseName={label} whole={whole}
+                  onPick={(lid) => patch({ [SLOTS[i]]: lid })} className={i === col ? "" : "hidden md:block"} />
               ))}
             </div>
           </>
@@ -128,58 +171,91 @@ export default function Compare() {
   );
 }
 
-function Column({ slot, option, options, taken, verseId, whole, onPick, className }: { slot: number; option?: Option; options: Option[]; taken: string[]; verseId: string; whole: boolean; onPick: (id: string) => void; className?: string }) {
+/** The turns of one segment, as on the talk page: Śrīla Prabhupāda's words as running text, the others as replies. */
+function Passage({ turns, voices, dialogue }: { turns: Turn[]; voices: Map<string, Voice>; dialogue: boolean }) {
+  let prev = "";
+  return (
+    <>
+      {turns.map((t) => {
+        const key = nameKey(t.speaker);
+        const voice = voices.get(key);
+        if (!voice) return null;
+        const showName = t.isP ? dialogue && prev !== key : prev !== key;
+        prev = key;
+        return <TurnView key={t.key} turn={t} voice={voice} showName={showName} dim={false} />;
+      })}
+    </>
+  );
+}
+
+function Column({ slot, option, options, taken, verseId, verseName, whole, onPick, className }: {
+  slot: number; option?: Option; options: Option[]; taken: string[]; verseId: string; verseName: string; whole: boolean; onPick: (id: string) => void; className?: string;
+}) {
   const q = useLecture(option?.id, option?.stub.col);
   const lec = q.data;
-  const segs = useMemo<{ list: RawSegment[]; exact: boolean }>(() => {
-    if (!lec || !option) return { list: [], exact: true };
-    const all = lec.segments ?? [];
-    if (whole) return { list: all, exact: true };
-    let list = all.filter((s) => option.segs.includes(s.segment_index));
-    if (!list.length) list = all.filter((s) => [...(s.segment_discussed_refs ?? []), ...(s.verse_refs ?? [])].some((r) => sameVerse(r, verseId)));
-    return list.length ? { list, exact: true } : { list: all.slice(0, 2), exact: false };
-  }, [lec, option, whole, verseId]);
+  const all = useMemo<RawSegment[]>(() => lec?.segments ?? [], [lec]);
+  const parsed = useMemo(() => parseTalk(all), [all]);
+  const voices = useMemo(() => voicesOf(parsed), [parsed]);
+  const voiceMap = useMemo(() => new Map(voices.map((v) => [v.key, v])), [voices]);
+  const resolve = useMemo(() => makeResolver(option?.stub.refs ?? []), [option]);
+  /* the segments that cite the verse: the index names them; the file's own refs are the fallback */
+  const cites = useMemo(() => {
+    if (!option) return new Set<number>();
+    const named = all.filter((s) => option.segs.includes(s.segment_index));
+    const list = named.length ? named : all.filter((s) => [...(s.segment_discussed_refs ?? []), ...(s.verse_refs ?? [])].some((r) => sameVerse(r, verseId)));
+    return new Set(list.map((s) => s.segment_index));
+  }, [all, option, verseId]);
+  const shown = useMemo(() => {
+    const rows = all.map((seg, i) => ({ seg, turns: parsed[i] ?? [] }));
+    if (whole) return { rows, exact: true };
+    const hit = rows.filter((r) => cites.has(r.seg.segment_index));
+    return hit.length ? { rows: hit, exact: true } : { rows: rows.slice(0, 2), exact: false };
+  }, [all, parsed, whole, cites]);
   if (!option) return null;
   const s = option.stub;
-  const label = (o: Option) => `${fmtDate(o.stub.d, { year: "numeric", month: "short", day: "numeric" })} · ${o.stub.loc ?? "Unknown place"} — ${o.stub.t}`;
+  const optionLabel = (o: Option) => `${dateLine(o.stub, "short")} · ${o.stub.loc ?? "Place unknown"} — ${o.stub.t}`;
   const topical = options.filter((o) => o.topical), rest = options.filter((o) => !o.topical);
+  const words = shown.rows.reduce((a, r) => a + (r.seg.word_count ?? 0), 0);
+  const total = all.length || s.ns;
   return (
     <section aria-label={`Talk ${slot + 1}: ${s.t}`} className={cn("min-w-0", className)}>
-      <header className="sticky top-14 z-10 -mx-1 rounded-b-2xl border-b border-line bg-bg/95 px-1 pb-3 pt-3 backdrop-blur">
+      <header className="-mx-1 border-b border-line bg-bg px-1 pb-3 md:sticky md:top-14 md:z-10 md:pt-3">
         <label className="sr-only" htmlFor={`cmp-${slot}`}>Choose talk {slot + 1}</label>
         <select id={`cmp-${slot}`} value={option.id} onChange={(e) => onPick(e.target.value)}
-          className="w-full truncate rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-accent">
-          {topical.length > 0 && <optgroup label="Classes on this verse">{topical.map((o) => <option key={o.id} value={o.id} disabled={taken.includes(o.id)}>{label(o)}</option>)}</optgroup>}
-          {rest.length > 0 && <optgroup label="Talks that cite it">{rest.map((o) => <option key={o.id} value={o.id} disabled={taken.includes(o.id)}>{label(o)}</option>)}</optgroup>}
+          className="w-full truncate rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-accent max-sm:min-h-11">
+          {topical.length > 0 && <optgroup label="Classes on this verse">{topical.map((o) => <option key={o.id} value={o.id} disabled={taken.includes(o.id)}>{optionLabel(o)}</option>)}</optgroup>}
+          {rest.length > 0 && <optgroup label="Talks that cite it">{rest.map((o) => <option key={o.id} value={o.id} disabled={taken.includes(o.id)}>{optionLabel(o)}</option>)}</optgroup>}
         </select>
         <div className="mt-2.5 flex items-baseline justify-between gap-3 px-1">
           <div className="min-w-0">
-            <div className="font-display text-xl font-semibold tabular-nums leading-tight text-ink">{fmtDate(s.d)}</div>
-            <div className="truncate text-sm text-muted">{s.loc ?? "Place unknown"} · <span className={s.col === "CONV" ? "text-convo" : "text-lectures"}>{catLabel(s.cat)}</span></div>
+            <div className="h-card tabular-nums">{dateLine(s)}</div>
+            <div className="truncate text-sm text-muted">{s.loc ?? "Place unknown"} · <span className="text-lectures">{catLabel(s.cat)}</span></div>
           </div>
-          <Link to={to.lecture(option.id, option.segs[0])} className="inline-flex shrink-0 items-center gap-1 text-sm text-accent hover:underline">Full talk<ArrowUpRight className="size-3.5" /></Link>
+          <Link to={to.lecture(option.id, [...cites][0] ?? option.segs[0])} className="inline-flex shrink-0 items-center gap-1 text-sm text-accent hover:underline max-sm:min-h-11">Full talk<ArrowUpRight className="size-3.5" aria-hidden /></Link>
         </div>
       </header>
       <div className="pt-5">
-        <h2 className="mb-1 font-display text-lg font-medium leading-snug text-ink">{s.t}</h2>
+        <h2 className="h-card mb-1.5 text-pretty">{s.t}</h2>
         <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-faint">
           {option.topical && <span className="rounded-full bg-accent-soft px-2 py-0.5 text-accent">Class on this verse</span>}
-          <span className="tabular-nums">{whole ? `${s.ns} segments` : `${segs.list.length} of ${s.ns} segments`}</span>
+          {lec && <span className="tabular-nums">{whole || !shown.exact || total === 1 ? `${nf(total)} ${total === 1 ? "segment" : "segments"}` : shown.rows.length === total ? `all ${nf(total)} segments` : `${nf(shown.rows.length)} of ${nf(total)} segments`}{!whole && words > 0 && <> · {nf(words)} words · {readTime(words)}</>}</span>}
           <SourceLink path={rawPath.lecture(option.id, s.col)} />
         </div>
-        {q.isLoading ? <Loading label="Loading the transcript…" /> : q.error ? <ErrorState error={q.error} /> : (
-          <>
-            {!segs.exact && <p className="mb-4 rounded-xl bg-raised px-3 py-2 text-sm text-muted">The passage citing the verse could not be pinpointed — showing the opening of the talk.</p>}
-            {segs.list.map((seg) => (
-              <article key={seg.segment_id} className="mb-8">
-                <Eyebrow className="mb-2 flex items-center justify-between gap-2">
-                  <span>Segment {seg.segment_index} of {seg.total_segments}</span>
-                  <Link to={to.lecture(option.id, seg.segment_index)} className="inline-flex items-center gap-1 normal-case tracking-normal text-faint hover:text-accent">in context<ArrowUpRight className="size-3" /></Link>
-                </Eyebrow>
-                <RichText text={seg.text} className="text-ink/95" />
+        {q.isLoading ? <div role="status" aria-busy="true"><span className="sr-only">Loading the transcript…</span><TextSkeleton lines={10} /></div> : q.error ? <ErrorState error={q.error} /> : (
+          <RefContext.Provider value={resolve}>
+            {!shown.exact && <p className="mb-4 rounded-xl bg-raised px-3 py-2 text-sm text-muted">The passage citing the verse could not be pinpointed. The opening of the talk is shown instead.</p>}
+            {shown.rows.map(({ seg, turns }) => (
+              <article key={seg.segment_id ?? seg.segment_index} className="mb-8" aria-label={`Segment ${seg.segment_index} of ${seg.total_segments ?? total}`}>
+                <div className="label mb-1 flex items-center justify-between gap-2 border-b border-line pb-1.5">
+                  <span className="flex items-center gap-2">Segment {seg.segment_index} of {seg.total_segments ?? total}
+                    {whole && cites.has(seg.segment_index) && <span className="rounded-full bg-accent-soft px-2 py-px normal-case tracking-normal text-accent">cites {verseName}</span>}
+                  </span>
+                  <Link to={to.lecture(option.id, seg.segment_index)} className="inline-flex items-center gap-1 normal-case tracking-normal text-faint hover:text-accent max-sm:min-h-11">in the talk<ArrowUpRight className="size-3" aria-hidden /></Link>
+                </div>
+                {turns.length ? <Passage turns={turns} voices={voiceMap} dialogue={voices.length > 1} /> : <RichText text={seg.text} className="text-ink/95" />}
               </article>
             ))}
-          </>
+          </RefContext.Provider>
         )}
       </div>
     </section>

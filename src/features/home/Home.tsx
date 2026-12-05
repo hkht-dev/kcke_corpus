@@ -485,8 +485,6 @@ export default function Home() {
   const top = stats?.topCited;
   const quick = useMemo(() => (top ?? []).slice(0, 4).map((t) => t[0]), [top]);
 
-  useEffect(() => { document.title = "Vāṇī Atlas — The Prabhupāda Corpus"; }, []);
-
   return (
     // reducedMotion="user": people who ask for less motion get plain fades, no sliding or lifting
     <MotionConfig reducedMotion="user">

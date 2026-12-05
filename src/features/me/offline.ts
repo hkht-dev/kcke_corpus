@@ -29,10 +29,11 @@ export async function saveBookOffline(book: OfflineBook, onProgress: (done: numb
   const store = async <R,>(url: string): Promise<R> => {
     const res = await fetch(url, { signal });
     if (!res.ok) throw new Error(`${res.status} ${url}`);
-    const text = await res.clone().text();
-    const json = JSON.parse(text) as R; // throws on HTML
+    // the size is counted in bytes as stored, not in characters (Sanskrit and Bengali text is 2–3 bytes a letter)
+    const body = await res.clone().arrayBuffer();
+    const json = JSON.parse(new TextDecoder().decode(body)) as R; // throws on HTML
     await cache.put(url, res);
-    files++; bytes += text.length;
+    files++; bytes += body.byteLength;
     return json;
   };
   let done = 0; let total = 1;
@@ -74,6 +75,47 @@ export async function saveBookOffline(book: OfflineBook, onProgress: (done: numb
 export async function removeBookOffline(book: OfflineBook): Promise<void> {
   if (offlineSupported()) await caches.delete(cacheName(book));
   const meta = readOfflineMeta(); delete meta[book]; writeMeta(meta);
+}
+
+/**
+ * What is really on this device: the note in localStorage says a book was saved, but the browser may have dropped the
+ * cache since (storage pressure, "clear site data"). A book whose cache is gone or empty is taken off the note, so the
+ * page never claims a book it could not open offline.
+ */
+export async function verifyOffline(): Promise<Partial<Record<OfflineBook, OfflineInfo>>> {
+  const meta = readOfflineMeta();
+  if (!offlineSupported()) return meta;
+  let changed = false;
+  for (const book of OFFLINE_BOOKS) {
+    if (!meta[book]) continue;
+    try {
+      const present = (await caches.has(cacheName(book))) && (await (await caches.open(cacheName(book))).keys()).length > 0;
+      if (!present) { delete meta[book]; changed = true; await caches.delete(cacheName(book)).catch(() => undefined); }
+    } catch { /* cannot look: leave the note as it is */ }
+  }
+  if (changed) writeMeta(meta);
+  return meta;
+}
+
+/** the service worker's cache of texts that were opened (public/sw.js: CORPUS, at most CORPUS_MAX entries) */
+const KEPT_CACHE = "vani-corpus-v1";
+export const KEPT_MAX = 300;
+export interface DeviceStorage {
+  /** texts kept automatically because they were opened; null when it cannot be read */
+  keptPages: number | null;
+  /** bytes this site uses on the device (texts, the app itself, your reading record), as the browser reports it */
+  usage: number | null;
+}
+export async function deviceStorage(): Promise<DeviceStorage> {
+  let keptPages: number | null = null; let usage: number | null = null;
+  if (offlineSupported()) {
+    try { keptPages = (await caches.has(KEPT_CACHE)) ? (await (await caches.open(KEPT_CACHE)).keys()).length : 0; } catch { /* unreadable */ }
+  }
+  try {
+    const est = await navigator.storage?.estimate?.();
+    if (est && typeof est.usage === "number") usage = est.usage;
+  } catch { /* not offered */ }
+  return { keptPages, usage };
 }
 
 /**

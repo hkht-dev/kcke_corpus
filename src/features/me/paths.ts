@@ -1,5 +1,6 @@
 /** Pathname → section / item classification for the reading-time tracker and progress recorder. */
 import { BOOK_TITLES, divisionLabel, verseLabel } from "@/lib/refs";
+import { dateOfId } from "./stats";
 import type { Section } from "./store";
 
 export interface PathItem {
@@ -19,7 +20,16 @@ const EXPLORE = new Set(["explore", "timeline", "globe", "places", "people", "da
 const SCRIPTURE = new Set(["read", "verse", "compare"]);
 /** the dashboard and sign-in pages are not reading */
 const UNTRACKED = new Set(["me", "login"]);
-const pretty = (s: string) => s.replace(/_/g, " ").replace(/\s+/g, " ").trim();
+/* Fallback titles — shown only when a page was left before it had named itself. They say what the text is in words
+   a reader knows ("Talk of 19 February 1966"), never the file's id ("660219 BG UNKNOWN NEW YORK"). */
+const talkTitle = (id: string) => { const d = dateOfId("lecture", id); return d ? `Talk of ${d}` : "A talk"; };
+const letterTitle = (id: string) => { const d = dateOfId("letter", id); return d ? `Letter of ${d}` : "A letter"; };
+function proseTitle(stem: string): string {
+  const ch = stem.match(/_CH0*(\d+)[A-Z]?$/i);
+  if (ch) return `Chapter ${ch[1]}`;
+  const words = stem.replace(/^[A-Z0-9]+_/, "").replace(/_/g, " ").trim().toLowerCase();
+  return words ? words[0].toUpperCase() + words.slice(1) : "A chapter";
+}
 const dec = (s: string) => { try { return decodeURIComponent(s); } catch { return s; } };
 
 export function classify(pathname: string): PathInfo {
@@ -41,15 +51,15 @@ export function classify(pathname: string): PathInfo {
     return { track: true, section: "scriptures" };
   }
   if (head === "books") {
-    if (p[1] && p[2]) return { track: true, section: "books", item: { kind: "chapter", id: p[2], href, fallbackTitle: pretty(p[2]), book: `p:${p[1]}`, entry: p[2] } };
+    if (p[1] && p[2]) return { track: true, section: "books", item: { kind: "chapter", id: p[2], href, fallbackTitle: proseTitle(p[2]), book: `p:${p[1]}`, entry: p[2] } };
     return { track: true, section: "books" };
   }
   if (head === "lectures") {
-    if (p[1] && /^\d{4,}/.test(p[1])) return { track: true, section: "talks", item: { kind: "lecture", id: p[1], href, fallbackTitle: pretty(p[1]), book: "lectures", entry: p[1] } };
+    if (p[1] && /^\d{4,}/.test(p[1])) return { track: true, section: "talks", item: { kind: "lecture", id: p[1], href, fallbackTitle: talkTitle(p[1]), book: "lectures", entry: p[1] } };
     return { track: true, section: "talks" };
   }
   if (head === "letters") {
-    if (p[1] && /^LTR_/.test(p[1])) return { track: true, section: "letters", item: { kind: "letter", id: p[1], href, fallbackTitle: pretty(p[1].replace(/^LTR_/, "Letter ")), book: "letters", entry: p[1] } };
+    if (p[1] && /^LTR_/.test(p[1])) return { track: true, section: "letters", item: { kind: "letter", id: p[1], href, fallbackTitle: letterTitle(p[1]), book: "letters", entry: p[1] } };
     return { track: true, section: "letters" };
   }
   if (head === "qa") return { track: true, section: "qa" };

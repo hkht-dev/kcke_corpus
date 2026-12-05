@@ -98,7 +98,7 @@ function EndpointCard({ e, base }: { e: Endpoint; base: string }) {
 export default function OpenData() {
   const manifest = useManifest().data;
   const stats = useStats().data;
-  useEffect(() => { document.title = "Open data — Vāṇī Atlas"; }, []);
+  useEffect(() => { document.title = "Data files — Vāṇī Atlas"; }, []);
   // a real, canonical verse id to build working examples from
   const v = stats?.topCited[0]?.[0] ?? "BG_2_13";
   const origin = typeof window !== "undefined" ? window.location.origin : "";
@@ -138,7 +138,10 @@ export default function OpenData() {
   ], [v]);
 
   const iBase = abs(INDEX_BASE), cBase = abs(CORPUS_BASE);
-  const js = `// Everything is static JSON: no API key, no query language — just files.
+  const js = `// Plain JSON files, no query language.
+// Run this in the console of this site while signed in:
+// the site adds your access pass to each request.
+// Without the pass the server refuses the file.
 const base = "${iBase}";
 const manifest = await fetch(\`\${base}/manifest.json\`).then(r => r.json());
 console.log(manifest.counts);          // { verses, lectures, letters, … }
@@ -150,23 +153,24 @@ for (const [kind, sourceId, segment] of xref["${v}"] ?? []) console.log(kind, so
 // …and the original, unmodified verse file:
 const verse = await fetch("${cBase}/${rawPath.verse(v)}").then(r => r.json());
 console.log(verse.translation);`;
-  const sh = `curl -s ${iBase}/stats.json | jq '.topCited[:5]'
-curl -s ${cBase}/${rawPath.verse(v)} | sha256sum   # compare with the checksum on the source page`;
-  const py = `import requests
-base = "${iBase}"
-letters = requests.get(f"{base}/letters.json").json()
-print(len(letters), "letters;", letters[0]["id"], letters[0]["d"], letters[0]["to"])`;
+  const js2 = `// One row per letter (in the console of this site).
+const letters = await fetch("${iBase}/letters.json").then(r => r.json());
+console.log(letters.length, "letters;", letters[0].id, letters[0].d, letters[0].to);`;
+  const sh = `# A file saved with "Download original" (source browser)
+# can be checked on your own machine:
+sha256sum ${v}.json
+# compare with the checksum on the file's source page`;
 
   return (
     <Page>
-      <PageHeader eyebrow="For developers" title="Open data"
-        lede={<>The whole site runs on static JSON that you can use too: generated indexes under <code className="font-mono text-base text-ink">{INDEX_BASE}/</code> and the untouched source mirror under <code className="font-mono text-base text-ink">{CORPUS_BASE}/</code>{manifest ? <> — <span className="tabular-nums">{nf(manifest.counts.files)}</span> files</> : null}.</>} />
+      <PageHeader eyebrow="For developers" title="Data files"
+        lede={<>The whole site runs on JSON files: generated indexes under <code className="font-mono text-base text-ink">{INDEX_BASE}/</code> and the untouched source mirror under <code className="font-mono text-base text-ink">{CORPUS_BASE}/</code>{manifest ? <> — <span className="tabular-nums">{nf(manifest.counts.files)}</span> files</> : null}. They are part of this private library: the server gives them only to signed-in, approved readers, so the examples below work in this browser and not from another site or from a script.</>} />
 
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <Code title="JavaScript" code={js} />
+        <Code title="JavaScript, in this site’s console" code={js} />
         <div className="min-w-0 space-y-4">
-          <Code title="Shell" code={sh} />
-          <Code title="Python" code={py} />
+          <Code title="JavaScript: a whole index" code={js2} />
+          <Code title="Shell: check a saved file" code={sh} />
         </div>
       </section>
 
@@ -186,7 +190,7 @@ print(len(letters), "letters;", letters[0]["id"], letters[0]["d"], letters[0]["t
         <p className="mt-1 text-sm text-muted">Edit the path in any box and press “Try it” to fetch it live from this site.</p>
         <ul className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-2">{index.map((e) => <EndpointCard key={e.path} e={e} base={INDEX_BASE} />)}</ul>
         <p className="mt-4 text-sm text-muted">
-          Checksums of every source file are published as plain text at <a href={`${INDEX_BASE}/SHA256SUMS.txt`} className="font-mono text-accent underline">{INDEX_BASE}/SHA256SUMS.txt</a> (<code className="font-mono text-ink">sha256sum -c</code> format, paths relative to <code className="font-mono text-ink">{CORPUS_BASE}/</code>).
+          Checksums of every source file are listed as plain text at <a href={`${INDEX_BASE}/SHA256SUMS.txt`} className="font-mono text-accent underline">{INDEX_BASE}/SHA256SUMS.txt</a> (<code className="font-mono text-ink">sha256sum -c</code> format, paths relative to <code className="font-mono text-ink">{CORPUS_BASE}/</code>).
         </p>
       </section>
 

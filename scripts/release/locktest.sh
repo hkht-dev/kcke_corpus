@@ -40,11 +40,11 @@ MOCK_URL="http://127.0.0.1:$PORT_MOCK"
 stage "copy" "the working tree of $LOVABLE_DIR → $WORK_DIR/lovable-copy"
 COPY="$WORK_DIR/lovable-copy"
 mkdir -p "$COPY"
-find "$COPY" -mindepth 1 -maxdepth 1 ! -name node_modules -exec rm -rf {} +
+find "$COPY" -mindepth 1 -maxdepth 1 -exec rm -rf {} +
 ( cd "$LOVABLE_DIR" && git ls-files -c -o --exclude-standard -z \
     | while IFS= read -r -d '' f; do if [ -e "$f" ] || [ -L "$f" ]; then printf '%s\0' "$f"; fi; done \
     | tar --null -T - -cf - ) | tar -xf - -C "$COPY"
-ln -sfn "$LOVABLE_DIR/node_modules" "$COPY/node_modules"
+link_node_modules "$LOVABLE_DIR" "$COPY"
 # The copy must reach the mock and nothing else: its .env holds test values only, other .env files are removed, and
 # the same values are given to the build in its environment (the environment wins over files).
 find "$COPY" -maxdepth 1 -name '.env*' ! -name '.env.example' -exec rm -f {} +

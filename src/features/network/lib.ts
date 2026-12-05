@@ -94,7 +94,7 @@ export const KIND_STYLE: Record<NodeKind, { color: string; shape: Shape; hollow?
   talk: { color: "--c-lectures", shape: "square", label: "Talk", plural: "Talks" },
   letter: { color: "--c-letters", shape: "diamond", label: "Letter", plural: "Letters" },
   chapter: { color: "--c-books", shape: "hex", label: "Book chapter", plural: "Book chapters" },
-  person: { color: "--c-convo", shape: "triangle", label: "Person", plural: "People" },
+  person: { color: "--muted", shape: "triangle", label: "Person", plural: "People" },   // people are not a collection: neutral
   place: { color: "--ink", shape: "circle", hollow: true, label: "Place", plural: "Places" },
 };
 

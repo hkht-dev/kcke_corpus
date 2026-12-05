@@ -5,7 +5,8 @@ import { useStats } from "@/lib/data";
 import { BOOK_SHORT, BOOK_TITLES, catLabel, divisionLabel, to } from "@/lib/refs";
 import type { Stats } from "@/lib/types";
 import { ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
-import { ExploreNav, Legend, Seg, Tip, TipHint, TipRow, TipTitle, VizCard, collectionOf, useBox, usePalette, useTip, type Palette } from "./viz";
+import { heatScale } from "@/features/reader/lib";
+import { ExploreNav, Legend, Seg, Tip, TipHint, TipRow, TipTitle, VizCard, useBox, usePalette, useTip, type Palette } from "./viz";
 
 type Kind = "source" | "book" | "division";
 interface FNode { id: string; label: string; long: string; kind: Kind; color: string; href: string }
@@ -27,7 +28,8 @@ const OTHER_SRC = "__other_talks";
 const FIXED = new Set(["letter", "book", "purport"]);
 const srcLabel = (f: string) => (f === "letter" ? "Letters" : f === "book" ? "Books" : f === "purport" ? "Verse purports" : f === OTHER_SRC ? "Other talks" : catLabel(f));
 const srcHref = (f: string) => (f === "letter" ? to.letters() : f === "book" ? to.proseBooks() : f === "purport" ? to.library() : f === OTHER_SRC ? to.lectures() : `${to.lectures()}?cat=${encodeURIComponent(f)}`);
-const srcColor = (f: string, pal: Palette) => (f === "letter" ? pal.letters : f === "book" ? pal.books : f === "purport" ? pal.verses : collectionOf(f) === "convo" ? pal.convo : pal.lectures);
+/** One colour per collection: every kind of talk is the talks colour (each source is named beside its block). */
+const srcColor = (f: string, pal: Palette) => (f === "letter" ? pal.letters : f === "book" ? pal.books : f === "purport" ? pal.verses : pal.lectures);
 
 function buildModel(flows: Stats["flows"], pal: Palette) {
   // fold the long tail of talk categories so the picture stays legible
@@ -110,7 +112,7 @@ function Sankey({ model, pal }: { model: ReturnType<typeof buildModel>; pal: Pal
     <div ref={ref} className="w-full">
       {width > 0 && (
         <svg width={W} height={H} role="img" aria-label="Sankey diagram of citations from kinds of talks, letters and books to the scriptures they cite" className="block">
-          {cols.map((cx, i) => <text key={cx} x={i === cols.length - 1 ? W - 1 : i === 0 ? 1 : cx + 6} y={11} textAnchor={i === cols.length - 1 ? "end" : i === 0 ? "start" : "middle"} fontSize={10.5} letterSpacing="0.08em" fill={pal.faint} style={{ textTransform: "uppercase" }}>{heads[i] ?? ""}</text>)}
+          {cols.map((cx, i) => <text key={cx} x={i === cols.length - 1 ? W - 1 : i === 0 ? 1 : cx + 6} y={11} textAnchor={i === cols.length - 1 ? "end" : i === 0 ? "start" : "middle"} fontSize={11} letterSpacing="0.08em" fill={pal.faint} style={{ textTransform: "uppercase" }}>{heads[i] ?? ""}</text>)}
           <g fill="none">
             {graph.links.map((l, i) => (
               <path key={i} d={path(l) ?? ""} stroke={src(l).color} strokeWidth={Math.max(1, l.width ?? 1)} strokeOpacity={hot ? (linkOn(l, i) ? 0.7 : 0.07) : 0.3} className="cursor-pointer" style={{ transition: "stroke-opacity 180ms", mixBlendMode: pal.dark ? "screen" : "multiply" }}
@@ -128,7 +130,7 @@ function Sankey({ model, pal }: { model: ReturnType<typeof buildModel>; pal: Pal
                 <rect x={x0} y={y0} width={x1 - x0} height={h} rx={2} fill={n.color} />
                 <rect x={left ? x0 : x0 - 90} y={y0 - 3} width={x1 - x0 + 90} height={h + 6} fill="transparent" />
                 {(h >= 8 || W >= 560) && (
-                  <text x={left ? x1 + 6 : x0 - 6} y={(y0 + y1) / 2} dy="0.35em" textAnchor={left ? "start" : "end"} fontSize={W < 560 ? 10.5 : 12} fill={pal.ink} stroke={pal.surface} strokeWidth={3} strokeLinejoin="round" paintOrder="stroke">
+                  <text x={left ? x1 + 6 : x0 - 6} y={(y0 + y1) / 2} dy="0.35em" textAnchor={left ? "start" : "end"} fontSize={W < 560 ? 11 : 12} fill={pal.ink} stroke={pal.surface} strokeWidth={3} strokeLinejoin="round" paintOrder="stroke">
                     {n.label}{W >= 480 ? <tspan fill={pal.faint} stroke="none" style={{ fontVariantNumeric: "tabular-nums" }}>{`  ${nf(n.value)}`}</tspan> : null}
                   </text>
                 )}
@@ -145,8 +147,11 @@ function Sankey({ model, pal }: { model: ReturnType<typeof buildModel>; pal: Pal
 /* ------------------------------------------------------------------ matrix (also the table view of the same data) */
 function Matrix({ model, pal }: { model: ReturnType<typeof buildModel>; pal: Palette }) {
   const max = Math.max(1, ...model.sources.flatMap((s) => [...model.matrix.get(s)!.values()]));
+  const scale = heatScale(max);      // at most five shades, each with its range in the legend below; the number in a cell is exact
+  const shade = (level: number) => `color-mix(in oklab, ${pal.verses} ${Math.round((0.14 + 0.76 * level) * 100)}%, ${pal.surface})`;
   const colTotal = (b: string) => model.sources.reduce((a, s) => a + (model.matrix.get(s)!.get(b) ?? 0), 0);
   return (
+    <>
     <div className="scrollbar-thin overflow-x-auto">
       <table className="w-full min-w-[520px] border-separate border-spacing-[2px] text-sm tabular-nums">
         <caption className="sr-only">Citations by source kind (rows) and scripture cited (columns)</caption>
@@ -164,10 +169,10 @@ function Matrix({ model, pal }: { model: ReturnType<typeof buildModel>; pal: Pal
               <tr key={s}>
                 <th scope="row" className="whitespace-nowrap py-1 pr-3 text-left font-normal"><Link to={srcHref(s)} className="text-muted hover:text-accent">{srcLabel(s)}</Link></th>
                 {model.books.map((b) => {
-                  const n = row.get(b) ?? 0, t = n ? 0.1 + 0.8 * Math.sqrt(n / max) : 0;
+                  const n = row.get(b) ?? 0, t = scale.level(n);
                   return (
                     <td key={b} className="rounded-[4px] px-2 py-1.5 text-right" title={`${srcLabel(s)} → ${BOOK_TITLES[b] ?? b}: ${nf(n)} citations`}
-                      style={{ background: n ? `color-mix(in oklab, ${pal.verses} ${Math.round(t * 100)}%, ${pal.surface})` : pal.raised, color: t > 0.55 ? pal.bg : pal.ink, opacity: n ? 1 : 0.55 }}>
+                      style={{ background: n ? shade(t) : pal.raised, color: t > 0.7 ? pal.bg : pal.ink, opacity: n ? 1 : 0.55 }}>
                       {n ? nf(n) : "·"}
                     </td>
                   );
@@ -184,6 +189,11 @@ function Matrix({ model, pal }: { model: ReturnType<typeof buildModel>; pal: Pal
         </tbody>
       </table>
     </div>
+    <ul className="mt-3 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-xs text-muted" aria-label="Shading of the cells">
+      <li className="font-medium text-ink">Citations</li>
+      {scale.legend.map((l) => <li key={l.to} className="flex items-center gap-1.5 tabular-nums"><span className="size-3 rounded-[3px]" style={{ background: shade(l.level) }} />{l.from === l.to ? nf(l.to) : `${nf(l.from)}–${nf(l.to)}`}</li>)}
+    </ul>
+    </>
   );
 }
 
@@ -198,13 +208,13 @@ export default function FlowsPage() {
         lede="Every time a talk, a letter or a book quotes scripture, a thread is drawn. Bundled together, the threads show which teachings each setting leans on." />
       <ExploreNav />
       {stats.isLoading ? <Loading label="Tracing citations…" /> : stats.error || !model ? <ErrorState error={stats.error ?? "stats.json is not available yet"} /> : (
-        <VizCard title="From the setting to the scripture" sub="Ribbon width is the number of citations. Hover to isolate a thread; click a block to open it."
+        <VizCard title="From the setting to the scripture" sub="The width of a ribbon is the number of citations. Hover to isolate a thread; select a block to open it. “Matrix” gives the same numbers as a table."
           actions={<Seg label="View" value={view} onChange={setView} options={[{ value: "sankey", label: "Flows" }, { value: "matrix", label: "Matrix" }]} />}
-          footer={<>Colour marks the kind of source. {model.hasDivisions ? "The third column splits the Bhāgavatam by canto and the Caitanya-caritāmṛta by līlā where the index records it." : ""}</>}>
-          <Legend className="mb-3" items={[
-            { key: "lectures", label: "Lectures", color: pal.lectures }, { key: "convo", label: "Conversations & walks", color: pal.convo },
-            { key: "letters", label: "Letters", color: pal.letters }, { key: "books", label: "Books", color: pal.books }, { key: "verses", label: "Scripture & purports", color: pal.verses },
-          ]} />
+          footer={<>Colour marks the collection a source belongs to; each source is named beside its block. {model.hasDivisions ? "The third column splits the Bhāgavatam by canto and the Caitanya-caritāmṛta by līlā where the index records it." : ""}</>}>
+          {view === "sankey" && <Legend className="mb-3" items={[
+            { key: "lectures", label: "Talks of every kind", color: pal.lectures }, { key: "letters", label: "Letters", color: pal.letters },
+            { key: "books", label: "Books", color: pal.books }, { key: "verses", label: "Scripture and its purports", color: pal.verses },
+          ]} />}
           {view === "sankey" ? <Sankey model={model} pal={pal} /> : <Matrix model={model} pal={pal} />}
         </VizCard>
       )}

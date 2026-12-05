@@ -18,7 +18,7 @@ export function Footer({ onSearch }: { onSearch: () => void }) {
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-2">
               <button type="button" onClick={onSearch} className="btn btn-sm"><Search aria-hidden className="size-3.5" />Search <kbd className="kbd ml-0.5">⌘K</kbd></button>
-              <Link to={to.whatsNew()} viewTransition className="btn btn-ghost btn-sm"><Sparkles aria-hidden className="size-3.5 text-accent" />What's new</Link>
+              <Link to={to.whatsNew()} viewTransition className="btn btn-ghost btn-sm"><Sparkles aria-hidden className="size-3.5 text-accent" />What’s new</Link>
             </div>
           </div>
           <nav aria-label="Sitemap" className="grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-3 lg:grid-cols-5">

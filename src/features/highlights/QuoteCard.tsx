@@ -246,7 +246,7 @@ export default function QuoteCard({ quote, title, url, onClose }: { quote: strin
           <div className="flex items-start justify-between gap-3">
             <div>
               <h2 className="h-card">Share card</h2>
-              <p className="mt-0.5 text-sm text-muted">Your passage as a 2× PNG, in the theme you are reading in.</p>
+              <p className="mt-0.5 text-sm text-muted">Your passage as a 2× PNG, in the theme you are reading in. The address printed on it opens for invited readers only.</p>
             </div>
             <button ref={closeBtn} type="button" onClick={onClose} aria-label="Close share card" className="grid size-9 shrink-0 place-items-center rounded-full border border-line bg-surface text-muted hover:text-ink"><X className="size-4" /></button>
           </div>

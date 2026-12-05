@@ -185,7 +185,7 @@ export const EXPLORE: ExploreEntry[] = [
   { path: "/explore/heat", title: "Verse heat grids", blurb: "Each verse a cell, glowing by how often it is cited elsewhere in the teachings.", icon: Grid3x3 },
   { path: "/explore/trends", title: "Trends", blurb: "Thirty years of speaking and writing, year by year, and what the sources leave open.", icon: Activity },
   { path: "/explore/flows", title: "Citation flows", blurb: "Which kinds of talks, letters and books draw on which scriptures.", icon: Waypoints },
-  { path: "/explore/constellation", title: "Constellation", blurb: "Wander from a verse to the talks that cite it, and on to their other verses.", icon: Orbit },
+  { path: "/constellation", title: "Constellation", blurb: "Everything the record connects to one verse, talk, letter, person or place.", icon: Orbit },
   { path: "/explore/words", title: "Sanskrit words", blurb: "The most frequent words of the word-for-word synonyms, sized by use.", icon: Type },
 ];
 

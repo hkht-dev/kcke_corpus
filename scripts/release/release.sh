@@ -96,12 +96,26 @@ if [ -z "$L_UPSTREAM" ]; then
 fi
 pull_lovable() {   # Lovable's own commits first; only ever a fast-forward (never rebase or force-push in that repository)
   [ -n "$L_UPSTREAM" ] || return 0
-  if LC_ALL=C git -C "$LOVABLE_DIR" pull -q --ff-only >"$LOGS/pull.log" 2>&1; then return 0; fi
-  show_tail "$LOGS/pull.log" 8
-  if grep -q 'would be overwritten' "$LOGS/pull.log"; then
-    die "could not fast-forward $LOVABLE_DIR to $L_UPSTREAM: the clone holds uncommitted files — left by a rehearsal (PUSH=0) or by a run that stopped — and new commits of $L_UPSTREAM change the same files. Put them aside with 'git -C $LOVABLE_DIR stash --include-untracked' and run again (log: $LOGS/pull.log)"
+  local before after
+  before=$(git -C "$LOVABLE_DIR" rev-parse HEAD)
+  if ! LC_ALL=C git -C "$LOVABLE_DIR" pull -q --ff-only >"$LOGS/pull.log" 2>&1; then
+    show_tail "$LOGS/pull.log" 8
+    if grep -q 'would be overwritten' "$LOGS/pull.log"; then
+      die "could not fast-forward $LOVABLE_DIR to $L_UPSTREAM: the clone holds uncommitted files — left by a rehearsal (PUSH=0) or by a run that stopped — and new commits of $L_UPSTREAM change the same files. Put them aside with 'git -C $LOVABLE_DIR stash --include-untracked' and run again (log: $LOGS/pull.log)"
+    fi
+    die "could not fast-forward $LOVABLE_DIR to $L_UPSTREAM — the clone has commits that are not there, or the remote cannot be reached. Look at 'git status' and 'git log' in the clone (log: $LOGS/pull.log)"
   fi
-  die "could not fast-forward $LOVABLE_DIR to $L_UPSTREAM — the clone has commits that are not there, or the remote cannot be reached. Look at 'git status' and 'git log' in the clone (log: $LOGS/pull.log)"
+  after=$(git -C "$LOVABLE_DIR" rev-parse HEAD)
+  [ "$before" != "$after" ] || return 0
+  say "the Lovable clone took new commits of $L_UPSTREAM: ${before:0:12} → ${after:0:12}"
+  # a release made elsewhere may have added a package: what git brought must also be installed
+  if ! git -C "$LOVABLE_DIR" diff --quiet "$before" "$after" -- package.json bun.lock; then
+    say "they change its dependencies — bun install in the clone"
+    if ! run_in "$LOVABLE_DIR" "$LOGS/bun-install.log" bun install; then
+      show_tail "$LOGS/bun-install.log" 8
+      die "the new commits of $L_UPSTREAM change the dependencies of the Lovable clone, and 'bun install' failed there (log: $LOGS/bun-install.log)"
+    fi
+  fi
 }
 pull_lovable      # now, so that a clone that cannot take them stops the release here and not after the tests
 
@@ -125,7 +139,7 @@ while IFS= read -r -d '' p; do
 done < <(git -C "$REPO" ls-tree -z --name-only "$COMMIT" public/ data/)
 git -C "$REPO" archive "$COMMIT" -- "${EXPORT[@]}" | tar -x -C "$REL"
 { [ -f "$REL/package.json" ] && [ -d "$REL/src" ] && [ -f "$REL/lovable/apply_overlay.sh" ]; } || die "the export of ${COMMIT:0:12} is incomplete (package.json, src/ or lovable/apply_overlay.sh is missing)"
-ln -s "$REPO/node_modules" "$REL/node_modules"
+link_node_modules "$REPO" "$REL"
 
 # ---- typecheck ----------------------------------------------------------------------------------------------------
 stage "typecheck" "tsc on the export"
@@ -192,7 +206,7 @@ stage "lovable build" "bunx vite build in $LOVABLE_DIR"
 touch "$WORK_DIR/build-started"
 if ! run_in "$LOVABLE_DIR" "$LOGS/lovable-build.log" bunx vite build; then
   show_tail "$LOGS/lovable-build.log"
-  die "the Lovable clone does not build (log: $LOGS/lovable-build.log)"
+  die "the Lovable clone does not build (log: $LOGS/lovable-build.log). If a package cannot be resolved, run 'bun install' in $LOVABLE_DIR: its package.json may be newer than what is installed"
 fi
 [ "$LOVABLE_DIR/.output/server/index.mjs" -nt "$WORK_DIR/build-started" ] || die "the build wrote no new .output/server/index.mjs in $LOVABLE_DIR (log: $LOGS/lovable-build.log)"
 stage "lovable typecheck" "bunx tsc --noEmit in $LOVABLE_DIR"

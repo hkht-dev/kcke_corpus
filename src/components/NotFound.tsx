@@ -4,7 +4,7 @@ import { ArrowLeft, BookOpen, Compass, Hammer, House, Mail, MicVocal, RefreshCw,
 import { usePrefs, useUi } from "@/lib/store";
 import { to } from "@/lib/refs";
 import { isReloading, isStaleChunkError, reloadOnce } from "@/features/shell/stale";
-import { setPageTitle } from "@/features/shell/title";
+import { usePageTitle } from "@/features/shell/title";
 import { Loading, Page } from "./ui";
 import { BrandMark } from "./shell/Brand";
 import { applyTheme } from "./shell/theme";
@@ -29,7 +29,7 @@ function Backdrop() {
 export const NotFound = () => {
   const setPalette = useUi((s) => s.setPaletteOpen);
   const { pathname } = useLocation();
-  useEffect(() => setPageTitle("Page not found"), [pathname]);
+  usePageTitle("Page not found");
   return (
     <Page className="relative isolate">
       <Backdrop />
@@ -83,7 +83,7 @@ export function RouteError({ standalone }: { standalone?: boolean }) {
   useLayoutEffect(() => { if (stale && reloadOnce()) setUpdating(true); }, [stale]);
   // without the layout nobody has applied the reader's theme yet
   useEffect(() => { if (standalone) applyTheme(usePrefs.getState().theme); }, [standalone]);
-  useEffect(() => setPageTitle(updating ? "Updating…" : stale ? "The site was updated" : "Something went wrong"), [updating, stale]);
+  usePageTitle(updating ? "Updating…" : stale ? "The site was updated" : "Something went wrong");
   const body = updating ? (
     <Page className="relative isolate">
       <Backdrop />

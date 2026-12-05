@@ -13,7 +13,7 @@ import { cn } from "@/lib/cn";
 import { useManifest } from "@/lib/data";
 import { BOOK_TITLES, to } from "@/lib/refs";
 import { Ring } from "./Ring";
-import { DayBars, Heatmap, SectionDonut, type DayPoint } from "./charts";
+import { DayBars, Heatmap, SectionBars, type DayPoint } from "./charts";
 import { fmtBytes, offlineSupported, OFFLINE_BOOKS, readOfflineMeta, removeBookOffline, saveBookOffline, type OfflineBook, type OfflineInfo } from "./offline";
 import { addDays, dayKey, fmtDur, fmtLong, kindMeta, parseDay, useProgress, useSaved, useTime, type DayTime, type SavedItem, type Section } from "./store";
 import { accessRequired, signOut, useAccess } from "./access";
@@ -146,7 +146,7 @@ export default function MePage() {
       )}
 
       <Card i={5} className="mt-4" title="Your year" hint="Every day of the last twelve months; the deeper the colour, the closer to your daily goal.">
-        <Heatmap days={days} goalSeconds={goalSeconds} />
+        <Heatmap days={days} goalMinutes={goal} />
       </Card>
 
       <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
@@ -159,7 +159,7 @@ export default function MePage() {
               <button key={v} type="button" aria-pressed={range === v} onClick={() => setRange(v)} className={cn("rounded-full px-2.5 py-1 transition-colors", range === v ? "bg-accent-soft text-accent" : "text-muted hover:text-ink")}>{label}</button>
             ))}
           </div>}>
-          <SectionDonut totals={sectionTotals} />
+          <SectionBars totals={sectionTotals} />
         </Card>
       </div>
 

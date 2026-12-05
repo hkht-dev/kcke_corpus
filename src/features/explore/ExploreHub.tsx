@@ -9,7 +9,8 @@ import { divisionKey, to, verseLabel } from "@/lib/refs";
 import type { AtlasNode, Stats } from "@/lib/types";
 import { Page, PageHeader, Stat, compact, nf } from "@/components/ui";
 import { CorpusPulse } from "./CorpusPulse";
-import { heatRamp, heatT } from "./HeatPage";
+import { heatScale } from "@/features/reader/lib";
+import { heatRamp } from "./HeatPage";
 import { EXPLORE, collectionOf, useBox, usePalette, type Palette } from "./viz";
 
 const PH = 150; // preview height
@@ -57,12 +58,12 @@ function HeatPreview({ pal }: { pal: Palette }) {
   }, [toc.data, counts.data]);
   const longest = Math.max(1, ...rows.rows.map((r) => r.length));
   const s = Math.max(2, Math.min(PH / Math.max(1, rows.rows.length), width / longest));
-  const ramp = heatRamp(pal);
+  const ramp = heatRamp(pal), scale = heatScale(rows.max);
   return (
     <div ref={ref} className="flex w-full items-center" style={{ height: PH }}>
       {width > 0 && rows.rows.length > 0 && (
         <svg width={width} height={rows.rows.length * s} aria-hidden>
-          {rows.rows.map((r, ri) => r.map((n, i) => <rect key={`${ri}-${i}`} x={i * s} y={ri * s} width={Math.max(1, s - 1)} height={Math.max(1, s - 1)} rx={s > 5 ? 1.5 : 0} fill={n > 0 ? ramp(heatT(n, rows.max)) : pal.raised} />))}
+          {rows.rows.map((r, ri) => r.map((n, i) => <rect key={`${ri}-${i}`} x={i * s} y={ri * s} width={Math.max(1, s - 1)} height={Math.max(1, s - 1)} rx={s > 5 ? 1.5 : 0} fill={ramp(scale.level(n))} />))}
         </svg>
       )}
     </div>
@@ -149,7 +150,7 @@ export default function ExploreHub() {
     "/explore/heat": <HeatPreview pal={pal} />,
     "/explore/trends": <CorpusPulse height={PH} />,
     "/explore/flows": <FlowsPreview stats={stats.data} pal={pal} />,
-    "/explore/constellation": <ConstellationPreview stats={stats.data} pal={pal} />,
+    "/constellation": <ConstellationPreview stats={stats.data} pal={pal} />,
     "/explore/words": <WordsPreview />,
   };
   const facts: Record<string, string | undefined> = {
@@ -157,7 +158,7 @@ export default function ExploreHub() {
     "/explore/heat": c ? `${nf(c.verses)} verses` : undefined,
     "/explore/trends": manifest.data ? `${manifest.data.years[0]}–${manifest.data.years[1]}` : undefined,
     "/explore/flows": stats.data ? `${nf(stats.data.flows.reduce((a, f) => a + (f.to.includes("_") ? 0 : f.n), 0) || stats.data.flows.reduce((a, f) => a + f.n, 0))} citations` : undefined,
-    "/explore/constellation": stats.data?.topCited?.[0] ? `${verseLabel(stats.data.topCited[0][0])} · cited ${nf(stats.data.topCited[0][1])}×` : undefined,
+    "/constellation": stats.data?.topCited?.[0] ? `${verseLabel(stats.data.topCited[0][0])} · cited ${nf(stats.data.topCited[0][1])}×` : undefined,
     "/explore/words": c ? `${nf(c.dictWords)} words` : undefined,
   };
   return (
@@ -181,7 +182,7 @@ export default function ExploreHub() {
               <div className="p-5">
                 <div className="flex items-center gap-2">
                   <span className="grid size-8 place-items-center rounded-xl bg-accent-soft text-accent"><e.icon className="size-4" /></span>
-                  <h2 className="font-display text-xl font-semibold tracking-tight text-ink">{e.title}</h2>
+                  <h2 className="h-card">{e.title}</h2>
                   <ArrowRight className="ml-auto size-4 text-faint transition-transform group-hover:translate-x-1 group-hover:text-accent" />
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{e.blurb}</p>

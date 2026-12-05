@@ -94,6 +94,18 @@ setup_lovable() {   # LOVABLE_DIR: the clone of the Lovable repository (required
   case "$LOVABLE_DIR/" in "$REPO"/*) die "LOVABLE_DIR must be a separate clone, outside this repository" ;; esac
 }
 
+link_node_modules() {   # link_node_modules <folder that has node_modules> <folder that needs it>
+  # Every package becomes a link, but the node_modules folder itself belongs to the destination. The caches and
+  # locks that build tools keep inside it (node_modules/.vite and the like) then stay in WORK_DIR: the source folder
+  # is not written to, and a build that runs there at the same time is not disturbed.
+  local src="$1/node_modules" dst="$2/node_modules" e
+  rm -rf "$dst"
+  mkdir -p "$dst"
+  for e in "$src"/* "$src"/.bin; do
+    if [ -e "$e" ]; then ln -s "$e" "$dst/"; fi
+  done
+}
+
 # ---- one run at a time per WORK_DIR ---------------------------------------------------------------------------
 take_lock() {
   [ "${VANI_RELEASE_PARENT:-}" = 1 ] && return 0          # called by release.sh, which holds the lock

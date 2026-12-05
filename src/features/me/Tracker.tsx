@@ -3,7 +3,7 @@
  *  <Tracker/>  mounted once in the layout, renders nothing: counts ACTIVE reading time, records progress,
  *              remembers the last item for "Continue reading", syncs to the account when signed in and
  *              registers the service worker in production.
- *  <HeaderMe/> small header widget: today's reading time as a goal ring + sign-in state, and for
+ *  <HeaderMe/> small header widget, the way to /me ("My Atlas"): today's reading time as a goal ring + sign-in state, and for
  *              administrators of the locked site a shield that leads to /admin/access (with the number waiting).
  */
 import { useEffect, useRef } from "react";
@@ -130,7 +130,8 @@ export function HeaderMe() {
   const { user, configured } = useSession();
   const name = displayName(user);
   const avatar = (user?.user_metadata as { avatar_url?: string } | undefined)?.avatar_url;
-  const label = `Today's reading: ${Math.floor(today / 60)} of ${goal} minutes. Open your reading dashboard`;
+  // the same whole minutes as the figure beside the ring and on /me (see fmtDur in ./store)
+  const label = `Today's reading: ${Math.floor(today / 60)} of ${goal} minutes. Open My Atlas`;
   return (
     <>
       {accessRequired && isAdmin && <AdminLink />}
@@ -140,7 +141,7 @@ export function HeaderMe() {
         <span className="hidden min-[420px]:inline">{fmtDur(today)}</span>
       </Link>
       {configured && (user ? (
-        <Link to="/me" aria-label={`Signed in as ${name}. Open your reading dashboard`} title={name}
+        <Link to="/me" aria-label={`Signed in as ${name}. Open My Atlas`} title={name}
           className="hidden size-9 shrink-0 place-items-center overflow-hidden rounded-full border border-line bg-accent-soft text-sm font-semibold text-accent sm:grid">
           {avatar ? <img src={avatar} alt="" className="size-full object-cover" referrerPolicy="no-referrer" /> : name.slice(0, 1).toUpperCase()}
         </Link>

@@ -5,7 +5,7 @@ import { useSearchParams } from "react-router-dom";
 import { ArrowUpRight, BookOpen } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { usePrefs } from "@/lib/store";
-import { setPageTitle } from "@/features/shell/title";
+import { usePageTitle } from "@/features/shell/title";
 import { HEIGHT_MSG, OPTS_MSG, SITE, parseOpts, type EmbedOpts } from "./lib";
 
 export interface FrameOpts extends EmbedOpts {
@@ -91,7 +91,7 @@ export function EmbedShell({ id, opts, tone, label, children }: { id: string; op
   }, [opts.theme, opts.accent, opts.fit]);
 
   // A frame opened on its own (a new tab, a screen reader's frame list) says what it shows.
-  useEffect(() => setPageTitle(label.replace(" — ", " · ")), [label]);
+  usePageTitle(label.replace(" — ", " · "));
 
   // Height → host page. ResizeObserver covers reflow; the explicit calls cover frames whose rendering is throttled.
   const msgId = opts.frameId ?? id;

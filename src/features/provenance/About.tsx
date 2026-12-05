@@ -1,5 +1,5 @@
-import { useEffect, type ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useRef, type ReactNode } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, BookOpen, Braces, Database, GitCommitHorizontal, Library, Mail, MessagesSquare, Mic, ShieldCheck } from "lucide-react";
 import { useLecture, useLetter, useManifest, useProse, useStats, useVerse } from "@/lib/data";
 import { fmtDate, rawPath, to, verseLabel } from "@/lib/refs";
@@ -63,6 +63,30 @@ function Step({ n, Icon, title, children }: { n: number; Icon: typeof BookOpen; 
   );
 }
 
+/** Go to the #fragment of the address (the authority badge of every text links to /about#authority). The figures of
+ *  this page arrive after it is drawn and push the sections down, so the place is found again whenever they do —
+ *  until the reader scrolls, after which the page is left alone. */
+function useFragment(settled: unknown[]) {
+  const { hash } = useLocation();
+  const moved = useRef(false);
+  useEffect(() => {
+    moved.current = false;
+    const stop = () => { moved.current = true; };
+    const opts = { passive: true } as const;
+    window.addEventListener("wheel", stop, opts); window.addEventListener("touchmove", stop, opts); window.addEventListener("keydown", stop);
+    return () => { window.removeEventListener("wheel", stop); window.removeEventListener("touchmove", stop); window.removeEventListener("keydown", stop); };
+  }, [hash]);
+  useEffect(() => {
+    if (!hash || moved.current) return;
+    let el: HTMLElement | null = null;
+    try { el = document.getElementById(decodeURIComponent(hash.slice(1))); } catch { el = null; }
+    if (!el) return;
+    const raf = requestAnimationFrame(() => el.scrollIntoView({ block: "start" }));
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hash, ...settled]);
+}
+
 export default function About() {
   const manifest = useManifest().data;
   const stats = useStats().data;
@@ -75,6 +99,7 @@ export default function About() {
   const d1 = useVerse(a0?.D1 ? SAMPLE_D1 : undefined).data;
   const a1 = useProse(a0?.A1 ? "BG_FRONT_MATTER" : undefined, "BG_FOREWORD_DIMOCK").data;
   useEffect(() => { document.title = "About — Vāṇī Atlas"; }, []);
+  useFragment([manifest, stats]);
   const c = manifest?.counts;
   const a = stats?.authority;
   const words = stats?.wordsByCollection;
@@ -96,7 +121,7 @@ export default function About() {
       </div>
 
       <section className="mt-12" aria-labelledby="collections">
-        <h2 id="collections" className="h-section">The collections</h2>
+        <h2 id="collections" className="h-section scroll-mt-24">The collections</h2>
         <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-2">
           <div className="card p-5 sm:p-6">
             <h3 className="h-card flex items-center gap-2"><BookOpen className="size-5 text-verses" />Verse books</h3>
@@ -144,7 +169,7 @@ export default function About() {
       </section>
 
       <section className="mt-12" aria-labelledby="authority">
-        <h2 id="authority" className="h-section">Authority tiers</h2>
+        <h2 id="authority" className="h-section scroll-mt-24">Authority tiers</h2>
         <p className="mt-2 max-w-3xl text-muted">
           Not every kind of text is meant to be read in the same way. Each source file carries an <code className="font-mono text-sm text-ink">authority_profile</code> saying how it should be weighed. The counts come from the index; the properties under each tier are read live from a real file of that tier.
         </p>
@@ -195,7 +220,7 @@ export default function About() {
       </section>
 
       <section className="mt-12" aria-labelledby="sync">
-        <h2 id="sync" className="h-section">How syncing works</h2>
+        <h2 id="sync" className="h-section scroll-mt-24">How syncing works</h2>
         <p className="mt-2 max-w-3xl text-muted">The site never edits a text. It keeps an exact copy of the source files and builds everything else from that copy.</p>
         <ol className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
           <Step n={1} Icon={GitCommitHorizontal} title="Mirror">
@@ -205,7 +230,7 @@ export default function About() {
             A script reads the mirror and generates small JSON indexes — tables of contents, cross-references, places, people, the calendar, the dictionary{manifest ? <> — last built {fmtDate(manifest.generatedAt.slice(0, 10))}</> : null}. They are derived data and can always be rebuilt.
           </Step>
           <Step n={3} Icon={Braces} title="Render">
-            Pages read the indexes to find things and the original files to show them. Each sync is logged in <Link to={to.whatsNew()} className="text-accent underline">What’s new</Link>, and the same JSON is documented for reuse under <Link to={to.openData()} className="text-accent underline">Open data</Link>.
+            Pages read the indexes to find things and the original files to show them. Each sync is logged in <Link to={to.whatsNew()} className="text-accent underline">What’s new</Link>, and the same JSON files are described under <Link to={to.openData()} className="text-accent underline">Data files</Link>.
           </Step>
         </ol>
       </section>
