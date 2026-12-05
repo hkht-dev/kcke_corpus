@@ -3,7 +3,7 @@
    them) · five lanes of letters and talks. Zooming runs from all thirty-one years (bars: items per period) through
    single items (dots) down to one day (titled labels). The canvas is drawn outside React; the list under the chart holds
    the same items as links, and records without a full date are listed beside it instead of being left out. */
-import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { startTransition, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { brushX, easeCubicInOut, scaleUtc, select, zoom as d3zoom, zoomIdentity, type BrushBehavior, type ZoomBehavior, type ZoomTransform } from "d3";
 import { ArrowRight, ChevronLeft, ChevronRight, Focus, Maximize2, Minus, Plus } from "lucide-react";
@@ -184,8 +184,10 @@ export default function TimelinePage() {
   const brushRef = useRef<BrushBehavior<unknown> | null>(null);
   const hoverRef = useRef<{ x: number; y: number; hit: Hit } | null>(null);
   const rafRef = useRef(0); const tweenRef = useRef(0); const rangeTimer = useRef(0); const hintTimer = useRef(0); const brushing = useRef(false);
-  const S = useRef({ W: 0, H: 0, laneH: 60, items, byDay, stays, legs, events, colors, enabled });
-  S.current = { W, H, laneH, items, byDay, stays, legs, events, colors, enabled };
+  const labelEls = useRef<(HTMLDivElement | null)[]>([]);
+  const S = useRef({ W: 0, H: 0, laneH: 60, items, byDay, stays, legs, events, colors, enabled, labelW: [0, 0, 0, 0, 0] });
+  S.current = { W, H, laneH, items, byDay, stays, legs, events, colors, enabled, labelW: S.current.labelW };
+  useLayoutEffect(() => { S.current.labelW = LANES.map((_, i) => labelEls.current[i]?.offsetWidth ?? 0); });
   const x0 = useMemo(() => scaleUtc().domain(FULL).range([0, Math.max(W, 1)]), [W]);
 
   /* ---- drawing ---- */
@@ -235,7 +237,7 @@ export default function TimelinePage() {
     // key dates: a diamond, a hairline through the lanes, and a label where there is room
     const evY = AXIS_H + EV_H / 2;
     ctx.font = `600 10.5px ${FONT}`; ctx.textAlign = "left";
-    let labelEnd = -Infinity;
+    let labelEnd = -Infinity, prevPx = -Infinity;
     for (let i = 0; i < s.events.length; i++) {
       const e = s.events[i]; const px = x(e.ms + DAY / 2);
       if (px > s.W + 8) break;
@@ -248,10 +250,11 @@ export default function TimelinePage() {
       if (e.from === "records") { ctx.fillStyle = c.surface; ctx.beginPath(); ctx.moveTo(px, evY - 2); ctx.lineTo(px + 2, evY); ctx.lineTo(px, evY + 2); ctx.lineTo(px - 2, evY); ctx.closePath(); ctx.fill(); }
       const next = s.events[i + 1]; const nextX = next ? x(next.ms + DAY / 2) : Infinity;
       const lx = px + 9; const room = Math.min(nextX - 10, s.W - 4) - lx;
-      if (lx < labelEnd || room < 40) continue;
-      const label = ctx.measureText(e.label).width <= room ? e.label : ctx.measureText(e.short).width <= room ? e.short : "";
-      if (!label) continue;
-      ctx.fillStyle = hot ? c.ink : c.muted; ctx.fillText(label, lx, evY + 0.5); labelEnd = lx + ctx.measureText(label).width + 8;
+      const wl = ctx.measureText(e.label).width, ws = ctx.measureText(e.short).width;
+      const minLeft = Math.max(labelEnd, prevPx + 8, 4); prevPx = px;
+      ctx.fillStyle = hot ? c.ink : c.muted;
+      if (lx >= labelEnd && ws <= room) { const label = wl <= room ? e.label : e.short; ctx.textAlign = "left"; ctx.fillText(label, lx, evY + 0.5); labelEnd = lx + (wl <= room ? wl : ws) + 8; }
+      else if (px - 9 - ws >= minLeft) { ctx.textAlign = "right"; ctx.fillText(px - 9 - wl >= minLeft ? e.label : e.short, px - 9, evY + 0.5); labelEnd = px + 8; }
     }
 
     // where he was: one block per stay, coloured by region and named where there is room
@@ -299,6 +302,9 @@ export default function TimelinePage() {
           const base = LANES_TOP + ln * (s.laneH + GAP) + s.laneH - 4;
           const shown = n > rows ? rows - 1 : n; let k = 0;
           const tx = Math.max(px + 8, 6);
+          // the top row passes under the lane's name chip: start its text after the chip
+          const chip = s.labelW[ln] + 12; const topY = LANES_TOP + ln * (s.laneH + GAP) + 22;
+          const txAt = (y: number) => (y < topY && tx < chip ? chip : tx);
           for (const it of list) {
             if (it.lane !== ln) continue;
             if (k >= shown) break;
@@ -306,7 +312,7 @@ export default function TimelinePage() {
             ctx.fillStyle = alpha(col, on ? (hot ? 0.45 : 0.24) : 0.08); ctx.beginPath(); ctx.roundRect(px, y, pw, PILL_H, 4); ctx.fill();
             ctx.fillStyle = alpha(col, on ? 1 : 0.3); ctx.beginPath(); ctx.roundRect(px, y, 3, PILL_H, [4, 0, 0, 4]); ctx.fill();
             ctx.save(); ctx.beginPath(); ctx.rect(px + 4, y, pw - 8, PILL_H); ctx.clip();
-            ctx.fillStyle = on ? c.ink : c.faint; ctx.fillText(itemTitle(it), tx, y + PILL_H / 2 + 0.5); ctx.restore();
+            ctx.fillStyle = on ? c.ink : c.faint; ctx.fillText(itemTitle(it), txAt(y), y + PILL_H / 2 + 0.5); ctx.restore();
             k++;
           }
           if (n > shown) {
@@ -314,7 +320,7 @@ export default function TimelinePage() {
             ctx.strokeStyle = alpha(col, on ? (hot ? 1 : 0.7) : 0.25); ctx.lineWidth = 1; ctx.setLineDash([3, 2]);
             ctx.beginPath(); ctx.roundRect(px + 0.5, y + 0.5, pw - 1, PILL_H - 1, 4); ctx.stroke(); ctx.setLineDash([]);
             ctx.save(); ctx.beginPath(); ctx.rect(px + 4, y, pw - 8, PILL_H); ctx.clip();
-            ctx.fillStyle = on ? (hot ? c.ink : c.muted) : c.faint; ctx.fillText(`+${n - shown} more — open the day`, tx, y + PILL_H / 2 + 0.5); ctx.restore();
+            ctx.fillStyle = on ? (hot ? c.ink : c.muted) : c.faint; ctx.fillText(`+${n - shown} more — open the day`, txAt(y), y + PILL_H / 2 + 0.5); ctx.restore();
           }
         }
       }
@@ -350,14 +356,14 @@ export default function TimelinePage() {
         if (!mx[ln]) continue;
         const top = LANES_TOP + ln * (s.laneH + GAP); const yb = top + s.laneH - 3; const maxH = s.laneH - 19;
         ctx.fillStyle = alpha(c[LANES[ln].color] as string, s.enabled[ln] ? 0.9 : 0.16);
-        const cs = counts[ln];
+        const cs = counts[ln]; const full = Math.max(4, mx[ln]);      // a lane of single items is not drawn at full height
         for (let b = 0; b < nb; b++) {
           if (!cs[b]) continue;
-          const h = Math.max(2, (cs[b] / mx[ln]) * maxH);
+          const h = Math.max(2, (cs[b] / full) * maxH);
           ctx.fillRect(x((b + b0) * binDays * DAY), yb - h, Math.max(1, bw - (bw > 3 ? 1 : 0)), h);
         }
-        // the scale: bar heights are relative to the tallest bar of the lane in view
-        ctx.fillStyle = c.faint; ctx.fillText(`tallest bar: ${nf(mx[ln])} in ${binLabel(binDays)}`, s.W - 7, top + 8.5);
+        // the scale of this lane: what a bar reaching the top would count
+        ctx.fillStyle = c.faint; ctx.fillText(`full height: ${nf(full)} in ${binLabel(binDays)}`, s.W - 7, top + 8.5);
       }
       if (hov?.hit?.kind === "bin") {
         const y = LANES_TOP + hov.hit.lane * (s.laneH + GAP);
@@ -679,7 +685,7 @@ export default function TimelinePage() {
                 aria-label={`Timeline of ${fmtRange(fromIso, toIso)}: ${nf(total)} talks and letters. Arrow keys pan, plus and minus zoom, Home shows all years. Every item is listed under the chart.`}
                 className={cn("absolute inset-0 block size-full cursor-grab rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-accent active:cursor-grabbing", armed && "ring-1 ring-accent/40")} style={{ touchAction: "pan-y" }} />
               {LANES.map((l, i) => (
-                <div key={l.key} className="pointer-events-none absolute left-1.5 flex items-center gap-1.5 rounded-md bg-surface/80 px-1.5 py-0.5 text-[11px] font-medium backdrop-blur-sm" style={{ top: LANES_TOP + i * (laneH + GAP) + 3, opacity: enabled[i] ? 1 : 0.45 }}>
+                <div key={l.key} ref={(el) => { labelEls.current[i] = el; }} className="pointer-events-none absolute left-1.5 flex items-center gap-1.5 rounded-md bg-surface/80 px-1.5 py-0.5 text-[11px] font-medium backdrop-blur-sm" style={{ top: LANES_TOP + i * (laneH + GAP) + 3, opacity: enabled[i] ? 1 : 0.45 }}>
                   <span className="size-1.5 rounded-full" style={{ background: `var(${l.cssVar})` }} /><span className="text-ink">{l.label}</span><span className="tabular-nums text-faint">{nf(feed.counts[i])}</span>
                 </div>
               ))}
