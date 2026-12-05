@@ -304,8 +304,8 @@
   .btn-icon.btn-lg { width: 2.75rem; height: 2.75rem; }
   /* R12 — on phones (below 640 px) every standalone control is at least 44 px: buttons and fields grow to it; links that
      are small by design keep their look and get a 44 px touch area around them (breadcrumb links, and any element with
-     .touch-target — never inside a row that scrolls sideways, where the area would make it scroll up and down too).
-     Desktop keeps its density. */
+     .touch-target — never inside a row that scrolls sideways, where the area would make it scroll up and down too, nor
+     inside an element that clips, which would cut the area off). Desktop keeps its density. */
   @media (max-width: 639.98px) {
     .btn, .input { min-height: 2.75rem; }
     .btn-icon { min-width: 2.75rem; }
@@ -313,6 +313,11 @@
     nav[aria-label="Breadcrumb"] a::after, .touch-target::after {
       content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 2.75rem); height: max(100%, 2.75rem); transform: translate(-50%, -50%);
     }
+    /* a trail that wraps: each link's area lies under every link's own text, so one row never takes the other's taps */
+    nav[aria-label="Breadcrumb"] { isolation: isolate; }
+    nav[aria-label="Breadcrumb"] a::after { z-index: -1; }
+    nav[aria-label="Breadcrumb"] > span { pointer-events: none; }
+    nav[aria-label="Breadcrumb"] > span a { pointer-events: auto; }
   }
 
   .input {

@@ -22,12 +22,13 @@ export function VerseRef({ id, children, className }: { id: string; children?: R
    bracketed form "Śrīmad-Bhāgavatam (3.33.7)" / "Caitanya-caritāmṛta (Antya-līlā 4.174)", and an italic or bold title
    ("*Bhagavad-gītā* 2.30", "*Śrīmad-Bhāgavatam* (1.8.35)"), so the scan runs before the emphasis split. About 1,100 more
    references in purports and prose books open in the drawer. Best effort: the drawer handles a guessed id that does not
-   exist. No lookbehind (older Safari cannot parse it): group 1 is the character before the title, kept as plain text. */
+   exist. No lookbehind (older Safari cannot parse it): group 1 is the character before the title, kept as plain text; it is
+   never "*", so an emphasised run that is a whole citation ("*Bg 4.3*") is taken as emphasis and linked inside it. */
 const T_BG = String.raw`Bhagavad-g[īi]t[āa]|Bg\.?|BG`;
 const T_SB = String.raw`Śrīmad-Bhāgavatam|Srimad-Bhagavatam|Bh[āa]gavatam|Bh[āa]g\.?|SB`;
 const T_CC = String.raw`(?:Śrī\s+)?Caitanya-carit[āa]mṛta|Cc\.?|CC`;
 const OPEN = String.raw`,?\s*(\(\s*)?`; // an optional comma, then an optional opening bracket
-const CITE = String.raw`(^|[^\p{L}\p{N}_])(\*{0,2})(?:(?:${T_BG})\2${OPEN}(\d{1,2})\.(\d{1,2})|(?:${T_SB})\2${OPEN}(\d{1,2})\.(\d{1,2})\.(\d{1,3})|(?:${T_CC})\2${OPEN}(Ādi|Adi|Madhya|Antya)(?:-l[īi]l[āa])?\s*(\d{1,2})\.(\d{1,3}))`;
+const CITE = String.raw`(^|[^\p{L}\p{N}_*])(\*{0,2})(?:(?:${T_BG})\2${OPEN}(\d{1,2})\.(\d{1,2})|(?:${T_SB})\2${OPEN}(\d{1,2})\.(\d{1,2})\.(\d{1,3})|(?:${T_CC})\2${OPEN}(Ādi|Adi|Madhya|Antya)(?:-l[īi]l[āa])?\s*(\d{1,2})\.(\d{1,3}))`;
 const CITE_ONLY = new RegExp(CITE, "gu");
 const TOKENS = new RegExp(String.raw`${CITE}|(\*\*[^*]+\*\*|\*[^*\n]+\*)`, "gu"); // group 14: **bold** or *italic*
 /** What closes a bracketed citation: ")" or "-20)", ", 21)", " and 10.15.14)". */

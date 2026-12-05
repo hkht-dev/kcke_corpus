@@ -33,7 +33,9 @@ export function Crumbs({ items, className }: { items: { label: string; to?: stri
       {items.map((c, i) => (
         <span key={i} className="flex min-w-0 items-center gap-1">
           {i > 0 && <ChevronRight className="size-3.5 shrink-0 text-faint" />}
-          {c.to ? <Link to={c.to} className="truncate hover:text-accent">{c.label}</Link> : <span className="truncate text-ink">{c.label}</span>}
+          {/* the label truncates inside the link, not the link itself: its 44 px touch area on phones (index.css, R12) lies
+              outside its box, which a clipping link would cut off */}
+          {c.to ? <Link to={c.to} className="min-w-0 hover:text-accent"><span className="block truncate">{c.label}</span></Link> : <span className="truncate text-ink">{c.label}</span>}
         </span>
       ))}
     </nav>
