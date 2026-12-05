@@ -180,8 +180,8 @@ def sketch(texts):
         h = cache.get(w)
         if h is None:
             h = cache[w] = zlib.crc32(w.encode())
-        if h & 3:
-            continue  # content-defined sampling: about one shingle in four, the same ones in every transcription
+        if h & 7:
+            continue  # content-defined sampling: about one shingle in eight, the same ones in every transcription
         hs.add(zlib.crc32(" ".join(words[i:i + 5]).encode()))
     return heapq.nsmallest(SKETCH_K, hs)
 

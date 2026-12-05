@@ -6,6 +6,7 @@ import { ArrowDownWideNarrow, BookOpenText, Clock, MapPin, MessageCircleQuestion
 import { useLectures } from "@/lib/data";
 import { catLabel, fmtDate, fold, to } from "@/lib/refs";
 import { inLens, useTimeLens } from "@/lib/store";
+import { LensBanner } from "@/features/shell/TimeLens";
 import type { LectureStub } from "@/lib/types";
 import { Empty, ErrorState, Loading, Page, PageHeader, compact, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
@@ -68,7 +69,8 @@ export default function LecturesPage() {
   const lectures = useLectures();
   const lens = useTimeLens();
   const [sp, setSp] = useSearchParams();
-  const col = sp.get("col"), cat = sp.get("cat"), year = sp.get("y"), place = sp.get("place"), qa = sp.get("qa") === "1";
+  // "year" is accepted as an alias of "y": the Explore charts and the atlas link here with ?year=YYYY
+  const col = sp.get("col"), cat = sp.get("cat"), year = sp.get("y") ?? sp.get("year"), place = sp.get("place"), qa = sp.get("qa") === "1";
   const sort = SORTS[sp.get("sort") ?? ""] ? sp.get("sort")! : "date";
   const urlQ = sp.get("q") ?? "";
   const [text, setText] = useState(urlQ);
@@ -77,6 +79,7 @@ export default function LecturesPage() {
     setSp((prev) => {
       const n = new URLSearchParams(prev);
       for (const [k, v] of Object.entries(patch)) { if (v == null || v === "") n.delete(k); else n.set(k, v); }
+      if ("y" in patch) n.delete("year");      // the alias never outlives a change of year
       return n;
     }, { replace: true, preventScrollReset: true });
   const q = useDeferredValue(text);
@@ -147,6 +150,8 @@ export default function LecturesPage() {
         actions={<Link to={to.qa()} className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm text-muted hover:border-accent hover:text-accent"><MessageCircleQuestion className="size-4" />Questions people asked</Link>}
       />
 
+      {/* the site-wide time lens (already applied in `view`: charts, facets and list) is announced once, above them all */}
+      <LensBanner className="mb-4" />
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <motion.section initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="card min-w-0 p-4 sm:p-5 lg:col-span-2" aria-label="Talks per year">
           <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
@@ -224,14 +229,9 @@ export default function LecturesPage() {
           {cat === "other" && <Facet active onClick={() => set({ cat: null })} dot={catColor("other")}>Other occasions</Facet>}
           {view.cats.map(([c, n]) => <Facet key={c} active={cat === c} onClick={() => set({ cat: cat === c ? null : c })} count={n} dot={catColor(c)}>{catLabel(c)}</Facet>)}
         </div>
-        {(activeCount > 0 || lens.from || lens.to) && (
+        {activeCount > 0 && (
           <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-muted">
-            {(lens.from || lens.to) && (
-              <span className="chip !border-accent/50 !text-ink">Time lens: {lens.from ? fmtDate(lens.from, { year: "numeric", month: "short", day: "numeric" }) : "start"} – {lens.to ? fmtDate(lens.to, { year: "numeric", month: "short", day: "numeric" }) : "end"}
-                <button type="button" aria-label="Clear time lens" onClick={() => lens.clearLens()} className="ml-0.5 text-faint hover:text-ink"><X className="size-3" /></button>
-              </span>
-            )}
-            {activeCount > 0 && <button type="button" onClick={clear} className="inline-flex items-center gap-1 text-accent hover:underline"><X className="size-3" />Clear {activeCount} filter{activeCount === 1 ? "" : "s"}</button>}
+            <button type="button" onClick={clear} className="inline-flex items-center gap-1 text-accent hover:underline"><X className="size-3" />Clear {activeCount} filter{activeCount === 1 ? "" : "s"}</button>
           </div>
         )}
       </div>

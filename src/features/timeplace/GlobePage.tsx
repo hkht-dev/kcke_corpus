@@ -7,9 +7,10 @@ import type { LectureStub, LetterStub, Place } from "@/lib/types";
 import { fmtDate, to } from "@/lib/refs";
 import { ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
+import { LensBanner, useLensFilter } from "@/features/shell/TimeLens";
 import { MiniMap, type MiniMapLeg } from "./MiniMap";
 import type { GArc, GPoint } from "./Globe3D";
-import { DAY, LetterRow, MONTHS, TalkRow, VirtualList, fmtRange, iconBtn, isIso, isoToMs, pad2, sortTalksForDay, useSize, useThemeColors, useWorld } from "./shared";
+import { DAY, LetterRow, MONTHS, TalkRow, VirtualList, fmtRange, iconBtn, isIso, isoToMs, pad2, placeInLens, sortTalksForDay, useSize, useThemeColors, useWorld } from "./shared";
 
 const Globe3D = lazy(() => import("./Globe3D"));
 const Y0 = 1965, MAX = (1977 - Y0) * 12 + 10; // Jan 1965 … Nov 1977
@@ -30,7 +31,9 @@ export default function GlobePage() {
   const places = usePlaces(); const journey = useJourney(); const lectures = useLectures(); const letters = useLetters(); const world = useWorld();
   const colors = useThemeColors();
   const [params, setParams] = useSearchParams();
-  const [month, setMonth] = useState(() => idxOf(params.get("m")) ?? MAX);
+  // The site-wide time lens: the month lists, the activity bars and the place points follow it; the journey itself (arcs, stays) stays whole.
+  const lens = useLensFilter();
+  const [month, setMonth] = useState(() => idxOf(params.get("m")) ?? idxOf(lens.to?.slice(0, 7) ?? null) ?? MAX);
   const [playing, setPlaying] = useState(false);
   const [selected, setSelected] = useState<string | null>(() => params.get("place"));
   const [webgl] = useState(hasWebGL);
@@ -47,10 +50,10 @@ export default function GlobePage() {
   const buckets = useMemo(() => {
     const m = new Map<string, { L: LectureStub[]; T: LetterStub[] }>();
     const get = (k: string) => { let b = m.get(k); if (!b) m.set(k, (b = { L: [], T: [] })); return b; };
-    for (const l of lectures.data ?? []) if (isIso(l.d)) get(l.d.slice(0, 7)).L.push(l);
-    for (const l of letters.data ?? []) if (isIso(l.d)) get(l.d.slice(0, 7)).T.push(l);
+    for (const l of lectures.data ?? []) if (isIso(l.d) && lens.test(l.d)) get(l.d.slice(0, 7)).L.push(l);
+    for (const l of letters.data ?? []) if (isIso(l.d) && lens.test(l.d)) get(l.d.slice(0, 7)).T.push(l);
     return m;
-  }, [lectures.data, letters.data]);
+  }, [lectures.data, letters.data, lens]);
   const activity = useMemo(() => { const a = Array.from({ length: MAX + 1 }, (_, i) => { const b = buckets.get(ymOf(i)); return b ? b.L.length + b.T.length : 0; }); return { a, max: Math.max(1, ...a) }; }, [buckets]);
   const bucket = buckets.get(ym);
   type Row = { k: string; d: string; L?: LectureStub; T?: LetterStub };
@@ -101,7 +104,7 @@ export default function GlobePage() {
     return { arcs, legs2d, visited, legCount };
   }, [legsAll, stays, monthStart, monthEnd, arcPool]);
 
-  const points = useMemo<GPoint[]>(() => (places.data ?? []).filter((p) => p.lat != null && p.lng != null).map((p) => ({ slug: p.slug, name: p.name, lat: p.lat!, lng: p.lng!, weight: p.lectures + p.letters, visited: visited.has(p.slug) })), [places.data, visited]);
+  const points = useMemo<GPoint[]>(() => (places.data ?? []).filter((p) => p.lat != null && p.lng != null && placeInLens(p, lens)).map((p) => ({ slug: p.slug, name: p.name, lat: p.lat!, lng: p.lng!, weight: p.lectures + p.letters, visited: visited.has(p.slug) })), [places.data, visited, lens]);
   const mapPlaces = useMemo(() => points.map((p) => ({ lat: p.lat, lng: p.lng, weight: p.weight, label: p.name, slug: p.slug })), [points]);
   const current = useMemo(() => (here ? { lat: here.lat!, lng: here.lng!, name: here.name } : null), [here]);
   const sel = selected ? bySlug.get(selected) ?? null : null;
@@ -146,6 +149,7 @@ export default function GlobePage() {
             <button type="button" aria-pressed={mode === "2d"} onClick={() => setMode("2d")} className={cn("flex items-center gap-1.5 rounded-full px-3 py-1", mode === "2d" ? "bg-accent text-accent-ink" : "text-muted hover:text-ink")}><MapIcon className="size-3.5" />Flat map</button>
           </div>
         ) : undefined} />
+      <LensBanner className="mb-4" />
       {error ? <ErrorState error={error} /> : (
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_380px]">
           <div className="card relative overflow-hidden">
@@ -225,7 +229,7 @@ export default function GlobePage() {
               )}
               <div className="mt-3 min-h-0 flex-1">
                 {lectures.isLoading || letters.isLoading ? <Loading /> : rows.length === 0 ? (
-                  <p className="py-8 text-center text-sm text-muted">No dated talks or letters survive from this month.</p>
+                  <p className="py-8 text-center text-sm text-muted">{lens.active && ((!!lens.to && monthStart > lens.to) || (!!lens.from && monthEnd < lens.from)) ? "This month lies outside the time lens." : "No dated talks or letters survive from this month."}</p>
                 ) : (
                   <VirtualList items={rows} height="min(52vh, 520px)" estimate={64} resetKey={ym} getKey={(r) => r.k}
                     render={(r, i) => (

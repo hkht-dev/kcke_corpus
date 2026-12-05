@@ -13,7 +13,7 @@ export function TabBar({ pathname }: { pathname: string }) {
   const reduce = useReducedMotion();
   return (
     <nav data-shell="tabbar" aria-label="Quick navigation"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--glass-border)] bg-[color-mix(in_oklab,var(--bg)_86%,transparent)] pb-[env(safe-area-inset-bottom)] backdrop-blur-xl backdrop-saturate-150 [view-transition-name:site-tabbar] lg:hidden">
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--glass-border)] bg-[var(--glass-dense)] pb-[env(safe-area-inset-bottom)] backdrop-blur-xl backdrop-saturate-150 [view-transition-name:site-tabbar] lg:hidden">
       <ul className="mx-auto grid h-[3.75rem] max-w-lg grid-cols-5">
         {TABS.map((t) => {
           const on = t.match(pathname);

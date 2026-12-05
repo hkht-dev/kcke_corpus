@@ -6,6 +6,7 @@ import { ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import { catLabel, fmtDate, to } from "@/lib/refs";
 import { Empty, ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
+import { LensBanner, useLensFilter } from "@/features/shell/TimeLens";
 import { mdLabel, todayMd, useOnThisDay } from "./OnThisDay";
 import { LANES, LaneIcon, MONTHS, btn, iconBtn, laneOfCat, pad2 } from "./shared";
 
@@ -21,7 +22,10 @@ export default function TodayPage() {
   const [params, setParams] = useSearchParams();
   const real = todayMd();
   const md = validMd(params.get("md")) ? params.get("md")! : real;
-  const { groups, isLoading, error } = useOnThisDay(md);
+  const { groups: everyYear, isLoading, error } = useOnThisDay(md);
+  const lens = useLensFilter();      // the site-wide time lens keeps only the years inside its period
+  const groups = useMemo(() => everyYear.filter((g) => lens.test(g.date)), [everyYear, lens]);
+  const hidden = lens.active && everyYear.length > groups.length;
   const go = (next: string) => setParams(next === real ? {} : { md: next }, { replace: true, preventScrollReset: true });
   const month = +md.slice(0, 2), day = +md.slice(3);
   const totals = useMemo(() => groups.reduce((a, g) => ({ L: a.L + g.nL, T: a.T + g.nT }), { L: 0, T: 0 }), [groups]);
@@ -31,7 +35,7 @@ export default function TodayPage() {
   return (
     <Page>
       <PageHeader eyebrow={md === real ? "On this day" : "On a day"} title={mdLabel(md)}
-        lede={isLoading ? "Looking through thirty-one years…" : groups.length ? `${groups.length} year${groups.length === 1 ? "" : "s"} have records for this day — ${nf(totals.L)} talk${totals.L === 1 ? "" : "s"} and ${nf(totals.T)} letter${totals.T === 1 ? "" : "s"}.` : "Nothing dated survives for this day."}
+        lede={isLoading ? "Looking through thirty-one years…" : groups.length ? `${groups.length} year${groups.length === 1 ? "" : "s"} have records for this day — ${nf(totals.L)} talk${totals.L === 1 ? "" : "s"} and ${nf(totals.T)} letter${totals.T === 1 ? "" : "s"}.` : hidden ? "Nothing dated for this day falls inside the time lens." : "Nothing dated survives for this day."}
         actions={<>
           <button type="button" className={iconBtn} aria-label="Previous day" onClick={() => go(shift(md, -1))}><ChevronLeft className="size-4" /></button>
           <select aria-label="Month" value={month} onChange={(e) => { const m = +e.target.value; go(`${pad2(m)}-${pad2(Math.min(day, DIM[m - 1]))}`); }} className="rounded-full border border-line bg-surface px-3 py-1.5 text-sm text-ink">
@@ -46,6 +50,7 @@ export default function TodayPage() {
 
       {error ? <ErrorState error={error} /> : isLoading ? <Loading /> : (
         <>
+          <LensBanner className="mb-4" />
           {/* year strip */}
           <div className="card mb-8 p-4">
             <div className="mb-2 flex items-center justify-between text-xs text-muted"><span>Records on {mdLabel(md)}, year by year</span>
@@ -64,7 +69,7 @@ export default function TodayPage() {
             </div>
           </div>
 
-          {groups.length === 0 ? <Empty>No dated talks or letters on {mdLabel(md)}. Try <button type="button" className="text-accent underline" onClick={() => go(shift(md, 1))}>the next day</button>.</Empty> : (
+          {groups.length === 0 ? <Empty>No dated talks or letters on {mdLabel(md)}{hidden ? " within the time lens" : ""}. Try <button type="button" className="text-accent underline" onClick={() => go(shift(md, 1))}>the next day</button>.</Empty> : (
             <ol className="relative space-y-4 border-l border-line pl-5 sm:pl-8">
               {groups.map((g, i) => (
                 <motion.li key={g.date} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 10) * 0.035, duration: 0.3 }} className="relative">

@@ -7,6 +7,7 @@ import type { Place } from "@/lib/types";
 import { fmtDate, to } from "@/lib/refs";
 import { Empty, ErrorState, Loading, Page, PageHeader, Stat, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
+import { LensBanner, useLensFilter } from "@/features/shell/TimeLens";
 import { MiniMap } from "./MiniMap";
 import { DAY, LetterRow, TalkRow, VirtualList, fmtRange, isIso, isoToMs, useSize } from "./shared";
 
@@ -65,8 +66,10 @@ export default function PlacePage() {
   const places = usePlaces(); const lectures = useLectures(); const letters = useLetters(); const journey = useJourney();
   const [tab, setTab] = useState<"talks" | "letters">("talks");
   const place = useMemo(() => (places.data ?? []).find((p) => p.slug === slug) ?? null, [places.data, slug]);
-  const talks = useMemo(() => (lectures.data ?? []).filter((l) => l.place === slug).sort((a, b) => (a.d ?? "9").localeCompare(b.d ?? "9")), [lectures.data, slug]);
-  const lets = useMemo(() => (letters.data ?? []).filter((l) => l.place === slug).sort((a, b) => (a.d ?? "9").localeCompare(b.d ?? "9")), [letters.data, slug]);
+  // This page is about one place, so its stats, map, year chart and visits stay whole; the two lists follow the site-wide time lens.
+  const lens = useLensFilter();
+  const talks = useMemo(() => (lectures.data ?? []).filter((l) => l.place === slug && lens.test(l.d)).sort((a, b) => (a.d ?? "9").localeCompare(b.d ?? "9")), [lectures.data, slug, lens]);
+  const lets = useMemo(() => (letters.data ?? []).filter((l) => l.place === slug && lens.test(l.d)).sort((a, b) => (a.d ?? "9").localeCompare(b.d ?? "9")), [letters.data, slug, lens]);
   const visits = useMemo(() => (journey.data ?? []).filter((s) => s.place === slug && isIso(s.from) && isIso(s.to)), [journey.data, slug]);
   const daysHere = visits.reduce((a, s) => a + Math.round((isoToMs(s.to) - isoToMs(s.from)) / DAY) + 1, 0);
   const others = useMemo(() => (places.data ?? []).filter((p) => p.lat != null && p.lng != null).map((p) => ({ lat: p.lat!, lng: p.lng!, weight: p.lectures + p.letters, label: p.name, slug: p.slug })), [places.data]);
@@ -74,12 +77,12 @@ export default function PlacePage() {
 
   if (places.isLoading) return <Page><Loading /></Page>;
   if (places.error) return <Page><ErrorState error={places.error} /></Page>;
-  if (!place) return <Page><Empty>No place called “{slug}” in the corpus. <Link to="/places" className="text-accent underline">See all places</Link></Empty></Page>;
+  if (!place) return <Page><Empty>No place called “{slug}” in the corpus. <Link to={to.places()} className="text-accent underline">See all places</Link></Empty></Page>;
   const hasGeo = place.lat != null && place.lng != null;
 
   return (
     <Page>
-      <PageHeader crumbs={[{ label: "Places", to: "/places" }, { label: place.name }]} eyebrow={place.country || "Place"} title={place.name}
+      <PageHeader crumbs={[{ label: "Places", to: to.places() }, { label: place.name }]} eyebrow={place.country || "Place"} title={place.name}
         lede={place.first ? `Records from ${place.name} span ${place.first === place.last ? fmtDate(place.first) : fmtRange(place.first, place.last ?? place.first)}.` : undefined}
         actions={<BookmarkButton kind="place" id={place.slug} title={place.name} href={to.place(place.slug)} />} />
 
@@ -121,6 +124,7 @@ export default function PlacePage() {
       )}
 
       <section aria-label="Talks and letters from this place">
+        <LensBanner className="mb-3" />
         <div className="mb-3 flex items-center gap-1 border-b border-line" role="tablist">
           {([["talks", "Talks", talks.length, "text-lectures"], ["letters", "Letters", lets.length, "text-letters"]] as const).map(([k, label, n, col]) => (
             <button key={k} type="button" role="tab" aria-selected={showTab === k} onClick={() => setTab(k)} disabled={n === 0}
@@ -129,7 +133,7 @@ export default function PlacePage() {
             </button>
           ))}
         </div>
-        {lectures.isLoading || letters.isLoading ? <Loading /> : talks.length + lets.length === 0 ? <Empty>No talks or letters are linked to this place.</Empty> : (
+        {lectures.isLoading || letters.isLoading ? <Loading /> : talks.length + lets.length === 0 ? <Empty>{lens.active ? "Nothing recorded at this place falls inside the time lens." : "No talks or letters are linked to this place."}</Empty> : (
           <div className="card p-1.5" role="tabpanel">
             {showTab === "talks"
               ? <VirtualList items={talks} height="70vh" estimate={62} resetKey={slug} getKey={(l) => l.id} render={(l) => <TalkRow l={l} showPlace={false} />} />

@@ -1,0 +1,47 @@
+name: Verify stage-4 mirror
+
+# Guarantees that nobody (human or bot) edited a mirrored stage-4 file: every file under data/stage4 must match the
+# SHA-256 recorded in data/stage4.SHA256SUMS.txt, with no missing or extra files. Runs only when data/ (or the
+# verifier itself) changes, because the mirror is about 6 GB.
+
+on:
+  pull_request:
+    paths: ["data/**", "scripts/verify_mirror.py", "scripts/mirror_tool.py", ".github/workflows/verify-stage4.yml"]
+  push:
+    branches: ["**"]
+    paths: ["data/**", "scripts/verify_mirror.py", "scripts/mirror_tool.py", ".github/workflows/verify-stage4.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-stage4-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /data/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Mirror files match stage4.SHA256SUMS.txt
+        run: python3 scripts/verify_mirror.py --stage 4
+      - name: Provenance record agrees with the checksum list
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          src = json.load(open("data/SOURCE_stage4.json", encoding="utf-8"))
+          n = sum(1 for _ in open("data/stage4.SHA256SUMS.txt", encoding="utf-8"))
+          if src.get("files") != n:
+              sys.exit("SOURCE_stage4.json records %s files, stage4.SHA256SUMS.txt lists %d" % (src.get("files"), n))
+          print("stage 4 OK: %d files @ %s (%s)" % (n, str(src.get("commit"))[:12], src.get("commitDate")))
+          PY

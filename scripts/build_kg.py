@@ -28,7 +28,7 @@ PART_BUDGET = {"l": 2300, "b": 3900}   # bytes per part for multi-part units (le
 MAX_FILE = 5 * 1024 * 1024
 CAT_SPLIT = 4 * 1024 * 1024
 CONCEPT_SHARD_MAX = int(4.6 * 1024 * 1024)
-CONCEPT_SHARE = 0.56             # share of what is left after the unit files that goes to concept records (rest: catalogues)
+CONCEPT_SHARE = 0.60             # share of what is left after the unit files that goes to concept records (rest: catalogues)
 CONCEPT_MIN_MB, CONCEPT_MAX_MB = 18, 40
 TOP_N = 4000
 MAX_LINKS = 12000
@@ -1386,13 +1386,13 @@ def layout(n_nodes, links, dom_of):
 # concept record caps (claims, sources, related, description chars, aliases) by mention count:
 #   mentions >=   rich (tight 0)            lean (tight LEAN_AT)       floor (tight FLOOR_AT)
 TIERS = (
-    (200, (12, 60, 24, 400, 8), (12, 60, 24, 400, 8), (8, 30, 16, 280, 6)),
+    (200, (12, 60, 24, 400, 8), (12, 60, 24, 400, 8), (12, 60, 24, 400, 8)),   # the most mentioned concepts always keep the contract maxima
     (50,  (10, 48, 24, 400, 8), (6, 24, 16, 300, 6),  (3, 8, 8, 200, 3)),
     (15,  (6, 30, 18, 360, 8),  (3, 10, 10, 240, 4),  (2, 4, 5, 150, 2)),
     (6,   (4, 14, 12, 300, 6),  (2, 5, 6, 180, 3),    (1, 3, 4, 120, 1)),
     (4,   (3, 8, 10, 260, 5),   (1, 3, 4, 140, 2),    (1, 2, 3, 110, 0)),
     (3,   (2, 4, 8, 220, 4),    (1, 3, 3, 130, 1),    (1, 2, 2, 100, 0)),
-    (0,   (2, 4, 8, 220, 4),    (1, 2, 2, 130, 0),    (0, 2, 2, 100, 0)),      # exactly 2 mentions (the bulk of the records)
+    (0,   (2, 4, 8, 220, 4),    (0, 2, 3, 140, 0),    (0, 2, 2, 100, 0)),      # exactly 2 mentions (the bulk of the records)
 )
 LEAN_AT, FLOOR_AT = 12, 18
 

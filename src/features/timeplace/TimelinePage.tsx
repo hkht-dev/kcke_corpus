@@ -9,6 +9,7 @@ import { catLabel, fmtDate, to } from "@/lib/refs";
 import { Empty, ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { useTimeLens } from "@/lib/store";
+import { LensBanner, useLensFilter } from "@/features/shell/TimeLens";
 import { DAY, LANES, LANE_INDEX, LetterRow, TalkRow, Toggle, VirtualList, alpha, fmtRange, iconBtn, isIso, isoToMs, laneOfCat, msToIso, placeColor, useSize, useThemeColors, type LaneKey, type ThemeColors } from "./shared";
 
 const FULL: [number, number] = [Date.UTC(1947, 0, 1), Date.UTC(1978, 0, 1)];
@@ -50,7 +51,9 @@ export default function TimelinePage() {
   const LANES_TOP = AXIS_H + STRIP_H + GAP * 2;
   const H = LANES_TOP + LANES.length * (laneH + GAP);
 
-  const items = useMemo(() => (lectures.data && letters.data ? buildItems(lectures.data, letters.data) : []), [lectures.data, letters.data]);
+  // the site-wide time lens narrows everything on this page (chart, overview, year counts and the feed) to its period
+  const lensFilter = useLensFilter();
+  const items = useMemo(() => (lectures.data && letters.data ? buildItems(lectures.data.filter((l) => lensFilter.test(l.d)), letters.data.filter((l) => lensFilter.test(l.d))) : []), [lectures.data, letters.data, lensFilter]);
   const byDay = useMemo(() => { const m = new Map<number, Item[]>(); for (const it of items) { const a = m.get(it.day); if (a) a.push(it); else m.set(it.day, [it]); } return m; }, [items]);
   const placeName = useMemo(() => new Map((places.data ?? []).map((p) => [p.slug, p.name])), [places.data]);
   const stays = useMemo<StayX[]>(() => (journey.data ?? []).filter((s) => isIso(s.from) && isIso(s.to)).map((s) => ({ a: isoToMs(s.from), b: isoToMs(s.to) + DAY, s, name: placeName.get(s.place) ?? s.place.replace(/-/g, " ") })), [journey.data, placeName]);
@@ -62,6 +65,8 @@ export default function TimelinePage() {
   const initial = useRef<[number, number]>((() => {
     const f = params.get("from"), t = params.get("to");
     if (isIso(f) && isIso(t) && isoToMs(t) > isoToMs(f)) return clampDomain(isoToMs(f), isoToMs(t) + DAY);
+    const y = Number(params.get("year"));      // ?year=YYYY (Explore charts, atlas links) is shorthand for that whole year
+    if (Number.isInteger(y) && y >= YEARS[0] && y <= YEARS[YEARS.length - 1]) return clampDomain(Date.UTC(y, 0, 1), Date.UTC(y + 1, 0, 1));
     if (isIso(lens.from) && isIso(lens.to) && isoToMs(lens.to) > isoToMs(lens.from)) return clampDomain(isoToMs(lens.from), isoToMs(lens.to) + DAY);
     return FULL;
   })());
@@ -335,6 +340,7 @@ export default function TimelinePage() {
   useEffect(() => {
     const isFull = range[0] <= FULL[0] + DAY && range[1] >= FULL[1] - DAY;
     const next = new URLSearchParams(window.location.search);
+    next.delete("year");      // the alias has been turned into the period by now; from/to carry it from here on
     if (isFull) { next.delete("from"); next.delete("to"); } else { next.set("from", msToIso(range[0])); next.set("to", msToIso(range[1] - DAY)); }
     if (lanesKey) next.set("types", lanesKey); else next.delete("types");
     if (next.toString() !== new URLSearchParams(window.location.search).toString()) setParams(next, { replace: true, preventScrollReset: true });
@@ -390,6 +396,7 @@ export default function TimelinePage() {
       <PageHeader eyebrow="Time" title="Master timeline" lede="Thirty-one years of letters, classes, morning walks and conversations on one axis — zoom from decades down to single days, and see where Śrīla Prabhupāda was at every moment." />
       {error ? <ErrorState error={error} /> : (
         <>
+          <LensBanner className="mb-4" />
           <div className="card overflow-hidden p-3 sm:p-4">
             <div className="mb-3 flex flex-wrap items-center gap-2">
               <div className="min-w-0 flex-1 basis-full sm:basis-0">
@@ -459,7 +466,7 @@ export default function TimelinePage() {
               {!enabled.every(Boolean) && <button type="button" className="text-xs text-accent hover:underline" onClick={() => setEnabled(LANES.map(() => true))}>Show all</button>}
             </div>
             {loading ? <Loading /> : feed.list.length === 0 ? (
-              <Empty>Nothing recorded in this period{enabled.every(Boolean) ? "" : " for the selected types"}. <button type="button" className="text-accent underline" onClick={jumpNearest}>Jump to the nearest items</button></Empty>
+              <Empty>Nothing recorded in this period{lensFilter.active ? " inside the time lens" : ""}{enabled.every(Boolean) ? "" : " for the selected types"}. <button type="button" className="text-accent underline" onClick={jumpNearest}>Jump to the nearest items</button></Empty>
             ) : (
               <div className="card p-1.5">
                 <VirtualList items={feed.list} height="70vh" estimate={66} resetKey={`${Math.round(range[0] / DAY)}-${lanesKey}`}

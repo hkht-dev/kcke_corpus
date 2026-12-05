@@ -1,8 +1,12 @@
-name: Sync stage-3 corpus
+name: Sync corpus (stage 3 + stage 4)
 
-# Mirrors data/stage3 of the knowledge-graph POC repository into public/corpus/stage3 (byte for byte),
-# rebuilds public/index + the search index, and commits the result to the default branch.
-# Triggers: every 6 hours, manually, or instantly from the POC repo via repository_dispatch (see docs/DATA_PIPELINE.md).
+# Mirrors two folders of the knowledge-graph POC repository byte for byte, rebuilds everything generated from them and
+# commits the result to the branch the workflow runs on:
+#   data/stage3 → public/corpus/stage3   (the texts)
+#   data/stage4 → data/stage4            (AI-extracted knowledge graph, pending review)
+# Triggers: every 6 hours, manually, or instantly from the POC repo via repository_dispatch (docs/DATA_PIPELINE.md).
+# Scheduled and dispatched runs always use the workflow file and the code of the DEFAULT branch, whatever its name;
+# a manual run uses (and commits to) the branch chosen in the "Run workflow" menu.
 
 on:
   schedule:
@@ -10,37 +14,92 @@ on:
   workflow_dispatch:
     inputs:
       force:
-        description: "Re-sync and rebuild even when the source commit is unchanged"
+        description: "Compare every file with the source and rebuild every index, even when nothing seems to have changed"
         type: boolean
         default: false
+      stages:
+        description: "Stages to mirror"
+        type: choice
+        options: ["3 4", "3", "4"]
+        default: "3 4"
       ref:
-        description: "Source branch or tag"
+        description: "Source branch or tag (empty = main)"
         type: string
-        default: "main"
+        default: ""
   repository_dispatch:
-    types: [stage3-updated]
+    types: [corpus-updated, stage3-updated, stage4-updated]
 
 permissions:
   contents: write
 
 concurrency:
-  group: sync-stage3
+  group: sync-corpus-${{ github.ref }}
   cancel-in-progress: false
 
-jobs:
-  sync:
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    steps:
-      - name: Resolve default branch
-        id: repo
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: echo "default_branch=$(gh api "repos/${{ github.repository }}" --jq .default_branch)" >> "$GITHUB_OUTPUT"
+env:
+  SOURCE_REPO: ${{ vars.SOURCE_REPO || 'zelarhq/kkce-kg-poc' }}
+  SOURCE_REF: ${{ github.event.client_payload.ref || inputs.ref || vars.SOURCE_REF || 'main' }}
+  SOURCE_PATH: ${{ vars.SOURCE_PATH || 'data/stage3' }}
+  STAGE4_PATH: ${{ vars.STAGE4_PATH || 'data/stage4' }}
+  STAGES: ${{ inputs.stages || '3 4' }}
+  FORCE: ${{ inputs.force && '1' || '0' }}
 
+jobs:
+  # A few seconds: asks GitHub which commit last touched each source folder and whether any builder is stale.
+  # Only the scripts and the small record files are checked out — not the 6 GB of mirrored data.
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      run: ${{ steps.decide.outputs.run }}
+    steps:
+      - name: Only a branch can receive the result
+        if: github.ref_type != 'branch'
+        run: |
+          echo "::error::Run this workflow on a branch (got ${{ github.ref }})."
+          exit 1
       - uses: actions/checkout@v4
         with:
-          ref: ${{ steps.repo.outputs.default_branch }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /public/corpus/SOURCE.json
+            /public/index/SHA256SUMS.txt
+            /public/index/build_state.json
+            /data/SOURCE_stage4.json
+            /data/stage4.SHA256SUMS.txt
+      - name: Has the source changed?
+        id: upstream
+        env:
+          SOURCE_REPO_TOKEN: ${{ secrets.SOURCE_REPO_TOKEN }}
+          CHECK_ONLY: "1"
+        run: bash scripts/sync_corpus.sh
+      - name: Is a generated index out of date?
+        id: builders
+        run: python3 scripts/build_all.py --check --no-outputs || true
+      - name: Decide
+        id: decide
+        run: |
+          if [ "${{ steps.upstream.outputs.stale }}" = "true" ] || [ "${{ steps.builders.outputs.stale }}" = "true" ] || [ "$FORCE" = "1" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "Sync needed — source: '${{ steps.upstream.outputs.stages }}', builders: '${{ steps.builders.outputs.builders }}', force: $FORCE" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Everything is up to date." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  sync:
+    needs: check
+    if: needs.check.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - name: Free disk space (the checkout holds about 7 GB of mirrored data)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h / | tail -n 1
+
+      - uses: actions/checkout@v4      # the branch this run was started on: the default branch for schedule/dispatch
 
       - uses: actions/setup-python@v5
         with:
@@ -53,34 +112,30 @@ jobs:
 
       - run: npm ci
 
-      - name: Mirror stage 3 and rebuild indexes
+      - name: Mirror both stages and rebuild what changed
         env:
-          SOURCE_REPO: ${{ vars.SOURCE_REPO || 'zelarhq/kkce-kg-poc' }}
-          SOURCE_REF: ${{ github.event.client_payload.ref || inputs.ref || vars.SOURCE_REF || 'main' }}
-          SOURCE_PATH: ${{ vars.SOURCE_PATH || 'data/stage3' }}
           SOURCE_REPO_TOKEN: ${{ secrets.SOURCE_REPO_TOKEN }}
-          FORCE: ${{ inputs.force && '1' || '0' }}
-        run: bash scripts/sync_stage3.sh
+          FORCE_BUILD: ${{ inputs.force && '1' || '0' }}
+        run: bash scripts/sync_corpus.sh
 
-      - name: Verify mirror against SHA256SUMS
+      - name: Verify both mirrors against their SHA-256 lists
         run: python3 scripts/verify_mirror.py
 
       - name: Commit and push
-        env:
-          BRANCH: ${{ steps.repo.outputs.default_branch }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A public
-          if git diff --cached --quiet; then
-            echo "Nothing changed — no commit."
-            exit 0
-          fi
-          short="$(python3 scripts/changelog.py get --file public/corpus/SOURCE.json --key commit | cut -c1-7)"
-          git commit -q -m "data: sync stage-3 corpus @ ${short}" -m "Source: ${SOURCE_REPO:-zelarhq/kkce-kg-poc} (data/stage3). Mirror is byte-identical; indexes regenerated."
-          for attempt in 1 2 3; do
-            if git push origin "HEAD:${BRANCH}"; then exit 0; fi
-            git pull --rebase origin "${BRANCH}"
-          done
-          echo "push failed after 3 attempts" >&2
-          exit 1
+          python3 scripts/ci_commit.py --branch "${{ github.ref_name }}"
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### Corpus sync"
+            echo '```'
+            python3 scripts/build_all.py --list || true
+            for f in public/corpus/SOURCE.json data/SOURCE_stage4.json; do
+              [ -f "$f" ] && python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print(sys.argv[1], '→', d.get('path'), '@', str(d.get('commit'))[:12], d.get('commitDate'), '·', d.get('files'), 'files')" "$f"
+            done
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

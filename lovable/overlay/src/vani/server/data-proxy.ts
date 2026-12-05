@@ -187,18 +187,25 @@ export async function proxyData(request: Request, prefix: DataPrefix): Promise<R
   if (inm) headers.set("If-None-Match", inm);
 
   let up: Response;
+  // The deadline covers the wait for the response HEADERS only and is cleared as soon as they arrive. (A signal that
+  // stays armed — AbortSignal.timeout() — also cuts a body that is still streaming when it fires: a large file on a
+  // slow connection would arrive truncated.)
+  const deadline = new AbortController();
+  const timer = setTimeout(() => deadline.abort(), UPSTREAM_TIMEOUT_MS);
   try {
     up = await fetch(target.url, {
       method: head ? "HEAD" : "GET",
       headers,
       redirect: "follow",
-      signal: typeof AbortSignal !== "undefined" && "timeout" in AbortSignal ? AbortSignal.timeout(UPSTREAM_TIMEOUT_MS) : undefined,
+      signal: deadline.signal,
       // Cloudflare only (ignored elsewhere): let the edge keep the upstream response as well.
       cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": EDGE_TTL, "404": 60, "500-599": 0 } },
     } as RequestInit);
   } catch (err) {
     console.error(`[data-proxy] upstream fetch failed for /${prefix}/${file}: ${err instanceof Error ? err.message : String(err)}`);
     return plain(502, "Data source unreachable", { "Cache-Control": "no-store" });
+  } finally {
+    clearTimeout(timer);
   }
 
   if (up.status === 304) return notModified(new Headers({ etag: up.headers.get("etag") ?? inm ?? "", "cache-control": CACHE_OK }));

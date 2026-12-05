@@ -5,9 +5,10 @@ import { useLetters } from "@/lib/data";
 import { fold, to } from "@/lib/refs";
 import type { LetterStub } from "@/lib/types";
 import { Empty, ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
+import { LensBanner, useLensFilter } from "@/features/shell/TimeLens";
 import CalendarHeatmap from "./CalendarHeatmap";
 import { AzStrip, FacetPicker, SearchBox, VirtualGrid, type FacetOption } from "./parts";
-import { FIRST_YEAR, LAST_YEAR, MONTHS, azOf, byDate, dateParts, isFullDate, matcher, nameKey, niceDate, plural, snippet, useFilters, useQueryParam, withDates, yearOf } from "./lib";
+import { FIRST_YEAR, LAST_YEAR, MONTHS, azOf, byDate, dateParts, inLensLoose, isFullDate, matcher, nameKey, niceDate, plural, snippet, useFilters, useQueryParam, withDates, yearOf } from "./lib";
 
 type SortKey = "old" | "new" | "long" | "short" | "name";
 const SORTS: { value: SortKey; label: string }[] = [
@@ -31,6 +32,7 @@ export default function LettersExplorer() {
   const dq = useDeferredValue(q);
   const year = sp.get("year"); const place = sp.get("place"); const person = sp.get("to"); const az = sp.get("az");
   const sort = (SORTS.some((s) => s.value === sp.get("sort")) ? sp.get("sort") : "old") as SortKey;
+  const lens = useLensFilter();      // the site-wide time lens: heatmap, facet counts and the list all follow it
 
   const rows = useMemo<Row[]>(() => withDates(letters.data ?? []).map((l) => ({
     l, year: yearOf(l.d), az: azOf(l.to), key: nameKey(l.to), place: l.place ?? (l.loc ? `~${fold(l.loc)}` : NO_PLACE),
@@ -46,7 +48,7 @@ export default function LettersExplorer() {
     const yearC = new Map<string, number>(), placeC = new Map<string, number>(), personC = new Map<string, number>(), azC = new Map<string, number>();
     const list: Row[] = []; const heat: LetterStub[] = [];
     for (const r of rows) {
-      if (!match(r.hay)) continue;
+      if (!inLensLoose(r.l.d, lens) || !match(r.hay)) continue;
       const okY = !year || r.year === year, okP = !place || r.place === place, okT = !person || r.l.toSlug === person, okA = !az || r.az === az;
       if (okP && okT && okA) { inc(yearC, r.year); heat.push(r.l); }
       if (okY && okT && okA) inc(placeC, r.place);
@@ -72,7 +74,7 @@ export default function LettersExplorer() {
     const places = opts(placeC, (k) => (k === NO_PLACE ? "Place not recorded" : names.place.get(k) ?? k), place).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
     const people = opts(personC, (k) => names.person.get(k) ?? k, person).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
     return { list, heat, words, years, places, people, azC };
-  }, [rows, dq, year, place, person, az, sort, names]);
+  }, [rows, dq, year, place, person, az, sort, names, lens]);
 
   if (letters.isLoading) return <Page wide><Loading label="Opening the letter archive…" /></Page>;
   if (letters.error) return <Page wide><PageHeader title="Letters" /><ErrorState error={letters.error} /></Page>;
@@ -88,6 +90,7 @@ export default function LettersExplorer() {
         actions={<Link to={to.people()} className="flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm text-muted hover:border-accent/60 hover:text-ink"><Users className="size-4" />People</Link>}
       />
 
+      <LensBanner className="mb-4" />
       <CalendarHeatmap letters={view.heat} year={year} onYear={(y) => setParams({ year: y })} />
 
       <div className="z-20 -mx-4 mt-8 border-y border-line bg-bg/90 px-4 py-3 backdrop-blur-md sm:mx-0 sm:rounded-2xl sm:border lg:sticky lg:top-[4.25rem]">
@@ -111,14 +114,14 @@ export default function LettersExplorer() {
       <div className="mb-3 mt-5 flex flex-wrap items-baseline justify-between gap-2 text-sm text-muted" aria-live="polite">
         <div>
           <span className="font-display text-lg font-semibold tabular-nums text-ink">{nf(view.list.length)}</span> {view.list.length === 1 ? "letter" : "letters"}
-          {filtered && <> of {nf(all.length)}</>} · <span className="tabular-nums">{nf(view.words)}</span> words
+          {(filtered || lens.active) && <> of {nf(all.length)}</>} · <span className="tabular-nums">{nf(view.words)}</span> words
           {person && names.person.get(person) && <> · <Link to={to.person(person)} className="text-accent hover:underline">About {names.person.get(person)}</Link></>}
         </div>
         {filtered && <button type="button" onClick={() => { setQ(""); setParams({ q: null, year: null, place: null, to: null, az: null }); }} className="text-accent hover:underline">Clear all filters</button>}
       </div>
 
       {view.list.length === 0
-        ? <Empty>No letters match these filters.</Empty>
+        ? <Empty>No letters match these filters{lens.active ? " within the time lens" : ""}.</Empty>
         : <VirtualGrid label="Letters" items={view.list} rowHeight={150} minCol={330} maxCols={3} render={(r) => <LetterCard key={r.l.id} l={r.l} />} />}
     </Page>
   );

@@ -1,73 +1,174 @@
 # Data pipeline
 
 ```
-zelarhq/kkce-kg-poc : data/stage3            (source of truth, never written to from here)
-        │  scripts/sync_stage3.sh            shallow + sparse + blob-filtered fetch of that one path
-        ▼
-public/corpus/stage3/**                      byte-for-byte mirror (31,139 JSON files; lectures/_archive excluded)
-public/corpus/SOURCE.json                    {repo, ref, commit, commitDate, path, syncedAt, head, headDate, tree}
-        │  scripts/build_index.py            pure-stdlib Python, ~15 s
-        ▼
-public/index/**                              everything the UI reads besides the raw files (contract: src/lib/types.ts)
-public/index/SHA256SUMS.txt                  sha256 of every mirrored file
-public/index/changelog.json                  one SyncEntry per sync that changed files (newest first)
-        │  node scripts/build_search.mjs     full-text search bundle (public/pagefind)
+zelarhq/kkce-kg-poc (source of truth, never written to from here)
+  data/stage3  the texts                         data/stage4  AI-extracted knowledge graph (pending review)
+        │                                              │
+        │   bash scripts/sync_corpus.sh  — one run mirrors both, byte for byte (scripts/mirror_tool.py does the files)
+        ▼                                              ▼
+public/corpus/stage3/**   32,705 files, 675 MB    data/stage4/**   50,868 files, 5.96 GB (4 flat folders)
+public/corpus/SOURCE.json                         data/SOURCE_stage4.json            provenance (commit, trees, counts)
+public/index/SHA256SUMS.txt                       data/stage4.SHA256SUMS.txt         sha256 of every mirrored file
+public/index/changelog.json                       public/index/changelog_stage4.json one entry per sync that changed files
+        │                                              │
+        │   python3 scripts/build_all.py  — every generator, in order, only where its inputs changed
+        ▼                                              ▼
+public/index/**  (build_index.py)                 public/index/stage4/**  (build_coverage.py: stage 3 ↔ stage 4)
+public/index/songs/  (build_songs.py)             public/kg/**            (build_kg.py)
+public/index/related/, network/  (build_graph.py)
+public/pagefind/**  (build_search.mjs)            public/index/build_state.json  what was built from which inputs
 ```
 
-## How a sync works (`bash scripts/sync_stage3.sh`)
+Upstream working folders whose name starts with `_` (`lectures/_archive`, `_repair_backup`, `_quarantine`, …) are not
+corpus content and are never mirrored, at any depth (`SYNC_EXCLUDE`, default `_*`).
 
-1. **Is there anything new?** The script asks the GitHub API which commit last touched `data/stage3`. If it equals
-   `commit` in `public/corpus/SOURCE.json` it prints `up to date` and exits (fallbacks when the API is unavailable:
-   the branch head is unchanged, or — after a trees-only fetch — the git tree hash of the path is unchanged).
-2. **Fetch only that path**: `git clone --depth 1 --filter=blob:none --sparse --no-checkout`, then a sparse checkout of
-   `data/stage3` minus `lectures/_archive`. No other blob of the source repo is downloaded.
-3. **Mirror**: SHA-256 of every source file is compared with the mirror. Only files that differ are copied
-   (rsync when present, otherwise `tar`/`cp`); files that upstream deleted are deleted. Files that were never mirrored
-   (unknown to `SHA256SUMS.txt`) make the script stop instead of deleting them (`PRUNE_UNKNOWN=1` overrides).
-4. **Prove it**: the mirror is hashed again and must equal the source list exactly, otherwise the run fails.
-5. **Record**: `SOURCE.json` is rewritten and `scripts/changelog.py` prepends `{added, changed, removed, total, samples}`
-   (vs. the previously published `SHA256SUMS.txt`) to `public/index/changelog.json`.
-6. **Rebuild**: `python3 scripts/build_index.py`, then `node scripts/build_search.mjs` if present.
+## Commands
 
-Useful switches: `SOURCE_DIR=/path/to/local/clone` (no network), `FORCE=1`, `SKIP_BUILD=1`, `SKIP_SEARCH=1`,
-`SOURCE_REF`, `SOURCE_PATH`, `SOURCE_URL`.
+| Command | What it does |
+| --- | --- |
+| `npm run sync` = `bash scripts/sync_corpus.sh` | mirror both stages, then run every stale builder |
+| `npm run sync:stage3` = `bash scripts/sync_stage3.sh` | stage 3 only (thin wrapper: `STAGES=3`) |
+| `npm run sync:stage4` | stage 4 only (`STAGES=4`) |
+| `npm run sync:check` | cheap check only: which stage needs a sync? (`CHECK_ONLY=1`) |
+| `npm run index` = `python3 scripts/build_index.py` | rebuild `public/index` (the contract in `src/lib/types.ts`) |
+| `npm run index:stale` = `python3 scripts/build_all.py` | run the builders whose inputs changed |
+| `npm run index:all` = `python3 scripts/build_all.py --force` | run every builder |
+| `npm run index:status` | list every builder and whether it is stale |
+| `npm run verify` = `python3 scripts/verify_mirror.py` | check both mirrors against their SHA-256 lists |
 
-## Automation
+## How a sync works (`scripts/sync_corpus.sh`)
 
-`.github/workflows/sync-stage3.yml` runs the script every 6 hours, on manual dispatch (optional `force`, `ref`) and on
-`repository_dispatch` of type `stage3-updated`; it commits `public/**` to the default branch as `github-actions[bot]`
-only when something changed. A concurrency group makes runs queue instead of overlapping.
+1. **Is there anything new?** (per stage, no download) The GitHub API is asked which commit last touched the source
+   folder. If it equals `commit` in the stage's SOURCE json the stage is `up to date`. Fallbacks: the branch head
+   equals the recorded `head`; or — after step 2 — the git tree ids of the folder equal the recorded `tree`/`trees`.
+2. **One trees-only clone for both stages**: `git clone --depth 1 --filter=blob:none --no-checkout`. It contains one
+   commit and the directory listings with the git id of every file — no file contents (a few MB).
+3. **Compare without downloading**: every file of the mirror is read once and hashed twice (git blob id + SHA-256,
+   4 processes); the blob ids are compared with upstream's listing. The result is the exact list of files to add,
+   update and delete.
+4. **Safety, before anything is touched**
+   * Files in the mirror that upstream does not have are deleted only if this tool mirrored them earlier (they are in
+     the published SHA-256 list). Anything else — a stray note, a `_scratch/` folder — stops the run with the list of
+     unknown files; `PRUNE_UNKNOWN=1` deletes them.
+   * A run that would delete more than a quarter of a mirror stops (`ALLOW_MASS_DELETE=1` overrides): that is what a
+     wrong `SOURCE_REF` or an outdated local clone looks like.
+   * A source whose commit is older than the recorded one stops (`ALLOW_OLDER=1` overrides).
+5. **Download only what differs**: the blobs of new/changed files are fetched with the same request git uses for the
+   lazy fetch of a partial clone, 4,000 files per request, and written through `git cat-file --batch` straight into the
+   mirror (temporary name, then rename; the executable bit is kept). Each pack is dropped as soon as its files are
+   written, so the temporary clone stays small. Content the mirror already holds under another name (renames, moved
+   folders) is copied locally. Nothing outside the stage's folder — and nothing inside a `_*` folder — is downloaded.
+6. **Prove it**: the whole mirror is read again; every blob id must equal upstream's and there must be no extra file.
+   Otherwise the run fails and nothing is recorded.
+7. **Record**: the SHA-256 list, the SOURCE json and, when files changed, a changelog entry
+   `{syncedAt, commit, commitDate, added, changed, removed, total, samples}` (newest first, 500 kept).
+8. **Rebuild**: `python3 scripts/build_all.py` (below). `SKIP_BUILD=1` stops before this step.
+
+Switches: `STAGES="3 4"`, `SOURCE_REPO`, `SOURCE_REF`, `SOURCE_PATH` (stage 3), `STAGE4_PATH`, `SOURCE_REPO_TOKEN`,
+`SOURCE_DIR=/path/to/local/clone` (no network; the working tree is mirrored), `SOURCE_URL`, `FORCE=1` (skip the
+shortcuts of step 1 and compare every file — also repairs a tampered mirror), `CHECK_ONLY=1`, `SKIP_BUILD=1`,
+`SKIP_SEARCH=1`, `FORCE_BUILD=1`. Output locations for tests: `OUT_ROOT=/some/dir` moves every output below another
+root; or one by one with `MIRROR_DIR`, `SOURCE_JSON`, `INDEX_DIR`, `STAGE4_DIR`, `STAGE4_SOURCE_JSON`, `STAGE4_SUMS`,
+`STAGE4_CHANGELOG`, `KG_DIR`, `PAGEFIND_DIR`.
+
+### Record formats
+
+* `SOURCE.json` / `SOURCE_stage4.json`: `repo`, `ref`, `path`, `commit` + `commitDate` (the commit that last touched the
+  folder), `head` + `headDate` (branch head at sync time), `tree` (git tree id of the folder), `trees` (tree id of each
+  top-level folder that is mirrored), `files`, `bytes`, `excluded` (upstream `_*` folders that were skipped),
+  `verified: true`, `syncedAt`, and for stage 4 the `note` "AI-extracted … pending review". `checkedAt` is added when
+  a later run found the trees unchanged and only refreshed `commit`/`head`.
+* `SHA256SUMS.txt` / `stage4.SHA256SUMS.txt`: `sha256sum` format, `<hex>  <path relative to the mirror>`, sorted by
+  path. `cd data/stage4 && sha256sum -c ../stage4.SHA256SUMS.txt` works.
+* `changelog.json` (stage 3) and `changelog_stage4.json` (stage 4) in `public/index/`: lists of `SyncEntry`.
+
+### Measured (4 cores)
+
+| Run | Time | Downloaded |
+| --- | --- | --- |
+| nothing new (API check for both stages) | 1–2 s | nothing |
+| stage 4 incremental — upstream added 21 files to the 50,868 mirrored | 46 s (hash 23 s, verify 20 s) | 21 blobs, 2 MB |
+| stage 3 first-time mirror, 32,705 files / 675 MB | about 1 min | 32,705 blobs |
+| stage 4 first-time mirror, 50,889 files / 5.96 GB | @@FULL4@@ | 50,889 blobs |
+| `verify_mirror.py` — stage 3 / stage 4 | 5 s / 22 s | — |
+
+Disk: a mirror plus less than 1 GB of temporary clone (packs are deleted as their files are written). The same
+commands were run against `zelarhq/kkce-kg-poc@main` into scratch copies; the results were byte-identical to the
+committed mirrors.
+
+## Builders (`scripts/build_all.py`)
+
+| order | script | reads | writes |
+| --- | --- | --- | --- |
+| index | `build_index.py` | stage-3 mirror, `SOURCE.json` | its own files in `public/index/` |
+| songs | `build_songs.py` | stage-3 mirror: `songs/` | `public/index/songs/` |
+| graph | `build_graph.py --index` | `public/index` (xref, lectures, letters, people, places) | `public/index/related/`, `network/` |
+| coverage | `build_coverage.py --stage3 --stage4 --out --commit` | both mirrors | `public/index/stage4/` |
+| kg | `build_kg.py --src data/stage4 --out --index --corpus` | stage-4 mirror (+ index for labels) | `public/kg/` |
+| search | `node build_search.mjs` | stage-3 mirror | `public/pagefind/` |
+
+A builder runs when its **key** changed: the SHA-256 of its script and of the checksum list(s) of the mirror(s) it reads
+(for `songs` only the `songs/` lines; `graph` also the index builder's script; `index` also the recorded source commit,
+so that `manifest.json` always names it). The key of the last successful run is stored in
+`public/index/build_state.json`, which is committed together with the generated files — a fresh checkout knows what is
+up to date. A builder also runs when its output folder is missing, and is skipped when its script does not exist.
+So: a letter changes → index, graph, coverage, search; a stage-4 file changes → coverage, kg; a song changes →
+everything that reads stage 3; nothing changes → nothing runs.
+
+`--only a,b`, `--skip a,b`, `--force`, `--check` (exit 10 when something is stale), `--list`,
+`--mark kg,search` (record a builder as up to date without running it, e.g. after running it by hand).
+
+`build_index.py` deletes nothing in `public/index/` except files it wrote itself in an earlier run and no longer
+writes (the list is kept in `build_report.json → ownFiles`). Folders of other builders are never touched.
+
+## Automation (`.github/workflows/sync-stage3.yml`, "Sync corpus (stage 3 + stage 4)")
+
+* **Triggers**: every 6 hours; manually (*Run workflow*: `force`, `stages`, `ref`); `repository_dispatch` of type
+  `corpus-updated`, `stage3-updated` or `stage4-updated`.
+* **Job `check`** (seconds): sparse checkout of `scripts/` and the record files only, then `CHECK_ONLY=1` sync and
+  `build_all.py --check`. The 7 GB checkout of job `sync` happens only when a stage or a builder is stale.
+* **Job `sync`**: frees disk space, checks out the branch, sets up Python 3.12 and Node 22 (`npm ci`), runs
+  `bash scripts/sync_corpus.sh`, then `python3 scripts/verify_mirror.py`, then `python3 scripts/ci_commit.py`:
+  mirror files are committed in batches of at most 300 MB that are pushed one by one (a first mirror of a new stage-4
+  folder is several GB; one push must stay far below GitHub's 2 GB limit), generated files and the record files go in
+  a last commit. An interrupted run is completed by the next one, because the recorded commit only changes at the end.
+  Commits are made as `github-actions[bot]`; pushes are retried after a rebase. Timeout 150 minutes.
+* **Branches**: nothing is hard-coded. Scheduled and `repository_dispatch` runs always use the workflow file and the
+  code of the repository's **default branch** (whatever it is called) and commit there. GitHub only schedules
+  workflows that exist on the default branch — while this pipeline lives on another branch, the schedule does not
+  fire; merge it, or make that branch the default. A manual run uses and commits to the branch chosen in the
+  *Run workflow* menu (the workflow file must exist on the default branch for the button to appear).
 
 **The one secret:** `SOURCE_REPO_TOKEN` — a fine-grained personal access token (or GitHub App token) with read-only
-**Contents** permission on `zelarhq/kkce-kg-poc`. Add it under *Settings → Secrets and variables → Actions* of this
-repository. It is passed to git through an environment-only HTTP header: never on a command line, never written to disk.
-Optional repository *variables*: `SOURCE_REPO`, `SOURCE_REF`, `SOURCE_PATH`.
+**Contents** permission on `zelarhq/kkce-kg-poc`. Add it under *Settings → Secrets and variables → Actions*. It is
+passed to git through an environment-only HTTP header: never on a command line, never written to disk. Optional
+repository *variables*: `SOURCE_REPO`, `SOURCE_REF`, `SOURCE_PATH`, `STAGE4_PATH`.
 
-**Instant trigger from the POC repo** — call this at the end of the stage-3 job there (the token needs
-*Contents: read & write* on **this** site repository, which is what `repository_dispatch` requires):
+**Instant trigger from the POC repo** — call this at the end of the stage-3 or stage-4 job there (the token needs
+*Contents: read & write* on **this** repository, which is what `repository_dispatch` requires):
 
 ```bash
 curl -fsS -X POST \
   -H "Accept: application/vnd.github+json" \
   -H "Authorization: Bearer $SITE_REPO_DISPATCH_TOKEN" \
   https://api.github.com/repos/<owner>/<site-repo>/dispatches \
-  -d '{"event_type":"stage3-updated","client_payload":{"ref":"main"}}'
+  -d '{"event_type":"corpus-updated","client_payload":{"ref":"main"}}'
 ```
 
-Note: commits pushed with the workflow's `GITHUB_TOKEN` do not start other *GitHub Actions* workflows. A host that
-deploys from the branch (Netlify, Cloudflare Pages, Vercel…) is notified as usual; an Actions-based deploy should use
-`on: workflow_run` of "Sync stage-3 corpus" or a PAT for the push.
+Commits pushed with the workflow's `GITHUB_TOKEN` do not start other *GitHub Actions* workflows. A host that deploys
+from the branch (Netlify, Cloudflare Pages, Vercel…) is notified as usual; an Actions-based deploy should use
+`on: workflow_run` of "Sync corpus (stage 3 + stage 4)" or a PAT for the push.
 
-## The guarantee: stage-3 files are never altered
+## The guarantee: mirrored files are never altered
 
-* Nothing in this repository writes into `public/corpus/stage3/` except step 3 above, which copies bytes from upstream.
-  `build_index.py` and the UI only read it; all derived data lives in `public/index/`.
-* Every sync ends with a hash-for-hash comparison against the source (step 4).
-* `.github/workflows/verify-mirror.yml` runs `python3 scripts/verify_mirror.py` on every push and pull request: any
-  mirrored file that is missing, extra, or differs from `SHA256SUMS.txt` fails the check. Anyone can run the same
-  command, or `cd public/corpus/stage3 && sha256sum -c ../../index/SHA256SUMS.txt`.
-* `SOURCE.json` and `manifest.json → source` name the exact upstream commit, so every file can be compared with
-  `https://github.com/zelarhq/kkce-kg-poc/blob/<commit>/data/stage3/<path>`.
+* Nothing in this repository writes into `public/corpus/stage3/` or `data/stage4/` except step 5 above, which writes
+  bytes received from upstream. Builders and the UI only read them; all derived data lives in `public/index/`,
+  `public/kg/` and `public/pagefind/`.
+* Every sync ends with a comparison of every file against the source (step 6).
+* `.github/workflows/verify-mirror.yml` (every push and pull request) and `verify-stage4.yml` (when `data/` changes)
+  run `scripts/verify_mirror.py`: a mirrored file that is missing, extra, or differs from its SHA-256 fails the check.
+* The SOURCE json files and `manifest.json → source` name the exact upstream commit, so every file can be compared
+  with `https://github.com/zelarhq/kkce-kg-poc/blob/<commit>/data/stage3/<path>`.
 
 ## Index catalogue (`public/index/`)
 
@@ -82,15 +183,15 @@ Shapes are defined in `src/lib/types.ts`. Verse ids are the real file stems: `BG
 | `xref/{shard}.json` | verse id → `[kind, sourceId, segment]` citations (L lecture, T letter, B book chapter, V purport) |
 | `citecounts.json` | verse id → number of citations |
 | `lectures.json`, `letters.json`, `books.json` | one compact row per lecture / letter; prose books with chapters |
-| `places.json`, `days.json`, `journey.json` | normalised + geocoded places, per-day ids, consecutive stays |
+| `places.json`, `days.json`, `journey.json` | normalised + geocoded places, per-day ids, stays |
 | `people.json`, `people/{slug}.json` | letter recipients and conversation partners, with their letters and talks |
 | `qa/index.json`, `qa/{year}.json` | audience questions with the start of Prabhupāda's answer |
 | `dict/index.json`, `dict/{letter}.json` | word-for-word dictionary aggregated from all synonyms |
 | `slokas/{letter}.json` | first lines of every verse, sorted, for the śloka index |
 | `stats.json` | per-year activity, citation flows, top cited verses, quality counters, atlas hierarchy |
 | `SHA256SUMS.txt`, `files.json`, `files/{dir}.json` | checksums and a browsable listing of the raw mirror |
-| `changelog.json` | what each sync added / changed / removed |
-| `build_report.json` | measured numbers of the last build (unresolved refs, geocoding coverage, sizes) |
+| `changelog.json`, `changelog_stage4.json` | what each sync added / changed / removed, per stage |
+| `build_report.json` | measured numbers of the last build (unresolved refs, duplicates, sizes) and `ownFiles` |
+| `build_state.json` | written by `build_all.py`: which builder ran from which inputs |
 
-Other generators (`build_graph.py`, `build_search.mjs`, …) add their own files next to these; `build_index.py` only
-replaces the files it owns.
+Details and measured numbers: `docs/INDEX_NOTES.md`.

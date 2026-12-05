@@ -8,8 +8,9 @@ import type { LectureStub, LetterStub } from "@/lib/types";
 import { cn } from "@/lib/cn";
 import { Empty, ErrorState, Loading, Page, PageHeader, Stat, nf } from "@/components/ui";
 import { BookmarkButton } from "@/components/BookmarkButton";
+import { LensBanner, useLensFilter } from "@/features/shell/TimeLens";
 import { ChartTip, Segmented, VirtualGrid } from "./parts";
-import { MONTHS, byDate, dateParts, isFullDate, letterDate, monthKey, niceDate, plural, snippet, tint, useFilters, useWidth } from "./lib";
+import { MONTHS, byDate, dateParts, inLensLoose, isFullDate, letterDate, monthKey, niceDate, plural, snippet, tint, useFilters, useWidth } from "./lib";
 import { activeYears } from "./PeoplePage";
 
 type Item = { kind: "T"; id: string; d: string | null; letter?: LetterStub } | { kind: "L"; id: string; d: string | null; talk?: LectureStub };
@@ -33,10 +34,12 @@ export default function PersonPage() {
     for (const id of p.lectureIds ?? []) { const t = talks.data?.get(id); out.push({ kind: "L", id, d: t?.d ?? null, talk: t }); }
     return out.sort((a, b) => byDate(a.d, b.d) || a.id.localeCompare(b.id));
   }, [p, letters.data, talks.data]);
+  // This page is about one person, so the stats and the activity chart stay whole; the list below follows the site-wide time lens.
+  const lens = useLensFilter();
   const feed = useMemo(() => {
-    const f = items.filter((it) => (type === "all" || (type === "letters") === (it.kind === "T")) && (!month || monthKey(it.d) === month));
+    const f = items.filter((it) => inLensLoose(it.d, lens) && (type === "all" || (type === "letters") === (it.kind === "T")) && (!month || monthKey(it.d) === month));
     return order === "new" ? f.reverse() : f;
-  }, [items, type, month, order]);
+  }, [items, type, month, order, lens]);
   const words = useMemo(() => items.reduce((s, it) => s + (it.kind === "T" ? it.letter?.wc ?? 0 : 0), 0), [items]);
   const places = useMemo(() => new Set(items.flatMap((it) => (it.kind === "T" && it.letter?.loc ? [it.letter.loc] : []))).size, [items]);
 
@@ -87,8 +90,9 @@ export default function PersonPage() {
               options={[{ value: "all", label: <>All <span className="tabular-nums text-faint">{nf(nLetters + nTalks)}</span></> }, { value: "letters", label: <>Letters <span className="tabular-nums text-faint">{nf(nLetters)}</span></> }, { value: "talks", label: <>Talks <span className="tabular-nums text-faint">{nf(nTalks)}</span></> }]} />
             <Segmented label="Order" value={order} onChange={(v) => setParams({ order: v === "old" ? null : v })} options={[{ value: "old", label: "Oldest" }, { value: "new", label: "Newest" }]} />
           </div>
+          <LensBanner className="mb-4" />
           {feed.length === 0
-            ? <Empty>Nothing of this kind{month ? ` in ${monthLabel}` : ""}.</Empty>
+            ? <Empty>Nothing of this kind{month ? ` in ${monthLabel}` : ""}{lens.active ? " within the time lens" : ""}.</Empty>
             : <VirtualGrid label={`Letters and talks: ${p.name}`} items={feed} rowHeight={124} minCol={360} maxCols={2} render={(it) => <FeedCard key={it.kind + it.id} it={it} />} />}
         </>
       )}

@@ -31,7 +31,8 @@ from multiprocessing import Pool
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_STAGE3 = os.path.join(ROOT, "public", "corpus", "stage3")
 DEFAULT_STAGE4 = os.path.join(ROOT, "data", "stage4")
-FALLBACK_STAGE4 = "/tmp/claude-0/s/770239987828/scratchpad/poc-main/data/stage4"
+# a second copy of the stage 4 tree, used when data/stage4 is missing or incomplete (and for _quarantine/, which is not mirrored)
+FALLBACK_STAGE4 = os.environ.get("KCKE_STAGE4_FALLBACK", "/tmp/claude-0/s/770239987828/scratchpad/poc-main/data/stage4")
 DEFAULT_OUT = os.path.join(ROOT, "public", "index", "stage4")
 SOURCE_REPO = "zelarhq/kkce-kg-poc"
 SOURCE_PATH = "data/stage4"
@@ -1054,6 +1055,10 @@ def main():
                 d_item["plan"] = r3.get("es", "")
                 if r3.get("dup"):
                     d_item["dup"] = r3["dup"]
+            if label:
+                d_item["t"] = label                 # title, so an item page needs nothing but its detail shard
+            if ck in ("lectures", "letters") and r3.get("d"):
+                d_item["d"] = r3.get("d")
             d_item["rel"] = it["rel"]
             detail[shard_of(kind, i)][i] = d_item
 

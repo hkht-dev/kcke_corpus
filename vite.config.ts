@@ -35,6 +35,8 @@ function stage4Files(): Plugin {
 export default defineConfig({
   plugins: [react(), tailwindcss(), stage4Files(), prerender()],
   resolve: { alias: { "@": path.resolve(__dirname, "./src") } },
+  // BUILD_COPY_PUBLIC=0 builds the app only (QA: scripts/qa/serve.mjs serves public/ next to it; Lovable: data is proxied).
+  build: { copyPublicDir: process.env.BUILD_COPY_PUBLIC !== "0" },
   // The mirrored corpus (public/**, data/**) is tens of thousands of files: never watch it (inotify limits, memory).
   server: { host: "::", port: 8080, watch: { ignored: ["**/data/**", "**/public/**", "**/dist/**", "**/lovable/**", "**/scripts/**", "**/docs/**"] } },
 });

@@ -103,8 +103,10 @@ function bestStanza(d: PagefindDoc): string | null {
     const n = locs.filter((l) => l >= a.location && l < end).length;
     if (n > bestN) { bestN = n; best = i; }
   });
-  // matches only in the heading block (title, author) or in the first stanza: open the song at the top
-  return best > 0 ? anchors[best].id : null;
+  // a search for the song itself (most matches in the title block: title, other names, author, songbook) or a match
+  // in the first stanza opens the song at the top; only a later stanza that out-matches the title block is a deep link
+  const head = locs.filter((l) => l < anchors[0].location).length;
+  return best > 0 && bestN > head ? anchors[best].id : null;
 }
 
 /** The route for a hit — the URL exactly as written by the index build (never rewritten by Pagefind). */
@@ -113,6 +115,18 @@ export const hitHref = (d: PagefindDoc) => {
   if (u.startsWith("/songs/") && !u.includes("#")) { const st = bestStanza(d); if (st) return `${u}#${st}`; }
   return u;
 };
+
+/** letters and digits only, diacritics folded: "Jaya Rādhā-Mādhava" → "jaya radha madhava" */
+const titleKey = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+/**
+ * Pagefind's best-match order, except that records titled exactly what was typed lead the page: "Jaya Radha Madhava"
+ * opens with that song, not with the longer title that merely repeats the words more often.
+ */
+export function exactTitleFirst(docs: PagefindDoc[], typed: string): PagefindDoc[] {
+  const k = titleKey(typed);
+  const exact = k ? docs.filter((d) => titleKey(d.meta.title ?? "") === k) : [];
+  return exact.length && exact.length < docs.length ? [...exact, ...docs.filter((d) => !exact.includes(d))] : docs;
+}
 
 /* ------------------------------------------------------------------ kinds & labels */
 export type Kind = "Verse" | "Talk" | "Letter" | "Book" | "Song";

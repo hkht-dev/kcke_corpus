@@ -7,6 +7,7 @@ import { fold, to } from "@/lib/refs";
 import type { PersonStub } from "@/lib/types";
 import { cn } from "@/lib/cn";
 import { Empty, ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
+import { LensBanner, useLensFilter } from "@/features/shell/TimeLens";
 import { AzStrip, ChartTip, SearchBox, Segmented, VirtualGrid } from "./parts";
 import { azOf, dateParts, initials, matcher, nameKey, plural, tint, useFilters, useQueryParam, useWidth } from "./lib";
 
@@ -25,7 +26,10 @@ export default function PeoplePage() {
   const az = sp.get("az");
   const sort = (SORTS.some((s) => s.value === sp.get("sort")) ? sp.get("sort") : "letters") as SortKey;
 
-  const rows = useMemo(() => (people.data ?? []).map((p) => ({ p, key: nameKey(p.name), az: azOf(p.name), hay: fold(p.name) })), [people.data]);
+  // the site-wide time lens keeps the people whose years in the record (first to last appearance) overlap its period
+  const lens = useLensFilter();
+  const shown = useMemo(() => (people.data ?? []).filter((p) => !lens.active || (!!p.first && !!p.last && (!lens.to || p.first <= lens.to) && (!lens.from || p.last >= lens.from))), [people.data, lens]);
+  const rows = useMemo(() => shown.map((p) => ({ p, key: nameKey(p.name), az: azOf(p.name), hay: fold(p.name) })), [shown]);
   const view = useMemo(() => {
     const match = matcher(dq); const azC = new Map<string, number>();
     const list: typeof rows = [];
@@ -56,7 +60,8 @@ export default function PeoplePage() {
         title="People"
         lede={<>{nf(all.length)} people appear in the archive — {nf(totals.recipients)} received letters and {nf(totals.speakers)} are heard speaking in the recorded talks and conversations.</>}
       />
-      <PeopleBubbles people={all} />
+      <LensBanner className="mb-4" />
+      <PeopleBubbles people={shown} />
 
       <div className="mt-8 flex flex-wrap items-center gap-2">
         <SearchBox className="min-w-[14rem] flex-1" value={q} onChange={setQ} label="Search people" placeholder="Search a name…" />
@@ -64,10 +69,11 @@ export default function PeoplePage() {
       </div>
       <div className="mt-3"><AzStrip label="People A to Z" value={az} counts={view.azC} onChange={(l) => setParams({ az: l })} /></div>
       <div className="mb-3 mt-5 text-sm text-muted" aria-live="polite">
-        <span className="font-display text-lg font-semibold tabular-nums text-ink">{nf(view.list.length)}</span> {view.list.length === 1 ? "person" : "people"}{(q || az) && <> of {nf(all.length)}</>}
+        <span className="font-display text-lg font-semibold tabular-nums text-ink">{nf(view.list.length)}</span> {view.list.length === 1 ? "person" : "people"}{(q || az || lens.active) && <> of {nf(all.length)}</>}
+        {lens.active && <span className="text-faint"> · in the record during this period; the letter and talk counts cover all years</span>}
       </div>
       {view.list.length === 0
-        ? <Empty>No one by that name in the archive.</Empty>
+        ? <Empty>No one by that name in the archive{lens.active ? " within the time lens" : ""}.</Empty>
         : <VirtualGrid label="People" items={view.list} rowHeight={92} minCol={260} maxCols={4} render={(r) => <PersonCard key={r.p.slug} p={r.p} />} />}
     </Page>
   );

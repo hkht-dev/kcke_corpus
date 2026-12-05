@@ -56,12 +56,15 @@ Safety rules built into the script:
 
    | Name | Value |
    | --- | --- |
-   | `GITHUB_DATA_TOKEN` | fine-grained personal access token, **read-only "Contents"** on `hkht-dev/kcke_corpus` only. Required while that repository is private. |
-   | `DATA_REF` | the branch, tag or commit of `kcke_corpus` that holds the data. **`main` is the default but does not exist on the remote yet** (only `claude/kind-dirac-nvp8a3` did when this was written) — set this, or create `main`. |
+   | `GITHUB_DATA_TOKEN` | optional today: `hkht-dev/kcke_corpus` is public, so the proxy works without it (verified). Add a fine-grained personal access token, **read-only "Contents"** on that repository only, for GitHub's higher rate limit — it becomes **required** the day the repository is made private. |
+   | `DATA_REF` | only to read another branch, tag or commit. The built-in default is `claude/kind-dirac-nvp8a3`, the corpus repository's default (and only) branch — there is no `main` on the remote. Once `main` exists, set `DATA_REF=main` or change `DEFAULT_REF` in `lovable/overlay/src/vani/server/data-proxy.ts`. |
    | `DATA_REPO` | only if the data moves; default `hkht-dev/kcke_corpus`. |
 
    The ref must contain `public/index/**`, `public/corpus/stage3/**`, `public/kg/**`, `public/pagefind/**` and
    `data/stage4/**`. Check `.git/info/exclude` and `.gitignore` here: a folder excluded from git is a 404 on the site.
+   State on 2026-12-05: `public/index` (3,286 files), `public/corpus/stage3` (32,705), `public/pagefind` (11,530) and
+   `data/stage4` (50,868) are on the branch; **`public/kg` is not** (it is listed in `.git/info/exclude`), so every
+   `/kg/…` request is a 404 until that folder is pushed.
 3. **Database**: Lovable Cloud is enabled (Lovable committed `.env` with `VITE_SUPABASE_URL`,
    `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_SUPABASE_PROJECT_ID` — Lovable-managed, never edit). Our client
    (`src/features/me/supabase.ts`) reads the same variables, so sign-in switches on by itself. The tables are **not**
@@ -129,11 +132,16 @@ Safety rules built into the script:
 
 ## 6. Limits, risks, not verified locally
 
-- **Not verified:** the real Cloudflare / Lovable edge (only the built Worker bundle, driven from Node with a
-  Cloudflare-style `fetch(request, env, ctx)` and a stand-in Cache API); real GitHub access with a token (the URLs
-  and the `Authorization` header were checked against a stub); that `caches.default` is available on Lovable's
-  hosting (if it is not, GitHub is asked once per file per browser cache window — watch the rate limit below).
+- **Verified locally** (clean checkout of commit `2ccb679` of the Lovable repository): `bun install --frozen-lockfile`,
+  `vite build`, `tsc --noEmit`; then the built Worker bundle, driven from Node with a Cloudflare-style
+  `fetch(request, env, ctx)`, and the dev server (`vite dev`, which is what Lovable's preview runs) — both reading
+  the real data from GitHub with no settings at all (public repository, default branch, no token): pages, a verse,
+  search, a stage 4 file, in-app navigation without remount.
+- **Not verified:** Lovable's own build pipeline and edge; that `caches.default` is available there (a stand-in was
+  used; if it is missing, GitHub is asked once per file per browser cache window — watch the rate limit below); the
+  token path against real GitHub (the `Authorization` header was checked against a stub only).
 - **GitHub rate limits:** raw.githubusercontent.com allows roughly 5,000 authenticated requests per hour per token.
+  Without a token the anonymous limit applies — lower, unpublished, and counted per outgoing address of the hosting.
   A cold cache plus a crawler can use that up; the proxy then answers 503 for 30 s at a time. If this bites, move
   the data to a bucket / CDN and set `DATA_ORIGIN`.
 - **Service worker (`public/sw.js`)** keeps working, but its offline fallback serves the last HTML shell for every
@@ -141,9 +149,10 @@ Safety rules built into the script:
 - **Root-mounted server routes:** the proxy answers at `/index`, `/corpus`, `/kg`, `/pagefind` (the app and Pagefind
   ask for these paths). Lovable's own convention is `src/routes/api/`; if its edge ever stopped routing root paths
   to the Worker, mount the same handlers under `/api/data/…` and set `VITE_INDEX_BASE`, `VITE_CORPUS_BASE`,
-  `VITE_KG_BASE` (Pagefind's base is hard-coded in `src/features/search/pagefind.ts`).
+  `VITE_KG_BASE`, `VITE_STAGE4_BASE` and `VITE_PAGEFIND_BASE` (build-time variables read by the app).
 - **SEO head per page** (title / description / og tags for `/verse/:id`, `/letters/:id`, … rendered on the server)
   is not implemented yet: every page is served with the site-wide head and the app sets `document.title` in the
   browser. The hook for it is a `loader` + `head()` on `src/routes/$.tsx` that reads through `proxyData`.
-- `vite preview` and `vite dev` could not be used on the build machine (preview looks for `dist/server/server.js`,
-  which this template does not produce; dev ran out of file watchers), so the dev server was not exercised.
+- `vite preview` does not work with this template (it looks for `dist/server/server.js`, which is never produced).
+  `vite dev` needs file watchers; on a machine that has run out of them, start it with
+  `CHOKIDAR_USEPOLLING=1 bunx vite dev`.

@@ -6,6 +6,14 @@
 @import "@fontsource/noto-serif-devanagari/400.css";
 @import "@fontsource/noto-serif-devanagari/600.css";
 
+/* Keep Tailwind's class scan out of the data. By default it reads every text file in the project, and the mirrored corpus,
+   the generated indexes and the stage-4 mirror (public/**, data/** — gigabytes of JSON) are part of the project: with them
+   in the scan a dev server needs about 6 GB of memory and is killed. Class names are only ever written under src/.
+   (The first line must stay exactly  @import "tailwindcss";  — lovable/apply_overlay.mjs looks for it.) */
+@source not "../public";
+@source not "../data";
+@source not "../dist";
+
 /* Chrome shapes a run with the last-declared face first, and fontsource's "latin" face (declared last) lists the combining
    macron U+0304 — so ā ī ū were being decomposed there and drawn with a detached macron ("Vāṇī" → "Vaṇi¯"). This face,
    declared after it, hands every precomposed IAST letter to the latin-ext file, which has the real glyphs. */
@@ -172,7 +180,8 @@
 
 /* Derived tokens: re-evaluated wherever a theme class is applied. */
 :root, .light, .sepia, .dark {
-  --glass: color-mix(in oklab, var(--bg) 74%, transparent);
+  --glass: color-mix(in oklab, var(--bg) 80%, transparent);
+  --glass-dense: color-mix(in oklab, var(--bg) 92%, transparent); /* bars with small labels (the mobile tab bar) */
   --glass-strong: color-mix(in oklab, var(--surface) 93%, transparent);
   --glass-border: color-mix(in oklab, var(--ink) 9%, transparent);
   --glass-blur: 18px;
@@ -363,11 +372,19 @@
 }
 
 /* ─────────────────────────────── Preferences ─────────────────────────────── */
+/* No backdrop blur available, or the reader asked for less transparency: the glass turns solid, so nothing shows through. */
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  :root, .light, .sepia, .dark { --glass: color-mix(in oklab, var(--bg) 97%, transparent); --glass-dense: var(--bg); --glass-strong: var(--surface); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root, .light, .sepia, .dark { --glass: var(--bg); --glass-dense: var(--bg); --glass-strong: var(--surface); }
+  .glass, .glass-strong { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
 @media (prefers-contrast: more) {
   :root, .dark { --muted: #dedbe8; --faint: #bdbacd; --line: #565d8a; --line-strong: #7f87b8; --accent-soft: #3d2f12; }
   .light { --muted: #2f2b38; --faint: #46414f; --line: #a1987f; --line-strong: #6f6752; --accent: #7d3c03; --ring: #7d3c03; }
   .sepia { --muted: #3d3020; --faint: #4f4130; --line: #a08d62; --line-strong: #6f5f3c; --accent: #6f3503; --ring: #6f3503; }
-  :root, .light, .sepia, .dark { --glass: var(--bg); --glass-strong: var(--surface); --glass-border: var(--line-strong); --aurora-opacity: 0; }
+  :root, .light, .sepia, .dark { --glass: var(--bg); --glass-dense: var(--bg); --glass-strong: var(--surface); --glass-border: var(--line-strong); --aurora-opacity: 0; }
   .glass, .glass-strong { -webkit-backdrop-filter: none; backdrop-filter: none; }
   :focus-visible { outline-width: 3px; }
   .card, .chip, .btn, .input { border-color: var(--line-strong); }

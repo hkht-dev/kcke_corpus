@@ -6,6 +6,7 @@ import { ArrowRight, ChevronDown, Dices, Quote, Search, X } from "lucide-react";
 import { getJSON, indexUrl, useQaIndex, useQaYear } from "@/lib/data";
 import { catLabel, fmtDate, fold, to } from "@/lib/refs";
 import { inLens, useTimeLens } from "@/lib/store";
+import { LensBanner } from "@/features/shell/TimeLens";
 import type { QaItem } from "@/lib/types";
 import { Empty, ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
 import { BookmarkButton } from "@/components/BookmarkButton";
@@ -144,7 +145,13 @@ export default function QaPage() {
     }, { replace: true, preventScrollReset: true });
 
   const years = useMemo(() => Object.entries(index.data?.years ?? {}).filter(([, n]) => n > 0).sort((a, b) => yearSort(a[0], b[0])), [index.data]);
-  const biggest = useMemo(() => years.filter(([y]) => y !== "unknown").reduce<[string, number] | null>((a, y) => (!a || y[1] > a[1] ? y : a), null)?.[0], [years]);
+  const biggest = useMemo(() => {
+    const dated = years.filter(([y]) => y !== "unknown");
+    // with a time lens set, open on the busiest year inside it rather than on a year the lens hides completely
+    const f = lens.from?.slice(0, 4), t = lens.to?.slice(0, 4);
+    const within = f || t ? dated.filter(([k]) => (!f || k >= f) && (!t || k <= t)) : [];
+    return (within.length ? within : dated).reduce<[string, number] | null>((a, y) => (!a || y[1] > a[1] ? y : a), null)?.[0];
+  }, [years, lens.from, lens.to]);
   const yParam = sp.get("y");
   const y = yParam && (yParam === "all" || years.some(([k]) => k === yParam)) ? yParam : biggest ?? years[0]?.[0];
   const cat = sp.get("cat"), who = sp.get("who");
@@ -256,6 +263,8 @@ export default function QaPage() {
         }
       />
 
+      {/* the site-wide time lens (already applied in `view`) is announced once, above the year picker and the wall */}
+      <LensBanner className="mb-4" />
       <section className="card p-4 sm:p-5" aria-label="Choose a year">
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="font-display text-xl font-semibold text-ink">{y === "all" ? "Every year" : yearName(y ?? "")}</h2>
@@ -321,14 +330,9 @@ export default function QaPage() {
             </label>
           )}
         </div>
-        {(lens.from || lens.to || cat || who || urlQ) && (
+        {(cat || who || urlQ) && (
           <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-muted">
-            {(lens.from || lens.to) && (
-              <span className="chip !border-accent/50 !text-ink">Time lens: {lens.from ? fmtDate(lens.from, { year: "numeric", month: "short", day: "numeric" }) : "start"} – {lens.to ? fmtDate(lens.to, { year: "numeric", month: "short", day: "numeric" }) : "end"}
-                <button type="button" aria-label="Clear time lens" onClick={() => lens.clearLens()} className="ml-0.5 text-faint hover:text-ink"><X className="size-3" /></button>
-              </span>
-            )}
-            {(cat || who || urlQ) && <button type="button" onClick={() => { setText(""); set({ q: null, cat: null, who: null }); }} className="inline-flex items-center gap-1 text-accent hover:underline"><X className="size-3" />Clear filters</button>}
+            <button type="button" onClick={() => { setText(""); set({ q: null, cat: null, who: null }); }} className="inline-flex items-center gap-1 text-accent hover:underline"><X className="size-3" />Clear filters</button>
           </div>
         )}
       </div>

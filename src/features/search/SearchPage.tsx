@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 import { catLabel, fmtDate } from "@/lib/refs";
 import { useVerse } from "@/lib/data";
 import {
-  COLLECTION_LABEL, FACETS, FACET_TITLE, KINDS, KIND_META, PAGEFIND_BASE, SearchIndexMissing, asKind, facetLabel, hitHref, kindOf, loadPagefind,
+  COLLECTION_LABEL, FACETS, FACET_TITLE, KINDS, KIND_META, PAGEFIND_BASE, SearchIndexMissing, asKind, exactTitleFirst, facetLabel, hitHref, kindOf, loadPagefind,
   type Facet, type FilterCounts, type Kind, type PagefindDoc, type PagefindHit, type PagefindResponse, type PagefindSearchOptions,
 } from "./pagefind";
 import { parseRef, resolveRef, useRefsFile, type RefTarget } from "./refparse";
@@ -25,14 +25,6 @@ const readSelected = (sp: URLSearchParams): Selected =>
     return [f, f === "kind" ? [...new Set(values.map(asKind).filter((k): k is Kind => !!k))] : values];
   })) as Selected;
 const plainText = (html: string) => html.replace(/<[^>]+>/g, "");
-/** letters and digits only, diacritics folded: "Jaya Rādhā-Mādhava" → "jaya radha madhava" */
-const titleKey = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-/** Best-match order, except that records titled exactly what was typed lead the first page ("Jaya Radha Madhava" → that song). */
-function exactTitleFirst(docs: PagefindDoc[], typed: string): PagefindDoc[] {
-  const k = titleKey(typed);
-  const exact = k ? docs.filter((d) => titleKey(d.meta.title ?? "") === k) : [];
-  return exact.length && exact.length < docs.length ? [...exact, ...docs.filter((d) => !exact.includes(d))] : docs;
-}
 
 /** Search state for one (query, filters, sort) combination, with incremental loading of result fragments. */
 function usePagefindSearch(q: string, selected: Selected, sort: Sort) {

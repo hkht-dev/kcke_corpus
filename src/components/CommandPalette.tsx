@@ -16,7 +16,7 @@ import { getJSON, indexUrl } from "@/lib/data";
 import { BOOK_TITLES, fmtDate, fold, to } from "@/lib/refs";
 import type { PersonStub, Place, ProseBook } from "@/lib/types";
 import { cn } from "@/lib/cn";
-import { KIND_META, SearchIndexMissing, hitHref, kindOf, loadPagefind, type Kind, type PagefindDoc } from "@/features/search/pagefind";
+import { KIND_META, SearchIndexMissing, exactTitleFirst, hitHref, kindOf, loadPagefind, type Kind, type PagefindDoc } from "@/features/search/pagefind";
 import { parseRef, resolveRef, useRefsFile, useSongsFile } from "@/features/search/refparse";
 import { planQuery } from "@/features/search/deva";
 import { kgTo } from "@/lib/kg";
@@ -139,7 +139,7 @@ function useLiveHits(q: string, fallback: string | null, enabled: boolean, n = 6
         const pf = await loadPagefind();
         let res = await pf.search(q);
         if (!res.results.length && fallback) res = await pf.search(fallback);
-        const docs = await Promise.all(res.results.slice(0, n).map((h) => h.data()));
+        const docs = exactTitleFirst(await Promise.all(res.results.slice(0, n).map((h) => h.data())), q);
         if (id === run.current) setState({ q, docs, total: res.results.length, status: "ready" });
       } catch (e) {
         if (id === run.current) setState({ q, docs: [], total: 0, status: e instanceof SearchIndexMissing ? "missing" : "ready" });
@@ -286,7 +286,7 @@ function PaletteDialog() {
         {groups && groups.songEntries.length > 0 && <Group heading="Songs">{groups.songEntries.map((e) => <Row key={e.id} entry={e} onSelect={() => go(e)} />)}</Group>}
 
         {showHits && (
-          <Group heading={<span className="flex items-center justify-between"><span>In the texts</span><span className="font-normal normal-case tracking-normal tabular-nums text-faint">{live.total.toLocaleString("en-US")} results</span></span>}>
+          <Group heading={<span className="flex items-center justify-between"><span>In the texts</span><span className="font-normal normal-case tracking-normal tabular-nums text-faint">{live.total.toLocaleString("en-US")} {live.total === 1 ? "result" : "results"}</span></span>}>
             {live.docs.map((d, i) => {
               const kind = kindOf(d); const href = hitHref(d);
               const sub = [d.meta.date ? fmtDate(d.meta.date, { year: "numeric", month: "short", day: "numeric" }) : "", d.meta.place ?? "", kind === "Verse" || kind === "Book" ? d.meta.sub ?? "" : "", kind === "Song" ? d.meta.author ?? "" : ""].filter(Boolean).join(" · ");
@@ -308,7 +308,7 @@ function PaletteDialog() {
         {query.length >= 2 && live.status !== "missing" && (
           <Command.Item value={`all:${query}`} onSelect={() => go({ label: `Search “${typed}”`, sub: "Full-text search", href: to.search(typed), icon: "search" })} className={cn(ITEM, "items-center")}>
             <IconBox><TextSearch className="size-4" /></IconBox>
-            <span className="min-w-0 flex-1 truncate">See all {live.status === "ready" && live.q === query && live.total > 0 ? `${live.total.toLocaleString("en-US")} ` : ""}results for <b className="font-semibold text-ink">“{query}”</b>{plan.transliterated && <span className="text-faint"> · from Devanagari</span>}</span>
+            <span className="min-w-0 flex-1 truncate">{live.status === "ready" && live.q === query && live.total > 0 ? (live.total === 1 ? "See the one result for " : `See all ${live.total.toLocaleString("en-US")} results for `) : "See all results for "}<b className="font-semibold text-ink">“{query}”</b>{plan.transliterated && <span className="text-faint"> · from Devanagari</span>}</span>
             <CornerDownLeft className="size-3.5 shrink-0 text-faint" aria-hidden />
           </Command.Item>
         )}

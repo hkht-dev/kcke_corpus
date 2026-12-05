@@ -7,7 +7,9 @@ import type { Place } from "@/lib/types";
 import { fmtDate, fold, to } from "@/lib/refs";
 import { Empty, ErrorState, Loading, Page, PageHeader, Stat, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
+import { LensBanner, useLensFilter } from "@/features/shell/TimeLens";
 import { MiniMap } from "./MiniMap";
+import { placeInLens } from "./shared";
 
 type SortKey = "name" | "lectures" | "letters" | "total" | "first" | "last";
 const COLS: { k: SortKey; label: string; cls: string; num?: boolean }[] = [
@@ -24,11 +26,12 @@ export default function PlacesPage() {
   const [q, setQ] = useState(""); const [sort, setSort] = useState<{ k: SortKey; dir: 1 | -1 }>({ k: "total", dir: -1 });
   const [hover, setHover] = useState<string | null>(null);
   const all = places.data ?? [];
+  const lens = useLensFilter();      // the site-wide time lens keeps the places with something recorded in its period (map and table)
   const list = useMemo(() => {
     const f = fold(q.trim());
-    const rows = f ? all.filter((p) => fold(p.name).includes(f) || fold(p.country ?? "").includes(f)) : [...all];
+    const rows = all.filter((p) => placeInLens(p, lens) && (!f || fold(p.name).includes(f) || fold(p.country ?? "").includes(f)));
     return rows.sort((a, b) => { const x = val(a, sort.k), y = val(b, sort.k); return (x < y ? -1 : x > y ? 1 : 0) * sort.dir || fold(a.name).localeCompare(fold(b.name)); });
-  }, [all, q, sort]);
+  }, [all, q, sort, lens]);
   const mapPlaces = useMemo(() => list.filter((p) => p.lat != null && p.lng != null).map((p) => ({ lat: p.lat!, lng: p.lng!, weight: p.lectures + p.letters, label: p.name, slug: p.slug })), [list]);
   const countries = useMemo(() => new Set(all.map((p) => p.country).filter(Boolean)).size, [all]);
   const maxTotal = useMemo(() => Math.max(1, ...all.map((p) => p.lectures + p.letters)), [all]);
@@ -47,6 +50,7 @@ export default function PlacesPage() {
             <Stat label="Talks" value={<span className="text-lectures">{nf(all.reduce((a, p) => a + p.lectures, 0))}</span>} sub="with a known place" />
             <Stat label="Letters" value={<span className="text-letters">{nf(all.reduce((a, p) => a + p.letters, 0))}</span>} sub="with a known place" />
           </div>
+          <LensBanner className="mb-4" />
           <div className="card mb-6 overflow-hidden">
             <MiniMap places={mapPlaces} activeSlug={hover} labels={12} zoomable height={typeof window !== "undefined" && window.innerWidth < 640 ? 260 : 460} unit="talks & letters" className="rounded-none" />
             <div className="border-t border-line px-4 py-2 text-[11px] text-faint">Drag to pan · pinch or use the buttons to zoom · click a point to open the place</div>
@@ -58,7 +62,7 @@ export default function PlacesPage() {
               <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filter by place or country…" aria-label="Filter places"
                 className="w-full rounded-full border border-line bg-surface py-2 pl-9 pr-3 text-sm text-ink placeholder:text-faint focus:border-accent focus:outline-none" />
             </label>
-            <span className="text-sm tabular-nums text-muted">{nf(list.length)} place{list.length === 1 ? "" : "s"}</span>
+            <span className="text-sm tabular-nums text-muted">{nf(list.length)} place{list.length === 1 ? "" : "s"}{lens.active && <> of {nf(all.length)} · counts cover all years</>}</span>
             <button type="button" onClick={() => click("total")} className={cn("ml-auto text-xs", sort.k === "total" ? "text-accent" : "text-muted hover:text-ink")}>Sort by total activity</button>
           </div>
           <div className="card overflow-hidden" role="table" aria-label="Places">
@@ -70,7 +74,7 @@ export default function PlacesPage() {
                 </button>
               ))}
             </div>
-            {list.length === 0 ? <Empty>No place matches “{q}”.</Empty> : list.map((p) => (
+            {list.length === 0 ? <Empty>{q.trim() ? <>No place matches “{q}”{lens.active ? " within the time lens" : ""}.</> : "No place has anything recorded within the time lens."}</Empty> : list.map((p) => (
               <Link key={p.slug} to={to.place(p.slug)} role="row" onMouseEnter={() => setHover(p.slug)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(p.slug)} onBlur={() => setHover(null)}
                 className="group relative flex items-center gap-3 border-b border-line/60 px-4 py-2.5 text-sm last:border-0 hover:bg-raised/60 focus-visible:bg-raised/60 focus-visible:outline-none">
                 <span className="absolute inset-y-0 left-0 bg-accent/10" style={{ width: `${((p.lectures + p.letters) / maxTotal) * 100}%` }} aria-hidden />

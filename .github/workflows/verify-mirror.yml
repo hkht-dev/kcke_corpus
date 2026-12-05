@@ -2,6 +2,7 @@ name: Verify stage-3 mirror
 
 # Guarantees that nobody (human or bot) edited a mirrored stage-3 file: every file under public/corpus/stage3
 # must match the SHA-256 recorded in public/index/SHA256SUMS.txt, with no missing or extra files.
+# (The stage-4 mirror in data/stage4 has its own workflow, verify-stage4.yml, which runs when data/ changes.)
 
 on:
   pull_request:
@@ -18,14 +19,20 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          # everything except the 6 GB stage-4 mirror
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/data/stage4/
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Mirror files match SHA256SUMS.txt
-        run: python3 scripts/verify_mirror.py
+        run: python3 scripts/verify_mirror.py --stage 3
       - name: Index contract smoke test
         run: |
           python3 - <<'PY'
@@ -44,5 +51,7 @@ jobs:
           n = sum(1 for _ in open(os.path.join(base, "SHA256SUMS.txt"), encoding="utf-8"))
           if n != m["counts"]["files"]:
               sys.exit("manifest counts %d files, SHA256SUMS lists %d" % (m["counts"]["files"], n))
+          if src.get("files") not in (None, n):
+              sys.exit("SOURCE.json records %s mirrored files, SHA256SUMS lists %d" % (src.get("files"), n))
           print("index OK:", m["counts"])
           PY

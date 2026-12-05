@@ -45,6 +45,9 @@ export function letterDate(l: { id: string; d: string | null }): string | null {
   const m = /^LTR_(\d{4})(\d{2})(\d{2})_/.exec(l.id);
   return m && +m[1] >= 1900 ? `${m[1]}-${m[2]}-${m[3]}` : null;
 }
+/** Time-lens test for these dates: a letter dated to the year only ("1949-00-00", from its id) is inside when that year touches the lens. */
+export const inLensLoose = (d: string | null, lens: { from: string | null; to: string | null; test: (d: string | null) => boolean }) =>
+  lens.test(d) || (!!d && d.endsWith("-00-00") && (!lens.from || d.slice(0, 4) >= lens.from.slice(0, 4)) && (!lens.to || d.slice(0, 4) <= lens.to.slice(0, 4)));
 export const withDates = (ls: LetterStub[]): LetterStub[] => ls.map((l) => { const d = letterDate(l); return d === l.d ? l : { ...l, d }; });
 /** Opening words for a card: markdown stars removed, a single ellipsis when the index cut the text. */
 export const snippet = (sn: string) => { const s = sn.replace(/\*+/g, "").trim(); return s.length >= 150 && !/[….!?]$/.test(s) ? `${s}…` : s; };

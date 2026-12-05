@@ -21,6 +21,14 @@ export const addDays = (d: string, n: number) => msToIso(isoToMs(d) + n * DAY);
 export const dayNum = (d: string) => Math.round(isoToMs(d) / DAY);
 export const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 export const pad2 = (n: number) => String(n).padStart(2, "0");
+/** Does a place belong inside the site-wide time lens? Its first-to-last record must overlap the period and, where the index
+    has per-year counts, at least one of those years must fall inside it (Bombay 1957–1977 has nothing between 1959 and 1964). */
+export function placeInLens(p: { first: string | null; last: string | null; byYear?: Record<string, unknown> }, lens: { active: boolean; from: string | null; to: string | null }) {
+  if (!lens.active) return true;
+  if (!p.first || !p.last || (!!lens.to && p.first > lens.to) || (!!lens.from && p.last < lens.from)) return false;
+  const y0 = lens.from?.slice(0, 4), y1 = lens.to?.slice(0, 4), years = Object.keys(p.byYear ?? {});
+  return !years.length || years.some((y) => (!y0 || y >= y0) && (!y1 || y <= y1));
+}
 /** "12–18 March 1972", "28 Feb – 3 Mar 1972", "30 Dec 1971 – 4 Jan 1972" */
 export function fmtRange(a: string, b: string) {
   if (a === b) return fmtDate(a);
