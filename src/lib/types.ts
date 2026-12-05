@@ -3,7 +3,8 @@
    scripts/build_index.py generates every file below into public/index/ from the untouched
    mirror in public/corpus/stage3/. The UI reads ONLY these files plus the raw mirror files.
    All verse ids everywhere in the index are CANONICAL = the verse file stem, e.g.
-   BG_02_13, SB_01_02_006, CC_MADHYA_20_108, ISO_02, NOI_05. A file may cover a verse range
+   BG_2_13, SB_1_02_006, CC_MADHYA_20_108, ISO_02, NOI_05 (the chapter of BG and the canto of SB are NOT
+   zero-padded; verses are: BG 2 digits, SB/CC 3 digits). A file may cover a verse range
    (e.g. BG 1.16-18 lives in one file); refs to any verse of the range resolve to that file id.
    Dates are ISO "YYYY-MM-DD" or null when unknown.
    ===================================================================================== */
@@ -29,7 +30,7 @@ export interface VerseToc {
   groups: { key: string; label: string; divisions: VerseDivision[] }[];
 }
 export interface VerseDivision {
-  key: string;          // "BG_02" | "SB_01_02" | "CC_ADI_01" | "ISO" | "NOI"
+  key: string;          // "BG_2" | "SB_1_02" | "CC_ADI_01" | "ISO" | "NOI"
   chapter: number;
   title: string;        // chapter title ("" if unknown)
   count: number;        // verse files
@@ -51,7 +52,7 @@ export interface VerseStub {
   cites: number;     // how many places cite it
 }
 
-/** index/xref/{shard}.json — shard from xrefShard(): BG, ISO, NOI, SB_01..SB_12, CC_ADI|CC_MADHYA|CC_ANTYA */
+/** index/xref/{shard}.json — shard from xrefShard(): BG, ISO, NOI, SB_1..SB_10, CC_ADI|CC_MADHYA|CC_ANTYA */
 export type XrefKind = "L" | "T" | "B" | "V"; // Lecture/conversation, leTter, Book chapter, Verse purport
 /** [kind, sourceId, segmentIndex|null]  — sourceId is a lecture id, letter id, prose chapter stem or verse id */
 export type XrefEntry = [XrefKind, string, number | null];

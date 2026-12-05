@@ -4,7 +4,7 @@
    (data/stage4/kg_extracted_*) into the compact files below under public/kg/. Stage-4 raw files are NOT
    mirrored (too large); everything here is derived. All of it is MACHINE-EXTRACTED AND PENDING HUMAN REVIEW —
    every screen that shows it must say so (use <KgNotice/> from features/kg/KgNotice).
-   Unit ids are the same ids used everywhere else: canonical verse id (BG_02_13), lecture id, letter id, prose
+   Unit ids are the same ids used everywhere else: canonical verse id = verse file stem (BG_2_13, SB_1_02_006), lecture id, letter id, prose
    chapter stem (POY_CH05). Kinds: "v" verse, "l" lecture/conversation, "t" letter, "b" book chapter.
    ===================================================================================== */
 import { useQuery } from "@tanstack/react-query";

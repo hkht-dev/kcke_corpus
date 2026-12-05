@@ -63,7 +63,10 @@ export function YearCategoryChart({ rows, year, cat, onPick }: {
   const peak = data.reduce<Row | null>((a, d) => (!a || d.total > a.total ? d : a), null);
   const hv = hover ? data.find((d) => d.year === hover) : undefined;
   const topOf = (d: Row) => [...CAT_GROUPS].reverse().find((g) => d[g] > 0);
-  const tipLeft = hv ? Math.min(Math.max((x(hv.year) ?? 0) + x.bandwidth() / 2, 96), w - 96) : 0;
+  // beside the hovered column (never on top of it): to its right while there is room, otherwise to its left
+  const TIP_W = 176;
+  const hx = hv ? (x(hv.year) ?? 0) + x.bandwidth() / 2 : 0;
+  const tipLeft = Math.max(0, Math.min(w - TIP_W, hx + bw / 2 + 10 + TIP_W <= w ? hx + bw / 2 + 10 : hx - bw / 2 - 10 - TIP_W));
 
   if (!data.length) return <div ref={box} className="grid h-40 place-items-center text-sm text-muted">No dated talks match these filters.</div>;
 
@@ -117,7 +120,7 @@ export function YearCategoryChart({ rows, year, cat, onPick }: {
           <line x1={M.l} x2={w - M.r} y1={y(0)} y2={y(0)} stroke="var(--faint)" strokeWidth={1} />
         </svg>
         {hv && (
-          <div role="status" className="pointer-events-none absolute z-10 w-44 -translate-x-1/2 rounded-xl border border-line bg-raised p-2.5 text-xs shadow-lg" style={{ left: tipLeft, top: 0 }}>
+          <div role="status" className="pointer-events-none absolute z-10 rounded-xl border border-line bg-raised p-2.5 text-xs shadow-lg" style={{ left: tipLeft, top: 0, width: TIP_W }}>
             <div className="flex items-baseline justify-between gap-2"><span className="font-display text-base font-semibold text-ink">{hv.year}</span><span className="tabular-nums text-muted">{nf(hv.total)} talks</span></div>
             <ul className="mt-1 space-y-0.5">
               {CAT_GROUPS.filter((g) => hv[g] > 0).map((g) => (

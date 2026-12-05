@@ -1,0 +1,15 @@
+# Vāṇī Atlas — robots.txt
+# Everything is public. /corpus/ and /index/ are the JSON files the pages load in the browser:
+# do NOT disallow them, or search engines can no longer render the pages.
+# scripts/prerender.mjs rewrites the Sitemap line below with SITE_URL at build time.
+
+User-agent: *
+Allow: /
+Disallow: /source/
+Disallow: /embed/
+Disallow: /me$
+Disallow: /me/
+Disallow: /login
+Disallow: /search
+
+Sitemap: https://vani-atlas.lovable.app/sitemap.xml

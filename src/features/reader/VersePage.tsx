@@ -14,6 +14,7 @@ import { authorityOf, fullLabel, isBengali, isTyping, longLabel, useDocTitle, us
 import { VerseLayers, type Layers } from "./VerseLayers";
 import { VerseHub } from "./VerseHub";
 import { ShareCard } from "./ShareCard";
+import { EmbedButton, KnowledgePanel, RelatedVerses } from "./Guarded";
 
 const LAYERS: { k: keyof Layers; label: string }[] = [
   { k: "deva", label: "Script" }, { k: "iast", label: "IAST" }, { k: "synonyms", label: "Word-for-word" }, { k: "translation", label: "Translation" }, { k: "purport", label: "Purport" },
@@ -148,6 +149,7 @@ export default function VersePage() {
           <SizeControl />
           <CopyButton text={citation} label="Copy with citation" icon={<Quote className="size-4" />} />
           <button type="button" onClick={() => setShare(true)} className={btn}><ImageIcon className="size-4" />Share card</button>
+          <EmbedButton kind="verse" id={id} className={btn} />
         </div>
       </div>
 
@@ -158,6 +160,7 @@ export default function VersePage() {
           {note && <p className="mx-auto mt-8 max-w-3xl text-center text-sm italic text-muted">{note}</p>}
         </motion.article>
       )}
+      {!overlay && <KnowledgePanel kind="v" id={id} className="mx-auto mt-12 max-w-3xl" />}
 
       <div className="mx-auto mt-10 flex max-w-3xl flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-line pt-5">
         <AuthorityBadge profile={v.authority_profile} />
@@ -173,6 +176,7 @@ export default function VersePage() {
       </p>
 
       <VerseHub id={id} />
+      <RelatedVerses id={id} className="mt-16" />
 
       {/* Focus / Recitation: a quiet full-screen sheet over the page */}
       <AnimatePresence>

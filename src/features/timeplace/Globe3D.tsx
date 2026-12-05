@@ -38,7 +38,7 @@ export default function Globe3D({ world, points, arcs, current, focus, activeSlu
       .arcDashLength((d) => ((d as GArc).hot ? 0.45 : 1)).arcDashGap((d) => ((d as GArc).hot ? 0.18 : 0)).arcDashAnimateTime((d) => ((d as GArc).hot && !reduced ? 1500 : 0))
       .arcStroke((d) => ((d as GArc).hot ? 0.62 : 0.2))
       .ringLat("lat").ringLng("lng").ringAltitude(0.012).ringMaxRadius(4.5).ringPropagationSpeed(2.4).ringRepeatPeriod(reduced ? 0 : 850)
-      .labelLat("lat").labelLng("lng").labelText((d) => plain((d as GPoint).name)).labelIncludeDot(false).labelAltitude(0.012).labelResolution(2).labelsTransitionDuration(0)
+      .labelLat("lat").labelLng("lng").labelText((d) => plain((d as GPoint).name)).labelIncludeDot(true).labelDotRadius(0.1).labelDotOrientation(() => "right").labelAltitude(0.012).labelResolution(2).labelsTransitionDuration(0)
       .htmlLat("lat").htmlLng("lng").htmlAltitude(0.04)
       .htmlElement((d) => {
         const n = document.createElement("div");
@@ -76,11 +76,11 @@ export default function Globe3D({ world, points, arcs, current, focus, activeSlu
     const g = gRef.current; if (!g) return;
     const max = points.reduce((m, p) => Math.max(m, p.weight), 1);
     g.pointsData(points)
-      .pointAltitude((d) => 0.012 + 0.2 * Math.sqrt((d as GPoint).weight / max))
-      .pointRadius((d) => 0.16 + 0.5 * Math.sqrt((d as GPoint).weight / max))
+      .pointAltitude((d) => 0.01 + 0.11 * Math.sqrt((d as GPoint).weight / max))
+      .pointRadius((d) => 0.2 + 0.62 * Math.sqrt((d as GPoint).weight / max))
       .pointColor((d) => { const p = d as GPoint; return p.slug === activeSlug ? colors.ink : p.visited ? colors.accent : alpha(colors.faint, 0.7); });
-    g.labelsData([...points].sort((a, b) => b.weight - a.weight).slice(0, 18)).labelSize((d) => 0.75 + 0.9 * Math.sqrt((d as GPoint).weight / max)).labelColor(() => alpha(colors.ink, 0.85));
-  }, [points, activeSlug, colors]);
+    g.labelsData([...points].sort((a, b) => b.weight - a.weight).slice(0, 18).filter((p) => p.name !== current?.name)).labelSize((d) => 0.75 + 0.9 * Math.sqrt((d as GPoint).weight / max)).labelColor(() => alpha(colors.ink, 0.85));
+  }, [points, activeSlug, colors, current?.name]);
 
   // route
   useEffect(() => {

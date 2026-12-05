@@ -11,6 +11,7 @@ import { BookmarkButton } from "@/components/BookmarkButton";
 import { Inline, RichText } from "@/components/RichText";
 import { AuthorityBadge, HeatBar, NavArrow, Ornament, PrevNext, SizeControl, SourceLink } from "./bits";
 import { readMinutes, useDocTitle } from "./lib";
+import { KnowledgePanel } from "./Guarded";
 
 const cleanTitle = (t: string) => t.replace(/[\u0000-\u001f]/g, "").trim();
 const bareTitle = (t: string) => cleanTitle(t).replace(/^\d+\s*[.:)]\s*/, "");
@@ -196,6 +197,7 @@ export function ProseChapter() {
       </div>
       <motion.article initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="mx-auto max-w-3xl">
         {blocks.length ? <ProseBody blocks={blocks} /> : <p className="py-10 text-center text-muted">This chapter has no text in the source file.</p>}
+        <KnowledgePanel kind="b" id={stem} className="mt-12" />
         <Ornament className="mt-12" />
         <PrevNext prev={prev} next={next} />
         {book && idx >= 0 && <p className="mt-4 text-center text-xs tabular-nums text-faint"><Fragment>{idx + 1} of {book.chapters.length} in </Fragment><Link to={to.proseBook(code)} className="hover:text-accent">{book.title}</Link></p>}

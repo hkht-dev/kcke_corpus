@@ -27,13 +27,14 @@ function sub(focus: HN, levels: number) {
   return d3.hierarchy<HN>(focus, (n) => (n.depth - focus.depth < levels ? n.children : undefined))
     .sum((n) => (n.depth - focus.depth >= levels || !n.children ? (n.value ?? 0) : 0));
 }
+const isConvo = (n: HN) => /(^|\/)conv/i.test(n.data.key ?? "") || /^conversation/i.test(n.data.name);
 function colorOf(n: HN, pal: Palette): string {
   const chain = n.ancestors();
   const top = chain.find((a) => a.depth === 1);
   if (!top) return pal.accent;
   const c = collectionOf(top.data.key) ?? collectionOf(top.data.name);
   const second = chain.find((a) => a.depth === 2);
-  if (c === "lectures" && second && (collectionOf(second.data.key) === "convo" || collectionOf(second.data.name) === "convo")) return pal.convo;
+  if (c === "lectures" && second && isConvo(second)) return pal.convo;
   return c ? pal[c] : pal.cat[(top.parent?.children?.indexOf(top) ?? 0) % pal.cat.length];
 }
 const trail = (n: HN) => n.ancestors().reverse().slice(1).map((a) => a.data.name).join(" › ");
@@ -67,10 +68,10 @@ function Treemap({ focus, width, pal, pick, tipFor, show, hide, idOf }: ViewProp
         const big = w > 56 && h > 30;
         return (
           <button key={idOf(o)} type="button" aria-label={label} onClick={() => pick(o)} onPointerMove={(e) => show(e, tipFor(o))} onPointerLeave={hide}
-            className="absolute overflow-hidden rounded-[4px] p-1.5 text-left transition-[filter,box-shadow] duration-150 hover:brightness-110 hover:saturate-150 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-accent"
+            className={cn("absolute flex flex-col items-start justify-start overflow-hidden rounded-[4px] text-left transition-[filter] duration-150 hover:brightness-110 hover:saturate-150 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-accent", w > 30 && h > 16 ? "p-1.5" : "p-0")}
             style={{ left: n.x0, top: n.y0, width: w, height: h, background: `color-mix(in oklab, ${color} ${n.depth === 1 ? 34 : 26}%, ${pal.surface})` }}>
-            {big ? (<><span className="block truncate text-[11.5px] font-medium leading-tight text-ink">{o.data.name}</span>{h > 44 && <span className="block truncate text-[10.5px] tabular-nums text-muted">{compact(o.value)}</span>}</>)
-              : w > 30 && h > 16 ? <span className="block truncate text-[10px] leading-none text-ink/80">{o.data.name}</span> : null}
+            {big ? (<><span className="block w-full truncate text-[11.5px] font-medium leading-tight text-ink">{o.data.name}</span>{h > 44 && <span className="block w-full truncate text-[10.5px] tabular-nums text-muted">{compact(o.value)}</span>}</>)
+              : w > 30 && h > 16 ? <span className="block w-full truncate text-[10px] leading-none text-ink/80">{o.data.name}</span> : null}
           </button>
         );
       })}
@@ -171,7 +172,10 @@ export default function AtlasPage() {
               <Seg label="Size by" value={metric} onChange={setMetric} options={[{ value: "words", label: "By words" }, { value: "items", label: "By items" }]} />
               <Seg label="Chart type" value={view} onChange={setView} options={[{ value: "treemap", label: "Treemap" }, { value: "sunburst", label: "Sunburst" }]} />
             </>}>
-            <Legend className="mb-3" items={tops.map((t) => ({ key: idOf(t), label: t.data.name, color: colorOf(t, pal), value: compact(t.value) }))} />
+            <Legend className="mb-3" items={[
+              ...tops.map((t) => ({ key: idOf(t), label: t.data.name, color: colorOf(t, pal), value: compact(t.value) })),
+              ...tops.flatMap((t) => (t.children ?? []).filter((k) => colorOf(k, pal) === pal.convo && colorOf(t, pal) !== pal.convo).map((k) => ({ key: idOf(k), label: k.data.name, color: pal.convo, value: compact(k.value) }))),
+            ]} />
             <div ref={ref} className="w-full">
               {width > 0 && (focus.children
                 ? view === "treemap"

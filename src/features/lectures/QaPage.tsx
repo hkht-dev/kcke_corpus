@@ -42,7 +42,8 @@ function repair(it: QaItem): QaItem {
 const yearSort = (a: string, b: string) => (a === "unknown" ? 1 : b === "unknown" ? -1 : a.localeCompare(b));
 const yearName = (y: string) => (y === "unknown" ? "Undated" : y);
 /** How much there is to read: a real question with a developed answer floats to the top of the wall. */
-const substance = (it: QaItem) => Math.min(it.a.length, 700) + Math.min(it.q.length, 220) + (/\?["”’']?\s*$/.test(it.q) ? 160 : 0) + (it.q.length < 25 ? -200 : 0);
+const substance = (it: QaItem) =>
+  Math.min(it.a.length, 700) + Math.min(it.q.length, 220) + (/\?["”’']?\s*$/.test(it.q) ? 160 : it.q.includes("?") ? 0 : -450) + (it.q.length < 25 ? -200 : 0);
 const chrono = (a: QaItem, b: QaItem) => (a.d ?? "9999").localeCompare(b.d ?? "9999") || a.lec.localeCompare(b.lec) || a.seg - b.seg || a.id.localeCompare(b.id);
 
 function Asker({ it, className }: { it: QaItem; className?: string }) {
@@ -225,7 +226,9 @@ export default function QaPage() {
   const [pick, setPick] = useState<QaItem | null>(null);
   const spotRef = useRef<HTMLDivElement>(null);
   const random = (scroll: boolean) => {
-    const pool = rows.length ? rows : items;
+    const all = rows.length ? rows : items;
+    const good = all.filter((it) => it.q.includes("?") && it.q.length > 30 && it.a.length > 140);
+    const pool = good.length > 5 ? good : all;
     if (!pool.length) return;
     let next = pool[Math.floor(Math.random() * pool.length)];
     if (pool.length > 1 && next.id === pick?.id) next = pool[(pool.indexOf(next) + 1) % pool.length];

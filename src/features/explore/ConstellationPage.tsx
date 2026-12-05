@@ -209,6 +209,17 @@ export default function ConstellationPage() {
   stateRef.current = { sel, hover, pal, W: width, H, expanded: new Set(expanded) };
   const draw = useCallback(() => { if (canvasRef.current) drawGraph(canvasRef.current, nodesRef.current, linksRef.current, tRef.current, stateRef.current); }, []);
 
+  /** nearest node to a point in graph coordinates; the reach is larger than the mark so small points stay easy to hit */
+  const find = useCallback((x: number, y: number) => {
+    let best: GNode | undefined, bd = Infinity;
+    for (const n of nodesRef.current) {
+      if (n.x == null || n.y == null) continue;
+      const d = Math.hypot(n.x - x, n.y - y), reach = Math.max(n.r + 5, 12 / tRef.current.k);
+      if (d <= reach && d < bd) { best = n; bd = d; }
+    }
+    return best;
+  }, []);
+
   /* canvas size + zoom/drag behaviour */
   useEffect(() => {
     const c = canvasRef.current;
@@ -217,15 +228,6 @@ export default function ConstellationPage() {
     c.width = Math.round(width * dpr); c.height = Math.round(H * dpr);
     const selc = d3.select<HTMLCanvasElement, unknown>(c);
     const at = (ev: MouseEvent | Touch) => { const [mx, my] = d3.pointer(ev, c); return tRef.current.invert([mx, my]); };
-    const find = (x: number, y: number) => {
-      let best: GNode | undefined, bd = Infinity;
-      for (const n of nodesRef.current) {
-        if (n.x == null || n.y == null) continue;
-        const d = Math.hypot(n.x - x, n.y - y), reach = Math.max(n.r + 5, 12 / tRef.current.k);
-        if (d <= reach && d < bd) { best = n; bd = d; }
-      }
-      return best;
-    };
     const drag = d3.drag<HTMLCanvasElement, unknown, GNode | undefined>()
       .subject((ev) => { const [x, y] = at(ev.sourceEvent.touches?.[0] ?? ev.sourceEvent); return find(x, y); })
       .on("start", (ev) => { if (!ev.active) simRef.current?.alphaTarget(0.25).restart(); })
@@ -233,11 +235,9 @@ export default function ConstellationPage() {
       .on("end", (ev) => { const n = ev.subject as GNode; if (!ev.active) simRef.current?.alphaTarget(0); if (n.kind !== "center") { n.fx = null; n.fy = null; } });
     const zoom = d3.zoom<HTMLCanvasElement, unknown>().scaleExtent([0.25, 6]).on("zoom", (ev) => { tRef.current = ev.transform; draw(); });
     selc.call(drag).call(zoom).on("dblclick.zoom", null);
-    selc.call(zoom.transform, d3.zoomIdentity.translate(width / 2, H / 2).scale(width < 520 ? 0.62 : 0.9));
-    (c as HTMLCanvasElement & { __find?: typeof find; __at?: typeof at }).__find = find;
-    (c as HTMLCanvasElement & { __at?: typeof at }).__at = at;
+    selc.call(zoom.transform, d3.zoomIdentity.translate(width / 2, H / 2).scale(Math.max(0.5, Math.min(1.45, Math.min(width, H) / 2 / 250))));
     return () => { selc.on(".drag", null).on(".zoom", null); };
-  }, [width, H, draw, hide]);
+  }, [width, H, draw, hide, find]);
 
   /* simulation */
   useEffect(() => {
@@ -266,10 +266,10 @@ export default function ConstellationPage() {
   useEffect(() => { draw(); }, [draw, sel, hover, pal, width, H, expanded]);
 
   const nodeAt = (e: { clientX: number; clientY: number }) => {
-    const c = canvasRef.current as (HTMLCanvasElement & { __find?: (x: number, y: number) => GNode | undefined }) | null;
-    if (!c || !c.__find) return undefined;
+    const c = canvasRef.current;
+    if (!c) return undefined;
     const b = c.getBoundingClientRect(), [x, y] = tRef.current.invert([e.clientX - b.left, e.clientY - b.top]);
-    return c.__find(x, y);
+    return find(x, y);
   };
   const expand = (id: string) => setExpanded((x) => (x.includes(id) ? x : [...x, id]));
   const onClick = (e: React.MouseEvent) => {

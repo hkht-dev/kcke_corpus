@@ -2,6 +2,7 @@
    no-WebGL fallback of the globe. Theme-aware: every colour is a CSS token. */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useReducedMotion } from "framer-motion";
 import { geoGraticule10, geoNaturalEarth1, geoOrthographic, geoPath, scaleSqrt, select, zoom as d3zoom, zoomIdentity, type GeoProjection, type ZoomBehavior } from "d3";
 import { Minus, Plus, RotateCcw } from "lucide-react";
 import { to } from "@/lib/refs";
@@ -36,6 +37,7 @@ export interface MiniMapProps {
 export function MiniMap({ places, height = 240, legs, current, activeSlug, center, labels = 0, zoomable = false, onSelect, onHover, unit = "items", className, ariaLabel }: MiniMapProps) {
   const world = useWorld();
   const nav = useNavigate();
+  const still = useReducedMotion();
   const [setEl, { w }] = useSize<HTMLDivElement>();
   const svgRef = useRef<SVGSVGElement>(null);
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null);
@@ -125,7 +127,7 @@ export function MiniMap({ places, height = 240, legs, current, activeSlug, cente
           <g>{land.map((l) => <path key={l.i} d={l.d} fill="var(--bg)" stroke="var(--faint)" strokeOpacity={0.55} strokeWidth={0.5} vectorEffect="non-scaling-stroke" />)}</g>
           <g fill="none" strokeLinecap="round">
             {legPaths.map((l) => <path key={l.i} d={l.d} stroke="var(--accent)" strokeOpacity={l.hot ? 0.95 : 0.28} strokeWidth={l.hot ? 1.8 : 0.9} vectorEffect="non-scaling-stroke" strokeDasharray={l.hot ? "5 4" : undefined}>
-              {l.hot && <animate attributeName="stroke-dashoffset" from="18" to="0" dur="0.9s" repeatCount="indefinite" />}
+              {l.hot && !still && <animate attributeName="stroke-dashoffset" from="18" to="0" dur="0.9s" repeatCount="indefinite" />}
             </path>)}
           </g>
           <g>
@@ -155,9 +157,9 @@ export function MiniMap({ places, height = 240, legs, current, activeSlug, cente
           </g>
           {cur && (
             <g transform={`translate(${cur.x},${cur.y})`} style={{ pointerEvents: "none" }}>
-              <circle r={5 / k} fill="none" stroke="var(--ink)" strokeWidth={1.5 / k}>
-                <animate attributeName="r" values={`${5 / k};${20 / k}`} dur="1.8s" repeatCount="indefinite" />
-                <animate attributeName="opacity" values="0.9;0" dur="1.8s" repeatCount="indefinite" />
+              <circle r={(still ? 11 : 5) / k} fill="none" stroke="var(--ink)" strokeOpacity={still ? 0.5 : 1} strokeWidth={1.5 / k}>
+                {!still && <animate attributeName="r" values={`${5 / k};${20 / k}`} dur="1.8s" repeatCount="indefinite" />}
+                {!still && <animate attributeName="opacity" values="0.9;0" dur="1.8s" repeatCount="indefinite" />}
               </circle>
               <circle r={4.5 / k} fill="var(--ink)" stroke="var(--accent)" strokeWidth={2 / k} />
               {current?.label && <text x={9 / k} y={4 / k} fontSize={12.5 / k} fontWeight={600} fill="var(--ink)" stroke="var(--bg)" strokeWidth={3.5 / k} paintOrder="stroke">{current.label}</text>}

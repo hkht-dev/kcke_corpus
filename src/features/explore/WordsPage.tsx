@@ -37,7 +37,7 @@ export default function WordsPage() {
               {width > 0 && (
                 <svg width={width} height={H} role="group" aria-label="Bubble chart of the most frequent Sanskrit words" className="block">
                   {leaves.map((l) => {
-                    const w = l.data.w ?? "", fs = Math.max(9.5, Math.min(24, l.r * 0.44)), fits = l.r > 15 && w.length * fs * 0.52 < l.r * 2 - 6;
+                    const w = l.data.w ?? "", fs = Math.min(24, l.r * 0.44, (l.r * 2 - 8) / (Math.max(2, w.length) * 0.5)), fits = fs >= 8;
                     return (
                       <Link key={w} to={to.word(w)} aria-label={`${w}, ${nf(l.data.n)} occurrences`}
                         onPointerMove={(e) => { setHot(w); show(e, <><TipTitle><span className="font-serif italic">{w}</span></TipTitle><TipRow color={pal.verses} label="Occurrences" value={nf(l.data.n)} /><TipHint>Open the dictionary entry</TipHint></>); }}

@@ -101,7 +101,7 @@ function Stream({ rows, pal }: { rows: YearRow[]; pal: Palette }) {
               </g>
             ))}
             {mode === "stream" && (
-              <g className="pointer-events-none" transform={`translate(${m.l + 2},${H - m.b - 8})`}>
+              <g className="pointer-events-none" transform={`translate(${m.l + 12},${H - m.b - 8})`}>
                 <line x1={0.5} x2={0.5} y1={0} y2={-Math.abs(y(lo) - y(lo + step))} stroke={pal.muted} strokeWidth={1.5} />
                 <text x={7} y={-2} fontSize={10.5} fill={pal.muted}>{nf(step)} talks</text>
               </g>

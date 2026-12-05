@@ -316,23 +316,19 @@ function LetterBody({ text, lead }: { text: string; lead?: string | null }) {
   const blocks = useMemo(() => reflow(text), [text]);
   return (
     <div className="prose-reading text-ink">
-      {blocks.map((g, i) => {
+      {blocks.map((b, i) => {
         const first = i === 0 && lead ? <strong className="mr-1.5 font-semibold">{lead}</strong> : null;
-        if (g.length === 1) return <p key={i}>{first}<Inline text={g[0]} /></p>;
-        const cite = /^[[(].*[\])]$/.test(g[g.length - 1]) ? g[g.length - 1] : null;
-        const lines = cite ? g.slice(0, -1) : g;
-        const verse = i > 0 && lines.length >= 2 && lines.length <= 12 && lines.every((l) => !/\d/.test(l)) && lines.slice(0, -1).every((l) => !/[.!?]$/.test(l));
-        if (verse) {
+        if (b.kind === "verse") {
           return (
             <blockquote key={i} className="my-5 border-l-2 border-accent/60 pl-4 italic text-ink/90">
-              {lines.map((l, j) => <div key={j}><Inline text={l} /></div>)}
-              {cite && <div className="mt-1 text-sm not-italic text-muted"><Inline text={cite} /></div>}
+              {b.lines.map((l, j) => (/^[[(].*[\])]$/.test(l)
+                ? <div key={j} className="mb-3 mt-1 text-sm not-italic text-muted last:mb-0"><Inline text={l} /></div>
+                : <div key={j}><Inline text={l} /></div>))}
             </blockquote>
           );
         }
-        const addressLike = g.some((l) => /\d/.test(l)) || g.slice(0, -1).every((l) => /[,;:]$/.test(l));
-        if (addressLike) return <p key={i} className="text-[0.95em] leading-relaxed">{first}{g.map((l, j) => <Fragment key={j}>{j > 0 && <br />}<Inline text={l} /></Fragment>)}</p>;
-        return <Fragment key={i}>{g.map((l, j) => <p key={j}>{j === 0 && first}<Inline text={l} /></p>)}</Fragment>;
+        if (b.kind === "lines") return <p key={i} className="leading-relaxed">{first}{b.lines.map((l, j) => <Fragment key={j}>{j > 0 && <br />}<Inline text={l} /></Fragment>)}</p>;
+        return <p key={i}>{first}<Inline text={b.lines[0]} /></p>;
       })}
     </div>
   );

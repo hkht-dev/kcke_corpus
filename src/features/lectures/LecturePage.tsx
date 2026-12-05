@@ -10,7 +10,7 @@ import { ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { VerseRef } from "@/components/RichText";
 import { cn } from "@/lib/cn";
-import { NameChip, RefContext, SegmentView } from "./Transcript";
+import { NameChip, RefContext, SegmentView, VERSE_CHIP } from "./Transcript";
 import { COL_LABEL, byDate, catColor, isVerseId, makeResolver, nameKey, pad2, parseTalk, readTime, resolveRefs, segAnchor, speakerKeys, stemRef, voicesOf, type Voice } from "./lib";
 
 const guessCol = (id: string): LectureCol => {
@@ -393,7 +393,7 @@ export default function LecturePage() {
           {meta.refs.length > 0 && (
             <Card title="Verses in this talk" icon={<BookOpenText className="size-3.5" />} count={meta.refs.length}>
               <div className="flex flex-wrap gap-1.5">
-                {shownRefs.map((r) => <VerseRef key={r} id={r} className="chip !text-accent no-underline hover:border-accent">{verseLabel(r)}</VerseRef>)}
+                {shownRefs.map((r) => <VerseRef key={r} id={r} className={VERSE_CHIP}>{verseLabel(r)}</VerseRef>)}
               </div>
               {meta.refs.length > 18 && <button type="button" onClick={() => setAllRefs(!allRefs)} className="mt-2 text-xs text-accent hover:underline">{allRefs ? "Show fewer" : `Show all ${meta.refs.length}`}</button>}
             </Card>

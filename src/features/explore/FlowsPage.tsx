@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { sankey as d3Sankey, sankeyJustify, sankeyLinkHorizontal, type SankeyLink, type SankeyNode } from "d3-sankey";
+import { sankey as d3Sankey, sankeyLeft, sankeyLinkHorizontal, type SankeyLink, type SankeyNode } from "d3-sankey";
 import { useStats } from "@/lib/data";
 import { BOOK_SHORT, BOOK_TITLES, catLabel, divisionLabel, to } from "@/lib/refs";
 import type { Stats } from "@/lib/types";
@@ -14,6 +14,7 @@ type SN = SankeyNode<FNode, FLink>;
 type SL = SankeyLink<FNode, FLink>;
 
 const BOOK_ORDER = ["BG", "SB", "CC", "ISO", "NOI"];
+const LILA_ORDER = ["ADI", "MADHYA", "ANTYA"];
 const LILA: Record<string, string> = { ADI: "Ādi-līlā", MADHYA: "Madhya-līlā", ANTYA: "Antya-līlā" };
 function divLabel(key: string) {
   const p = key.split("_");
@@ -69,10 +70,17 @@ function buildModel(flows: Stats["flows"], pal: Palette) {
     nodes.set(`d:${div}`, { id: `d:${div}`, label: divLabel(div), long: `${BOOK_TITLES[book] ?? book} · ${divLabel(div)}`, kind: "division", color: pal.verses, href: `${to.book(book)}#${div}` });
     links.push({ source: `b:${book}`, target: `d:${div}`, value: n });
   }
-  const order = (n: FNode) => (n.kind === "book" ? BOOK_ORDER.indexOf(n.id.slice(2)) : 0);
-  const list = [...nodes.values()].sort((a, b) => order(a) - order(b) || a.id.localeCompare(b.id, "en", { numeric: true }));
-  const books = BOOK_ORDER.filter((b) => nodes.has(`b:${b}`));
-  const sources = [...matrix.keys()].sort((a, b) => [...matrix.get(b)!.values()].reduce((x, y) => x + y, 0) - [...matrix.get(a)!.values()].reduce((x, y) => x + y, 0));
+  // deliberate vertical order (the layout keeps it): sources by volume, scriptures and their divisions in canonical order
+  const bookIds = [...nodes.values()].filter((n) => n.kind === "book").map((n) => n.id.slice(2));
+  const books = [...BOOK_ORDER.filter((b) => bookIds.includes(b)), ...bookIds.filter((b) => !BOOK_ORDER.includes(b))];
+  const rowTotal = (s: string) => [...matrix.get(s)!.values()].reduce((x, y) => x + y, 0);
+  const sources = [...matrix.keys()].sort((a, b) => rowTotal(b) - rowTotal(a));
+  const divRank = (id: string) => { const p = id.slice(2).split("_"); return books.indexOf(p[0]) * 1000 + (p[0] === "CC" ? LILA_ORDER.indexOf(p[1]) : parseInt(p[1], 10) || 0); };
+  const list = [
+    ...sources.map((s) => nodes.get(`s:${s}`)!),
+    ...books.map((b) => nodes.get(`b:${b}`)!),
+    ...[...nodes.values()].filter((n) => n.kind === "division").sort((a, b) => divRank(a.id) - divRank(b.id)),
+  ];
   return { nodes: list, links, matrix, books, sources, hasDivisions: bd.size > 0 };
 }
 
@@ -84,10 +92,10 @@ function Sankey({ model, pal }: { model: ReturnType<typeof buildModel>; pal: Pal
   const [hot, setHot] = useState<{ node?: string; link?: number } | null>(null);
   const W = Math.max(width, 300);
   const perCol = Math.max(model.sources.length, model.nodes.filter((n) => n.kind === "division").length, model.books.length);
-  const H = Math.max(W < 560 ? 420 : 480, perCol * (W < 560 ? 24 : 30));
+  const H = Math.max(W < 560 ? 440 : 540, perCol * (W < 560 ? 26 : 36));
   const graph = useMemo(() => {
     if (!model.links.length) return null;
-    const gen = d3Sankey<FNode, FLink>().nodeId((d) => d.id).nodeAlign(sankeyJustify).nodeWidth(12).nodePadding(W < 560 ? 8 : 12).nodeSort(null)
+    const gen = d3Sankey<FNode, FLink>().nodeId((d) => d.id).nodeAlign(sankeyLeft).nodeWidth(12).nodePadding(W < 560 ? 9 : 15).nodeSort(null)
       .extent([[1, 22], [W - 1, H - 6]]);
     return gen({ nodes: model.nodes.map((d) => ({ ...d })), links: model.links.map((d) => ({ ...d })) });
   }, [model, W, H]);
@@ -119,9 +127,9 @@ function Sankey({ model, pal }: { model: ReturnType<typeof buildModel>; pal: Pal
                 onClick={() => nav(n.href)} onKeyDown={(e) => { if (e.key === "Enter") nav(n.href); }}>
                 <rect x={x0} y={y0} width={x1 - x0} height={h} rx={2} fill={n.color} />
                 <rect x={left ? x0 : x0 - 90} y={y0 - 3} width={x1 - x0 + 90} height={h + 6} fill="transparent" />
-                {h >= 9 && (
+                {(h >= 8 || W >= 560) && (
                   <text x={left ? x1 + 6 : x0 - 6} y={(y0 + y1) / 2} dy="0.35em" textAnchor={left ? "start" : "end"} fontSize={W < 560 ? 10.5 : 12} fill={pal.ink} stroke={pal.surface} strokeWidth={3} strokeLinejoin="round" paintOrder="stroke">
-                    {n.label}{h >= 14 && W >= 480 ? <tspan fill={pal.faint} stroke="none" style={{ fontVariantNumeric: "tabular-nums" }}>{`  ${nf(n.value)}`}</tspan> : null}
+                    {n.label}{W >= 480 ? <tspan fill={pal.faint} stroke="none" style={{ fontVariantNumeric: "tabular-nums" }}>{`  ${nf(n.value)}`}</tspan> : null}
                   </text>
                 )}
               </g>

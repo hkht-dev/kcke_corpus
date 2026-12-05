@@ -8,6 +8,9 @@ import { nf } from "@/components/ui";
 import type { RawSegment } from "@/lib/types";
 import { nameKey, readTime, segAnchor, stemRef, type Block, type RefResolver, type Turn, type Voice } from "./lib";
 
+/** Pill styling for a <VerseRef> (its own base utilities would otherwise win over the `.chip` component class). */
+export const VERSE_CHIP = "chip inline-flex rounded-full px-2.5 py-0.5 text-accent no-underline hover:border-accent";
+
 /** Maps any spelling of a cited verse to the id the drawer can open (the talk page provides its own ref list). */
 export const RefContext = createContext<RefResolver>(stemRef);
 
@@ -186,7 +189,7 @@ export const SegmentView = memo(function SegmentView({ seg, turns, refs, voices,
           {copied ? <Check className="size-3" /> : <Link2 className="size-3" />}{copied ? "Copied" : anchor}
         </button>
         <span className="h-px min-w-6 flex-1 bg-line" />
-        {refs.slice(0, 6).map((r) => <VerseRef key={r} id={r} className="chip !text-accent no-underline hover:border-accent">{verseLabel(r)}</VerseRef>)}
+        {refs.slice(0, 6).map((r) => <VerseRef key={r} id={r} className={VERSE_CHIP}>{verseLabel(r)}</VerseRef>)}
         {refs.length > 6 && <span className="text-[11px] text-faint">+{refs.length - 6}</span>}
         {seg.has_audience_qa && <span className="chip !border-convo/40 !text-ink"><span className="size-1.5 rounded-full bg-convo" />Q&amp;A</span>}
         <span className="text-[11px] tabular-nums text-faint">{nf(seg.word_count)} words · {readTime(seg.word_count)}</span>

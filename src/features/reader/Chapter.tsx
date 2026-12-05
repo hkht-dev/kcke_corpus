@@ -44,7 +44,11 @@ export default function Chapter() {
   useEffect(() => { setOpen(new Set()); setAllOpen(false); setSeen(new Set()); setActive(null); setResumed(null); ready.current = false; }, [divKey]);
 
   const jump = useCallback((id: string, behavior: ScrollBehavior = "smooth") => {
-    document.getElementById(`v-${id}`)?.scrollIntoView({ behavior, block: "start" });
+    const el = document.getElementById(`v-${id}`);
+    if (!el) return;
+    // glide to nearby verses, but cut straight to far ones — animating across a whole chapter is slow and disorienting
+    const far = Math.abs(el.getBoundingClientRect().top) > window.innerHeight * 3;
+    el.scrollIntoView({ behavior: far ? "instant" : behavior, block: "start" });
   }, []);
 
   /* ---- restore: #v-<id> in the URL wins, otherwise the last position saved for this chapter ---- */
@@ -181,8 +185,8 @@ function Minimap({ verses, active, max, onJump, horizontal, className }: { verse
     const el = box.current;
     const cell = active ? el?.querySelector<HTMLElement>(`[data-cell="${CSS.escape(active)}"]`) : null;
     if (!el || !cell) return;
-    if (horizontal) el.scrollTo({ left: cell.offsetLeft - el.clientWidth / 2 + cell.offsetWidth / 2, behavior: "smooth" });
-    else el.scrollTo({ top: cell.offsetTop - el.clientHeight / 2 + cell.offsetHeight / 2, behavior: "smooth" });
+    if (horizontal) el.scrollLeft = cell.offsetLeft - el.clientWidth / 2 + cell.offsetWidth / 2;
+    else el.scrollTop = cell.offsetTop - el.clientHeight / 2 + cell.offsetHeight / 2;
   }, [active, horizontal]);
   return (
     <div ref={box} className={cn("relative scrollbar-thin", horizontal ? "flex gap-1 overflow-x-auto py-0.5" : "grid max-h-[calc(100dvh-11rem)] grid-cols-3 gap-1 overflow-y-auto p-0.5", className)}>

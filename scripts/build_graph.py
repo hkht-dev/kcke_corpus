@@ -7,7 +7,8 @@ people.json, people/{slug}.json, places.json) and writes two folders it owns com
 
   public/index/related/{shard}.json      shard naming = xrefShard() in src/lib/refs.ts (BG, ISO, NOI, SB_1.., CC_ADI|MADHYA|ANTYA)
       { verseId: [[otherVerseId, score, sharedCount], ... up to 12, best first] }
-      Co-citation ("often quoted together"). A *source* is a lecture, a letter, a prose chapter or a verse purport.
+      Every shard that can hold a verse gets a file ("{}" when nothing in it is co-cited); verses without related
+      verses are simply absent. Co-citation ("often quoted together"). A *source* is a lecture, a letter, a prose chapter or a verse purport.
       For every source in which both verses are cited the pair earns
           3  same lecture AND same segment (xref kind "L", same lecture id + segment index)
           2  same letter ("T"), same prose chapter ("B") or same purport ("V")
@@ -164,8 +165,17 @@ def build_related(out):
     for vid in sorted(rel):
         top = sorted(rel[vid], key=lambda r: (-r[1], -r[2], r[0]))[:RELATED_TOP]
         shards[xref_shard(vid)][vid] = [[o, s, n] for o, s, n in top]
-    for shard in sorted(shards):
-        out.write("related", shard + ".json", shards[shard])
+    # every shard a verse can live in gets a file (possibly "{}"), so the UI never requests a missing one
+    known = set(shards) | {fn[:-5] for fn in os.listdir(xdir) if fn.endswith(".json")}
+    tdir = os.path.join(INDEX, "verses", "toc")
+    if os.path.isdir(tdir):
+        for fn in sorted(os.listdir(tdir)):
+            if fn.endswith(".json"):
+                for g in load("verses/toc/" + fn).get("groups", []):
+                    for dv in g.get("divisions", []):
+                        known.add(xref_shard(dv["key"]))
+    for shard in sorted(known):
+        out.write("related", shard + ".json", shards.get(shard, {}))
     return {"sources": len(lec) + len(flat), "versesCited": len(cites), "pairs": pairs, "versesWithRelated": len(rel), "shards": len(shards)}
 
 

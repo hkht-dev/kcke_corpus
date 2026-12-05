@@ -225,14 +225,40 @@ export function parseLetter(raw: RawLetter): ParsedLetter {
 /* ---------- re-flow ----------
    Older letters arrive with one line break per paragraph and with italic phrases broken out onto
    their own lines ("called the\nmaya.\nBy this falsity"). This rebuilds paragraphs — whitespace only.
-   Returns blocks; a block with several lines is a quoted verse or an address and keeps its breaks. */
+   A "verse" keeps its lines (quoted śloka), "lines" keeps them too (address blocks), "p" is a paragraph. */
+export interface Block { kind: "p" | "verse" | "lines"; lines: string[] }
 const TERMINAL = /[.!?:;"”’)\]]$/;
 const SHORT = 64;
 const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
-const glue = (a: string, b: string) => (/[([“"]$/.test(a) || /^[.,;:!?)\]”]/.test(b) ? a + b : `${a} ${b}`);
+const glue = (a: string, b: string) => (/[([“]$/.test(a) || /^[.,;:!?)\]”]/.test(b) ? a + b : `${a} ${b}`);
+const continues = (s: string) => /^[a-z.,;:!?)\]”]/.test(s);
+/** a line that stops on a function word is mid-sentence, however short it is */
+const dangling = (s: string) => /\b(?:of|the|a|an|to|in|and|or|as|is|are|was|by|for|with|from|that|this|these|those|my|our|your|his|her|their|on|at|called|named|like|than|into|upon|about|be|been|not)$/i.test(s);
 
-export function reflow(text: string): string[][] {
-  const blocks: string[][] = [];
+/** Indices of lines that belong to a quoted verse: a run of short multi-word lines, introduced by punctuation and not continued in lower case. */
+function verseLines(lines: string[]): Set<number> {
+  const out = new Set<number>();
+  for (let i = 0; i < lines.length; i++) {
+    if (lines[i].length >= SHORT) continue;
+    let j = i; while (j < lines.length && lines[j].length < SHORT) j++;
+    let end = j;
+    // a short closing sentence after the verse is prose, not part of it
+    while (end - i > 2 && /^[A-Z"“].*[.!?]["”]?$/.test(lines[end - 1])) end--;
+    const run = lines.slice(i, end);
+    const before = lines[i - 1]; const after = lines[end];
+    const ok = run.length >= 2 && run.length <= 14
+      && (before === undefined ? false : /[.!?:;,—–-]["”]?$/.test(before))
+      && run.every((l) => words(l) >= 2)
+      && run.slice(0, -1).every((l) => !/[.!?]$/.test(l))
+      && !(after !== undefined && continues(after));
+    if (ok) for (let k = i; k < end; k++) out.add(k);
+    i = j;
+  }
+  return out;
+}
+
+export function reflow(text: string): Block[] {
+  const blocks: Block[] = [];
   for (const chunk of text.replace(/\r/g, "").split(/\n{2,}/)) {
     const rawLines = chunk.split("\n").map((l) => l.trim()).filter(Boolean);
     if (!rawLines.length) continue;
@@ -242,28 +268,40 @@ export function reflow(text: string): string[][] {
       if ((rawLines[i] === "[" || rawLines[i] === "(") && rawLines[i + 2] && /^[\])]/.test(rawLines[i + 2])) { lines.push(rawLines[i] + rawLines[i + 1] + rawLines[i + 2]); i += 2; }
       else lines.push(rawLines[i]);
     }
-    const units: { text: string; joined: boolean }[] = [];
-    let cur = lines[0]; let joined = false; let afterFragment = false;
-    for (let i = 1; i < lines.length; i++) {
-      const prev = lines[i - 1]; const line = lines[i]; const next = lines[i + 1];
-      const verseStart = line.length < SHORT && words(line) >= 3 && !!next && next.length < SHORT && words(next) >= 3;
-      const open = !TERMINAL.test(prev) && (prev.length >= SHORT || joined);
-      if (afterFragment || (open && !verseStart)) {
+    const verse = verseLines(lines);
+    let pending: string[] = [];                         // short, untouched lines waiting to become an address block or paragraphs
+    const flushPending = () => {
+      if (!pending.length) return;
+      const addressLike = pending.length > 1 && (pending.some((l) => /\d/.test(l)) || pending.slice(0, -1).every((l) => /[,;:]$/.test(l)));
+      if (addressLike) blocks.push({ kind: "lines", lines: pending });
+      else for (const l of pending) blocks.push({ kind: "p", lines: [l] });
+      pending = [];
+    };
+    const emit = (textOut: string, joined: boolean) => {
+      if (!joined && textOut.length < SHORT) pending.push(textOut);
+      else { flushPending(); blocks.push({ kind: "p", lines: [textOut] }); }
+    };
+    let cur: string | null = null; let joined = false; let afterFragment = false;
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      if (verse.has(i)) {
+        if (cur !== null) { emit(cur, joined); cur = null; }
+        flushPending();
+        const last = blocks[blocks.length - 1];
+        if (verse.has(i - 1) && last?.kind === "verse") last.lines.push(line); else blocks.push({ kind: "verse", lines: [line] });
+        joined = false; afterFragment = false;
+        continue;
+      }
+      if (cur === null) { cur = line; joined = false; afterFragment = false; continue; }
+      const prev = lines[i - 1];
+      const open = !TERMINAL.test(prev) && (prev.length >= SHORT || joined || continues(line) || dangling(prev));
+      if (afterFragment || open) {
         cur = glue(cur, line); joined = true;
         afterFragment = line.length < 40 && words(line) <= 4;
-      } else {
-        units.push({ text: cur, joined }); cur = line; joined = false; afterFragment = false;
-      }
+      } else { emit(cur, joined); cur = line; joined = false; afterFragment = false; }
     }
-    units.push({ text: cur, joined });
-    // consecutive short, untouched lines stay together (verse / address); everything else is a paragraph
-    let group: string[] = [];
-    const flush = () => { if (group.length) { blocks.push(group); group = []; } };
-    for (const u of units) {
-      if (!u.joined && u.text.length < SHORT) group.push(u.text);
-      else { flush(); blocks.push([u.text]); }
-    }
-    flush();
+    if (cur !== null) emit(cur, joined);
+    flushPending();
   }
   return blocks;
 }

@@ -81,7 +81,7 @@ export default function CalendarHeatmap({ letters, year, onYear }: { letters: Le
         <div>
           <h2 className="font-display text-xl font-semibold text-ink sm:text-2xl">Thirty-one years, letter by letter</h2>
           <p className="mt-1 max-w-2xl text-sm text-muted">
-            Each row is a year, each cell a {mode} — the deeper the colour, the more letters were written.
+            Each row is a year, each cell a {mode} — the stronger the colour, the more letters were written.
             {peak && <> The fullest year is <button type="button" onClick={() => onYear(String(peak[0]))} className="font-medium text-ink underline decoration-accent/50 decoration-dotted underline-offset-4 hover:text-accent">{peak[0]}</button> with {nf(peak[1])}.</>}
             {" "}Select a cell to open that day; select a year to filter.
           </p>

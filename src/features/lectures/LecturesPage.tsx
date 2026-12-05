@@ -111,7 +111,6 @@ export default function LecturesPage() {
       places: [...tally("place", (r) => r.l.place)].sort((a, b) => b[1] - a[1]),
       qaCount: base.filter((r) => pass(r, ["qa"]) && r.l.qa).length,
       placeNames,
-      words: 0,
     };
   }, [prepared, q, col, cat, year, place, qa, sort, lensFrom, lensTo]);
   const rows = view.rows;

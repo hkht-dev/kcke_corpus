@@ -8,7 +8,7 @@ const LILA: Record<string, string> = { ADI: "Ādi", MADHYA: "Madhya", ANTYA: "An
 
 export const verseBook = (id: string) => id.split("_")[0] as VerseBook;
 
-/** BG_02_13 -> "BG_02"; SB_01_02_006 -> "SB_01_02"; CC_MADHYA_20_108 -> "CC_MADHYA_20"; ISO_02 -> "ISO" */
+/** BG_2_13 -> "BG_2"; SB_1_02_006 -> "SB_1_02"; CC_MADHYA_20_108 -> "CC_MADHYA_20"; ISO_02 -> "ISO" */
 export function divisionKey(id: string): string {
   const p = id.split("_");
   if (p[0] === "ISO" || p[0] === "NOI") return p[0];
@@ -90,6 +90,8 @@ export const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").to
 export const CAT_LABEL: Record<string, string> = {
   regular_class: "Class", room_conversation: "Room conversation", morning_walk: "Morning walk", initiation: "Initiation",
   interview: "Interview", arrival_address: "Arrival address", festival: "Festival", university_talk: "University talk",
+  song_purport: "Song purport", press_conference: "Press conference", general_conversation: "Conversation", discussion: "Discussion",
+  ceremony: "Ceremony", departure_address: "Departure address", public_lecture: "Public lecture", darsana: "Darśana",
 };
 export const catLabel = (c: string) => CAT_LABEL[c] ?? c.replace(/_/g, " ").replace(/^\w/, (m) => m.toUpperCase());
 
@@ -104,7 +106,8 @@ const pad = (s: string, n: number) => String(parseInt(s, 10)).padStart(n, "0");
 export const CITE_RE = /\b(?:(Bg\.?|BG|Bhagavad-g[īi]t[āa])\s*(\d{1,2})\.(\d{1,2})|(SB|Bh[āa]g\.?|Śrīmad-Bhāgavatam|Srimad-Bhagavatam)\s*(\d{1,2})\.(\d{1,2})\.(\d{1,3})|(Cc\.?|CC)\s*(Ādi|Adi|Madhya|Antya)(?:-l[īi]l[āa])?\s*(\d{1,2})\.(\d{1,3}))/g;
 /** Turn a regex match of CITE_RE into a (guessed) canonical verse id. */
 export function citeToId(m: RegExpMatchArray): string {
-  if (m[1]) return `BG_${pad(m[2], 2)}_${pad(m[3], 2)}`;
-  if (m[4]) return `SB_${pad(m[5], 2)}_${pad(m[6], 2)}_${pad(m[7], 3)}`;
+  // File stems: BG_{chapter}_{verse:02}, SB_{canto}_{chapter:02}_{verse:03}, CC_{LILA}_{chapter:02}_{verse:03}
+  if (m[1]) return `BG_${parseInt(m[2], 10)}_${pad(m[3], 2)}`;
+  if (m[4]) return `SB_${parseInt(m[5], 10)}_${pad(m[6], 2)}_${pad(m[7], 3)}`;
   return `CC_${fold(m[9]).toUpperCase()}_${pad(m[10], 2)}_${pad(m[11], 3)}`;
 }
