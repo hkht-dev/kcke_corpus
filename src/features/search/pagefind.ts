@@ -4,6 +4,7 @@
  * VITE_PAGEFIND_BASE points somewhere else (a proxied path or a CDN). Nothing else in the search code knows the location.
  */
 import { BOOK_TITLES, catLabel } from "@/lib/refs";
+import { passNeedsHeader } from "@/features/me/pass";
 
 export type FilterCounts = Record<string, Record<string, number>>;
 export interface PagefindDoc {
@@ -80,7 +81,11 @@ export function loadPagefind(which: Instance = "fast"): Promise<PagefindApi> {
       } catch (e) {
         throw new SearchIndexMissing(e);
       }
-      await mod.options({ excerptLength: 34, basePath: PAGEFIND_BASE, baseUrl: "/" });
+      // On the locked site the index files need the reader's pass. Pagefind normally fetches them from a web worker,
+      // where only the pass cookie can travel; where that cookie is dropped (an embedded preview in a browser without
+      // third-party cookies) Pagefind runs on the page instead, so its requests get the pass header like all others.
+      const noWorker = await passNeedsHeader().catch(() => false);
+      await mod.options({ excerptLength: 34, basePath: PAGEFIND_BASE, baseUrl: "/", ...(noWorker ? { noWorker: true } : {}) });
       await mod.init();
       if (which === "facets") await mod.filters();
       return mod;

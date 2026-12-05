@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { getJSON, indexUrl } from "@/lib/data";
-import { xrefShard } from "@/lib/refs";
+import { to, xrefShard } from "@/lib/refs";
 import type { Days, LectureStub, LetterStub } from "@/lib/types";
 
 /* ---------- shapes written by scripts/build_graph.py (documented at the top of that script) ---------- */
@@ -39,9 +39,9 @@ export const useDaysWhen = (enabled: boolean) => useIdx<Days>("days.json", enabl
 export const KINDS = ["verse", "person", "place", "talk", "letter"] as const;
 export type Kind = (typeof KINDS)[number];
 export const isKind = (k: string | undefined): k is Kind => !!k && (KINDS as readonly string[]).includes(k);
-/** Route builder for the constellation (kept here: `to.*` in @/lib/refs has no entry for it). */
-export const toConstellation = (kind?: Kind, id?: string) => (kind && id ? `/constellation/${kind}/${encodeURIComponent(id)}` : "/constellation");
-export const toPeopleNetwork = () => "/people/network";
+/** Route builders for the constellation and the people network: typed fronts for `to.constellation` / `to.network` in @/lib/refs. */
+export const toConstellation = (kind?: Kind, id?: string) => to.constellation(kind, id);
+export const toPeopleNetwork = () => to.network();
 
 export type NodeKind = Kind | "chapter";
 export type Shape = "circle" | "square" | "diamond" | "hex" | "triangle";

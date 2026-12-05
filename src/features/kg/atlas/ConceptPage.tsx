@@ -5,15 +5,17 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Braces, Orbit } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { BOOK_TITLES, to, verseLabel } from "@/lib/refs";
+import { BOOK_TITLES, fold, to, verseLabel } from "@/lib/refs";
 import { useBooks } from "@/lib/data";
 import { Loading, Page, PageHeader, nf } from "@/components/ui";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { Inline, VerseRef } from "@/components/RichText";
 import { KgNotice } from "@/features/kg/KgNotice";
-import { conceptShard, kgTo, kgUrl, useConcept, useKgManifest, type Concept, type KgKind, type KgSrc } from "@/lib/kg";
-import { HBars, KIND, KIND_ORDER, KgPreparing, Section, YearChart, human, pill, relPhrase, relWords, useSize, useSrcInfo, type SrcInfo } from "./shared";
+import { conceptShard, kgTo, kgUrl, useConcept, useConceptTop, useKgManifest, type Concept, type KgKind, type KgSrc } from "@/lib/kg";
+import { HBars, KIND, KIND_ORDER, KgPreparing, Section, YearChart, human, labelOf, pill, relPhrase, relTag, relWords, useSize, useSrcInfo, type SrcInfo } from "./shared";
 
+/** related concepts listed before "Show all" */
+const RELATED_CAP = 12;
 const VERSE_CHIP = "inline-flex items-center rounded-full border border-line bg-surface px-2.5 py-0.5 text-xs text-ink no-underline hover:border-accent hover:text-accent";
 
 export default function ConceptPage() {
@@ -24,15 +26,27 @@ export default function ConceptPage() {
   const info = useSrcInfo();
   const c = q.data;
   const domSlug = useMemo(() => new Map((manifest.data?.domains ?? []).flatMap((d) => [[d.tag, d.slug], [d.slug, d.slug]] as [string, string][])), [manifest.data]);
+  /* byBook is keyed by collection code: a scripture's code counts its verses and purports TOGETHER WITH the talks given
+     on that book, CONV is every other talk, a prose book has its own code; letters are not in it (see src/lib/kg.ts). */
   const bookRows = useMemo(() => {
     if (!c?.byBook) return [];
     const prose = new Map((books.data ?? []).map((b) => [b.code, b.title]));
     return Object.entries(c.byBook).sort((a, b) => b[1] - a[1]).slice(0, 14).map(([code, n]) => {
       const verse = BOOK_TITLES[code];
-      return { key: code, label: verse ?? prose.get(code) ?? code.replace(/_/g, " "), value: n, href: verse ? to.book(code) : prose.has(code) ? to.proseBook(code) : undefined, color: verse ? KIND.v.css : prose.has(code) ? KIND.b.css : "var(--accent)" };
+      if (code === "CONV") return { key: code, label: "Conversations & other talks", value: n, note: "every talk that is not a class on one of the scriptures listed here" };
+      return { key: code, label: verse ?? prose.get(code) ?? code.replace(/_/g, " "), value: n, href: verse ? to.book(code) : prose.has(code) ? to.proseBook(code) : undefined, note: verse ? "its verses and purports, and the talks given on it" : prose.has(code) ? "book chapters" : undefined };
     });
   }, [c, books.data]);
+  /* The extraction often recorded one name under several ids ("Kṛṣṇa": Concept_Krishna, Person_Krishna, Concept_Krsna…),
+     and they are not merged in the data. Point to the others, so that nobody takes one record for the whole picture. */
+  const top = useConceptTop();
+  const twins = useMemo(() => {
+    if (!c || !top.data) return [];
+    const k = fold(c.label);
+    return top.data.filter((x) => x.id !== c.id && fold(x.label) === k).sort((a, b) => b.n - a.n).slice(0, 8);
+  }, [c, top.data]);
   const grouped = useMemo(() => KIND_ORDER.map((k) => [k, (c?.sources ?? []).filter((s) => s[0] === k)] as [KgKind, KgSrc[]]).filter(([, l]) => l.length), [c]);
+  const [allRelated, setAllRelated] = useState(false);
 
   if (q.isLoading) return <Page><Loading label="Gathering what is said…" /></Page>;
   if (q.isError) return <Page><PageHeader crumbs={[{ label: "Knowledge", to: kgTo.hub() }, { label: "Concept" }]} title="Concept" /><KgNotice className="mb-6" /><KgPreparing what="This concept" /></Page>;
@@ -66,6 +80,13 @@ export default function ConceptPage() {
         </dl>
       )}
       {c.desc && <p className="prose-reading max-w-3xl text-ink"><Inline text={c.desc} /></p>}
+      {twins.length > 0 && (
+        <div className="mt-4 flex flex-wrap items-center gap-1.5 text-sm">
+          <span className="mr-1 text-xs uppercase tracking-wider text-faint" title="The extraction recorded this name under more than one entry; they have not been merged, so each has its own counts and sources.">Also recorded as</span>
+          {twins.map((x) => <Link key={x.id} to={kgTo.concept(x.id)} title={x.id} className={cn(pill, "px-2.5 py-0.5 text-xs")}>{x.label} <span className="text-faint">· {human(x.type)} ·</span> <span className="tabular-nums text-faint">{nf(x.n)}</span></Link>)}
+          <span className="basis-full text-xs text-faint">Separate entries of the same name in the extraction, not yet merged — the figures on this page are for this entry only.</span>
+        </div>
+      )}
       <KgNotice className="mt-5" />
 
       <Section title="Mentions" hint={<><span className="tabular-nums text-ink">{nf(total)}</span> in all</>}>
@@ -80,11 +101,12 @@ export default function ConceptPage() {
         <div className="mt-3 grid gap-3 lg:grid-cols-2">
           <div className="card p-4 sm:p-5">
             <h3 className="mb-2 text-sm font-semibold text-ink">Mentions over time <span className="font-normal text-muted">· dated talks and letters, per year</span></h3>
-            <YearChart data={c.byYear ?? {}} label={`Mentions of ${c.label} per year`} />
+            <YearChart data={c.byYear ?? {}} label={`Mentions of ${c.label} per year`} height={bookRows.length > 9 ? 320 : 220} />
           </div>
           <div className="card p-4 sm:p-5">
-            <h3 className="mb-3 text-sm font-semibold text-ink">Mentions by book</h3>
-            {bookRows.length ? <HBars rows={bookRows} unit="mentions" /> : <p className="py-8 text-center text-sm text-muted">Not mentioned in the books so far.</p>}
+            <h3 className="text-sm font-semibold text-ink">By collection</h3>
+            <p className="mb-3 mt-1 text-xs text-muted">A scripture’s bar counts its verses and purports together with the talks given on it; every other talk is under “Conversations &amp; other talks”. Letters are not included.</p>
+            {bookRows.length ? <HBars rows={bookRows} unit="mentions" /> : <p className="py-8 text-center text-sm text-muted">Not mentioned in the books or talks so far.</p>}
           </div>
         </div>
         {c.tags?.length > 0 && (
@@ -92,7 +114,7 @@ export default function ConceptPage() {
             <span className="mr-1 text-xs uppercase tracking-wider text-faint">Domains</span>
             {c.tags.map(([tag, n]) => {
               const slug = domSlug.get(tag);
-              const body = <>{human(tag)} <span className="tabular-nums text-faint">{nf(n)}</span></>;
+              const body = <>{labelOf(tag)} <span className="tabular-nums text-faint">{nf(n)}</span></>;
               return slug ? <Link key={tag} to={kgTo.domain(slug)} className={cn(pill, "px-2.5 py-0.5 text-xs")}>{body}</Link> : <span key={tag} className="chip">{body}</span>;
             })}
           </div>
@@ -103,16 +125,19 @@ export default function ConceptPage() {
         <Section title="Related concepts" hint="Click a concept to re-centre on it · the link names come from the extraction and carry no direction">
           <div className="card grid gap-4 p-4 sm:p-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
             <EgoGraph key={c.id} concept={c} />
-            <ul className="scrollbar-thin max-h-[520px] space-y-0.5 overflow-y-auto pr-1">
-              {c.related.map(([rid, label, rel]) => (
-                <li key={rid}>
-                  <Link to={kgTo.concept(rid)} className="group flex items-baseline justify-between gap-3 rounded-lg px-2 py-1.5 text-sm hover:bg-raised">
-                    <span className="min-w-0 truncate font-medium text-ink group-hover:text-accent">{label}</span>
-                    <span className="shrink-0 text-xs text-faint">{relWords(rel)}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <div className="min-w-0">
+              <ul className="space-y-0.5">
+                {(allRelated ? c.related : c.related.slice(0, RELATED_CAP)).map(([rid, label, rel]) => (
+                  <li key={rid}>
+                    <Link to={kgTo.concept(rid)} title={`${label} — ${relTag(rel)}`} className="group flex flex-col gap-x-3 rounded-lg px-2 py-1.5 text-sm hover:bg-raised sm:flex-row sm:items-baseline sm:justify-between">
+                      <span className="min-w-0 break-words font-medium text-ink group-hover:text-accent sm:flex-1 sm:truncate">{label}</span>
+                      <span className="min-w-0 break-words text-xs text-faint sm:max-w-[55%] sm:shrink-0 sm:truncate">{relTag(rel)}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              {c.related.length > RELATED_CAP && <button type="button" onClick={() => setAllRelated((a) => !a)} className="mt-2 px-2 text-sm text-accent hover:underline">{allRelated ? "Show fewer" : `Show all ${nf(c.related.length)}`}</button>}
+            </div>
           </div>
         </Section>
       )}
@@ -142,8 +167,8 @@ export default function ConceptPage() {
       )}
 
       <p className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
-        <a href={kgUrl(`concepts/shard/${conceptShard(c.id)}.json`)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-accent"><Braces className="size-4" />View source JSON</a>
-        <span className="text-faint">Identifier: <code className="text-xs">{c.id}</code></span>
+        <a href={kgUrl(`concepts/shard/${conceptShard(c.id)}.json`)} target="_blank" rel="noreferrer" title="The digest file this page is drawn from. The raw extraction files are linked from each source’s knowledge page." className="inline-flex items-center gap-1.5 hover:text-accent"><Braces className="size-4" />Knowledge digest file (JSON)</a>
+        <span className="text-faint">Identifier: <code className="break-all text-xs">{c.id}</code></span>
       </p>
     </Page>
   );
@@ -206,14 +231,23 @@ function EgoGraph({ concept }: { concept: Concept }) {
   const [ref, { w }] = useSize<HTMLDivElement>();
   const [hot, setHot] = useState<string | null>(null);
   const [hotRel, setHotRel] = useState<string | null>(null);
-  const { nodes, groups } = useMemo(() => {
+  const { all, groups } = useMemo(() => {
     const by = new Map<string, Concept["related"]>();
     for (const r of concept.related) { const a = by.get(r[2]) ?? []; a.push(r); by.set(r[2], a); }
     const gs = [...by].map(([rel, items]) => ({ rel, items: [...items].sort((a, b) => b[3] - a[3]), w: items.reduce((s, r) => s + r[3], 0) })).sort((a, b) => b.w - a.w);
-    const flat = gs.flatMap((g) => g.items.map((r) => ({ id: r[0], label: r[1], rel: r[2], w: r[3] })));
-    return { nodes: flat, groups: gs };
+    // a name recorded under two concept ids would stand twice on the ring: draw it once, with its strongest link
+    const best = new Map<string, string>();
+    for (const r of [...concept.related].sort((a, b) => b[3] - a[3])) { const k = fold(r[1]); if (!best.has(k)) best.set(k, r[0]); }
+    const flat = gs.flatMap((g) => g.items.filter((r) => best.get(fold(r[1])) === r[0]).map((r) => ({ id: r[0], label: r[1], rel: r[2], w: r[3] })));
+    return { all: flat, groups: gs };
   }, [concept]);
   const S = Math.max(300, Math.min(w || 560, 620)); const small = S < 440;
+  // a phone has room for a dozen readable spokes: keep the strongest links there (the list beside it has them all)
+  const nodes = useMemo(() => {
+    if (!small || all.length <= 12) return all;
+    const keep = new Set([...all].sort((a, b) => b.w - a.w).slice(0, 12).map((n) => n.id));
+    return all.filter((n) => keep.has(n.id));
+  }, [all, small]);
   const L = small ? 84 : 128; const R = S / 2 - L - 12; const fs = small ? 10.5 : 12; const maxChars = Math.floor(L / (fs * 0.54));
   const maxW = Math.max(1e-9, ...nodes.map((n) => n.w)); const N = nodes.length;
   const centre = concept.label.length > 26 ? `${concept.label.slice(0, 25)}…` : concept.label;
@@ -252,7 +286,8 @@ function EgoGraph({ concept }: { concept: Concept }) {
         </g>
       </svg>
       <p className="min-h-[1.5rem] text-center text-sm text-muted" aria-live="polite">
-        {active ? <><span className="font-medium text-ink">{concept.label}</span> and <span className="font-medium text-ink">{active.label}</span> · {relPhrase(active.rel)}</> : "Hover or focus a concept to see how it is linked."}
+        {active ? <><span className="font-medium text-ink">{concept.label}</span> and <span className="font-medium text-ink">{active.label}</span> · {relPhrase(active.rel)}</>
+          : nodes.length < all.length ? `The ${nodes.length} strongest of ${all.length} links — tap one to see how it is linked.` : "Hover or focus a concept to see how it is linked."}
       </p>
       <ul className="mt-2 flex flex-wrap justify-center gap-1.5" aria-label="Kinds of relation">
         {groups.map((g) => (

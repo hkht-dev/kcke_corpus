@@ -5,6 +5,7 @@ import { Link, useLocation, useNavigate, useSearchParams } from "react-router-do
 import { motion, useReducedMotion } from "framer-motion";
 import { Check, ChevronLeft, ChevronRight, Loader2, X } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { to } from "@/lib/refs";
 import { nf, samePath, withJourney } from "./definitions";
 import { progressOf, useProgress, useVisited } from "./progress";
 import { useJourneys } from "./useJourneys";
@@ -67,7 +68,7 @@ function Bar({ slug, n }: { slug: string; n: number }) {
   }
   if (!j || !cur || !prog) return null;
 
-  const total = j.stops.length; const home = `/journeys/${j.slug}`;
+  const total = j.stops.length; const home = to.journey(j.slug);
   const prev = idx > 0 ? withJourney(j.stops[idx - 1].href, j.slug, idx) : null;
   const next = idx < total - 1 ? withJourney(j.stops[idx + 1].href, j.slug, idx + 2) : null;
   const markNow = () => mark(j.slug, cur.id);

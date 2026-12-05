@@ -1,25 +1,56 @@
 /* /knowledge/review — pipeline health for the team: review status, extraction confidence, siddhānta flags by topic,
    coverage per collection and the most common validation warnings. */
 import { useMemo, useState } from "react";
-import { Braces } from "lucide-react";
-import { fmtDate } from "@/lib/refs";
+import { Link } from "react-router-dom";
+import { ArrowRight, Braces } from "lucide-react";
+import { BOOK_TITLES, fmtDate, to } from "@/lib/refs";
+import { useBooks } from "@/lib/data";
 import { Loading, Page, PageHeader, nf } from "@/components/ui";
 import { KgNotice } from "@/features/kg/KgNotice";
 import { kgTo, kgUrl, useKgManifest, useKgReview } from "@/lib/kg";
-import { HBars, KIND, KIND_ORDER, KgPreparing, Section, human, useSize } from "./shared";
+import { HBars, KIND, KIND_ORDER, KgPreparing, Section, human, isCode, labelOf, useSize } from "./shared";
 
-const COLLECTION: Record<string, string> = { v: "Verses & purports", l: "Talks & conversations", t: "Letters", b: "Books", verses: "Verses & purports", lectures: "Talks & conversations", letters: "Letters", books: "Books", prose: "Books" };
 const pct = (n: number, d: number) => (d ? `${((n / d) * 100).toFixed(n / d < 0.1 ? 1 : 0)}%` : "—");
 // one hue, light → dark, for the ordered shares of a single whole
-const STEPS = [1, 0.62, 0.38, 0.22];
+const STEPS = [1, 0.74, 0.56, 0.42, 0.32, 0.24, 0.18];
+/** How many status wordings are shown by name; the rest fold into "Other" (the full table is one click away). */
+const STATUS_TOP = 7;
+/** A status / warning code in plain words: PASS_WITH_WARNINGS -> "Pass with warnings", OK -> "OK". */
+const codeWords = (code: string) => human(code).replace(/\bok\b/gi, "OK");
+/** The by-collection keys are display labels already ("Verses · SB", "Books · KRSNA", "Lectures · CONV", "Letters"):
+    they are shown verbatim; this only adds what the code stands for, and puts the groups in reading order. */
+const GROUP_ORDER = ["Verses", "Lectures", "Letters", "Books"];
+function collectionNote(key: string, prose: Map<string, string>): string | null {
+  const [group, code] = key.split(" · ");
+  if (!code) return null;
+  if (group === "Lectures") return code === "CONV" ? "Conversations, walks, addresses and every other talk" : BOOK_TITLES[code] ? `Classes on ${BOOK_TITLES[code]}` : null;
+  if (group === "Verses") return BOOK_TITLES[code] ? `${BOOK_TITLES[code]} — verses and purports` : null;
+  return prose.get(code) ?? (code === "BG_FRONT_MATTER" ? "Bhagavad-gītā As It Is — front matter" : null);
+}
 
 export default function ReviewPage() {
   const review = useKgReview();
   const manifest = useKgManifest();
   const r = review.data; const m = manifest.data;
+  const books = useBooks();
   const status = useMemo(() => Object.entries(r?.status ?? m?.review ?? {}).sort((a, b) => b[1] - a[1]), [r, m]);
   const statusTotal = status.reduce((s, [, n]) => s + n, 0);
-  const collections = useMemo(() => Object.entries(r?.byCollection ?? {}), [r]);
+  // the status is free text from the extraction (about 60 wordings): name the largest, fold the tail into "Other"
+  const shares = useMemo(() => {
+    const head = status.slice(0, STATUS_TOP).map(([code, n]) => ({ key: code, label: codeWords(code), n, code: code as string | null }));
+    const tail = status.slice(STATUS_TOP); const rest = tail.reduce((a, [, n]) => a + n, 0);
+    return tail.length ? [...head, { key: "·other", label: `Other (${nf(tail.length)} more wordings)`, n: rest, code: null }] : head;
+  }, [status]);
+  const prose = useMemo(() => new Map((books.data ?? []).map((b) => [b.code, b.title])), [books.data]);
+  const collections = useMemo(() => {
+    const rank = (k: string) => { const i = GROUP_ORDER.indexOf(k.split(" · ")[0]); return i < 0 ? GROUP_ORDER.length : i; };
+    return Object.entries(r?.byCollection ?? {}).sort((a, b) => rank(a[0]) - rank(b[0]) || b[1].units - a[1].units);
+  }, [r]);
+  // warnings: the extraction's own validation codes, and (prefixed PIPELINE:) what the digest builder noticed
+  const warn = useMemo(() => {
+    const rows = [...(r?.warnings ?? [])].sort((a, b) => b[1] - a[1]);
+    return { model: rows.filter(([w]) => !w.startsWith("PIPELINE:")), build: rows.filter(([w]) => w.startsWith("PIPELINE:")) };
+  }, [r]);
   const sums = collections.reduce((a, [, c]) => ({ units: a.units + c.units, claims: a.claims + c.claims, flagged: a.flagged + c.flagged, conf: a.conf + c.avgConf * c.claims }), { units: 0, claims: 0, flagged: 0, conf: 0 });
 
   return (
@@ -41,19 +72,45 @@ export default function ReviewPage() {
           )}
 
           {status.length > 0 && (
-            <Section title="Review status" hint={`${nf(statusTotal)} source units`}>
+            <Section title="Extraction status" hint={`${nf(statusTotal)} source units · ${nf(status.length)} wordings`}>
               <div className="card p-4 sm:p-5">
-                <div className="flex h-3 gap-[2px] overflow-hidden rounded-full" role="img" aria-label={status.map(([s, n]) => `${human(s)}: ${nf(n)}`).join(", ")}>
-                  {status.map(([s, n], i) => <span key={s} title={`${human(s)}: ${nf(n)} (${pct(n, statusTotal)})`} style={{ flexGrow: n, flexBasis: 0, minWidth: 3, background: "var(--accent)", opacity: STEPS[Math.min(i, STEPS.length - 1)] }} />)}
+                <p className="mb-4 max-w-3xl text-sm text-muted">
+                  The closing status each extraction run gave itself, in its own words — a self-check by the AI, not a review.
+                  <span className="text-ink"> No unit has been reviewed by senior devotees yet.</span>
+                </p>
+                <div className="flex h-3 gap-[2px] overflow-hidden rounded-full" role="img" aria-label={shares.map((x) => `${x.label}: ${nf(x.n)}`).join(", ")}>
+                  {shares.map((x, i) => <span key={x.key} title={`${x.label}: ${nf(x.n)} (${pct(x.n, statusTotal)})`} style={x.code ? { flexGrow: x.n, flexBasis: 0, minWidth: 3, background: "var(--accent)", opacity: STEPS[Math.min(i, STEPS.length - 1)] } : { flexGrow: x.n, flexBasis: 0, minWidth: 3, background: "var(--faint)", opacity: 0.55 }} />)}
                 </div>
                 <ul className="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2">
-                  {status.map(([s, n], i) => (
-                    <li key={s} className="flex items-baseline justify-between gap-3 text-sm">
-                      <span className="flex min-w-0 items-center gap-2"><span className="size-2.5 shrink-0 rounded-sm" style={{ background: "var(--accent)", opacity: STEPS[Math.min(i, STEPS.length - 1)] }} /><span className="truncate text-ink">{human(s)}</span></span>
-                      <span className="shrink-0 tabular-nums text-muted"><span className="text-ink">{nf(n)}</span> · {pct(n, statusTotal)}</span>
+                  {shares.map((x, i) => (
+                    <li key={x.key} className="flex items-baseline justify-between gap-3 text-sm" title={x.code ?? undefined}>
+                      <span className="flex min-w-0 items-baseline gap-2"><span className="size-2.5 shrink-0 translate-y-px rounded-sm" style={x.code ? { background: "var(--accent)", opacity: STEPS[Math.min(i, STEPS.length - 1)] } : { background: "var(--faint)", opacity: 0.55 }} /><span className="min-w-0 break-words text-ink">{x.label}</span></span>
+                      <span className="shrink-0 tabular-nums text-muted"><span className="text-ink">{nf(x.n)}</span> · {pct(x.n, statusTotal)}</span>
                     </li>
                   ))}
                 </ul>
+                {status.length > STATUS_TOP && (
+                  <details className="mt-4 text-sm">
+                    <summary className="cursor-pointer text-accent hover:underline">All {nf(status.length)} wordings, as the extraction wrote them</summary>
+                    <div className="scrollbar-thin mt-3 max-h-[26rem] overflow-auto rounded-xl border border-line">
+                      <table className="w-full min-w-[30rem] text-sm">
+                        <thead className="sticky top-0 bg-raised text-left text-xs uppercase tracking-wider text-faint">
+                          <tr><th scope="col" className="px-3 py-2 font-semibold">Status</th><th scope="col" className="px-3 py-2 font-semibold">Code in the files</th><th scope="col" className="px-3 py-2 text-right font-semibold">Units</th><th scope="col" className="px-3 py-2 text-right font-semibold">Share</th></tr>
+                        </thead>
+                        <tbody>
+                          {status.map(([code, n]) => (
+                            <tr key={code} className="border-t border-line/60">
+                              <th scope="row" className="px-3 py-1.5 text-left font-normal text-ink">{codeWords(code)}</th>
+                              <td className="px-3 py-1.5"><code className="break-all text-xs text-muted">{code}</code></td>
+                              <td className="px-3 py-1.5 text-right tabular-nums text-ink">{nf(n)}</td>
+                              <td className="px-3 py-1.5 text-right tabular-nums text-muted">{pct(n, statusTotal)}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </details>
+                )}
               </div>
             </Section>
           )}
@@ -66,15 +123,28 @@ export default function ReviewPage() {
                 </Section>
                 <Section title="Flags by topic" hint="Siddhānta topics marked for senior review">
                   <div className="card p-4 sm:p-5">
-                    {r.flagsByTopic?.length ? <HBars unit="flags" rows={r.flagsByTopic.slice(0, 14).map(([t, n]) => ({ key: t, label: human(t), value: n }))} /> : <p className="py-8 text-center text-sm text-muted">No topic flags were raised.</p>}
+                    {r.flagsByTopic?.length ? (
+                      <>
+                        <HBars unit="flags" rows={r.flagsByTopic.slice(0, 14).map(([t, n]) => ({ key: t, label: labelOf(t), value: n, note: isCode(t) ? t : undefined }))} />
+                        <p className="mt-3 text-xs text-muted">Topics as the extraction worded them — they are not yet normalised, so one topic can appear under several spellings.</p>
+                        {r.flagsByTopic.length > 14 && (
+                          <details className="mt-2 text-sm">
+                            <summary className="cursor-pointer text-accent hover:underline">All {nf(r.flagsByTopic.length)} topics</summary>
+                            <ul className="scrollbar-thin mt-3 flex max-h-64 flex-wrap gap-1.5 overflow-y-auto">
+                              {r.flagsByTopic.map(([t, n]) => <li key={t} title={isCode(t) ? t : undefined} className="chip">{labelOf(t)} <span className="tabular-nums text-faint">{nf(n)}</span></li>)}
+                            </ul>
+                          </details>
+                        )}
+                      </>
+                    ) : <p className="py-8 text-center text-sm text-muted">No topic flags were raised.</p>}
                   </div>
                 </Section>
               </div>
 
               {collections.length > 0 && (
-                <Section title="By collection">
+                <Section title="By collection" hint={`${nf(collections.length)} collections`}>
                   <div className="card scrollbar-thin overflow-x-auto">
-                    <table className="w-full min-w-[540px] text-sm">
+                    <table className="w-full min-w-[620px] text-sm">
                       <thead>
                         <tr className="border-b border-line text-left text-xs uppercase tracking-wider text-faint">
                           <th scope="col" className="px-4 py-3 font-semibold">Collection</th>
@@ -88,7 +158,10 @@ export default function ReviewPage() {
                       <tbody>
                         {collections.map(([name, c]) => (
                           <tr key={name} className="border-b border-line/60 last:border-0">
-                            <th scope="row" className="px-4 py-3 text-left font-medium text-ink">{COLLECTION[name] ?? human(name)}</th>
+                            <th scope="row" className="px-4 py-2.5 text-left font-medium text-ink">
+                              {name}
+                              {collectionNote(name, prose) && <span className="block text-xs font-normal text-muted">{collectionNote(name, prose)}</span>}
+                            </th>
                             <td className="px-4 py-3 text-right tabular-nums text-ink">{nf(c.units)}</td>
                             <td className="px-4 py-3 text-right tabular-nums text-ink">{nf(c.claims)}</td>
                             <td className="px-4 py-3 text-right tabular-nums text-ink">{nf(c.flagged)}</td>
@@ -116,13 +189,14 @@ export default function ReviewPage() {
                 </Section>
               )}
 
-              {r.warnings?.length > 0 && (
-                <Section title="Common warnings" hint="Most frequent validation messages">
-                  <ol className="card divide-y divide-line/60">
-                    {r.warnings.slice(0, 20).map(([w, n]) => (
-                      <li key={w} className="flex items-baseline justify-between gap-4 px-4 py-2.5 text-sm"><span className="min-w-0 text-ink">{w}</span><span className="shrink-0 tabular-nums text-muted">{nf(n)}</span></li>
-                    ))}
-                  </ol>
+              {warn.model.length > 0 && (
+                <Section title="Common warnings" hint="Notes the extraction attached to its own output, most frequent first">
+                  <WarningList rows={warn.model} cap={20} />
+                </Section>
+              )}
+              {warn.build.length > 0 && (
+                <Section title="Noticed while building the digest" hint="Irregularities the digest builder met in the extraction files">
+                  <WarningList rows={warn.build} cap={20} />
                 </Section>
               )}
             </>
@@ -130,11 +204,36 @@ export default function ReviewPage() {
 
           <p className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
             {m && <span>Digest generated {fmtDate(m.generatedAt?.slice(0, 10))}{m.source?.commit ? <> from <code className="text-xs">{m.source.repo}@{m.source.commit.slice(0, 8)}</code></> : null}</span>}
-            <a href={kgUrl("review.json")} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-accent"><Braces className="size-4" />View source JSON</a>
+            <a href={kgUrl("review.json")} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-accent"><Braces className="size-4" />Knowledge digest file (JSON)</a>
+            <Link to={to.pipeline()} className="inline-flex items-center gap-1.5 hover:text-accent">Stage 3 → stage 4 coverage, file by file <ArrowRight className="size-4" /></Link>
           </p>
         </>
       )}
     </Page>
+  );
+}
+
+/** Warning codes in plain words, with the code as it stands in the files beside it. */
+function WarningList({ rows, cap }: { rows: [string, number][]; cap: number }) {
+  const [all, setAll] = useState(false);
+  const shown = all ? rows : rows.slice(0, cap);
+  const words = (w: string) => {
+    const code = w.replace(/^PIPELINE:/, "");
+    if (code === "OTHER") return "Other (uncategorised notes)";
+    return code.split(":").map((part, i) => { const t = codeWords(part); return i ? t[0].toLowerCase() + t.slice(1) : t; }).join(": ");
+  };
+  return (
+    <>
+      <ol className="card divide-y divide-line/60">
+        {shown.map(([w, n]) => (
+          <li key={w} className="flex items-baseline justify-between gap-4 px-4 py-2.5 text-sm">
+            <span className="min-w-0"><span className="text-ink">{words(w)}</span> <code className="break-all text-[11px] text-faint">{w}</code></span>
+            <span className="shrink-0 tabular-nums text-muted">{nf(n)}</span>
+          </li>
+        ))}
+      </ol>
+      {rows.length > cap && <button type="button" onClick={() => setAll((a) => !a)} className="mt-2 text-sm text-accent hover:underline">{all ? "Show fewer" : `Show all ${nf(rows.length)}`}</button>}
+    </>
   );
 }
 
@@ -143,7 +242,7 @@ function Histogram({ bins }: { bins: [string, number][] }) {
   const [ref, { w }] = useSize<HTMLDivElement>();
   const [hot, setHot] = useState<number | null>(null);
   if (!bins.length) return <p className="py-8 text-center text-sm text-muted">No confidence figures yet.</p>;
-  const H = 220, m = { l: 8, r: 8, t: 22, b: 38 }; const W = Math.max(w, 240); const iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const H = 300, m = { l: 8, r: 8, t: 22, b: 38 }; const W = Math.max(w, 240); const iw = W - m.l - m.r, ih = H - m.t - m.b;
   const max = Math.max(1, ...bins.map((b) => b[1])); const step = iw / bins.length; const bw = Math.max(4, Math.min(56, step - 2)); const peak = bins.findIndex((b) => b[1] === max);
   const total = bins.reduce((s, b) => s + b[1], 0);
   return (

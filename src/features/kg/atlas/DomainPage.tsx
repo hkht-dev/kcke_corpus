@@ -3,12 +3,19 @@ import { useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Braces } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { verseLabel } from "@/lib/refs";
+import { fold, verseLabel } from "@/lib/refs";
 import { Loading, Page, PageHeader, nf } from "@/components/ui";
 import { VerseRef } from "@/components/RichText";
 import { KgNotice } from "@/features/kg/KgNotice";
-import { kgTo, kgUrl, useDomain, useKgManifest, type KgKind } from "@/lib/kg";
-import { HBars, KIND, KIND_ORDER, KgPreparing, Section, YearChart, human, pill, useSrcInfo } from "./shared";
+import { kgTo, kgUrl, useCatalogIndex, useDomain, useKgManifest, type CatalogName, type KgKind } from "@/lib/kg";
+import { CATALOGS, CATALOG_ORDER } from "@/features/kg/catalogs/lib";
+import { HBars, KIND, KIND_ORDER, KgPreparing, Section, YearChart, human, labelOf, pill, useSrcInfo } from "./shared";
+
+/** How many items a catalogue holds for one domain (catalogue shards are keyed by domain slug). */
+function useCatalogCount(name: CatalogName, slug?: string) {
+  const ix = useCatalogIndex(name).data;
+  return ix?.shards.find((x) => x.key === slug)?.n ?? 0;
+}
 
 export default function DomainPage() {
   const { slug } = useParams();
@@ -20,19 +27,29 @@ export default function DomainPage() {
     const all = manifest.data?.domains ?? []; const i = all.findIndex((x) => x.slug === slug);
     return { rank: i, total: all.length, prev: i > 0 ? all[i - 1] : null, next: i >= 0 && i < all.length - 1 ? all[i + 1] : null };
   }, [manifest.data, slug]);
-  const crumbs = [{ label: "Knowledge", to: kgTo.hub() }, { label: "Domains", to: kgTo.hub() }, { label: d ? human(d.tag) : "Domain" }];
+  const crumbs = [{ label: "Knowledge", to: kgTo.hub() }, { label: "Domains", to: kgTo.hub() }, { label: d ? labelOf(d.tag) : "Domain" }];
+  const inCatalog: Record<CatalogName, number> = {
+    questions: useCatalogCount("questions", slug), analogies: useCatalogCount("analogies", slug), refuted: useCatalogCount("refuted", slug),
+    chains: useCatalogCount("chains", slug), instructions: useCatalogCount("instructions", slug), stories: useCatalogCount("stories", slug),
+  };
+  // one name is often recorded under several concept ids: list a name once, with its most-mentioned record
+  const leading = useMemo(() => {
+    const seen = new Set<string>();
+    return (d?.topConcepts ?? []).filter(([, label]) => { const k = fold(label); if (seen.has(k)) return false; seen.add(k); return true; });
+  }, [d]);
 
   if (q.isLoading) return <Page><Loading label="Surveying the domain…" /></Page>;
   if (q.isError || !d) return <Page><PageHeader crumbs={crumbs} title={slug ? human(slug) : "Domain"} /><KgNotice className="mb-6" /><KgPreparing what="This domain" /></Page>;
 
   const kinds = KIND_ORDER.map((k) => ({ k, n: d.byKind?.[k] ?? 0 }));
   const sum = kinds.reduce((s, x) => s + x.n, 0) || 1;
-  const topN = Math.max(1, ...d.topConcepts.map((c) => c[2]));
+  const topN = Math.max(1, ...leading.map((c) => c[2]));
+  const shelves = CATALOG_ORDER.filter((n) => inCatalog[n] > 0);
   const verses = d.topSources.filter((s) => s[0] === "v");
   const others = d.topSources.filter((s) => s[0] !== "v");
   return (
     <Page className="pb-14">
-      <PageHeader crumbs={crumbs} eyebrow="Domain of the teaching" title={human(d.tag)}
+      <PageHeader crumbs={crumbs} eyebrow="Domain of the teaching" title={labelOf(d.tag)}
         lede={<>Passages that the extraction tagged with this subject area{rank >= 0 ? <> — the {ordinal(rank + 1)} most discussed of {nf(total)} domains</> : null}.</>} />
       <KgNotice className="mb-6" />
 
@@ -57,16 +74,26 @@ export default function DomainPage() {
         </div>
         <div className="card p-4 sm:p-5">
           <h2 className="mb-2 text-sm font-semibold text-ink">When it is discussed <span className="font-normal text-muted">· dated talks and letters, per year</span></h2>
-          <YearChart data={d.byYear ?? {}} unit="tagged passages" label={`Passages tagged ${human(d.tag)} per year`} height={200} />
+          <YearChart data={d.byYear ?? {}} unit="tagged passages" label={`Passages tagged ${labelOf(d.tag)} per year`} height={200} />
         </div>
       </div>
 
-      {d.topConcepts.length > 0 && (
+      {leading.length > 0 && (
         <Section title="Leading concepts" hint="Most mentioned within this domain">
           <ul className="flex flex-wrap items-center gap-2">
-            {d.topConcepts.map(([id, label, n]) => (
+            {leading.map(([id, label, n]) => (
               <li key={id}><Link to={kgTo.concept(id)} className={pill} style={{ fontSize: `${(0.8 + 0.35 * Math.sqrt(n / topN)).toFixed(3)}rem` }}>{label} <span className="text-xs tabular-nums text-faint">{nf(n)}</span></Link></li>
             ))}
+          </ul>
+        </Section>
+      )}
+
+      {shelves.length > 0 && (
+        <Section title="In the catalogues" hint="What the catalogues hold for this domain">
+          <ul className="flex flex-wrap gap-2">
+            {shelves.map((n) => { const C = CATALOGS[n]; return (
+              <li key={n}><Link to={kgTo.catalog(n, d.slug)} className={pill}><C.icon aria-hidden className="size-4 text-faint" />{C.short} <span className="text-xs tabular-nums text-faint">{nf(inCatalog[n])}</span></Link></li>
+            ); })}
           </ul>
         </Section>
       )}
@@ -100,9 +127,9 @@ export default function DomainPage() {
       )}
 
       <nav className="mt-10 flex flex-wrap items-center justify-between gap-3 text-sm" aria-label="Neighbouring domains">
-        {prev ? <Link to={kgTo.domain(prev.slug)} className={pill}><ArrowLeft className="size-3.5" />{human(prev.tag)}</Link> : <span />}
-        <a href={kgUrl(`domains/${d.slug}.json`)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-muted hover:text-accent"><Braces className="size-4" />View source JSON</a>
-        {next ? <Link to={kgTo.domain(next.slug)} className={pill}>{human(next.tag)}<ArrowRight className="size-3.5" /></Link> : <span />}
+        {prev ? <Link to={kgTo.domain(prev.slug)} className={pill}><ArrowLeft className="size-3.5" />{labelOf(prev.tag)}</Link> : <span />}
+        <a href={kgUrl(`domains/${d.slug}.json`)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-muted hover:text-accent"><Braces className="size-4" />Knowledge digest file (JSON)</a>
+        {next ? <Link to={kgTo.domain(next.slug)} className={pill}>{labelOf(next.tag)}<ArrowRight className="size-3.5" /></Link> : <span />}
       </nav>
     </Page>
   );

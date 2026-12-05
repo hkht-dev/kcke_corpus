@@ -1,8 +1,8 @@
 /* =====================================================================================
    THE KNOWLEDGE-LAYER CONTRACT  (stage 4 digest)
-   scripts/build_kg.py condenses the ~5.7 GB of stage-4 knowledge-graph extractions in the POC repo
-   (data/stage4/kg_extracted_*) into the compact files below under public/kg/. The raw stage-4 files are not part
-   of this digest (too large): they are reached through the stage 3 ↔ stage 4 link layer (src/lib/stage4.ts, page
+   scripts/build_kg.py condenses the ~5.7 GB of stage-4 knowledge-graph extractions (data/stage4/kg_extracted_*,
+   mirrored unaltered from the POC repository) into the compact files below under public/kg/. The raw stage-4 files
+   are not part of this digest (too large): they are reached through the stage 3 ↔ stage 4 link layer (src/lib/stage4.ts, page
    /stage4/:kind/:id, link with to.stage4). Everything here is derived. All of it is MACHINE-EXTRACTED AND PENDING HUMAN REVIEW —
    every screen that shows it must say so (use <KgNotice/> from features/kg/KgNotice).
    Unit ids are the same ids used everywhere else: canonical verse id = verse file stem (BG_2_13, SB_1_02_006), lecture id, letter id, prose

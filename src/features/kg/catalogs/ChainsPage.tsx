@@ -28,7 +28,7 @@ export function Stepper({ steps }: { steps: string[] }) {
                 {i < n - 1 && <ChevronRight className="absolute -right-2 top-1/2 z-10 size-4 -translate-y-1/2 text-lectures/80" aria-hidden />}
                 <Node n={i + 1} />
               </div>
-              <p className="mt-2.5 text-balance font-serif text-[0.97rem] leading-snug text-ink">{s}</p>
+              <p className="mt-2.5 text-balance font-serif text-[0.97rem] leading-snug text-ink [overflow-wrap:anywhere]">{s}</p>
             </li>
           ))}
         </ol>
@@ -40,7 +40,7 @@ export function Stepper({ steps }: { steps: string[] }) {
             <li key={i} className="relative flex gap-3.5 pb-4 last:pb-0">
               {i < n - 1 && <span className="absolute bottom-0 left-4 top-8 w-px -translate-x-1/2 bg-gradient-to-b from-lectures/60 to-lectures/15" aria-hidden />}
               <Node n={i + 1} />
-              <p className="min-w-0 pt-1 font-serif text-[1.02rem] leading-snug text-ink">
+              <p className="min-w-0 pt-1 font-serif text-[1.02rem] leading-snug text-ink [overflow-wrap:anywhere]">
                 {label && <span className="font-sans text-[0.93rem] font-semibold">{label}<span className="text-faint"> — </span></span>}
                 <span className={label ? "text-muted" : undefined}>{rest}</span>
               </p>
@@ -63,7 +63,7 @@ export function ChainCard({ row }: { row: Row }) {
         <Eyebrow><Workflow className="size-3.5 text-lectures" />{steps.length ? `${steps.length} step${steps.length === 1 ? "" : "s"}` : "Process"}<span className="font-normal normal-case tracking-normal text-faint">· {domain(row.shard)}</span></Eyebrow>
         {type && <span className="chip !border-lectures/40 !py-0 !text-[11px] !text-lectures">{type}</span>}
       </div>
-      <h3 className="mt-2 text-balance font-display text-xl font-semibold leading-snug text-ink sm:text-[1.4rem]">{it.title}</h3>
+      <h3 className="mt-2 text-balance font-display text-xl font-semibold leading-snug text-ink [overflow-wrap:anywhere] sm:text-[1.4rem]">{it.title}</h3>
       {!type && it.text && <p className="mt-2 font-serif text-[1.02rem] leading-relaxed text-muted"><Inline text={it.text} /></p>}
       {steps.length > 0 ? <Stepper steps={steps} /> : <p className="mt-3 text-sm text-faint">The individual steps were not extracted for this one — follow it in the source.</p>}
       <CardFoot row={row} cta="Follow the steps in the source" />

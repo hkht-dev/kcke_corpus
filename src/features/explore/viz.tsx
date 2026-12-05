@@ -214,7 +214,7 @@ export function yearRows(stats: Stats | undefined, from: number, until: number):
   }
   return out;
 }
-/** Deep link to a year in one of the list pages (query string is best-effort: pages may ignore it). */
+/** Deep link to a year in one of the list pages: /lectures, /letters and /timeline all read ?year=YYYY (and /lectures also ?cat=). */
 export const yearHref = (y: number | string, kind: "lectures" | "letters" | "timeline" = "timeline", cat?: string) =>
   `${kind === "lectures" ? to.lectures() : kind === "letters" ? to.letters() : to.timeline()}?year=${y}${cat ? `&cat=${encodeURIComponent(cat)}` : ""}`;
 

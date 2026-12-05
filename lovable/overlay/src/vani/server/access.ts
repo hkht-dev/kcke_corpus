@@ -13,7 +13,9 @@
  *            401 { ok: false, reason: "signed_out" }      missing / invalid / expired token
  *            403 { ok: false, reason: "pending" | "blocked" }
  *            503 { ok: false, reason: "unavailable" }     database unreachable, or the guard is not configured
- *   GET    /api/access/session    → { ok: true, enforced, valid, exp? }   (for diagnostics; says nothing about why)
+ *   GET    /api/access/session    → { ok: true, enforced, ready, valid, exp? }   diagnostics: `enforced` = data needs a
+ *            pass on this host, `ready` = the lock has everything it needs to check people, `valid` = this request
+ *            carries a good pass (says nothing about why not)
  *   DELETE /api/access/session    → clears the cookie
  *
  * Every data request (/index, /corpus, /kg, /pagefind — data-proxy.ts) must carry a valid pass: in the cookie, or
@@ -29,7 +31,9 @@
  *
  * Runtime configuration — read INSIDE the request handler, never at module scope (secrets are injected per request):
  *   VANI_REQUIRE_ACCESS         "1" forces the guard on, "0" switches it off. Not set: ON whenever a pass can be
- *                               signed and checked (always the case on Lovable Cloud), OFF otherwise (local harness).
+ *                               signed and checked (always the case on Lovable Cloud), and ALSO whenever the data
+ *                               comes from a private repository (GITHUB_DATA_TOKEN is set) — private data is never
+ *                               served by a host that cannot check who is asking. OFF otherwise (local harness).
  *   VANI_ACCESS_SECRET          optional dedicated signing secret, at least 32 characters. Not set: the key is
  *                               derived from SUPABASE_SERVICE_ROLE_KEY, a server-only secret every Lovable Cloud
  *                               project has — so nothing needs to be configured.
@@ -52,6 +56,8 @@ type RuntimeRequest = Request & { runtime?: { cloudflare?: { env?: Bag } } };
 interface AccessConfig {
   /** Data requests need a pass. */
   enforced: boolean;
+  /** Everything the lock needs is present: a signing secret and the database address + key. */
+  ready: boolean;
   /** Signing secret (prefixed with its origin so the two kinds can never collide), if one is available. */
   secret: string | undefined;
   supabaseUrl: string | undefined;
@@ -71,11 +77,13 @@ function config(request: Request): AccessConfig {
   const serviceKey = pick(hasProcess ? process.env["SUPABASE_SERVICE_ROLE_KEY"] : undefined, "SUPABASE_SERVICE_ROLE_KEY");
   const supabaseUrl = pick(hasProcess ? process.env["SUPABASE_URL"] : undefined, "SUPABASE_URL")?.replace(/\/+$/, "");
   const supabaseKey = pick(hasProcess ? process.env["SUPABASE_PUBLISHABLE_KEY"] : undefined, "SUPABASE_PUBLISHABLE_KEY");
+  // a read token for the data repository means that repository is private: its files must not leave unguarded
+  const privateData = !!pick(hasProcess ? process.env["GITHUB_DATA_TOKEN"] : undefined, "GITHUB_DATA_TOKEN");
   const secret = dedicated && dedicated.length >= 32 ? `dedicated:${dedicated}` : serviceKey ? `derived:${serviceKey}` : undefined;
   const able = !!secret && !!supabaseUrl && !!supabaseKey;
   const off = flag === "0" || flag === "false" || flag === "off" || flag === "no";
   const on = flag === "1" || flag === "true" || flag === "on" || flag === "yes";
-  return { enforced: off ? false : on ? true : able, secret, supabaseUrl, supabaseKey };
+  return { enforced: off ? false : on ? true : able || privateData, ready: able, secret, supabaseUrl, supabaseKey };
 }
 
 /* ---------- the pass ---------- */
@@ -169,7 +177,7 @@ export async function dataAccess(request: Request, prefix: string, segs: readonl
   // the Pagefind library itself (loaded with import(), which cannot carry a header) is not corpus content
   if (prefix === "pagefind" && segs.length === 1 && /\.(?:js|mjs|css)$/i.test(segs[0] ?? "")) return { guarded: false, denied: null };
   if (!cfg.secret) {
-    console.error("[access] VANI_REQUIRE_ACCESS is on but no signing secret is available (SUPABASE_SERVICE_ROLE_KEY or VANI_ACCESS_SECRET)");
+    console.error("[access] the lock is on but no signing secret is available (SUPABASE_SERVICE_ROLE_KEY or VANI_ACCESS_SECRET)");
     return { guarded: true, denied: json(503, { error: "access_unavailable" }) };
   }
   const held = request.headers.get(PASS_HEADER) ?? readCookie(request, COOKIE);
@@ -243,7 +251,7 @@ async function describeSession(request: Request): Promise<Response> {
   const cfg = config(request);
   const held = request.headers.get(PASS_HEADER) ?? readCookie(request, COOKIE);
   const valid = cfg.secret ? await verifyPass(cfg.secret, held) : null;
-  return json(200, { ok: true, enforced: cfg.enforced, valid: !!valid, ...(valid ? { exp: valid.exp } : {}) });
+  return json(200, { ok: true, enforced: cfg.enforced, ready: cfg.ready, valid: !!valid, ...(valid ? { exp: valid.exp } : {}) });
 }
 
 /** `server.handlers` for src/routes/api/access/session.ts */

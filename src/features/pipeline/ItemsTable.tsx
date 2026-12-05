@@ -163,7 +163,7 @@ export function ItemsTable({ coll, by, group, onClearGroup }: { coll: S4Collecti
                   <div style={{ height: virt.getTotalSize(), position: "relative" }}>
                     {virt.getVirtualItems().map((v) => {
                       const i = idx[v.index], c = rows.cols, id = c.id[i];
-                      const status = s4StatusOf(rows.collection, c.found[i], c.exp[i]);
+                      const status = s4StatusOf(rows.collection, c.found[i], c.exp[i], !!rows.folder);
                       const label = rows.kind === "v" ? verseLabel(id) : rows.label?.[i] || "";
                       const route3 = stage3Route(rows.kind, id, rows.books && rows.bo ? rows.books[rows.bo[i]] : null);
                       const flags = (Object.keys(S4_FLAG) as S4FlagName[]).filter((f) => (c.fl[i] & S4_FLAG[f]) !== 0 && f !== "explicit");

@@ -39,9 +39,9 @@ export default function JourneyPage() {
   if (!j) {
     return (
       <Page>
-        <PageHeader crumbs={[{ label: "Journeys", to: "/journeys" }, { label: "Not found" }]} title="Journey not found" lede="No journey with this address can be built from the current indexes." />
+        <PageHeader crumbs={[{ label: "Journeys", to: to.journeys() }, { label: "Not found" }]} title="Journey not found" lede="No journey with this address can be built from the current indexes." />
         {error ? <ErrorState error={error} /> : null}
-        <Link to="/journeys" className="mt-4 inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-ink"><ArrowLeft className="size-4" />All journeys</Link>
+        <Link to={to.journeys()} className="mt-4 inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-ink"><ArrowLeft className="size-4" />All journeys</Link>
       </Page>
     );
   }
@@ -147,7 +147,7 @@ function JourneyView({ j, list }: { j: Journey; list: Journey[] }) {
   return (
     <Page>
       <div ref={aboveRef}>
-      <PageHeader crumbs={[{ label: "Journeys", to: "/journeys" }, ...(group ? [{ label: group.label, to: "/journeys" }] : []), { label: j.title }]}
+      <PageHeader crumbs={[{ label: "Journeys", to: to.journeys() }, ...(group ? [{ label: group.label, to: to.journeys() }] : []), { label: j.title }]}
         eyebrow={j.family} title={j.title} lede={j.blurb} />
 
       <div className="grid gap-4 lg:grid-cols-12">
@@ -260,7 +260,7 @@ function JourneyView({ j, list }: { j: Journey; list: Journey[] }) {
             <div className="font-display text-xl font-semibold text-ink">You have walked this whole path</div>
             <p className="text-sm text-muted">{pl(total, "stop")}{j.words > 0 ? ` · ${fmtDuration(j.words)} of reading` : ""}{j.first && j.last ? ` · ${fmtRange(j.first, j.last)}` : ""}</p>
           </div>
-          <Link to="/journeys" className="inline-flex h-10 items-center gap-2 rounded-full bg-accent px-4 text-sm font-semibold text-accent-ink">Choose another journey<ArrowRight aria-hidden className="size-4" /></Link>
+          <Link to={to.journeys()} className="inline-flex h-10 items-center gap-2 rounded-full bg-accent px-4 text-sm font-semibold text-accent-ink">Choose another journey<ArrowRight aria-hidden className="size-4" /></Link>
         </motion.section>
       )}
 
@@ -286,7 +286,7 @@ function Fact({ label, value, sub, wide }: { label: string; value: ReactNode; su
 
 function Neighbour({ j, dir }: { j: Journey; dir: "prev" | "next" }) {
   return (
-    <Link to={`/journeys/${j.slug}`} className={cn("card group flex items-center gap-3 p-4 outline-none transition-colors hover:border-accent/60 focus-visible:border-accent", dir === "next" && "sm:flex-row-reverse sm:text-right")}>
+    <Link to={to.journey(j.slug)} className={cn("card group flex items-center gap-3 p-4 outline-none transition-colors hover:border-accent/60 focus-visible:border-accent", dir === "next" && "sm:flex-row-reverse sm:text-right")}>
       {dir === "prev" ? <ArrowLeft aria-hidden className="size-4 shrink-0 text-faint group-hover:text-accent" /> : <ArrowRight aria-hidden className="size-4 shrink-0 text-faint group-hover:text-accent" />}
       <span className="min-w-0">
         <span className="block text-[11px] font-semibold uppercase tracking-wider text-faint">{dir === "prev" ? "Previous" : "Next"} · {j.family}</span>

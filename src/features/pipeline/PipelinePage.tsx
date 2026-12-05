@@ -21,7 +21,10 @@ import { ItemsTable } from "./ItemsTable";
 
 const SHORT = COLL_SHORT;
 const sum = (o: Record<string, number>) => Object.values(o).reduce((a, b) => a + b, 0);
-const listCounts = (o: Record<string, number>) => Object.entries(o).map(([k, n]) => `${k} (${nf(n)})`).join(", ") || "–";
+const listCounts = (o: Record<string, number>): ReactNode => {
+  const e = Object.entries(o).sort((a, b) => b[1] - a[1]);
+  return e.length ? e.map(([k, n]) => <span key={k} className="block">{k} <span className="whitespace-nowrap">({nf(n)})</span></span>) : "–";
+};
 
 /* ───────────────────────────── headline numbers ───────────────────────────── */
 
@@ -159,12 +162,13 @@ function Versions({ s, scope }: { s: S4Summary; scope: S4Collection | null }) {
     <section aria-labelledby="versions" className="card min-w-0 p-4 sm:p-5 xl:col-span-2">
       <h3 id="versions" className="font-display text-lg font-semibold text-ink">Extractor versions and models</h3>
       <p className="mt-0.5 max-w-3xl text-sm text-muted">As recorded inside the stage 4 files (number of files in brackets). The model is the pipeline&apos;s own <span className="font-mono text-[0.8125rem]">created_by</span> stamp{self > 0 && <>; in {nf(self)} files the model had named itself differently and the pipeline corrected it</>}.</p>
-      <DataTable className="mt-4" caption="Extractor versions, prompts, models and reasoning effort per collection"
-        head={["Collection", "Stage 4 folder", "File name", "Extractor version", "Prompt", "Model", "Reasoning effort"]}
+      <DataTable className="mt-4" wrap caption="Extractor versions, prompts, models and reasoning effort per collection"
+        head={["Collection", "Stage 4 folder / file name", "Extractor version", "Prompt", "Model", "Reasoning effort"]}
         rows={colls.map((c) => [
           c.label,
-          c.folder ? <span className="font-mono text-[0.8125rem]">{c.folder}</span> : "none yet",
-          c.suffix ? <span className="font-mono text-[0.8125rem]">{`{${c.part} id}${c.suffix}`}</span> : "–",
+          c.folder && c.suffix
+            ? <span className="whitespace-nowrap font-mono text-[0.8125rem]"><span className="block">{c.folder}/</span><span className="block">{`{${c.part} id}${c.suffix}`}</span></span>
+            : "none yet",
           listCounts(c.versions), listCounts(c.prompts), listCounts(c.models), listCounts(c.efforts),
         ])} />
     </section>

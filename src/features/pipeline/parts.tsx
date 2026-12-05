@@ -176,11 +176,12 @@ export function Legend({ items, className }: { items: { label: string; color?: s
 }
 
 /** Plain data table used as the accessible twin of the figures (scrolls sideways inside its card on phones). */
-export function DataTable({ head, rows, caption, numeric, className }: { head: ReactNode[]; rows: ReactNode[][]; caption: string; numeric?: number[]; className?: string }) {
+export function DataTable({ head, rows, caption, numeric, className, wrap }: { head: ReactNode[]; rows: ReactNode[][]; caption: string; numeric?: number[]; className?: string; wrap?: boolean }) {
   const num = new Set(numeric ?? []);
+  // wrap: long identifiers break inside their cells so that the table fits a wide card (it still scrolls sideways on a phone)
   return (
-    <div className={cn("scrollbar-thin max-h-[26rem] overflow-auto rounded-lg border border-line", className)}>
-      <table className="w-full min-w-max border-collapse text-sm">
+    <div className={cn("scrollbar-thin overflow-auto rounded-lg border border-line", !wrap && "max-h-[26rem]", className)}>
+      <table className={cn("w-full border-collapse text-sm", wrap ? "min-w-[56rem] [&_td]:align-top [&_td]:[overflow-wrap:anywhere] [&_tbody_th]:align-top" : "min-w-max")}>
         <caption className="sr-only">{caption}</caption>
         <thead className="sticky top-0 z-[1] bg-raised text-left text-xs uppercase tracking-wide text-faint">
           <tr>{head.map((h, i) => <th key={i} scope="col" className={cn("px-3 py-2 font-medium", num.has(i) && "text-right")}>{h}</th>)}</tr>

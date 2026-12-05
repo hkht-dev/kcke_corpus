@@ -79,7 +79,7 @@ async function renew(): Promise<void> {
   }
 }
 
-interface SessionAnswer { ok?: unknown; enforced?: unknown; pass?: unknown; exp?: unknown; reason?: unknown }
+interface SessionAnswer { ok?: unknown; enforced?: unknown; ready?: unknown; pass?: unknown; exp?: unknown; reason?: unknown; valid?: unknown }
 async function readJson(res: Response): Promise<SessionAnswer | null> {
   if (!/json/i.test(res.headers.get("content-type") ?? "")) return null;
   try { const v: unknown = await res.json(); return v && typeof v === "object" ? (v as SessionAnswer) : null; } catch { return null; }
@@ -134,6 +134,48 @@ export async function closePass(): Promise<void> {
   lastFailure = null;
   if (!nativeFetch || server === "absent" || (!had && server === "unknown")) return;
   try { await nativeFetch(ENDPOINT, { method: "DELETE", credentials: "same-origin", keepalive: true, cache: "no-store" }); } catch { /* ignore */ }
+}
+
+export type ServerLock = "on" | "unready" | "off" | "none" | "unknown";
+/**
+ * Whether the SERVER enforces the lock on this host — the administrators' status line on /admin/access.
+ *   GET /api/access/session → 200 { ok: true, enforced, ready, valid, exp? }
+ *     enforced and ready → "on" · enforced but not ready (no signing secret or database address: it cannot check
+ *     anyone) → "unready" · not enforced → "off". Older deployments send no `ready`: that counts as ready.
+ *   404 / not JSON → "none" (no access server: local or static copy) · network error, 503 or any other 5xx → "unknown"
+ */
+export async function serverLock(): Promise<ServerLock> {
+  const send = nativeFetch;
+  if (!send) return "unknown";
+  let res: Response;
+  try { res = await send(ENDPOINT, { method: "GET", headers: { Accept: "application/json" }, credentials: "same-origin", cache: "no-store" }); } catch { return "unknown"; }
+  const body = await readJson(res);
+  if (res.status >= 500) return "unknown";
+  if (res.status === 404 || res.status === 405 || !body || typeof body.ok !== "boolean") return "none";
+  if (!res.ok || !body.ok || typeof body.enforced !== "boolean") return "unknown";
+  if (!body.enforced) return "off";
+  return body.ready === false ? "unready" : "on";
+}
+
+let cookieProbe: Promise<boolean> | null = null;
+/**
+ * True when the lock is on here and the pass COOKIE does not reach the server from this page — an embedded preview
+ * in a browser that drops third-party cookies. Code that fetches outside window.fetch (a web worker) cannot be
+ * given the X-Vani-Pass header, so it then has to run on the page instead (see features/search/pagefind.ts).
+ * Asked once per page load; "no pass held" and "no access server" both answer false.
+ */
+export function passNeedsHeader(): Promise<boolean> {
+  const send = nativeFetch;
+  if (!send || !hasPass()) return Promise.resolve(false);
+  cookieProbe ??= (async () => {
+    try {
+      // deliberately WITHOUT the header: the server then judges by the cookie alone
+      const res = await send(ENDPOINT, { method: "GET", headers: { Accept: "application/json" }, credentials: "same-origin", cache: "no-store" });
+      const body = await readJson(res);
+      return res.ok && !!body && body.enforced === true && body.valid !== true;
+    } catch { return false; }
+  })();
+  return cookieProbe;
 }
 
 /** The same-origin data request this is, or null for everything else. */

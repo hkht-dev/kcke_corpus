@@ -192,7 +192,8 @@ export function YearChart({ data, unit = "mentions", color = "var(--accent)", he
   }, [data]);
   if (!years.length) return <p className="py-8 text-center text-sm text-muted">No dated {unit} yet{undated ? ` (${nf(undated)} undated)` : ""}.</p>;
   const m = { l: 38, r: 6, t: 12, b: 24 };
-  const W = Math.max(w, 240); const iw = W - m.l - m.r; const ih = height - m.t - m.b;
+  const W = Math.max(w, 240); if (W < 420) height = Math.min(height, 220); // a phone keeps the chart compact
+  const iw = W - m.l - m.r; const ih = height - m.t - m.b;
   const top = niceMax(max); const step = iw / years.length; const bw = Math.max(1.5, Math.min(26, step - 2));
   const y = (n: number) => m.t + ih - (n / top) * ih;
   const every = years.length > 24 ? 5 : years.length > 12 ? 2 : 1;
@@ -249,7 +250,7 @@ export function HBars({ rows, unit, max, format = nf }: { rows: BarRow[]; unit?:
       {rows.map((r, i) => {
         const body = (
           <>
-            <span className="line-clamp-2 min-w-0 break-words text-sm leading-snug text-ink group-hover:text-accent sm:line-clamp-1">{r.label}</span>
+            <span className="line-clamp-2 min-w-0 break-words text-sm leading-snug text-ink group-hover:text-accent">{r.label}</span>
             <span className="relative h-2 overflow-hidden rounded-r-[4px] bg-raised">
               <span className="absolute inset-y-0 left-0 rounded-r-[4px]" style={{ width: `${Math.max(1.5, (r.value / top) * 100)}%`, background: r.color ?? "var(--accent)" }} />
             </span>

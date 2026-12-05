@@ -435,7 +435,7 @@ function Popover({ p, tick, focusNote, onClose, onShare, say }: { p: Painted; ti
           className="mt-1.5 block w-full resize-none rounded-xl border border-line bg-bg px-3 py-2 font-serif text-[15px] leading-relaxed text-ink outline-none placeholder:text-faint focus:border-accent" />
         <div className="mt-1.5 flex items-center justify-between gap-2 px-1 text-[11px] text-faint">
           <span>{note !== h.note ? "Saving…" : note ? "Saved · private to you" : "Private to you"}</span>
-          <Link to="/me/highlights" onClick={() => { flush(); onClose(); }} className="inline-flex items-center gap-1 text-muted hover:text-accent"><LibraryBig className="size-3.5" />All highlights</Link>
+          <Link to={to.highlights()} onClick={() => { flush(); onClose(); }} className="inline-flex items-center gap-1 text-muted hover:text-accent"><LibraryBig className="size-3.5" />All highlights</Link>
         </div>
       </motion.div>
     </div>

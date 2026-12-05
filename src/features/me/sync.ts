@@ -197,8 +197,17 @@ export async function deleteAllData(): Promise<{ remote: "deleted" | "skipped" |
       const failed = res.find((r) => r.error);
       remote = failed ? "failed" : "deleted"; error = failed?.error ? msg(failed.error) : undefined;
     } else remote = "deleted";
+    // Highlights and their notes are personal data too. Deleted here as well as in delete_my_data()
+    // (migration 0004), so the promise holds whichever version of the function the database runs.
+    const hl = await supabase.from("highlights").delete().eq("user_id", uid);
+    if (hl.error && remote !== "failed") { remote = "failed"; error = msg(hl.error); }
   }
   useTime.getState().reset(); useSaved.getState().reset(); useProgress.getState().reset();
   try { localStorage.removeItem("vani-last"); } catch { /* ignore */ }
+  try {
+    // another feature's store: emptied directly — its clear() would queue account deletions that were just done above
+    const { useHighlights } = await import("@/features/highlights/store");
+    if (remote !== "failed") useHighlights.setState({ items: [], dirty: {}, removed: {}, synced: {}, syncedUser: null });
+  } catch { /* the feature is not part of this build */ }
   return { remote, error };
 }

@@ -287,11 +287,15 @@ export function s4Groups(set: S4GroupSet | undefined): S4Group[] {
 }
 
 /** Status of a row from its numbers (shared by rows and detail). */
-export function s4StatusOf(collection: S4CollectionKey, found: number, expected: number): S4Status {
+/**
+ * Status of one stage 3 file. `hasFolder` = the collection has a stage 4 folder at all (pass `!!rows.folder` / `!!shard.folder`,
+ * so that the day upstream adds a folder for songs "not extracted yet" turns into "missing" by itself); default: the table above.
+ */
+export function s4StatusOf(collection: S4CollectionKey, found: number, expected: number, hasFolder: boolean = !!FOLDER[collection]): S4Status {
   if (expected === 0) return "excluded";
   if (found >= expected) return "complete";
   if (found > 0) return "partial";
-  return FOLDER[collection] ? "missing" : "pending";
+  return hasFolder ? "missing" : "pending";
 }
 export const s4HasFlag = (fl: number, f: S4FlagName) => (fl & S4_FLAG[f]) !== 0;
 export const s4FlagNames = (fl: number): S4FlagName[] => (Object.keys(S4_FLAG) as S4FlagName[]).filter((f) => (fl & S4_FLAG[f]) !== 0);
@@ -315,7 +319,7 @@ export function s4RowStatus(rows: S4Rows, id: string): S4RowStatus | null {
   if (i == null) return null;
   const c = rows.cols;
   return {
-    kind: rows.kind, id, row: i, status: s4StatusOf(rows.collection, c.found[i], c.exp[i]), exists: c.found[i] > 0, found: c.found[i], expected: c.exp[i], bytes: c.bytes[i],
+    kind: rows.kind, id, row: i, status: s4StatusOf(rows.collection, c.found[i], c.exp[i], !!rows.folder), exists: c.found[i] > 0, found: c.found[i], expected: c.exp[i], bytes: c.bytes[i],
     flags: c.fl[i], verdict: c.v[i] >= 0 ? rows.verdicts[c.v[i]] ?? null : null, sameAs: rows.sameAs?.[id] ?? null,
     concepts: rows.counts.concepts[i], claims: rows.counts.claims[i],
   };
@@ -413,7 +417,7 @@ export function s4DecodeItem(shard: S4DetailShard, id: string): S4Item | null {
     if (!folder) continue;
     files.push({ part: x.part, n: parts.findIndex((p) => p.id === x.part) + 1, name: x.file, folder, repoPath: s4RepoPath(folder, x.file), url: s4RawUrl(folder, x.file), bytes: x.bytes, counted: false, note: x.note });
   }
-  const expected = parts.length, status = s4StatusOf(collection, present, expected);
+  const expected = parts.length, status = s4StatusOf(collection, present, expected, !!folder);
   return {
     kind, id, collection, status, exists: present > 0, expected, present, parts, files,
     missingParts: parts.filter((p) => !p.exists).map((p) => p.id),
@@ -516,12 +520,13 @@ export function useStage4Status(kind?: S4Kind | null, id?: string | null, enable
 
 /* ───────────────────────────── formatting ───────────────────────────── */
 
+/** File size in the 1024-based units the rest of the site uses (source browser): 5,958,145,407 bytes reads "5.55 GB". */
 export function s4Bytes(n: number | null | undefined): string {
-  const v = n ?? 0;
-  if (v < 1024) return `${v} B`;
-  if (v < 1024 * 1024) return `${(v / 1024).toFixed(v < 10 * 1024 ? 1 : 0)} KB`;
-  if (v < 1024 ** 3) return `${(v / 1024 / 1024).toFixed(v < 10 * 1024 * 1024 ? 2 : 1)} MB`;
-  return `${(v / 1024 ** 3).toFixed(2)} GB`;
+  const v = n ?? 0, sp = "\u00a0";   // number and unit never part at a line break
+  if (v < 1024) return `${v}${sp}B`;
+  if (v < 1024 * 1024) return `${(v / 1024).toFixed(v < 10 * 1024 ? 1 : 0)}${sp}KB`;
+  if (v < 1024 ** 3) return `${(v / 1024 / 1024).toFixed(v < 10 * 1024 * 1024 ? 2 : 1)}${sp}MB`;
+  return `${(v / 1024 ** 3).toFixed(2)}${sp}GB`;
 }
 /** Share as a percentage, rounded to one decimal, that never rounds a gap away: 99.96 % reads "99.9%", only a true 100 % reads "100%". */
 export function s4Pct(part: number, whole: number): string {

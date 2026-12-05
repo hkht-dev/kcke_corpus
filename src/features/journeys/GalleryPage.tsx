@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, CalendarDays, Clock, Footprints, Play, Search, X } from "lucide-react";
 import { Empty, ErrorState, Loading, Page, PageHeader, Stat } from "@/components/ui";
-import { fold } from "@/lib/refs";
+import { fold, to } from "@/lib/refs";
 import { cn } from "@/lib/cn";
 import { fmtDuration, fmtSpan, nf, pl, sparkOf, withJourney, type Journey } from "./definitions";
 import { progressOf, useProgress } from "./progress";
@@ -84,7 +84,7 @@ export default function GalleryPage() {
                     <div key={j.slug} className="card flex items-center gap-4 p-4">
                       <ProgressRing value={p.ratio} size={52} label={`${p.done} of ${p.total} stops visited`} />
                       <div className="min-w-0 flex-1">
-                        <Link to={`/journeys/${j.slug}`} className="block truncate font-display text-lg font-semibold text-ink hover:text-accent">{j.title}</Link>
+                        <Link to={to.journey(j.slug)} className="block truncate font-display text-lg font-semibold text-ink hover:text-accent">{j.title}</Link>
                         <div className="truncate text-sm text-muted"><span className="tabular-nums">Stop {nf(p.next + 1)} of {nf(p.total)}</span> · {stop.title}</div>
                       </div>
                       <Link to={withJourney(stop.href, j.slug, p.next + 1)} aria-label={`Continue ${j.title} at stop ${p.next + 1}`} title="Continue"
@@ -139,7 +139,7 @@ function Card({ j, p, i }: { j: Journey; p?: Prog; i: number }) {
   return (
     <motion.div initial={reduce ? false : { opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "120px" }}
       transition={{ duration: 0.35, delay: Math.min(i, 7) * 0.03 }} whileHover={reduce ? undefined : { y: -3 }} className="h-full">
-      <Link to={`/journeys/${j.slug}`}
+      <Link to={to.journey(j.slug)}
         className={cn("card group flex h-full flex-col p-5 outline-none transition-[border-color,box-shadow] hover:border-accent/60 hover:shadow-lg focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/40", complete && "border-accent/50")}>
         <div className="flex items-start gap-3">
           <div className="min-w-0 flex-1">

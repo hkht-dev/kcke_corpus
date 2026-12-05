@@ -96,7 +96,7 @@ export const to = {
   constellation: (kind?: string, id?: string) => (kind && id ? `/constellation/${kind}/${encodeURIComponent(id)}` : "/constellation"),
   embed: () => "/embed",
   highlights: () => "/me/highlights",
-  admin: () => "/admin",
+  admin: () => "/admin/access",      // the one admin page so far: who may read the site (features/me)
 };
 
 /** Fold IAST diacritics: "kṛṣṇa" -> "krsna" */

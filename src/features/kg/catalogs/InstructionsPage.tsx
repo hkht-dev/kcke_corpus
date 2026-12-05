@@ -14,6 +14,12 @@ type Line =
   | { t: "item"; key: string; row: Row; last: boolean }
   | { t: "more"; key: string; app: string; label: string; n: number };
 
+/** `text` of an instruction is the situation it was given in (present for few of them, mostly personal directions in
+    letters): say so, so that a direction meant for one person in one circumstance is not read as a general rule. */
+function Situation({ text, title, className }: { text: string | undefined; title: string; className?: string }) {
+  if (!text || text === title) return null;
+  return <p className={cn("leading-relaxed text-muted [overflow-wrap:anywhere]", className)}><span className="mr-1.5 text-[11px] font-semibold uppercase tracking-wider text-faint">Situation</span><Inline text={text} /></p>;
+}
 /** One line of the checklist. The instruction is an AI summary of a direction given in the source — not its wording. */
 function Item({ row, last, app, onApp }: { row: Row; last: boolean; app: string; onApp: (k: string) => void }) {
   const { it } = row;
@@ -24,8 +30,8 @@ function Item({ row, last, app, onApp }: { row: Row; last: boolean; app: string;
       <div className="flex gap-3">
         <CircleCheck className="mt-0.5 size-5 shrink-0 text-books/70" aria-hidden />
         <div className="min-w-0 flex-1">
-          <h3 className="font-serif text-[1.08rem] leading-snug text-ink">{it.title}</h3>
-          {it.text && it.text !== it.title && <p className="mt-1 text-sm leading-relaxed text-muted"><Inline text={it.text} /></p>}
+          <h3 className="font-serif text-[1.08rem] leading-snug text-ink [overflow-wrap:anywhere]">{it.title}</h3>
+          <Situation text={it.text} title={it.title} className="mt-1 text-sm" />
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
             {apps.slice(0, 5).map((a, i) => (
               <button key={`${a}${i}`} type="button" onClick={() => onApp(keys[i])} aria-pressed={keys[i] === app} title={`Instructions for ${a}`}
@@ -52,8 +58,8 @@ export function InstructionCard({ row }: { row: Row }) {
       <div className="mt-2 flex gap-3">
         <CircleCheck className="mt-1 size-5 shrink-0 text-books/70" aria-hidden />
         <div className="min-w-0">
-          <h3 className="font-serif text-xl leading-snug text-ink">{it.title}</h3>
-          {it.text && it.text !== it.title && <p className="mt-1.5 leading-relaxed text-muted"><Inline text={it.text} /></p>}
+          <h3 className="font-serif text-xl leading-snug text-ink [overflow-wrap:anywhere]">{it.title}</h3>
+          <Situation text={it.text} title={it.title} className="mt-1.5" />
         </div>
       </div>
       <footer className="mt-4 space-y-3">
@@ -101,15 +107,20 @@ export default function InstructionsPage() {
       const g = groups.get(best); if (g) g.push(r); else groups.set(best, [r]);
     }
     const order = [...groups.entries()].sort((a, b) => (a[0] === "" ? 1 : b[0] === "" ? -1 : b[1].length - a[1].length));
+    // an instruction can apply to several areas; it is listed under its commonest one, but an area's figure counts every
+    // instruction in view that applies to it — exactly what "Show all" then lists
+    const inArea = new Map<string, number>();
+    if (!app) for (const r of list) for (const k of new Set(xkeys(r))) inArea.set(k, (inArea.get(k) ?? 0) + 1);
     const out: Line[] = [];
     for (const [k, rows] of order) {
       const name = k ? pretty(label.get(k) ?? k) : app ? "All areas" : groups.size > 1 ? "Other areas of application" : "All instructions";
-      out.push({ t: "head", key: `h:${k}`, label: name, n: rows.length });
+      const total = k && !app ? Math.max(rows.length, inArea.get(k) ?? 0) : rows.length;
+      out.push({ t: "head", key: `h:${k}`, label: name, n: total });
       const open = !!app || !k || groups.size === 1;
       const shown = open ? rows : rows.slice(0, PER_GROUP);
-      const cut = shown.length < rows.length;
+      const cut = shown.length < total;
       shown.forEach((row, i) => out.push({ t: "item", key: row.id, row, last: !cut && i === shown.length - 1 }));
-      if (cut) out.push({ t: "more", key: `m:${k}`, app: k, label: name, n: rows.length });
+      if (cut) out.push({ t: "more", key: `m:${k}`, app: k, label: name, n: total });
     }
     return out;
   }, [list, apps, app]);

@@ -10,10 +10,11 @@ import { useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-query";
 import { format, formatDistanceToNowStrict } from "date-fns";
-import { Ban, Check, Inbox, MailPlus, RefreshCw, Search, ShieldCheck, ShieldMinus, ShieldPlus, Trash2, Undo2, X } from "lucide-react";
+import { Ban, Check, Inbox, MailPlus, RefreshCw, Search, ShieldCheck, ShieldMinus, ShieldPlus, Trash2, TriangleAlert, Undo2, X } from "lucide-react";
 import { Badge, Button, Dialog, Empty, ErrorState, Loading, Page, PageHeader, Segmented, Stat, TabPanel, Tabs, nf, type TabItem } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { accessRequired, useAccess } from "./access";
+import { serverLock } from "./pass";
 import {
   ADMIN_KEYS, AUDIT_PAGE, allowEmails, listAllowed, listAudit, listMembers, parseEmails, removeEmail, setAccess, setAdmin,
   type AllowedEmail, type AuditEntry, type Member, type MemberStatus,
@@ -106,7 +107,9 @@ function AdminAccess({ crumbs }: { crumbs: { label: string; to?: string }[] }) {
         <Stat label="Administrators" value={nf(counts.admins)} tone="accent" sub="can decide" />
       </div>
 
-      <Tabs tabs={tabs} value={tab} onChange={setTab} idBase={IDS} variant="underline" aria-label="Access administration" className="mt-8" />
+      <ServerLockLine />
+
+      <Tabs tabs={tabs} value={tab} onChange={setTab} idBase={IDS} variant="underline" aria-label="Access administration" className="mt-6" />
 
       <div aria-live="polite" className="mt-4 min-h-6">
         {notice && (
@@ -144,6 +147,43 @@ function AdminAccess({ crumbs }: { crumbs: { label: string; to?: string }[] }) {
           setAsk(null);
         }} />
     </Page>
+  );
+}
+
+/* ------------------------------------------------------------------ server lock */
+
+/**
+ * One line that tells the administrators whether the SERVER enforces the lock on this host (the pages are
+ * hidden by the browser either way; only the server can refuse the data files themselves).
+ */
+function ServerLockLine() {
+  const lock = useQuery({ queryKey: [IDS, "server-lock"], queryFn: serverLock, staleTime: 60_000, retry: false });
+  const state = lock.isLoading ? "checking" : lock.data ?? "unknown";
+  if (state === "off" || state === "unready") {
+    return (
+      <p role="status" className="mt-4 flex items-start gap-2.5 rounded-xl border border-warn/50 bg-warn/10 px-3.5 py-2.5 text-sm text-ink">
+        <TriangleAlert aria-hidden className="mt-0.5 size-4 shrink-0 text-warn" />
+        {state === "off"
+          ? <span><strong className="font-semibold">Server lock OFF on this host</strong> — the pages are hidden but the data files are not protected. Ask the developer.</span>
+          : <span><strong className="font-semibold">Server lock is on but not fully configured</strong> — nobody can open the data until this is fixed. Ask the developer.</span>}
+      </p>
+    );
+  }
+  return (
+    <p role="status" className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
+      <span aria-hidden className={cn("size-2 shrink-0 rounded-full", state === "on" ? "bg-success" : state === "unknown" ? "bg-warn" : "bg-line-strong")} />
+      {state === "on" && <span>Server lock on — data files are refused without a pass</span>}
+      {state === "none" && <span>This host has no access server (local or static copy)</span>}
+      {state === "checking" && <span>Checking the server lock…</span>}
+      {state === "unknown" && (
+        <>
+          <span>Server lock: could not be checked</span>
+          <button type="button" className="font-medium text-accent underline-offset-4 hover:underline disabled:opacity-50" disabled={lock.isFetching} onClick={() => void lock.refetch()}>
+            {lock.isFetching ? "Checking…" : "Retry"}
+          </button>
+        </>
+      )}
+    </p>
   );
 }
 

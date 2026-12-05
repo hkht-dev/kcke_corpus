@@ -6,7 +6,7 @@ import { Link, useParams } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, BookOpenText, Braces, Download, Sparkles } from "lucide-react";
 import { kgTo, kgUrl, useKgUnit, type KgKind, type KgPart, type KgUnit } from "@/lib/kg";
 import { useBooks, useLectureMap, useLetterMap, divisionKey } from "@/lib/data";
-import { BOOK_TITLES, catLabel, divisionLabel, fmtDate, rawPath, to, verseBook, verseLabel } from "@/lib/refs";
+import { BOOK_TITLES, catLabel, divisionLabel, fmtDate, to, verseBook, verseLabel } from "@/lib/refs";
 import { Empty, Loading, Page, PageHeader, nf } from "@/components/ui";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { cn } from "@/lib/cn";
@@ -19,8 +19,8 @@ import { ConceptMap } from "./ConceptMap";
 interface SourceInfo {
   title: string; meta: string[];
   href: string;                       // the original text
-  raw: string | null;                 // its file in the mirror, relative to corpus/stage3
-  bookmark: { kind: string; id: string; href: string } | null;
+  /** the same bookmark the reading page of this text saves (kind + id), so a text is saved once wherever it is saved from */
+  bookmark: { kind: string; id: string; href: string; title?: string } | null;
   bookCode?: string;
 }
 
@@ -29,21 +29,21 @@ function VerseUnit({ id }: { id: string }) {
   const book = verseBook(id);
   return <UnitView kind="v" id={id} info={{
     title: verseLabel(id), meta: [BOOK_TITLES[book] ?? book, BOOK_TITLES[book] ? divisionLabel(divisionKey(id)) : ""].filter(Boolean),
-    href: to.verse(id), raw: rawPath.verse(id), bookmark: { kind: "verse", id, href: to.verse(id) },
+    href: to.verse(id), bookmark: { kind: "verse", id, href: to.verse(id) },
   }} />;
 }
 function TalkUnit({ id }: { id: string }) {
   const l = useLectureMap().data?.get(id);
   return <UnitView kind="l" id={id} info={{
     title: l?.t || id.replace(/_/g, " "), meta: l ? [fmtDate(l.d), l.loc ?? "", catLabel(l.cat)].filter(Boolean) : [],
-    href: to.lecture(id), raw: l ? rawPath.lecture(id, l.col) : null, bookmark: { kind: "lecture", id, href: to.lecture(id) },
+    href: to.lecture(id), bookmark: { kind: "lecture", id, href: to.lecture(id) },
   }} />;
 }
 function LetterUnit({ id }: { id: string }) {
   const l = useLetterMap().data?.get(id);
   return <UnitView kind="t" id={id} info={{
     title: l ? `Letter to ${l.to}` : id.replace(/_/g, " "), meta: l ? [fmtDate(l.d), l.loc ?? ""].filter(Boolean) : [],
-    href: to.letter(id), raw: rawPath.letter(id), bookmark: { kind: "letter", id, href: to.letter(id) },
+    href: to.letter(id), bookmark: { kind: "letter", id, href: to.letter(id) },
   }} />;
 }
 function ChapterUnit({ id }: { id: string }) {
@@ -53,7 +53,8 @@ function ChapterUnit({ id }: { id: string }) {
   const code = book?.code ?? bookCodeOf(id);
   return <UnitView kind="b" id={id} info={{
     title: ch?.title || id.replace(/_/g, " "), meta: book ? [book.title, ch?.n != null ? `Chapter ${ch.n}` : ""].filter(Boolean) : [],
-    href: to.proseChapter(code, id), raw: rawPath.prose(code, id), bookmark: null, bookCode: code,
+    href: to.proseChapter(code, id), bookCode: code,
+    bookmark: { kind: "chapter", id, href: to.proseChapter(code, id), title: ch?.title && book ? `${ch.title} — ${book.title}` : undefined },
   }} />;
 }
 
@@ -124,7 +125,7 @@ function UnitView({ kind, id, info }: { kind: KgKind; id: string; info: SourceIn
         eyebrow={<>Knowledge view · {KIND_LABEL[kind]}</>}
         title={info.title}
         lede={info.meta.length ? info.meta.join(" · ") : undefined}
-        actions={info.bookmark ? <BookmarkButton kind={info.bookmark.kind} id={info.bookmark.id} title={info.title} href={info.bookmark.href} /> : undefined}
+        actions={info.bookmark ? <BookmarkButton kind={info.bookmark.kind} id={info.bookmark.id} title={info.bookmark.title ?? info.title} href={info.bookmark.href} /> : undefined}
       />
 
       <div className="-mt-3 mb-6 flex flex-wrap items-center gap-x-4 gap-y-3">
@@ -162,8 +163,9 @@ function UnitView({ kind, id, info }: { kind: KgKind; id: string; info: SourceIn
             <footer className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-line pt-5 text-xs text-muted">
               <Link to={info.href} className="inline-flex items-center gap-1.5 font-medium text-accent hover:underline"><BookOpenText aria-hidden className="size-3.5" />Read the original</Link>
               <button type="button" onClick={() => q.data && exportJson(q.data)} className="btn btn-sm"><Download aria-hidden className="size-3.5" />Export as JSON</button>
-              <a href={kgUrl(`unit/${kind}/${id}.json`)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-accent"><Braces aria-hidden className="size-3.5" />Knowledge digest file</a>
-              {info.raw && <Link to={to.source(info.raw)} className="ml-auto inline-flex items-center gap-1.5 text-faint hover:text-accent"><Braces aria-hidden className="size-3.5" />View source JSON</Link>}
+              <a href={kgUrl(`unit/${kind}/${encodeURIComponent(id)}.json`)} target="_blank" rel="noreferrer" title="The condensed file this page is drawn from" className="inline-flex items-center gap-1.5 hover:text-accent"><Braces aria-hidden className="size-3.5" />Knowledge digest file</a>
+              {/* the raw stage 4 extraction file(s) of this text, beside the stage 3 file they were made from */}
+              <Link to={to.stage4(kind, id)} title="The raw extraction files (stage 4) this page is distilled from, beside the source file" className="inline-flex items-center gap-1.5 hover:text-accent sm:ml-auto"><Braces aria-hidden className="size-3.5" />View source JSON</Link>
             </footer>
           </>
         )}

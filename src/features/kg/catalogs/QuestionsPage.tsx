@@ -35,14 +35,16 @@ export function QuestionCard({ row, tokens = [] }: { row: Row; tokens?: string[]
   const { it } = row;
   return (
     <CardShell>
-      <div className="flex gap-3 sm:gap-4">
+      {/* the mark and the question share the first line; on a phone the answer and the way to the source take the full
+          width of the card below them, on wider screens they stay in the question's column */}
+      <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 sm:gap-x-4">
         <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-full bg-accent-soft font-display text-lg font-semibold text-accent" aria-hidden>?</span>
-        <div className="min-w-0 flex-1">
-          <h3 className="text-pretty font-display text-[1.2rem] font-medium leading-snug text-ink sm:text-[1.35rem]">{highlight(it.title, tokens)}</h3>
+        <h3 className="min-w-0 self-center text-pretty font-display text-[1.2rem] font-medium leading-snug text-ink [overflow-wrap:anywhere] sm:text-[1.35rem]">{highlight(it.title, tokens)}</h3>
+        <div className="col-span-2 min-w-0 sm:col-span-1 sm:col-start-2">
           {it.text && (
             <p className="mt-2.5 flex gap-2 font-serif text-[1.03rem] leading-relaxed text-muted">
               <CornerDownRight className="mt-1.5 size-4 shrink-0 text-faint" aria-hidden />
-              <span><span className="mr-1.5 font-sans text-[11px] font-semibold uppercase tracking-wider text-faint">In brief</span><Inline text={it.text} /></span>
+              <span className="min-w-0"><span className="mr-1.5 font-sans text-[11px] font-semibold uppercase tracking-wider text-faint">In brief</span><Inline text={it.text} /></span>
             </p>
           )}
           <CardFoot row={row} cta="Read the answer in context" />

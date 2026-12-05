@@ -11,6 +11,7 @@ import { BookmarkButton } from "@/components/BookmarkButton";
 import { KgNotice } from "@/features/kg/KgNotice";
 import { nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
+import { bookCodeOf } from "@/features/kg/panel/kgview";
 import { BROWSE, CATALOGS, KIND_META, conceptFallback, itemHref, pretty, type CatalogMeta, type Row } from "./lib";
 
 /* ------------------------------------------------------------------ context: source + concept lookups, built once per page */
@@ -42,7 +43,7 @@ export function CatalogProvider({ name, domains, children }: { name: CatalogName
       return { kind, href: to.letter(id), label: l?.to ? `Letter to ${l.to}` : "Letter", sub: [date ? shortDate(date) : null, l?.loc].filter(Boolean).join(" · ") || null };
     }
     const ch = chapters.get(id);
-    const code = ch?.code ?? (id.includes("_CH") ? id.slice(0, id.indexOf("_CH")) : id.split("_")[0]);
+    const code = ch?.code ?? bookCodeOf(id);
     return { kind, href: to.proseChapter(code, id), label: ch?.book ?? code, sub: ch?.title ?? pretty(id.slice(code.length)) };
   }, [lectures, letters, chapters]);
   const value = useMemo<Ctx>(() => ({
