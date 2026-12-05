@@ -1,0 +1,4276 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "731111_CONV_DELHI_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 90,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "731111_CONV_DELHI_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "731111_CONV_DELHI.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_731111_CONV_DELHI_S01",
+    "lecture_id": "731111_CONV_DELHI",
+    "title": "Chanting Śrīmad-Bhagavatam 5.5.6–16",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "731111_CONV_DELHI_S01",
+    "segment_index": 1,
+    "total_segments": 2,
+    "previous_segment_id": null,
+    "next_segment_id": "731111_CONV_DELHI_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 731111_CONV_DELHI_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 731111_CONV_DELHI_S01>>>",
+    "lecture_topic_refs": [
+      "SB_5_5_6",
+      "SB_5_5_7",
+      "SB_5_5_8",
+      "SB_5_5_9",
+      "SB_5_5_10",
+      "SB_5_5_11",
+      "SB_5_5_12",
+      "SB_5_5_13",
+      "SB_5_5_14",
+      "SB_5_5_15",
+      "SB_5_5_16"
+    ],
+    "lecture_category_type": "regular_scripture_class",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "verse_range_based",
+    "lecture_basis_refs": [
+      "SB_5_5_6",
+      "SB_5_5_16"
+    ],
+    "lecture_basis_detection_source": "metadata",
+    "lecture_category_confidence_score_percent": 80,
+    "lecture_basis_confidence_score_percent": 90,
+    "occasion_context_confidence_score_percent": 50,
+    "language_detection_confidence_score_percent": 90,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "unknown"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English translations are read aloud; Śrīmad-Bhāgavatam verses are quoted in Sanskrit (IAST/Latin script). The target segment is a verse-recitation unit of SB 5.5.6–13 with their English translations; it contains no separate English commentary by the speaker.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (reciting Śrīmad-Bhāgavatam with his own translations)",
+    "section_type": "verse_recitation",
+    "date": "1973-11-11",
+    "place": "Delhi",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "LECTURE_731111_CONV_DELHI / segment S01",
+    "canonical_source_reference": "Śrīla Prabhupāda, Delhi, 11 November 1973 — chanting Śrīmad-Bhāgavatam 5.5.6–13 (segment 1)",
+    "raw_text_ref": "731111_CONV_DELHI_S01 target segment",
+    "verification_status": "needs_review",
+    "authority_code": "P0B",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "unknown",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "731111_CONV_DELHI",
+    "lecture_title": "Chanting Śrīmad-Bhagavatam 5.5.6–16",
+    "date_iso": "1973-11-11",
+    "location": "Delhi",
+    "primary_speaker": "Prabhupāda",
+    "segment_id": "731111_CONV_DELHI_S01",
+    "segment_index": 1,
+    "boundary_type": "verse_recitation_block",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "NOT_AVAILABLE",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Verse-recitation of Śrīmad-Bhāgavatam 5.5.6–13 (Sanskrit verses with English translations). See speaker_turns.",
+    "verse_refs": [
+      "SB_5_5_6",
+      "SB_5_5_7",
+      "SB_5_5_8",
+      "SB_5_5_9",
+      "SB_5_5_10",
+      "SB_5_5_11",
+      "SB_5_5_12",
+      "SB_5_5_13"
+    ],
+    "segment_discussed_refs": [
+      "SB_5_5_6",
+      "SB_5_5_7",
+      "SB_5_5_8",
+      "SB_5_5_9",
+      "SB_5_5_10",
+      "SB_5_5_11",
+      "SB_5_5_12",
+      "SB_5_5_13"
+    ],
+    "target_segment_basis_type": "verse_quoted",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [
+      "SB_5_5_6",
+      "SB_5_5_7",
+      "SB_5_5_8",
+      "SB_5_5_9",
+      "SB_5_5_10",
+      "SB_5_5_11",
+      "SB_5_5_12",
+      "SB_5_5_13"
+    ],
+    "basis_ref_confidence_score_percent": 85,
+    "speaker_turns": [
+      {
+        "turn_id": "731111_CONV_DELHI_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "reading",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Recitation of SB 5.5.6–13: Sanskrit verses (yadā na paśyaty..., puṁsaḥ striyā..., yadā mano-hṛdaya-granthir..., haṁse gurau mayi...) with their English translations. Full text in target segment.",
+        "source_text_reference": "731111_CONV_DELHI_S01 turn 1",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "731111_CONV_DELHI_S01",
+    "paragraphs": [
+      {
+        "paragraph_id": "731111_CONV_DELHI_S01_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "SB 5.5.6 ending word 'vāsudeve' and its translation: 'When the living entity is covered by the mode of ignorance, he does not understand the individual living being and the supreme living being... he is certainly not delivered from having to accept a material body again and again.'",
+        "source_text_reference": "731111_CONV_DELHI_S01",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "731111_CONV_DELHI_S01_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "SB 5.5.7 Sanskrit (yadā na paśyaty...) and translation on sense gratification as waste of time.",
+        "source_text_reference": "731111_CONV_DELHI_S01",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "731111_CONV_DELHI_S01_P003",
+        "paragraph_number": 3,
+        "paragraph_text_or_pointer": "SB 5.5.8 Sanskrit (puṁsaḥ striyā...) and translation on male-female attraction and 'I and mine'.",
+        "source_text_reference": "731111_CONV_DELHI_S01",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "731111_CONV_DELHI_S01_P004",
+        "paragraph_number": 4,
+        "paragraph_text_or_pointer": "SB 5.5.9 Sanskrit (yadā mano-hṛdaya-granthir...) and translation on slackening the knot and liberation.",
+        "source_text_reference": "731111_CONV_DELHI_S01",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "731111_CONV_DELHI_S01_P005",
+        "paragraph_number": 5,
+        "paragraph_text_or_pointer": "SB 5.5.10–13 Sanskrit (haṁse gurau mayi...; mat-karmabhir...; adhyātma-yogena...; sarvatra mad-bhāva...) and combined translation 'O My sons...' listing bhakti-yoga instructions.",
+        "source_text_reference": "731111_CONV_DELHI_S01",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "731111_CONV_DELHI_S01_SEG",
+      "node_type": "LectureSegment",
+      "label": "Lecture segment S01 — SB 5.5.6–13 recitation",
+      "work_id": "731111_CONV_DELHI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_5_5_6",
+        "SB_5_5_7",
+        "SB_5_5_8",
+        "SB_5_5_9",
+        "SB_5_5_10",
+        "SB_5_5_11",
+        "SB_5_5_12",
+        "SB_5_5_13"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "parent_node_id": null,
+      "source_text_reference": "731111_CONV_DELHI_S01",
+      "canonical_source_reference": "Delhi, 11 Nov 1973, SB 5.5.6–13 recitation (segment 1)",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries are explicit in the target markers and manifest.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "731111_CONV_DELHI_S01_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda recitation turn",
+      "work_id": "731111_CONV_DELHI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_5_5_6",
+        "SB_5_5_7",
+        "SB_5_5_8",
+        "SB_5_5_9",
+        "SB_5_5_10",
+        "SB_5_5_11",
+        "SB_5_5_12",
+        "SB_5_5_13"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "parent_node_id": "731111_CONV_DELHI_S01_SEG",
+      "source_text_reference": "731111_CONV_DELHI_S01 turn 1",
+      "canonical_source_reference": "Delhi, 11 Nov 1973, SB 5.5.6–13 recitation turn",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Single Prabhupāda turn inferred (no explicit speaker marker beyond manifest); content is clearly verse recitation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "731111_CONV_DELHI_S01_IC_001",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "When the living entity is covered by the mode of ignorance, he does not understand the individual living being and the supreme living being, and his mind is subjugated by fruitive activity. Therefore, until one has love for Lord Vāsudeva, who is none other than Myself, he is certainly not delivered from having to accept a material body again and again.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_5_5_6"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "parent_ref": "731111_CONV_DELHI_S01_P001",
+      "parent_paragraph_id": "731111_CONV_DELHI_S01_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "SB 5.5.6 translation: ignorance obscures knowledge of jīva and Supreme; without love for Vāsudeva no deliverance from repeated material embodiment.",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.6)",
+      "summary": "Ignorance prevents understanding the individual and supreme living beings; only love for Vāsudeva delivers from repeated birth.",
+      "answers_questions": [
+        "Why does one not understand the self and the Supreme?",
+        "What alone delivers from repeated material embodiment?"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Theology / Bhagavat-tattva",
+        "Ontology",
+        "Soteriology"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "731111_CONV_DELHI_S01_CL_001",
+        "731111_CONV_DELHI_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "731111_CONV_DELHI_S01_REL_003",
+        "731111_CONV_DELHI_S01_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "731111_CONV_DELHI_S01_ST_001"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim quoted SB 5.5.6 translation (Prabhupāda-commented scripture); touches jīva-tattva and Kṛṣṇa-tattva, hence senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "731111_CONV_DELHI_S01_IC_002",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Even though one may be very learned and wise, he is mad if he does not understand that the endeavor for sense gratification is a useless waste of time. Being forgetful of his own interest, he tries to be happy in the material world, centering his interests around his home, which is based on sexual intercourse and which brings him all kinds of material miseries. In this way one is no better than a foolish animal.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_5_5_7"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "parent_ref": "731111_CONV_DELHI_S01_P002",
+      "parent_paragraph_id": "731111_CONV_DELHI_S01_P002",
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "SB 5.5.7 translation: endeavor for sense gratification is a useless waste of time; the learned who ignore this are mad and animal-like.",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.7)",
+      "summary": "Sense gratification is a futile waste of life; forgetting self-interest for home/sex-based happiness reduces even a learned man to a foolish animal.",
+      "answers_questions": [
+        "Is material learning sufficient?",
+        "What is the status of one absorbed in sense gratification?"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Ontology",
+        "Ethics and Character"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "731111_CONV_DELHI_S01_CL_003",
+        "731111_CONV_DELHI_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "731111_CONV_DELHI_S01_REL_005",
+        "731111_CONV_DELHI_S01_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim quoted SB 5.5.7 translation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "731111_CONV_DELHI_S01_IC_003",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "The attraction between male and female is the basic principle of material existence. On the basis of this misconception, which ties together the hearts of the male and female, one becomes attracted to his body, home, property, children, relatives and wealth. In this way one increases life's illusions and thinks in terms of \"I and mine.\"",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_5_5_8"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "parent_ref": "731111_CONV_DELHI_S01_P003",
+      "parent_paragraph_id": "731111_CONV_DELHI_S01_P003",
+      "chunk_sequence_number": 3,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "SB 5.5.8 translation: male-female attraction is the basic principle of material existence; the knot of the heart produces attachment and the 'I and mine' illusion.",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.8)",
+      "summary": "Male-female attraction is the foundational principle of material existence; it knots the heart and generates 'I and mine' illusion over body, home, family and wealth.",
+      "answers_questions": [
+        "What is the basic principle of material existence?",
+        "What produces the 'I and mine' illusion?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Psychology",
+        "Jiva-tattva"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "731111_CONV_DELHI_S01_CL_005",
+        "731111_CONV_DELHI_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "731111_CONV_DELHI_S01_REL_007",
+        "731111_CONV_DELHI_S01_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim quoted SB 5.5.8 translation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "731111_CONV_DELHI_S01_IC_004",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "When the strong knot in the heart of a person implicated in material life due to the results of past action is slackened, one turns away from his attachment to home, wife and children. In this way, one gives up the basic principle of illusion [I and mine] and becomes liberated. Thus one goes to the transcendental world.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_5_5_9"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "parent_ref": "731111_CONV_DELHI_S01_P004",
+      "parent_paragraph_id": "731111_CONV_DELHI_S01_P004",
+      "chunk_sequence_number": 4,
+      "chunk_type": "PROCESS_CHAIN",
+      "chunk_text_or_pointer": "SB 5.5.9 translation: slackening of the heart-knot → turning from attachment → giving up 'I and mine' → liberation → attaining the transcendental world.",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.9)",
+      "summary": "Loosening the karma-bound knot in the heart leads to detachment, abandonment of the 'I and mine' illusion, liberation, and attainment of the transcendental world.",
+      "answers_questions": [
+        "How does one become liberated?",
+        "What is the result of giving up the 'I and mine' illusion?"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Ontology",
+        "Eschatology",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "731111_CONV_DELHI_S01_CL_007"
+      ],
+      "relationship_ids": [
+        "731111_CONV_DELHI_S01_REL_009",
+        "731111_CONV_DELHI_S01_REL_015"
+      ],
+      "process_chain_ids": [
+        "731111_CONV_DELHI_S01_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim quoted SB 5.5.9 translation; concerns liberation (mukti), hence senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "731111_CONV_DELHI_S01_IC_005",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "O My sons, you should accept a highly elevated paramahaṁsa, a spiritually advanced spiritual master. In this way, you should place your faith and love in Me, the Supreme Personality of Godhead... Thus practicing bhakti-yoga, you will patiently and enthusiastically be elevated in knowledge and will be able to give up the false ego.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_5_5_10",
+        "SB_5_5_11",
+        "SB_5_5_12",
+        "SB_5_5_13"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "parent_ref": "731111_CONV_DELHI_S01_P005",
+      "parent_paragraph_id": "731111_CONV_DELHI_S01_P005",
+      "chunk_sequence_number": 5,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "SB 5.5.10–13 combined translation: a sequence of bhakti-yoga instructions (accept paramahaṁsa guru, faith/love in the Lord, detest sense gratification, tolerate duality, austerity, hearing, devotee association, chanting, celibacy, sense control, giving up false ego).",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.10–13)",
+      "summary": "An instruction-sequence for the path back to Godhead: accept a paramahaṁsa spiritual master, place faith and love in the Supreme Lord, renounce sense gratification, tolerate dualities, perform austerity and devotional service, control the senses, observe celibacy, and give up false ego through bhakti-yoga.",
+      "answers_questions": [
+        "What practices lead one back to Godhead?",
+        "How does one give up false ego?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice",
+        "Epistemology",
+        "Soteriology"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "731111_CONV_DELHI_S01_CL_008",
+        "731111_CONV_DELHI_S01_CL_009",
+        "731111_CONV_DELHI_S01_CL_010"
+      ],
+      "relationship_ids": [
+        "731111_CONV_DELHI_S01_REL_010",
+        "731111_CONV_DELHI_S01_REL_011",
+        "731111_CONV_DELHI_S01_REL_012",
+        "731111_CONV_DELHI_S01_REL_013",
+        "731111_CONV_DELHI_S01_REL_014"
+      ],
+      "process_chain_ids": [
+        "731111_CONV_DELHI_S01_PC_002"
+      ],
+      "instruction_ids": [
+        "731111_CONV_DELHI_S01_INS_001",
+        "731111_CONV_DELHI_S01_INS_002",
+        "731111_CONV_DELHI_S01_INS_003",
+        "731111_CONV_DELHI_S01_INS_004",
+        "731111_CONV_DELHI_S01_INS_005"
+      ],
+      "story_or_event_ids": [
+        "731111_CONV_DELHI_S01_ST_001"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim quoted SB 5.5.10–13 combined translation; concerns guru-tattva and Kṛṣṇa-tattva, hence senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "731111_CONV_DELHI_S01_ST_vasudeva",
+      "applies_to_verse_ids": [
+        "SB_5_5_6"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "vāsudeve",
+      "legacy_transliteration": null,
+      "base_form": "vāsudeva",
+      "english_gloss": "Lord Vāsudeva, the Supreme Personality of Godhead",
+      "grammar_note": "locative 'vāsudeve' in the quoted verse; here the Lord identifies Vāsudeva as Himself",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.6)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_SupremePersonalityOfGodhead",
+        "Concept_SupremeLivingBeing"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Term appears verbatim in the quoted verse fragment and translation.",
+      "senior_review_required": true,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "731111_CONV_DELHI_S01_ST_hrdaya_granthi",
+      "applies_to_verse_ids": [
+        "SB_5_5_8",
+        "SB_5_5_9"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "hṛdaya-granthi",
+      "legacy_transliteration": null,
+      "base_form": "hṛdaya-granthi",
+      "english_gloss": "the knot in the heart (binding the living entity to material life)",
+      "grammar_note": "appears as 'hṛdaya-granthim' (5.5.8) and 'mano-hṛdaya-granthir' (5.5.9)",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.8–9)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "hṛdaya",
+        "granthi"
+      ],
+      "related_concepts": [
+        "Concept_KnotInHeart"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Compound appears verbatim in quoted verses.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "731111_CONV_DELHI_S01_ST_aham_mama",
+      "applies_to_verse_ids": [
+        "SB_5_5_8"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "ahaṁ mameti",
+      "legacy_transliteration": null,
+      "base_form": "ahaṁ mama",
+      "english_gloss": "'I and mine' — the egoistic misconception of material proprietorship",
+      "grammar_note": "'moho 'yam ahaṁ mameti' in SB 5.5.8",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.8)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_FalseIdentification_IandMine"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Phrase appears verbatim in quoted verse.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "731111_CONV_DELHI_S01_ST_paramahamsa",
+      "applies_to_verse_ids": [
+        "SB_5_5_10"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "haṁsa",
+      "legacy_transliteration": null,
+      "base_form": "haṁsa / paramahaṁsa",
+      "english_gloss": "paramahaṁsa — a spiritually advanced, topmost spiritual master",
+      "grammar_note": "'haṁse gurau' in SB 5.5.10, rendered 'highly elevated paramahaṁsa, a spiritually advanced spiritual master'",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.10)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_SpiritualMaster"
+      ],
+      "related_sanskrit_terms": [
+        "731111_CONV_DELHI_S01_ST_guru"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Term corresponds to quoted 'haṁse gurau' and its translation.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "731111_CONV_DELHI_S01_ST_guru",
+      "applies_to_verse_ids": [
+        "SB_5_5_10"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "gurau",
+      "legacy_transliteration": null,
+      "base_form": "guru",
+      "english_gloss": "spiritual master",
+      "grammar_note": "locative 'gurau' in SB 5.5.10",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.10)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_SpiritualMaster"
+      ],
+      "related_sanskrit_terms": [
+        "731111_CONV_DELHI_S01_ST_paramahamsa"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Term appears verbatim in quoted verse.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "731111_CONV_DELHI_S01_ST_brahmacarya",
+      "applies_to_verse_ids": [
+        "SB_5_5_12"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "brahmacaryeṇa",
+      "legacy_transliteration": null,
+      "base_form": "brahmacarya",
+      "english_gloss": "celibacy / spiritual student life of self-restraint",
+      "grammar_note": "instrumental 'brahmacaryeṇa' in SB 5.5.12",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.12)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Celibacy"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 87,
+      "confidence_band": "high",
+      "confidence_reason": "Term appears verbatim in quoted verse.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "731111_CONV_DELHI_S01_ST_aham_akhya",
+      "applies_to_verse_ids": [
+        "SB_5_5_13"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "ahaṁ-ākhyam",
+      "legacy_transliteration": null,
+      "base_form": "ahaṁ-ākhya",
+      "english_gloss": "that which is designated as 'I' — the false ego / false designation",
+      "grammar_note": "'liṅgaṁ vyapohet kuśalo 'ham-ākhyam' in SB 5.5.13, rendered 'give up the false ego'",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.13)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "aham",
+        "ākhya"
+      ],
+      "related_concepts": [
+        "Concept_FalseEgo"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Compound appears verbatim in quoted verse.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_ModeOfIgnorance",
+      "label": "Mode of ignorance (tamo-guṇa)",
+      "type": "ontological_entity",
+      "aliases": [
+        "tamo-guṇa",
+        "mode of darkness"
+      ],
+      "sanskrit_labels": [
+        "tamo-guṇa"
+      ],
+      "description": "The material mode of ignorance that covers the living entity and prevents understanding of the self and the Supreme.",
+      "canonical_definition": "The covering mode under which the living entity fails to understand the individual and supreme living beings and is subjugated by fruitive activity.",
+      "definition_source_refs": [
+        "731111_CONV_DELHI_S01 (SB 5.5.6)"
+      ],
+      "source_occurrence_refs": [
+        "731111_CONV_DELHI_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "731111_CONV_DELHI_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Tamoguna",
+        "Concept_ModeOfDarkness"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly supported by quoted SB 5.5.6.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_IndividualLivingBeing",
+      "label": "Individual living being (jīva)",
+      "type": "theological_entity",
+      "aliases": [
+        "jīva",
+        "individual soul",
+        "living entity"
+      ],
+      "sanskrit_labels": [
+        "jīva"
+      ],
+      "description": "The individual living being / soul, distinct from the Supreme living being.",
+      "canonical_definition": "The individual conscious living entity whom the ignorant fail to understand as distinct from the Supreme.",
+      "definition_source_refs": [
+        "731111_CONV_DELHI_S01 (SB 5.5.6)"
+      ],
+      "source_occurrence_refs": [
+        "731111_CONV_DELHI_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "731111_CONV_DELHI_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_IndividualSoul",
+        "Concept_Jiva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly referenced in quoted SB 5.5.6; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SupremeLivingBeing",
+      "label": "Supreme living being (Paramātmā / Supreme Lord)",
+      "type": "theological_entity",
+      "aliases": [
+        "supreme living being",
+        "Paramātmā",
+        "Supreme Lord"
+      ],
+      "sanskrit_labels": [
+        "parama"
+      ],
+      "description": "The supreme living being, whom the ignorant fail to understand as distinct from the individual living being.",
+      "canonical_definition": "The Supreme conscious being, distinct from the individual living entity; here identified with Lord Vāsudeva.",
+      "definition_source_refs": [
+        "731111_CONV_DELHI_S01 (SB 5.5.6)"
+      ],
+      "source_occurrence_refs": [
+        "731111_CONV_DELHI_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [
+        "731111_CONV_DELHI_S01_ST_vasudeva"
+      ],
+      "defined_by_claim_ids": [
+        "731111_CONV_DELHI_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Supersoul",
+        "Concept_SupremeLord"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Directly referenced in quoted SB 5.5.6; Kṛṣṇa-tattva / Bhagavat-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SupremePersonalityOfGodhead",
+      "label": "Supreme Personality of Godhead (Vāsudeva / Kṛṣṇa)",
+      "type": "theological_entity",
+      "aliases": [
+        "Vāsudeva",
+        "Kṛṣṇa",
+        "the Lord"
+      ],
+      "sanskrit_labels": [
+        "vāsudeva"
+      ],
+      "description": "Lord Vāsudeva, the Supreme Personality of Godhead, in whom one must place faith and love; love for Him alone delivers from repeated embodiment.",
+      "canonical_definition": "The Supreme Personality of Godhead Vāsudeva, the object of faith, love and devotional service.",
+      "definition_source_refs": [
+        "731111_CONV_DELHI_S01 (SB 5.5.6, 5.5.10)"
+      ],
+      "source_occurrence_refs": [
+        "731111_CONV_DELHI_S01_IC_001",
+        "731111_CONV_DELHI_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "731111_CONV_DELHI_S01_ST_vasudeva"
+      ],
+      "defined_by_claim_ids": [
+        "731111_CONV_DELHI_S01_CL_002",
+        "731111_CONV_DELHI_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_001",
+        "731111_CONV_DELHI_S01_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "731111_CONV_DELHI_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_Vasudeva",
+        "Concept_SupremeLord"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly referenced in quoted SB 5.5.6 and 5.5.10; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FruitiveActivity",
+      "label": "Fruitive activity (karma)",
+      "type": "domain_concept",
+      "aliases": [
+        "karma",
+        "fruitive work"
+      ],
+      "sanskrit_labels": [
+        "karma"
+      ],
+      "description": "Materially motivated action that subjugates the mind and binds the living entity.",
+      "canonical_definition": "Fruitive activity under which the ignorant living entity's mind is subjugated.",
+      "definition_source_refs": [
+        "731111_CONV_DELHI_S01 (SB 5.5.6)"
+      ],
+      "source_occurrence_refs": [
+        "731111_CONV_DELHI_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "731111_CONV_DELHI_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Karma",
+        "Concept_FruitiveAction"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Directly referenced in quoted SB 5.5.6.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LoveForVasudeva",
+      "label": "Love for Lord Vāsudeva",
+      "type": "state",
+      "aliases": [
+        "love of God",
+        "prema for the Lord"
+      ],
+      "sanskrit_labels": [
+        "vāsudeve bhakti"
+      ],
+      "description": "Loving devotion toward Lord Vāsudeva, the prerequisite for deliverance from repeated material embodiment.",
+      "canonical_definition": "Devotional love for the Supreme Lord Vāsudeva, without which one is not delivered from repeated birth.",
+      "definition_source_refs": [
+        "731111_CONV_DELHI_S01 (SB 5.5.6)"
+      ],
+      "source_occurrence_refs": [
+        "731111_CONV_DELHI_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [
+        "731111_CONV_DELHI_S01_ST_vasudeva"
+      ],
+      "defined_by_claim_ids": [
+        "731111_CONV_DELHI_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "731111_CONV_DELHI_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DevotionToKrishna",
+        "Concept_Prema"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "high",
+      "confidence_reason": "Directly referenced in quoted SB 5.5.6.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Transmigration",
+      "label": "Repeated material embodiment (transmigration)",
+      "type": "process",
+      "aliases": [
+        "repeated birth",
+        "accepting material body again and again"
+      ],
+      "sanskrit_labels": [],
+      "description": "The condition of having to accept a material body repeatedly, from which only love for Vāsudeva delivers.",
+      "canonical_definition": "The repeated acceptance of material bodies by the conditioned living entity.",
+      "definition_source_refs": [
+        "731111_CONV_DELHI_S01 (SB 5.5.6)"
+      ],
+      "source_occurrence_refs": [
+        "731111_CONV_DELHI_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "731111_CONV_DELHI_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Eschatology",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Transmigration",
+        "Concept_RepeatedBirthAndDeath"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Directly referenced in quoted SB 5.5.6.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SenseGratification",
+      "label": "Sense gratification",
+      "type": "domain_concept",
+      "aliases": [
+        "endeavor for sense gratification",
+        "sense enjoyment"
+      ],
+      "sanskrit_labels": [],
+      "description": "The pursuit of material sense enjoyment, described as a useless waste of time.",
+      "canonical_definition": "Endeavor for material sense enjoyment, futile and to be renounced.",
+      "definition_source_refs": [
+        "731111_CONV_DELHI_S01 (SB 5.5.7, 5.5.11)"
+      ],
+      "source_occurrence_refs": [
+        "731111_CONV_DELHI_S01_IC_002",
+        "731111_CONV_DELHI_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "731111_CONV_DELHI_S01_CL_003",
+        "731111_CONV_DELHI_S01_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "731111_CONV_DELHI_S01_INS_003"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SenseGratification",
+        "Concept_IndriyaTarpana"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly referenced in quoted SB 5.5.7 and 5.5.11.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialExistence",
+      "label": "Material existence",
+      "type": "ontological_entity",
+      "aliases": [
+        "material world",
+        "material life"
+      ],
+      "sanskrit_labels": [],
+      "description": "Conditioned material existence whose basic principle is male-female attraction.",
+      "canonical_definition": "Conditioned material life founded on male-female attraction and the 'I and mine' illusion.",
+      "definition_source_refs": [
+        "731111_CONV_DELHI_S01 (SB 5.5.8)"
+      ],
+      "source_occurrence_refs": [
+        "731111_CONV_DELHI_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "731111_CONV_DELHI_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialExistence",
+        "Concept_SamsaraMaterialLife"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "high",
+      "confidence_reason": "Directly referenced in quoted SB 5.5.8.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaleFemaleAttraction",
+      "label": "Attraction between male and female",
+      "type": "domain_concept",
+      "aliases": [
+        "male-female attraction",
+        "mithunī-bhāva"
+      ],
+      "sanskrit_labels": [
+        "mithunī-bhāva"
+      ],
+      "description": "The attraction between male and female, identified as the basic principle of material existence.",
+      "canonical_definition": "The mutual attraction of male and female that forms the foundational knot of material bondage.",
+      "definition_source_refs": [
+        "731111_CONV_DELHI_S01 (SB 5.5.8)"
+      ],
+      "source_occurrence_refs": [
+        "731111_CONV_DELHI_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "731111_CONV_DELHI_S01_CL_005",
+        "731111_CONV_DELHI_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Psychology",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MithuniBhava"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "high",
+      "confidence_reason": "Directly referenced in quoted SB 5.5.8.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KnotInHeart",
+      "label": "Knot in the heart (hṛdaya-granthi)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "hṛdaya-granthi",
+        "knot of the heart"
+      ],
+      "sanskrit_labels": [
+        "hṛdaya-granthi"
+      ],
+      "description": "The binding knot in the heart, formed by male-female misconception and past karma, which ties the living entity to material life.",
+      "canonical_definition": "The karma-bound knot in the heart whose slackening initiates liberation.",
+      "definition_source_refs": [
+        "731111_CONV_DELHI_S01 (SB 5.5.8, 5.5.9)"
+      ],
+      "source_occurrence_refs": [
+        "731111_CONV_DELHI_S01_IC_003",
+        "731111_CONV_DELHI_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "731111_CONV_DELHI_S01_ST_hrdaya_granthi"
+      ],
+      "defined_by_claim_ids": [
+        "731111_CONV_DELHI_S01_CL_006",
+        "731111_CONV_DELHI_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_003",
+        "731111_CONV_DELHI_S01_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "731111_CONV_DELHI_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Ontology",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HrdayaGranthi"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly referenced in quoted SB 5.5.8–9.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FalseIdentification_IandMine",
+      "label": "'I and mine' illusion (ahaṁ mama)",
+      "type": "refuted_view",
+      "aliases": [
+        "ahaṁ mama",
+        "I and mine",
+        "material proprietorship"
+      ],
+      "sanskrit_labels": [
+        "ahaṁ mameti"
+      ],
+      "description": "The egoistic misconception of 'I and mine' — identifying with body, home, family and wealth — which increases life's illusions.",
+      "canonical_definition": "The illusory conception of being the material body and proprietor of home, family and wealth.",
+      "definition_source_refs": [
+        "731111_CONV_DELHI_S01 (SB 5.5.8)"
+      ],
+      "source_occurrence_refs": [
+        "731111_CONV_DELHI_S01_IC_003",
+        "731111_CONV_DELHI_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "731111_CONV_DELHI_S01_ST_aham_mama"
+      ],
+      "defined_by_claim_ids": [
+        "731111_CONV_DELHI_S01_CL_006",
+        "731111_CONV_DELHI_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "731111_CONV_DELHI_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Ontology",
+        "Hermeneutics and Interpretation"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AhamMama",
+        "Concept_FalseProprietorship"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly referenced in quoted SB 5.5.8–9 as the illusion to be given up.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Liberation",
+      "label": "Liberation (mukti)",
+      "type": "state",
+      "aliases": [
+        "mukti",
+        "becomes liberated"
+      ],
+      "sanskrit_labels": [
+        "mukti"
+      ],
+      "description": "The liberated state attained when one gives up the 'I and mine' illusion, upon which one goes to the transcendental world.",
+      "canonical_definition": "Freedom from material bondage attained by severing attachment and the 'I and mine' illusion.",
+      "definition_source_refs": [
+        "731111_CONV_DELHI_S01 (SB 5.5.9)"
+      ],
+      "source_occurrence_refs": [
+        "731111_CONV_DELHI_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "731111_CONV_DELHI_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "731111_CONV_DELHI_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Mukti",
+        "Concept_Liberation"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "high",
+      "confidence_reason": "Directly referenced in quoted SB 5.5.9; liberation is a sensitive topic.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_TranscendentalWorld",
+      "label": "Transcendental world",
+      "type": "place",
+      "aliases": [
+        "spiritual world",
+        "paraṁ"
+      ],
+      "sanskrit_labels": [
+        "param"
+      ],
+      "description": "The transcendental destination reached by the liberated soul.",
+      "canonical_definition": "The spiritual destination attained upon liberation (paraṁ yāti).",
+      "definition_source_refs": [
+        "731111_CONV_DELHI_S01 (SB 5.5.9)"
+      ],
+      "source_occurrence_refs": [
+        "731111_CONV_DELHI_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "731111_CONV_DELHI_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "731111_CONV_DELHI_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpiritualWorld",
+        "Concept_Vaikuntha"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Directly referenced in quoted SB 5.5.9.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualMaster",
+      "label": "Spiritual master (paramahaṁsa guru)",
+      "type": "person",
+      "aliases": [
+        "guru",
+        "paramahaṁsa",
+        "bona fide spiritual master"
+      ],
+      "sanskrit_labels": [
+        "guru",
+        "paramahaṁsa"
+      ],
+      "description": "A spiritually advanced topmost spiritual master whom one should accept on the path back to Godhead.",
+      "canonical_definition": "The elevated paramahaṁsa spiritual master to be accepted as guide in devotional service.",
+      "definition_source_refs": [
+        "731111_CONV_DELHI_S01 (SB 5.5.10)"
+      ],
+      "source_occurrence_refs": [
+        "731111_CONV_DELHI_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "731111_CONV_DELHI_S01_ST_guru",
+        "731111_CONV_DELHI_S01_ST_paramahamsa"
+      ],
+      "defined_by_claim_ids": [
+        "731111_CONV_DELHI_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_005"
+      ],
+      "related_process_chain_ids": [
+        "731111_CONV_DELHI_S01_PC_002"
+      ],
+      "related_instruction_ids": [
+        "731111_CONV_DELHI_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpiritualMaster",
+        "Concept_Guru",
+        "Concept_Paramahamsa"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Directly referenced in quoted SB 5.5.10; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BhaktiYoga",
+      "label": "Bhakti-yoga",
+      "type": "practice",
+      "aliases": [
+        "devotional service",
+        "bhakti-yoga"
+      ],
+      "sanskrit_labels": [
+        "bhakti-yoga"
+      ],
+      "description": "The process of devotional service — hearing, associating with devotees, chanting, celibacy, sense control — by which one is elevated in knowledge and gives up false ego.",
+      "canonical_definition": "The yoga of devotional service culminating in transcendental knowledge and abandonment of false ego.",
+      "definition_source_refs": [
+        "731111_CONV_DELHI_S01 (SB 5.5.10–13)"
+      ],
+      "source_occurrence_refs": [
+        "731111_CONV_DELHI_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "731111_CONV_DELHI_S01_ST_brahmacarya"
+      ],
+      "defined_by_claim_ids": [
+        "731111_CONV_DELHI_S01_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_005"
+      ],
+      "related_process_chain_ids": [
+        "731111_CONV_DELHI_S01_PC_002"
+      ],
+      "related_instruction_ids": [
+        "731111_CONV_DELHI_S01_INS_004",
+        "731111_CONV_DELHI_S01_INS_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BhaktiYoga",
+        "Concept_DevotionalService"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly referenced in quoted SB 5.5.13.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FalseEgo",
+      "label": "False ego (ahaṁ-ākhya)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "ahaṁ-ākhya",
+        "false designation",
+        "liṅga"
+      ],
+      "sanskrit_labels": [
+        "ahaṁ-ākhya"
+      ],
+      "description": "The false ego / false material designation ('I'), to be given up through bhakti-yoga.",
+      "canonical_definition": "The false egoistic material self-designation abandoned by the advanced devotee.",
+      "definition_source_refs": [
+        "731111_CONV_DELHI_S01 (SB 5.5.13)"
+      ],
+      "source_occurrence_refs": [
+        "731111_CONV_DELHI_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "731111_CONV_DELHI_S01_ST_aham_akhya"
+      ],
+      "defined_by_claim_ids": [
+        "731111_CONV_DELHI_S01_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_005"
+      ],
+      "related_process_chain_ids": [
+        "731111_CONV_DELHI_S01_PC_002"
+      ],
+      "related_instruction_ids": [
+        "731111_CONV_DELHI_S01_INS_005"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FalseEgo",
+        "Concept_Ahankara"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Directly referenced in quoted SB 5.5.13.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Celibacy",
+      "label": "Celibacy (brahmacarya)",
+      "type": "practice",
+      "aliases": [
+        "brahmacarya",
+        "celibacy"
+      ],
+      "sanskrit_labels": [
+        "brahmacarya"
+      ],
+      "description": "The practice of celibacy / self-restraint, prescribed in the bhakti-yoga sequence.",
+      "canonical_definition": "Observance of celibacy as part of spiritual discipline on the path of devotion.",
+      "definition_source_refs": [
+        "731111_CONV_DELHI_S01 (SB 5.5.12)"
+      ],
+      "source_occurrence_refs": [
+        "731111_CONV_DELHI_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "731111_CONV_DELHI_S01_ST_brahmacarya"
+      ],
+      "defined_by_claim_ids": [
+        "731111_CONV_DELHI_S01_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_005"
+      ],
+      "related_process_chain_ids": [
+        "731111_CONV_DELHI_S01_PC_002"
+      ],
+      "related_instruction_ids": [
+        "731111_CONV_DELHI_S01_INS_005"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Brahmacarya",
+        "Concept_Celibacy"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Directly referenced in quoted SB 5.5.12.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ToleranceOfDuality",
+      "label": "Tolerance of the duality of pleasure and pain",
+      "type": "practice",
+      "aliases": [
+        "titikṣā",
+        "tolerance",
+        "dvandva-titikṣā"
+      ],
+      "sanskrit_labels": [
+        "dvandva-titikṣā"
+      ],
+      "description": "Toleration of the dualities of pleasure and pain, compared to seasonal changes of summer and winter.",
+      "canonical_definition": "The disciplined tolerance of material dualities on the path of devotional service.",
+      "definition_source_refs": [
+        "731111_CONV_DELHI_S01 (SB 5.5.10)"
+      ],
+      "source_occurrence_refs": [
+        "731111_CONV_DELHI_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "731111_CONV_DELHI_S01_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_005"
+      ],
+      "related_process_chain_ids": [
+        "731111_CONV_DELHI_S01_PC_002"
+      ],
+      "related_instruction_ids": [
+        "731111_CONV_DELHI_S01_INS_003"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Sādhana and Practice",
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Titiksa",
+        "Concept_Tolerance"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Directly referenced in quoted SB 5.5.10.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "731111_CONV_DELHI_S01_CL_001",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "When the living entity is covered by the mode of ignorance, he does not understand the individual living being and the supreme living being, and his mind is subjugated by fruitive activity.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_5_5_6"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "claim_text": "Under the covering of the mode of ignorance, the living entity fails to understand both the individual living being (jīva) and the supreme living being, and his mind is subjugated by fruitive activity.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.6)",
+      "basis_chunk_ids": [
+        "731111_CONV_DELHI_S01_IC_001"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim quoted SB 5.5.6; jīva/Supreme distinction is sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "731111_CONV_DELHI_S01_CL_002",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Therefore, until one has love for Lord Vāsudeva, who is none other than Myself, he is certainly not delivered from having to accept a material body again and again.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_5_5_6"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "claim_text": "Until one develops love for Lord Vāsudeva (the Supreme Personality of Godhead), one is not delivered from accepting a material body repeatedly.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.6)",
+      "basis_chunk_ids": [
+        "731111_CONV_DELHI_S01_IC_001"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim quoted SB 5.5.6; Kṛṣṇa-tattva and soteriology sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "731111_CONV_DELHI_S01_CL_003",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Even though one may be very learned and wise, he is mad if he does not understand that the endeavor for sense gratification is a useless waste of time.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_5_5_7"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "claim_text": "Even a very learned and wise person is effectively mad if he fails to understand that endeavoring for sense gratification is a useless waste of time.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.7)",
+      "basis_chunk_ids": [
+        "731111_CONV_DELHI_S01_IC_002"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim quoted SB 5.5.7.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "731111_CONV_DELHI_S01_CL_004",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Being forgetful of his own interest, he tries to be happy in the material world, centering his interests around his home, which is based on sexual intercourse and which brings him all kinds of material miseries. In this way one is no better than a foolish animal.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_5_5_7"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "claim_text": "Forgetting his true self-interest, a person seeks happiness centered on home (based on sexual intercourse), which brings all kinds of material misery, making him no better than a foolish animal.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.7)",
+      "basis_chunk_ids": [
+        "731111_CONV_DELHI_S01_IC_002"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Sociology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim quoted SB 5.5.7.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "731111_CONV_DELHI_S01_CL_005",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The attraction between male and female is the basic principle of material existence.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_5_5_8"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "claim_text": "The mutual attraction between male and female is the basic principle of material existence.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.8)",
+      "basis_chunk_ids": [
+        "731111_CONV_DELHI_S01_IC_003"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Sociology",
+        "Psychology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim quoted SB 5.5.8.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "731111_CONV_DELHI_S01_CL_006",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "On the basis of this misconception, which ties together the hearts of the male and female, one becomes attracted to his body, home, property, children, relatives and wealth. In this way one increases life's illusions and thinks in terms of \"I and mine.\"",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_5_5_8"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "claim_text": "The male-female misconception ties the hearts together (the knot of the heart), producing attachment to body, home, property, children, relatives and wealth, increasing illusion and the 'I and mine' conception.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.8)",
+      "basis_chunk_ids": [
+        "731111_CONV_DELHI_S01_IC_003"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Ontology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim quoted SB 5.5.8.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "731111_CONV_DELHI_S01_CL_007",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "When the strong knot in the heart of a person implicated in material life due to the results of past action is slackened, one turns away from his attachment to home, wife and children. In this way, one gives up the basic principle of illusion [I and mine] and becomes liberated. Thus one goes to the transcendental world.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_5_5_9"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "claim_text": "When the karma-bound knot in the heart is slackened, one turns away from attachment to home, wife and children, gives up the 'I and mine' illusion, becomes liberated, and goes to the transcendental world.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.9)",
+      "basis_chunk_ids": [
+        "731111_CONV_DELHI_S01_IC_004"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Eschatology",
+        "Ontology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim quoted SB 5.5.9; liberation sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "731111_CONV_DELHI_S01_CL_008",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "O My sons, you should accept a highly elevated paramahaṁsa, a spiritually advanced spiritual master. In this way, you should place your faith and love in Me, the Supreme Personality of Godhead.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_5_5_10"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "claim_text": "One should accept a highly elevated paramahaṁsa spiritual master and thereby place faith and love in the Supreme Personality of Godhead.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.10)",
+      "basis_chunk_ids": [
+        "731111_CONV_DELHI_S01_IC_005"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 89,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim quoted SB 5.5.10; guru-tattva and Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "731111_CONV_DELHI_S01_CL_009",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "You should detest sense gratification and tolerate the duality of pleasure and pain, which are like the seasonal changes of summer and winter... Then undergo all kinds of austerities and penances for the sake of devotional service.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_5_5_10",
+        "SB_5_5_11"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "claim_text": "One should detest sense gratification, tolerate the dualities of pleasure and pain (like summer and winter), and undergo austerities and penances for the sake of devotional service.",
+      "claim_type": "practical",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.10–11)",
+      "basis_chunk_ids": [
+        "731111_CONV_DELHI_S01_IC_005"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Ethics and Character",
+        "Psychology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim quoted SB 5.5.10–11.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "731111_CONV_DELHI_S01_CL_010",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Thus practicing bhakti-yoga, you will patiently and enthusiastically be elevated in knowledge and will be able to give up the false ego.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_5_5_12",
+        "SB_5_5_13"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "claim_text": "By practicing bhakti-yoga (devotional service, hearing, devotee association, chanting, celibacy, sense and mind control), one is patiently and enthusiastically elevated in knowledge and becomes able to give up the false ego.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.12–13)",
+      "basis_chunk_ids": [
+        "731111_CONV_DELHI_S01_IC_005"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice",
+        "Epistemology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 89,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim quoted SB 5.5.12–13.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "731111_CONV_DELHI_S01_REL_001",
+      "applies_to_verse_ids": [
+        "SB_5_5_6",
+        "SB_5_5_7",
+        "SB_5_5_8",
+        "SB_5_5_9",
+        "SB_5_5_10",
+        "SB_5_5_11",
+        "SB_5_5_12",
+        "SB_5_5_13"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "source_node_id": "731111_CONV_DELHI_S01_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "731111_CONV_DELHI_S01_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "731111_CONV_DELHI_S01",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment is explicit in manifest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731111_CONV_DELHI_S01_REL_002",
+      "applies_to_verse_ids": [
+        "SB_5_5_6",
+        "SB_5_5_7",
+        "SB_5_5_8",
+        "SB_5_5_9",
+        "SB_5_5_10"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "source_node_id": "731111_CONV_DELHI_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "731111_CONV_DELHI_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.6)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda recites the verse within the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Representative QUOTES edge; the turn likewise quotes CIT_002..CIT_005.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731111_CONV_DELHI_S01_REL_003",
+      "applies_to_verse_ids": [
+        "SB_5_5_6"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "source_node_id": "731111_CONV_DELHI_S01_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "731111_CONV_DELHI_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.6)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Claim is drawn verbatim from the quoted verse.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "CIT_001 also supports CL_002.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731111_CONV_DELHI_S01_REL_004",
+      "applies_to_verse_ids": [
+        "SB_5_5_6"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "source_node_id": "Concept_IndividualLivingBeing",
+      "source_node_type": "Concept",
+      "relationship_type": "DISTINCT_FROM",
+      "target_node_id": "Concept_SupremeLivingBeing",
+      "target_node_type": "Concept",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.6)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "The verse enumerates both the individual and the supreme living being as separate objects of understanding.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Preserves eternal jīva–Supreme distinction.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731111_CONV_DELHI_S01_REL_005",
+      "applies_to_verse_ids": [
+        "SB_5_5_7"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "source_node_id": "731111_CONV_DELHI_S01_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "731111_CONV_DELHI_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.7)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Psychology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Claim drawn verbatim from quoted verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "CIT_002 also supports CL_004.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731111_CONV_DELHI_S01_REL_006",
+      "applies_to_verse_ids": [
+        "SB_5_5_7"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "source_node_id": "Concept_SenseGratification",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_MaterialExistence",
+      "target_node_type": "Concept",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.7)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Ontology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse links the endeavor for sense gratification to continued material misery/existence; direction inferred from text.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731111_CONV_DELHI_S01_REL_007",
+      "applies_to_verse_ids": [
+        "SB_5_5_8"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "source_node_id": "731111_CONV_DELHI_S01_CIT_003",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "731111_CONV_DELHI_S01_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.8)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Claim drawn verbatim from quoted verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "CIT_003 also supports CL_006.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731111_CONV_DELHI_S01_REL_008",
+      "applies_to_verse_ids": [
+        "SB_5_5_8"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "source_node_id": "Concept_MaleFemaleAttraction",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_KnotInHeart",
+      "target_node_type": "Concept",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.8)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Ontology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Verse states the male-female misconception ties the hearts together (forms the knot).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731111_CONV_DELHI_S01_REL_009",
+      "applies_to_verse_ids": [
+        "SB_5_5_9"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "source_node_id": "731111_CONV_DELHI_S01_CIT_004",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "731111_CONV_DELHI_S01_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.9)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Claim drawn verbatim from quoted verse.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731111_CONV_DELHI_S01_REL_010",
+      "applies_to_verse_ids": [
+        "SB_5_5_10"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "source_node_id": "731111_CONV_DELHI_S01_CIT_005",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "731111_CONV_DELHI_S01_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.10–13)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 89,
+      "confidence_band": "high",
+      "confidence_reason": "Claim drawn verbatim from quoted verse-group.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "CIT_005 also supports CL_009 and CL_010.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731111_CONV_DELHI_S01_REL_011",
+      "applies_to_verse_ids": [
+        "SB_5_5_10"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "source_node_id": "731111_CONV_DELHI_S01_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_SpiritualMaster",
+      "target_node_type": "Concept",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.10)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "The verse instructs acceptance of a paramahaṁsa spiritual master.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731111_CONV_DELHI_S01_REL_012",
+      "applies_to_verse_ids": [
+        "SB_5_5_13"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "source_node_id": "Concept_BhaktiYoga",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_FalseEgo",
+      "target_node_type": "Concept",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.13)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ontology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "high",
+      "confidence_reason": "Verse states that practicing bhakti-yoga enables one to give up the false ego (bhakti-yoga removes false ego).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Directionally: bhakti-yoga enables abandonment of the false ego.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731111_CONV_DELHI_S01_REL_013",
+      "applies_to_verse_ids": [
+        "SB_5_5_6"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "source_node_id": "Concept_LoveForVasudeva",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_Liberation",
+      "target_node_type": "Concept",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.6)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 83,
+      "confidence_band": "high",
+      "confidence_reason": "Verse states that without love for Vāsudeva one is not delivered — hence such love leads to deliverance.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731111_CONV_DELHI_S01_REL_014",
+      "applies_to_verse_ids": [
+        "SB_5_5_10"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "source_node_id": "731111_CONV_DELHI_S01_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "Concept_ToleranceOfDuality",
+      "target_node_type": "Concept",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.10)",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "The verse compares pleasure/pain dualities to summer/winter to teach tolerance.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731111_CONV_DELHI_S01_REL_015",
+      "applies_to_verse_ids": [
+        "SB_5_5_9"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "source_node_id": "731111_CONV_DELHI_S01_CL_007",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "731111_CONV_DELHI_S01_REFUTEDVIEW_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.9)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Soteriology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "high",
+      "confidence_reason": "The liberation teaching corrects/refutes the 'I and mine' illusion as the basic principle of illusion to be given up.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731111_CONV_DELHI_S01_REL_016",
+      "applies_to_verse_ids": [
+        "SB_5_5_6"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "source_node_id": "Concept_ModeOfIgnorance",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_FalseIdentification_IandMine",
+      "target_node_type": "Concept",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.6, 5.5.8)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Psychology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Inferred linkage: ignorance covers understanding (5.5.6) and underlies the 'I and mine' misconception (5.5.8); direction follows the text.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Inferred causal link spanning two quoted verses in the segment.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731111_CONV_DELHI_S01_REL_017",
+      "applies_to_verse_ids": [
+        "SB_5_5_6"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "source_node_id": "Concept_SupremeLivingBeing",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_SupremePersonalityOfGodhead",
+      "target_node_type": "Concept",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.6)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "The verse identifies the supreme living being with Lord Vāsudeva ('who is none other than Myself'); relation flagged for tattva review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Tattva-sensitive identity statement; senior review required.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731111_CONV_DELHI_S01_REL_018",
+      "applies_to_verse_ids": [
+        "SB_5_5_10",
+        "SB_5_5_11",
+        "SB_5_5_12",
+        "SB_5_5_13"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "source_node_id": "731111_CONV_DELHI_S01_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "GIVES_PREACHING_APPLICATION",
+      "target_node_id": "731111_CONV_DELHI_S01_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.10–13)",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "731111_CONV_DELHI_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "The instructional setting (the Lord addressing His sons) frames the guru/bhakti instruction.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "731111_CONV_DELHI_S01_EV_001",
+      "applies_to_verse_ids": [
+        "SB_5_5_6"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.6)",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 5.5.6 (translation), quoted in Delhi, 11 Nov 1973",
+      "raw_text_pointer": "731111_CONV_DELHI_S01_P001",
+      "short_evidence_phrase": "covered by the mode of ignorance... until one has love for Lord Vāsudeva",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim quoted SB 5.5.6 translation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "731111_CONV_DELHI_S01_EV_002",
+      "applies_to_verse_ids": [
+        "SB_5_5_7"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.7)",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 5.5.7 (translation), quoted in Delhi, 11 Nov 1973",
+      "raw_text_pointer": "731111_CONV_DELHI_S01_P002",
+      "short_evidence_phrase": "endeavor for sense gratification is a useless waste of time",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 91,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim quoted SB 5.5.7 translation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "731111_CONV_DELHI_S01_EV_003",
+      "applies_to_verse_ids": [
+        "SB_5_5_8"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.8)",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 5.5.8 (translation), quoted in Delhi, 11 Nov 1973",
+      "raw_text_pointer": "731111_CONV_DELHI_S01_P003",
+      "short_evidence_phrase": "attraction between male and female is the basic principle of material existence",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 91,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim quoted SB 5.5.8 translation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "731111_CONV_DELHI_S01_EV_004",
+      "applies_to_verse_ids": [
+        "SB_5_5_9"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.9)",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 5.5.9 (translation), quoted in Delhi, 11 Nov 1973",
+      "raw_text_pointer": "731111_CONV_DELHI_S01_P004",
+      "short_evidence_phrase": "knot in the heart is slackened... becomes liberated... goes to the transcendental world",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim quoted SB 5.5.9 translation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "731111_CONV_DELHI_S01_EV_005",
+      "applies_to_verse_ids": [
+        "SB_5_5_10",
+        "SB_5_5_11",
+        "SB_5_5_12",
+        "SB_5_5_13"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.10–13)",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 5.5.10–13 (combined translation), quoted in Delhi, 11 Nov 1973",
+      "raw_text_pointer": "731111_CONV_DELHI_S01_P005",
+      "short_evidence_phrase": "accept a highly elevated paramahaṁsa... practicing bhakti-yoga... give up the false ego",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 89,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim quoted SB 5.5.10–13 combined translation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "731111_CONV_DELHI_S01_CIT_001",
+      "applies_to_verse_ids": [
+        "SB_5_5_6"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 5.5.6",
+      "citation_text_or_pointer": "731111_CONV_DELHI_S01_P001",
+      "quoted_text_as_appears": "... vāsudeve\n\nWhen the living entity is covered by the mode of ignorance, he does not understand the individual living being and the supreme living being, and his mind is subjugated by fruitive activity. Therefore, until one has love for Lord Vāsudeva, who is none other than Myself, he is certainly not delivered from having to accept a material body again and again.",
+      "quoted_text_iast": "... vāsudeve",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "When the living entity is covered by the mode of ignorance... he is certainly not delivered from having to accept a material body again and again.",
+      "citation_marker_text": "vāsudeve",
+      "appears_in_paragraph_id": "731111_CONV_DELHI_S01_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "731111_CONV_DELHI_S01_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "731111_CONV_DELHI_S01_CL_001",
+        "731111_CONV_DELHI_S01_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_ModeOfIgnorance",
+        "Concept_IndividualLivingBeing",
+        "Concept_SupremeLivingBeing",
+        "Concept_LoveForVasudeva",
+        "Concept_Transmigration"
+      ],
+      "normalized_reference_candidate": "SB_5_5_6",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation); Kṛṣṇa-dvaipāyana Vyāsa / Śukadeva Gosvāmī (original)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "mixed",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "vāsudeve",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Srimad-Bhagavatam",
+      "canonical_passage_candidate_id": "SB_5_5_6",
+      "linked_prabhupada_translation_node_candidate_id": "SB_5_5_6_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_5_5_6_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.6)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Only the final Sanskrit word 'vāsudeve' is present with the full translation; the reference SB 5.5.6 is inferred from the translation and lecture title range.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "731111_CONV_DELHI_S01_CIT_002",
+      "applies_to_verse_ids": [
+        "SB_5_5_7"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 5.5.7",
+      "citation_text_or_pointer": "731111_CONV_DELHI_S01_P002",
+      "quoted_text_as_appears": "yadā na paśyaty ayathā guṇehāṁ\nsvārthe pramattaḥ sahasā vipaścit\ngata-smṛtir vindati tatra tāpān\nāsādya maithunyam agāram ajñaḥ\n\nEven though one may be very learned and wise, he is mad if he does not understand that the endeavor for sense gratification is a useless waste of time...",
+      "quoted_text_iast": "yadā na paśyaty ayathā guṇehāṁ svārthe pramattaḥ sahasā vipaścit gata-smṛtir vindati tatra tāpān āsādya maithunyam agāram ajñaḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Even though one may be very learned and wise, he is mad if he does not understand that the endeavor for sense gratification is a useless waste of time... In this way one is no better than a foolish animal.",
+      "citation_marker_text": "yadā na paśyaty ayathā guṇehāṁ",
+      "appears_in_paragraph_id": "731111_CONV_DELHI_S01_P002",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "731111_CONV_DELHI_S01_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "731111_CONV_DELHI_S01_CL_003",
+        "731111_CONV_DELHI_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_SenseGratification",
+        "Concept_MaterialExistence"
+      ],
+      "normalized_reference_candidate": "SB_5_5_7",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation); Kṛṣṇa-dvaipāyana Vyāsa / Śukadeva Gosvāmī (original)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "mixed",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "yadā na paśyaty",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Srimad-Bhagavatam",
+      "canonical_passage_candidate_id": "SB_5_5_7",
+      "linked_prabhupada_translation_node_candidate_id": "SB_5_5_7_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_5_5_7_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.7)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Full Sanskrit verse and translation present; reference inferred from lecture title range.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "731111_CONV_DELHI_S01_CIT_003",
+      "applies_to_verse_ids": [
+        "SB_5_5_8"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 5.5.8",
+      "citation_text_or_pointer": "731111_CONV_DELHI_S01_P003",
+      "quoted_text_as_appears": "puṁsaḥ striyā mithunī-bhāvam etaṁ\ntayor mitho hṛdaya-granthim āhuḥ\nato gṛha-kṣetra-sutāpta-vittair\njanasya moho 'yam ahaṁ mameti\n\nThe attraction between male and female is the basic principle of material existence...",
+      "quoted_text_iast": "puṁsaḥ striyā mithunī-bhāvam etaṁ tayor mitho hṛdaya-granthim āhuḥ ato gṛha-kṣetra-sutāpta-vittair janasya moho 'yam ahaṁ mameti",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "The attraction between male and female is the basic principle of material existence... one increases life's illusions and thinks in terms of 'I and mine.'",
+      "citation_marker_text": "puṁsaḥ striyā mithunī-bhāvam etaṁ",
+      "appears_in_paragraph_id": "731111_CONV_DELHI_S01_P003",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "731111_CONV_DELHI_S01_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "731111_CONV_DELHI_S01_CL_005",
+        "731111_CONV_DELHI_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_MaleFemaleAttraction",
+        "Concept_KnotInHeart",
+        "Concept_FalseIdentification_IandMine",
+        "Concept_MaterialExistence"
+      ],
+      "normalized_reference_candidate": "SB_5_5_8",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation); Kṛṣṇa-dvaipāyana Vyāsa / Śukadeva Gosvāmī (original)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "mixed",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "puṁsaḥ striyā",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Srimad-Bhagavatam",
+      "canonical_passage_candidate_id": "SB_5_5_8",
+      "linked_prabhupada_translation_node_candidate_id": "SB_5_5_8_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_5_5_8_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.8)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Full Sanskrit verse and translation present; reference inferred from lecture title range.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "731111_CONV_DELHI_S01_CIT_004",
+      "applies_to_verse_ids": [
+        "SB_5_5_9"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 5.5.9",
+      "citation_text_or_pointer": "731111_CONV_DELHI_S01_P004",
+      "quoted_text_as_appears": "yadā mano-hṛdaya-granthir asya\nkarmānubaddho dṛḍha āślatheta\ntadā janaḥ samparivartate 'smād\nmuktaḥ paraṁ yāty atihāya hetum\n\nWhen the strong knot in the heart of a person implicated in material life due to the results of past action is slackened, one turns away from his attachment to home, wife and children...",
+      "quoted_text_iast": "yadā mano-hṛdaya-granthir asya karmānubaddho dṛḍha āślatheta tadā janaḥ samparivartate 'smād muktaḥ paraṁ yāty atihāya hetum",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "When the strong knot in the heart... is slackened, one turns away from his attachment to home, wife and children... becomes liberated. Thus one goes to the transcendental world.",
+      "citation_marker_text": "yadā mano-hṛdaya-granthir asya",
+      "appears_in_paragraph_id": "731111_CONV_DELHI_S01_P004",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "731111_CONV_DELHI_S01_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "731111_CONV_DELHI_S01_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_KnotInHeart",
+        "Concept_FalseIdentification_IandMine",
+        "Concept_Liberation",
+        "Concept_TranscendentalWorld"
+      ],
+      "normalized_reference_candidate": "SB_5_5_9",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation); Kṛṣṇa-dvaipāyana Vyāsa / Śukadeva Gosvāmī (original)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "mixed",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "yadā mano-hṛdaya-granthir",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Srimad-Bhagavatam",
+      "canonical_passage_candidate_id": "SB_5_5_9",
+      "linked_prabhupada_translation_node_candidate_id": "SB_5_5_9_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_5_5_9_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.9)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Full Sanskrit verse and translation present; reference inferred from lecture title range.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "731111_CONV_DELHI_S01_CIT_005",
+      "applies_to_verse_ids": [
+        "SB_5_5_10",
+        "SB_5_5_11",
+        "SB_5_5_12",
+        "SB_5_5_13"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "citation_scope": "verse_group",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 5.5.10–13",
+      "citation_text_or_pointer": "731111_CONV_DELHI_S01_P005",
+      "quoted_text_as_appears": "haṁse gurau mayi bhaktyānuvṛttyā / vitṛṣṇayā dvandva-titikṣayā ca / sarvatra jantor vyasanāvagatyā / jijñāsayā tapasehā-nivṛttyā // mat-karmabhir mat-kathayā ca nityaṁ / mad-deva-saṅgād guṇa-kīrtanān me / nirvaira-sāmyopaśamena putrā / jihāsayā deha-gehātma-buddheḥ // adhyātma-yogena vivikta-sevayā / prāṇendriyātmābhijayena sadhryak / sac-chraddhayā brahmacaryeṇa śaśvad / asampramādena yamena vācām // sarvatra mad-bhāva-vicakṣaṇena / jñānena vijñāna-virājitena / yogena dhṛty-udyama-sattva-yukto / liṅgaṁ vyapohet kuśalo 'ham-ākhyam\n\nO My sons, you should accept a highly elevated paramahaṁsa... Thus practicing bhakti-yoga, you will patiently and enthusiastically be elevated in knowledge and will be able to give up the false ego.",
+      "quoted_text_iast": "haṁse gurau mayi bhaktyānuvṛttyā vitṛṣṇayā dvandva-titikṣayā ca sarvatra jantor vyasanāvagatyā jijñāsayā tapasehā-nivṛttyā | mat-karmabhir mat-kathayā ca nityaṁ mad-deva-saṅgād guṇa-kīrtanān me nirvaira-sāmyopaśamena putrā jihāsayā deha-gehātma-buddheḥ | adhyātma-yogena vivikta-sevayā prāṇendriyātmābhijayena sadhryak sac-chraddhayā brahmacaryeṇa śaśvad asampramādena yamena vācām | sarvatra mad-bhāva-vicakṣaṇena jñānena vijñāna-virājitena yogena dhṛty-udyama-sattva-yukto liṅgaṁ vyapohet kuśalo 'ham-ākhyam",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "O My sons, you should accept a highly elevated paramahaṁsa, a spiritually advanced spiritual master... Thus practicing bhakti-yoga, you will patiently and enthusiastically be elevated in knowledge and will be able to give up the false ego.",
+      "citation_marker_text": "haṁse gurau mayi bhaktyānuvṛttyā",
+      "appears_in_paragraph_id": "731111_CONV_DELHI_S01_P005",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "731111_CONV_DELHI_S01_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "731111_CONV_DELHI_S01_CL_008",
+        "731111_CONV_DELHI_S01_CL_009",
+        "731111_CONV_DELHI_S01_CL_010"
+      ],
+      "related_concept_ids": [
+        "Concept_SpiritualMaster",
+        "Concept_SupremePersonalityOfGodhead",
+        "Concept_BhaktiYoga",
+        "Concept_FalseEgo",
+        "Concept_Celibacy",
+        "Concept_ToleranceOfDuality",
+        "Concept_SenseGratification"
+      ],
+      "normalized_reference_candidate": "SB_5_5_10_13",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation); Kṛṣṇa-dvaipāyana Vyāsa / Śukadeva Gosvāmī (original)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "mixed",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "haṁse gurau mayi",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Srimad-Bhagavatam",
+      "canonical_passage_candidate_id": "SB_5_5_10_13",
+      "linked_prabhupada_translation_node_candidate_id": "SB_5_5_10_13_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_5_5_10_13_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.10–13)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Four Sanskrit verses with a single combined translation present; reference range inferred from lecture title.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "731111_CONV_DELHI_S01_ANALOGY_001",
+      "applies_to_verse_ids": [
+        "SB_5_5_10"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "scope": "quoted_scripture",
+      "analogy_type": "scriptural_analogy",
+      "title_or_label": "Pleasure and pain are like summer and winter",
+      "source_domain": "Seasonal changes (summer and winter)",
+      "target_domain": "The duality of material pleasure and pain",
+      "analogy_summary": "The duality of pleasure and pain should be tolerated just as one tolerates the seasonal changes of summer and winter — they come and go and are to be endured, not disturbed by.",
+      "illustrates_claim_ids": [
+        "731111_CONV_DELHI_S01_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_ToleranceOfDuality"
+      ],
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.10)",
+      "limitations": "The comparison illustrates the transient, to-be-tolerated nature of dualities; it does not imply pleasure and pain are identical in cause or that all seasonal analogies carry over.",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "The analogy is stated verbatim in the quoted translation.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "731111_CONV_DELHI_S01_REFUTEDVIEW_001",
+      "applies_to_verse_ids": [
+        "SB_5_5_8",
+        "SB_5_5_9"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "scope": "quoted_scripture",
+      "view_label": "The 'I and mine' bodily conception as reality",
+      "view_summary": "The misconception that one truly is the material body and the proprietor of home, wife, children, relatives and wealth ('I and mine'), treated as the real self-interest and basis of happiness.",
+      "who_or_what_holds_view": "The conditioned living entity under the mode of ignorance; materialistic persons implicated in material life",
+      "refuted_by_claim_ids": [
+        "731111_CONV_DELHI_S01_CL_007"
+      ],
+      "corrected_view_claim_ids": [
+        "731111_CONV_DELHI_S01_CL_007",
+        "731111_CONV_DELHI_S01_CL_002"
+      ],
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.8–9)",
+      "refutation_reason": "The scripture explicitly calls 'I and mine' the basic principle of illusion, which is given up upon slackening of the heart-knot, leading to liberation; thus it is an illusion, not reality.",
+      "domain_tags": [
+        "Ontology",
+        "Psychology",
+        "Soteriology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "The verse itself labels 'I and mine' as the basic principle of illusion to be abandoned.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "731111_CONV_DELHI_S01_PC_001",
+      "applies_to_verse_ids": [
+        "SB_5_5_9"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "process_chain_scope": "quoted_scripture",
+      "title": "Slackening of the heart-knot leading to liberation",
+      "process_type": "spiritual_progression",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.9)",
+      "central_claim_id": "731111_CONV_DELHI_S01_CL_007",
+      "related_concept_ids": [
+        "Concept_KnotInHeart",
+        "Concept_FalseIdentification_IandMine",
+        "Concept_Liberation",
+        "Concept_TranscendentalWorld"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Ontology",
+        "Eschatology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "731111_CONV_DELHI_S01_PC_001_STEP_001",
+          "step_label": "knot slackened",
+          "step_description": "The strong karma-bound knot in the heart is slackened.",
+          "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.9)",
+          "related_concept_ids": [
+            "Concept_KnotInHeart"
+          ],
+          "leads_to_step_id": "731111_CONV_DELHI_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "731111_CONV_DELHI_S01_PC_001_STEP_002",
+          "step_label": "turns from attachment",
+          "step_description": "One turns away from attachment to home, wife and children.",
+          "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.9)",
+          "related_concept_ids": [],
+          "leads_to_step_id": "731111_CONV_DELHI_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "731111_CONV_DELHI_S01_PC_001_STEP_003",
+          "step_label": "gives up 'I and mine'",
+          "step_description": "One gives up the basic principle of illusion, the 'I and mine' conception.",
+          "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.9)",
+          "related_concept_ids": [
+            "Concept_FalseIdentification_IandMine"
+          ],
+          "leads_to_step_id": "731111_CONV_DELHI_S01_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "731111_CONV_DELHI_S01_PC_001_STEP_004",
+          "step_label": "becomes liberated",
+          "step_description": "One becomes liberated (mukta).",
+          "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.9)",
+          "related_concept_ids": [
+            "Concept_Liberation"
+          ],
+          "leads_to_step_id": "731111_CONV_DELHI_S01_PC_001_STEP_005"
+        },
+        {
+          "step_number": 5,
+          "step_id": "731111_CONV_DELHI_S01_PC_001_STEP_005",
+          "step_label": "goes to transcendental world",
+          "step_description": "One goes to the transcendental (spiritual) world.",
+          "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.9)",
+          "related_concept_ids": [
+            "Concept_TranscendentalWorld"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Sequence stated explicitly in quoted SB 5.5.9; liberation sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "process_chain_id": "731111_CONV_DELHI_S01_PC_002",
+      "applies_to_verse_ids": [
+        "SB_5_5_10",
+        "SB_5_5_11",
+        "SB_5_5_12",
+        "SB_5_5_13"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "process_chain_scope": "quoted_scripture",
+      "title": "Bhakti-yoga instruction-sequence culminating in giving up false ego",
+      "process_type": "instruction_sequence",
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.10–13)",
+      "central_claim_id": "731111_CONV_DELHI_S01_CL_010",
+      "related_concept_ids": [
+        "Concept_SpiritualMaster",
+        "Concept_SupremePersonalityOfGodhead",
+        "Concept_ToleranceOfDuality",
+        "Concept_BhaktiYoga",
+        "Concept_Celibacy",
+        "Concept_FalseEgo"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice",
+        "Epistemology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "731111_CONV_DELHI_S01_PC_002_STEP_001",
+          "step_label": "accept paramahaṁsa guru",
+          "step_description": "Accept a highly elevated paramahaṁsa spiritual master.",
+          "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.10)",
+          "related_concept_ids": [
+            "Concept_SpiritualMaster"
+          ],
+          "leads_to_step_id": "731111_CONV_DELHI_S01_PC_002_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "731111_CONV_DELHI_S01_PC_002_STEP_002",
+          "step_label": "faith and love in the Lord",
+          "step_description": "Place faith and love in the Supreme Personality of Godhead.",
+          "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.10)",
+          "related_concept_ids": [
+            "Concept_SupremePersonalityOfGodhead"
+          ],
+          "leads_to_step_id": "731111_CONV_DELHI_S01_PC_002_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "731111_CONV_DELHI_S01_PC_002_STEP_003",
+          "step_label": "detest sense gratification, tolerate duality",
+          "step_description": "Detest sense gratification and tolerate the dualities of pleasure and pain.",
+          "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.10)",
+          "related_concept_ids": [
+            "Concept_SenseGratification",
+            "Concept_ToleranceOfDuality"
+          ],
+          "leads_to_step_id": "731111_CONV_DELHI_S01_PC_002_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "731111_CONV_DELHI_S01_PC_002_STEP_004",
+          "step_label": "austerity and devotional service",
+          "step_description": "Perform austerities and engage in devotional service — hearing about the Lord, associating with devotees, chanting and glorifying Him.",
+          "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.11)",
+          "related_concept_ids": [
+            "Concept_BhaktiYoga"
+          ],
+          "leads_to_step_id": "731111_CONV_DELHI_S01_PC_002_STEP_005"
+        },
+        {
+          "step_number": 5,
+          "step_id": "731111_CONV_DELHI_S01_PC_002_STEP_005",
+          "step_label": "celibacy and sense control",
+          "step_description": "Observe celibacy, control the life air, mind and senses, and avoid unnecessary talk.",
+          "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.12)",
+          "related_concept_ids": [
+            "Concept_Celibacy"
+          ],
+          "leads_to_step_id": "731111_CONV_DELHI_S01_PC_002_STEP_006"
+        },
+        {
+          "step_number": 6,
+          "step_id": "731111_CONV_DELHI_S01_PC_002_STEP_006",
+          "step_label": "elevated in knowledge, give up false ego",
+          "step_description": "Thus practicing bhakti-yoga, one is elevated in knowledge and able to give up the false ego.",
+          "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.13)",
+          "related_concept_ids": [
+            "Concept_BhaktiYoga",
+            "Concept_FalseEgo"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "confidence_score_percent": 87,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Sequence stated in quoted SB 5.5.10–13; guru-tattva and bhakti sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "731111_CONV_DELHI_S01_INS_001",
+      "applies_to_verse_ids": [
+        "SB_5_5_10"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "authority_instruction",
+      "instruction": "Accept a highly elevated paramahaṁsa — a spiritually advanced bona fide spiritual master.",
+      "basis_claim_ids": [
+        "731111_CONV_DELHI_S01_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_SpiritualMaster"
+      ],
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.10)",
+      "application_domains": [
+        "guru_tattva",
+        "devotee_training",
+        "preaching_content"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "confidence_score_percent": 87,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Directly instructed in quoted SB 5.5.10; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "731111_CONV_DELHI_S01_INS_002",
+      "applies_to_verse_ids": [
+        "SB_5_5_10"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Place your faith and love in the Supreme Personality of Godhead.",
+      "basis_claim_ids": [
+        "731111_CONV_DELHI_S01_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_SupremePersonalityOfGodhead",
+        "Concept_LoveForVasudeva"
+      ],
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.10)",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Directly instructed in quoted SB 5.5.10; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "731111_CONV_DELHI_S01_INS_003",
+      "applies_to_verse_ids": [
+        "SB_5_5_10"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "avoidance_instruction",
+      "instruction": "Detest sense gratification and tolerate the duality of pleasure and pain, as one tolerates summer and winter.",
+      "basis_claim_ids": [
+        "731111_CONV_DELHI_S01_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_SenseGratification",
+        "Concept_ToleranceOfDuality"
+      ],
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.10)",
+      "application_domains": [
+        "devotee_training",
+        "spiritual_counseling",
+        "class_material"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Directly instructed in quoted SB 5.5.10.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "731111_CONV_DELHI_S01_INS_004",
+      "applies_to_verse_ids": [
+        "SB_5_5_11"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Engage in devotional service: listen to discussions about the Supreme Lord, always associate with devotees, and chant and glorify Him.",
+      "basis_claim_ids": [
+        "731111_CONV_DELHI_S01_CL_010"
+      ],
+      "related_concept_ids": [
+        "Concept_BhaktiYoga"
+      ],
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.11)",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "sadhana"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Directly instructed in quoted SB 5.5.11.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "731111_CONV_DELHI_S01_INS_005",
+      "applies_to_verse_ids": [
+        "SB_5_5_12",
+        "SB_5_5_13"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Observe celibacy, control the life air, mind and senses, avoid unnecessary talk, and thus practicing bhakti-yoga give up the false ego.",
+      "basis_claim_ids": [
+        "731111_CONV_DELHI_S01_CL_010"
+      ],
+      "related_concept_ids": [
+        "Concept_Celibacy",
+        "Concept_BhaktiYoga",
+        "Concept_FalseEgo"
+      ],
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.12–13)",
+      "application_domains": [
+        "devotee_training",
+        "sadhana",
+        "class_material"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "confidence_score_percent": 87,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Directly instructed in quoted SB 5.5.12–13.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "731111_CONV_DELHI_S01_ST_001",
+      "applies_to_verse_ids": [
+        "SB_5_5_6",
+        "SB_5_5_10",
+        "SB_5_5_11",
+        "SB_5_5_12",
+        "SB_5_5_13"
+      ],
+      "applies_to_segment_ids": [
+        "731111_CONV_DELHI_S01"
+      ],
+      "story_scope": "quoted_scripture",
+      "story_or_event_type": "instructional_relationship",
+      "title_or_short_label": "The Supreme Lord instructs His sons on the path back to Godhead",
+      "narrator_or_speaker": "The Supreme Lord (Vāsudeva), addressing 'O My sons', as quoted within Śrīmad-Bhāgavatam 5.5",
+      "speaker_status": "narrator",
+      "story_summary": "Within the quoted verses the speaker addresses 'O My sons' (putrāḥ), identifies Himself with Lord Vāsudeva ('none other than Myself'), and delivers a graded instruction for liberation and devotional service — establishing a father/instructor-to-sons (guru-disciple) instructional relationship.",
+      "characters_or_persons": [
+        "The Supreme Lord / Vāsudeva (speaker)",
+        "His sons (addressed)"
+      ],
+      "places": [],
+      "time_context": null,
+      "source_text_reference": "731111_CONV_DELHI_S01 (SB 5.5.6, 5.5.10–13)",
+      "teaching_purpose": "establishes_instructional_relationship",
+      "related_claim_ids": [
+        "731111_CONV_DELHI_S01_CL_002",
+        "731111_CONV_DELHI_S01_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_SpiritualMaster",
+        "Concept_SupremePersonalityOfGodhead"
+      ],
+      "related_verse_ids": [
+        "SB_5_5_6",
+        "SB_5_5_10",
+        "SB_5_5_11",
+        "SB_5_5_12",
+        "SB_5_5_13"
+      ],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "731111_CONV_DELHI_S01_IC_001",
+        "731111_CONV_DELHI_S01_IC_005"
+      ],
+      "related_analogy_ids": [
+        "731111_CONV_DELHI_S01_ANALOGY_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "confidence_score_percent": 82,
+      "confidence_band": "high",
+      "confidence_reason": "The instructional 'O My sons' framing and the Lord's self-identification are explicit in the quoted verses; the identity of the speaker (traditionally Ṛṣabhadeva) is not named inside the target segment, so it is left generic.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": true,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "strong_supporting_authority",
+      "limitations": "The speaker is not explicitly named within the target segment; attribution to Ṛṣabhadeva would require the surrounding chapter context and is therefore not asserted here.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Jiva-tattva",
+    "Theology / Bhagavat-tattva",
+    "Ontology",
+    "Soteriology",
+    "Eschatology",
+    "Psychology",
+    "Bhakti Science",
+    "Sādhana and Practice",
+    "Epistemology",
+    "Ethics and Character",
+    "Consciousness Studies",
+    "Scriptural Citation Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "731111_CONV_DELHI_S01_SF_001",
+      "topic": "jiva-tattva and Krishna-tattva",
+      "detail": "The segment (SB 5.5.6) distinguishes the individual living being from the supreme living being and identifies the Supreme with Lord Vāsudeva; requires senior review to preserve the eternal distinction.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "731111_CONV_DELHI_S01_SF_002",
+      "topic": "guru-tattva",
+      "detail": "SB 5.5.10 instructs acceptance of a paramahaṁsa spiritual master; guru-tattva is sensitive and requires senior review.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "731111_CONV_DELHI_S01_SF_003",
+      "topic": "liberation (mukti)",
+      "detail": "SB 5.5.9 describes liberation and attainment of the transcendental world; liberation is a sensitive topic requiring senior review.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "timestamp",
+      "layer_or_field": "source_hierarchy.timestamp_start / timestamp_end",
+      "description": "No timestamps or character offsets are supplied for the segment; segment identity is preserved via segment_id and segment_index.",
+      "impact": "low",
+      "action_required": "Align timestamps/char offsets in a later pass; no re-extraction needed due to stable IDs."
+    },
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "scriptural_source_nodes[0] (SB 5.5.6)",
+      "description": "Only the final Sanskrit word 'vāsudeve' of SB 5.5.6 is present in the transcript; the full Sanskrit verse text was not supplied, only its translation.",
+      "impact": "medium",
+      "action_required": "Verify SB 5.5.6 Sanskrit from canonical source during registry normalization."
+    },
+    {
+      "gap_type": "authority_profile",
+      "layer_or_field": "lecture metadata authority_code vs speaker_turn authority_code",
+      "description": "Lecture metadata declares authority_code P0C (conversational) while the target-segment speaker_turn manifest declares P0B (lecture). The segment is a verbatim SB verse recitation; quoting-context authority was taken as P0B per the per-turn manifest, and quoted-scripture content as P0A (Prabhupāda-commented SB).",
+      "impact": "medium",
+      "action_required": "Human reviewer to confirm correct source-unit authority tier (P0B vs P0C) for this CONV recitation unit."
+    },
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "verse reference numbers",
+      "description": "Individual verse numbers (SB 5.5.6–13) are inferred from the lecture title range and the standard SB text; the transcript does not label each quoted verse with its number.",
+      "impact": "low",
+      "action_required": "Confirm per-verse numbering during citation registry normalization."
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "Lecture metadata authority_code is P0C but the target-segment is verbatim SB (Prabhupāda-commented scripture). Quoted-scripture content carries P0A; quoting context carries P0B per the speaker_turn manifest. A human should reconcile the unit-level authority tier.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment touches jīva-tattva, Kṛṣṇa-tattva, guru-tattva, and liberation; relevant nodes carry senior_review_required: true.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "question_nodes, answer_nodes, and cross_segment_link_candidates are empty: the target segment is a continuous verse recitation with no audience Q&A (has_audience_qa=false) and no explicit back/forward reference requiring a cross-segment link (segment 2 continues the same SB 5.5 instruction but the target does not itself refer to it).",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "SOURCE_LAYER_CONTAMINATION",
+      "detail": "No contamination detected: all quoted scripture is represented as scriptural_source_nodes and not absorbed into the segment's own transcript wording; the segment contains no original (non-quoted) Prabhupāda commentary.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 14,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 11,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "NOT_AVAILABLE",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Unit-level authority tier (P0C metadata vs P0B turn manifest) needs human reconciliation; see source_gap_report and validation_warnings."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [],
+  "emergent_discoveries": {
+    "discovery_summary": "No novelty beyond the registered schema: the segment is a standard SB verse recitation (ontology, jīva/Bhagavat-tattva, soteriology, bhakti sādhana) fully representable by existing domains, node types, relationship types, and chunk/claim types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_731111_CONV_DELHI_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "All source-specific node IDs use the segment prefix 731111_CONV_DELHI_S01_. Concept IDs (Concept_*) are intentionally global canonical registry IDs per P0.5 and are not source-prefixed."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "731111_CONV_DELHI_S01_REL_017 (MANIFESTS_AS between Supreme living being and Supreme Personality of Godhead) flagged NEEDS_SENIOR_REVIEW as a tattva-sensitive identity statement."
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": null,
+    "notes": "Content is verbatim quoted Śrīmad-Bhāgavatam (P0A) with no unsafe interpretive gloss added. Sensitive tattva topics are flagged for senior review but no risky rewording was introduced by the extractor."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Reconcile unit-level authority tier (P0C metadata vs P0B turn manifest) for this CONV recitation unit.",
+      "Verify per-verse SB 5.5.6–13 numbering and the full SB 5.5.6 Sanskrit text during citation registry normalization."
+    ],
+    "minor_improvements": [
+      "Attach timestamps/char offsets when available.",
+      "Confirm the traditional speaker (Ṛṣabhadeva) using full chapter context before asserting speaker identity."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

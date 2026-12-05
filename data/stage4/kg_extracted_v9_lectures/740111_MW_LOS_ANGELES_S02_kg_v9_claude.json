@@ -1,0 +1,3966 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "740111_MW_LOS_ANGELES_S02",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "740111_MW_LOS_ANGELES_S02",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "740111_MW_LOS_ANGELES.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_740111_MW_LOS_ANGELES_S02",
+    "lecture_id": "740111_MW_LOS_ANGELES",
+    "title": "Morning Walk",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "740111_MW_LOS_ANGELES_S02",
+    "segment_index": 2,
+    "total_segments": 5,
+    "previous_segment_id": "740111_MW_LOS_ANGELES_S01",
+    "next_segment_id": "740111_MW_LOS_ANGELES_S03",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 740111_MW_LOS_ANGELES_S02>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 740111_MW_LOS_ANGELES_S02>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": "Morning Walk",
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "Primarily English with quoted Sanskrit verses and terms (BG 18.66, SB 5.5.18, Brs 1.1.11, maxim phalena paricīyate).",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda",
+    "section_type": "qa_segment",
+    "date": "1974-01-11",
+    "place": "Los Angeles",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "740111_MW_LOS_ANGELES",
+    "canonical_source_reference": "Morning Walk, Los Angeles, January 11, 1974, segment S02",
+    "raw_text_ref": "740111_MW_LOS_ANGELES_S02",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "740111_MW_LOS_ANGELES",
+    "lecture_title": "Morning Walk",
+    "date_iso": "1974-01-11",
+    "location": "Los Angeles",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "740111_MW_LOS_ANGELES_S02",
+    "segment_index": 2,
+    "boundary_type": "speaker_turn_block",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Candanācārya: So also our children, like that? ... Prabhupāda: ... Therefore they are called Māyāvādīs.",
+    "verse_refs": [
+      "SB_5_5_18",
+      "BG_18_66",
+      "BRS_1_1_11"
+    ],
+    "segment_discussed_refs": [
+      "SB_5_5_18",
+      "BG_18_66",
+      "BRS_1_1_11"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [
+      "SB_5_5_18",
+      "BG_18_66",
+      "BRS_1_1_11"
+    ],
+    "basis_ref_confidence_score_percent": 85,
+    "speaker_turns": [
+      {
+        "turn_id": "740111_MW_LOS_ANGELES_S02_T001",
+        "speaker": "Candanācārya",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "So also our children, like that?",
+        "source_text_reference": "S02 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740111_MW_LOS_ANGELES_S02_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "clarification",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Eh? Eh?",
+        "source_text_reference": "S02 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740111_MW_LOS_ANGELES_S02_T003",
+        "speaker": "Candanācārya",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Also...",
+        "source_text_reference": "S02 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740111_MW_LOS_ANGELES_S02_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes, if you love children for making them Kṛṣṇa conscious, then it is loving Kṛṣṇa. ... Simply criticizing is no use. We want to see practical. Do you understand or not?",
+        "source_text_reference": "S02 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740111_MW_LOS_ANGELES_S02_T005",
+        "speaker": "Candanācārya",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "confirmation",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes.",
+        "source_text_reference": "S02 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740111_MW_LOS_ANGELES_S02_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. \"You were also given the equal chance...\" ... They do not know the distinction between māyā and reality. Everything māyā. Therefore they are called Māyāvādīs.",
+        "source_text_reference": "S02 turn 6",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "740111_MW_LOS_ANGELES_S02",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_740111_MW_LOS_ANGELES_S02",
+      "node_type": "LectureSegment",
+      "label": "Morning Walk LA 1974-01-11 Segment S02",
+      "work_id": "740111_MW_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "parent_node_id": "740111_MW_LOS_ANGELES",
+      "source_text_reference": "S02",
+      "canonical_source_reference": "Morning Walk, Los Angeles, Jan 11 1974, S02",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries explicit in input.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_740111_MW_LOS_ANGELES_S02_T004",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda answer turn (children / love of Kṛṣṇa)",
+      "work_id": "740111_MW_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "parent_node_id": "LECTURE_740111_MW_LOS_ANGELES_S02",
+      "source_text_reference": "S02 turn 4",
+      "canonical_source_reference": "Morning Walk LA Jan 11 1974 S02 T004",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in transcript.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_740111_MW_LOS_ANGELES_S02_T006",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn (qualification / desirelessness / Māyāvāda)",
+      "work_id": "740111_MW_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 6,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "parent_node_id": "LECTURE_740111_MW_LOS_ANGELES_S02",
+      "source_text_reference": "S02 turn 6",
+      "canonical_source_reference": "Morning Walk LA Jan 11 1974 S02 T006",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; contains Māyāvāda sensitive content.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_740111_MW_LOS_ANGELES_S02_T001",
+      "node_type": "Question",
+      "label": "Candanācārya question: children like that?",
+      "work_id": "740111_MW_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "parent_node_id": "LECTURE_740111_MW_LOS_ANGELES_S02",
+      "source_text_reference": "S02 turn 1",
+      "canonical_source_reference": "Morning Walk LA Jan 11 1974 S02 T001",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_740111_MW_LOS_ANGELES_S02_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Yes, if you love children for making them Kṛṣṇa conscious, then it is loving Kṛṣṇa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_66"
+      ],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "parent_ref": "LECTURE_740111_MW_LOS_ANGELES_S02_T004",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Yes, if you love children for making them Kṛṣṇa conscious, then it is loving Kṛṣṇa. Kṛṣṇa wants sarva-dharmān parityajya mām ekaṁ śaraṇaṁ vraja.",
+      "source_text_reference": "S02 turn 4",
+      "summary": "Loving one's children for the purpose of making them Kṛṣṇa conscious is itself an act of loving Kṛṣṇa.",
+      "answers_questions": [
+        "740111_MW_LOS_ANGELES_S02_Q_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_REL_001"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda; conversational source caps canonical weight.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_740111_MW_LOS_ANGELES_S02_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "The Bhāgavata says, pitā na sa syāj jananī na sā syāt ... na mocayed yaḥ samupeta-mṛtyum",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_5_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "parent_ref": "LECTURE_740111_MW_LOS_ANGELES_S02_T004",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "The Bhāgavata says, pitā na sa syāj jananī na sā syāt: 'One should not become father, one should not become mother...' na mocayed yaḥ samupeta-mṛtyum, '...if he cannot deliver the children from the imminent hands of death.' ... So if you cannot make your children Kṛṣṇa conscious and stop their death, birth and death process, then don't become a father.",
+      "source_text_reference": "S02 turn 4",
+      "summary": "Per SB 5.5.18, one should not become a parent unless one can deliver one's children from repeated birth and death; this is possible only through Kṛṣṇa consciousness.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Soteriology",
+        "Eschatology",
+        "Sociology"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_002",
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Scripture quoted and paraphrased by Prabhupāda; strong support, conversational context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_740111_MW_LOS_ANGELES_S02_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "This is the sign of love. 'I love Kṛṣṇa, but I do nothing for Kṛṣṇa,' that is nonsense.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "parent_ref": "LECTURE_740111_MW_LOS_ANGELES_S02_T004",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Because unless you love Kṛṣṇa, why you should be interested to make others Kṛṣṇa conscious? ... This is the sign of love. 'I love Kṛṣṇa, but I do nothing for Kṛṣṇa,' that is nonsense.",
+      "source_text_reference": "S02 turn 4",
+      "summary": "Working hard to make others Kṛṣṇa conscious is the sign of genuine love of Kṛṣṇa; professing love while doing nothing is false.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Preaching and Mission Layer",
+        "Ethics and Character"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_740111_MW_LOS_ANGELES_S02_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Simply by criticizing, one does not become a very confidential devotee. Where is the action? ... Phalena paricīyate.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "parent_ref": "LECTURE_740111_MW_LOS_ANGELES_S02_T006",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "So simply by criticizing, one does not become a very confidential devotee. Where is the action? What he has done? That is required. Phalena paricīyate.",
+      "source_text_reference": "S02 turn 6",
+      "summary": "One does not become a confidential devotee merely by criticizing; devotion is recognized by practical result/action (phalena paricīyate).",
+      "answers_questions": [],
+      "domain_tags": [
+        "Epistemology",
+        "Ethics and Character",
+        "Bhakti Science"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_REL_012"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_INS_003"
+      ],
+      "story_or_event_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_STORY_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; touches guru/godbrother sensitivity requiring senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_740111_MW_LOS_ANGELES_S02_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "He gives opportunity to the proper person. ... If you want to become manager of a firm, the proprietor of the firm will see whether you are able to do that.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "parent_ref": "LECTURE_740111_MW_LOS_ANGELES_S02_T006",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Unless Kṛṣṇa gives opportunity, nobody can serve Kṛṣṇa. But He gives opportunity to the proper person. ... This is reciprocal. Just like this śloka we were studying today. Kṛṣṇa becomes sārathi. Does Kṛṣṇa go to become sārathi of a rascal and fool? He becomes sārathi of Arjuna.",
+      "source_text_reference": "S02 turn 6",
+      "summary": "Kṛṣṇa gives the opportunity to serve Him only to the qualified/proper person; service is reciprocal, as shown by His becoming Arjuna's charioteer rather than a fool's.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_REL_010",
+        "LECTURE_740111_MW_LOS_ANGELES_S02_REL_011"
+      ],
+      "process_chain_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_STORY_002"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated with firm-manager analogy and Arjuna example.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_740111_MW_LOS_ANGELES_S02_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "First deserve, then desire. ... that is explained = anyābhilāṣitā-śūnyam. When you become completely desireless for anything material, then bhakti begins.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BRS_1_1_11"
+      ],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "parent_ref": "LECTURE_740111_MW_LOS_ANGELES_S02_T006",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "First of all qualify. First deserve, then desire. ... The first is desire = 'I desire to serve Kṛṣṇa.' That is the beginning. ... And that is explained = anyābhilāṣitā-śūnyam. When you become completely desireless for anything material, then bhakti begins. That is desirelessness. Desirelessness means not to desire anything material.",
+      "source_text_reference": "S02 turn 6",
+      "summary": "One must first deserve (qualify) then desire; the beginning is the desire to serve Kṛṣṇa. Real desirelessness (anyābhilāṣitā-śūnyam) means freedom from all material desire, upon which bhakti begins.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_008",
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_009",
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_010"
+      ],
+      "relationship_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_REL_007",
+        "LECTURE_740111_MW_LOS_ANGELES_S02_REL_008",
+        "LECTURE_740111_MW_LOS_ANGELES_S02_REL_014"
+      ],
+      "process_chain_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_PC_002"
+      ],
+      "instruction_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_INS_004",
+        "LECTURE_740111_MW_LOS_ANGELES_S02_INS_005"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Definition directly stated and backed by cited BRS 1.1.11.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_740111_MW_LOS_ANGELES_S02_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Their Māyāvādī philosophy, that 'Everything is māyā, and therefore Kṛṣṇa is māyā,' ... They do not know the distinction between māyā and reality.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "parent_ref": "LECTURE_740111_MW_LOS_ANGELES_S02_T006",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "Their Māyāvādī philosophy, that 'Everything is māyā, and therefore Kṛṣṇa is māyā,' that is called Māyāvādī. They do not know the distinction between māyā and reality. Everything māyā. Therefore they are called Māyāvādīs.",
+      "source_text_reference": "S02 turn 6",
+      "summary": "The Māyāvādī philosophy holds that everything, including Kṛṣṇa, is māyā; they fail to distinguish māyā from reality. Prabhupāda identifies this as the defining error of Māyāvāda.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Hermeneutics and Interpretation",
+        "Ontology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_011"
+      ],
+      "relationship_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated refutation of Māyāvāda; sensitive topic requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_740111_MW_LOS_ANGELES_S02_SKT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "māyā",
+      "legacy_transliteration": "maya",
+      "base_form": "māyā",
+      "english_gloss": "illusion; the Lord's deluding material energy",
+      "grammar_note": null,
+      "source_text_reference": "S02 turn 6",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Maya",
+        "Concept_MayavadaPhilosophy"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken explicitly in segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_740111_MW_LOS_ANGELES_S02_SKT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "bhakti",
+      "legacy_transliteration": "bhakti",
+      "base_form": "bhakti",
+      "english_gloss": "devotional service to the Supreme Lord",
+      "grammar_note": null,
+      "source_text_reference": "S02 turn 6",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Bhakti",
+        "Concept_Desirelessness"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken explicitly in segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_740111_MW_LOS_ANGELES_S02_SKT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "sārathi",
+      "legacy_transliteration": "sarathi",
+      "base_form": "sārathi",
+      "english_gloss": "charioteer",
+      "grammar_note": null,
+      "source_text_reference": "S02 turn 6",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Krishna",
+        "Concept_Arjuna"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken explicitly in segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_740111_MW_LOS_ANGELES_S02_SKT_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "other",
+      "sanskrit": null,
+      "iast": "phalena paricīyate",
+      "legacy_transliteration": "phalena pariciyate",
+      "base_form": "phalena paricīyate",
+      "english_gloss": "one is recognized (judged) by the result/fruit of one's work (a nyāya maxim)",
+      "grammar_note": "logical maxim / proverb",
+      "source_text_reference": "S02 turn 6",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_PreachingMission"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Maxim quoted by Prabhupāda; not a scripture verse citation.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_740111_MW_LOS_ANGELES_S02_SKT_005",
+      "applies_to_verse_ids": [
+        "BRS_1_1_11"
+      ],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "anyābhilāṣitā-śūnyam",
+      "legacy_transliteration": "anyabhilasita-sunyam",
+      "base_form": "anyābhilāṣitā-śūnya",
+      "english_gloss": "free from all desires other than those for the service of the Lord",
+      "grammar_note": "anya (other) + abhilāṣitā (desire) + śūnyam (devoid of)",
+      "source_text_reference": "S02 turn 6",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "anya",
+        "abhilāṣitā",
+        "śūnyam"
+      ],
+      "related_concepts": [
+        "Concept_Desirelessness",
+        "Concept_Bhakti"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "S2",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted from Bhakti-rasāmṛta-sindhu 1.1.11 (Rūpa Gosvāmī) as cited by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_LoveOfKrishna",
+      "label": "Love of Kṛṣṇa",
+      "type": "theological_entity",
+      "aliases": [
+        "Kṛṣṇa-prema (pre-liminary sense)",
+        "loving Kṛṣṇa"
+      ],
+      "sanskrit_labels": [],
+      "description": "Genuine love of Kṛṣṇa, expressed through acting to make oneself and others Kṛṣṇa conscious.",
+      "canonical_definition": "Love of Kṛṣṇa is evidenced by active endeavor to engage oneself and others in Kṛṣṇa consciousness.",
+      "definition_source_refs": [
+        "S02 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "S02 turn 4"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_001",
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_INS_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_LoveOfGodhead",
+        "Concept_KrishnaPrema"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly described in segment; canonical ID is a merge candidate.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaConsciousness",
+      "label": "Kṛṣṇa Consciousness",
+      "type": "state",
+      "aliases": [
+        "KC"
+      ],
+      "sanskrit_labels": [],
+      "description": "The purified, Kṛṣṇa-centered consciousness that is the aim of the movement and the means of deliverance from birth and death.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S02 turn 4"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_INS_001"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrsnaConsciousness"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central term throughout segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Desirelessness",
+      "label": "Desirelessness (anyābhilāṣitā-śūnya)",
+      "type": "state",
+      "aliases": [
+        "niṣkāma",
+        "freedom from material desire"
+      ],
+      "sanskrit_labels": [
+        "anyābhilāṣitā-śūnyam"
+      ],
+      "description": "The devotional state defined as freedom from all material desire; positively, it is the desire to serve Kṛṣṇa.",
+      "canonical_definition": "Desirelessness means freedom from every desire other than the desire to serve Kṛṣṇa.",
+      "definition_source_refs": [
+        "S02 turn 6"
+      ],
+      "source_occurrence_refs": [
+        "S02 turn 6"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_SKT_005"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_009",
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_PC_002"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_INS_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Niskama"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly defined in segment and backed by BRS citation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Bhakti",
+      "label": "Bhakti (devotional service)",
+      "type": "practice",
+      "aliases": [
+        "devotional service"
+      ],
+      "sanskrit_labels": [
+        "bhakti"
+      ],
+      "description": "Devotional service to Kṛṣṇa, which begins when one is free of all material desire.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S02 turn 6"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_SKT_002"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_PC_002"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DevotionalService"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term used explicitly; well-established concept.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Maya",
+      "label": "Māyā (material illusory energy)",
+      "type": "ontological_entity",
+      "aliases": [
+        "illusion"
+      ],
+      "sanskrit_labels": [
+        "māyā"
+      ],
+      "description": "The Lord's deluding material energy; distinct from reality (Kṛṣṇa and the spiritual world).",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S02 turn 6"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_SKT_001"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialEnergy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Term used in refutation of Māyāvāda.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MayavadaPhilosophy",
+      "label": "Māyāvāda Philosophy",
+      "type": "refuted_view",
+      "aliases": [
+        "Māyāvādī philosophy",
+        "impersonalism"
+      ],
+      "sanskrit_labels": [],
+      "description": "The impersonalist philosophy holding that everything is māyā, including Kṛṣṇa; it fails to distinguish māyā from reality.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 6"
+      ],
+      "source_occurrence_refs": [
+        "S02 turn 6"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_011"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Hermeneutics and Interpretation"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Mayavada",
+        "Concept_Impersonalism"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named and characterized as the refuted view; sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_QualificationForService",
+      "label": "Qualification before reciprocation (deserve, then desire)",
+      "type": "domain_concept",
+      "aliases": [
+        "first deserve then desire"
+      ],
+      "sanskrit_labels": [],
+      "description": "The principle that Kṛṣṇa reciprocates service only with a qualified/deserving person; qualification precedes the fulfillment of desire.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 6"
+      ],
+      "source_occurrence_refs": [
+        "S02 turn 6"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_007",
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_008"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_INS_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Principle explicitly stated ('first deserve, then desire').",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa",
+      "type": "theological_entity",
+      "aliases": [
+        "the Supreme Lord",
+        "Bhagavān"
+      ],
+      "sanskrit_labels": [
+        "kṛṣṇa"
+      ],
+      "description": "The Supreme Personality of Godhead; the object of love and service, who reciprocates with the qualified devotee and became Arjuna's charioteer.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S02 turn 4",
+        "S02 turn 6"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SupremeLordKrishna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Central person named repeatedly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Arjuna",
+      "label": "Arjuna",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [
+        "arjuna"
+      ],
+      "description": "The qualified devotee for whom Kṛṣṇa agreed to act as charioteer (sārathi), cited as the example of reciprocation with a deserving person.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S02 turn 6"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_SKT_003"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BhaktisiddhantaSarasvati",
+      "label": "Bhaktisiddhānta Sarasvatī Ṭhākura (Guru Mahārāja)",
+      "type": "person",
+      "aliases": [
+        "Guru Mahārāja",
+        "Prabhupāda (Prabhupāda's guru)"
+      ],
+      "sanskrit_labels": [],
+      "description": "Śrīla Prabhupāda's spiritual master, referenced as the one whose practical result (the worldwide movement, the Māyāpur building) demonstrates genuine devotion.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S02 turn 4",
+        "S02 turn 6"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Referred to as 'my Guru Mahārāja'; guru-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BhaktivinodaThakura",
+      "label": "Bhaktivinoda Ṭhākura",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "Gauḍīya Vaiṣṇava ācārya whose birthplace was given to the critical godbrother, referenced in the practical-result comparison.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S02 turn 6"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Mayapur",
+      "label": "Māyāpur",
+      "type": "place",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "The holy place where Bhaktisiddhānta Sarasvatī established his mission, referenced as evidence of practical devotional result.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S02 turn 6"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ParentalDutyInKC",
+      "label": "Parental duty conditioned on Kṛṣṇa consciousness",
+      "type": "domain_concept",
+      "aliases": [
+        "conditional fatherhood/motherhood"
+      ],
+      "sanskrit_labels": [],
+      "description": "The scriptural principle that one should not become a parent unless able to deliver one's children from birth and death through Kṛṣṇa consciousness.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "S02 turn 4"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_INS_001"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Sociology",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Derived from SB 5.5.18 as quoted and explained.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_RepeatedBirthAndDeath",
+      "label": "Repeated birth and death",
+      "type": "ontological_entity",
+      "aliases": [
+        "samupeta-mṛtyu",
+        "death, birth and death process"
+      ],
+      "sanskrit_labels": [],
+      "description": "The cycle of birth and death from which only Kṛṣṇa consciousness can deliver the living entity.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S02 turn 4"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Eschatology",
+        "Soteriology",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SamsaraCycle"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced as the process children must be delivered from.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PreachingMission",
+      "label": "Preaching mission (making others Kṛṣṇa conscious)",
+      "type": "process",
+      "aliases": [
+        "Kṛṣṇa consciousness movement"
+      ],
+      "sanskrit_labels": [],
+      "description": "The active endeavor to make others Kṛṣṇa conscious, which Prabhupāda identifies as the expression and proof of love for Kṛṣṇa.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S02 turn 4",
+        "S02 turn 6"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_SKT_004"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_005",
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_006"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_INS_003"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda ties his mission directly to love of Kṛṣṇa.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_740111_MW_LOS_ANGELES_S02_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "if you love children for making them Kṛṣṇa conscious, then it is loving Kṛṣṇa",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_66"
+      ],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "claim_text": "Loving one's children for the purpose of making them Kṛṣṇa conscious is itself an act of loving Kṛṣṇa.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 turn 4",
+      "basis_chunk_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda in answer to the question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_740111_MW_LOS_ANGELES_S02_CL_002",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "pitā na sa syāj jananī na sā syāt ... na mocayed yaḥ samupeta-mṛtyum",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_5_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "claim_text": "One should not become a father or mother unless able to deliver the children from the imminent clutches of death (per SB 5.5.18).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 turn 4",
+      "basis_chunk_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_IC_002"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Soteriology",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Scripture quoted and paraphrased; claim support strong, conversational context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_740111_MW_LOS_ANGELES_S02_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Death cannot be avoided unless one becomes Kṛṣṇa conscious.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "claim_text": "Death (the repeated cycle of birth and death) cannot be avoided unless one becomes Kṛṣṇa conscious.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 turn 4",
+      "basis_chunk_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_740111_MW_LOS_ANGELES_S02_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "if you make them cats and dogs, then one children producing is also sinful ... But if you can make them Kṛṣṇa conscious, then produce hundreds of children.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "claim_text": "Producing even one child who is raised as an animal (not Kṛṣṇa conscious) is sinful, whereas producing children one can make Kṛṣṇa conscious is pious love of Kṛṣṇa.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 turn 4",
+      "basis_chunk_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Ethics and Character",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_740111_MW_LOS_ANGELES_S02_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "This is the sign of love. 'I love Kṛṣṇa, but I do nothing for Kṛṣṇa,' that is nonsense.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "claim_text": "Working to make others Kṛṣṇa conscious is the sign of genuine love of Kṛṣṇa; claiming to love Kṛṣṇa while doing nothing for Him is false.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 turn 4",
+      "basis_chunk_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Preaching and Mission Layer",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_740111_MW_LOS_ANGELES_S02_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "simply by criticizing, one does not become a very confidential devotee. Where is the action? ... Phalena paricīyate.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "claim_text": "One does not become a confidential devotee merely by criticizing others; genuine devotion is recognized by practical action and result (phalena paricīyate).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 turn 6",
+      "basis_chunk_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Ethics and Character",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; touches godbrother/guru sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_740111_MW_LOS_ANGELES_S02_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "He gives opportunity to the proper person. ... He becomes sārathi of Arjuna.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "claim_text": "Kṛṣṇa gives the opportunity to serve Him only to the qualified/proper person; the relationship is reciprocal, as shown by His becoming the charioteer of Arjuna and not of a fool.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 turn 6",
+      "basis_chunk_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Theology / Bhagavat-tattva",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated with firm-manager analogy and Arjuna example.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_740111_MW_LOS_ANGELES_S02_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "First deserve, then desire.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "claim_text": "One must first deserve (qualify) before one's desire can be fulfilled by Kṛṣṇa.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 turn 6",
+      "basis_chunk_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated, repeated for emphasis.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_740111_MW_LOS_ANGELES_S02_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So how a Kṛṣṇa conscious person can be desireless? The first is desire = 'I desire to serve Kṛṣṇa.' That is the beginning.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "claim_text": "A Kṛṣṇa conscious person is not literally without desire; the beginning of spiritual life is the desire 'I desire to serve Kṛṣṇa.'",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 turn 6",
+      "basis_chunk_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_740111_MW_LOS_ANGELES_S02_CL_010",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "anyābhilāṣitā-śūnyam ... When you become completely desireless for anything material, then bhakti begins. ... Desirelessness means not to desire anything material.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BRS_1_1_11"
+      ],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "claim_text": "Real desirelessness (anyābhilāṣitā-śūnyam) means freedom from all material desire; when one is free of material desire, bhakti begins, and the positive desire is to serve Kṛṣṇa.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 turn 6",
+      "basis_chunk_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_IC_006"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Definition directly stated and backed by cited BRS 1.1.11.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_740111_MW_LOS_ANGELES_S02_CL_011",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Their Māyāvādī philosophy, that 'Everything is māyā, and therefore Kṛṣṇa is māyā' ... They do not know the distinction between māyā and reality.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "claim_text": "The Māyāvādī philosophy—that everything, including Kṛṣṇa, is māyā—is in error because its adherents do not know the distinction between māyā (illusion) and reality.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 turn 6",
+      "basis_chunk_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Ontology",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated refutation of Māyāvāda; sensitive topic.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_740111_MW_LOS_ANGELES_S02_REL_001",
+      "applies_to_verse_ids": [
+        "BG_18_66"
+      ],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "LECTURE_740111_MW_LOS_ANGELES_S02_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_740111_MW_LOS_ANGELES_S02_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Turn explicitly states the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740111_MW_LOS_ANGELES_S02_REL_002",
+      "applies_to_verse_ids": [
+        "SB_5_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "LECTURE_740111_MW_LOS_ANGELES_S02_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_740111_MW_LOS_ANGELES_S02_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Soteriology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 5.5.18 quoted to support the parental-duty claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority is that of SB 5.5.18 (P0A); the surrounding conversational claim remains P0C.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740111_MW_LOS_ANGELES_S02_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "LECTURE_740111_MW_LOS_ANGELES_S02_CL_003",
+      "source_node_type": "Claim",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_KrishnaConsciousness",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Krishna consciousness presented as the only means to stop death.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Direction: Kṛṣṇa consciousness is the means; expressed as KC prevents repeated death.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740111_MW_LOS_ANGELES_S02_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "Concept_KrishnaConsciousness",
+      "source_node_type": "Concept",
+      "relationship_type": "PREVENTS",
+      "target_node_id": "Concept_RepeatedBirthAndDeath",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda says death/birth-death cannot be avoided unless KC.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740111_MW_LOS_ANGELES_S02_REL_005",
+      "applies_to_verse_ids": [
+        "SB_5_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "LECTURE_740111_MW_LOS_ANGELES_S02_CL_002",
+      "source_node_type": "Claim",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_ParentalDutyInKC",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim articulates the conditional parental-duty concept.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740111_MW_LOS_ANGELES_S02_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "Concept_LoveOfKrishna",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_PreachingMission",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda ties his mission to love of Kṛṣṇa.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740111_MW_LOS_ANGELES_S02_REL_007",
+      "applies_to_verse_ids": [
+        "BRS_1_1_11"
+      ],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "LECTURE_740111_MW_LOS_ANGELES_S02_CL_010",
+      "source_node_type": "Claim",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_Desirelessness",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim defines the concept of desirelessness.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740111_MW_LOS_ANGELES_S02_REL_008",
+      "applies_to_verse_ids": [
+        "BRS_1_1_11"
+      ],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "LECTURE_740111_MW_LOS_ANGELES_S02_CIT_003",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_740111_MW_LOS_ANGELES_S02_CL_010",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "S2",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "BRS 1.1.11 cited in support of the definition of desirelessness.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source (Bhakti-rasāmṛta-sindhu) authority; surrounding claim remains P0C.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740111_MW_LOS_ANGELES_S02_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "LECTURE_740111_MW_LOS_ANGELES_S02_CL_011",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_740111_MW_LOS_ANGELES_S02_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S02 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's statement refutes the Māyāvāda position.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Direction: authoritative claim REFUTES the refuted view.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740111_MW_LOS_ANGELES_S02_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "LECTURE_740111_MW_LOS_ANGELES_S02_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_740111_MW_LOS_ANGELES_S02_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 6",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Firm-manager analogy used to illustrate Kṛṣṇa's reciprocation with the qualified.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740111_MW_LOS_ANGELES_S02_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "LECTURE_740111_MW_LOS_ANGELES_S02_STORY_002",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "EXEMPLIFIES",
+      "target_node_id": "LECTURE_740111_MW_LOS_ANGELES_S02_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 6",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṛṣṇa-as-Arjuna's-charioteer cited to exemplify reciprocation with the qualified.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740111_MW_LOS_ANGELES_S02_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "LECTURE_740111_MW_LOS_ANGELES_S02_STORY_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "SUPPORTS_CLAIM",
+      "target_node_id": "LECTURE_740111_MW_LOS_ANGELES_S02_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 4, turn 6",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Anecdote of the critical godbrother supports 'phalena paricīyate'.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740111_MW_LOS_ANGELES_S02_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "LECTURE_740111_MW_LOS_ANGELES_S02_CL_005",
+      "source_node_type": "Claim",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_LoveOfKrishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim gives the practical sign that defines love of Kṛṣṇa.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740111_MW_LOS_ANGELES_S02_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "Concept_Desirelessness",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_Bhakti",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "'When you become completely desireless for anything material, then bhakti begins.'",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740111_MW_LOS_ANGELES_S02_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "LECTURE_740111_MW_LOS_ANGELES_S02_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_740111_MW_LOS_ANGELES_S02_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S02 turn 1 -> turn 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Candanācārya's question about children is answered in turn 4.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740111_MW_LOS_ANGELES_S02_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "LECTURE_740111_MW_LOS_ANGELES_S02_STORY_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_PLACE",
+      "target_node_id": "Concept_Mayapur",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn 6",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Māyāpur named in the anecdote.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740111_MW_LOS_ANGELES_S02_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "LECTURE_740111_MW_LOS_ANGELES_S02_STORY_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_BhaktisiddhantaSarasvati",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn 4, turn 6",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Guru Mahārāja is the central character of the anecdote.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740111_MW_LOS_ANGELES_S02_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "LECTURE_740111_MW_LOS_ANGELES_S02_STORY_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_BhaktivinodaThakura",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn 6",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Bhaktivinoda Ṭhākura's birthplace referenced in the anecdote.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740111_MW_LOS_ANGELES_S02_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "LECTURE_740111_MW_LOS_ANGELES_S02_STORY_002",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Arjuna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn 6",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Arjuna is the qualified devotee in the example.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740111_MW_LOS_ANGELES_S02_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "Concept_Krishna",
+      "source_node_type": "Concept",
+      "relationship_type": "RECIPROCATES_WITH",
+      "target_node_id": "Concept_QualificationForService",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_EV_004"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṛṣṇa reciprocates by giving opportunity to the qualified ('This is reciprocal').",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "RECIPROCATES_WITH is proposed; see emergent_discoveries.",
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_740111_MW_LOS_ANGELES_S02_EV_001",
+      "applies_to_verse_ids": [
+        "BG_18_66"
+      ],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S02 turn 4",
+      "canonical_source_reference": "Morning Walk LA Jan 11 1974 S02 T004",
+      "raw_text_pointer": "Yes, if you love children for making them Kṛṣṇa conscious, then it is loving Kṛṣṇa.",
+      "short_evidence_phrase": "loving children to make them KC is loving Kṛṣṇa",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim utterance in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_740111_MW_LOS_ANGELES_S02_EV_002",
+      "applies_to_verse_ids": [
+        "SB_5_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S02 turn 4",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 5.5.18",
+      "raw_text_pointer": "pitā na sa syāj jananī na sā syāt ... na mocayed yaḥ samupeta-mṛtyum",
+      "short_evidence_phrase": "one should not become father/mother unless able to deliver from death",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse quoted and translated by Prabhupāda in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_740111_MW_LOS_ANGELES_S02_EV_003",
+      "applies_to_verse_ids": [
+        "BRS_1_1_11"
+      ],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S02 turn 6",
+      "canonical_source_reference": "Bhakti-rasāmṛta-sindhu 1.1.11",
+      "raw_text_pointer": "anyābhilāṣitā-śūnyam ... When you become completely desireless for anything material, then bhakti begins.",
+      "short_evidence_phrase": "anyābhilāṣitā-śūnyam = free of all material desire",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S2",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "BRS phrase quoted and explained by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_740111_MW_LOS_ANGELES_S02_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S02 turn 6",
+      "canonical_source_reference": "Morning Walk LA Jan 11 1974 S02 T006",
+      "raw_text_pointer": "He gives opportunity to the proper person. ... He becomes sārathi of Arjuna.",
+      "short_evidence_phrase": "Kṛṣṇa gives opportunity to the proper person; reciprocal",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim utterance in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_740111_MW_LOS_ANGELES_S02_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S02 turn 6",
+      "canonical_source_reference": "Morning Walk LA Jan 11 1974 S02 T006",
+      "raw_text_pointer": "They do not know the distinction between māyā and reality. Everything māyā. Therefore they are called Māyāvādīs.",
+      "short_evidence_phrase": "Māyāvādīs do not know the distinction between māyā and reality",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim utterance; sensitive Māyāvāda topic.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_740111_MW_LOS_ANGELES_S02_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_18_66"
+      ],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā As It Is",
+      "source_reference": "BG 18.66",
+      "citation_text_or_pointer": "Kṛṣṇa wants sarva-dharmān parityajya mām ekaṁ śaraṇaṁ vraja",
+      "quoted_text_as_appears": "sarva-dharmān parityajya mām ekaṁ śaraṇaṁ vraja",
+      "quoted_text_iast": "sarva-dharmān parityajya mām ekaṁ śaraṇaṁ vraja",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 18.66",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_T004"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_Krishna",
+        "Concept_LoveOfKrishna"
+      ],
+      "normalized_reference_candidate": "BG_18_66",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport); spoken by Kṛṣṇa",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "sarva-dharmān parityajya",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_18_66",
+      "linked_prabhupada_translation_node_candidate_id": "BG_18_66_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_18_66_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 92,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S02 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Famous BG 18.66 phrase quoted with marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_740111_MW_LOS_ANGELES_S02_CIT_002",
+      "applies_to_verse_ids": [
+        "SB_5_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 5.5.18",
+      "citation_text_or_pointer": "pitā na sa syāj jananī na sā syāt ... na mocayed yaḥ samupeta-mṛtyum",
+      "quoted_text_as_appears": "pitā na sa syāj jananī na sā syāt ... na mocayed yaḥ samupeta-mṛtyum",
+      "quoted_text_iast": "pitā na sa syāj jananī na sā syāt ... na mocayed yaḥ samupeta-mṛtyum",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "One who cannot deliver his dependents from the path of repeated birth and death should never become a spiritual master, father, mother, etc. (as paraphrased by Prabhupāda: 'if he cannot deliver the children from the imminent hands of death').",
+      "citation_marker_text": "SB 5.5.18",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_T004"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_ParentalDutyInKC",
+        "Concept_RepeatedBirthAndDeath"
+      ],
+      "normalized_reference_candidate": "SB_5_5_18",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport); spoken by Ṛṣabhadeva",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "pitā na sa syāj jananī na sā syāt",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_5_5_18",
+      "linked_prabhupada_translation_node_candidate_id": "SB_5_5_18_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_5_5_18_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S02 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "SB 5.5.18 quoted with explicit marker and translation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_740111_MW_LOS_ANGELES_S02_CIT_003",
+      "applies_to_verse_ids": [
+        "BRS_1_1_11"
+      ],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhakti-rasāmṛta-sindhu",
+      "source_reference": "Brs. 1.1.11",
+      "citation_text_or_pointer": "that is explained = anyābhilāṣitā-śūnyam",
+      "quoted_text_as_appears": "anyābhilāṣitā-śūnyam",
+      "quoted_text_iast": "anyābhilāṣitā-śūnyam",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "free from all desires other than those for the service of the Lord",
+      "citation_marker_text": "[Brs. 1.1.11]",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_T006"
+      ],
+      "citation_function": "defines_concept",
+      "supports_claim_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_010"
+      ],
+      "related_concept_ids": [
+        "Concept_Desirelessness",
+        "Concept_Bhakti"
+      ],
+      "normalized_reference_candidate": "BRS_1_1_11",
+      "quoted_source_work_type": "acarya_work",
+      "quoted_source_category": "acarya_work",
+      "quoted_source_author_name": "Rūpa Gosvāmī",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "anyābhilāṣitā-śūnyam",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhakti-rasāmṛta-sindhu (Nectar of Devotion)",
+      "canonical_passage_candidate_id": "BRS_1_1_11",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S02 turn 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S2",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "BRS 1.1.11 phrase quoted with marker; S2 pending registry verification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S2",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_740111_MW_LOS_ANGELES_S02_ANALOGY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "lecture_analogy",
+      "title_or_label": "Proprietor appointing a manager",
+      "source_domain": "Business / firm management (proprietor assessing a prospective manager's ability before giving the post)",
+      "target_domain": "Kṛṣṇa giving the opportunity to serve only to the qualified/deserving person",
+      "analogy_summary": "Just as the proprietor of a firm gives the manager's post only after seeing that a person is able, Kṛṣṇa gives the opportunity to serve Him only to the qualified, proper person. The relationship is reciprocal.",
+      "illustrates_claim_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_QualificationForService",
+        "Concept_Krishna"
+      ],
+      "source_text_reference": "S02 turn 6",
+      "limitations": "Business appointment is contractual and self-interested; Kṛṣṇa's reciprocation is transcendental and based on devotion/qualification rather than material profit.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy explicitly drawn by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_740111_MW_LOS_ANGELES_S02_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Māyāvāda: everything is māyā, therefore Kṛṣṇa is also māyā",
+      "view_summary": "The impersonalist (Māyāvādī) position that everything is illusion (māyā), including Kṛṣṇa, with no distinction between māyā and reality.",
+      "who_or_what_holds_view": "Māyāvādīs (impersonalists)",
+      "refuted_by_claim_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_011"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_010"
+      ],
+      "source_text_reference": "S02 turn 6",
+      "refutation_reason": "They do not know the distinction between māyā (illusion) and reality; Kṛṣṇa is reality, not māyā.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly identified and refuted by Prabhupāda.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "LECTURE_740111_MW_LOS_ANGELES_S02_RV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "A Kṛṣṇa conscious person should be desireless (without any desire at all)",
+      "view_summary": "The idea that a transcendentalist must have literally no desire, implying that having the desire to serve Kṛṣṇa contradicts desirelessness.",
+      "who_or_what_holds_view": "misconception addressed by Prabhupāda (implied pseudo-transcendentalist / impersonalist notion)",
+      "refuted_by_claim_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_009",
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_010"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_010"
+      ],
+      "source_text_reference": "S02 turn 6",
+      "refutation_reason": "Desirelessness means freedom from material desire only; the desire to serve Kṛṣṇa is itself the beginning and the essence of real desirelessness.",
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "The misconception is addressed implicitly within the segment's explanation.",
+      "senior_review_required": false,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_740111_MW_LOS_ANGELES_S02_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Deserve, then desire: how Kṛṣṇa gives the opportunity to serve",
+      "process_type": "epistemic_spiritual_qualification_sequence",
+      "source_text_reference": "S02 turn 6",
+      "central_claim_id": "LECTURE_740111_MW_LOS_ANGELES_S02_CL_008",
+      "related_concept_ids": [
+        "Concept_QualificationForService",
+        "Concept_Krishna"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_740111_MW_LOS_ANGELES_S02_PC_001_STEP_001",
+          "step_label": "desire to serve Kṛṣṇa",
+          "step_description": "One begins with the desire 'I desire to serve Kṛṣṇa.'",
+          "source_text_reference": "S02 turn 6",
+          "related_concept_ids": [
+            "Concept_QualificationForService"
+          ],
+          "leads_to_step_id": "LECTURE_740111_MW_LOS_ANGELES_S02_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_740111_MW_LOS_ANGELES_S02_PC_001_STEP_002",
+          "step_label": "qualify / deserve",
+          "step_description": "One must first deserve — become qualified — as the proprietor checks a prospective manager's ability.",
+          "source_text_reference": "S02 turn 6",
+          "related_concept_ids": [
+            "Concept_QualificationForService"
+          ],
+          "leads_to_step_id": "LECTURE_740111_MW_LOS_ANGELES_S02_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_740111_MW_LOS_ANGELES_S02_PC_001_STEP_003",
+          "step_label": "Kṛṣṇa gives the opportunity",
+          "step_description": "Kṛṣṇa reciprocally gives the chance to serve, 'as you deserve.'",
+          "source_text_reference": "S02 turn 6",
+          "related_concept_ids": [
+            "Concept_Krishna"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence explicitly articulated ('First deserve, then desire ... Then Kṛṣṇa will give you chance').",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "process_chain_id": "LECTURE_740111_MW_LOS_ANGELES_S02_PC_002",
+      "applies_to_verse_ids": [
+        "BRS_1_1_11"
+      ],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "From freedom of material desire to the beginning of bhakti",
+      "process_type": "spiritual_progression",
+      "source_text_reference": "S02 turn 6",
+      "central_claim_id": "LECTURE_740111_MW_LOS_ANGELES_S02_CL_010",
+      "related_concept_ids": [
+        "Concept_Desirelessness",
+        "Concept_Bhakti"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_740111_MW_LOS_ANGELES_S02_PC_002_STEP_001",
+          "step_label": "become free of all material desire",
+          "step_description": "One becomes completely desireless for anything material (anyābhilāṣitā-śūnyam).",
+          "source_text_reference": "S02 turn 6",
+          "related_concept_ids": [
+            "Concept_Desirelessness"
+          ],
+          "leads_to_step_id": "LECTURE_740111_MW_LOS_ANGELES_S02_PC_002_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_740111_MW_LOS_ANGELES_S02_PC_002_STEP_002",
+          "step_label": "bhakti begins",
+          "step_description": "Upon that freedom from material desire, devotional service (bhakti) begins.",
+          "source_text_reference": "S02 turn 6",
+          "related_concept_ids": [
+            "Concept_Bhakti"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence stated: 'When you become completely desireless for anything material, then bhakti begins.'",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_740111_MW_LOS_ANGELES_S02_INS_001",
+      "applies_to_verse_ids": [
+        "SB_5_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "avoidance_instruction",
+      "instruction": "Do not become a father or mother unless you can make your children Kṛṣṇa conscious and thereby deliver them from the cycle of birth and death.",
+      "basis_claim_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_002",
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_ParentalDutyInKC",
+        "Concept_RepeatedBirthAndDeath"
+      ],
+      "source_text_reference": "S02 turn 4",
+      "application_domains": [
+        "spiritual_counseling",
+        "class_material",
+        "devotee_training"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated as 'This is the injunction' and backed by SB 5.5.18.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_740111_MW_LOS_ANGELES_S02_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Love your children (and others) by endeavoring to make them Kṛṣṇa conscious; done in this spirit it is love of Kṛṣṇa, and one may then raise even hundreds.",
+      "basis_claim_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_001",
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_LoveOfKrishna",
+        "Concept_KrishnaConsciousness"
+      ],
+      "source_text_reference": "S02 turn 4",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "class_material"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly instructed by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_740111_MW_LOS_ANGELES_S02_INS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Judge devotion by practical action and result (phalena paricīyate), not by mere criticism; one does not become a confidential devotee simply by criticizing.",
+      "basis_claim_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_PreachingMission"
+      ],
+      "source_text_reference": "S02 turn 6",
+      "application_domains": [
+        "devotee_training",
+        "spiritual_counseling",
+        "preaching_content"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction derived from a statement that touches guru/godbrother sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_740111_MW_LOS_ANGELES_S02_INS_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "First qualify (deserve) and begin with the desire to serve Kṛṣṇa; then Kṛṣṇa will give the opportunity to serve as one deserves.",
+      "basis_claim_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_008",
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_QualificationForService"
+      ],
+      "source_text_reference": "S02 turn 6",
+      "application_domains": [
+        "devotee_training",
+        "sadhana",
+        "class_material"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly instructed ('First deserve, then desire').",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_740111_MW_LOS_ANGELES_S02_INS_005",
+      "applies_to_verse_ids": [
+        "BRS_1_1_11"
+      ],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Give up all material desire and desire only to serve Kṛṣṇa; this positive desire for Kṛṣṇa is itself real desirelessness.",
+      "basis_claim_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_010"
+      ],
+      "related_concept_ids": [
+        "Concept_Desirelessness",
+        "Concept_Bhakti"
+      ],
+      "source_text_reference": "S02 turn 6",
+      "application_domains": [
+        "devotee_training",
+        "class_material",
+        "preaching_content"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly instructed and backed by BRS 1.1.11.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_740111_MW_LOS_ANGELES_S02_STORY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "personal_anecdote",
+      "title_or_short_label": "The critical godbrother vs. the practical result of Guru Mahārāja",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda recounts that a godbrother (his Guru Mahārāja's disciple-brother) criticizes Bhaktisiddhānta Sarasvatī but has done nothing practical for Kṛṣṇa. Though given Bhaktivinoda Ṭhākura's birthplace, that place remains jungle, while at Māyāpur — where Guru Mahārāja sat — Americans are building a palatial building. This demonstrates that devotion is proven by practical result (phalena paricīyate), not by criticism.",
+      "characters_or_persons": [
+        "Bhaktisiddhānta Sarasvatī (Guru Mahārāja)",
+        "Guru Mahārāja's godbrother (critic)",
+        "Bhaktivinoda Ṭhākura",
+        "the American devotees"
+      ],
+      "places": [
+        "Māyāpur",
+        "Bhaktivinoda Ṭhākura's birthplace"
+      ],
+      "time_context": "Referenced historically within Śrīla Prabhupāda's mission",
+      "source_text_reference": "S02 turn 4, turn 6",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_BhaktisiddhantaSarasvati",
+        "Concept_BhaktivinodaThakura",
+        "Concept_Mayapur",
+        "Concept_PreachingMission"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_IC_004"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Epistemology",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "senior_review_required": true,
+      "confidence_reason": "Narrated directly by Prabhupāda; touches guru/godbrother sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "An anecdote illustrating a principle; not to be used to independently define siddhānta, and the criticism of a godbrother is context-sensitive.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "LECTURE_740111_MW_LOS_ANGELES_S02_STORY_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "lila_reference",
+      "title_or_short_label": "Kṛṣṇa becomes the charioteer (sārathi) of Arjuna",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda references the fact that Kṛṣṇa agreed to become the charioteer of Arjuna — not of a rascal or fool — to show that Kṛṣṇa reciprocally renders service only to the qualified, deserving devotee.",
+      "characters_or_persons": [
+        "Kṛṣṇa",
+        "Arjuna"
+      ],
+      "places": [],
+      "time_context": "Battlefield of Kurukṣetra (referenced)",
+      "source_text_reference": "S02 turn 6",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_Krishna",
+        "Concept_Arjuna",
+        "Concept_QualificationForService"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_IC_005"
+      ],
+      "related_analogy_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_ANALOGY_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "History / Sacred History",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Referenced directly by Prabhupāda ('this śloka we were studying today').",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Used illustratively to establish the reciprocity principle; conversational reference, not an independent doctrinal source.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Bhakti Science",
+    "Dharma and Duty",
+    "Sociology",
+    "Soteriology",
+    "Eschatology",
+    "Comparative Philosophy",
+    "Ontology",
+    "Epistemology",
+    "Consciousness Studies",
+    "Preaching and Mission Layer",
+    "Theology / Bhagavat-tattva",
+    "History / Sacred History",
+    "Ethics and Character"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_740111_MW_LOS_ANGELES_S02_FLAG_001",
+      "topic": "Māyāvāda / impersonalism",
+      "related_node_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_011",
+        "LECTURE_740111_MW_LOS_ANGELES_S02_RV_001",
+        "Concept_MayavadaPhilosophy"
+      ],
+      "reason": "Refutation of Māyāvāda is a sensitive doctrinal topic requiring senior review to ensure the refuted view is never presented as accepted doctrine.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "LECTURE_740111_MW_LOS_ANGELES_S02_FLAG_002",
+      "topic": "guru-tattva (criticism of a godbrother / glorification of the spiritual master)",
+      "related_node_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_STORY_001",
+        "Concept_BhaktisiddhantaSarasvati",
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_006"
+      ],
+      "reason": "Statements involving the spiritual master and criticism of a godbrother are guru-tattva sensitive and require senior review for correct framing.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/timestamp_end",
+      "description": "No audio timestamps supplied; timestamp_status is PENDING_ALIGNMENT. Segment ids and turn references preserve alignment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "char_offsets",
+      "layer_or_field": "char_start/char_end",
+      "description": "Character offsets within the source file were not supplied in the input manifest.",
+      "impact": "low",
+      "action_required": "backfill_during_alignment"
+    },
+    {
+      "gap_type": "input_file_trace",
+      "layer_or_field": "input_file_trace",
+      "description": "No input file name/hash/offsets were provided; traceability limited to segment and turn ids.",
+      "impact": "low",
+      "action_required": "backfill_if_source_file_available"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Authority override: the input manifest marks Prabhupāda speaker_turns as P0B, but the lecture metadata and the inherited-authority rule classify this Morning Walk (MW) unit as P0C (conversational, can_define_siddhanta:false). Per the 'Authority is INHERITED, never chosen' rule which explicitly overrides per-turn values for RC/MW/IV units, all extracted Prabhupāda-authored claims/concepts/relationships were emitted as P0C. Quoted scriptures retain their own authority (SB 5.5.18 and BG 18.66 = P0A; BRS 1.1.11 = S2).",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment contains Māyāvāda refutation and guru-tattva (criticism of a godbrother, glorification of the spiritual master). Senior review flagged on the relevant nodes.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "A [break] marker appears within Prabhupāda's turn 6 ('Phalena paricīyate. [break] ...everything.'), indicating a recording break; continuity across the break was treated as the same turn.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "Candanācārya's opening question 'So also our children, like that?' continues the S01 topic (loving Godbrothers/children as loving Kṛṣṇa). A cross_segment_link_candidate was emitted; no claims were drawn from S01.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Relationship verb RECIPROCATES_WITH (REL_020) is outside the registered vocabulary; proposed in emergent_discoveries and flagged for review. Also PREVENTS (REL_004) used per the direction table's REMOVES/PREVENTS pattern.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "NEEDS_SOURCE_VERIFICATION",
+      "detail": "BRS 1.1.11 (anyābhilāṣitā-śūnyam) assigned S2 (previous-ācārya work explained by Prabhupāda) pending registry confirmation; may be S3 if not registry-classified.",
+      "severity": "low",
+      "review_required": true
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 7,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 9,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "PASS",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority code overridden from manifest P0B to P0C per inherited-authority rule for MW units; needs human confirmation.",
+      "Non-standard relationship verb RECIPROCATES_WITH proposed; needs vocabulary review.",
+      "BRS 1.1.11 S2 assignment needs source-registry verification."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_740111_MW_LOS_ANGELES_S02_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "740111_MW_LOS_ANGELES_S02_T001",
+      "question_text_or_pointer": "So also our children, like that? (i.e., is loving one's children also a way of loving Kṛṣṇa?)",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S02 turn 1 (continues S01 topic of loving Godbrothers as loving Kṛṣṇa)",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Elliptical question whose referent is resolved from the S01 context; non-authoritative audience turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_740111_MW_LOS_ANGELES_S02_ANS_001",
+      "applies_to_verse_ids": [
+        "BG_18_66",
+        "SB_5_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "740111_MW_LOS_ANGELES_S02"
+      ],
+      "answered_by_turn_id": "740111_MW_LOS_ANGELES_S02_T004",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_001",
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_002",
+        "LECTURE_740111_MW_LOS_ANGELES_S02_CL_004"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S02 turn 4",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda's turn 4 directly answers the question about children.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_740111_MW_LOS_ANGELES_S02_XSEG_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_740111_MW_LOS_ANGELES_S02_Q_001",
+      "to_segment_id": "740111_MW_LOS_ANGELES_S01",
+      "to_reference_hint": "S01: Candanācārya asks whether loving Godbrothers is loving Kṛṣṇa; Prabhupāda affirms. 'So also our children, like that?' continues this.",
+      "evidence_span_or_pointer": "S02 turn 1 'So also our children, like that?'",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The elliptical question's referent lies in S01's exchange about loving Godbrothers.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_740111_MW_LOS_ANGELES_S02_XSEG_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_740111_MW_LOS_ANGELES_S02_CL_010",
+      "to_segment_id": "740111_MW_LOS_ANGELES_S03",
+      "to_reference_hint": "S03 continues the desirelessness/anyābhilāṣitā and Māyāvāda discussion (jñānī/yogī/karmī desires, brahma satyaṁ jagan mithyā).",
+      "evidence_span_or_pointer": "S02 turn 6 'anyābhilāṣitā-śūnyam ... bhakti begins ... Māyāvādī'",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The desirelessness and Māyāvāda threads are continued in S03.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "One non-standard relationship verb proposed (RECIPROCATES_WITH) for Kṛṣṇa–devotee reciprocity; otherwise the registered schema/domains covered the segment.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [
+      {
+        "proposed_relationship_type": "RECIPROCATES_WITH",
+        "description": "Expresses that the Supreme Lord reciprocally renders service/opportunity to a devotee in proportion to the devotee's qualification and surrender.",
+        "direction_rule": "Lord (reciprocator) -> qualified devotee / qualification (recipient of reciprocation)",
+        "closest_existing_relationship_type": "LEADS_TO / SUPPORTS",
+        "reason_for_addition": "The reciprocal, mutual dynamic ('This is reciprocal') between Kṛṣṇa and the qualified devotee is not well captured by directional verbs like LEADS_TO or INSTRUCTS.",
+        "example_edges_in_this_target_segment": [
+          "Concept_Krishna RECIPROCATES_WITH Concept_QualificationForService"
+        ],
+        "source_text_reference": "S02 turn 6",
+        "evidence_span_or_pointer": "'He gives opportunity to the proper person. ... This is reciprocal.'",
+        "confidence_score_percent": 70,
+        "senior_review_required": false,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": [
+      {
+        "observation_id": "LECTURE_740111_MW_LOS_ANGELES_S02_OBS_001",
+        "observation": "Prabhupāda uses the maxim 'phalena paricīyate' (recognized by the result) as an evidential/epistemic criterion for authentic devotion, linking practical institutional achievement (buildings, worldwide movement) to spiritual authenticity.",
+        "why_not_captured": "Existing evidence types and relationship verbs do not model a 'result-as-proof-of-devotion' epistemic criterion.",
+        "suggested_handling": "new_relationship_type",
+        "source_text_reference": "S02 turn 6",
+        "evidence_span_or_pointer": "'Simply by criticizing, one does not become a very confidential devotee. ... That is required. Phalena paricīyate.'",
+        "confidence_score_percent": 65,
+        "senior_review_required": false,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ]
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_740111_MW_LOS_ANGELES_S02",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Segment-scoped objects use the LECTURE_740111_MW_LOS_ANGELES_S02_ prefix. Global concept IDs (Concept_*) are registry merge-candidates by design and are intentionally not segment-prefixed."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "LECTURE_740111_MW_LOS_ANGELES_S02_REL_020 (RECIPROCATES_WITH verb pending vocabulary approval)"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "Everything is māyā, and therefore Kṛṣṇa is māyā",
+        "context": "Quoted as the Māyāvādī view that Prabhupāda refutes; retained only as a RefutedView, never as accepted doctrine.",
+        "handling": "marked_as_refuted_view"
+      },
+      {
+        "phrase": "criticism of Guru Mahārāja's godbrother",
+        "context": "Guru-tattva sensitive anecdote; kept contextual, senior review required.",
+        "handling": "senior_review_flagged"
+      }
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": null,
+    "notes": "Māyāvāda material is correctly framed as a refuted view; guru/godbrother anecdote flagged for senior review. No risky phrase was presented as accepted siddhānta."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Human confirmation of the P0B→P0C authority override for this MW unit.",
+      "Vocabulary review of proposed relationship verb RECIPROCATES_WITH.",
+      "Source-registry verification of BRS 1.1.11 authority (S2 vs S3)."
+    ],
+    "minor_improvements": [
+      "Backfill timestamps and char offsets during alignment.",
+      "Backfill input_file_trace when the source file is available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

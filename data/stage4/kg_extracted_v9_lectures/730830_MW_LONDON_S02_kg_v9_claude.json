@@ -1,0 +1,4044 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_730830_MW_LONDON_S02",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "730830_MW_LONDON_S02",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "730830_MW_LONDON.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_730830_MW_LONDON_S02",
+    "lecture_id": "730830_MW_LONDON",
+    "title": "Morning Walk",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "730830_MW_LONDON_S02",
+    "segment_index": 2,
+    "total_segments": 10,
+    "previous_segment_id": "730830_MW_LONDON_S01",
+    "next_segment_id": "730830_MW_LONDON_S03",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 730830_MW_LONDON_S02>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 730830_MW_LONDON_S02>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 88,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 97,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "guests"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with occasional quoted Sanskrit term/dictum (Veda, jñāna, 'Vetti veda-vid jñāne').",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); David Lawrence (guest/audience)",
+    "section_type": "qa_segment",
+    "date": "1973-08-30",
+    "place": "London",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "730830_MW_LONDON",
+    "canonical_source_reference": "Morning Walk, London, August 30, 1973 — segment S02",
+    "raw_text_ref": "730830_MW_LONDON_S02",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "unknown",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "730830_MW_LONDON",
+    "lecture_title": "Morning Walk",
+    "date_iso": "1973-08-30",
+    "location": "London",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "730830_MW_LONDON_S02",
+    "segment_index": 2,
+    "boundary_type": "topic_qa_exchange",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Dialogue on the dating of the Vedas; Prabhupāda explains Veda means knowledge, traceable only to the creation of the material world and Brahmā, and that Vedic knowledge is received through authorities.",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 85,
+    "speaker_turns": [
+      {
+        "turn_id": "730830_MW_LONDON_S02_T001",
+        "speaker": "David Lawrence",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Objection: archaeologists (A. L. Basham, Mortimer Wheeler) and the Harappa / Indus Valley / Mohenjo-Daro excavations date the Vedas much later, depriving them of authority as the most ancient scriptures.",
+        "source_text_reference": "730830_MW_LONDON_S02 turn T001",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730830_MW_LONDON_S02_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Veda means not religion; Veda means knowledge. To find the date of Veda one must find when knowledge began.",
+        "source_text_reference": "730830_MW_LONDON_S02 turn T002",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730830_MW_LONDON_S02_T003",
+        "speaker": "David Lawrence",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "answer",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "I wouldn't think they could.",
+        "source_text_reference": "730830_MW_LONDON_S02 turn T003",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730830_MW_LONDON_S02_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "clarification",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Eh?",
+        "source_text_reference": "730830_MW_LONDON_S02 turn T004",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730830_MW_LONDON_S02_T005",
+        "speaker": "David Lawrence",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "answer",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "I wouldn't think they could.",
+        "source_text_reference": "730830_MW_LONDON_S02 turn T005",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730830_MW_LONDON_S02_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "So how can you trace out the history of the Vedas? Vedas means knowledge; first find from which date knowledge began, then the date of the Vedas.",
+        "source_text_reference": "730830_MW_LONDON_S02 turn T006",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730830_MW_LONDON_S02_T007",
+        "speaker": "David Lawrence",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes, it seemed to me... I tried to read A. L. Basham on this, and...",
+        "source_text_reference": "730830_MW_LONDON_S02 turn T007",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730830_MW_LONDON_S02_T008",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Veda means knowledge (jñāna); 'Vetti veda-vid jñāne'. History of Veda means from the date of creation of the material world, which cannot be calculated. Brahmā first received Vedic knowledge; one day of Brahmā cannot be calculated; two kinds of devastation — partial at Brahmā's night and the final cosmic dissolution. Chasing dates of the Vedas is ludicrous.",
+        "source_text_reference": "730830_MW_LONDON_S02 turn T008",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730830_MW_LONDON_S02_T009",
+        "speaker": "David Lawrence",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. [laughs]",
+        "source_text_reference": "730830_MW_LONDON_S02 turn T009",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730830_MW_LONDON_S02_T010",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Microbes grow in the evening and die at daybreak — the whole night is their lifespan. Our life is like that; what history can you write? Therefore we receive Vedic knowledge from the authorities. What is the value of these dates?",
+        "source_text_reference": "730830_MW_LONDON_S02 turn T010",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730830_MW_LONDON_S02_T011",
+        "speaker": "David Lawrence",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "[laughs] Indeed. It's the sort of thing that Western scholars excel in, isn't it?",
+        "source_text_reference": "730830_MW_LONDON_S02 turn T011",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730830_MW_LONDON_S02_T012",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Suppose you try to trace out when the human being began calling 'mother' — can you trace out that history?",
+        "source_text_reference": "730830_MW_LONDON_S02 turn T012",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "730830_MW_LONDON_S02",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_730830_MW_LONDON_S02",
+      "node_type": "LectureSegment",
+      "label": "Morning Walk London 1973-08-30 — Segment S02 (Dating of the Vedas)",
+      "work_id": "730830_MW_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "parent_node_id": "730830_MW_LONDON",
+      "source_text_reference": "730830_MW_LONDON_S02",
+      "canonical_source_reference": "Morning Walk, London, August 30, 1973 — segment S02",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries explicitly provided in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730830_MW_LONDON_S02_T002",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T002",
+      "work_id": "730830_MW_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "parent_node_id": "LECTURE_730830_MW_LONDON_S02",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T002",
+      "canonical_source_reference": "Morning Walk, London, August 30, 1973 — S02 T002",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730830_MW_LONDON_S02_T006",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T006",
+      "work_id": "730830_MW_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 6,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "parent_node_id": "LECTURE_730830_MW_LONDON_S02",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T006",
+      "canonical_source_reference": "Morning Walk, London, August 30, 1973 — S02 T006",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730830_MW_LONDON_S02_T008",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T008",
+      "work_id": "730830_MW_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 8,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "parent_node_id": "LECTURE_730830_MW_LONDON_S02",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T008",
+      "canonical_source_reference": "Morning Walk, London, August 30, 1973 — S02 T008",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730830_MW_LONDON_S02_T010",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T010",
+      "work_id": "730830_MW_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 10,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "parent_node_id": "LECTURE_730830_MW_LONDON_S02",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T010",
+      "canonical_source_reference": "Morning Walk, London, August 30, 1973 — S02 T010",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730830_MW_LONDON_S02_T012",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T012",
+      "work_id": "730830_MW_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 12,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "parent_node_id": "LECTURE_730830_MW_LONDON_S02",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T012",
+      "canonical_source_reference": "Morning Walk, London, August 30, 1973 — S02 T012",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730830_MW_LONDON_S02_T001",
+      "node_type": "SpeakerTurn",
+      "label": "David Lawrence turn T001 (question)",
+      "work_id": "730830_MW_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "parent_node_id": "LECTURE_730830_MW_LONDON_S02",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T001",
+      "canonical_source_reference": "Morning Walk, London, August 30, 1973 — S02 T001",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; audience questioner.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_730830_MW_LONDON_S02_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Veda means not religion; Veda means knowledge.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "parent_ref": "LECTURE_730830_MW_LONDON_S02_T002",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Veda means not religion; Veda means knowledge.",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T002",
+      "summary": "Prabhupāda defines 'Veda' as knowledge, not religion.",
+      "answers_questions": [
+        "What does the word 'Veda' mean?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Philology and Sanskrit Semantics"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730830_MW_LONDON_S02_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_730830_MW_LONDON_S02_REL_007",
+        "LECTURE_730830_MW_LONDON_S02_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly and explicitly stated by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730830_MW_LONDON_S02_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So if you can trace out the history of knowledge, then you can trace out what is the date of Veda... first of all find out from which date knowledge began. Then you find out the date of the Vedas.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "parent_ref": "LECTURE_730830_MW_LONDON_S02_T006",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "To trace the date of the Vedas one must first find when knowledge began — which cannot be traced.",
+      "source_text_reference": "730830_MW_LONDON_S02 turns T002, T006",
+      "summary": "The date of the Vedas can only be found by finding when knowledge began, which is untraceable.",
+      "answers_questions": [
+        "Can the Vedas be dated historically?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730830_MW_LONDON_S02_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_730830_MW_LONDON_S02_REL_008",
+        "LECTURE_730830_MW_LONDON_S02_REL_017"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit argument stated across two Prabhupāda turns.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730830_MW_LONDON_S02_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Those who know Sanskrit, they know what is the meaning of Veda. Veda means knowledge. Vetti veda-vid jñāne. Jñāna means knowledge.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "parent_ref": "LECTURE_730830_MW_LONDON_S02_T008",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "The Sanskrit word 'Veda' means knowledge (jñāna); cited via 'Vetti veda-vid jñāne'.",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T008",
+      "summary": "Sanskrit etymology confirms Veda = knowledge (jñāna).",
+      "answers_questions": [
+        "What is the Sanskrit meaning of Veda?"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Epistemology"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_730830_MW_LONDON_S02_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_730830_MW_LONDON_S02_REL_009",
+        "LECTURE_730830_MW_LONDON_S02_REL_005",
+        "LECTURE_730830_MW_LONDON_S02_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear lexical claim; the quoted Sanskrit dictum source needs verification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730830_MW_LONDON_S02_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "The history of Veda means from the date of creation of this material world. Now find out the date of creation of the material world. Approximately, nobody can give what is the date.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "parent_ref": "LECTURE_730830_MW_LONDON_S02_T008",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "The Vedas date from the creation of the material world, whose date no one can give.",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T008",
+      "summary": "The Vedas go back to the creation of the material world, which has no calculable date.",
+      "answers_questions": [
+        "How far back do the Vedas go?"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Epistemology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730830_MW_LONDON_S02_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_730830_MW_LONDON_S02_REL_010",
+        "LECTURE_730830_MW_LONDON_S02_REL_015",
+        "LECTURE_730830_MW_LONDON_S02_REL_018"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730830_MW_LONDON_S02_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Date of Brahmā, he got first the Vedic knowledge. One day of Brahmā you cannot calculate. When Brahmā's night is there, there is devastation up to some extent. In the daytime of Brahmā, creation takes place. There are two kinds of devastation: one at the night of Brahmā, and one final devastation — the whole cosmic manifestation finished.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "parent_ref": "LECTURE_730830_MW_LONDON_S02_T008",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "Brahmā first received Vedic knowledge; his day/night are incalculable; two kinds of devastation — partial at Brahmā's night and the final cosmic dissolution.",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T008",
+      "summary": "Cosmological teaching: Brahmā received Vedic knowledge first; the day/night of Brahmā and two kinds of devastation.",
+      "answers_questions": [
+        "Who first received Vedic knowledge?",
+        "What are the two kinds of cosmic devastation?"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Eschatology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730830_MW_LONDON_S02_CL_005",
+        "LECTURE_730830_MW_LONDON_S02_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_730830_MW_LONDON_S02_REL_011",
+        "LECTURE_730830_MW_LONDON_S02_REL_016",
+        "LECTURE_730830_MW_LONDON_S02_REL_019",
+        "LECTURE_730830_MW_LONDON_S02_REL_020"
+      ],
+      "process_chain_ids": [
+        "LECTURE_730830_MW_LONDON_S02_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit cosmological teaching; some phrasing partial/interrupted in transcript.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730830_MW_LONDON_S02_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So these teeny people, they are after the dates of Vedas, and that is ludicrous.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "parent_ref": "LECTURE_730830_MW_LONDON_S02_T008",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "MODERN_CRITIQUE",
+      "chunk_text_or_pointer": "Attempting to assign a date to the Vedas is ludicrous.",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T008",
+      "summary": "Critique of modern scholars' attempts to date the Vedas.",
+      "answers_questions": [
+        "Is it meaningful to date the Vedas?"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730830_MW_LONDON_S02_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_730830_MW_LONDON_S02_REL_012",
+        "LECTURE_730830_MW_LONDON_S02_REL_014"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit critique stated by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730830_MW_LONDON_S02_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Just like there are many microbes, they grow in the evening and die just in the day beginning. So whole night is their span of life. So our life is like that. What history you can write?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "parent_ref": "LECTURE_730830_MW_LONDON_S02_T010",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "Microbes grow in the evening and die at daybreak; their whole lifespan is one night. Human life is similarly brief; so what real history can be written?",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T010",
+      "summary": "Microbe analogy illustrating the brevity of human life relative to cosmic time.",
+      "answers_questions": [
+        "Why can't humans write/trace real history?"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Psychology",
+        "Epistemology"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "LECTURE_730830_MW_LONDON_S02_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_730830_MW_LONDON_S02_REL_021",
+        "LECTURE_730830_MW_LONDON_S02_REL_022"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy explicitly given.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730830_MW_LONDON_S02_IC_008",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Therefore, we receive Vedic knowledge from the authorities. And what is the value of these dates?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "parent_ref": "LECTURE_730830_MW_LONDON_S02_T010",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 8,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Vedic knowledge is received from the authorities (paramparā); the material dates have no value.",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T010",
+      "summary": "Vedic knowledge is received through authorities, not established by material dating.",
+      "answers_questions": [
+        "How is Vedic knowledge properly received?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730830_MW_LONDON_S02_CL_009"
+      ],
+      "relationship_ids": [
+        "LECTURE_730830_MW_LONDON_S02_REL_023"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_730830_MW_LONDON_S02_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit instruction ('Therefore, we receive Vedic knowledge from the authorities').",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730830_MW_LONDON_S02_IC_009",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Suppose if you try to trace out when the human being began calling 'mother.' Can you trace out the history?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "parent_ref": "LECTURE_730830_MW_LONDON_S02_T012",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 9,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Even the origin of basic human acts (like calling 'mother') cannot be historically traced.",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T012",
+      "summary": "Rhetorical illustration: the origin of even elementary human behaviour cannot be dated.",
+      "answers_questions": [
+        "Can the origins of ordinary human phenomena be dated?"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730830_MW_LONDON_S02_CL_010"
+      ],
+      "relationship_ids": [
+        "LECTURE_730830_MW_LONDON_S02_REL_024"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Rhetorical question; implied claim is clear from context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730830_MW_LONDON_S02_IC_010",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": true,
+      "no_claim_extracted_reason": "Audience objection/question modeled as a question_node and refuted_view, not as an authoritative claim.",
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "...the dating of the Vedas... archaeologists such as A. L. Basham and Mortimer Wheeler maintain that the Harappa dig... show the dating of the Vedas to be a great deal later... to deprive the Vedas of a certain amount of authority because they no longer would appear to be the most ancient religious scriptures in the world.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "parent_ref": "LECTURE_730830_MW_LONDON_S02_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 10,
+      "chunk_type": "OTHER",
+      "chunk_text_or_pointer": "Audience objection that archaeology dates the Vedas late and undermines their authority.",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T001",
+      "summary": "Guest raises the scholarly objection about dating the Vedas via Indus Valley archaeology.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "History / Sacred History"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": false,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Audience turn is context/objection only; not an authoritative claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_730830_MW_LONDON_S02_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "veda",
+      "legacy_transliteration": "Veda",
+      "base_form": "veda",
+      "english_gloss": "knowledge",
+      "grammar_note": "Prabhupāda stresses Veda = knowledge, not 'religion'.",
+      "source_text_reference": "730830_MW_LONDON_S02 turns T002, T008",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Veda",
+        "Concept_Knowledge"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730830_MW_LONDON_S02_ST_002"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term and gloss explicitly given.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_730830_MW_LONDON_S02_ST_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "jñāna",
+      "legacy_transliteration": "jñāna",
+      "base_form": "jñāna",
+      "english_gloss": "knowledge",
+      "grammar_note": "Equated with Veda; cited within 'Vetti veda-vid jñāne'.",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T008",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Knowledge",
+        "Concept_Veda"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730830_MW_LONDON_S02_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly glossed by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Veda",
+      "label": "Veda",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "Vedas",
+        "Vedic literature"
+      ],
+      "sanskrit_labels": [
+        "veda"
+      ],
+      "description": "Veda means knowledge (jñāna), not merely religion; the body of revealed knowledge received from authority.",
+      "canonical_definition": "Veda = knowledge.",
+      "definition_source_refs": [
+        "730830_MW_LONDON_S02 turns T002, T008"
+      ],
+      "source_occurrence_refs": [
+        "730830_MW_LONDON_S02_IC_001",
+        "730830_MW_LONDON_S02_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730830_MW_LONDON_S02_ST_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730830_MW_LONDON_S02_CL_001",
+        "LECTURE_730830_MW_LONDON_S02_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S02_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Philology and Sanskrit Semantics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Veda",
+        "Concept_VedicKnowledge"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central, explicitly defined concept.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Knowledge",
+      "label": "Knowledge (jñāna)",
+      "type": "domain_concept",
+      "aliases": [
+        "jñāna"
+      ],
+      "sanskrit_labels": [
+        "jñāna"
+      ],
+      "description": "Knowledge; the meaning of the word Veda, whose beginning cannot be historically traced.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730830_MW_LONDON_S02 turn T008"
+      ],
+      "source_occurrence_refs": [
+        "730830_MW_LONDON_S02_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730830_MW_LONDON_S02_ST_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730830_MW_LONDON_S02_CL_003"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Knowledge",
+        "Concept_Jnana"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly identified with Veda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_CreationOfMaterialWorld",
+      "label": "Creation of the material world",
+      "type": "ontological_entity",
+      "aliases": [
+        "creation",
+        "cosmic creation"
+      ],
+      "sanskrit_labels": [],
+      "description": "The beginning of the material cosmos, from which the history of the Vedas dates; its date cannot be calculated.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730830_MW_LONDON_S02 turn T008"
+      ],
+      "source_occurrence_refs": [
+        "730830_MW_LONDON_S02_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730830_MW_LONDON_S02_CL_004"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_730830_MW_LONDON_S02_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_CreationOfMaterialWorld",
+        "Concept_Srishti"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly referenced.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Brahma",
+      "label": "Brahmā",
+      "type": "person",
+      "aliases": [
+        "Lord Brahmā"
+      ],
+      "sanskrit_labels": [
+        "brahmā"
+      ],
+      "description": "The first created being, who first received Vedic knowledge; the measure of cosmic time (day/night of Brahmā).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730830_MW_LONDON_S02 turn T008"
+      ],
+      "source_occurrence_refs": [
+        "730830_MW_LONDON_S02_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730830_MW_LONDON_S02_CL_005"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_730830_MW_LONDON_S02_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Brahma"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named and described in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DayOfBrahma",
+      "label": "Day of Brahmā",
+      "type": "ontological_entity",
+      "aliases": [
+        "daytime of Brahmā",
+        "kalpa"
+      ],
+      "sanskrit_labels": [],
+      "description": "The daytime period of Brahmā during which creation takes place; incalculable to humans.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730830_MW_LONDON_S02 turn T008"
+      ],
+      "source_occurrence_refs": [
+        "730830_MW_LONDON_S02_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730830_MW_LONDON_S02_CL_005"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_730830_MW_LONDON_S02_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DayOfBrahma"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly referenced.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_NightOfBrahma",
+      "label": "Night of Brahmā",
+      "type": "ontological_entity",
+      "aliases": [
+        "Brahmā's night"
+      ],
+      "sanskrit_labels": [],
+      "description": "The night period of Brahmā, during which a partial devastation takes place.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730830_MW_LONDON_S02 turn T008"
+      ],
+      "source_occurrence_refs": [
+        "730830_MW_LONDON_S02_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730830_MW_LONDON_S02_CL_006"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_730830_MW_LONDON_S02_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_NightOfBrahma"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly referenced.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_CosmicDevastation",
+      "label": "Cosmic devastation (pralaya)",
+      "type": "process",
+      "aliases": [
+        "devastation",
+        "pralaya",
+        "annihilation"
+      ],
+      "sanskrit_labels": [],
+      "description": "Cosmic dissolution; there are two kinds — a partial devastation at Brahmā's night and a final devastation when the whole cosmic manifestation is finished.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730830_MW_LONDON_S02 turn T008"
+      ],
+      "source_occurrence_refs": [
+        "730830_MW_LONDON_S02_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730830_MW_LONDON_S02_CL_006"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_730830_MW_LONDON_S02_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Eschatology",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_CosmicDevastation",
+        "Concept_Pralaya"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Two kinds of devastation explicitly described.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ParamparaAuthority",
+      "label": "Receiving knowledge from authority (paramparā)",
+      "type": "practice",
+      "aliases": [
+        "paramparā",
+        "disciplic succession",
+        "receiving from authorities"
+      ],
+      "sanskrit_labels": [
+        "paramparā"
+      ],
+      "description": "The method of receiving Vedic knowledge through authorities rather than by material historical dating.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730830_MW_LONDON_S02 turn T010"
+      ],
+      "source_occurrence_refs": [
+        "730830_MW_LONDON_S02_IC_008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730830_MW_LONDON_S02_CL_009"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_730830_MW_LONDON_S02_INS_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Parampara",
+        "Concept_ReceivingFromAuthority"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated ('we receive Vedic knowledge from the authorities').",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BrevityOfHumanLife",
+      "label": "Brevity of human life relative to cosmic time",
+      "type": "domain_concept",
+      "aliases": [
+        "shortness of human lifespan"
+      ],
+      "sanskrit_labels": [],
+      "description": "Human life is extremely short relative to cosmic time, so humans cannot trace or record real (cosmic) history.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730830_MW_LONDON_S02 turn T010"
+      ],
+      "source_occurrence_refs": [
+        "730830_MW_LONDON_S02_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730830_MW_LONDON_S02_CL_008"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BrevityOfHumanLife"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Conveyed through the microbe analogy.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ALBasham",
+      "label": "A. L. Basham",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "Modern historian/indologist cited by the guest as holding the late-dating view of the Vedas.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730830_MW_LONDON_S02 turn T001"
+      ],
+      "source_occurrence_refs": [
+        "730830_MW_LONDON_S02_IC_010"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ALBasham"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": false,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named by the guest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MortimerWheeler",
+      "label": "Mortimer Wheeler",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "Modern archaeologist cited by the guest as holding the late-dating view of the Vedas.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730830_MW_LONDON_S02 turn T001"
+      ],
+      "source_occurrence_refs": [
+        "730830_MW_LONDON_S02_IC_010"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MortimerWheeler"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": false,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named by the guest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HarappaExcavation",
+      "label": "Harappa excavation",
+      "type": "place",
+      "aliases": [
+        "Harappa dig",
+        "Harappa"
+      ],
+      "sanskrit_labels": [],
+      "description": "Archaeological site/excavation cited by the guest as evidence for the late-dating view of the Vedas.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730830_MW_LONDON_S02 turn T001"
+      ],
+      "source_occurrence_refs": [
+        "730830_MW_LONDON_S02_IC_010"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HarappaExcavation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": false,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named by the guest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_IndusValleyCivilization",
+      "label": "Indus Valley",
+      "type": "place",
+      "aliases": [
+        "Indus Valley civilization"
+      ],
+      "sanskrit_labels": [],
+      "description": "Region cited by the guest in the archaeological late-dating argument.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730830_MW_LONDON_S02 turn T001"
+      ],
+      "source_occurrence_refs": [
+        "730830_MW_LONDON_S02_IC_010"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_IndusValleyCivilization"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": false,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named by the guest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MohenjoDaro",
+      "label": "Mohenjo-Daro",
+      "type": "place",
+      "aliases": [
+        "Mahenjo-Daro"
+      ],
+      "sanskrit_labels": [],
+      "description": "Archaeological town-site cited by the guest in the late-dating argument.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730830_MW_LONDON_S02 turn T001"
+      ],
+      "source_occurrence_refs": [
+        "730830_MW_LONDON_S02_IC_010"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MohenjoDaro"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": false,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named by the guest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_730830_MW_LONDON_S02_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Veda means not religion; Veda means knowledge.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "claim_text": "Veda means knowledge, not religion.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T002",
+      "basis_chunk_ids": [
+        "LECTURE_730830_MW_LONDON_S02_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly and explicitly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730830_MW_LONDON_S02_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So first of all find out from which date knowledge began. Then you find out the date of the Vedas.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "claim_text": "The date of the Vedas can be found only by finding when knowledge itself began, which cannot be traced.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "730830_MW_LONDON_S02 turns T002, T006",
+      "basis_chunk_ids": [
+        "LECTURE_730830_MW_LONDON_S02_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit argument.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730830_MW_LONDON_S02_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "Veda means knowledge. Vetti veda-vid jñāne. Jñāna means knowledge.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "claim_text": "The Sanskrit word Veda means knowledge (jñāna), as confirmed by the dictum 'Vetti veda-vid jñāne'.",
+      "claim_type": "lexical",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T008",
+      "basis_chunk_ids": [
+        "LECTURE_730830_MW_LONDON_S02_IC_003"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear lexical claim; quoted dictum source needs verification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730830_MW_LONDON_S02_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The history of Veda means from the date of creation of this material world... nobody can give what is the date.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "claim_text": "The Vedas date from the creation of the material world, whose date no one can calculate.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T008",
+      "basis_chunk_ids": [
+        "LECTURE_730830_MW_LONDON_S02_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S02_EV_004"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730830_MW_LONDON_S02_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Date of Brahmā, he got the first of all the Vedic knowledge. One day of Brahmā you cannot calculate.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "claim_text": "Brahmā first received Vedic knowledge; one day of Brahmā cannot be calculated by humans.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T008",
+      "basis_chunk_ids": [
+        "LECTURE_730830_MW_LONDON_S02_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730830_MW_LONDON_S02_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "There are two kinds of devastation. One devastation is at the night of Brahmā, and one final devastation is the whole cosmic manifestation finished.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "claim_text": "There are two kinds of cosmic devastation: a partial one at the night of Brahmā, and a final one when the whole cosmic manifestation is finished.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T008",
+      "basis_chunk_ids": [
+        "LECTURE_730830_MW_LONDON_S02_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S02_EV_006"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730830_MW_LONDON_S02_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So these teeny people, they are after the dates of Vedas, and that is ludicrous.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "claim_text": "Attempts by materialists to assign a date to the Vedas are ludicrous.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T008",
+      "basis_chunk_ids": [
+        "LECTURE_730830_MW_LONDON_S02_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S02_EV_007"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit critique.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730830_MW_LONDON_S02_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So our life is like that. What history you can write?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "claim_text": "Human life is extremely brief relative to cosmic time, so humans cannot write/trace real history.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T010",
+      "basis_chunk_ids": [
+        "LECTURE_730830_MW_LONDON_S02_IC_007"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S02_EV_008"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Psychology",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Conveyed via analogy.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730830_MW_LONDON_S02_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Therefore, we receive Vedic knowledge from the authorities. And what is the value of these dates?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "claim_text": "Vedic knowledge is received from the authorities (paramparā), so material dating of the Vedas has no value.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T010",
+      "basis_chunk_ids": [
+        "LECTURE_730830_MW_LONDON_S02_IC_008"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S02_EV_009"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730830_MW_LONDON_S02_CL_010",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Suppose if you try to trace out when the human being began calling 'mother.' Can you trace out the history?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "claim_text": "The origin of even elementary human behaviour (such as calling 'mother') cannot be historically traced.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T012",
+      "basis_chunk_ids": [
+        "LECTURE_730830_MW_LONDON_S02_IC_009"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S02_EV_010"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Rhetorical question; implied claim clear from argument.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S02_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "source_node_id": "LECTURE_730830_MW_LONDON_S02",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_730830_MW_LONDON_S02_T008",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "730830_MW_LONDON_S02",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S02_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "source_node_id": "LECTURE_730830_MW_LONDON_S02",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_730830_MW_LONDON_S02_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "730830_MW_LONDON_S02",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S02_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "source_node_id": "LECTURE_730830_MW_LONDON_S02_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730830_MW_LONDON_S02_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T002",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Turn states the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S02_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "source_node_id": "LECTURE_730830_MW_LONDON_S02_T008",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_730830_MW_LONDON_S02_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T008",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Sanskrit dictum quoted; source unverified.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S02_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "source_node_id": "LECTURE_730830_MW_LONDON_S02_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_730830_MW_LONDON_S02_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T008",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Dictum supports the lexical claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S02_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "source_node_id": "LECTURE_730830_MW_LONDON_S02_CL_003",
+      "source_node_type": "Claim",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_Knowledge",
+      "target_node_type": "Concept",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T008",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Equates Veda with knowledge.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S02_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "source_node_id": "LECTURE_730830_MW_LONDON_S02_CL_001",
+      "source_node_type": "Claim",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_Veda",
+      "target_node_type": "Concept",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T002",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Claim defines the concept Veda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S02_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "source_node_id": "LECTURE_730830_MW_LONDON_S02_T006",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730830_MW_LONDON_S02_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T006",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn states claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S02_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "source_node_id": "LECTURE_730830_MW_LONDON_S02_T008",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730830_MW_LONDON_S02_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T008",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn states claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S02_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "source_node_id": "LECTURE_730830_MW_LONDON_S02_T008",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730830_MW_LONDON_S02_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T008",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S02_EV_004"
+      ],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn states claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S02_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "source_node_id": "LECTURE_730830_MW_LONDON_S02_T008",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730830_MW_LONDON_S02_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T008",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn states claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S02_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "source_node_id": "LECTURE_730830_MW_LONDON_S02_T008",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730830_MW_LONDON_S02_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T008",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S02_EV_007"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn states critique.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S02_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "source_node_id": "Concept_Veda",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_Knowledge",
+      "target_node_type": "Concept",
+      "source_text_reference": "730830_MW_LONDON_S02 turns T002, T008",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Veda is defined as knowledge.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S02_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "source_node_id": "LECTURE_730830_MW_LONDON_S02_CL_007",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_730830_MW_LONDON_S02_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T008",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S02_EV_007"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim refutes the late-dating view.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S02_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "source_node_id": "LECTURE_730830_MW_LONDON_S02_CL_004",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_730830_MW_LONDON_S02_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T008",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S02_EV_004"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim refutes the late-dating view by placing Vedas at creation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S02_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "source_node_id": "LECTURE_730830_MW_LONDON_S02_T008",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730830_MW_LONDON_S02_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T008",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S02_EV_006"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn states claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S02_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "source_node_id": "LECTURE_730830_MW_LONDON_S02_CL_002",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_730830_MW_LONDON_S02_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "730830_MW_LONDON_S02 turns T002, T006",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Argument undercuts the premise of the dating objection.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S02_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "source_node_id": "Concept_Veda",
+      "source_node_type": "Concept",
+      "relationship_type": "ORIGINATES_FROM",
+      "target_node_id": "Concept_CreationOfMaterialWorld",
+      "target_node_type": "Concept",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T008",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S02_EV_004"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "'History of Veda means from the date of creation of this material world.'",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S02_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "source_node_id": "Concept_Brahma",
+      "source_node_type": "Concept",
+      "relationship_type": "RECEIVES",
+      "target_node_id": "Concept_Veda",
+      "target_node_type": "Concept",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T008",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Brahmā first received Vedic knowledge.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S02_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "source_node_id": "Concept_NightOfBrahma",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_CosmicDevastation",
+      "target_node_type": "Concept",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T008",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S02_EV_006"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "At Brahmā's night a devastation occurs.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S02_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "source_node_id": "LECTURE_730830_MW_LONDON_S02_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_730830_MW_LONDON_S02_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T010",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S02_EV_008"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Microbe analogy illustrates brevity of human life.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S02_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "source_node_id": "LECTURE_730830_MW_LONDON_S02_CL_008",
+      "source_node_type": "Claim",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_BrevityOfHumanLife",
+      "target_node_type": "Concept",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T010",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S02_EV_008"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim characterises brevity of human life.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S02_REL_023",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "source_node_id": "LECTURE_730830_MW_LONDON_S02_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_ParamparaAuthority",
+      "target_node_type": "Concept",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T010",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S02_EV_009"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction prescribes receiving from authority.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S02_REL_024",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "source_node_id": "LECTURE_730830_MW_LONDON_S02_T012",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730830_MW_LONDON_S02_CL_010",
+      "target_node_type": "Claim",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T012",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S02_EV_010"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn poses the rhetorical claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S02_REL_025",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "source_node_id": "LECTURE_730830_MW_LONDON_S02_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_730830_MW_LONDON_S02_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "730830_MW_LONDON_S02 turns T001-T012",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda answers the dating objection in the same segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S02_REL_026",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "source_node_id": "Concept_DayOfBrahma",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_NightOfBrahma",
+      "target_node_type": "Concept",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T008",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S02_EV_006"
+      ],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Day (creation) vs night (devastation) of Brahmā contrasted.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S02_REL_027",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "source_node_id": "Concept_ALBasham",
+      "source_node_type": "Concept",
+      "relationship_type": "ASSERTS",
+      "target_node_id": "LECTURE_730830_MW_LONDON_S02_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T001",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": false,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Named by guest as holder of the late-dating view.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Attribution is from the guest's report, not independently verified.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S02_REL_028",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "source_node_id": "Concept_MortimerWheeler",
+      "source_node_type": "Concept",
+      "relationship_type": "ASSERTS",
+      "target_node_id": "LECTURE_730830_MW_LONDON_S02_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T001",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": false,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Named by guest as holder of the late-dating view.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Attribution is from the guest's report.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S02_REL_029",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "source_node_id": "Concept_HarappaExcavation",
+      "source_node_type": "Concept",
+      "relationship_type": "CITED_AS_EVIDENCE_FOR",
+      "target_node_id": "LECTURE_730830_MW_LONDON_S02_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T001",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": false,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Site cited by guest as basis for the late-dating view.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard relationship verb; flagged for vocabulary review.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S02_REL_030",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "source_node_id": "Concept_IndusValleyCivilization",
+      "source_node_type": "Concept",
+      "relationship_type": "CITED_AS_EVIDENCE_FOR",
+      "target_node_id": "LECTURE_730830_MW_LONDON_S02_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T001",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": false,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Region cited by guest as basis for the late-dating view.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard relationship verb; flagged for vocabulary review.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S02_REL_031",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "source_node_id": "Concept_MohenjoDaro",
+      "source_node_type": "Concept",
+      "relationship_type": "CITED_AS_EVIDENCE_FOR",
+      "target_node_id": "LECTURE_730830_MW_LONDON_S02_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T001",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": false,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Site cited by guest as basis for the late-dating view.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard relationship verb; flagged for vocabulary review.",
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_730830_MW_LONDON_S02_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T002",
+      "canonical_source_reference": "Morning Walk, London, 1973-08-30, S02 T002",
+      "raw_text_pointer": "Veda means not religion; Veda means knowledge.",
+      "short_evidence_phrase": "Veda means knowledge",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730830_MW_LONDON_S02_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "730830_MW_LONDON_S02 turns T002, T006",
+      "canonical_source_reference": "Morning Walk, London, 1973-08-30, S02 T002/T006",
+      "raw_text_pointer": "first of all find out from which date knowledge began. Then you find out the date of the Vedas.",
+      "short_evidence_phrase": "find when knowledge began",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730830_MW_LONDON_S02_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T008",
+      "canonical_source_reference": "Morning Walk, London, 1973-08-30, S02 T008 (quoted dictum)",
+      "raw_text_pointer": "Vetti veda-vid jñāne. Jñāna means knowledge.",
+      "short_evidence_phrase": "Vetti veda-vid jñāne",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S3",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 78,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted Sanskrit dictum; exact source needs verification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730830_MW_LONDON_S02_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T008",
+      "canonical_source_reference": "Morning Walk, London, 1973-08-30, S02 T008",
+      "raw_text_pointer": "The history of Veda means from the date of creation of this material world... nobody can give what is the date.",
+      "short_evidence_phrase": "Veda dates from creation of material world",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730830_MW_LONDON_S02_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T008",
+      "canonical_source_reference": "Morning Walk, London, 1973-08-30, S02 T008",
+      "raw_text_pointer": "Date of Brahmā, he got first of all the Vedic knowledge. One day of Brahmā you cannot calculate.",
+      "short_evidence_phrase": "Brahmā first received Vedic knowledge",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730830_MW_LONDON_S02_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T008",
+      "canonical_source_reference": "Morning Walk, London, 1973-08-30, S02 T008",
+      "raw_text_pointer": "There are two kinds of devastation. One devastation is at the night of Brahmā, and one final devastation is the whole cosmic manifestation finished.",
+      "short_evidence_phrase": "two kinds of devastation",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730830_MW_LONDON_S02_EV_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T008",
+      "canonical_source_reference": "Morning Walk, London, 1973-08-30, S02 T008",
+      "raw_text_pointer": "So these teeny people, they are after the dates of Vedas, and that is ludicrous.",
+      "short_evidence_phrase": "dating of Vedas is ludicrous",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730830_MW_LONDON_S02_EV_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T010",
+      "canonical_source_reference": "Morning Walk, London, 1973-08-30, S02 T010",
+      "raw_text_pointer": "Just like there are many microbes, they grow in the evening and die just in the day beginning. So whole night is their span of life. So our life is like that. What history you can write?",
+      "short_evidence_phrase": "microbes' lifespan analogy",
+      "evidence_type": "ANALOGY_BASED",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation of analogy.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730830_MW_LONDON_S02_EV_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T010",
+      "canonical_source_reference": "Morning Walk, London, 1973-08-30, S02 T010",
+      "raw_text_pointer": "Therefore, we receive Vedic knowledge from the authorities. And what is the value of these dates?",
+      "short_evidence_phrase": "receive Vedic knowledge from authorities",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730830_MW_LONDON_S02_EV_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T012",
+      "canonical_source_reference": "Morning Walk, London, 1973-08-30, S02 T012",
+      "raw_text_pointer": "Suppose if you try to trace out when the human being began calling 'mother.' Can you trace out the history?",
+      "short_evidence_phrase": "origin of calling 'mother' untraceable",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation (rhetorical).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_730830_MW_LONDON_S02_CIT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Sanskrit nirukti / lexical dictum (unidentified)",
+      "source_reference": "Vetti veda-vid jñāne",
+      "citation_text_or_pointer": "Vetti veda-vid jñāne (quoted in turn T008)",
+      "quoted_text_as_appears": "Vetti veda-vid jñāne",
+      "quoted_text_iast": "vetti veda-vid jñāne",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "'He knows' / Veda-vid means in knowledge; jñāna means knowledge.",
+      "citation_marker_text": "Vetti veda-vid jñāne",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_730830_MW_LONDON_S02_T008"
+      ],
+      "citation_function": "defines_concept",
+      "supports_claim_ids": [
+        "LECTURE_730830_MW_LONDON_S02_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_Veda",
+        "Concept_Knowledge"
+      ],
+      "normalized_reference_candidate": null,
+      "quoted_source_work_type": "uncertain",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "unknown",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "Vetti veda-vid",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": null,
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 40,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "730830_MW_LONDON_S02 turn T008",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S3",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "A short Sanskrit lexical/grammatical dictum quoted to establish the meaning of Veda; exact source could not be identified and needs verification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S3",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_730830_MW_LONDON_S02_AN_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "lecture_analogy",
+      "title_or_label": "Microbes' one-night lifespan",
+      "source_domain": "Microbes that grow in the evening and die at daybreak (lifespan = one night)",
+      "target_domain": "Human life relative to cosmic time; inability to write real history",
+      "analogy_summary": "Just as microbes live only one night, human life is extremely short relative to cosmic time, so humans cannot trace or write real (cosmic) history.",
+      "illustrates_claim_ids": [
+        "LECTURE_730830_MW_LONDON_S02_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_BrevityOfHumanLife"
+      ],
+      "source_text_reference": "730830_MW_LONDON_S02 turn T010",
+      "limitations": "The comparison concerns relative timescale and the futility of material historical dating, not a literal biological equivalence between humans and microbes.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy explicitly given by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_730830_MW_LONDON_S02_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Archaeological late-dating deprives the Vedas of authority",
+      "view_summary": "Archaeologists (e.g. A. L. Basham, Mortimer Wheeler), on the basis of the Harappa / Indus Valley / Mohenjo-Daro excavations, date the Vedas much later, so they are not the most ancient scriptures and their authority is diminished.",
+      "who_or_what_holds_view": "Modern archaeologists / Western scholars (A. L. Basham, Mortimer Wheeler), as reported by the guest David Lawrence",
+      "refuted_by_claim_ids": [
+        "LECTURE_730830_MW_LONDON_S02_CL_002",
+        "LECTURE_730830_MW_LONDON_S02_CL_004",
+        "LECTURE_730830_MW_LONDON_S02_CL_007"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_730830_MW_LONDON_S02_CL_001",
+        "LECTURE_730830_MW_LONDON_S02_CL_004",
+        "LECTURE_730830_MW_LONDON_S02_CL_009"
+      ],
+      "source_text_reference": "730830_MW_LONDON_S02 turns T001, T008",
+      "refutation_reason": "Veda means knowledge, which dates to the creation of the material world and is received through authority; its origin cannot be fixed by archaeological artifact-dating, so material dating neither establishes nor diminishes Vedic authority.",
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Hermeneutics and Interpretation",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "View is stated by the guest and directly addressed/refuted by Prabhupāda in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_730830_MW_LONDON_S02_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "Cosmic cycle of creation and devastation (day/night of Brahmā)",
+      "process_type": "ontological_temporal_sequence",
+      "source_text_reference": "730830_MW_LONDON_S02 turn T008",
+      "central_claim_id": "LECTURE_730830_MW_LONDON_S02_CL_006",
+      "related_concept_ids": [
+        "Concept_Brahma",
+        "Concept_DayOfBrahma",
+        "Concept_NightOfBrahma",
+        "Concept_CosmicDevastation",
+        "Concept_CreationOfMaterialWorld"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Eschatology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_730830_MW_LONDON_S02_PC_001_STEP_001",
+          "step_label": "daytime of Brahmā — creation",
+          "step_description": "During the daytime of Brahmā, creation takes place.",
+          "source_text_reference": "730830_MW_LONDON_S02 turn T008",
+          "related_concept_ids": [
+            "Concept_DayOfBrahma",
+            "Concept_CreationOfMaterialWorld"
+          ],
+          "leads_to_step_id": "LECTURE_730830_MW_LONDON_S02_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_730830_MW_LONDON_S02_PC_001_STEP_002",
+          "step_label": "night of Brahmā — partial devastation",
+          "step_description": "At the night of Brahmā there is devastation up to some extent (partial).",
+          "source_text_reference": "730830_MW_LONDON_S02 turn T008",
+          "related_concept_ids": [
+            "Concept_NightOfBrahma",
+            "Concept_CosmicDevastation"
+          ],
+          "leads_to_step_id": "LECTURE_730830_MW_LONDON_S02_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_730830_MW_LONDON_S02_PC_001_STEP_003",
+          "step_label": "next daytime — creation again",
+          "step_description": "Again in the daytime of Brahmā, creation takes place.",
+          "source_text_reference": "730830_MW_LONDON_S02 turn T008",
+          "related_concept_ids": [
+            "Concept_DayOfBrahma"
+          ],
+          "leads_to_step_id": "LECTURE_730830_MW_LONDON_S02_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_730830_MW_LONDON_S02_PC_001_STEP_004",
+          "step_label": "final devastation",
+          "step_description": "There is a final devastation in which the whole cosmic manifestation is finished.",
+          "source_text_reference": "730830_MW_LONDON_S02 turn T008",
+          "related_concept_ids": [
+            "Concept_CosmicDevastation"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence of creation/devastation explicitly described, though transcript is somewhat compressed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_730830_MW_LONDON_S02_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "authority_instruction",
+      "instruction": "Receive Vedic knowledge from the authorities (paramparā), rather than trying to establish or judge it by material historical dating.",
+      "basis_claim_ids": [
+        "LECTURE_730830_MW_LONDON_S02_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_ParamparaAuthority",
+        "Concept_Veda"
+      ],
+      "source_text_reference": "730830_MW_LONDON_S02 turn T010",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "study_material",
+        "epistemology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 87,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated instruction.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [],
+  "domain_tags": [
+    "Epistemology",
+    "Cosmology",
+    "Eschatology",
+    "Philology and Sanskrit Semantics",
+    "Hermeneutics and Interpretation",
+    "Modern Commentary Layer",
+    "Comparative Philosophy",
+    "History / Sacred History",
+    "Psychology",
+    "Bhakti Science"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_730830_MW_LONDON_S02_SVF_001",
+      "topic": "Authority-tier discrepancy between input turn metadata (P0B) and the mandatory MW=P0C rule",
+      "detail": "Input speaker_turns labelled Prabhupāda turns P0B, but this is a Morning Walk (conversational) unit; per the mandatory 'Authority is INHERITED' rule and the lecture metadata (authority_code P0C), all nodes were emitted as P0C with can_define_siddhanta=false. Flagged for human confirmation.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "stories_or_events",
+      "layer_or_field": "stories_or_events",
+      "description": "No narrated incident, episode, līlā, or personal anecdote occurs in this segment; the microbe reference is an analogy, not a story.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "scriptural_source_nodes.normalized_reference_candidate",
+      "description": "The quoted Sanskrit dictum 'Vetti veda-vid jñāne' could not be matched to a canonical scripture/ācārya source; left null and marked NEEDS_SOURCE_VERIFICATION.",
+      "impact": "low",
+      "action_required": "human source identification of the quoted dictum"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/timestamp_end",
+      "description": "Timestamps not provided (PENDING_ALIGNMENT); segment ids and turn ids preserve alignment.",
+      "impact": "low",
+      "action_required": "later timestamp alignment pass"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Authority-tier conflict: input speaker_turns assigned Prabhupāda turns P0B, but this unit is a Morning Walk (conversational). Per the mandatory inherited-authority rule and the lecture metadata (P0C), all emitted nodes use P0C with can_define_siddhanta=false. Human review recommended.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "SCRIPTURAL_CITATION",
+      "detail": "The quoted Sanskrit dictum 'Vetti veda-vid jñāne' is a partial lexical/grammatical citation whose canonical source is unidentified; assigned S3 quoted-source authority and NEEDS_SOURCE_VERIFICATION.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Relationship verb CITED_AS_EVIDENCE_FOR (used for Harappa/Indus Valley/Mohenjo-Daro → RefutedView) is outside the core controlled vocabulary; retained to connect the place concepts to the refuted view and flagged for vocabulary review.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment touches cosmology/eschatology (day & night of Brahmā, two devastations); not an intimate-līlā or guru/jīva/Kṛṣṇa-tattva sensitive topic, but cosmological figures warrant normal review.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "TIMESTAMP_INAUDIBLE_MARKER",
+      "detail": "Transcript contains [laughs] markers only; no inaudible gaps. Timestamps PENDING_ALIGNMENT.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "The 'calling mother' rhetorical question (T012) opens a thread continued in later segments; and the dating topic is picked up again in S03.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 3,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 2,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "WARNING",
+    "citation_occurrence_normalization_status": "WARNING",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [
+      "Authority-tier conflict (input P0B vs mandatory MW P0C) resolved to P0C; needs senior confirmation."
+    ],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "NOT_APPLICABLE",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Quoted Sanskrit dictum source unverified.",
+      "Non-standard relationship verb used for place→refuted-view links.",
+      "Authority tier resolved to P0C pending senior review."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_730830_MW_LONDON_S02_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "730830_MW_LONDON_S02_T001",
+      "question_text_or_pointer": "On the dating of the Vedas: archaeologists' late-dating (Harappa/Indus Valley/Mohenjo-Daro) seeming to deprive the Vedas of authority as the most ancient scriptures — how to answer?",
+      "question_type": "objection",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_730830_MW_LONDON_S02_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "730830_MW_LONDON_S02 turn T001",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience objection.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_730830_MW_LONDON_S02_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S02"
+      ],
+      "answered_by_turn_id": "730830_MW_LONDON_S02_T008",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_730830_MW_LONDON_S02_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_730830_MW_LONDON_S02_CL_001",
+        "LECTURE_730830_MW_LONDON_S02_CL_002",
+        "LECTURE_730830_MW_LONDON_S02_CL_003",
+        "LECTURE_730830_MW_LONDON_S02_CL_004",
+        "LECTURE_730830_MW_LONDON_S02_CL_005",
+        "LECTURE_730830_MW_LONDON_S02_CL_006",
+        "LECTURE_730830_MW_LONDON_S02_CL_007",
+        "LECTURE_730830_MW_LONDON_S02_CL_008",
+        "LECTURE_730830_MW_LONDON_S02_CL_009"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "730830_MW_LONDON_S02 turns T002-T012",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda's extended reply directly answers the dating objection; authority set P0C per MW rule pending senior confirmation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_730830_MW_LONDON_S02_XL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_730830_MW_LONDON_S02",
+      "to_segment_id": "730830_MW_LONDON_S03",
+      "to_reference_hint": "Śyāmasundara/David Lawrence continue the dating-of-the-Vedas discussion (scholars trying to make the Vedas seem young / relative to the Bible).",
+      "evidence_span_or_pointer": "S02 ends mid-topic (dating of the Vedas, 'calling mother'); S03 opens 'They try to take away from the Vedas by making it seem very young...'.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear topical continuation into the next segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_730830_MW_LONDON_S02_XL_002",
+      "link_type": "refers_back_to",
+      "from_node_id": "LECTURE_730830_MW_LONDON_S02_T001",
+      "to_segment_id": "730830_MW_LONDON_S01",
+      "to_reference_hint": "The guest refers to the 'teachers' pack' and that 'Mukunda has already answered' the question — both established in S01.",
+      "evidence_span_or_pointer": "S02 T001: 'one that I asked, which I know Mukunda has already answered for me, but we need it in the teachers' pack'.",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit back-reference to prior-segment context.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No schema-unrepresentable material found; the segment's content (lexical definition, cosmology, analogy, critique, instruction, refuted view) maps cleanly to existing node/edge/chunk types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_730830_MW_LONDON_S02",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept node IDs use global canonical 'Concept_*' prefixes by design (shared registry); all segment-scoped node IDs use the LECTURE_730830_MW_LONDON_S02_ prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "CITED_AS_EVIDENCE_FOR edges use a non-standard verb; direction (place → refuted_view) is correct but vocabulary needs normalization."
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "low",
+    "senior_review_required": false,
+    "safe_rewording_suggestion": null,
+    "notes": "Cosmological claims (day/night of Brahmā, two devastations) are standard and non-sensitive; no risky-siddhanta phrasing detected. Authority-tier handling (P0C) flagged separately."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Identify the canonical source of the quoted dictum 'Vetti veda-vid jñāne'.",
+      "Confirm authority tier (P0C vs P0B) for this Morning Walk unit."
+    ],
+    "minor_improvements": [
+      "Normalize the CITED_AS_EVIDENCE_FOR relationship verb.",
+      "Add timestamps when alignment is available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

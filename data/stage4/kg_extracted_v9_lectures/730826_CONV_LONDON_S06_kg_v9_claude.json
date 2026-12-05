@@ -1,0 +1,4083 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_730826_CONV_LONDON_S06",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 90,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "730826_CONV_LONDON_S06",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "730826_CONV_LONDON.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_730826_CONV_LONDON_S06",
+    "lecture_id": "730826_CONV_LONDON",
+    "title": "Lecture",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "730826_CONV_LONDON_S06",
+    "segment_index": 6,
+    "total_segments": 7,
+    "previous_segment_id": "730826_CONV_LONDON_S05",
+    "next_segment_id": "730826_CONV_LONDON_S07",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 730826_CONV_LONDON_S06>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 730826_CONV_LONDON_S06>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "regular_scripture_class",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 70,
+    "lecture_basis_confidence_score_percent": 70,
+    "occasion_context_confidence_score_percent": 60,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "public_program",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": "main_talk",
+      "audience_type": "public"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English address with quoted Sanskrit (Hitopadeśa niti-verse and Bhagavad-gītā verse).",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda",
+    "section_type": "qa_segment",
+    "date": "1973-08-26",
+    "place": "London",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "LECTURE_730826_CONV_LONDON_S06",
+    "canonical_source_reference": "Lecture, London, 26 August 1973, segment S06 (audience Q&A)",
+    "raw_text_ref": "730826_CONV_LONDON_S06",
+    "verification_status": "unverified",
+    "authority_code": "P0B",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "730826_CONV_LONDON",
+    "lecture_title": "Lecture",
+    "date_iso": "1973-08-26",
+    "location": "London",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "730826_CONV_LONDON_S06",
+    "segment_index": 6,
+    "boundary_type": "qa_exchange",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "See target segment marker text (audience Q&A on human needs, accumulation, war, and regulated eating).",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 60,
+    "speaker_turns": [
+      {
+        "turn_id": "730826_CONV_LONDON_S06_T001",
+        "speaker": "Guest",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That is one aspect, but food is only one commodity. The world is very worried about far more than one commodity at the moment. What about all these needs of materials, of raw materials? These are far more important than food.",
+        "source_text_reference": "S06 turn 1 (Guest)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730826_CONV_LONDON_S06_T002",
+        "speaker": "Devotee",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "He says that food is only one need of the living being, that there are many other needs in today's society.",
+        "source_text_reference": "S06 turn 2 (Devotee relay)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730826_CONV_LONDON_S06_T003",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No. You have got only four needs = food, shelter, sense gratification, defense ... (four needs, artificial increase, accumulation, competition, cause of war, world wars example, elephant example, God's law).",
+        "source_text_reference": "S06 turn 3 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730826_CONV_LONDON_S06_T004",
+        "speaker": "Guest",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "I'm still not very clear on the philosophy. I'm trying [indistinct] God.",
+        "source_text_reference": "S06 turn 4 (Guest)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730826_CONV_LONDON_S06_T005",
+        "speaker": "Revatīnandana",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "He is saying philosophically, how have we decided what man's needs are?",
+        "source_text_reference": "S06 turn 5 (Revatīnandana relay)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730826_CONV_LONDON_S06_T006",
+        "speaker": "Guest",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Not only philosophically. Far more importantly...",
+        "source_text_reference": "S06 turn 6 (Guest)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730826_CONV_LONDON_S06_T007",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "It does not require much philosophy; it is a common sense.",
+        "source_text_reference": "S06 turn 7 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730826_CONV_LONDON_S06_T008",
+        "speaker": "Guest",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Internationally...",
+        "source_text_reference": "S06 turn 8 (Guest)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730826_CONV_LONDON_S06_T009",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "You eat; I eat ... don't eat more ... indigestion ... dysentery ... punishment of laws of nature ... yuktāhāra-vihārasya yoga bhavati siddhitaḥ (BG 6.17).",
+        "source_text_reference": "S06 turn 9 (Prabhupāda)",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "730826_CONV_LONDON_S06",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_730826_CONV_LONDON_S06",
+      "node_type": "LectureSegment",
+      "label": "London lecture 1973-08-26 — segment S06 (Q&A on human needs)",
+      "work_id": "730826_CONV_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 6,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "parent_node_id": "730826_CONV_LONDON",
+      "source_text_reference": "S06 segment",
+      "canonical_source_reference": "Lecture, London, 26 August 1973, S06",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity directly given in manifest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730826_CONV_LONDON_S06_T003",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda answer on four needs and cause of war",
+      "work_id": "730826_CONV_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 3,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "parent_node_id": "LECTURE_730826_CONV_LONDON_S06",
+      "source_text_reference": "S06 turn 3",
+      "canonical_source_reference": "Lecture, London, 26 August 1973, S06 turn 3",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker for Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730826_CONV_LONDON_S06_T007",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: determining needs is common sense",
+      "work_id": "730826_CONV_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 7,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "parent_node_id": "LECTURE_730826_CONV_LONDON_S06",
+      "source_text_reference": "S06 turn 7",
+      "canonical_source_reference": "Lecture, London, 26 August 1973, S06 turn 7",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker for Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730826_CONV_LONDON_S06_T009",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: eat what you need, yuktāhāra (BG 6.17)",
+      "work_id": "730826_CONV_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 9,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "parent_node_id": "LECTURE_730826_CONV_LONDON_S06",
+      "source_text_reference": "S06 turn 9",
+      "canonical_source_reference": "Lecture, London, 26 August 1973, S06 turn 9",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker for Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_730826_CONV_LONDON_S06_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "No. You have got only four needs = you want food, you want shelter, you want sense gratification and you want defense. That's all. Āhāra-nidrā-bhaya-maithuna [Hitopadeśa 25]. These needs are there even in the animals.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "parent_ref": "LECTURE_730826_CONV_LONDON_S06_T003",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "The living being has only four needs — food, shelter, sense gratification and defense — the same needs found even in animals (āhāra-nidrā-bhaya-maithuna).",
+      "source_text_reference": "S06 turn 3",
+      "summary": "Four basic needs of the living being, common to animals.",
+      "answers_questions": [
+        "LECTURE_730826_CONV_LONDON_S06_Q_001"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Sociology",
+        "Anthropology of Life Forms"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_CL_001",
+        "LECTURE_730826_CONV_LONDON_S06_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_REL_002",
+        "LECTURE_730826_CONV_LONDON_S06_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda; quoted niti-verse source needs verification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730826_CONV_LONDON_S06_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "People are increasing their needs artificially; therefore they are in trouble. If you accumulate more than your need, I also imitate to accumulate more than my need; there is competition. And that is the cause of war.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "parent_ref": "LECTURE_730826_CONV_LONDON_S06_T003",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CAUSAL_CLAIM",
+      "chunk_text_or_pointer": "Artificially increasing needs and accumulating more than required creates competition and jealousy, which is the cause of war.",
+      "source_text_reference": "S06 turn 3",
+      "summary": "Over-accumulation → competition → jealousy → war.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Economics",
+        "Sociology",
+        "Leadership and Political Science",
+        "Psychology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_CL_003",
+        "LECTURE_730826_CONV_LONDON_S06_CL_004",
+        "LECTURE_730826_CONV_LONDON_S06_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_REL_007",
+        "LECTURE_730826_CONV_LONDON_S06_REL_008",
+        "LECTURE_730826_CONV_LONDON_S06_REL_010"
+      ],
+      "process_chain_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_ST_001"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated causal reasoning; contains a historical generalization needing review.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730826_CONV_LONDON_S06_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "But if you are satisfied with your minimum or maximum needs, nobody will be jealous. Just like an elephant is eating forty kilos of foodstuff at a time ... we are not envious of the elephant ... So whatever you need you can collect, you can eat---but don't take more. Then, according to the God's law, you become criminal; you are punishable.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "parent_ref": "LECTURE_730826_CONV_LONDON_S06_T003",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "APPLICATION",
+      "chunk_text_or_pointer": "Satisfaction with one's own need removes jealousy (as with the elephant); taking more than needed makes one a criminal under God's law.",
+      "source_text_reference": "S06 turn 3",
+      "summary": "Contentment removes envy; taking more than need is criminal under God's law.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Ethics and Character",
+        "Economics",
+        "Dharma and Duty"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_CL_006",
+        "LECTURE_730826_CONV_LONDON_S06_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_REL_015",
+        "LECTURE_730826_CONV_LONDON_S06_REL_016",
+        "LECTURE_730826_CONV_LONDON_S06_REL_017",
+        "LECTURE_730826_CONV_LONDON_S06_REL_019"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with supporting analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730826_CONV_LONDON_S06_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "It does not require much philosophy; it is a common sense. You eat; I eat ... But don't eat more ... if I eat more, then I get indigestion ... I get dysentery ... So yuktāhāra-vihārasya yoga bhavati siddhitaḥ Bg. 6.17.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "parent_ref": "LECTURE_730826_CONV_LONDON_S06_T009",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "APPLICATION",
+      "chunk_text_or_pointer": "Determining one's need is common sense; overeating is punished by the laws of nature (indigestion, dysentery); the yogī follows yuktāhāra (regulated eating) per BG 6.17.",
+      "source_text_reference": "S06 turns 7 and 9",
+      "summary": "Regulated eating (yuktāhāra) as common sense and yogic principle; overeating is nature's punishment.",
+      "answers_questions": [
+        "LECTURE_730826_CONV_LONDON_S06_Q_002"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Ethics and Character",
+        "Bhakti Science"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_CL_008",
+        "LECTURE_730826_CONV_LONDON_S06_CL_009",
+        "LECTURE_730826_CONV_LONDON_S06_CL_010"
+      ],
+      "relationship_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_REL_020",
+        "LECTURE_730826_CONV_LONDON_S06_REL_021",
+        "LECTURE_730826_CONV_LONDON_S06_REL_023",
+        "LECTURE_730826_CONV_LONDON_S06_REL_024",
+        "LECTURE_730826_CONV_LONDON_S06_REL_025"
+      ],
+      "process_chain_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_PC_002"
+      ],
+      "instruction_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated and supported by quoted BG 6.17.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_730826_CONV_LONDON_S06_ST_TERM_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "āhāra-nidrā-bhaya-maithuna",
+      "legacy_transliteration": null,
+      "base_form": "āhāra-nidrā-bhaya-maithuna",
+      "english_gloss": "eating, sleeping, fearing/defending, and mating — the four animal necessities",
+      "grammar_note": "compound enumerating the four bodily necessities common to all embodied beings",
+      "source_text_reference": "S06 turn 3",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_FourNeedsOfLife"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "S3",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Well-known niti-phrase quoted; precise source attribution needs verification.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_730826_CONV_LONDON_S06_ST_TERM_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "yuktāhāra",
+      "legacy_transliteration": null,
+      "base_form": "yuktāhāra",
+      "english_gloss": "regulated/appropriate eating; taking only as much food as needed",
+      "grammar_note": "from yukta (regulated) + āhāra (eating)",
+      "source_text_reference": "S06 turn 9",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Yuktahara"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term explained by Prabhupāda in the segment and tied to BG 6.17.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_FourNeedsOfLife",
+      "label": "Four basic needs of life",
+      "type": "domain_concept",
+      "aliases": [
+        "four necessities",
+        "āhāra-nidrā-bhaya-maithuna"
+      ],
+      "sanskrit_labels": [
+        "āhāra-nidrā-bhaya-maithuna"
+      ],
+      "description": "The four fundamental needs of a living being: food, shelter, sense gratification and defense, common to animals and humans.",
+      "canonical_definition": "Food, shelter, sense gratification and defense — the four needs of every embodied being.",
+      "definition_source_refs": [
+        "S06 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730826_CONV_LONDON_S06_IC_001"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730826_CONV_LONDON_S06_ST_TERM_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_INS_002"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Sociology",
+        "Anthropology of Life Forms"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BodilyNecessities",
+        "Concept_AharaNidraBhayaMaithuna"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly enumerated in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Food",
+      "label": "Food (āhāra)",
+      "type": "domain_concept",
+      "aliases": [
+        "eating",
+        "āhāra"
+      ],
+      "sanskrit_labels": [
+        "āhāra"
+      ],
+      "description": "The need for food/eating, one of the four necessities.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730826_CONV_LONDON_S06_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Economics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Eating"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Enumerated member of the four needs.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Shelter",
+      "label": "Shelter (nidrā/resting)",
+      "type": "domain_concept",
+      "aliases": [
+        "sleeping",
+        "nidrā"
+      ],
+      "sanskrit_labels": [
+        "nidrā"
+      ],
+      "description": "The need for shelter/rest, one of the four necessities.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730826_CONV_LONDON_S06_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Economics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Enumerated member of the four needs.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SenseGratification",
+      "label": "Sense gratification (maithuna)",
+      "type": "domain_concept",
+      "aliases": [
+        "sex life",
+        "maithuna"
+      ],
+      "sanskrit_labels": [
+        "maithuna"
+      ],
+      "description": "The need for sense gratification, one of the four necessities.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730826_CONV_LONDON_S06_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Enumerated member of the four needs.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Defense",
+      "label": "Defense (bhaya)",
+      "type": "domain_concept",
+      "aliases": [
+        "fear",
+        "defending",
+        "bhaya"
+      ],
+      "sanskrit_labels": [
+        "bhaya"
+      ],
+      "description": "The need for defense, one of the four necessities.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730826_CONV_LONDON_S06_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Enumerated member of the four needs.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ArtificialNeeds",
+      "label": "Artificially increased needs",
+      "type": "modern_concept",
+      "aliases": [
+        "artificial needs",
+        "increasing needs artificially"
+      ],
+      "sanskrit_labels": [],
+      "description": "Needs manufactured beyond the natural four necessities, which lead people into trouble.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730826_CONV_LONDON_S06_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_CL_003"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Economics",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly described by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Overaccumulation",
+      "label": "Over-accumulation (taking more than need)",
+      "type": "domain_concept",
+      "aliases": [
+        "accumulating more than need",
+        "taking more"
+      ],
+      "sanskrit_labels": [],
+      "description": "Collecting or consuming more than one actually needs, which triggers competition and is criminal under God's law.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730826_CONV_LONDON_S06_IC_002",
+        "LECTURE_730826_CONV_LONDON_S06_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_CL_004",
+        "LECTURE_730826_CONV_LONDON_S06_CL_007"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_INS_001"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Ethics and Character",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Central concept of the segment, directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Competition",
+      "label": "Competition",
+      "type": "domain_concept",
+      "aliases": [
+        "economic competition"
+      ],
+      "sanskrit_labels": [],
+      "description": "Rivalry arising when people imitate one another in accumulating beyond need.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730826_CONV_LONDON_S06_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_CL_004"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Economics",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Jealousy",
+      "label": "Jealousy / envy",
+      "type": "domain_concept",
+      "aliases": [
+        "envy",
+        "jealousy"
+      ],
+      "sanskrit_labels": [],
+      "description": "Envy arising from others accumulating more; described as a cause of war.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730826_CONV_LONDON_S06_IC_002",
+        "LECTURE_730826_CONV_LONDON_S06_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_CL_005"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_War",
+      "label": "War",
+      "type": "domain_concept",
+      "aliases": [
+        "fight",
+        "world war"
+      ],
+      "sanskrit_labels": [],
+      "description": "Armed conflict presented as the result of competition and jealousy over accumulation.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730826_CONV_LONDON_S06_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_CL_005"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Sociology",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly named as the effect of competition/jealousy.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Satisfaction",
+      "label": "Satisfaction / contentment with one's need",
+      "type": "state",
+      "aliases": [
+        "contentment",
+        "being satisfied with one's needs"
+      ],
+      "sanskrit_labels": [],
+      "description": "The state of being satisfied with one's actual needs, which prevents jealousy and conflict.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730826_CONV_LONDON_S06_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_CL_006"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ethics and Character",
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated as remedy for jealousy.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_GodsLaw",
+      "label": "God's law",
+      "type": "theological_entity",
+      "aliases": [
+        "God's law",
+        "divine law"
+      ],
+      "sanskrit_labels": [],
+      "description": "The divine ordinance under which taking more than one needs makes one a punishable criminal.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730826_CONV_LONDON_S06_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_CL_007"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Ethics and Character",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly referenced by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LawsOfNature",
+      "label": "Laws of nature",
+      "type": "ontological_entity",
+      "aliases": [
+        "nature's law",
+        "laws of nature"
+      ],
+      "sanskrit_labels": [],
+      "description": "The natural order that automatically punishes excess (e.g. overeating → indigestion/dysentery).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 9"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730826_CONV_LONDON_S06_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_CL_009"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_PC_002"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly referenced as punishing excess.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Yuktahara",
+      "label": "Yuktāhāra (regulated eating)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "regulated eating",
+        "yuktāhāra"
+      ],
+      "sanskrit_labels": [
+        "yuktāhāra"
+      ],
+      "description": "Taking only as much food as one can digest; the regulated eating prescribed for the yogī (BG 6.17).",
+      "canonical_definition": "Regulated, appropriate eating — not more than one can digest.",
+      "definition_source_refs": [
+        "S06 turn 9"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730826_CONV_LONDON_S06_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730826_CONV_LONDON_S06_ST_TERM_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_INS_003"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explained and tied to BG 6.17 in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Yogi",
+      "label": "Yogī / spiritualist",
+      "type": "person",
+      "aliases": [
+        "yogi",
+        "spiritualist"
+      ],
+      "sanskrit_labels": [
+        "yogī"
+      ],
+      "description": "One practicing yoga/spiritual life, prescribed to follow yuktāhāra for perfection.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 9"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730826_CONV_LONDON_S06_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730826_CONV_LONDON_S06_ST_TERM_002"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_INS_003"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced as the one who follows yuktāhāra.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_GermanPeople",
+      "label": "German people",
+      "type": "person",
+      "aliases": [
+        "Germans"
+      ],
+      "sanskrit_labels": [],
+      "description": "Group referenced in Prabhupāda's historical example as having started the two world wars out of envy of the English.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730826_CONV_LONDON_S06_ST_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Named group in a historical generalization that needs review.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_EnglishPeople",
+      "label": "English people",
+      "type": "person",
+      "aliases": [
+        "British people",
+        "English"
+      ],
+      "sanskrit_labels": [],
+      "description": "Group referenced in Prabhupāda's historical example as the object of German envy.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730826_CONV_LONDON_S06_ST_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Named group in a historical example.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BritishEmpire",
+      "label": "British Empire",
+      "type": "place",
+      "aliases": [
+        "British Empire"
+      ],
+      "sanskrit_labels": [],
+      "description": "The imperial trade domain referenced in the historical example; said to be now finished.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730826_CONV_LONDON_S06_ST_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Leadership and Political Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Named place in a historical example.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_730826_CONV_LONDON_S06_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "You have got only four needs = you want food, you want shelter, you want sense gratification and you want defense.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "claim_text": "A living being has only four real needs: food, shelter, sense gratification and defense.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 turn 3",
+      "basis_chunk_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_EV_001"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Sociology",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730826_CONV_LONDON_S06_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "These needs are there even in the animals. They also eat, they also sleep, they have also sex life and they also defend in their own way.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "claim_text": "The four needs (eating, sleeping, mating, defending) exist also in animals.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 turn 3",
+      "basis_chunk_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_IC_001"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_EV_001"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Ontology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated and supported by quoted niti-verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730826_CONV_LONDON_S06_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "People are increasing their needs artificially; therefore they are in trouble.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "claim_text": "People artificially increase their needs, and that is why they are in trouble.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S06 turn 3",
+      "basis_chunk_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_EV_003"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730826_CONV_LONDON_S06_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "If you accumulate more than your need, I also imitate to accumulate more than my need; there is competition.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "claim_text": "Accumulating more than one's need leads others to imitate, producing competition.",
+      "claim_type": "sociological",
+      "source_text_reference": "S06 turn 3",
+      "basis_chunk_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_EV_003"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Sociology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated causal step.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730826_CONV_LONDON_S06_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "And that is the cause of war ... our jealousies increase, and that is the cause of war, that is the cause of fight.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "claim_text": "Competition and increasing jealousy over accumulation is the cause of war and fighting.",
+      "claim_type": "sociological",
+      "source_text_reference": "S06 turn 3",
+      "basis_chunk_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_EV_003"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Sociology",
+        "Psychology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; broad causal claim about war.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730826_CONV_LONDON_S06_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "But if you are satisfied with your minimum or maximum needs, nobody will be jealous.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "claim_text": "If one is satisfied with one's own needs, nobody becomes jealous.",
+      "claim_type": "practical",
+      "source_text_reference": "S06 turn 3",
+      "basis_chunk_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_EV_003"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Psychology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; illustrated by the elephant analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730826_CONV_LONDON_S06_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So whatever you need you can collect, you can eat---but don't take more. Then, according to the God's law, you become criminal; you are punishable.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "claim_text": "One may collect/consume what one needs but not more; taking more than needed makes one a criminal punishable by God's law.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 turn 3",
+      "basis_chunk_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_EV_003"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Ethics and Character",
+        "Economics"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730826_CONV_LONDON_S06_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "It does not require much philosophy; it is a common sense.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "claim_text": "Determining one's actual need is a matter of common sense, not requiring elaborate philosophy.",
+      "claim_type": "practical",
+      "source_text_reference": "S06 turns 7 and 9",
+      "basis_chunk_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated answer to the question of how needs are determined.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730826_CONV_LONDON_S06_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "if I eat more, then I get indigestion. That is the punishment of the laws of nature. I get dysentery. Then I'll have to starve for three days.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "claim_text": "Eating more than one can digest brings indigestion and dysentery — the punishment of the laws of nature.",
+      "claim_type": "practical",
+      "source_text_reference": "S06 turn 9",
+      "basis_chunk_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Ethics and Character",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated example.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730826_CONV_LONDON_S06_CL_010",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "yuktāhāra-vihārasya yoga bhavati siddhitaḥ Bg. 6.17. In the Bhagavad-gītā it is said if you want to be a yogī or spiritualist, you should not take more than what you can digest.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "claim_text": "According to Bhagavad-gītā 6.17 (yuktāhāra-vihārasya), one who wishes to be a yogī should not eat more than he can digest.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 turn 9",
+      "basis_chunk_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_IC_004"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_EV_002"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated and supported by explicit BG 6.17 citation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_730826_CONV_LONDON_S06_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "source_node_id": "LECTURE_730826_CONV_LONDON_S06",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_730826_CONV_LONDON_S06_T003",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S06 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730826_CONV_LONDON_S06_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "source_node_id": "LECTURE_730826_CONV_LONDON_S06_T003",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730826_CONV_LONDON_S06_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_EV_001"
+      ],
+      "domain_tags": [
+        "Economics"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda directly states the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730826_CONV_LONDON_S06_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "source_node_id": "LECTURE_730826_CONV_LONDON_S06_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_730826_CONV_LONDON_S06_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 3 (Hitopadeśa quote)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_EV_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted verse cited in support of the animals-have-same-needs claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730826_CONV_LONDON_S06_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "source_node_id": "Concept_Overaccumulation",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_Competition",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_EV_003"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Sociology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated causal link.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730826_CONV_LONDON_S06_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "source_node_id": "Concept_Competition",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_War",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_EV_003"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Sociology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated causal link.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730826_CONV_LONDON_S06_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "source_node_id": "Concept_Jealousy",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_War",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_EV_003"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated causal link.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730826_CONV_LONDON_S06_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "source_node_id": "LECTURE_730826_CONV_LONDON_S06_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "EXEMPLIFIES",
+      "target_node_id": "LECTURE_730826_CONV_LONDON_S06_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 3",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Historical example used to support the envy-causes-war claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730826_CONV_LONDON_S06_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "source_node_id": "LECTURE_730826_CONV_LONDON_S06_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_GermanPeople",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 3",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Named character in the historical example.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730826_CONV_LONDON_S06_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "source_node_id": "LECTURE_730826_CONV_LONDON_S06_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_EnglishPeople",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 3",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Named character in the historical example.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730826_CONV_LONDON_S06_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "source_node_id": "LECTURE_730826_CONV_LONDON_S06_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_PLACE",
+      "target_node_id": "Concept_BritishEmpire",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 3",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Named place in the historical example.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730826_CONV_LONDON_S06_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "source_node_id": "LECTURE_730826_CONV_LONDON_S06_T003",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730826_CONV_LONDON_S06_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_EV_003"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda directly states the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730826_CONV_LONDON_S06_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "source_node_id": "Concept_Satisfaction",
+      "source_node_type": "Concept",
+      "relationship_type": "PREVENTS",
+      "target_node_id": "Concept_Jealousy",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_EV_003"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Psychology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated: satisfaction with need means nobody will be jealous.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730826_CONV_LONDON_S06_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "source_node_id": "LECTURE_730826_CONV_LONDON_S06_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_730826_CONV_LONDON_S06_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 3 (elephant)",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Elephant analogy illustrates non-envy when each takes only what it needs.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730826_CONV_LONDON_S06_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "source_node_id": "LECTURE_730826_CONV_LONDON_S06_T003",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730826_CONV_LONDON_S06_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_EV_003"
+      ],
+      "domain_tags": [
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda directly states the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730826_CONV_LONDON_S06_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "source_node_id": "Concept_Overaccumulation",
+      "source_node_type": "Concept",
+      "relationship_type": "VIOLATES",
+      "target_node_id": "Concept_GodsLaw",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_EV_003"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Taking more than needed makes one a criminal under God's law.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730826_CONV_LONDON_S06_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "source_node_id": "LECTURE_730826_CONV_LONDON_S06_T007",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730826_CONV_LONDON_S06_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 7",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda directly states the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730826_CONV_LONDON_S06_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "source_node_id": "LECTURE_730826_CONV_LONDON_S06_T009",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730826_CONV_LONDON_S06_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_EV_002"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda directly states the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730826_CONV_LONDON_S06_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "source_node_id": "Concept_LawsOfNature",
+      "source_node_type": "Concept",
+      "relationship_type": "PUNISHES",
+      "target_node_id": "Concept_Overaccumulation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Overeating is punished by the laws of nature (indigestion/dysentery).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "PUNISHES is a non-standard verb; see validation warning.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730826_CONV_LONDON_S06_REL_023",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "source_node_id": "LECTURE_730826_CONV_LONDON_S06_T009",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_730826_CONV_LONDON_S06_CIT_002",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S06 turn 9 (BG 6.17 quote)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda explicitly quotes BG 6.17.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730826_CONV_LONDON_S06_REL_024",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "source_node_id": "LECTURE_730826_CONV_LONDON_S06_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_730826_CONV_LONDON_S06_CL_010",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 9 (BG 6.17)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "BG 6.17 directly supports the yuktāhāra claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730826_CONV_LONDON_S06_REL_025",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "source_node_id": "LECTURE_730826_CONV_LONDON_S06_T009",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730826_CONV_LONDON_S06_CL_010",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 9",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_EV_002"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda states the yuktāhāra teaching citing BG.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730826_CONV_LONDON_S06_REL_026",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "source_node_id": "LECTURE_730826_CONV_LONDON_S06_INS_003",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_Yuktahara",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 9",
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_EV_002"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction to eat regulated amount prescribes yuktāhāra.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730826_CONV_LONDON_S06_REL_027",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "source_node_id": "Concept_Food",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_FourNeedsOfLife",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_EV_001"
+      ],
+      "domain_tags": [
+        "Economics"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Enumerated member of the four needs.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730826_CONV_LONDON_S06_REL_028",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "source_node_id": "Concept_Shelter",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_FourNeedsOfLife",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_EV_001"
+      ],
+      "domain_tags": [
+        "Economics"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Enumerated member of the four needs.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730826_CONV_LONDON_S06_REL_029",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "source_node_id": "Concept_SenseGratification",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_FourNeedsOfLife",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_EV_001"
+      ],
+      "domain_tags": [
+        "Psychology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Enumerated member of the four needs.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730826_CONV_LONDON_S06_REL_030",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "source_node_id": "Concept_Defense",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_FourNeedsOfLife",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_EV_001"
+      ],
+      "domain_tags": [
+        "Psychology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Enumerated member of the four needs.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730826_CONV_LONDON_S06_REL_031",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "source_node_id": "Concept_FourNeedsOfLife",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "LECTURE_730826_CONV_LONDON_S06_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_EV_001"
+      ],
+      "domain_tags": [
+        "Economics"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "The four-needs concept is defined by the claim stating them.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730826_CONV_LONDON_S06_REL_032",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "source_node_id": "Concept_FourNeedsOfLife",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_ArtificialNeeds",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_EV_003"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Natural four needs contrasted with artificially increased needs.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730826_CONV_LONDON_S06_REL_033",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "source_node_id": "LECTURE_730826_CONV_LONDON_S06_CL_001",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_730826_CONV_LONDON_S06_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S06 turns 1 and 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_EV_001"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's four-needs claim refutes the guest's view of unlimited material needs.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730826_CONV_LONDON_S06_REL_034",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "source_node_id": "LECTURE_730826_CONV_LONDON_S06_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_730826_CONV_LONDON_S06_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S06 turns 1-3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Economics"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Guest's question on many needs is answered by the four-needs reply.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730826_CONV_LONDON_S06_REL_035",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "source_node_id": "LECTURE_730826_CONV_LONDON_S06_Q_002",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_730826_CONV_LONDON_S06_ANS_002",
+      "target_node_type": "Answer",
+      "source_text_reference": "S06 turns 5, 7, 9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Revatīnandana's question about how needs are decided is answered by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730826_CONV_LONDON_S06_REL_036",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "source_node_id": "Concept_Yuktahara",
+      "source_node_type": "Concept",
+      "relationship_type": "PRESCRIBED_FOR",
+      "target_node_id": "Concept_Yogi",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 9",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_EV_002"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Yuktāhāra is prescribed for one who would be a yogī (BG 6.17).",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_730826_CONV_LONDON_S06_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S06 turn 3",
+      "canonical_source_reference": "Lecture, London, 26 August 1973, S06 turn 3",
+      "raw_text_pointer": "No. You have got only four needs = you want food, you want shelter, you want sense gratification and you want defense. ... Āhāra-nidrā-bhaya-maithuna. These needs are there even in the animals.",
+      "short_evidence_phrase": "only four needs; same even in animals",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim statement in target segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730826_CONV_LONDON_S06_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S06 turn 9",
+      "canonical_source_reference": "Lecture, London, 26 August 1973, S06 turn 9",
+      "raw_text_pointer": "yuktāhāra-vihārasya yoga bhavati siddhitaḥ Bg. 6.17. In the Bhagavad-gītā it is said if you want to be a yogī or spiritualist, you should not take more than what you can digest.",
+      "short_evidence_phrase": "yuktāhāra — do not eat more than you can digest (BG 6.17)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim statement with explicit scriptural citation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730826_CONV_LONDON_S06_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S06 turn 3",
+      "canonical_source_reference": "Lecture, London, 26 August 1973, S06 turn 3",
+      "raw_text_pointer": "People are increasing their needs artificially ... there is competition ... that is the cause of war ... if you are satisfied with your minimum or maximum needs, nobody will be jealous ... but don't take more. Then, according to the God's law, you become criminal.",
+      "short_evidence_phrase": "accumulation → competition → jealousy → war; contentment prevents it",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim statement in target segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_730826_CONV_LONDON_S06_CIT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Hitopadeśa",
+      "source_reference": "Hitopadeśa 25 (as marked in transcript)",
+      "citation_text_or_pointer": "Āhāra-nidrā-bhaya-maithuna",
+      "quoted_text_as_appears": "Āhāra-nidrā-bhaya-maithuna [Hitopadeśa 25]",
+      "quoted_text_iast": "āhāra-nidrā-bhaya-maithuna",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "eating, sleeping, fearing/defending and mating",
+      "citation_marker_text": "Hitopadeśa 25",
+      "appears_in_paragraph_id": "LECTURE_730826_CONV_LONDON_S06_T003",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_T003"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_FourNeedsOfLife"
+      ],
+      "normalized_reference_candidate": "Hitopadeśa 25",
+      "quoted_source_work_type": "other_sastra",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": "Nārāyaṇa Paṇḍita (traditional)",
+      "quoted_source_tradition": "other",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "āhāra-nidrā",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": null,
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 65,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S06 turn 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S3",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Phrase quoted with a marker; precise reference/edition needs verification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S3",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_730826_CONV_LONDON_S06_CIT_002",
+      "applies_to_verse_ids": [
+        "BG_6_17"
+      ],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 6.17",
+      "citation_text_or_pointer": "yuktāhāra-vihārasya yoga bhavati siddhitaḥ",
+      "quoted_text_as_appears": "yuktāhāra-vihārasya yoga bhavati siddhitaḥ Bg. 6.17",
+      "quoted_text_iast": "yuktāhāra-vihārasya ... yogo bhavati duḥkha-hā (partially recited as 'yoga bhavati siddhitaḥ')",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "if you want to be a yogī or spiritualist, you should not take more than what you can digest",
+      "citation_marker_text": "Bg. 6.17",
+      "appears_in_paragraph_id": "LECTURE_730826_CONV_LONDON_S06_T009",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_T009"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_CL_010"
+      ],
+      "related_concept_ids": [
+        "Concept_Yuktahara",
+        "Concept_Yogi"
+      ],
+      "normalized_reference_candidate": "BG_6_17",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "yuktāhāra-vihārasya",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_6_17",
+      "linked_prabhupada_translation_node_candidate_id": "BG_6_17_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_6_17_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_6_17"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S06 turn 9",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit BG 6.17 citation; the recited phrasing is slightly paraphrased ('siddhitaḥ' vs 'duḥkha-hā').",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_730826_CONV_LONDON_S06_ANALOGY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Elephant eating forty kilos",
+      "source_domain": "An elephant eating forty kilos of food while a human cannot eat even a quarter kilo",
+      "target_domain": "Each being taking only what it needs, so no one is envious",
+      "analogy_summary": "Just as humans are not envious of an elephant that eats forty kilos (because that is its need), if everyone is satisfied with their own need, nobody will be jealous.",
+      "illustrates_claim_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_Satisfaction",
+        "Concept_Jealousy"
+      ],
+      "source_text_reference": "S06 turn 3",
+      "limitations": "The comparison addresses contentment and non-envy regarding quantity of need; it does not address qualitative differences among beings.",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear comparison explicitly made by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "LECTURE_730826_CONV_LONDON_S06_ANALOGY_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "example_comparison",
+      "title_or_label": "Overeating brings indigestion as nature's punishment",
+      "source_domain": "Eating more than one can digest results in indigestion and dysentery and forced starvation",
+      "target_domain": "Taking more than one needs in any sphere brings the punishment of the laws of nature",
+      "analogy_summary": "As overeating is punished by the body with indigestion/dysentery, so taking more than needed in any action incurs nature's punishment.",
+      "illustrates_claim_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_LawsOfNature",
+        "Concept_Overaccumulation"
+      ],
+      "source_text_reference": "S06 turn 9",
+      "limitations": "Illustrative of self-regulating consequence; the digestion case is also a literal example rather than purely figurative.",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda uses the digestion example to generalize about taking excess.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_730826_CONV_LONDON_S06_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Human needs are unlimited / raw materials matter more than food",
+      "view_summary": "The guest's position that food is only one commodity and that the world's many material/raw-material needs are far more important and numerous.",
+      "who_or_what_holds_view": "Audience guest (S06 turns 1 and 6)",
+      "refuted_by_claim_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_CL_001"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_CL_001",
+        "LECTURE_730826_CONV_LONDON_S06_CL_003"
+      ],
+      "source_text_reference": "S06 turns 1, 3, 6",
+      "refutation_reason": "Prabhupāda replies that there are only four real needs and that beyond these, needs are artificially increased, causing trouble.",
+      "domain_tags": [
+        "Economics",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "The guest's objection is explicitly countered; framing as refuted view is interpretive.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_730826_CONV_LONDON_S06_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "Over-accumulation leading to war",
+      "process_type": "causal_sequence",
+      "source_text_reference": "S06 turn 3",
+      "central_claim_id": "LECTURE_730826_CONV_LONDON_S06_CL_005",
+      "related_concept_ids": [
+        "Concept_Overaccumulation",
+        "Concept_Competition",
+        "Concept_Jealousy",
+        "Concept_War"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Sociology",
+        "Leadership and Political Science"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_730826_CONV_LONDON_S06_PC_001_STEP_001",
+          "step_label": "accumulate more than need",
+          "step_description": "One accumulates more than one's actual need.",
+          "source_text_reference": "S06 turn 3",
+          "related_concept_ids": [
+            "Concept_Overaccumulation"
+          ],
+          "leads_to_step_id": "LECTURE_730826_CONV_LONDON_S06_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_730826_CONV_LONDON_S06_PC_001_STEP_002",
+          "step_label": "imitation and competition",
+          "step_description": "Others imitate and accumulate too, producing competition.",
+          "source_text_reference": "S06 turn 3",
+          "related_concept_ids": [
+            "Concept_Competition"
+          ],
+          "leads_to_step_id": "LECTURE_730826_CONV_LONDON_S06_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_730826_CONV_LONDON_S06_PC_001_STEP_003",
+          "step_label": "jealousy increases",
+          "step_description": "Jealousy/envy increases among people.",
+          "source_text_reference": "S06 turn 3",
+          "related_concept_ids": [
+            "Concept_Jealousy"
+          ],
+          "leads_to_step_id": "LECTURE_730826_CONV_LONDON_S06_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_730826_CONV_LONDON_S06_PC_001_STEP_004",
+          "step_label": "war / fight",
+          "step_description": "The increasing jealousy and competition result in war and fighting.",
+          "source_text_reference": "S06 turn 3",
+          "related_concept_ids": [
+            "Concept_War"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Causal sequence explicitly laid out by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "process_chain_id": "LECTURE_730826_CONV_LONDON_S06_PC_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "Overeating and nature's punishment",
+      "process_type": "karmic_causal_sequence",
+      "source_text_reference": "S06 turn 9",
+      "central_claim_id": "LECTURE_730826_CONV_LONDON_S06_CL_009",
+      "related_concept_ids": [
+        "Concept_Overaccumulation",
+        "Concept_LawsOfNature"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Sādhana and Practice"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_730826_CONV_LONDON_S06_PC_002_STEP_001",
+          "step_label": "eat more than can digest",
+          "step_description": "One eats more than one can digest.",
+          "source_text_reference": "S06 turn 9",
+          "related_concept_ids": [
+            "Concept_Overaccumulation"
+          ],
+          "leads_to_step_id": "LECTURE_730826_CONV_LONDON_S06_PC_002_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_730826_CONV_LONDON_S06_PC_002_STEP_002",
+          "step_label": "indigestion",
+          "step_description": "Indigestion results.",
+          "source_text_reference": "S06 turn 9",
+          "related_concept_ids": [
+            "Concept_LawsOfNature"
+          ],
+          "leads_to_step_id": "LECTURE_730826_CONV_LONDON_S06_PC_002_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_730826_CONV_LONDON_S06_PC_002_STEP_003",
+          "step_label": "dysentery",
+          "step_description": "Dysentery follows as nature's punishment.",
+          "source_text_reference": "S06 turn 9",
+          "related_concept_ids": [
+            "Concept_LawsOfNature"
+          ],
+          "leads_to_step_id": "LECTURE_730826_CONV_LONDON_S06_PC_002_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_730826_CONV_LONDON_S06_PC_002_STEP_004",
+          "step_label": "forced starvation",
+          "step_description": "One has to starve for three days as a result.",
+          "source_text_reference": "S06 turn 9",
+          "related_concept_ids": [],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence explicitly described.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_730826_CONV_LONDON_S06_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "avoidance_instruction",
+      "instruction": "Collect and use only what you actually need; do not take more than you need.",
+      "basis_claim_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_Overaccumulation",
+        "Concept_Satisfaction",
+        "Concept_GodsLaw"
+      ],
+      "source_text_reference": "S06 turn 3",
+      "application_domains": [
+        "economics",
+        "ethics"
+      ]
+    },
+    {
+      "instruction_id": "LECTURE_730826_CONV_LONDON_S06_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "avoidance_instruction",
+      "instruction": "Collect and use only what you actually need; do not take more than you need.",
+      "basis_claim_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_Overaccumulation",
+        "Concept_Satisfaction",
+        "Concept_GodsLaw"
+      ],
+      "source_text_reference": "S06 turn 3",
+      "application_domains": [
+        "economics",
+        "ethics",
+        "preaching_content"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct practical conclusion of the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_730826_CONV_LONDON_S06_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Arrange for the four needs — food, shelter, sense gratification, defense — but not extraordinarily or artificially.",
+      "basis_claim_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_CL_001",
+        "LECTURE_730826_CONV_LONDON_S06_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_FourNeedsOfLife",
+        "Concept_ArtificialNeeds"
+      ],
+      "source_text_reference": "S06 turn 3",
+      "application_domains": [
+        "economics",
+        "sociology",
+        "devotee_training"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 83,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Practical conclusion from the four-needs teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_730826_CONV_LONDON_S06_INS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "If you want to be a yogī or spiritualist, practice yuktāhāra — do not eat more than you can digest (BG 6.17).",
+      "basis_claim_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_CL_010"
+      ],
+      "related_concept_ids": [
+        "Concept_Yuktahara",
+        "Concept_Yogi"
+      ],
+      "source_text_reference": "S06 turn 9",
+      "application_domains": [
+        "sadhana",
+        "devotee_training",
+        "health"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit instruction supported by BG 6.17.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_730826_CONV_LONDON_S06_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "historical_event",
+      "title_or_short_label": "Two world wars started by German envy of the English",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda states that the two big world wars in Europe were started by the German people out of envy of the English, because they could not do business throughout the British Empire; now the British Empire is finished.",
+      "characters_or_persons": [
+        "German people",
+        "English/British people",
+        "Indians"
+      ],
+      "places": [
+        "Europe",
+        "British Empire"
+      ],
+      "time_context": "Two World Wars (20th century)",
+      "source_text_reference": "S06 turn 3",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_Jealousy",
+        "Concept_War",
+        "Concept_Overaccumulation",
+        "Concept_GermanPeople",
+        "Concept_EnglishPeople",
+        "Concept_BritishEmpire"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_IC_002"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Sociology",
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Clearly narrated by Prabhupāda; contains a sweeping historical generalization that should be reviewed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Historical attribution of the causes of the world wars is a preaching illustration, not a doctrinal or verified historiographical claim.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Economics",
+    "Sociology",
+    "Ethics and Character",
+    "Dharma and Duty",
+    "Leadership and Political Science",
+    "Psychology",
+    "Anthropology of Life Forms",
+    "Sādhana and Practice",
+    "Bhakti Science",
+    "Scriptural Citation Layer",
+    "Modern Commentary Layer",
+    "History / Sacred History"
+  ],
+  "siddhanta_validation_flags": [],
+  "source_gap_report": [
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start / timestamp_end",
+      "description": "No audio timestamps supplied for this segment; timestamp_status is PENDING_ALIGNMENT.",
+      "impact": "none",
+      "action_required": "later timestamp alignment pass"
+    },
+    {
+      "gap_type": "char_offsets",
+      "layer_or_field": "source_hierarchy.char_start / char_end and scriptural_source_nodes offsets",
+      "description": "No character offsets provided in the segment manifest; segment_id/turn_ids used for alignment instead.",
+      "impact": "low",
+      "action_required": "optional offset backfill"
+    },
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "Hitopadeśa 25 reference verification",
+      "description": "The āhāra-nidrā-bhaya-maithuna phrase is quoted with a 'Hitopadeśa 25' marker; the exact edition/verse attribution could not be verified from the segment alone.",
+      "impact": "medium",
+      "action_required": "source verification"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Relationship REL_022 uses verb PUNISHES (LawsOfNature → Overaccumulation); maps closest to CAUSES/ENFORCES. Proposed for vocabulary review.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "Lecture-level metadata lists authority_code P0C while the per-turn manifest marks Prabhupāda turns P0B (SRILA_PRABHUPADA_PRIMARY). Extraction follows the explicit per-turn P0B for Prabhupāda-authored nodes (this is a public lecture/address with Q&A, not a private room conversation). Flagged for human reconciliation of the unit-level authority tag.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "See above authority mismatch; a human should confirm whether this CONV unit should carry P0B or P0C. Code not changed silently.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Broad historical claim about the causes of the two world wars and about national groups (German/English). Treated as contextual preaching illustration, not doctrine.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "CROSS_SEGMENT_ANSWER_PENDING",
+      "detail": "Guest's 'Internationally...' (turn 8) opens a line answered in the next segment S07; emitted as a cross_segment_link_candidate.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "INFERRED_INSTRUCTION",
+      "detail": "INS_001 and INS_002 are drawn as practical conclusions from Prabhupāda's statements rather than issued as explicit imperatives.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 6,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 0,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P2_MEDIUM",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "WARNING",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Unit-level authority (P0C) vs per-turn Prabhupāda authority (P0B) mismatch flagged for human reconciliation.",
+      "One non-standard relationship verb (PUNISHES) used and flagged."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_730826_CONV_LONDON_S06_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "730826_CONV_LONDON_S06_T001",
+      "question_text_or_pointer": "Food is only one commodity; what about the many other material/raw-material needs that are more important?",
+      "question_type": "objection",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S06 turn 1 (relayed by Devotee in turn 2)",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit audience objection with explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_730826_CONV_LONDON_S06_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "730826_CONV_LONDON_S06_T005",
+      "question_text_or_pointer": "Philosophically, how have we decided what man's needs are?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S06 turns 4-6 (relayed by Revatīnandana in turn 5)",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Audience clarification question relayed by a devotee.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_730826_CONV_LONDON_S06_Q_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "730826_CONV_LONDON_S06_T008",
+      "question_text_or_pointer": "How does this apply internationally?",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [],
+      "cross_segment_answer_candidate_ids": [
+        "730826_CONV_LONDON_S07"
+      ],
+      "source_text_reference": "S06 turn 8 (fragment 'Internationally...')",
+      "confidence_score_percent": 70,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Fragmentary question; its substantive answer appears in S07.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_730826_CONV_LONDON_S06_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "answered_by_turn_id": "730826_CONV_LONDON_S06_T003",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_CL_001",
+        "LECTURE_730826_CONV_LONDON_S06_CL_002",
+        "LECTURE_730826_CONV_LONDON_S06_CL_003",
+        "LECTURE_730826_CONV_LONDON_S06_CL_004",
+        "LECTURE_730826_CONV_LONDON_S06_CL_005",
+        "LECTURE_730826_CONV_LONDON_S06_CL_006",
+        "LECTURE_730826_CONV_LONDON_S06_CL_007"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S06 turn 3",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's reply directly addresses the objection about many needs.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_730826_CONV_LONDON_S06_ANS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730826_CONV_LONDON_S06"
+      ],
+      "answered_by_turn_id": "730826_CONV_LONDON_S06_T009",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_Q_002"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_730826_CONV_LONDON_S06_CL_008",
+        "LECTURE_730826_CONV_LONDON_S06_CL_009",
+        "LECTURE_730826_CONV_LONDON_S06_CL_010"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S06 turns 7 and 9",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda answers that determining need is common sense and gives the yuktāhāra principle.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_730826_CONV_LONDON_S06_XL_001",
+      "link_type": "question_answered_by",
+      "from_node_id": "LECTURE_730826_CONV_LONDON_S06_Q_003",
+      "to_segment_id": "730826_CONV_LONDON_S07",
+      "to_reference_hint": "Revatīnandana: 'The gentleman asks, How do we apply that internationally?' and Prabhupāda's reply about an international society.",
+      "evidence_span_or_pointer": "S06 turn 8 'Internationally...' continues into S07.",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The fragmentary international question is taken up and answered in the following segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_730826_CONV_LONDON_S06_XL_002",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_730826_CONV_LONDON_S06_CL_007",
+      "to_segment_id": "730826_CONV_LONDON_S05",
+      "to_reference_hint": "S05 introduced 'one should not take more than one needs' and the ensuing guest question; S06 continues that thread.",
+      "evidence_span_or_pointer": "S06 turn 1 'That is one aspect...' responds to the not-taking-more topic opened in S05.",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit topical continuation from the prior segment's Q&A.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No material beyond the registered domains, node types, relationship types, or chunk/claim types; the only near-novelty is the LawsOfNature→Overaccumulation 'PUNISHES' edge, handled as a vocabulary warning rather than a new type.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_730826_CONV_LONDON_S06",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept IDs use the shared global registry prefix 'Concept_' per P0.5; all segment-local nodes use the LECTURE_730826_CONV_LONDON_S06 prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "REL_022 (PUNISHES verb) direction confirmed source=cause/enforcer → target=excess, but verb is non-standard."
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "low",
+    "senior_review_required": false,
+    "safe_rewording_suggestion": null,
+    "notes": "Historical generalization about the world wars is a preaching illustration, not doctrine; marked contextual_only and not usable to define siddhānta."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: instructions (+3); stories_or_events taken from continuation; domain_tags taken from continuation; siddhanta_validation_flags taken from continuation; source_gap_report taken from continuation; validation_warnings taken from continuation; postprocessing taken from continuation; quality_report taken from continuation; question_nodes taken from continuation; answer_nodes taken from continuation; cross_segment_link_candidates taken from continuation; emergent_discoveries taken from continuation …. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-11-03T08:31:58"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Reconcile unit-level authority (P0C in metadata) with per-turn Prabhupāda authority (P0B).",
+      "Verify the Hitopadeśa 25 citation reference."
+    ],
+    "minor_improvements": [
+      "Review the non-standard relationship verb PUNISHES for vocabulary normalization.",
+      "Backfill timestamps/char offsets when audio alignment is available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

@@ -1,0 +1,3858 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "731205_CONV_LOS_ANGELES_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 97,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "731205_CONV_LOS_ANGELES_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "731205_IN_LOS_ANGELES.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_731205_CONV_LOS_ANGELES_S01",
+    "lecture_id": "731205_IN_LOS_ANGELES",
+    "title": "Initiations",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "731205_CONV_LOS_ANGELES_S01",
+    "segment_index": 1,
+    "total_segments": 2,
+    "previous_segment_id": null,
+    "next_segment_id": "731205_CONV_LOS_ANGELES_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 731205_CONV_LOS_ANGELES_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 731205_CONV_LOS_ANGELES_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "event_or_ceremony_lecture",
+    "lecture_occasion_name": "initiation",
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 95,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "initiation",
+      "occasion_name": "initiation",
+      "deity_or_person_honored": null,
+      "ceremony_stage": "main_talk",
+      "audience_type": "initiates"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English with Sanskrit names and short Sanskrit verse/quote fragments (Garuḍa Purāṇa, SB 7.5.5, Cc Ādi 17.21) quoted within the English talk.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda",
+    "section_type": "lecture_segment",
+    "date": "1973-12-05",
+    "place": "Los Angeles",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "731205_IN_LOS_ANGELES / segment S01",
+    "canonical_source_reference": "Initiation Lecture, Los Angeles, December 5, 1973, segment 1",
+    "raw_text_ref": "731205_CONV_LOS_ANGELES_S01",
+    "verification_status": "unverified",
+    "authority_code": "P0B",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": "KCKE_pipeline",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "731205_IN_LOS_ANGELES",
+    "lecture_title": "Initiations",
+    "date_iso": "1973-12-05",
+    "location": "Los Angeles",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "731205_CONV_LOS_ANGELES_S01",
+    "segment_index": 1,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Initiation ceremony: responsive chanting of purificatory prayers, verification of the four regulative principles and chanting rounds, and awarding of spiritual names with explanation of their meanings (Praśasya, Citraka, Prabhu, Pūjana, Pārtha, Nātha, Niścintya, Uttama).",
+    "verse_refs": [
+      "SB_7_5_5"
+    ],
+    "segment_discussed_refs": [
+      "SB_7_5_5"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "ceremony_blessing",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 75,
+    "speaker_turns": [
+      {
+        "turn_id": "731205_CONV_LOS_ANGELES_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "reading",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "[leads responsive chanting] ...gato 'pi vā / yaḥ smaret puṇḍarīkākṣaṁ / sa bahyābhyantaraṁśuciḥ [Garuḍa Purāṇa] śrī viṣṇu...",
+        "source_text_reference": "S01 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "731205_CONV_LOS_ANGELES_S01_T002",
+        "speaker": "Pradyumna",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "reading",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "reader_context",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "[continues leading of chanting] śrī viṣṇu ... everyone who is going to be initiated.",
+        "source_text_reference": "S01 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "731205_CONV_LOS_ANGELES_S01_T003",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "question",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "What are the prohibited rules? Yes. And how many rounds you'll chant, minimum?",
+        "source_text_reference": "S01 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "731205_CONV_LOS_ANGELES_S01_T005",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Thank you. So your name is Praśasya dāsa. Praśasya means one who observes the rules and regulation.",
+        "source_text_reference": "S01 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "731205_CONV_LOS_ANGELES_S01_T009",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Citraka. You should offer obeisances. Yes. That is the etiquette. So what are the rules and",
+        "source_text_reference": "S01 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "731205_CONV_LOS_ANGELES_S01_T011",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. Your name is Citraka. Citraka is one of the personal servant of Kṛṣṇa.",
+        "source_text_reference": "S01 turn 11",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "731205_CONV_LOS_ANGELES_S01_T019",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Including smoking, yes. So your name is Prabhu dāsa. Prabhu means the Lord, and his servant.",
+        "source_text_reference": "S01 turn 19",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "731205_CONV_LOS_ANGELES_S01_T025",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "So your name is Pūjana dāsa. Pūjana, \"the embodiment of worship.\"",
+        "source_text_reference": "S01 turn 25",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "731205_CONV_LOS_ANGELES_S01_T034",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "So your name is Pārtha dāsa. Pārtha is another name of Arjuna.",
+        "source_text_reference": "S01 turn 34",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "731205_CONV_LOS_ANGELES_S01_T041",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "So your name is Nātha dāsa. Nātha is the name of the master, Kṛṣṇa, sa-nātha jīvita. Sa-nātha. Just like if one lives under some able master he is always satisfied, similarly, if we remain servant of Kṛṣṇa we'll feel satisfaction always.",
+        "source_text_reference": "S01 turn 41",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "731205_CONV_LOS_ANGELES_S01_T043",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Niścintya. ...harer nāma harer nāmaiva kevalam [Cc. Ādi 17.21]. So what are the rules and regulation?",
+        "source_text_reference": "S01 turn 43",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "731205_CONV_LOS_ANGELES_S01_T045",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "So your name is Niścintya dāsī. Cintya means anxiety, and niścintya means no anxiety.",
+        "source_text_reference": "S01 turn 45",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "731205_CONV_LOS_ANGELES_S01_T047",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "So, no anxiety is Kṛṣṇa. And one who is under Kṛṣṇa, he is also, he has no anxiety. Otherwise always anxious. Material existence means anxiety. Anyone who is in the material existence, he is always in anxiety. Sadā samudvigna-dhiyām asad-grahāt [SB 7.5.5]. Niścintya means no anxiety.",
+        "source_text_reference": "S01 turn 47",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "731205_CONV_LOS_ANGELES_S01_T051",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "So your name is Uttama dāsī. Uttama means beyond this material world. Kṛṣṇa is uttama. Uttama, Puruṣottama. Kṛṣṇa's another name is Puruṣa-uttama. So you are maidservant of Uttama, Kṛṣṇa.",
+        "source_text_reference": "S01 turn 51",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "731205_CONV_LOS_ANGELES_S01",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_731205_CONV_LOS_ANGELES_S01",
+      "node_type": "LectureSegment",
+      "label": "Initiation Lecture LA 1973-12-05 Segment 1",
+      "work_id": "731205_IN_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_7_5_5"
+      ],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "731205_IN_LOS_ANGELES",
+      "source_text_reference": "S01",
+      "canonical_source_reference": "Initiation Lecture, Los Angeles, December 5, 1973, segment 1",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment boundary and id explicitly supplied.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "731205_CONV_LOS_ANGELES_S01_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 1 (purificatory prayer)",
+      "work_id": "731205_IN_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_731205_CONV_LOS_ANGELES_S01",
+      "source_text_reference": "S01 turn 1",
+      "canonical_source_reference": null,
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "731205_CONV_LOS_ANGELES_S01_T005",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 5 (Praśasya)",
+      "work_id": "731205_IN_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 5,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_731205_CONV_LOS_ANGELES_S01",
+      "source_text_reference": "S01 turn 5",
+      "canonical_source_reference": null,
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "731205_CONV_LOS_ANGELES_S01_T009",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 9 (obeisances etiquette)",
+      "work_id": "731205_IN_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 9,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_731205_CONV_LOS_ANGELES_S01",
+      "source_text_reference": "S01 turn 9",
+      "canonical_source_reference": null,
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "731205_CONV_LOS_ANGELES_S01_T011",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 11 (Citraka)",
+      "work_id": "731205_IN_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 11,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_731205_CONV_LOS_ANGELES_S01",
+      "source_text_reference": "S01 turn 11",
+      "canonical_source_reference": null,
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "731205_CONV_LOS_ANGELES_S01_T019",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 19 (Prabhu, smoking)",
+      "work_id": "731205_IN_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 19,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_731205_CONV_LOS_ANGELES_S01",
+      "source_text_reference": "S01 turn 19",
+      "canonical_source_reference": null,
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "731205_CONV_LOS_ANGELES_S01_T025",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 25 (Pūjana)",
+      "work_id": "731205_IN_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 25,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_731205_CONV_LOS_ANGELES_S01",
+      "source_text_reference": "S01 turn 25",
+      "canonical_source_reference": null,
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "731205_CONV_LOS_ANGELES_S01_T034",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 34 (Pārtha)",
+      "work_id": "731205_IN_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 34,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_731205_CONV_LOS_ANGELES_S01",
+      "source_text_reference": "S01 turn 34",
+      "canonical_source_reference": null,
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "731205_CONV_LOS_ANGELES_S01_T041",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 41 (Nātha, sa-nātha analogy)",
+      "work_id": "731205_IN_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 41,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_731205_CONV_LOS_ANGELES_S01",
+      "source_text_reference": "S01 turn 41",
+      "canonical_source_reference": null,
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "731205_CONV_LOS_ANGELES_S01_T043",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 43 (Niścintya, harer nāma)",
+      "work_id": "731205_IN_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 43,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_731205_CONV_LOS_ANGELES_S01",
+      "source_text_reference": "S01 turn 43",
+      "canonical_source_reference": null,
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "731205_CONV_LOS_ANGELES_S01_T045",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 45 (cintya/niścintya)",
+      "work_id": "731205_IN_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 45,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_731205_CONV_LOS_ANGELES_S01",
+      "source_text_reference": "S01 turn 45",
+      "canonical_source_reference": null,
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "731205_CONV_LOS_ANGELES_S01_T047",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 47 (material existence = anxiety)",
+      "work_id": "731205_IN_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 47,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_7_5_5"
+      ],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_731205_CONV_LOS_ANGELES_S01",
+      "source_text_reference": "S01 turn 47",
+      "canonical_source_reference": null,
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; verse cited.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "731205_CONV_LOS_ANGELES_S01_T051",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 51 (Uttama, Puruṣottama)",
+      "work_id": "731205_IN_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 51,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_731205_CONV_LOS_ANGELES_S01",
+      "source_text_reference": "S01 turn 51",
+      "canonical_source_reference": null,
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "731205_CONV_LOS_ANGELES_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Praśasya means one who observes the rules and regulation.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "731205_CONV_LOS_ANGELES_S01_T005",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "So your name is Praśasya dāsa. Praśasya means one who observes the rules and regulation.",
+      "source_text_reference": "S01 turn 5",
+      "summary": "Meaning of the spiritual name Praśasya.",
+      "answers_questions": [
+        "What does the name Praśasya mean?"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Sadhana and Practice"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "731205_CONV_LOS_ANGELES_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "731205_CONV_LOS_ANGELES_S01_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated name meaning.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "731205_CONV_LOS_ANGELES_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Citraka is one of the personal servant of Kṛṣṇa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "731205_CONV_LOS_ANGELES_S01_T011",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Your name is Citraka. Citraka is one of the personal servant of Kṛṣṇa.",
+      "source_text_reference": "S01 turn 11",
+      "summary": "Citraka is a personal servant of Kṛṣṇa.",
+      "answers_questions": [
+        "Who is Citraka?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Philology and Sanskrit Semantics"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "731205_CONV_LOS_ANGELES_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "731205_CONV_LOS_ANGELES_S01_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "731205_CONV_LOS_ANGELES_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "You should offer obeisances. That is the etiquette.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "731205_CONV_LOS_ANGELES_S01_T009",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "You should offer obeisances. Yes. That is the etiquette.",
+      "source_text_reference": "S01 turn 9",
+      "summary": "Offering obeisances is the proper etiquette.",
+      "answers_questions": [
+        "What is the proper etiquette on receiving the Deity/spiritual master?"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Sadhana and Practice",
+        "Epistemology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "731205_CONV_LOS_ANGELES_S01_CL_003"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "731205_CONV_LOS_ANGELES_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct instruction; guru/etiquette context flagged for review.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "731205_CONV_LOS_ANGELES_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Including smoking, yes.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "731205_CONV_LOS_ANGELES_S01_T019",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Including smoking, yes. So your name is Prabhu dāsa. Prabhu means the Lord, and his servant.",
+      "source_text_reference": "S01 turn 19",
+      "summary": "The prohibition on intoxication includes smoking; name Prabhu dāsa means servant of the Lord.",
+      "answers_questions": [
+        "Does the no-intoxication rule include smoking?",
+        "What does Prabhu mean?"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Ethics and Character",
+        "Philology and Sanskrit Semantics"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "731205_CONV_LOS_ANGELES_S01_CL_004",
+        "731205_CONV_LOS_ANGELES_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "731205_CONV_LOS_ANGELES_S01_REL_010"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "731205_CONV_LOS_ANGELES_S01_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct confirmation and definition.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "731205_CONV_LOS_ANGELES_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Pūjana, \"the embodiment of worship.\"",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "731205_CONV_LOS_ANGELES_S01_T025",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "So your name is Pūjana dāsa. Pūjana, \"the embodiment of worship.\"",
+      "source_text_reference": "S01 turn 25",
+      "summary": "Meaning of the name Pūjana.",
+      "answers_questions": [
+        "What does Pūjana mean?"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Bhakti Science"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "731205_CONV_LOS_ANGELES_S01_CL_006"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated name meaning.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "731205_CONV_LOS_ANGELES_S01_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Pārtha is another name of Arjuna.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "731205_CONV_LOS_ANGELES_S01_T034",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "So your name is Pārtha dāsa. Pārtha is another name of Arjuna.",
+      "source_text_reference": "S01 turn 34",
+      "summary": "Pārtha is another name of Arjuna.",
+      "answers_questions": [
+        "Who is Pārtha?"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Philology and Sanskrit Semantics"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "731205_CONV_LOS_ANGELES_S01_CL_007"
+      ],
+      "relationship_ids": [
+        "731205_CONV_LOS_ANGELES_S01_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "731205_CONV_LOS_ANGELES_S01_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Nātha is the name of the master, Kṛṣṇa, sa-nātha jīvita.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "731205_CONV_LOS_ANGELES_S01_T041",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "So your name is Nātha dāsa. Nātha is the name of the master, Kṛṣṇa, sa-nātha jīvita. Sa-nātha.",
+      "source_text_reference": "S01 turn 41",
+      "summary": "Nātha means the master, Kṛṣṇa.",
+      "answers_questions": [
+        "What does Nātha mean?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Philology and Sanskrit Semantics"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "731205_CONV_LOS_ANGELES_S01_CL_008"
+      ],
+      "relationship_ids": [
+        "731205_CONV_LOS_ANGELES_S01_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated name meaning with partial Sanskrit phrase.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "731205_CONV_LOS_ANGELES_S01_IC_008",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Just like if one lives under some able master he is always satisfied, similarly, if we remain servant of Kṛṣṇa we'll feel satisfaction always.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "731205_CONV_LOS_ANGELES_S01_T041",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 8,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "Just like if one lives under some able master he is always satisfied, similarly, if we remain servant of Kṛṣṇa we'll feel satisfaction always.",
+      "source_text_reference": "S01 turn 41",
+      "summary": "Living under an able master gives satisfaction, as serving Kṛṣṇa gives constant satisfaction.",
+      "answers_questions": [
+        "What is the benefit of remaining a servant of Kṛṣṇa?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Psychology",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "731205_CONV_LOS_ANGELES_S01_CL_009"
+      ],
+      "relationship_ids": [
+        "731205_CONV_LOS_ANGELES_S01_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit analogy and conclusion.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "731205_CONV_LOS_ANGELES_S01_IC_009",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Cintya means anxiety, and niścintya means no anxiety.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "731205_CONV_LOS_ANGELES_S01_T045",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 9,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "So your name is Niścintya dāsī. Cintya means anxiety, and niścintya means no anxiety.",
+      "source_text_reference": "S01 turn 45",
+      "summary": "Lexical meaning of cintya and niścintya.",
+      "answers_questions": [
+        "What does niścintya mean?"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Psychology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "731205_CONV_LOS_ANGELES_S01_CL_010"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Direct lexical gloss.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "731205_CONV_LOS_ANGELES_S01_IC_010",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Material existence means anxiety. Anyone who is in the material existence, he is always in anxiety. One who is under Kṛṣṇa has no anxiety.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_5_5"
+      ],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "731205_CONV_LOS_ANGELES_S01_T047",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 10,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "So, no anxiety is Kṛṣṇa. And one who is under Kṛṣṇa, he is also, he has no anxiety. Otherwise always anxious. Material existence means anxiety. Anyone who is in the material existence, he is always in anxiety. Sadā samudvigna-dhiyām asad-grahāt [SB 7.5.5].",
+      "source_text_reference": "S01 turn 47",
+      "summary": "Material existence entails constant anxiety; one under Kṛṣṇa is free of anxiety.",
+      "answers_questions": [
+        "Why is material existence full of anxiety?",
+        "How is one freed from anxiety?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Psychology",
+        "Consciousness Studies",
+        "Soteriology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "731205_CONV_LOS_ANGELES_S01_CL_011",
+        "731205_CONV_LOS_ANGELES_S01_CL_012"
+      ],
+      "relationship_ids": [
+        "731205_CONV_LOS_ANGELES_S01_REL_011",
+        "731205_CONV_LOS_ANGELES_S01_REL_012",
+        "731205_CONV_LOS_ANGELES_S01_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit doctrinal claim backed by cited verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "731205_CONV_LOS_ANGELES_S01_IC_011",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Uttama means beyond this material world. Kṛṣṇa is uttama, Puruṣottama.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "731205_CONV_LOS_ANGELES_S01_T051",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 11,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Uttama means beyond this material world. Kṛṣṇa is uttama. Uttama, Puruṣottama. Kṛṣṇa's another name is Puruṣa-uttama.",
+      "source_text_reference": "S01 turn 51",
+      "summary": "Uttama means beyond the material world; Kṛṣṇa is uttama / Puruṣottama.",
+      "answers_questions": [
+        "What does uttama mean and how does it relate to Kṛṣṇa?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology",
+        "Philology and Sanskrit Semantics"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "731205_CONV_LOS_ANGELES_S01_CL_013"
+      ],
+      "relationship_ids": [
+        "731205_CONV_LOS_ANGELES_S01_REL_014"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct etymological-theological statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "731205_CONV_LOS_ANGELES_S01_SKT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "praśasya",
+      "legacy_transliteration": "prasasya",
+      "base_form": "praśasya",
+      "english_gloss": "one who observes the rules and regulation",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 5",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_RegulativePrinciples"
+      ],
+      "related_sanskrit_terms": [
+        "731205_CONV_LOS_ANGELES_S01_SKT_010"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Gloss given by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "731205_CONV_LOS_ANGELES_S01_SKT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "citraka",
+      "legacy_transliteration": "citraka",
+      "base_form": "citraka",
+      "english_gloss": "one of the personal servants of Kṛṣṇa",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 11",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Krishna"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Name identification given.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "731205_CONV_LOS_ANGELES_S01_SKT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "prabhu",
+      "legacy_transliteration": "prabhu",
+      "base_form": "prabhu",
+      "english_gloss": "the Lord; master",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 19",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Krishna"
+      ],
+      "related_sanskrit_terms": [
+        "731205_CONV_LOS_ANGELES_S01_SKT_010"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Gloss given.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "731205_CONV_LOS_ANGELES_S01_SKT_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "pūjana",
+      "legacy_transliteration": "pujana",
+      "base_form": "pūjana",
+      "english_gloss": "the embodiment of worship",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 25",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Gloss given.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "731205_CONV_LOS_ANGELES_S01_SKT_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "pārtha",
+      "legacy_transliteration": "partha",
+      "base_form": "pārtha",
+      "english_gloss": "another name of Arjuna (son of Pṛthā)",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 34",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Arjuna"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Identification given.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "731205_CONV_LOS_ANGELES_S01_SKT_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "nātha",
+      "legacy_transliteration": "natha",
+      "base_form": "nātha",
+      "english_gloss": "the master; name of Kṛṣṇa as master",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 41",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Krishna"
+      ],
+      "related_sanskrit_terms": [
+        "731205_CONV_LOS_ANGELES_S01_SKT_007"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Gloss given.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "731205_CONV_LOS_ANGELES_S01_SKT_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "sa-nātha jīvita",
+      "legacy_transliteration": "sa-natha jivita",
+      "base_form": "sa-nātha",
+      "english_gloss": "life protected by a (capable) master",
+      "grammar_note": "sa- (with) + nātha (master); phrase quoted by Prabhupāda",
+      "source_text_reference": "S01 turn 41",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_EternalServantOfKrishna"
+      ],
+      "related_sanskrit_terms": [
+        "731205_CONV_LOS_ANGELES_S01_SKT_006"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Short Sanskrit phrase quoted; gloss inferred from context.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "731205_CONV_LOS_ANGELES_S01_SKT_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "niścintya",
+      "legacy_transliteration": "niscintya",
+      "base_form": "niścintya",
+      "english_gloss": "no anxiety; free from anxiety",
+      "grammar_note": "ni- (negation) + cintya (anxiety/worry)",
+      "source_text_reference": "S01 turn 45",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Anxiety",
+        "Concept_Krishna"
+      ],
+      "related_sanskrit_terms": [
+        "731205_CONV_LOS_ANGELES_S01_SKT_009"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Gloss given.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "731205_CONV_LOS_ANGELES_S01_SKT_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "cintya",
+      "legacy_transliteration": "cintya",
+      "base_form": "cintya",
+      "english_gloss": "anxiety; that which is to be worried about",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 45",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Anxiety"
+      ],
+      "related_sanskrit_terms": [
+        "731205_CONV_LOS_ANGELES_S01_SKT_008"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Gloss given in context of name contrast.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "731205_CONV_LOS_ANGELES_S01_SKT_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "dāsa",
+      "legacy_transliteration": "dasa",
+      "base_form": "dāsa",
+      "english_gloss": "servant",
+      "grammar_note": "suffix of the awarded spiritual names (dāsa/dāsī)",
+      "source_text_reference": "S01 turns 5–51",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_EternalServantOfKrishna"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Standard servant suffix in names; gloss contextually clear.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "731205_CONV_LOS_ANGELES_S01_SKT_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "uttama",
+      "legacy_transliteration": "uttama",
+      "base_form": "uttama",
+      "english_gloss": "the topmost; beyond this material world",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 51",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Krishna",
+        "Concept_MaterialExistence"
+      ],
+      "related_sanskrit_terms": [
+        "731205_CONV_LOS_ANGELES_S01_SKT_012"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Gloss given.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "731205_CONV_LOS_ANGELES_S01_SKT_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "puruṣottama",
+      "legacy_transliteration": "purusottama",
+      "base_form": "puruṣa-uttama",
+      "english_gloss": "the Supreme Person; Kṛṣṇa's name",
+      "grammar_note": "puruṣa (person) + uttama (topmost)",
+      "source_text_reference": "S01 turn 51",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "puruṣa",
+        "uttama"
+      ],
+      "related_concepts": [
+        "Concept_Krishna"
+      ],
+      "related_sanskrit_terms": [
+        "731205_CONV_LOS_ANGELES_S01_SKT_011"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Compound explicitly broken down by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa",
+      "type": "theological_entity",
+      "aliases": [
+        "Puruṣottama",
+        "Puruṣa-uttama",
+        "the Lord"
+      ],
+      "sanskrit_labels": [
+        "kṛṣṇa",
+        "puruṣottama"
+      ],
+      "description": "The Supreme Personality of Godhead; referenced as master (nātha), the topmost (uttama), and the source of freedom from anxiety.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 51"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 11",
+        "S01 turn 41",
+        "S01 turn 47",
+        "S01 turn 51"
+      ],
+      "related_sanskrit_terms": [
+        "731205_CONV_LOS_ANGELES_S01_SKT_006",
+        "731205_CONV_LOS_ANGELES_S01_SKT_011",
+        "731205_CONV_LOS_ANGELES_S01_SKT_012"
+      ],
+      "defined_by_claim_ids": [
+        "731205_CONV_LOS_ANGELES_S01_CL_013"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_SupremeLord",
+        "Concept_Bhagavan"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Central theological entity; merge resolution pending.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_RegulativePrinciples",
+      "label": "Four Regulative Principles",
+      "type": "practice",
+      "aliases": [
+        "prohibited rules",
+        "rules and regulation"
+      ],
+      "sanskrit_labels": [],
+      "description": "The four prohibitions undertaken at initiation: no meat-eating (meat, fish or eggs), no illicit sex, no gambling, and no intoxication (including smoking).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 19"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 19",
+        "S01 turn 3"
+      ],
+      "related_sanskrit_terms": [
+        "731205_CONV_LOS_ANGELES_S01_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "731205_CONV_LOS_ANGELES_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "731205_CONV_LOS_ANGELES_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_RegulativePrinciples",
+        "Concept_FourRegulativePrinciples"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly the content of the initiation vows.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_EternalServantOfKrishna",
+      "label": "Servant of Kṛṣṇa",
+      "type": "state",
+      "aliases": [
+        "servant of the Lord",
+        "dāsa",
+        "remaining servant of Kṛṣṇa"
+      ],
+      "sanskrit_labels": [
+        "dāsa"
+      ],
+      "description": "The soul's position as servant of Kṛṣṇa; remaining His servant yields constant satisfaction and freedom from anxiety.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 41"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 19",
+        "S01 turn 41",
+        "S01 turn 47"
+      ],
+      "related_sanskrit_terms": [
+        "731205_CONV_LOS_ANGELES_S01_SKT_007",
+        "731205_CONV_LOS_ANGELES_S01_SKT_010"
+      ],
+      "defined_by_claim_ids": [
+        "731205_CONV_LOS_ANGELES_S01_CL_009"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_EternalServantOfKrishna",
+        "Concept_JivaAsServant"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear from analogy and name explanations.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialExistence",
+      "label": "Material Existence",
+      "type": "ontological_entity",
+      "aliases": [
+        "material world"
+      ],
+      "sanskrit_labels": [],
+      "description": "Conditioned existence in the material world, characterized by constant anxiety.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 47"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 47",
+        "S01 turn 51"
+      ],
+      "related_sanskrit_terms": [
+        "731205_CONV_LOS_ANGELES_S01_SKT_011"
+      ],
+      "defined_by_claim_ids": [
+        "731205_CONV_LOS_ANGELES_S01_CL_012"
+      ],
+      "supported_by_evidence_ids": [
+        "731205_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialExistence",
+        "Concept_MaterialWorld"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly characterized as anxiety.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Anxiety",
+      "label": "Anxiety",
+      "type": "state",
+      "aliases": [
+        "cintā",
+        "cintya"
+      ],
+      "sanskrit_labels": [
+        "cintya"
+      ],
+      "description": "The anxious condition inherent in material existence; absent for one under Kṛṣṇa (niścintya).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 45",
+        "S01 turn 47"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 45",
+        "S01 turn 47"
+      ],
+      "related_sanskrit_terms": [
+        "731205_CONV_LOS_ANGELES_S01_SKT_009",
+        "731205_CONV_LOS_ANGELES_S01_SKT_008"
+      ],
+      "defined_by_claim_ids": [
+        "731205_CONV_LOS_ANGELES_S01_CL_010",
+        "731205_CONV_LOS_ANGELES_S01_CL_012"
+      ],
+      "supported_by_evidence_ids": [
+        "731205_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Anxiety"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly discussed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualInitiation",
+      "label": "Spiritual Initiation (dīkṣā)",
+      "type": "practice",
+      "aliases": [
+        "initiation"
+      ],
+      "sanskrit_labels": [],
+      "description": "The initiation ceremony in which vows of the regulative principles are taken and a spiritual name is awarded.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 1",
+        "S01 turn 9"
+      ],
+      "related_sanskrit_terms": [
+        "731205_CONV_LOS_ANGELES_S01_SKT_010"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "731205_CONV_LOS_ANGELES_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpiritualInitiation",
+        "Concept_Diksha"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Central event of the segment; guru/initiation sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Arjuna",
+      "label": "Arjuna",
+      "type": "person",
+      "aliases": [
+        "Pārtha"
+      ],
+      "sanskrit_labels": [
+        "pārtha",
+        "arjuna"
+      ],
+      "description": "Arjuna, the Pāṇḍava; Pārtha is another of his names, used as the basis of the spiritual name Pārtha dāsa.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 34"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 34"
+      ],
+      "related_sanskrit_terms": [
+        "731205_CONV_LOS_ANGELES_S01_SKT_005"
+      ],
+      "defined_by_claim_ids": [
+        "731205_CONV_LOS_ANGELES_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Arjuna",
+        "Person_Arjuna"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly identified.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "731205_CONV_LOS_ANGELES_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Praśasya means one who observes the rules and regulation.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "The name Praśasya means one who observes the rules and regulation.",
+      "claim_type": "lexical",
+      "source_text_reference": "S01 turn 5",
+      "basis_chunk_ids": [
+        "731205_CONV_LOS_ANGELES_S01_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731205_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Direct lexical statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "731205_CONV_LOS_ANGELES_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Citraka is one of the personal servant of Kṛṣṇa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Citraka is one of the personal servants of Kṛṣṇa.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 11",
+      "basis_chunk_ids": [
+        "731205_CONV_LOS_ANGELES_S01_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731205_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct identification.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "731205_CONV_LOS_ANGELES_S01_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "You should offer obeisances. That is the etiquette.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Offering obeisances is the proper etiquette.",
+      "claim_type": "practical",
+      "source_text_reference": "S01 turn 9",
+      "basis_chunk_ids": [
+        "731205_CONV_LOS_ANGELES_S01_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731205_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct instruction; etiquette/guru context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "731205_CONV_LOS_ANGELES_S01_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Prabhu means the Lord, and his servant.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Prabhu means the Lord; the name Prabhu dāsa means servant of the Lord.",
+      "claim_type": "lexical",
+      "source_text_reference": "S01 turn 19",
+      "basis_chunk_ids": [
+        "731205_CONV_LOS_ANGELES_S01_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731205_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct lexical statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "731205_CONV_LOS_ANGELES_S01_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Including smoking, yes.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "The prohibition against intoxication includes smoking.",
+      "claim_type": "practical",
+      "source_text_reference": "S01 turn 19",
+      "basis_chunk_ids": [
+        "731205_CONV_LOS_ANGELES_S01_IC_004"
+      ],
+      "evidence_type": "PRABHUPADA_CONFIRMATION",
+      "evidence_ids": [
+        "731205_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct confirmation by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "731205_CONV_LOS_ANGELES_S01_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Pūjana, \"the embodiment of worship.\"",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "The name Pūjana means 'the embodiment of worship.'",
+      "claim_type": "lexical",
+      "source_text_reference": "S01 turn 25",
+      "basis_chunk_ids": [
+        "731205_CONV_LOS_ANGELES_S01_IC_005"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731205_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct lexical statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "731205_CONV_LOS_ANGELES_S01_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Pārtha is another name of Arjuna.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Pārtha is another name of Arjuna.",
+      "claim_type": "historical",
+      "source_text_reference": "S01 turn 34",
+      "basis_chunk_ids": [
+        "731205_CONV_LOS_ANGELES_S01_IC_006"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731205_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Direct identification.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "731205_CONV_LOS_ANGELES_S01_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "Nātha is the name of the master, Kṛṣṇa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Nātha is a name of the master, Kṛṣṇa.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 41",
+      "basis_chunk_ids": [
+        "731205_CONV_LOS_ANGELES_S01_IC_007"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731205_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "731205_CONV_LOS_ANGELES_S01_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Just like if one lives under some able master he is always satisfied, similarly, if we remain servant of Kṛṣṇa we'll feel satisfaction always.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "If one remains the servant of Kṛṣṇa, one feels satisfaction always, just as one who lives under an able master is always satisfied.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 41",
+      "basis_chunk_ids": [
+        "731205_CONV_LOS_ANGELES_S01_IC_008"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "731205_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Psychology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit analogy-based conclusion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "731205_CONV_LOS_ANGELES_S01_CL_010",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "Cintya means anxiety, and niścintya means no anxiety.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Cintya means anxiety and niścintya means no anxiety.",
+      "claim_type": "lexical",
+      "source_text_reference": "S01 turn 45",
+      "basis_chunk_ids": [
+        "731205_CONV_LOS_ANGELES_S01_IC_009"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731205_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Psychology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Direct lexical gloss.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "731205_CONV_LOS_ANGELES_S01_CL_011",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "one who is under Kṛṣṇa ... he has no anxiety.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "One who is under the shelter of Kṛṣṇa has no anxiety.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 47",
+      "basis_chunk_ids": [
+        "731205_CONV_LOS_ANGELES_S01_IC_010"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731205_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies",
+        "Soteriology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit doctrinal statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "731205_CONV_LOS_ANGELES_S01_CL_012",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "Material existence means anxiety. Anyone who is in the material existence, he is always in anxiety. Sadā samudvigna-dhiyām asad-grahāt.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_5_5"
+      ],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Material existence means anxiety; anyone in material existence is always anxious, as stated in SB 7.5.5 (sadā samudvigna-dhiyām asad-grahāt).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 47",
+      "basis_chunk_ids": [
+        "731205_CONV_LOS_ANGELES_S01_IC_010"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "731205_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Psychology",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit claim supported by cited verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "731205_CONV_LOS_ANGELES_S01_CL_013",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "Uttama means beyond this material world. Kṛṣṇa is uttama, Puruṣottama.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Uttama means beyond this material world; Kṛṣṇa is uttama and is named Puruṣottama (the Supreme Person).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 51",
+      "basis_chunk_ids": [
+        "731205_CONV_LOS_ANGELES_S01_IC_011"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731205_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṛṣṇa-tattva statement; sensitivity flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "731205_CONV_LOS_ANGELES_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_731205_CONV_LOS_ANGELES_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "731205_CONV_LOS_ANGELES_S01_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731205_CONV_LOS_ANGELES_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "731205_CONV_LOS_ANGELES_S01_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "731205_CONV_LOS_ANGELES_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 5",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731205_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731205_CONV_LOS_ANGELES_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "731205_CONV_LOS_ANGELES_S01_T011",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "731205_CONV_LOS_ANGELES_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 11",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731205_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731205_CONV_LOS_ANGELES_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "731205_CONV_LOS_ANGELES_S01_CL_007",
+      "source_node_type": "Claim",
+      "relationship_type": "REFERS_TO",
+      "target_node_id": "Concept_Arjuna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 34",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731205_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Pārtha identified as Arjuna.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb REFERS_TO used for claim→person link.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731205_CONV_LOS_ANGELES_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "731205_CONV_LOS_ANGELES_S01_T041",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "731205_CONV_LOS_ANGELES_S01_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 41",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731205_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731205_CONV_LOS_ANGELES_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "731205_CONV_LOS_ANGELES_S01_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "731205_CONV_LOS_ANGELES_S01_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 41",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "731205_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy directly illustrates the satisfaction claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731205_CONV_LOS_ANGELES_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_EternalServantOfKrishna",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 41",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731205_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Servant subordinate to the master Kṛṣṇa; jīva-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731205_CONV_LOS_ANGELES_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "731205_CONV_LOS_ANGELES_S01_INS_002",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_RegulativePrinciples",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 19",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731205_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Initiation prescribes the four principles.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731205_CONV_LOS_ANGELES_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_MaterialExistence",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_Anxiety",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 47",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731205_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Psychology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Material existence stated to mean anxiety.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731205_CONV_LOS_ANGELES_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_EternalServantOfKrishna",
+      "source_node_type": "Concept",
+      "relationship_type": "REMOVES",
+      "target_node_id": "Concept_Anxiety",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 47",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731205_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "One under Kṛṣṇa has no anxiety.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731205_CONV_LOS_ANGELES_S01_REL_013",
+      "applies_to_verse_ids": [
+        "SB_7_5_5"
+      ],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "731205_CONV_LOS_ANGELES_S01_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "731205_CONV_LOS_ANGELES_S01_CL_012",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 47",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "731205_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Ontology"
+      ],
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 7.5.5 cited to support the anxiety claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731205_CONV_LOS_ANGELES_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_Krishna",
+      "source_node_type": "Concept",
+      "relationship_type": "DISTINCT_FROM",
+      "target_node_id": "Concept_MaterialExistence",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 51",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731205_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṛṣṇa is uttama, beyond the material world.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731205_CONV_LOS_ANGELES_S01_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "731205_CONV_LOS_ANGELES_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "731205_CONV_LOS_ANGELES_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "731205_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Garuḍa Purāṇa purificatory verse recited at opening (partial).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731205_CONV_LOS_ANGELES_S01_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "731205_CONV_LOS_ANGELES_S01_T043",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "731205_CONV_LOS_ANGELES_S01_CIT_003",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn 43",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "731205_CONV_LOS_ANGELES_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Cc Ādi 17.21 fragment quoted while chanting.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731205_CONV_LOS_ANGELES_S01_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "731205_CONV_LOS_ANGELES_S01_STORY_001",
+      "source_node_type": "Story",
+      "relationship_type": "LINKED_TO_CONCEPT",
+      "target_node_id": "Concept_SpiritualInitiation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "The ceremony event instantiates the initiation concept.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "731205_CONV_LOS_ANGELES_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 Prabhupāda teaching turns",
+      "canonical_source_reference": "Initiation Lecture, Los Angeles, December 5, 1973, segment 1",
+      "raw_text_pointer": "turns 5,9,11,19,25,34,41,45,47,51",
+      "short_evidence_phrase": "Prabhupāda's spoken name-explanations and teaching",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim transcript of Prabhupāda's speech.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "731205_CONV_LOS_ANGELES_S01_EV_002",
+      "applies_to_verse_ids": [
+        "SB_7_5_5"
+      ],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 turn 47",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 7.5.5",
+      "raw_text_pointer": "Sadā samudvigna-dhiyām asad-grahāt",
+      "short_evidence_phrase": "sadā samudvigna-dhiyām asad-grahāt (SB 7.5.5)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Partial verse quoted with reference marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "731205_CONV_LOS_ANGELES_S01_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 turn 1",
+      "canonical_source_reference": "Garuḍa Purāṇa (purificatory prayer)",
+      "raw_text_pointer": "yaḥ smaret puṇḍarīkākṣaṁ sa bahyābhyantaraṁ śuciḥ",
+      "short_evidence_phrase": "yaḥ smaret puṇḍarīkākṣaṁ...",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Partial verse recited; attributed to Garuḍa Purāṇa in transcript.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "731205_CONV_LOS_ANGELES_S01_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 turn 43",
+      "canonical_source_reference": "Caitanya-caritāmṛta Ādi 17.21",
+      "raw_text_pointer": "harer nāma harer nāmaiva kevalam",
+      "short_evidence_phrase": "harer nāma harer nāmaiva kevalam (Cc Ādi 17.21)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Fragment of CC Ādi 17.21 quoted with reference marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "731205_CONV_LOS_ANGELES_S01_CIT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Garuḍa Purāṇa",
+      "source_reference": "Garuḍa Purāṇa (purificatory verse)",
+      "citation_text_or_pointer": "S01 turn 1",
+      "quoted_text_as_appears": "... gato 'pi vā / yaḥ smaret puṇḍarīkākṣaṁ / sa bahyābhyantaraṁśuciḥ",
+      "quoted_text_iast": "yaḥ smaret puṇḍarīkākṣaṁ sa bāhyābhyantaraṁ śuciḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "[Garuḍa Purāṇa]",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "731205_CONV_LOS_ANGELES_S01_T001"
+      ],
+      "citation_function": "other",
+      "supports_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_SpiritualInitiation"
+      ],
+      "normalized_reference_candidate": "Garuda_Purana",
+      "quoted_source_work_type": "purana",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "other",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "yaḥ smaret puṇḍarīkākṣaṁ",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": "Garuḍa Purāṇa",
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 70,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Opening purificatory verse recited partially; attribution noted in transcript.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "731205_CONV_LOS_ANGELES_S01_CIT_002",
+      "applies_to_verse_ids": [
+        "SB_7_5_5"
+      ],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 7.5.5",
+      "citation_text_or_pointer": "S01 turn 47",
+      "quoted_text_as_appears": "Sadā samudvigna-dhiyām asad-grahāt",
+      "quoted_text_iast": "sadā samudvigna-dhiyām asad-grahāt",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "SB 7.5.5",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "731205_CONV_LOS_ANGELES_S01_T047"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "731205_CONV_LOS_ANGELES_S01_CL_012"
+      ],
+      "related_concept_ids": [
+        "Concept_MaterialExistence",
+        "Concept_Anxiety"
+      ],
+      "normalized_reference_candidate": "SB_7_5_5",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva / Śukadeva Gosvāmī",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "sadā samudvigna-dhiyām",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_7_5_5",
+      "linked_prabhupada_translation_node_candidate_id": "SB_7_5_5_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_7_5_5_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_7_5_5"
+      ],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 47",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse quoted with explicit reference marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "731205_CONV_LOS_ANGELES_S01_CIT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Caitanya-caritāmṛta",
+      "source_reference": "Cc. Ādi 17.21",
+      "citation_text_or_pointer": "S01 turn 43",
+      "quoted_text_as_appears": "...harer nāma harer nāmaiva kevalam",
+      "quoted_text_iast": "harer nāma harer nāmaiva kevalam",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Cc. Ādi 17.21",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "731205_CONV_LOS_ANGELES_S01_T043"
+      ],
+      "citation_function": "provides_parallel_reference",
+      "supports_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_SpiritualInitiation"
+      ],
+      "normalized_reference_candidate": "CC_ADI_17_21",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇadāsa Kavirāja Gosvāmī",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "harer nāma harer nāma",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Caitanya-caritāmṛta",
+      "canonical_passage_candidate_id": "CC_ADI_17_21",
+      "linked_prabhupada_translation_node_candidate_id": "CC_ADI_17_21_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "CC_ADI_17_21_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "CC_ADI_17_21"
+      ],
+      "normalization_confidence_score_percent": 82,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 43",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Fragment quoted during chanting with explicit reference marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "731205_CONV_LOS_ANGELES_S01_ANALOGY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Living under an able master → satisfaction",
+      "source_domain": "a servant living under a capable worldly master",
+      "target_domain": "the soul remaining the servant of Kṛṣṇa",
+      "analogy_summary": "Just as one who lives under an able master is always satisfied, one who remains the servant of Kṛṣṇa feels satisfaction always.",
+      "illustrates_claim_ids": [
+        "731205_CONV_LOS_ANGELES_S01_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_EternalServantOfKrishna",
+        "Concept_Krishna"
+      ],
+      "source_text_reference": "S01 turn 41",
+      "limitations": "The worldly master is finite and fallible, whereas Kṛṣṇa is the perfect eternal master; the comparison concerns the satisfaction of a well-protected servant, not an equivalence of masters.",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit 'Just like... similarly...' analogy.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [],
+  "process_chains": [],
+  "instructions": [
+    {
+      "instruction_id": "731205_CONV_LOS_ANGELES_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "ceremony_context",
+      "instruction_type": "practice_instruction",
+      "instruction": "One should offer obeisances; that is the proper etiquette.",
+      "basis_claim_ids": [
+        "731205_CONV_LOS_ANGELES_S01_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_SpiritualInitiation"
+      ],
+      "source_text_reference": "S01 turn 9",
+      "application_domains": [
+        "devotee_training",
+        "temple_etiquette"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct instruction; etiquette/guru context flagged.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "731205_CONV_LOS_ANGELES_S01_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Follow the four regulative principles — no meat-eating (meat, fish or eggs), no illicit sex, no gambling, and no intoxication (including smoking) — and chant the prescribed minimum rounds.",
+      "basis_claim_ids": [
+        "731205_CONV_LOS_ANGELES_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_RegulativePrinciples",
+        "Concept_SpiritualInitiation"
+      ],
+      "source_text_reference": "S01 turns 3, 19",
+      "application_domains": [
+        "devotee_training",
+        "initiation",
+        "sadhana"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Core content of initiation vows, confirmed by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "731205_CONV_LOS_ANGELES_S01_STORY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731205_CONV_LOS_ANGELES_S01"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "source_context",
+      "title_or_short_label": "First-initiation ceremony in Los Angeles, Dec 5, 1973",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Śrīla Prabhupāda conducts an initiation ceremony: he leads purificatory chanting, verifies that each candidate knows the four regulative principles and chanting rounds, and awards spiritual names (Praśasya, Citraka, Prabhu, Pūjana, Pārtha, Nātha, Niścintya, Uttama) with their meanings.",
+      "characters_or_persons": [
+        "Śrīla Prabhupāda",
+        "Karandhara",
+        "Pradyumna",
+        "the initiates"
+      ],
+      "places": [
+        "Los Angeles"
+      ],
+      "time_context": "December 5, 1973",
+      "source_text_reference": "S01",
+      "teaching_purpose": "source_context",
+      "related_claim_ids": [
+        "731205_CONV_LOS_ANGELES_S01_CL_005",
+        "731205_CONV_LOS_ANGELES_S01_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_SpiritualInitiation",
+        "Concept_RegulativePrinciples"
+      ],
+      "related_verse_ids": [
+        "SB_7_5_5"
+      ],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "731205_CONV_LOS_ANGELES_S01_IC_003",
+        "731205_CONV_LOS_ANGELES_S01_IC_004"
+      ],
+      "related_analogy_ids": [
+        "731205_CONV_LOS_ANGELES_S01_ANALOGY_001"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "senior_review_required": true,
+      "confidence_reason": "The event is the explicit frame of the segment; initiation sensitivity flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "A ceremony record is contextual; it supports teaching on initiation and regulative principles but is not itself an independent doctrinal source.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Sadhana and Practice",
+    "Philology and Sanskrit Semantics",
+    "Theology / Bhagavat-tattva",
+    "Psychology",
+    "Ontology",
+    "Bhakti Science",
+    "Ethics and Character",
+    "Consciousness Studies",
+    "Scriptural Citation Layer",
+    "History / Sacred History"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_type": "guru_tattva_initiation",
+      "detail": "Segment concerns initiation, offering obeisances, and the servant-of-Kṛṣṇa relationship; senior review advised on guru-/dīkṣā-related nodes.",
+      "affected_node_ids": [
+        "Concept_SpiritualInitiation",
+        "731205_CONV_LOS_ANGELES_S01_INS_001",
+        "731205_CONV_LOS_ANGELES_S01_STORY_001"
+      ],
+      "senior_review_required": true
+    },
+    {
+      "flag_type": "krishna_tattva",
+      "detail": "Claims identifying Kṛṣṇa as uttama/Puruṣottama and as the master (nātha) touch Kṛṣṇa-tattva.",
+      "affected_node_ids": [
+        "Concept_Krishna",
+        "731205_CONV_LOS_ANGELES_S01_CL_013"
+      ],
+      "senior_review_required": true
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "refuted_views",
+      "layer_or_field": "refuted_views",
+      "description": "No opposing or refuted view is stated in this segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "No ordered/causal multi-step sequence is presented in the target segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "answer_nodes",
+      "layer_or_field": "answer_nodes",
+      "description": "The Q&A here is inverted (Prabhupāda questions, candidates answer the rules); there is no audience question answered by Prabhupāda, so no answer_nodes were produced.",
+      "impact": "low",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "question_nodes",
+      "layer_or_field": "question_nodes",
+      "description": "No audience-originated question occurs; the candidates' recitations of the rules are responses to Prabhupāda's examination, not audience questions.",
+      "impact": "low",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start",
+      "description": "No timestamps supplied; timestamp_status PENDING_ALIGNMENT with turn references preserved.",
+      "impact": "low",
+      "action_required": "later_timestamp_alignment"
+    },
+    {
+      "gap_type": "quoted_scripture",
+      "layer_or_field": "scriptural_source_nodes.CIT_001",
+      "description": "The opening Garuḍa Purāṇa verse is only partially transcribed ('... gato 'pi vā'); full verse not available.",
+      "impact": "low",
+      "action_required": "source_verification"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "refuted_views and process_chains are empty; no refuted view or ordered sequence appears in this segment (see source_gap_report).",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Guru-tattva/initiation and Kṛṣṇa-tattva content present; relevant nodes carry senior_review_required.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "REFERS_TO (REL_006) and REMOVES (REL_012) are outside the core concept-to-concept vocabulary; proposed for review.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "Several candidate turns are marked [indistinct] and the opening verse is partial; these were not extracted as claims.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "OTHER",
+      "detail": "Examination Q&A is inverted (Prabhupāda asks, candidates answer the regulative principles); modeled as instruction/claim context rather than question_nodes/answer_nodes.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 6,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 4,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Non-standard relationship verbs (REFERS_TO, REMOVES) flagged for vocabulary review.",
+      "Sensitive topics (initiation/guru-tattva, Kṛṣṇa-tattva) require senior review before canonical promotion."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "731205_CONV_LOS_ANGELES_S01_XLINK_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_731205_CONV_LOS_ANGELES_S01",
+      "to_segment_id": "731205_CONV_LOS_ANGELES_S02",
+      "to_reference_hint": "Further initiations continue (Svarūpa dāsī, Jayabhadra dāsī) with name explanations and the same examination of regulative principles.",
+      "evidence_span_or_pointer": "S01 ends mid-ceremony (Uttama dāsī); S02 opens with 'Svarūpa dāsī' etc.",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Same ceremony explicitly continues into the next segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "One observation: the inverted examination pattern (initiator questions candidates and awards names) is not cleanly modeled by the existing question/answer node vocabulary. No new domains, node types, or chunk/claim types were required.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": [
+      {
+        "observation_id": "731205_CONV_LOS_ANGELES_S01_OBS_001",
+        "observation": "An initiation naming-ceremony pattern: initiator poses a verifying question, candidate recites the vows, and the initiator awards a spiritual name with an etymological-theological gloss. The question_nodes/answer_nodes schema assumes audience→Prabhupāda questioning, the reverse of this interaction.",
+        "why_not_captured": "Existing Q&A layer models non-authoritative audience questions answered by Prabhupāda; here Prabhupāda examines and names, and the glosses are the authoritative teaching content.",
+        "suggested_handling": "new_relationship_type",
+        "source_text_reference": "S01 turns 3–51",
+        "evidence_span_or_pointer": "'So what are the rules and regulation?' ... 'So your name is ... means ...'",
+        "confidence_score_percent": 70,
+        "senior_review_required": false,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ]
+  },
+  "id_validation": {
+    "canonical_source_id": "731205_CONV_LOS_ANGELES_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Canonical concept IDs (Concept_*) intentionally use global registry naming, not the segment prefix, per global concept registry rule."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "REL_006 (REFERS_TO) and REL_012 (REMOVES) use non-core vocabulary verbs; direction is correct but verbs need registry confirmation."
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": null,
+    "notes": "No risky phrasing collapsing jīva/Kṛṣṇa distinction; servant-master relationship and Kṛṣṇa-as-uttama statements preserve personalist distinction. Initiation/guru-tattva nodes flagged for senior review."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Confirm relationship verbs RE`REFERS_TO` and `REMOVES` against the controlled vocabulary before canonical import.",
+      "Attach full input_file_trace offsets once the source RTF/transcript file is available."
+    ],
+    "minor_improvements": [
+      "Verify the partial Garuḍa Purāṇa opening verse against a complete source.",
+      "Confirm SB 7.5.5 and Cc Ādi 17.21 passage ids against the canonical registry."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

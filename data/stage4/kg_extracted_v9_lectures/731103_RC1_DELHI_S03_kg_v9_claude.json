@@ -1,0 +1,3502 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_731103_RC1_DELHI_S03",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 95,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "731103_RC1_DELHI_S03",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "731103_RC1_DELHI.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_731103_RC1_DELHI_S03",
+    "lecture_id": "731103_RC1_DELHI",
+    "title": "Room Conversation on Śrīmad-Bhāgavatam 1.10.11",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "731103_RC1_DELHI_S03",
+    "segment_index": 3,
+    "total_segments": 7,
+    "previous_segment_id": "731103_RC1_DELHI_S02",
+    "next_segment_id": "731103_RC1_DELHI_S04",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 731103_RC1_DELHI_S03>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 731103_RC1_DELHI_S03>>>",
+    "lecture_topic_refs": [
+      "SB_1_10_11"
+    ],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "verse_based",
+    "lecture_basis_refs": [
+      "SB_1_10_11"
+    ],
+    "lecture_basis_detection_source": "metadata",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with quoted Sanskrit verses (SB 1.5.17, Bg 6.41, SB 3.31.1) in IAST.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (room conversation)",
+    "section_type": "lecture_segment",
+    "date": "1973-11-03",
+    "place": "Delhi",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "731103_RC1_DELHI_S03",
+    "canonical_source_reference": "Room Conversation, Delhi, November 3, 1973 (segment S03)",
+    "raw_text_ref": "731103_RC1_DELHI_S03 target segment",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "731103_RC1_DELHI",
+    "lecture_title": "Room Conversation on Śrīmad-Bhāgavatam 1.10.11",
+    "date_iso": "1973-11-03",
+    "location": "Delhi",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "731103_RC1_DELHI_S03",
+    "segment_index": 3,
+    "boundary_type": "transcript_break",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Śyāmasundara: Sometimes they take refuge in the idea that \"My family will live on\" ... Prabhupāda: ...all right. The family will live on not forever ... Suppose you have constructed this Vṛndāvana temple or Bombay temple ... our attempt to construct that temple will be recorded in Kṛṣṇa. ... tyaktvā sva-dharmaṁ caraṇāmbujaṁ harer ... (SB 1.5.17) ... śucīnāṁ śrīmatāṁ gehe yoga-bhraṣṭo sanyate (Bg 6.41) ... Karmaṇā daiva-netreṇa (SB 3.31.1) ... Here it is guaranteed that he's going to get another human body and very nice family.",
+    "verse_refs": [
+      "SB_1_5_17",
+      "SB_3_31_1"
+    ],
+    "segment_discussed_refs": [
+      "SB_1_5_17",
+      "BG_6_41",
+      "SB_3_31_1"
+    ],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [
+      "SB_1_5_17",
+      "BG_6_41",
+      "SB_3_31_1"
+    ],
+    "basis_ref_confidence_score_percent": 90,
+    "speaker_turns": [
+      {
+        "turn_id": "731103_RC1_DELHI_S03_T000",
+        "speaker": "Śyāmasundara",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Sometimes they take refuge in the idea that \"My family will live on,\" or \"my species,\" or \"my children...\"",
+        "source_text_reference": "S03 opening (Śyāmasundara)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "731103_RC1_DELHI_S03_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "...all right. The family will live on not forever... Just like in England, the castles are there... which king has lived for there permanently?... He may become a dog there. This science they do not know... Suppose you have constructed this Vṛndāvana temple or Bombay temple... our attempt to construct that temple will be recorded in Kṛṣṇa.",
+        "source_text_reference": "S03 Prabhupāda turn (castles / temple recorded)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "731103_RC1_DELHI_S03_T003",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. \"Because he has spent his energy for My service.\" That will be our gain... Ko vārtha āpto 'bhajatāṁ sva-dharmataḥ. Find out this verse... This is in Bhāgavata.",
+        "source_text_reference": "S03 Prabhupāda turn (energy for service = gain)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "731103_RC1_DELHI_S03_T004",
+        "speaker": "Devotee",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "confirmation",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Bhāgavata.",
+        "source_text_reference": "S03 Devotee turn",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "731103_RC1_DELHI_S03_T005",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. [recites SB 1.5.17] ... To live family life, peaceful life, obedient life to the fathers and mother, this is called sva-dharma... he falls down... That much service which he has already given to Kṛṣṇa, that is recorded... ko vārtha āpto 'bhajatāṁ sva-dharmataḥ... śucīnāṁ śrīmatāṁ gehe yoga-bhraṣṭo sanyate (Bg 6.41)... Karmaṇā daiva-netreṇa (SB 3.31.1)... Here it is guaranteed that he's going to get another human body and very nice family.",
+        "source_text_reference": "S03 Prabhupāda main teaching turn",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "731103_RC1_DELHI_S03",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_731103_RC1_DELHI_S03",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation Delhi 1973-11-03 segment S03",
+      "work_id": "731103_RC1_DELHI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 3,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_1_5_17",
+        "BG_6_41",
+        "SB_3_31_1"
+      ],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "parent_node_id": "731103_RC1_DELHI",
+      "source_text_reference": "731103_RC1_DELHI_S03",
+      "canonical_source_reference": "Room Conversation, Delhi, November 3, 1973 (segment S03)",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries explicitly marked in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_731103_RC1_DELHI_S03_T002",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn — castles / temple recorded in Krishna",
+      "work_id": "731103_RC1_DELHI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "parent_node_id": "LECTURE_731103_RC1_DELHI_S03",
+      "source_text_reference": "S03 Prabhupāda turn (castles / temple recorded)",
+      "canonical_source_reference": "Room Conversation, Delhi, 1973-11-03, S03",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_731103_RC1_DELHI_S03_T005",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda main teaching turn — SB 1.5.17 explanation",
+      "work_id": "731103_RC1_DELHI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 5,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_1_5_17",
+        "BG_6_41",
+        "SB_3_31_1"
+      ],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "parent_node_id": "LECTURE_731103_RC1_DELHI_S03",
+      "source_text_reference": "S03 Prabhupāda main teaching turn",
+      "canonical_source_reference": "Room Conversation, Delhi, 1973-11-03, S03",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_731103_RC1_DELHI_S03_T000",
+      "node_type": "Question",
+      "label": "Śyāmasundara — materialist refuge in family continuity",
+      "work_id": "731103_RC1_DELHI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 0,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "parent_node_id": "LECTURE_731103_RC1_DELHI_S03",
+      "source_text_reference": "S03 opening (Śyāmasundara)",
+      "canonical_source_reference": "Room Conversation, Delhi, 1973-11-03, S03",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; audience context.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_731103_RC1_DELHI_S03_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "The family will live on not forever... Just like in England, the castles are there, very old castle, thousand years, two thousand. Even this Westminster Abbey and palace. But which king has lived for there permanently?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "parent_ref": "LECTURE_731103_RC1_DELHI_S03_T002",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Material family and dynasty do not continue forever; even ancient castles and kings (e.g. Westminster Abbey) have not remained permanently.",
+      "source_text_reference": "S03 Prabhupāda turn (castles)",
+      "summary": "Family/dynasty continuity is impermanent; no king remains in his palace forever.",
+      "answers_questions": [
+        "Does continuity through family/species/children give permanence?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_REL_003",
+        "LECTURE_731103_RC1_DELHI_S03_REL_015"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated in conversation; informal wording requires light interpretation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_731103_RC1_DELHI_S03_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "if the king has, by his work, become something else... Not necessarily he'll become a king in that house. He may become a dog there. This science they do not know.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "parent_ref": "LECTURE_731103_RC1_DELHI_S03_T002",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "One's next body is determined by one's work (karma); even a former king may take a lower birth, such as a dog, in his own palace. Materialists are ignorant of this science of transmigration.",
+      "source_text_reference": "S03 Prabhupāda turn (king becomes dog)",
+      "summary": "Next body is determined by karma; a king may become a dog — transmigration science unknown to materialists.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Eschatology",
+        "Ontology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_REL_004",
+        "LECTURE_731103_RC1_DELHI_S03_REL_016"
+      ],
+      "process_chain_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; touches jiva-tattva/transmigration (sensitive) so flagged for review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_731103_RC1_DELHI_S03_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Suppose you have constructed this Vṛndāvana temple or Bombay temple. It is also certain we shall not live, but our attempt to construct that temple will be recorded in Kṛṣṇa... \"Because he has spent his energy for My service.\" That will be our gain.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "parent_ref": "LECTURE_731103_RC1_DELHI_S03_T002",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "Although the devotee will not personally remain, the energy spent constructing a temple for Krishna is recorded by Krishna and is the devotee's permanent spiritual gain.",
+      "source_text_reference": "S03 Prabhupāda turn (temple recorded in Krishna)",
+      "summary": "Energy spent in Krishna's service is recorded by Krishna and is a permanent gain, unlike impermanent material constructions.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_REL_005",
+        "LECTURE_731103_RC1_DELHI_S03_REL_017"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated teaching in conversation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_731103_RC1_DELHI_S03_IC_004",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "sa",
+      "original_text_or_pointer": "tyaktvā sva-dharmaṁ caraṇāmbujaṁ harer / bhajann apakvo 'tha patet tato yadi / yatra ābhadram abhūd amuṣya kiṁ / ko vārtha āpto 'bhajatāṁ sva-dharmataḥ (SB 1.5.17)",
+      "english_rendering_for_retrieval": "One who gives up his occupational duties to serve the Lord's lotus feet but falls down while still immature suffers no loss; whereas what does the non-devotee gain by perfectly performing his prescribed duty?",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_5_17"
+      ],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "parent_ref": "LECTURE_731103_RC1_DELHI_S03_T005",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Prabhupāda recites SB 1.5.17 and explains that a devotee who abandons sva-dharma and falls down immaturely loses nothing, while the non-devotee who perfectly executes sva-dharma gains nothing spiritually.",
+      "source_text_reference": "S03 Prabhupāda main teaching turn (SB 1.5.17)",
+      "summary": "SB 1.5.17: immature falldown from devotional service is no loss; perfect sva-dharma without devotion is no gain.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Dharma and Duty",
+        "Soteriology"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_CL_004",
+        "LECTURE_731103_RC1_DELHI_S03_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_REL_006",
+        "LECTURE_731103_RC1_DELHI_S03_REL_008",
+        "LECTURE_731103_RC1_DELHI_S03_REL_011",
+        "LECTURE_731103_RC1_DELHI_S03_REL_012"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly recited and explained; falldown doctrine is sensitive so flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_731103_RC1_DELHI_S03_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "To live family life, peaceful life, obedient life to the fathers and mother, this is called sva-dharma.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_5_17"
+      ],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "parent_ref": "LECTURE_731103_RC1_DELHI_S03_T005",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Sva-dharma here means to live a peaceful family life, obedient to one's father and mother.",
+      "source_text_reference": "S03 Prabhupāda main teaching turn (sva-dharma definition)",
+      "summary": "Definition: sva-dharma = peaceful, obedient family life under parents.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Sociology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_REL_007",
+        "LECTURE_731103_RC1_DELHI_S03_REL_021"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit contextual definition given in this conversation; may be a contextual rather than exhaustive definition of sva-dharma.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_731103_RC1_DELHI_S03_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "He's sticking to his own principle of life, but he's not a Kṛṣṇa conscious devotee, then what is his gain? He'll simply take the fruits of his material activities and he'll have to accept another body according to that.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_5_17",
+        "SB_3_31_1"
+      ],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "parent_ref": "LECTURE_731103_RC1_DELHI_S03_T005",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "CAUSAL_CLAIM",
+      "chunk_text_or_pointer": "A non-devotee who sticks to his prescribed duty without devotion gains nothing spiritually; he reaps only the fruits of his material activities and must accept another material body accordingly (karmaṇā daiva-netreṇa).",
+      "source_text_reference": "S03 Prabhupāda main teaching turn (non-devotee gain)",
+      "summary": "Non-devotee reaps only material fruits and takes another body according to karma.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Karma",
+        "Eschatology",
+        "Dharma and Duty"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_CL_006",
+        "LECTURE_731103_RC1_DELHI_S03_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_REL_010",
+        "LECTURE_731103_RC1_DELHI_S03_REL_014",
+        "LECTURE_731103_RC1_DELHI_S03_REL_019"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; touches karma/transmigration (sensitive).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_731103_RC1_DELHI_S03_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "as it is assured in Bhagavad-gītā, that śucīnāṁ śrīmatāṁ gehe yoga-bhraṣṭo sanyate (Bg 6.41)... he'll be given chance to take birth as a human being, guaranteed, in rich family or in nice devotee family, yogī family or brāhmaṇa family... Here it is guaranteed that he's going to get another human body and very nice family.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_6_41"
+      ],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "parent_ref": "LECTURE_731103_RC1_DELHI_S03_T005",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Per Bg 6.41, one who falls from devotional service (yoga-bhraṣṭa) is guaranteed rebirth as a human being in a wealthy, devotee, yogī or brāhmaṇa family — unlike the karmī, whose destination is uncertain.",
+      "source_text_reference": "S03 Prabhupāda main teaching turn (Bg 6.41 guarantee)",
+      "summary": "A fallen devotee is guaranteed a human birth in a righteous/wealthy or devotee family (Bg 6.41).",
+      "answers_questions": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology",
+        "Eschatology"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_REL_009",
+        "LECTURE_731103_RC1_DELHI_S03_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse cited and explained; doctrine of guaranteed rebirth for fallen devotee is sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_731103_RC1_DELHI_S03_ST_svadharma",
+      "applies_to_verse_ids": [
+        "SB_1_5_17"
+      ],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "sva-dharma",
+      "legacy_transliteration": null,
+      "base_form": "sva-dharma",
+      "english_gloss": "one's own prescribed duty; here, peaceful obedient family life",
+      "grammar_note": null,
+      "source_text_reference": "S03 Prabhupāda main teaching turn",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_SvaDharma"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term explicitly used and glossed in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_731103_RC1_DELHI_S03_ST_yogabhrasta",
+      "applies_to_verse_ids": [
+        "BG_6_41"
+      ],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "yoga-bhraṣṭa",
+      "legacy_transliteration": null,
+      "base_form": "yoga-bhraṣṭa",
+      "english_gloss": "one fallen from the path of yoga/devotional service",
+      "grammar_note": null,
+      "source_text_reference": "S03 Prabhupāda main teaching turn (Bg 6.41)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_FallenDevotee"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted from Bg 6.41 within the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_731103_RC1_DELHI_S03_ST_karmana_daivanetrena",
+      "applies_to_verse_ids": [
+        "SB_3_31_1"
+      ],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "karmaṇā daiva-netreṇa",
+      "legacy_transliteration": null,
+      "base_form": "karmaṇā daiva-netreṇa",
+      "english_gloss": "by one's work, under the supervision of superior (divine) authority",
+      "grammar_note": null,
+      "source_text_reference": "S03 Prabhupāda main teaching turn (SB 3.31.1)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Karma"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Partial verse phrase quoted within the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa",
+      "type": "theological_entity",
+      "aliases": [
+        "Hari",
+        "the Supreme Lord"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa",
+        "Hari"
+      ],
+      "description": "The Supreme Personality of Godhead; service rendered to Him is eternally recorded.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S03 Prabhupāda turn (temple recorded in Krishna)"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_SupremeLord",
+        "Concept_Bhagavan"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Krishna explicitly referenced as recipient of service.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SvaDharma",
+      "label": "Sva-dharma",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "one's own prescribed duty"
+      ],
+      "sanskrit_labels": [
+        "sva-dharma"
+      ],
+      "description": "One's own occupational/prescribed duty; defined here as peaceful obedient family life under parents.",
+      "canonical_definition": "To live family life, peaceful life, obedient to father and mother.",
+      "definition_source_refs": [
+        "S03 Prabhupāda main teaching turn"
+      ],
+      "source_occurrence_refs": [
+        "S03 Prabhupāda main teaching turn"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_731103_RC1_DELHI_S03_ST_svadharma"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_CL_005"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SvaDharma",
+        "Concept_PrescribedDuty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly defined in the segment (contextual definition).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DevotionalService",
+      "label": "Devotional service (bhakti)",
+      "type": "practice",
+      "aliases": [
+        "Kṛṣṇa consciousness",
+        "bhajana",
+        "service to Krishna"
+      ],
+      "sanskrit_labels": [
+        "bhakti",
+        "sevā"
+      ],
+      "description": "Service rendered to Krishna's lotus feet; its results are recorded and never lost even if performance is incomplete.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S03 Prabhupāda main teaching turn"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_EV_SB_1_5_17"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_INS_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DevotionalService",
+        "Concept_Bhakti",
+        "Concept_KrishnaConsciousness"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Central concept of the segment's teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FruitiveActivity",
+      "label": "Fruitive material activity (karma)",
+      "type": "domain_concept",
+      "aliases": [
+        "karmī's work",
+        "material activities"
+      ],
+      "sanskrit_labels": [
+        "karma"
+      ],
+      "description": "Materialistic prescribed-duty activity performed without devotion, yielding only material fruits and a corresponding next body.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S03 Prabhupāda main teaching turn"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_731103_RC1_DELHI_S03_ST_karmana_daivanetrena"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_EV_SB_3_31_1"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Karma",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FruitiveActivity",
+        "Concept_Karma"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Contrasted explicitly with devotional service in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Transmigration",
+      "label": "Transmigration of the soul",
+      "type": "process",
+      "aliases": [
+        "taking another body",
+        "next body"
+      ],
+      "sanskrit_labels": [
+        "dehāntara-prāpti"
+      ],
+      "description": "The soul's acceptance of a new body after death, determined by its work; a king may take an animal body such as a dog.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S03 Prabhupāda turn (king becomes dog)"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_CL_002"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Eschatology",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Transmigration",
+        "Concept_Reincarnation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Sensitive jiva-tattva/eschatology concept central to the teaching.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FallenDevotee",
+      "label": "Fallen devotee (yoga-bhraṣṭa)",
+      "type": "state",
+      "aliases": [
+        "immature devotee who falls down"
+      ],
+      "sanskrit_labels": [
+        "yoga-bhraṣṭa"
+      ],
+      "description": "One who takes to devotional service but falls down before maturity; guaranteed a human birth in a righteous or devotee family.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S03 Prabhupāda main teaching turn"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_731103_RC1_DELHI_S03_ST_yogabhrasta"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_CL_004",
+        "LECTURE_731103_RC1_DELHI_S03_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_EV_BG_6_41"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FallenDevotee",
+        "Concept_YogaBhrashta"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Doctrinally sensitive concept about falldown and guaranteed rebirth.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_WestminsterAbbey",
+      "label": "Westminster Abbey / English castles",
+      "type": "place",
+      "aliases": [
+        "English castles",
+        "palace"
+      ],
+      "sanskrit_labels": [],
+      "description": "Ancient English castles and Westminster Abbey, cited as examples of impermanent structures no king has inhabited forever.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S03 Prabhupāda turn (castles)"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_WestminsterAbbey"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named place used as illustration in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_VrndavanaTemple",
+      "label": "Vṛndāvana / Bombay temple",
+      "type": "place",
+      "aliases": [
+        "Bombay temple",
+        "ISKCON temple project"
+      ],
+      "sanskrit_labels": [
+        "Vṛndāvana"
+      ],
+      "description": "Temples under construction for Krishna, cited as examples where devotional energy is permanently recorded by Krishna.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S03 Prabhupāda turn (temple recorded in Krishna)"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_INS_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_VrndavanaTemple",
+        "Concept_BombayTemple"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named places used as illustration in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_731103_RC1_DELHI_S03_CL_001",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The family will live on not forever. They'll live also, say, for few days... which king has lived for there permanently?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "claim_text": "Material family and dynasty do not continue forever; even ancient castles and kings have not endured permanently.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S03 Prabhupāda turn (castles)",
+      "basis_chunk_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated conversational claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_731103_RC1_DELHI_S03_CL_002",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "if the king has, by his work, become something else... He may become a dog there. This science they do not know.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "claim_text": "The soul's next body is determined by its work; a former king may, by his karma, take a lower birth such as a dog even in his own palace, a science materialists do not know.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S03 Prabhupāda turn (king becomes dog)",
+      "basis_chunk_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_EV_002"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Eschatology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; sensitive jiva-tattva/transmigration content.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_731103_RC1_DELHI_S03_CL_003",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "our attempt to construct that temple will be recorded in Kṛṣṇa... \"Because he has spent his energy for My service.\" That will be our gain.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "claim_text": "Energy spent in constructing a temple for Krishna is recorded by Krishna and is the devotee's permanent gain, even though the devotee himself will not remain.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S03 Prabhupāda turn (temple recorded in Krishna)",
+      "basis_chunk_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_731103_RC1_DELHI_S03_CL_004",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Even if he has fallen down half way, still there is no wrong. He has gained something. That much service which he has already given to Kṛṣṇa, that is recorded.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_5_17"
+      ],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "claim_text": "A devotee who falls from immature devotional service loses nothing, because the service already rendered to Krishna is recorded to his credit (SB 1.5.17).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S03 Prabhupāda main teaching turn (SB 1.5.17)",
+      "basis_chunk_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_IC_004"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_EV_SB_1_5_17"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Grounded in recited SB 1.5.17; falldown doctrine sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_731103_RC1_DELHI_S03_CL_005",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "To live family life, peaceful life, obedient life to the fathers and mother, this is called sva-dharma.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_5_17"
+      ],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "claim_text": "Sva-dharma, in this context, means living a peaceful family life obedient to one's father and mother.",
+      "claim_type": "lexical",
+      "source_text_reference": "S03 Prabhupāda main teaching turn (sva-dharma definition)",
+      "basis_chunk_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_EV_004"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit contextual definition; narrower than the full śāstric sense of sva-dharma.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_731103_RC1_DELHI_S03_CL_006",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "He's sticking to his own principle of life, but he's not a Kṛṣṇa conscious devotee, then what is his gain? He'll simply take the fruits of his material activities and he'll have to accept another body according to that.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_5_17",
+        "SB_3_31_1"
+      ],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "claim_text": "A non-devotee who perfectly executes his prescribed duty without devotion gains nothing spiritually; he reaps only the fruits of his material activities and must accept another body accordingly.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S03 Prabhupāda main teaching turn (non-devotee gain)",
+      "basis_chunk_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_IC_006",
+        "LECTURE_731103_RC1_DELHI_S03_IC_004"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_EV_SB_1_5_17",
+        "LECTURE_731103_RC1_DELHI_S03_EV_SB_3_31_1"
+      ],
+      "domain_tags": [
+        "Karma",
+        "Dharma and Duty",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated, grounded in cited verses; karma/transmigration sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_731103_RC1_DELHI_S03_CL_007",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "he'll be given chance to take birth as a human being, guaranteed, in rich family or in nice devotee family, yogī family or brāhmaṇa family... Here it is guaranteed that he's going to get another human body and very nice family.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_6_41"
+      ],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "claim_text": "A devotee who falls from Krishna consciousness (yoga-bhraṣṭa) is guaranteed a human birth in a wealthy, devotee, yogī or brāhmaṇa family, as assured in Bhagavad-gītā 6.41.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S03 Prabhupāda main teaching turn (Bg 6.41 guarantee)",
+      "basis_chunk_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_IC_007"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_EV_BG_6_41"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Grounded in cited Bg 6.41; guaranteed-rebirth doctrine sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_731103_RC1_DELHI_S03_CL_008",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "But that man will take only the reaction of his activities. Karmaṇā daiva-netreṇa. So if he has acted like cats and dogs, he'll get the cats and dogs.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_3_31_1"
+      ],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "claim_text": "The non-devotee takes only the reactions of his activities (karmaṇā daiva-netreṇa); one who acts like cats and dogs receives a corresponding body.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S03 Prabhupāda main teaching turn (SB 3.31.1)",
+      "basis_chunk_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_IC_006"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_EV_SB_3_31_1"
+      ],
+      "domain_tags": [
+        "Karma",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Grounded in cited SB 3.31.1; karma/transmigration sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_731103_RC1_DELHI_S03_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "source_node_id": "LECTURE_731103_RC1_DELHI_S03",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_731103_RC1_DELHI_S03_T002",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S03",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment explicit.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_731103_RC1_DELHI_S03_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "source_node_id": "LECTURE_731103_RC1_DELHI_S03",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_731103_RC1_DELHI_S03_T005",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S03",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment explicit.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_731103_RC1_DELHI_S03_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "source_node_id": "LECTURE_731103_RC1_DELHI_S03_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_731103_RC1_DELHI_S03_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 Prabhupāda turn (castles)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states this claim in his turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_731103_RC1_DELHI_S03_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "source_node_id": "LECTURE_731103_RC1_DELHI_S03_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_731103_RC1_DELHI_S03_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 Prabhupāda turn (king becomes dog)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_EV_002"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states this transmigration claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_731103_RC1_DELHI_S03_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "source_node_id": "LECTURE_731103_RC1_DELHI_S03_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_731103_RC1_DELHI_S03_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 Prabhupāda turn (temple recorded in Krishna)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states this claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_731103_RC1_DELHI_S03_REL_006",
+      "applies_to_verse_ids": [
+        "SB_1_5_17"
+      ],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "source_node_id": "LECTURE_731103_RC1_DELHI_S03_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_731103_RC1_DELHI_S03_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 Prabhupāda main teaching turn (SB 1.5.17)",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_EV_SB_1_5_17"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states this while explaining SB 1.5.17.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_731103_RC1_DELHI_S03_REL_007",
+      "applies_to_verse_ids": [
+        "SB_1_5_17"
+      ],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "source_node_id": "LECTURE_731103_RC1_DELHI_S03_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_731103_RC1_DELHI_S03_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 Prabhupāda main teaching turn (sva-dharma definition)",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_EV_004"
+      ],
+      "domain_tags": [
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda defines sva-dharma in his turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_731103_RC1_DELHI_S03_REL_008",
+      "applies_to_verse_ids": [
+        "SB_1_5_17"
+      ],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "source_node_id": "LECTURE_731103_RC1_DELHI_S03_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_731103_RC1_DELHI_S03_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 Prabhupāda main teaching turn (non-devotee gain)",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_EV_SB_1_5_17"
+      ],
+      "domain_tags": [
+        "Karma",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states this claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_731103_RC1_DELHI_S03_REL_009",
+      "applies_to_verse_ids": [
+        "BG_6_41"
+      ],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "source_node_id": "LECTURE_731103_RC1_DELHI_S03_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_731103_RC1_DELHI_S03_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 Prabhupāda main teaching turn (Bg 6.41 guarantee)",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_EV_BG_6_41"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states this claim citing Bg 6.41.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_731103_RC1_DELHI_S03_REL_010",
+      "applies_to_verse_ids": [
+        "SB_3_31_1"
+      ],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "source_node_id": "LECTURE_731103_RC1_DELHI_S03_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_731103_RC1_DELHI_S03_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 Prabhupāda main teaching turn (SB 3.31.1)",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_EV_SB_3_31_1"
+      ],
+      "domain_tags": [
+        "Karma",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states this claim citing SB 3.31.1.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_731103_RC1_DELHI_S03_REL_011",
+      "applies_to_verse_ids": [
+        "SB_1_5_17"
+      ],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "source_node_id": "LECTURE_731103_RC1_DELHI_S03_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_731103_RC1_DELHI_S03_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "SB 1.5.17 quoted in S03",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_EV_SB_1_5_17"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Recited verse directly supports the no-loss claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority P0A; conversational use context P0C.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_731103_RC1_DELHI_S03_REL_012",
+      "applies_to_verse_ids": [
+        "SB_1_5_17"
+      ],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "source_node_id": "LECTURE_731103_RC1_DELHI_S03_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_731103_RC1_DELHI_S03_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "SB 1.5.17 quoted in S03 (ko vārtha āpto 'bhajatāṁ sva-dharmataḥ)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_EV_SB_1_5_17"
+      ],
+      "domain_tags": [
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse's final line supports the no-gain-for-non-devotee claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority P0A; conversational use context P0C.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_731103_RC1_DELHI_S03_REL_013",
+      "applies_to_verse_ids": [
+        "BG_6_41"
+      ],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "source_node_id": "LECTURE_731103_RC1_DELHI_S03_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_731103_RC1_DELHI_S03_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "Bg 6.41 quoted in S03",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_EV_BG_6_41"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Cited verse supports guaranteed-rebirth claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority P0A; conversational use context P0C.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_731103_RC1_DELHI_S03_REL_014",
+      "applies_to_verse_ids": [
+        "SB_3_31_1"
+      ],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "source_node_id": "LECTURE_731103_RC1_DELHI_S03_CIT_003",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_731103_RC1_DELHI_S03_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "SB 3.31.1 (karmaṇā daiva-netreṇa) quoted in S03",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_EV_SB_3_31_1"
+      ],
+      "domain_tags": [
+        "Karma",
+        "Eschatology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Cited verse phrase supports karma-determines-body claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority P0A; conversational use context P0C.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_731103_RC1_DELHI_S03_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "source_node_id": "LECTURE_731103_RC1_DELHI_S03_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_731103_RC1_DELHI_S03_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 Prabhupāda turn (castles)",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Castle example illustrates impermanence claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_731103_RC1_DELHI_S03_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "source_node_id": "LECTURE_731103_RC1_DELHI_S03_ANALOGY_002",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_731103_RC1_DELHI_S03_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 Prabhupāda turn (king becomes dog)",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "King-becomes-dog example illustrates karma-determined transmigration.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_731103_RC1_DELHI_S03_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "source_node_id": "LECTURE_731103_RC1_DELHI_S03_ANALOGY_003",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_731103_RC1_DELHI_S03_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 Prabhupāda turn (temple recorded in Krishna)",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Contrast of impermanent construction vs recorded service illustrates the gain claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_731103_RC1_DELHI_S03_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "source_node_id": "Concept_DevotionalService",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_SvaDharma",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 Prabhupāda main teaching turn (tyaktvā sva-dharmam ... takes to Kṛṣṇa consciousness)",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_EV_SB_1_5_17"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Segment contrasts giving up sva-dharma for devotional service.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_731103_RC1_DELHI_S03_REL_019",
+      "applies_to_verse_ids": [
+        "SB_3_31_1"
+      ],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "source_node_id": "Concept_FruitiveActivity",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_Transmigration",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 Prabhupāda main teaching turn (he'll have to accept another body according to that)",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_EV_SB_3_31_1"
+      ],
+      "domain_tags": [
+        "Karma",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Segment teaches that fruitive work determines the next body.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_731103_RC1_DELHI_S03_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "source_node_id": "Concept_DevotionalService",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_OFFERED_TO",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 Prabhupāda turn (he has spent his energy for My service)",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Service explicitly directed to Krishna.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_731103_RC1_DELHI_S03_REL_021",
+      "applies_to_verse_ids": [
+        "SB_1_5_17"
+      ],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "source_node_id": "Concept_SvaDharma",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "LECTURE_731103_RC1_DELHI_S03_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 Prabhupāda main teaching turn (sva-dharma definition)",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_EV_004"
+      ],
+      "domain_tags": [
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept defined by the definition claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_731103_RC1_DELHI_S03_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "source_node_id": "LECTURE_731103_RC1_DELHI_S03_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "REFERENCES",
+      "target_node_id": "Concept_WestminsterAbbey",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 Prabhupāda turn (castles)",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy explicitly references English castles/Westminster Abbey.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_731103_RC1_DELHI_S03_REL_023",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "source_node_id": "LECTURE_731103_RC1_DELHI_S03_ANALOGY_003",
+      "source_node_type": "Analogy",
+      "relationship_type": "REFERENCES",
+      "target_node_id": "Concept_VrndavanaTemple",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 Prabhupāda turn (temple recorded in Krishna)",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy explicitly references the Vṛndāvana/Bombay temple.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_731103_RC1_DELHI_S03_REL_024",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "source_node_id": "LECTURE_731103_RC1_DELHI_S03_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_731103_RC1_DELHI_S03_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S03 opening (Śyāmasundara) and Prabhupāda reply",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's turn directly answers Śyāmasundara's raised materialist refuge.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_731103_RC1_DELHI_S03_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S03 Prabhupāda turn (castles)",
+      "canonical_source_reference": "Room Conversation, Delhi, 1973-11-03, S03",
+      "raw_text_pointer": "The family will live on not forever... which king has lived for there permanently?",
+      "short_evidence_phrase": "family will live on not forever",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct conversational statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_731103_RC1_DELHI_S03_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S03 Prabhupāda turn (king becomes dog)",
+      "canonical_source_reference": "Room Conversation, Delhi, 1973-11-03, S03",
+      "raw_text_pointer": "if the king has, by his work, become something else... He may become a dog there.",
+      "short_evidence_phrase": "he may become a dog there",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct conversational statement; sensitive topic.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_731103_RC1_DELHI_S03_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S03 Prabhupāda turn (temple recorded in Krishna)",
+      "canonical_source_reference": "Room Conversation, Delhi, 1973-11-03, S03",
+      "raw_text_pointer": "our attempt to construct that temple will be recorded in Kṛṣṇa... That will be our gain.",
+      "short_evidence_phrase": "recorded in Kṛṣṇa",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct conversational statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_731103_RC1_DELHI_S03_EV_004",
+      "applies_to_verse_ids": [
+        "SB_1_5_17"
+      ],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S03 Prabhupāda main teaching turn (sva-dharma definition)",
+      "canonical_source_reference": "Room Conversation, Delhi, 1973-11-03, S03",
+      "raw_text_pointer": "To live family life, peaceful life, obedient life to the fathers and mother, this is called sva-dharma.",
+      "short_evidence_phrase": "this is called sva-dharma",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct contextual definition.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_731103_RC1_DELHI_S03_EV_SB_1_5_17",
+      "applies_to_verse_ids": [
+        "SB_1_5_17"
+      ],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "SB 1.5.17 recited in S03",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 1.5.17",
+      "raw_text_pointer": "tyaktvā sva-dharmaṁ caraṇāmbujaṁ harer / bhajann apakvo 'tha patet tato yadi / yatra ābhadram abhūd amuṣya kiṁ / ko vārtha āpto 'bhajatāṁ sva-dharmataḥ",
+      "short_evidence_phrase": "tyaktvā sva-dharmaṁ caraṇāmbujaṁ harer",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim in the segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_731103_RC1_DELHI_S03_EV_BG_6_41",
+      "applies_to_verse_ids": [
+        "BG_6_41"
+      ],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "Bg 6.41 quoted in S03",
+      "canonical_source_reference": "Bhagavad-gītā 6.41",
+      "raw_text_pointer": "śucīnāṁ śrīmatāṁ gehe yoga-bhraṣṭo sanyate",
+      "short_evidence_phrase": "śucīnāṁ śrīmatāṁ gehe",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Partial verse quoted in the segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_731103_RC1_DELHI_S03_EV_SB_3_31_1",
+      "applies_to_verse_ids": [
+        "SB_3_31_1"
+      ],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "SB 3.31.1 quoted in S03",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 3.31.1",
+      "raw_text_pointer": "karmaṇā daiva-netreṇa",
+      "short_evidence_phrase": "karmaṇā daiva-netreṇa",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Partial verse phrase quoted in the segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_731103_RC1_DELHI_S03_CIT_001",
+      "applies_to_verse_ids": [
+        "SB_1_5_17"
+      ],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 1.5.17",
+      "citation_text_or_pointer": "tyaktvā sva-dharmaṁ caraṇāmbujaṁ harer / bhajann apakvo 'tha patet tato yadi / yatra ābhadram abhūd amuṣya kiṁ / ko vārtha āpto 'bhajatāṁ sva-dharmataḥ",
+      "quoted_text_as_appears": "tyaktvā sva-dharmaṁ caraṇāmbujaṁ harer\nbhajann apakvo 'tha patet tato yadi\nyatra ābhadram abhūd amuṣya kiṁ\nko vārtha āpto 'bhajatāṁ sva-dharmataḥ",
+      "quoted_text_iast": "tyaktvā sva-dharmaṁ caraṇāmbujaṁ harer bhajann apakvo 'tha patet tato yadi yatra kva vābhadram abhūd amuṣya kiṁ ko vārtha āpto 'bhajatāṁ sva-dharmataḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "SB 1.5.17",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_T003",
+        "LECTURE_731103_RC1_DELHI_S03_T005"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_CL_004",
+        "LECTURE_731103_RC1_DELHI_S03_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_DevotionalService",
+        "Concept_SvaDharma",
+        "Concept_FallenDevotee"
+      ],
+      "normalized_reference_candidate": "SB_1_5_17",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "A.C. Bhaktivedanta Swami Prabhupāda (translation/commentary of Śrīmad-Bhāgavatam)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "tyaktvā sva-dharmaṁ caraṇāmbujaṁ harer",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam (Canto 1)",
+      "canonical_passage_candidate_id": "SB_1_5_17",
+      "linked_prabhupada_translation_node_candidate_id": "SB_1_5_17_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_1_5_17_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_1_5_17"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S03 Prabhupāda main teaching turn (SB 1.5.17)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim with explicit reference marker.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_731103_RC1_DELHI_S03_CIT_002",
+      "applies_to_verse_ids": [
+        "BG_6_41"
+      ],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā As It Is",
+      "source_reference": "Bg 6.41",
+      "citation_text_or_pointer": "śucīnāṁ śrīmatāṁ gehe yoga-bhraṣṭo sanyate",
+      "quoted_text_as_appears": "śucīnāṁ śrīmatāṁ gehe yoga-bhraṣṭo sanyate",
+      "quoted_text_iast": "śucīnāṁ śrīmatāṁ gehe yoga-bhraṣṭo 'bhijāyate",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 6.41",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_T005"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_FallenDevotee",
+        "Concept_DevotionalService"
+      ],
+      "normalized_reference_candidate": "BG_6_41",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "A.C. Bhaktivedanta Swami Prabhupāda (translation/commentary of Bhagavad-gītā)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "śucīnāṁ śrīmatāṁ gehe",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is (Chapter 6)",
+      "canonical_passage_candidate_id": "BG_6_41",
+      "linked_prabhupada_translation_node_candidate_id": "BG_6_41_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_6_41_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_6_41"
+      ],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S03 Prabhupāda main teaching turn (Bg 6.41)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Partial verse quoted with explicit reference marker; transcript shows 'sanyate' (likely 'bhijāyate').",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_731103_RC1_DELHI_S03_CIT_003",
+      "applies_to_verse_ids": [
+        "SB_3_31_1"
+      ],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 3.31.1",
+      "citation_text_or_pointer": "Karmaṇā daiva-netreṇa",
+      "quoted_text_as_appears": "Karmaṇā daiva-netreṇa",
+      "quoted_text_iast": "karmaṇā daiva-netreṇa",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "SB 3.31.1",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_T005"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_CL_006",
+        "LECTURE_731103_RC1_DELHI_S03_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_FruitiveActivity",
+        "Concept_Transmigration"
+      ],
+      "normalized_reference_candidate": "SB_3_31_1",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "A.C. Bhaktivedanta Swami Prabhupāda (translation/commentary of Śrīmad-Bhāgavatam)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "karmaṇā daiva-netreṇa",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam (Canto 3)",
+      "canonical_passage_candidate_id": "SB_3_31_1",
+      "linked_prabhupada_translation_node_candidate_id": "SB_3_31_1_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_3_31_1_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_3_31_1"
+      ],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S03 Prabhupāda main teaching turn (SB 3.31.1)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Opening phrase of verse quoted with explicit reference marker.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_731103_RC1_DELHI_S03_ANALOGY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Ancient castles / Westminster Abbey",
+      "source_domain": "English castles and palaces standing for centuries",
+      "target_domain": "Impermanence of family and dynasty continuation",
+      "analogy_summary": "Although castles and Westminster Abbey have stood for a thousand or two thousand years, no king has lived in them permanently — illustrating that family/dynasty continuity does not grant permanence.",
+      "illustrates_claim_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_WestminsterAbbey"
+      ],
+      "source_text_reference": "S03 Prabhupāda turn (castles)",
+      "limitations": "The comparison addresses physical/dynastic permanence only, not the continuity of the soul.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly used as an illustration in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "LECTURE_731103_RC1_DELHI_S03_ANALOGY_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "King becoming a dog in his own palace",
+      "source_domain": "A former king taking an animal (dog) body by his karma",
+      "target_domain": "Transmigration determined by one's work, unknown to materialists",
+      "analogy_summary": "A king who ruled a palace may, by his work, take a dog's body in that same house — illustrating that the next body is determined by karma, a science materialists ignore.",
+      "illustrates_claim_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_Transmigration"
+      ],
+      "source_text_reference": "S03 Prabhupāda turn (king becomes dog)",
+      "limitations": "Hypothetical illustration; the specific case is not a named historical individual.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Illustrative hypothetical of transmigration.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "LECTURE_731103_RC1_DELHI_S03_ANALOGY_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Temple construction recorded by Krishna",
+      "source_domain": "Constructing an impermanent temple building",
+      "target_domain": "Permanent spiritual credit of energy spent in Krishna's service",
+      "analogy_summary": "Though a constructed temple (Vṛndāvana/Bombay) and its builders will not last, the energy spent for Krishna's service is permanently recorded by Krishna as the devotee's gain.",
+      "illustrates_claim_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_VrndavanaTemple",
+        "Concept_DevotionalService"
+      ],
+      "source_text_reference": "S03 Prabhupāda turn (temple recorded in Krishna)",
+      "limitations": "Contrasts material impermanence with spiritual recording; not a point-for-point structural mapping.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Used to illustrate the permanent gain of devotional service.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_731103_RC1_DELHI_S03_REFUTEDVIEW_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Permanence through family/species/children",
+      "view_summary": "Materialists take refuge in the idea that continuity is secured because 'my family will live on,' or 'my species,' or 'my children' will continue.",
+      "who_or_what_holds_view": "Materialists (raised by Śyāmasundara as the materialist position)",
+      "refuted_by_claim_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_CL_001"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_CL_002",
+        "LECTURE_731103_RC1_DELHI_S03_CL_003"
+      ],
+      "source_text_reference": "S03 opening (Śyāmasundara) + Prabhupāda reply",
+      "refutation_reason": "Family and dynasty do not continue forever; no king remains permanently, and each individual transmigrates according to his own work.",
+      "domain_tags": [
+        "Ontology",
+        "Eschatology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Materialist view explicitly raised and directly refuted in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_731103_RC1_DELHI_S03_PC_001",
+      "applies_to_verse_ids": [
+        "SB_3_31_1"
+      ],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Work in life conditioning the next body",
+      "process_type": "karmic_causal_sequence",
+      "source_text_reference": "S03 Prabhupāda turns (king becomes dog; he'll have to accept another body according to that; karmaṇā daiva-netreṇa)",
+      "central_claim_id": "LECTURE_731103_RC1_DELHI_S03_CL_002",
+      "related_concept_ids": [
+        "Concept_FruitiveActivity",
+        "Concept_Transmigration"
+      ],
+      "domain_tags": [
+        "Karma",
+        "Eschatology",
+        "Jiva-tattva"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_731103_RC1_DELHI_S03_PC_001_STEP_001",
+          "step_label": "work during present life",
+          "step_description": "The living entity (e.g. a king) acts and works during his present life.",
+          "source_text_reference": "S03 (if the king has, by his work)",
+          "related_concept_ids": [
+            "Concept_FruitiveActivity"
+          ],
+          "leads_to_step_id": "LECTURE_731103_RC1_DELHI_S03_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_731103_RC1_DELHI_S03_PC_001_STEP_002",
+          "step_label": "death and karmic reckoning",
+          "step_description": "At death the reactions of his activities are reckoned under superior supervision (karmaṇā daiva-netreṇa).",
+          "source_text_reference": "S03 (Karmaṇā daiva-netreṇa)",
+          "related_concept_ids": [
+            "Concept_Karma"
+          ],
+          "leads_to_step_id": "LECTURE_731103_RC1_DELHI_S03_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_731103_RC1_DELHI_S03_PC_001_STEP_003",
+          "step_label": "next body according to work",
+          "step_description": "The soul accepts another body corresponding to his work — even a lower, animal (dog) body.",
+          "source_text_reference": "S03 (He may become a dog there; accept another body according to that)",
+          "related_concept_ids": [
+            "Concept_Transmigration"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence assembled from stated causal steps; sensitive karma/transmigration content.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_731103_RC1_DELHI_S03_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Engage one's energy in Krishna's service (e.g. constructing a temple), because such service is permanently recorded by Krishna and is the real, lasting gain — unlike impermanent material achievements.",
+      "basis_claim_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_DevotionalService",
+        "Concept_Krishna",
+        "Concept_VrndavanaTemple"
+      ],
+      "source_text_reference": "S03 Prabhupāda turn (temple recorded in Krishna)",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "temple_development"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Practical conclusion drawn from the teaching.",
+      "review_priority": "P2_MEDIUM"
+    },
+    {
+      "instruction_id": "LECTURE_731103_RC1_DELHI_S03_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Engage one's energy in Krishna's service (e.g. constructing a temple), because such service is permanently recorded by Krishna and is the real, lasting gain — unlike impermanent material achievements.",
+      "basis_claim_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_DevotionalService",
+        "Concept_Krishna",
+        "Concept_VrndavanaTemple"
+      ],
+      "source_text_reference": "S03 Prabhupāda turn (temple recorded in Krishna)",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "temple_development"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Practical conclusion drawn from the teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_731103_RC1_DELHI_S03_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "avoidance_instruction",
+      "instruction": "Do not take refuge in family, species, or children as a source of permanence, since family and dynasty do not continue forever.",
+      "basis_claim_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_Transmigration"
+      ],
+      "source_text_reference": "S03 Prabhupāda turn (castles)",
+      "application_domains": [
+        "preaching_content",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Practical implication of the refutation of family-continuity permanence.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_731103_RC1_DELHI_S03_STORY_001",
+      "applies_to_verse_ids": [
+        "SB_1_5_17"
+      ],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "preaching_example",
+      "title_or_short_label": "Disciples who gave up sva-dharma for Krishna consciousness",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda notes that many of his disciples, as civilized men, were expected to remain at home obedient to parents and marry, but out of sentiment gave up this sva-dharma and took to Krishna consciousness; a few among them have since fallen down, yet the service they rendered is recorded to their credit.",
+      "characters_or_persons": [
+        "Śrīla Prabhupāda's disciples",
+        "Śyāmasundara"
+      ],
+      "places": [],
+      "time_context": "Contemporary (1973) ISKCON movement",
+      "source_text_reference": "S03 Prabhupāda main teaching turn (just like many of our disciples / many of our students have gone)",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_CL_004",
+        "LECTURE_731103_RC1_DELHI_S03_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_DevotionalService",
+        "Concept_SvaDharma",
+        "Concept_FallenDevotee"
+      ],
+      "related_verse_ids": [
+        "SB_1_5_17"
+      ],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_IC_004",
+        "LECTURE_731103_RC1_DELHI_S03_IC_005"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Contemporary example narrated by Prabhupāda to illustrate SB 1.5.17.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": true,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Illustrative contemporary example; supports but does not independently define doctrine.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Ontology",
+    "Eschatology",
+    "Jiva-tattva",
+    "Bhakti Science",
+    "Karma",
+    "Dharma and Duty",
+    "Soteriology",
+    "Comparative Philosophy",
+    "Preaching and Mission Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_731103_RC1_DELHI_S03_SF_001",
+      "topic": "transmigration / jiva-tattva",
+      "related_node_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_CL_002",
+        "Concept_Transmigration",
+        "LECTURE_731103_RC1_DELHI_S03_PC_001"
+      ],
+      "reason": "Statements on the soul taking a lower (dog) body by karma touch jiva-tattva/eschatology and require senior review.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "LECTURE_731103_RC1_DELHI_S03_SF_002",
+      "topic": "falldown of a devotee / guaranteed rebirth",
+      "related_node_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_CL_004",
+        "LECTURE_731103_RC1_DELHI_S03_CL_007",
+        "Concept_FallenDevotee"
+      ],
+      "reason": "Doctrine on falldown and guaranteed human rebirth (SB 1.5.17, Bg 6.41) is doctrinally sensitive and context-bound.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/timestamp_end",
+      "description": "No timestamps supplied; timestamp_status is PENDING_ALIGNMENT. Stable segment-prefixed IDs used so later alignment needs no re-extraction.",
+      "impact": "none",
+      "action_required": "align_later"
+    },
+    {
+      "gap_type": "char_offsets",
+      "layer_or_field": "char_start/char_end",
+      "description": "Character offsets not provided in the input; segment-id-based references used instead.",
+      "impact": "low",
+      "action_required": "backfill_if_available"
+    },
+    {
+      "gap_type": "input_file_trace",
+      "layer_or_field": "input_file_trace",
+      "description": "No input file name, hash, or paragraph/offset metadata supplied; input_file_trace objects left empty.",
+      "impact": "low",
+      "action_required": "backfill_if_available"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment covers transmigration/jiva-tattva, karma-determined next body, and falldown/guaranteed rebirth; multiple nodes carry senior_review_required.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "The input speaker_turns carried authority_code P0B for Prabhupāda turns, but this unit is a room conversation (RC1). Per the inherited-authority rule for RC/MW/IV manifests (and the lecture metadata authority_code P0C), all extracted nodes were emitted as P0C (can_define_siddhanta false). A human may review whether any turn warrants a higher tier; the pipeline did not act on the P0B input value.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Relationship verbs IS_OFFERED_TO and REFERENCES were used for concept/analogy links; they are intuitive but should be validated against the canonical relationship registry.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "quoting_context_authority_code was set to P0C (room conversation) rather than the schema's example 'P0B | null', because this unit is RC1 and the inherited-authority rule mandates P0C. Flagged for schema/enum reconciliation.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "Bg 6.41 quoted text shows 'sanyate' in the transcript, which likely corresponds to the canonical 'bhijāyate' (yoga-bhraṣṭo 'bhijāyate). CIT_002 marked NEEDS_SOURCE_VERIFICATION.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "The SB 1.5.17 purport (Bharata Mahārāja, Citraketu) and the follow-up question on guaranteed re-devotion continue in segment S04; emitted as cross_segment_link_candidates rather than finished edges.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 2,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 12,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Relationship verbs IS_OFFERED_TO and REFERENCES require registry validation.",
+      "Authority tier discrepancy (input P0B vs inherited P0C) flagged for human review."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_731103_RC1_DELHI_S03_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "731103_RC1_DELHI_S03_T000",
+      "question_text_or_pointer": "Sometimes they take refuge in the idea that 'My family will live on,' or 'my species,' or 'my children...'",
+      "question_type": "objection",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S03 opening (Śyāmasundara)",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit audience statement raising a materialist position.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_731103_RC1_DELHI_S03_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731103_RC1_DELHI_S03"
+      ],
+      "answered_by_turn_id": "731103_RC1_DELHI_S03_T002",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_731103_RC1_DELHI_S03_CL_001",
+        "LECTURE_731103_RC1_DELHI_S03_CL_002"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S03 Prabhupāda turn (castles / king becomes dog)",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda directly addresses the materialist refuge of family continuity.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_731103_RC1_DELHI_S03_XL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_731103_RC1_DELHI_S03_CIT_001",
+      "to_segment_id": "731103_RC1_DELHI_S04",
+      "to_reference_hint": "SB 1.5.17 purport read aloud (Bharata Mahārāja, Citraketu) continues in S04",
+      "evidence_span_or_pointer": "S03 ends on SB 1.5.17 explanation; S04 reads the translation and purport.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear topical continuation of the same verse into the next segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_731103_RC1_DELHI_S03_XL_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_731103_RC1_DELHI_S03_CL_007",
+      "to_segment_id": "731103_RC1_DELHI_S04",
+      "to_reference_hint": "Śyāmasundara's follow-up 'Does that guarantee that he'll become a devotee again?' in S04 continues the guaranteed-rebirth discussion.",
+      "evidence_span_or_pointer": "S03 ends on the guaranteed human birth claim; S04 opens with the follow-up question on re-devotion.",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Question in S04 directly extends the S03 teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No schema-unrepresentable material found; all content mapped to existing domains, node types, relationship types, and chunk/claim types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_731103_RC1_DELHI_S03",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Global/canonical concept IDs (Concept_*) intentionally use the shared registry prefix rather than the segment prefix, per P0.5."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "REL_018 CONTRASTS_WITH, REL_019 CAUSES, REL_020 IS_OFFERED_TO — verify concept-to-concept direction and vocabulary."
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "king may become a dog (transmigration to animal body)",
+      "guaranteed human body and very nice family for a fallen devotee"
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Present transmigration and the fallen-devotee guarantee strictly as taught from SB 1.5.17 and Bg 6.41, with the context that the guarantee applies to one who sincerely took to devotional service.",
+    "notes": "Conversational (P0C) statements supporting established doctrine; retain with senior review before doctrinal use."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: instructions_continued -> instructions (+2); stories_or_events taken from continuation; domain_tags taken from continuation; siddhanta_validation_flags taken from continuation; source_gap_report taken from continuation; validation_warnings taken from continuation; postprocessing taken from continuation; quality_report taken from continuation; question_nodes taken from continuation; answer_nodes taken from continuation; cross_segment_link_candidates taken from continuation; emergent_discoveries taken from continuation …. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-11-03T14:51:00"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Reconcile the input speaker_turn authority (P0B) with the inherited RC-unit authority (P0C).",
+      "Validate non-standard relationship verbs (IS_OFFERED_TO, REFERENCES) against the canonical registry.",
+      "Verify Bg 6.41 quoted wording ('sanyate' vs 'bhijāyate')."
+    ],
+    "minor_improvements": [
+      "Backfill timestamps, char offsets, and input_file_trace when available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

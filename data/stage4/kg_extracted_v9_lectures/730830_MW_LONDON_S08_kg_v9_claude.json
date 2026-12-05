@@ -1,0 +1,3348 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_730830_MW_LONDON_S08",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "730830_MW_LONDON_S08",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "730830_MW_LONDON.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_730830_MW_LONDON_S08",
+    "lecture_id": "730830_MW_LONDON",
+    "title": "Morning Walk",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "730830_MW_LONDON_S08",
+    "segment_index": 8,
+    "total_segments": 10,
+    "previous_segment_id": "730830_MW_LONDON_S07",
+    "next_segment_id": "730830_MW_LONDON_S09",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 730830_MW_LONDON_S08>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 730830_MW_LONDON_S08>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "inferred_from_context",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 98,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "guests"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English dialogue with Sanskrit proper names/terms (gopī, Kṛṣṇa, Śrīmad-Bhāgavatam) quoted inline.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Prabhupāda",
+    "author_attribution": "A.C. Bhaktivedanta Swami Prabhupāda",
+    "section_type": "qa_segment",
+    "date": "1973-08-30",
+    "place": "London",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "730830_MW_LONDON",
+    "canonical_source_reference": "Morning Walk, London, August 30, 1973 — Segment S08",
+    "raw_text_ref": "730830_MW_LONDON_S08",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "very_high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "730830_MW_LONDON",
+    "lecture_title": "Morning Walk",
+    "date_iso": "1973-08-30",
+    "location": "London",
+    "primary_speaker": "Prabhupāda",
+    "segment_id": "730830_MW_LONDON_S08",
+    "segment_index": 8,
+    "boundary_type": "input_defined_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Dialogue between David Lawrence (audience) and Prabhupāda on the distinction between the gopīs' pure love for Kṛṣṇa and material lust.",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 70,
+    "speaker_turns": [
+      {
+        "turn_id": "730830_MW_LONDON_S08_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Everything is there. Basic principle, that Kṛṣṇa loved the gopīs... Gopīs were young girls, Kṛṣṇa was young boy. But the same love between young boy and girl here is lust. Therefore, it is perverted. The reflection is there, but it is not love, it is lust.",
+        "source_text_reference": "S08 turn T002",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730830_MW_LONDON_S08_T010",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Here, the so-called love is lust only. It is going on in the name of love. Actually it is not love. And because it is not love, therefore such kind of love does not continue very long. It breaks.",
+        "source_text_reference": "S08 turn T010",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730830_MW_LONDON_S08_T016",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "The same thing is there, but they are dragging this lusty affairs to Kṛṣṇa. Generally, the rascal, they paint Kṛṣṇa's picture with gopīs so that their lusty activities may be supported, that \"Kṛṣṇa also had like that.\" This is misunderstanding... in the gopīs' love with Kṛṣṇa there is no breaking, but increasing of love.",
+        "source_text_reference": "S08 turn T016",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730830_MW_LONDON_S08_T018",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "When we make analogy, the points of similarity must be there. But these rascals are so dull-headed that they have no even logical arguments. Where are the points of similarity...?",
+        "source_text_reference": "S08 turn T018",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730830_MW_LONDON_S08_T019",
+        "speaker": "David Lawrence",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "There's never mention of lust or of any animal desire at all, is there?",
+        "source_text_reference": "S08 turn T019",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730830_MW_LONDON_S08_T020",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, no.",
+        "source_text_reference": "S08 turn T020",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730830_MW_LONDON_S08_T022",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Just like Kṛṣṇa used to dance with so many gopīs, everything is described there, that they embraced, they kissed, but there is no such thing abortion or contraceptive. [laughter] So these things have to be studied. How we can compare gopīs' love with Kṛṣṇa with these lusty affairs of this material world?",
+        "source_text_reference": "S08 turn T022",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730830_MW_LONDON_S08_T023",
+        "speaker": "David Lawrence",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Can't be done. Another question that raised itself... was the little mention in one of the books that I was reading... on Lord Caitanya, and it seems to have been...",
+        "source_text_reference": "S08 turn T023",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730830_MW_LONDON_S08_T024",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Kṛṣṇa consciousness movement is already there in the Śrīmad-Bhāgavatam, described.",
+        "source_text_reference": "S08 turn T024",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "730830_MW_LONDON_S08",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_730830_MW_LONDON_S08",
+      "node_type": "LectureSegment",
+      "label": "Morning Walk London 1973-08-30, Segment S08",
+      "work_id": "730830_MW_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 8,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "parent_node_id": "730830_MW_LONDON",
+      "source_text_reference": "S08",
+      "canonical_source_reference": "Morning Walk, London, Aug 30, 1973, S08",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries explicitly supplied in input manifest.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730830_MW_LONDON_S08_ST_T002",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn T002",
+      "work_id": "730830_MW_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "parent_node_id": "LECTURE_730830_MW_LONDON_S08",
+      "source_text_reference": "S08 turn T002",
+      "canonical_source_reference": "Morning Walk London Aug 30 1973 S08 T002",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in source.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730830_MW_LONDON_S08_ST_T010",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn T010",
+      "work_id": "730830_MW_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 10,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "parent_node_id": "LECTURE_730830_MW_LONDON_S08",
+      "source_text_reference": "S08 turn T010",
+      "canonical_source_reference": "Morning Walk London Aug 30 1973 S08 T010",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in source.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730830_MW_LONDON_S08_ST_T016",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn T016",
+      "work_id": "730830_MW_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 16,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "parent_node_id": "LECTURE_730830_MW_LONDON_S08",
+      "source_text_reference": "S08 turn T016",
+      "canonical_source_reference": "Morning Walk London Aug 30 1973 S08 T016",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in source.",
+      "review_priority": "P0_CRITICAL",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730830_MW_LONDON_S08_ST_T018",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn T018",
+      "work_id": "730830_MW_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 18,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "parent_node_id": "LECTURE_730830_MW_LONDON_S08",
+      "source_text_reference": "S08 turn T018",
+      "canonical_source_reference": "Morning Walk London Aug 30 1973 S08 T018",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in source.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730830_MW_LONDON_S08_ST_T019",
+      "node_type": "Question",
+      "label": "David Lawrence question turn T019",
+      "work_id": "730830_MW_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 19,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "parent_node_id": "LECTURE_730830_MW_LONDON_S08",
+      "source_text_reference": "S08 turn T019",
+      "canonical_source_reference": "Morning Walk London Aug 30 1973 S08 T019",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience speaker marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730830_MW_LONDON_S08_ST_T020",
+      "node_type": "Answer",
+      "label": "Prabhupāda answer turn T020",
+      "work_id": "730830_MW_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 20,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "parent_node_id": "LECTURE_730830_MW_LONDON_S08",
+      "source_text_reference": "S08 turn T020",
+      "canonical_source_reference": "Morning Walk London Aug 30 1973 S08 T020",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; short confirming answer.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730830_MW_LONDON_S08_ST_T022",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn T022 (gopī pastime reference)",
+      "work_id": "730830_MW_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 22,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "parent_node_id": "LECTURE_730830_MW_LONDON_S08",
+      "source_text_reference": "S08 turn T022",
+      "canonical_source_reference": "Morning Walk London Aug 30 1973 S08 T022",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in source.",
+      "review_priority": "P0_CRITICAL",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730830_MW_LONDON_S08_ST_T024",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn T024 (KC movement in SB)",
+      "work_id": "730830_MW_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 24,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "parent_node_id": "LECTURE_730830_MW_LONDON_S08",
+      "source_text_reference": "S08 turn T024",
+      "canonical_source_reference": "Morning Walk London Aug 30 1973 S08 T024",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in source.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_730830_MW_LONDON_S08_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Basic principle, that Kṛṣṇa loved the gopīs... But the same love between young boy and girl here is lust. Therefore, it is perverted. The reflection is there, but it is not love, it is lust.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "parent_ref": "LECTURE_730830_MW_LONDON_S08_ST_T002",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "Kṛṣṇa's love for the gopīs is pure spiritual love; the same apparent attraction between a young man and woman in this world is lust — a perverted reflection, not love.",
+      "source_text_reference": "S08 turn T002",
+      "summary": "Material male-female attraction is lust, a perverted reflection of the spiritual love between Kṛṣṇa and the gopīs.",
+      "answers_questions": [
+        "What is the difference between gopīs' love for Kṛṣṇa and material love?"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Ontology",
+        "Aesthetics and Divine Art"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730830_MW_LONDON_S08_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_730830_MW_LONDON_S08_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear statement in conversation; rasa-sensitive topic lowers score pending senior review.",
+      "review_priority": "P0_CRITICAL",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730830_MW_LONDON_S08_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Here, the so-called love is lust only... because it is not love, therefore such kind of love does not continue very long. It breaks.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "parent_ref": "LECTURE_730830_MW_LONDON_S08_ST_T010",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CAUSAL_CLAIM",
+      "chunk_text_or_pointer": "Material so-called love is only lust; because it is not real love, it does not endure and it breaks.",
+      "source_text_reference": "S08 turn T010",
+      "summary": "Material love, being lust, does not last and breaks.",
+      "answers_questions": [
+        "Why does material love break?"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Psychology",
+        "Sociology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730830_MW_LONDON_S08_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_730830_MW_LONDON_S08_REL_007"
+      ],
+      "process_chain_ids": [
+        "LECTURE_730830_MW_LONDON_S08_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit causal statement; sensitivity lowers score.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730830_MW_LONDON_S08_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "But we don't find in the history of spiritual world the love between the gopīs and Kṛṣṇa broke at any time... in the gopīs' love with Kṛṣṇa there is no breaking, but increasing of love.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "parent_ref": "LECTURE_730830_MW_LONDON_S08_ST_T016",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "The love between the gopīs and Kṛṣṇa in the spiritual world never breaks but ever increases.",
+      "source_text_reference": "S08 turns T012, T016",
+      "summary": "Gopīs' love for Kṛṣṇa never breaks; it only increases.",
+      "answers_questions": [
+        "Does spiritual love between the gopīs and Kṛṣṇa ever break?"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Aesthetics and Divine Art",
+        "Theology / Bhagavat-tattva"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730830_MW_LONDON_S08_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_730830_MW_LONDON_S08_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear statement; highly rasa-sensitive, senior review required.",
+      "review_priority": "P0_CRITICAL",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730830_MW_LONDON_S08_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "they are dragging this lusty affairs to Kṛṣṇa... they paint Kṛṣṇa's picture with gopīs so that their lusty activities may be supported... This is misunderstanding.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "parent_ref": "LECTURE_730830_MW_LONDON_S08_ST_T016",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "It is a misunderstanding to equate Kṛṣṇa's love with the gopīs to material lusty affairs; those who do so use it to justify their own lust.",
+      "source_text_reference": "S08 turn T016",
+      "summary": "Refutes the view that equates Kṛṣṇa-gopī love with material lust.",
+      "answers_questions": [
+        "Can one compare Kṛṣṇa's affairs with the gopīs to material lust?"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Spiritual Psychology of Love",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "REFUTED_VIEW",
+      "claim_ids": [
+        "LECTURE_730830_MW_LONDON_S08_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_730830_MW_LONDON_S08_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit refutation; rasa-sensitive.",
+      "review_priority": "P0_CRITICAL",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730830_MW_LONDON_S08_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "When we make analogy, the points of similarity must be there... Where are the points of similarity...?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "parent_ref": "LECTURE_730830_MW_LONDON_S08_ST_T018",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "A valid analogy requires points of similarity between the things compared; comparing material lust to Kṛṣṇa-gopī affairs lacks any such similarity.",
+      "source_text_reference": "S08 turn T018",
+      "summary": "A valid analogy requires points of similarity.",
+      "answers_questions": [
+        "What makes an analogy valid?"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Comparative Philosophy",
+        "Epistemology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730830_MW_LONDON_S08_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_730830_MW_LONDON_S08_REL_010"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear methodological statement about analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730830_MW_LONDON_S08_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Just like Kṛṣṇa used to dance with so many gopīs, everything is described there, that they embraced, they kissed, but there is no such thing abortion or contraceptive... So these things have to be studied.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "parent_ref": "LECTURE_730830_MW_LONDON_S08_ST_T022",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "Kṛṣṇa's pastimes with the gopīs (embracing, kissing) are described in scripture, yet with none of the material by-products such as contraception or abortion; these matters must be studied.",
+      "source_text_reference": "S08 turn T022",
+      "summary": "Kṛṣṇa's gopī pastimes are described without material by-products; they must be studied carefully.",
+      "answers_questions": [
+        "How are Kṛṣṇa's gopī pastimes distinct from material affairs?"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Spiritual Psychology of Love",
+        "Aesthetics and Divine Art"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "claim_ids": [
+        "LECTURE_730830_MW_LONDON_S08_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_730830_MW_LONDON_S08_REL_012"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_730830_MW_LONDON_S08_INS_001"
+      ],
+      "story_or_event_ids": [
+        "LECTURE_730830_MW_LONDON_S08_ST_STORY_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Lila reference; intimate pastime topic requires senior review.",
+      "review_priority": "P0_CRITICAL",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730830_MW_LONDON_S08_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Kṛṣṇa consciousness movement is already there in the Śrīmad-Bhāgavatam, described.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "parent_ref": "LECTURE_730830_MW_LONDON_S08_ST_T024",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "The Kṛṣṇa consciousness movement is already described in the Śrīmad-Bhāgavatam.",
+      "source_text_reference": "S08 turn T024",
+      "summary": "The Kṛṣṇa consciousness movement is already present/described in the Śrīmad-Bhāgavatam.",
+      "answers_questions": [
+        "Is the Kṛṣṇa consciousness movement something new?"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Preaching and Mission Layer",
+        "Epistemology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730830_MW_LONDON_S08_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_730830_MW_LONDON_S08_REL_013",
+        "LECTURE_730830_MW_LONDON_S08_REL_014"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement referencing SB as the basis of the movement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_730830_MW_LONDON_S08_SKT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "gopī",
+      "legacy_transliteration": "gopi",
+      "base_form": "gopī",
+      "english_gloss": "cowherd girl; the young female devotees of Vṛndāvana who love Kṛṣṇa",
+      "grammar_note": "feminine noun; plural gopīs as used in transcript",
+      "source_text_reference": "S08 turns T002, T016, T018, T022",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Gopis",
+        "Concept_GopisLoveForKrishna"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730830_MW_LONDON_S08_SKT_002"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Standard term, spoken explicitly multiple times.",
+      "senior_review_required": true,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_730830_MW_LONDON_S08_SKT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "Kṛṣṇa",
+      "legacy_transliteration": "Krsna",
+      "base_form": "Kṛṣṇa",
+      "english_gloss": "the Supreme Personality of Godhead",
+      "grammar_note": "proper name",
+      "source_text_reference": "S08 turns T002, T008, T012, T016, T018, T022, T024",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Krishna"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730830_MW_LONDON_S08_SKT_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Central proper name, spoken repeatedly.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_730830_MW_LONDON_S08_SKT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "Śrīmad-Bhāgavatam",
+      "legacy_transliteration": "Srimad-Bhagavatam",
+      "base_form": "Śrīmad-Bhāgavatam",
+      "english_gloss": "the Bhāgavata Purāṇa; the ripened fruit of Vedic literature",
+      "grammar_note": "proper title",
+      "source_text_reference": "S08 turn T024",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_KrishnaConsciousnessMovement"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Named scripture referenced explicitly.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa",
+      "type": "theological_entity",
+      "aliases": [
+        "Krishna"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa"
+      ],
+      "description": "The Supreme Personality of Godhead, with whom the gopīs share pure spiritual love.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S08 turns T002, T022"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730830_MW_LONDON_S08_SKT_002"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_SupremeLord",
+        "Concept_Bhagavan"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central named entity in segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Gopis",
+      "label": "Gopīs",
+      "type": "theological_entity",
+      "aliases": [
+        "gopis",
+        "cowherd girls"
+      ],
+      "sanskrit_labels": [
+        "gopī"
+      ],
+      "description": "The young cowherd girls of Vṛndāvana, foremost devotees whose love for Kṛṣṇa is free of lust.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S08 turns T002, T016, T022"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730830_MW_LONDON_S08_SKT_001"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Gopis"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central named group in segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_GopisLoveForKrishna",
+      "label": "Gopīs' love for Kṛṣṇa",
+      "type": "theological_entity",
+      "aliases": [
+        "gopī-prema"
+      ],
+      "sanskrit_labels": [],
+      "description": "The lustless, ever-increasing spiritual love of the gopīs for Kṛṣṇa in the spiritual world.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S08 turns T008, T012, T016"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730830_MW_LONDON_S08_CL_002",
+        "LECTURE_730830_MW_LONDON_S08_CL_004"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_730830_MW_LONDON_S08_INS_001"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Aesthetics and Divine Art"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_GopiPrema"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Core rasa-sensitive concept; requires senior review.",
+      "review_priority": "P0_CRITICAL",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualLove",
+      "label": "Spiritual love (prema)",
+      "type": "state",
+      "aliases": [
+        "prema",
+        "pure love"
+      ],
+      "sanskrit_labels": [],
+      "description": "Real, lustless love of the spiritual world, of which material affection is only a perverted reflection.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S08 turns T002, T010"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730830_MW_LONDON_S08_CL_001"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Prema",
+        "Concept_SpiritualLove"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Inferred term prema; concept clearly present as 'real love'.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialLust",
+      "label": "Material lust",
+      "type": "state",
+      "aliases": [
+        "lust",
+        "kāma",
+        "so-called love"
+      ],
+      "sanskrit_labels": [],
+      "description": "Material sexual desire masquerading as love; the perverted reflection of spiritual love that inevitably breaks.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S08 turns T002, T010, T016"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730830_MW_LONDON_S08_CL_003"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_730830_MW_LONDON_S08_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Spiritual Psychology of Love",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Lust",
+        "Concept_Kama"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly defined by contrast in the segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PervertedReflection",
+      "label": "Perverted reflection",
+      "type": "domain_concept",
+      "aliases": [
+        "perverted reflection of spiritual reality"
+      ],
+      "sanskrit_labels": [],
+      "description": "The principle that material phenomena (e.g., lust) are distorted reflections of their spiritual originals (e.g., spiritual love).",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S08 turn T002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730830_MW_LONDON_S08_CL_001"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Hermeneutics and Interpretation"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_PervertedReflection"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept named as 'reflection... but perverted'.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualWorld",
+      "label": "Spiritual world",
+      "type": "ontological_entity",
+      "aliases": [
+        "spiritual realm"
+      ],
+      "sanskrit_labels": [],
+      "description": "The transcendental realm where the eternal pastimes of Kṛṣṇa and the gopīs occur without breaking.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S08 turn T012"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpiritualWorld",
+        "Concept_Vaikuntha"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced as 'history of spiritual world'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialWorld",
+      "label": "Material world",
+      "type": "ontological_entity",
+      "aliases": [
+        "this material world"
+      ],
+      "sanskrit_labels": [],
+      "description": "The realm of perverted reflections where so-called love is lust and relationships break.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S08 turns T018, T022"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialWorld"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced as 'this material world'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ValidAnalogyRequiresSimilarity",
+      "label": "A valid analogy requires points of similarity",
+      "type": "domain_concept",
+      "aliases": [
+        "points of similarity in analogy"
+      ],
+      "sanskrit_labels": [],
+      "description": "The logical principle that an analogy is valid only when genuine points of similarity exist between the compared things.",
+      "canonical_definition": "When we make analogy, the points of similarity must be there.",
+      "definition_source_refs": [
+        "S08 turn T018"
+      ],
+      "source_occurrence_refs": [
+        "S08 turn T018"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730830_MW_LONDON_S08_CL_006"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Comparative Philosophy",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AnalogyLogic"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit methodological statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaConsciousnessMovement",
+      "label": "Kṛṣṇa consciousness movement",
+      "type": "domain_concept",
+      "aliases": [
+        "KC movement"
+      ],
+      "sanskrit_labels": [],
+      "description": "The movement of devotion to Kṛṣṇa, which Prabhupāda states is already described in the Śrīmad-Bhāgavatam.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S08 turn T024"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730830_MW_LONDON_S08_SKT_003"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730830_MW_LONDON_S08_CL_008"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Scriptural Citation Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaConsciousnessMovement"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly in connection with SB.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_730830_MW_LONDON_S08_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "But the same love between young boy and girl here is lust. Therefore, it is perverted. The reflection is there, but it is not love, it is lust.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "claim_text": "Material male-female attraction is lust, a perverted reflection of spiritual love — not love itself.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S08 turn T002",
+      "basis_chunk_ids": [
+        "LECTURE_730830_MW_LONDON_S08_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S08_EV_001"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit statement; P0C conversational and rasa-sensitive.",
+      "review_priority": "P0_CRITICAL",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730830_MW_LONDON_S08_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "In the gopīs' love with Kṛṣṇa, there is no lust. That is the difference.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "claim_text": "The love of the gopīs for Kṛṣṇa contains no lust.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S08 turn T008",
+      "basis_chunk_ids": [
+        "LECTURE_730830_MW_LONDON_S08_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S08_EV_002"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Aesthetics and Divine Art"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit statement; rasa-sensitive.",
+      "review_priority": "P0_CRITICAL",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730830_MW_LONDON_S08_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "because it is not love, therefore such kind of love does not continue very long. It breaks.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "claim_text": "Material so-called love, being only lust, does not endure and breaks.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S08 turn T010",
+      "basis_chunk_ids": [
+        "LECTURE_730830_MW_LONDON_S08_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S08_EV_003"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Sociology",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit causal statement.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730830_MW_LONDON_S08_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "But we don't find in the history of spiritual world the love between the gopīs and Kṛṣṇa broke at any time... no breaking, but increasing of love.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "claim_text": "The love between the gopīs and Kṛṣṇa in the spiritual world never breaks but ever increases.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S08 turns T012, T016",
+      "basis_chunk_ids": [
+        "LECTURE_730830_MW_LONDON_S08_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S08_EV_004"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit statement; highly rasa-sensitive.",
+      "review_priority": "P0_CRITICAL",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730830_MW_LONDON_S08_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "they are dragging this lusty affairs to Kṛṣṇa... This is misunderstanding... So how they can compare Kṛṣṇa's love with gopīs with these lusty affairs?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "claim_text": "It is a misunderstanding to compare or equate Kṛṣṇa's love with the gopīs to material lusty affairs; there are no points of similarity.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S08 turns T016, T018",
+      "basis_chunk_ids": [
+        "LECTURE_730830_MW_LONDON_S08_IC_004",
+        "LECTURE_730830_MW_LONDON_S08_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S08_EV_005"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Comparative Philosophy",
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit refuting statement; rasa-sensitive.",
+      "review_priority": "P0_CRITICAL",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730830_MW_LONDON_S08_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "When we make analogy, the points of similarity must be there.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "claim_text": "A valid analogy requires that points of similarity exist between the things compared.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S08 turn T018",
+      "basis_chunk_ids": [
+        "LECTURE_730830_MW_LONDON_S08_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S08_EV_005"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit methodological statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730830_MW_LONDON_S08_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "everything is described there, that they embraced, they kissed, but there is no such thing abortion or contraceptive.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "claim_text": "Kṛṣṇa's pastimes with the gopīs (embracing, kissing) are described in scripture, yet without material by-products such as contraception or abortion.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S08 turn T022",
+      "basis_chunk_ids": [
+        "LECTURE_730830_MW_LONDON_S08_IC_006"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S08_EV_006"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Intimate lila reference; requires senior review.",
+      "review_priority": "P0_CRITICAL",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730830_MW_LONDON_S08_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Kṛṣṇa consciousness movement is already there in the Śrīmad-Bhāgavatam, described.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "claim_text": "The Kṛṣṇa consciousness movement is already described in the Śrīmad-Bhāgavatam.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S08 turn T024",
+      "basis_chunk_ids": [
+        "LECTURE_730830_MW_LONDON_S08_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S08_EV_007"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement referencing SB.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S08_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "source_node_id": "LECTURE_730830_MW_LONDON_S08",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_730830_MW_LONDON_S08_ST_T002",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S08 turn T002",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment explicit.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S08_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "source_node_id": "LECTURE_730830_MW_LONDON_S08_ST_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730830_MW_LONDON_S08_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 turn T002",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S08_EV_001"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn directly states the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S08_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "source_node_id": "LECTURE_730830_MW_LONDON_S08_EV_001",
+      "source_node_type": "Evidence",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_730830_MW_LONDON_S08_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 turn T002",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S08_EV_001"
+      ],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Evidence span supports the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S08_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "source_node_id": "Concept_GopisLoveForKrishna",
+      "source_node_type": "Concept",
+      "relationship_type": "DISTINCT_FROM",
+      "target_node_id": "Concept_MaterialLust",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 turns T002, T008, T016",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S08_EV_002"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "The whole segment contrasts the two.",
+      "review_priority": "P0_CRITICAL",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S08_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "source_node_id": "Concept_MaterialLust",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_PERVERTED_REFLECTION_OF",
+      "target_node_id": "Concept_SpiritualLove",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 turn T002",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S08_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated as 'reflection... but perverted'. Non-standard verb flagged for vocabulary review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Relationship verb IS_PERVERTED_REFLECTION_OF is non-standard; flagged in validation_warnings (NON_STANDARD_RELATIONSHIP_VERB) and emergent_discoveries.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S08_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "source_node_id": "Concept_MaterialLust",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_PervertedReflection",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 turn T002",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S08_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Material lust characterized as perverted reflection.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S08_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "source_node_id": "LECTURE_730830_MW_LONDON_S08_ST_T010",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730830_MW_LONDON_S08_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 turn T010",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S08_EV_003"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn states the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S08_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "source_node_id": "LECTURE_730830_MW_LONDON_S08_ST_T016",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730830_MW_LONDON_S08_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 turns T012, T016",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S08_EV_004"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn states the claim.",
+      "review_priority": "P0_CRITICAL",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S08_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "source_node_id": "LECTURE_730830_MW_LONDON_S08_CL_005",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_730830_MW_LONDON_S08_RV_002",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S08 turns T016, T018",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S08_EV_005"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda explicitly refutes the equation.",
+      "review_priority": "P0_CRITICAL",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S08_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "source_node_id": "LECTURE_730830_MW_LONDON_S08_CL_006",
+      "source_node_type": "Claim",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_ValidAnalogyRequiresSimilarity",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 turn T018",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S08_EV_005"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim defines the logical principle.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S08_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "source_node_id": "LECTURE_730830_MW_LONDON_S08_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_730830_MW_LONDON_S08_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 turn T002",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S08_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Reflection analogy illustrates material love as perverted reflection.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S08_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "source_node_id": "LECTURE_730830_MW_LONDON_S08_ST_STORY_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_730830_MW_LONDON_S08_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 turn T022",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S08_EV_006"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Lila reference illustrates the lustless nature of gopīs' love.",
+      "review_priority": "P0_CRITICAL",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S08_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "source_node_id": "LECTURE_730830_MW_LONDON_S08_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_730830_MW_LONDON_S08_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 turn T024",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S08_EV_007"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "SB cited as basis of the movement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S08_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "source_node_id": "LECTURE_730830_MW_LONDON_S08_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "REFERENCES",
+      "target_node_id": "Concept_KrishnaConsciousnessMovement",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 turn T024",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S08_EV_007"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "SB referenced as describing the KC movement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S08_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "source_node_id": "LECTURE_730830_MW_LONDON_S08_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_GopisLoveForKrishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 turn T022",
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S08_EV_006"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction to study the distinction concerns gopī-prema.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S08_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "source_node_id": "Concept_MaterialWorld",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_SpiritualWorld",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 turns T012, T018",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S08_EV_004"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Spiritual vs material world contrast underlies the teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S08_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "source_node_id": "LECTURE_730830_MW_LONDON_S08_ST_STORY_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 turn T022",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S08_EV_006"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṛṣṇa is the central character of the pastime.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S08_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "source_node_id": "LECTURE_730830_MW_LONDON_S08_ST_STORY_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Gopis",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 turn T022",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_730830_MW_LONDON_S08_EV_006"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "The gopīs are central characters of the pastime.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730830_MW_LONDON_S08_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "source_node_id": "LECTURE_730830_MW_LONDON_S08_ST_T020",
+      "source_node_type": "Answer",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_730830_MW_LONDON_S08_ST_T019",
+      "target_node_type": "Question",
+      "source_text_reference": "S08 turns T019, T020",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's 'No, no' directly answers the question about lust.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Direction: Answer ANSWERED_BY Question links the two; see Question ANSWERED_BY Answer convention (answer node is the resolving node).",
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_730830_MW_LONDON_S08_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S08 turn T002",
+      "canonical_source_reference": "Morning Walk London Aug 30 1973 S08 T002",
+      "raw_text_pointer": "Prabhupāda T002",
+      "short_evidence_phrase": "The reflection is there, but it is not love, it is lust.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quote from Prabhupāda turn.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730830_MW_LONDON_S08_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S08 turn T008",
+      "canonical_source_reference": "Morning Walk London Aug 30 1973 S08 T008",
+      "raw_text_pointer": "Prabhupāda T008",
+      "short_evidence_phrase": "In the gopīs' love with Kṛṣṇa, there is no lust.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quote.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730830_MW_LONDON_S08_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S08 turn T010",
+      "canonical_source_reference": "Morning Walk London Aug 30 1973 S08 T010",
+      "raw_text_pointer": "Prabhupāda T010",
+      "short_evidence_phrase": "such kind of love does not continue very long. It breaks.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quote.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730830_MW_LONDON_S08_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S08 turns T012, T016",
+      "canonical_source_reference": "Morning Walk London Aug 30 1973 S08 T012/T016",
+      "raw_text_pointer": "Prabhupāda T012, T016",
+      "short_evidence_phrase": "no breaking, but increasing of love",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotes across two turns.",
+      "review_priority": "P0_CRITICAL",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730830_MW_LONDON_S08_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S08 turns T016, T018",
+      "canonical_source_reference": "Morning Walk London Aug 30 1973 S08 T016/T018",
+      "raw_text_pointer": "Prabhupāda T016, T018",
+      "short_evidence_phrase": "When we make analogy, the points of similarity must be there... Where is the similarity?",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 87,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotes.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730830_MW_LONDON_S08_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S08 turn T022",
+      "canonical_source_reference": "Morning Walk London Aug 30 1973 S08 T022",
+      "raw_text_pointer": "Prabhupāda T022",
+      "short_evidence_phrase": "Kṛṣṇa used to dance with so many gopīs... they embraced, they kissed, but there is no such thing abortion or contraceptive.",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quote; intimate lila reference.",
+      "review_priority": "P0_CRITICAL",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730830_MW_LONDON_S08_EV_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S08 turn T024",
+      "canonical_source_reference": "Morning Walk London Aug 30 1973 S08 T024",
+      "raw_text_pointer": "Prabhupāda T024",
+      "short_evidence_phrase": "Kṛṣṇa consciousness movement is already there in the Śrīmad-Bhāgavatam, described.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quote.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_730830_MW_LONDON_S08_CIT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "Śrīmad-Bhāgavatam (work-level reference; no specific verse cited)",
+      "citation_text_or_pointer": "Kṛṣṇa consciousness movement is already there in the Śrīmad-Bhāgavatam, described.",
+      "quoted_text_as_appears": "Śrīmad-Bhāgavatam",
+      "quoted_text_iast": null,
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "in the Śrīmad-Bhāgavatam",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "reference_only",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_730830_MW_LONDON_S08_ST_T024"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [
+        "LECTURE_730830_MW_LONDON_S08_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaConsciousnessMovement"
+      ],
+      "normalized_reference_candidate": "SB",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇa-dvaipāyana Vyāsa (with Śrīla Prabhupāda's translation and purports)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "en",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": null,
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 70,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S08 turn T024",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Work named explicitly but no specific verse; reference-only occurrence.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_730830_MW_LONDON_S08_ANALOGY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Material love as a perverted reflection of spiritual love",
+      "source_domain": "reflection / mirror image",
+      "target_domain": "relationship between material lust and spiritual love",
+      "analogy_summary": "Material male-female attraction is a 'reflection' of the spiritual love of the gopīs for Kṛṣṇa, but a perverted one: the image is there, yet it is lust, not love.",
+      "illustrates_claim_ids": [
+        "LECTURE_730830_MW_LONDON_S08_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_PervertedReflection",
+        "Concept_MaterialLust",
+        "Concept_SpiritualLove"
+      ],
+      "source_text_reference": "S08 turn T002",
+      "limitations": "The reflection image conveys derivative resemblance, not equivalence; material lust shares only superficial form with spiritual love and must not be treated as the same thing.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Reflection language explicit; rasa-sensitive.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_730830_MW_LONDON_S08_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Material sexual attraction is genuine love",
+      "view_summary": "The view that the attraction between a young man and woman in this world is real love.",
+      "who_or_what_holds_view": "Materialists / conventional modern view",
+      "refuted_by_claim_ids": [
+        "LECTURE_730830_MW_LONDON_S08_CL_001",
+        "LECTURE_730830_MW_LONDON_S08_CL_003"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_730830_MW_LONDON_S08_CL_002",
+        "LECTURE_730830_MW_LONDON_S08_CL_004"
+      ],
+      "source_text_reference": "S08 turns T002, T010",
+      "refutation_reason": "Such attraction is lust, not love; being lust it does not endure and breaks, unlike real spiritual love.",
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly refuted in the segment.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "LECTURE_730830_MW_LONDON_S08_RV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Kṛṣṇa's affairs with the gopīs are the same as material lust",
+      "view_summary": "The view that Kṛṣṇa's love with the gopīs is like ordinary lusty affairs, used to justify one's own lust ('Kṛṣṇa also had like that').",
+      "who_or_what_holds_view": "'Rascals' who paint Kṛṣṇa with the gopīs to support lusty activities; Māyāvāda-influenced and materialistic interpreters",
+      "refuted_by_claim_ids": [
+        "LECTURE_730830_MW_LONDON_S08_CL_005",
+        "LECTURE_730830_MW_LONDON_S08_CL_002",
+        "LECTURE_730830_MW_LONDON_S08_CL_004"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_730830_MW_LONDON_S08_CL_004",
+        "LECTURE_730830_MW_LONDON_S08_CL_007"
+      ],
+      "source_text_reference": "S08 turns T016, T018, T022",
+      "refutation_reason": "There are no points of similarity: material lust breaks whereas the gopīs' love with Kṛṣṇa never breaks but increases; a valid analogy requires genuine similarity, which is absent.",
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Spiritual Psychology of Love",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Central refutation of the segment; rasa-sensitive.",
+      "senior_review_required": true,
+      "review_priority": "P0_CRITICAL",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_730830_MW_LONDON_S08_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "Why material so-called love breaks",
+      "process_type": "causal_sequence",
+      "source_text_reference": "S08 turn T010",
+      "central_claim_id": "LECTURE_730830_MW_LONDON_S08_CL_003",
+      "related_concept_ids": [
+        "Concept_MaterialLust",
+        "Concept_SpiritualLove"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Psychology",
+        "Sociology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_730830_MW_LONDON_S08_PC_001_STEP_001",
+          "step_label": "so-called love is lust",
+          "step_description": "Material so-called love is actually only lust going on in the name of love.",
+          "source_text_reference": "S08 turn T010",
+          "related_concept_ids": [
+            "Concept_MaterialLust"
+          ],
+          "leads_to_step_id": "LECTURE_730830_MW_LONDON_S08_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_730830_MW_LONDON_S08_PC_001_STEP_002",
+          "step_label": "it is not real love",
+          "step_description": "Because it is lust, it is not actual love.",
+          "source_text_reference": "S08 turn T010",
+          "related_concept_ids": [
+            "Concept_SpiritualLove"
+          ],
+          "leads_to_step_id": "LECTURE_730830_MW_LONDON_S08_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_730830_MW_LONDON_S08_PC_001_STEP_003",
+          "step_label": "does not continue",
+          "step_description": "Not being real love, it does not continue for very long.",
+          "source_text_reference": "S08 turn T010",
+          "related_concept_ids": [],
+          "leads_to_step_id": "LECTURE_730830_MW_LONDON_S08_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_730830_MW_LONDON_S08_PC_001_STEP_004",
+          "step_label": "it breaks",
+          "step_description": "The relationship breaks (as reflected in high divorce rates).",
+          "source_text_reference": "S08 turns T010, T014",
+          "related_concept_ids": [],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear causal chain stated by Prabhupāda.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_730830_MW_LONDON_S08_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Study carefully the distinction between the gopīs' lustless love for Kṛṣṇa and material lusty affairs; do not compare or equate the two.",
+      "basis_claim_ids": [
+        "LECTURE_730830_MW_LONDON_S08_CL_005",
+        "LECTURE_730830_MW_LONDON_S08_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_GopisLoveForKrishna",
+        "Concept_MaterialLust"
+      ],
+      "source_text_reference": "S08 turn T022",
+      "application_domains": [
+        "devotee_training",
+        "study_material",
+        "preaching_content"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "'these things have to be studied' gives a clear instruction.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_730830_MW_LONDON_S08_ST_STORY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "lila_reference",
+      "title_or_short_label": "Kṛṣṇa's dance with the gopīs",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda references the scriptural account that Kṛṣṇa danced with many gopīs, embracing and kissing, yet with none of the material by-products such as contraception or abortion — showing the lustless, purely spiritual nature of the pastime.",
+      "characters_or_persons": [
+        "Kṛṣṇa",
+        "gopīs"
+      ],
+      "places": [],
+      "time_context": "spiritual-world / Vṛndāvana pastime (as described in scripture)",
+      "source_text_reference": "S08 turn T022",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "LECTURE_730830_MW_LONDON_S08_CL_002",
+        "LECTURE_730830_MW_LONDON_S08_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_GopisLoveForKrishna",
+        "Concept_Krishna",
+        "Concept_Gopis"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_730830_MW_LONDON_S08_IC_006"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Spiritual Psychology of Love",
+        "Aesthetics and Divine Art"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear lila reference by Prabhupāda; intimate topic requires senior review.",
+      "senior_review_required": true,
+      "review_priority": "P0_CRITICAL",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Conversational (P0C) reference to a highly confidential rasa-topic; must not be used to define siddhānta without corroboration from P0A/S1 sources (e.g. SB Tenth Canto, CC) and senior review.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Spiritual Psychology of Love",
+    "Ontology",
+    "Aesthetics and Divine Art",
+    "Hermeneutics and Interpretation",
+    "Comparative Philosophy",
+    "Theology / Bhagavat-tattva",
+    "Psychology",
+    "Sociology",
+    "Scriptural Citation Layer",
+    "Preaching and Mission Layer",
+    "History / Sacred History",
+    "Epistemology"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_730830_MW_LONDON_S08_SVF_001",
+      "topic": "rasa / intimate līlā (gopī-prema; Kṛṣṇa's dance with the gopīs)",
+      "reason": "Segment discusses the confidential love between the gopīs and Kṛṣṇa and intimate pastimes; requires senior review per universal doctrinal rule.",
+      "related_node_ids": [
+        "LECTURE_730830_MW_LONDON_S08_CL_002",
+        "LECTURE_730830_MW_LONDON_S08_CL_004",
+        "LECTURE_730830_MW_LONDON_S08_CL_007",
+        "LECTURE_730830_MW_LONDON_S08_ST_STORY_001",
+        "Concept_GopisLoveForKrishna"
+      ],
+      "senior_review_required": true,
+      "review_priority": "P0_CRITICAL"
+    },
+    {
+      "flag_id": "LECTURE_730830_MW_LONDON_S08_SVF_002",
+      "topic": "Kṛṣṇa-tattva (Kṛṣṇa as object of pure spiritual love, not material lust)",
+      "reason": "Statements distinguish Kṛṣṇa's love from material lust; Kṛṣṇa-tattva is a sensitive topic.",
+      "related_node_ids": [
+        "LECTURE_730830_MW_LONDON_S08_CL_001",
+        "LECTURE_730830_MW_LONDON_S08_RV_002",
+        "Concept_Krishna"
+      ],
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/timestamp_end",
+      "description": "No timestamps supplied in input; timestamp_status is PENDING_ALIGNMENT. Segment/turn ids and char-offset-equivalent turn references preserve alignment.",
+      "impact": "none",
+      "action_required": "align_timestamps_in_later_pass"
+    },
+    {
+      "gap_type": "char_offsets",
+      "layer_or_field": "source_hierarchy.char_start/char_end",
+      "description": "Character offsets not provided in the input manifest; turn ids used as stable anchors instead.",
+      "impact": "low",
+      "action_required": "populate_char_offsets_if_available"
+    },
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "scriptural_source_nodes",
+      "description": "Only a work-level reference to Śrīmad-Bhāgavatam is present (T024); no specific verse is quoted in this segment. The Tenth-Canto gopī pastimes are discussed but not quoted verbatim, so no verse-level citation node was created.",
+      "impact": "low",
+      "action_required": "none"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment extensively treats gopī-prema, intimate līlā, and Kṛṣṇa-tattva. All related chunks, claims, relationships, concepts, and the lila story carry senior_review_required=true.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "The input speaker_turns manifest labels Prabhupāda's turns P0B, but the lecture metadata and the MW/RC/IV conversational-authority rule classify this morning-walk unit as P0C (can_define_siddhanta=false). All extracted KG nodes were emitted as P0C per the inherited conversational authority; a human may wish to confirm the correct tier. Authority was NOT silently raised.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Relationship REL_005 uses IS_PERVERTED_REFLECTION_OF, which is outside the registered controlled vocabulary. Proposed for registry review; see emergent_discoveries.proposed_relationship_types.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "RISKY_SIDDHANTA_PHRASE",
+      "detail": "Topic 'Kṛṣṇa's affairs with the gopīs vs material lust' matches the risky-siddhanta registry entry on rasa generalization; handled by marking rasa-sensitive and senior_review_required, and by modeling the lustful comparison strictly as a RefutedView.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "T023 begins a new question about Lord Caitanya that continues/answers in segment S09; emitted as a cross_segment_link_candidate, not a finished edge.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 20,
+    "p0_critical_review_count": 9,
+    "p1_high_review_count": 10,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [
+      "Rasa/intimate-līlā content throughout; senior review mandatory before any canonical use."
+    ],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P0_CRITICAL",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Non-standard relationship verb IS_PERVERTED_REFLECTION_OF used in REL_005 and flagged.",
+      "Authority tier discrepancy between input turns (P0B) and MW conversational rule (P0C) — resolved to P0C with AUTHORITY_ESCALATION_SUGGESTED warning."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_730830_MW_LONDON_S08_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "730830_MW_LONDON_S08_T019",
+      "question_text_or_pointer": "There's never mention of lust or of any animal desire at all, is there?",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta"
+    },
+    {
+      "question_id": "LECTURE_730830_MW_LONDON_S08_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "730830_MW_LONDON_S08_T019",
+      "question_text_or_pointer": "There's never mention of lust or of any animal desire at all, is there?",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_730830_MW_LONDON_S08_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S08 turn T019",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit audience question answered in-segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_730830_MW_LONDON_S08_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "730830_MW_LONDON_S08_T023",
+      "question_text_or_pointer": "Another question... the little mention in one of the books I was reading... on Lord Caitanya...",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [],
+      "cross_segment_answer_candidate_ids": [
+        "LECTURE_730830_MW_LONDON_S09"
+      ],
+      "source_text_reference": "S08 turn T023",
+      "confidence_score_percent": 78,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Question begun at segment end; answered/continued in S09 (avatāra discussion).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_730830_MW_LONDON_S08_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730830_MW_LONDON_S08"
+      ],
+      "answered_by_turn_id": "730830_MW_LONDON_S08_T020",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_730830_MW_LONDON_S08_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_730830_MW_LONDON_S08_CL_002",
+        "LECTURE_730830_MW_LONDON_S08_CL_007"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S08 turns T020, T022",
+      "confidence_score_percent": 84,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's 'No, no' plus T022 elaboration directly answers the question; rasa-sensitive. Note: per MW conversational rule authority_code recorded as P0C rather than the schema example default P0B.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_730830_MW_LONDON_S08_CSL_001",
+      "link_type": "question_answered_by",
+      "from_node_id": "LECTURE_730830_MW_LONDON_S08_Q_002",
+      "to_segment_id": "730830_MW_LONDON_S09",
+      "to_reference_hint": "David Lawrence's question about Lord Caitanya as a later manifestation/avatāra is taken up at the start of S09.",
+      "evidence_span_or_pointer": "S08 T023: '...on Lord Caitanya, and it seems to have been...' → S09 T001: 'the later manifestation... Of the avatāra.'",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Question begins at S08 end and is continued/answered in S09.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_730830_MW_LONDON_S08_CSL_002",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_730830_MW_LONDON_S08_IC_006",
+      "to_segment_id": "730830_MW_LONDON_S07",
+      "to_reference_hint": "The gopī / Tenth-Canto discussion (dolls/puppets, 'nine cantos to understand Kṛṣṇa') carries over from S07 into the love-vs-lust clarification of S08.",
+      "evidence_span_or_pointer": "S07: Kṛṣṇa and the unmarried gopīs 'treated like dolls', Tenth Canto context → S08: gopīs' love vs material lust.",
+      "confidence_score_percent": 82,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear topical continuation of the gopī-pastime discussion from S07.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "One non-standard relationship verb proposed (IS_PERVERTED_REFLECTION_OF); no new domains, node types, or chunk/claim types required.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [
+      {
+        "proposed_relationship_type": "IS_PERVERTED_REFLECTION_OF",
+        "description": "Links a material phenomenon to its spiritual original, asserting the material is a distorted/perverted reflection (resemblance in form, inversion in nature).",
+        "direction_rule": "material_phenomenon -> spiritual_original",
+        "closest_existing_relationship_type": "MANIFESTS_AS",
+        "reason_for_addition": "MANIFESTS_AS and CONTRASTS_WITH do not capture the specific 'perverted reflection' ontology (derivative + inverted) that recurs across Prabhupāda's teachings on matter vs spirit.",
+        "example_edges_in_this_target_segment": [
+          "Concept_MaterialLust IS_PERVERTED_REFLECTION_OF Concept_SpiritualLove"
+        ],
+        "source_text_reference": "S08 turn T002",
+        "evidence_span_or_pointer": "The reflection is there, but it is not love, it is lust.",
+        "confidence_score_percent": 75,
+        "senior_review_required": true,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": [
+      {
+        "observation_id": "LECTURE_730830_MW_LONDON_S08_OBS_001",
+        "observation": "The segment makes a meta-hermeneutical move: Prabhupāda evaluates the VALIDITY of an analogy (points of similarity) rather than offering an analogy — an 'analogy-critique' argument pattern distinct from using an analogy to teach.",
+        "why_not_captured": "Existing chunk types (ANALOGY) model analogies as teaching devices, not the logical critique of a faulty analogy proposed by opponents.",
+        "suggested_handling": "new_chunk_or_claim_type",
+        "source_text_reference": "S08 turn T018",
+        "evidence_span_or_pointer": "When we make analogy, the points of similarity must be there... Where is the similarity?",
+        "confidence_score_percent": 70,
+        "senior_review_required": false,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ]
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_730830_MW_LONDON_S08",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Structure/claim/relationship/evidence/story/instruction/chunk/citation IDs use the LECTURE_730830_MW_LONDON_S08_ prefix. Global concept IDs (Concept_*) intentionally use canonical registry naming per P0.5 and are not source-prefixed."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "REL_005 (IS_PERVERTED_REFLECTION_OF) — direction material->spiritual validated, but verb pending vocabulary review.",
+      "REL_019 (Answer ANSWERED_BY Question) — confirm preferred canonical direction (Question ANSWERED_BY Answer) during normalization."
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "Comparing/equating Kṛṣṇa's love with the gopīs to material lusty affairs (modeled strictly as RefutedView RV_002).",
+      "Discussion of intimate gopī pastimes (embracing, kissing) in a conversational P0C context."
+    ],
+    "risk_level": "high",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Present gopī-prema only alongside the siddhāntic safeguard that it is wholly lustless and distinct from material desire, and corroborate with P0A/S1 sources (SB Tenth Canto, CC) before any public or doctrinal use.",
+    "notes": "All rasa/Kṛṣṇa-tattva nodes carry senior_review_required=true and elevated review_priority; the lustful-equation view is captured only as a refuted view, never as accepted doctrine."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 2 further block(s). Merged: question_nodes_continued -> question_nodes (+2); answer_nodes taken from continuation; cross_segment_link_candidates taken from continuation; emergent_discoveries taken from continuation; id_validation taken from continuation; relationship_direction_validation taken from continuation; siddhanta_risk_validation taken from continuation; repair_log taken from continuation; postprocessing_status taken from continuation; overall_status taken from continuation; validation_report taken from continuation. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-11-04T21:52:37"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Resolve authority tier discrepancy (input turns P0B vs MW rule P0C) at governance level.",
+      "Review proposed relationship verb IS_PERVERTED_REFLECTION_OF for registry inclusion or remapping to MANIFESTS_AS."
+    ],
+    "minor_improvements": [
+      "Populate char offsets / timestamps in a later alignment pass.",
+      "Confirm canonical direction convention for Question/Answer edges."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "human_review_required"
+  }
+}

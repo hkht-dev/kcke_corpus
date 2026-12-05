@@ -1,0 +1,3594 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_730812_RC1_LONDON_S03",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "730812_RC1_LONDON_S03",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "730812_RC1_LONDON.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_730812_RC1_LONDON_S03",
+    "lecture_id": "730812_RC1_LONDON",
+    "title": "Room Conversation with Yadurabara About Early Life",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "730812_RC1_LONDON_S03",
+    "segment_index": 3,
+    "total_segments": 5,
+    "previous_segment_id": "730812_RC1_LONDON_S02",
+    "next_segment_id": "730812_RC1_LONDON_S04",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 730812_RC1_LONDON_S03>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 730812_RC1_LONDON_S03>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "no_specific_textual_basis",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "metadata",
+    "lecture_category_confidence_score_percent": 97,
+    "lecture_basis_confidence_score_percent": 90,
+    "occasion_context_confidence_score_percent": 80,
+    "language_detection_confidence_score_percent": 97,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": "Room conversation with Yadubara about early life (documentary film planning)",
+      "deity_or_person_honored": null,
+      "ceremony_stage": "main_talk",
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with occasional Sanskrit terms (bhavauṣadhi, sannyāsī) and a reference to Śrī Īśopaniṣad.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary); Yadubara and Haṁsadūta (audience)",
+    "section_type": "qa_segment",
+    "date": "1973-08-12",
+    "place": "London",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "730812_RC1_LONDON / segment S03",
+    "canonical_source_reference": "Room Conversation, London, August 12, 1973 — segment 3",
+    "raw_text_ref": "LECTURE_730812_RC1_LONDON_S03",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": "730812_RC1_LONDON.txt",
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": "KCKE pipeline",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "730812_RC1_LONDON",
+    "lecture_title": "Room Conversation with Yadurabara About Early Life",
+    "date_iso": "1973-08-12",
+    "location": "London",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "730812_RC1_LONDON_S03",
+    "segment_index": 3,
+    "boundary_type": "pipeline_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Dialogue (S03) covering Prabhupāda's childhood physician-play, his pharmaceutical business career, his family and father, and the meeting with and final instruction from his Guru Mahārāja.",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 70,
+    "speaker_turns": [
+      {
+        "turn_id": "730812_RC1_LONDON_S03_T001",
+        "speaker": "Haṁsadūta",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Pills?",
+        "source_text_reference": "S03 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730812_RC1_LONDON_S03_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, pills... [laughs] Very small child at the time. So I would play that my playmates would come as patient, they would stand. I would give them some medicine. [chuckles]",
+        "source_text_reference": "S03 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730812_RC1_LONDON_S03_T005",
+        "speaker": "Haṁsadūta",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "But still you are giving medicine. You are giving Kṛṣṇa medicine.",
+        "source_text_reference": "S03 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730812_RC1_LONDON_S03_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes, bhavauṣadhi. I know how to prepare so many medicines still. Practically all allopathic medicine I can prepare. Āyurvedic also, some of. What is that they are written in the book, I can prepare. So that confirms my previous life also.",
+        "source_text_reference": "S03 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730812_RC1_LONDON_S03_T008",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "My father was a businessman... Everything was sumptuous, by father's plan.",
+        "source_text_reference": "S03 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730812_RC1_LONDON_S03_T010",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "I have got sons. They are still there in Calcutta. A sannyāsī does not require the history of his previous life. So summary I have already given.",
+        "source_text_reference": "S03 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730812_RC1_LONDON_S03_T012",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That is already explained in that Īśopaniṣad.",
+        "source_text_reference": "S03 turn 12",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730812_RC1_LONDON_S03_T014",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "1922 I met my Guru Mahārāja. In 1933 I was officially initiated. Then Guru Mahārāja passed away in 1936. And he asked me, fifteen days before his passing away, that \"You preach in English language in the Western countries...\" This was his last instructions to me.",
+        "source_text_reference": "S03 turn 14",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730812_RC1_LONDON_S03_T016",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Fifteen days before his passing away. He passed away in 1936, December 30th, and that letter was written 13th December, 1936.",
+        "source_text_reference": "S03 turn 16",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730812_RC1_LONDON_S03_T018",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. He said that Caitanya... I argued with him so many times. At that time I was Congress man... I stopped my education 1920, and then '21 I was appointed manager in Bose's laboratory. Then 1923 I resigned that post... I started my own laboratory in Lucknow, in Vārāṇasī, in Allahabad... Everyone knew me in the chemical business.",
+        "source_text_reference": "S03 turn 18",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "LECTURE_730812_RC1_LONDON_S03",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_730812_RC1_LONDON_S03",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation London 1973-08-12 — Segment 3",
+      "work_id": "730812_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 3,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "parent_node_id": "730812_RC1_LONDON",
+      "source_text_reference": "S03 full segment",
+      "canonical_source_reference": "Room Conversation, London, August 12, 1973 — segment 3",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 96,
+      "confidence_band": "high",
+      "confidence_reason": "Segment boundaries supplied explicitly by pipeline markers.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730812_RC1_LONDON_S03_T002",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn — childhood physician play",
+      "work_id": "730812_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "parent_node_id": "LECTURE_730812_RC1_LONDON_S03",
+      "source_text_reference": "S03 turn 2",
+      "canonical_source_reference": "Room Conversation, London, 1973-08-12, S03 T002",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730812_RC1_LONDON_S03_T006",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn — bhavauṣadhi / medicine knowledge",
+      "work_id": "730812_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 6,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "parent_node_id": "LECTURE_730812_RC1_LONDON_S03",
+      "source_text_reference": "S03 turn 6",
+      "canonical_source_reference": "Room Conversation, London, 1973-08-12, S03 T006",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730812_RC1_LONDON_S03_T008",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn — father and family economy",
+      "work_id": "730812_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 8,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "parent_node_id": "LECTURE_730812_RC1_LONDON_S03",
+      "source_text_reference": "S03 turn 8",
+      "canonical_source_reference": "Room Conversation, London, 1973-08-12, S03 T008",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730812_RC1_LONDON_S03_T014",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn — Guru Mahārāja timeline and final instruction",
+      "work_id": "730812_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 14,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "parent_node_id": "LECTURE_730812_RC1_LONDON_S03",
+      "source_text_reference": "S03 turn 14",
+      "canonical_source_reference": "Room Conversation, London, 1973-08-12, S03 T014",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730812_RC1_LONDON_S03_T018",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn — business career timeline",
+      "work_id": "730812_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 18,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "parent_node_id": "LECTURE_730812_RC1_LONDON_S03",
+      "source_text_reference": "S03 turn 18",
+      "canonical_source_reference": "Room Conversation, London, 1973-08-12, S03 T018",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_730812_RC1_LONDON_S03_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Very small child at the time. So I would play that my playmates would come as patient, they would stand. I would give them some medicine.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "parent_ref": "LECTURE_730812_RC1_LONDON_S03_T002",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "As a very small child Prabhupāda played at being a physician: playmates would come as patients and he would give them medicine.",
+      "source_text_reference": "S03 turn 2",
+      "summary": "Childhood physician-play anecdote.",
+      "answers_questions": [
+        "What did Prabhupāda play as a small child?"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "claim_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly narrated by Prabhupāda; P3 but conversational authority.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730812_RC1_LONDON_S03_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Yes, bhavauṣadhi. I know how to prepare so many medicines still... So that confirms my previous life also.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "parent_ref": "LECTURE_730812_RC1_LONDON_S03_T006",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Prabhupāda confirms the devotee's remark with the term bhavauṣadhi, states he still knows how to prepare practically all allopathic and some Āyurvedic medicines, and says this confirms his previous life.",
+      "source_text_reference": "S03 turn 6",
+      "summary": "Still able to prepare medicines; bhavauṣadhi; confirms previous life.",
+      "answers_questions": [
+        "How does Prabhupāda relate his medical skill to his previous life?"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Eschatology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_CL_002",
+        "LECTURE_730812_RC1_LONDON_S03_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated, but the previous-life inference depends on prior-segment context (astrologer's statement in S02).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730812_RC1_LONDON_S03_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "My father was a businessman... Everything was sumptuous, by father's plan.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "parent_ref": "LECTURE_730812_RC1_LONDON_S03_T008",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "Prabhupāda's father was a middle-class businessman (~500 rupees income) living in an aristocratic family's house; he stocked six months of rice, fuel, ghee and potato so the family had no difficulties.",
+      "source_text_reference": "S03 turn 8",
+      "summary": "Father's business, income, and provisioning hobby.",
+      "answers_questions": [
+        "What was Prabhupāda's father's occupation and household economy?"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Economics"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_CL_004",
+        "LECTURE_730812_RC1_LONDON_S03_CL_005",
+        "LECTURE_730812_RC1_LONDON_S03_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly narrated biographical/economic detail.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730812_RC1_LONDON_S03_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "I have got sons. They are still there in Calcutta. A sannyāsī does not require the history of his previous life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "parent_ref": "LECTURE_730812_RC1_LONDON_S03_T010",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Prabhupāda has sons still in Calcutta, and states as a principle that a sannyāsī does not require the history of his previous (household) life.",
+      "source_text_reference": "S03 turn 10",
+      "summary": "Sons in Calcutta; sannyāsa principle about prior life history.",
+      "answers_questions": [
+        "Why does Prabhupāda not elaborate his family/married life?"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Dharma and Duty",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_CL_007",
+        "LECTURE_730812_RC1_LONDON_S03_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; the sannyāsa principle is a near-doctrinal statement needing normal review.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730812_RC1_LONDON_S03_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "1922 I met my Guru Mahārāja. In 1933 I was officially initiated. Then Guru Mahārāja passed away in 1936. And he asked me, fifteen days before his passing away, that \"You preach in English language in the Western countries...\" This was his last instructions to me.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "parent_ref": "LECTURE_730812_RC1_LONDON_S03_T014",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "Timeline with Guru Mahārāja (met 1922, initiated 1933, passed 1936) and the final instruction to preach in English in the Western countries for mutual benefit.",
+      "source_text_reference": "S03 turns 14 and 16",
+      "summary": "Guru Mahārāja timeline and final preaching instruction.",
+      "answers_questions": [
+        "When did Prabhupāda meet his guru and what was the final instruction?"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Epistemology",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_CL_009",
+        "LECTURE_730812_RC1_LONDON_S03_CL_010",
+        "LECTURE_730812_RC1_LONDON_S03_CL_011"
+      ],
+      "relationship_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_REL_007",
+        "LECTURE_730812_RC1_LONDON_S03_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_ST_002"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Precise dates and instruction directly stated by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730812_RC1_LONDON_S03_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "I stopped my education 1920, and then '21 I was appointed manager in Bose's laboratory. Then 1923 I resigned that post... I started my own laboratory in Lucknow, in Vārāṇasī, in Allahabad... Everyone knew me in the chemical business.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "parent_ref": "LECTURE_730812_RC1_LONDON_S03_T018",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "Career timeline: as a Congress non-cooperator Prabhupāda gave up education (1920), became manager at Bose's laboratory (1921), resigned (1923), became Northern-India agent, and started his own laboratories in Lucknow, Vārāṇasī and Allahabad, becoming well known in the chemical business.",
+      "source_text_reference": "S03 turn 18",
+      "summary": "Business career progression in the chemical/pharmaceutical trade.",
+      "answers_questions": [
+        "What was Prabhupāda's business career path?"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Economics"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_CL_012"
+      ],
+      "relationship_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_REL_009"
+      ],
+      "process_chain_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_ST_003"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly narrated biographical sequence with explicit dates and places.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_730812_RC1_LONDON_S03_SKT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "bhavauṣadhi",
+      "legacy_transliteration": "bhavausadhi",
+      "base_form": "bhava-auṣadhi",
+      "english_gloss": "the medicine (auṣadhi) for the disease of material existence (bhava); figuratively, Kṛṣṇa consciousness / the holy name as cure",
+      "grammar_note": "Compound: bhava (material existence) + auṣadhi (medicine/remedy).",
+      "source_text_reference": "S03 turn 6",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "bhava",
+        "auṣadhi"
+      ],
+      "related_concepts": [
+        "Concept_Bhavausadhi",
+        "Concept_KrishnaConsciousness"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Term spoken verbatim; gloss drawn from standard Gauḍīya usage, warrants source verification.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_730812_RC1_LONDON_S03_SKT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "sannyāsī",
+      "legacy_transliteration": "sannyasi",
+      "base_form": "sannyāsin",
+      "english_gloss": "a member of the renounced order of life (sannyāsa)",
+      "grammar_note": null,
+      "source_text_reference": "S03 turn 10",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Sannyasa"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Standard term, directly spoken.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_SrilaPrabhupada",
+      "label": "Śrīla Prabhupāda (A. C. Bhaktivedanta Swami)",
+      "type": "person",
+      "aliases": [
+        "Abhay Babu",
+        "Abhay Charan De"
+      ],
+      "sanskrit_labels": [],
+      "description": "The speaker; founder-ācārya narrating his own early life, business career, and relationship with his spiritual master.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S03 turns 2,6,8,10,14,16,18"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SrilaPrabhupada",
+        "Person_ACBhaktivedantaSwami"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Primary speaker, directly identified.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BhaktisiddhantaSarasvatiThakura",
+      "label": "Bhaktisiddhānta Sarasvatī Ṭhākura (Guru Mahārāja)",
+      "type": "person",
+      "aliases": [
+        "Guru Mahārāja"
+      ],
+      "sanskrit_labels": [],
+      "description": "Prabhupāda's spiritual master, whom he met in 1922, who initiated him in 1933 and gave the final instruction to preach in English in the West.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S03 turns 14,16"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BhaktisiddhantaSarasvati"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Identified as 'my Guru Mahārāja'; name supplied from the known paramparā and prior-segment context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PrabhupadasFather",
+      "label": "Prabhupāda's father (businessman Vaiṣṇava)",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "A middle-class businessman who kept the household well provisioned; referenced here for family economy.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S03 turn 8"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Economics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_GourMohanDe"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly referenced; name not stated in this segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Bhavausadhi",
+      "label": "Bhavauṣadhi (medicine for material existence)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "spiritual medicine"
+      ],
+      "sanskrit_labels": [
+        "bhavauṣadhi"
+      ],
+      "description": "The remedy for the disease of material existence; used here to equate Prabhupāda's distribution of Kṛṣṇa consciousness with giving medicine.",
+      "canonical_definition": "The medicine that cures the disease of repeated birth and death (material existence).",
+      "definition_source_refs": [
+        "S03 turn 6"
+      ],
+      "source_occurrence_refs": [
+        "S03 turn 6"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730812_RC1_LONDON_S03_SKT_001"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Philology and Sanskrit Semantics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Bhavausadhi"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Term used in passing; conceptual gloss standard but warrants source verification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaConsciousness",
+      "label": "Kṛṣṇa consciousness (as spiritual medicine)",
+      "type": "domain_concept",
+      "aliases": [
+        "Kṛṣṇa medicine"
+      ],
+      "sanskrit_labels": [],
+      "description": "The devotional process Prabhupāda distributes, compared here by the devotee to giving medicine and confirmed by Prabhupāda as bhavauṣadhi.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S03 turns 5,6"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730812_RC1_LONDON_S03_SKT_001"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaConsciousness"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Expressed via an analogy confirmed by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Sannyasa",
+      "label": "Sannyāsa (renounced order of life)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "sannyāsī"
+      ],
+      "sanskrit_labels": [
+        "sannyāsa",
+        "sannyāsī"
+      ],
+      "description": "The renounced order; Prabhupāda invokes the principle that a sannyāsī does not require the history of his previous (household) life.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S03 turn 10"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730812_RC1_LONDON_S03_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_CL_008"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_INS_001"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Sannyasa"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Principle directly invoked.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PreviousLife",
+      "label": "Previous life (physician)",
+      "type": "modern_concept",
+      "aliases": [
+        "former birth"
+      ],
+      "sanskrit_labels": [],
+      "description": "The prior birth to which Prabhupāda attributes his lingering medical knowledge; the subject's own prior life as a physician.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S03 turn 6"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_CL_003"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Eschatology",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_PreviousLife",
+        "Concept_Reincarnation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced; full basis lies in prior-segment astrologer account.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DrBoseLaboratory",
+      "label": "Dr. Bose's Laboratory",
+      "type": "place",
+      "aliases": [
+        "Bose's laboratory"
+      ],
+      "sanskrit_labels": [],
+      "description": "The pharmaceutical firm where Prabhupāda was appointed manager (1921) and later served as Northern-India agent.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S03 turns 4,18"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Economics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BoseLaboratory"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly named.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Calcutta",
+      "label": "Calcutta",
+      "type": "place",
+      "aliases": [
+        "Kolkata"
+      ],
+      "sanskrit_labels": [],
+      "description": "City where Prabhupāda's sons still live.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S03 turn 10"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Calcutta"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly named.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Lucknow",
+      "label": "Lucknow",
+      "type": "place",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "One of the cities where Prabhupāda started his own chemical laboratory.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S03 turn 18"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Economics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Lucknow"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly named.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Varanasi",
+      "label": "Vārāṇasī",
+      "type": "place",
+      "aliases": [
+        "Benares"
+      ],
+      "sanskrit_labels": [],
+      "description": "One of the cities where Prabhupāda started his own chemical laboratory.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S03 turn 18"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Economics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Varanasi"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly named.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Allahabad",
+      "label": "Allahabad",
+      "type": "place",
+      "aliases": [
+        "Prayāgrāja"
+      ],
+      "sanskrit_labels": [],
+      "description": "One of the cities where Prabhupāda started his own chemical laboratory.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S03 turn 18"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Economics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Allahabad"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly named.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PreachingInEnglishInstruction",
+      "label": "Instruction to preach in English in the Western countries",
+      "type": "instruction_concept",
+      "aliases": [
+        "final instruction of Guru Mahārāja"
+      ],
+      "sanskrit_labels": [],
+      "description": "The mission mandate Prabhupāda received from Bhaktisiddhānta Sarasvatī Ṭhākura to preach Kṛṣṇa consciousness in English in the West.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S03 turn 14"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_CL_010"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FinalInstructionOfGuruMaharaja"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly quoted by Prabhupāda as his guru's last instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_730812_RC1_LONDON_S03_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So I would play that my playmates would come as patient, they would stand. I would give them some medicine.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "claim_text": "As a very small child, Prabhupāda played at being a physician: his playmates would come as patients and he would give them medicine.",
+      "claim_type": "historical",
+      "source_text_reference": "S03 turn 2",
+      "basis_chunk_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_IC_001"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_EV_001"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly narrated by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730812_RC1_LONDON_S03_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "I know how to prepare so many medicines still. Practically all allopathic medicine I can prepare. Āyurvedic also, some of.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "claim_text": "Prabhupāda states that he still knows how to prepare many medicines — practically all allopathic medicine and some Āyurvedic.",
+      "claim_type": "historical",
+      "source_text_reference": "S03 turn 6",
+      "basis_chunk_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_EV_002"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730812_RC1_LONDON_S03_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So that confirms my previous life also.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "claim_text": "Prabhupāda states that his retained medical knowledge confirms his previous life (as a physician).",
+      "claim_type": "historical",
+      "source_text_reference": "S03 turn 6",
+      "basis_chunk_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_EV_002"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated but the referent ('previous life as physician') relies on the astrologer account given in S02.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730812_RC1_LONDON_S03_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "My father was a businessman... my father was middle class. In those days about five hundred rupees' income.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "claim_text": "Prabhupāda's father was a middle-class businessman with about 500 rupees monthly income, though the family lived in an aristocratic family's house.",
+      "claim_type": "historical",
+      "source_text_reference": "S03 turn 8",
+      "basis_chunk_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_EV_003"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated biographical/economic detail.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730812_RC1_LONDON_S03_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "My father had hobby = there must be full stock of rice, at least for six months. Rice and fuel and ghee and potato he would stock. So we had no difficulties.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "claim_text": "Prabhupāda's father kept a hobby of stocking at least six months' supply of rice, fuel, ghee and potato, so the family had no difficulties and everything was sumptuous.",
+      "claim_type": "historical",
+      "source_text_reference": "S03 turn 8",
+      "basis_chunk_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_EV_003"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730812_RC1_LONDON_S03_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "seventy years ago five hundred rupees means nowadays twenty times. Everything has gone up ten times, twenty times.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "claim_text": "Prabhupāda observes that 500 rupees seventy years ago is equivalent to about twenty times that now, since prices have risen ten to twenty times.",
+      "claim_type": "economic",
+      "source_text_reference": "S03 turn 8",
+      "basis_chunk_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_EV_003"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated as a general estimate of inflation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730812_RC1_LONDON_S03_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "I have got sons. They are still there in Calcutta.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "claim_text": "Prabhupāda has sons who still live in Calcutta.",
+      "claim_type": "historical",
+      "source_text_reference": "S03 turn 10",
+      "basis_chunk_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_EV_004"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730812_RC1_LONDON_S03_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "A sannyāsī does not require the history of his previous life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "claim_text": "A sannyāsī does not require the history of his previous (household) life.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S03 turn 10",
+      "basis_chunk_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_EV_004"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated principle; being a conversational (P0C) utterance it may support but not define siddhānta.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730812_RC1_LONDON_S03_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "1922 I met my Guru Mahārāja. In 1933 I was officially initiated. Then Guru Mahārāja passed away in 1936.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "claim_text": "Prabhupāda met his Guru Mahārāja in 1922, was officially initiated in 1933, and his Guru Mahārāja passed away in 1936 (December 30th).",
+      "claim_type": "historical",
+      "source_text_reference": "S03 turns 14 and 16",
+      "basis_chunk_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_EV_005"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Specific dates directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730812_RC1_LONDON_S03_CL_010",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "he asked me, fifteen days before his passing away, that \"You preach in English language in the Western countries. That will be your good, and the person amongst whom you preach, they will be also benefited.\" This was his last instructions to me.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "claim_text": "Fifteen days before his passing, Prabhupāda's Guru Mahārāja instructed him to preach in English in the Western countries — that it would be good for him and that those among whom he preached would also be benefited; this was the guru's last instruction.",
+      "claim_type": "historical",
+      "source_text_reference": "S03 turn 14",
+      "basis_chunk_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_EV_005"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Epistemology",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly quoted by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730812_RC1_LONDON_S03_CL_011",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "He passed away in 1936, December 30th, and that letter was written 13th December, 1936.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "claim_text": "The Guru Mahārāja passed away on December 30, 1936, and the instructing letter was written on 13 December 1936.",
+      "claim_type": "historical",
+      "source_text_reference": "S03 turn 16",
+      "basis_chunk_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_EV_005"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Specific dates directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730812_RC1_LONDON_S03_CL_012",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "I stopped my education 1920, and then '21 I was appointed manager in Bose's laboratory. Then 1923 I resigned that post. I was appointed their agent, Northern India... I started my own laboratory in Lucknow, in Vārāṇasī, in Allahabad.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "claim_text": "As a Congress non-cooperator Prabhupāda gave up his education in 1920, was appointed manager at Bose's laboratory in 1921, resigned in 1923 to become the firm's Northern-India agent, and then started his own laboratories in Lucknow, Vārāṇasī and Allahabad, becoming well known in the chemical business.",
+      "claim_type": "historical",
+      "source_text_reference": "S03 turn 18",
+      "basis_chunk_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_EV_006"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly narrated career sequence with dates and places.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_730812_RC1_LONDON_S03_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "source_node_id": "LECTURE_730812_RC1_LONDON_S03",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_730812_RC1_LONDON_S03_T002",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S03 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730812_RC1_LONDON_S03_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "source_node_id": "LECTURE_730812_RC1_LONDON_S03_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730812_RC1_LONDON_S03_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 turn 2",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_EV_001"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda's turn states this claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730812_RC1_LONDON_S03_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "source_node_id": "LECTURE_730812_RC1_LONDON_S03_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "TELLS_STORY_OF",
+      "target_node_id": "Concept_SrilaPrabhupada",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turn 2",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_EV_001"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "The childhood anecdote is about Prabhupāda himself.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730812_RC1_LONDON_S03_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "source_node_id": "LECTURE_730812_RC1_LONDON_S03_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_Bhavausadhi",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turn 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "The śāstric term bhavauṣadhi underlies the concept; exact source reference needs verification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": "Term alluded to by Prabhupāda; links the quoted-source term to the concept.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730812_RC1_LONDON_S03_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "source_node_id": "Concept_SrilaPrabhupada",
+      "source_node_type": "Concept",
+      "relationship_type": "HAS_FATHER",
+      "target_node_id": "Concept_PrabhupadasFather",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turn 8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_EV_003"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda refers to 'my father'.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730812_RC1_LONDON_S03_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "source_node_id": "LECTURE_730812_RC1_LONDON_S03_CL_008",
+      "source_node_type": "Claim",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_Sannyasa",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_EV_004"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "The claim characterizes the sannyāsa concept.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730812_RC1_LONDON_S03_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "source_node_id": "Concept_SrilaPrabhupada",
+      "source_node_type": "Concept",
+      "relationship_type": "RECEIVES_INSTRUCTION_FROM",
+      "target_node_id": "Concept_BhaktisiddhantaSarasvatiThakura",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turn 14",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_EV_005"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Guru gives final instruction to Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730812_RC1_LONDON_S03_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "source_node_id": "Concept_BhaktisiddhantaSarasvatiThakura",
+      "source_node_type": "Concept",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_PreachingInEnglishInstruction",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turn 14",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_EV_005"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Guru Mahārāja's instruction is the mission mandate.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730812_RC1_LONDON_S03_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "source_node_id": "Concept_SrilaPrabhupada",
+      "source_node_type": "Concept",
+      "relationship_type": "MANAGED",
+      "target_node_id": "Concept_DrBoseLaboratory",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turns 4 and 18",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_EV_006"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "He states he was appointed manager of Dr. Bose's laboratory.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb MANAGED flagged for vocabulary review.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730812_RC1_LONDON_S03_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "source_node_id": "Concept_SrilaPrabhupada",
+      "source_node_type": "Concept",
+      "relationship_type": "FOUNDED_LABORATORY_IN",
+      "target_node_id": "Concept_Lucknow",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turn 18",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_EV_006"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "He started his own laboratory in Lucknow.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb flagged for vocabulary review.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730812_RC1_LONDON_S03_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "source_node_id": "Concept_SrilaPrabhupada",
+      "source_node_type": "Concept",
+      "relationship_type": "FOUNDED_LABORATORY_IN",
+      "target_node_id": "Concept_Varanasi",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turn 18",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_EV_006"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "He started his own laboratory in Vārāṇasī.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb flagged for vocabulary review.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730812_RC1_LONDON_S03_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "source_node_id": "Concept_SrilaPrabhupada",
+      "source_node_type": "Concept",
+      "relationship_type": "FOUNDED_LABORATORY_IN",
+      "target_node_id": "Concept_Allahabad",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turn 18",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_EV_006"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "He started his own laboratory in Allahabad.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb flagged for vocabulary review.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730812_RC1_LONDON_S03_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "source_node_id": "Concept_SrilaPrabhupada",
+      "source_node_type": "Concept",
+      "relationship_type": "HAS_SONS_IN",
+      "target_node_id": "Concept_Calcutta",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_EV_004"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "His sons live in Calcutta.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb flagged for vocabulary review.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730812_RC1_LONDON_S03_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "source_node_id": "LECTURE_730812_RC1_LONDON_S03_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "Concept_KrishnaConsciousness",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turns 5 and 6",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "The medicine comparison illustrates Kṛṣṇa consciousness as bhavauṣadhi.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730812_RC1_LONDON_S03_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "source_node_id": "LECTURE_730812_RC1_LONDON_S03_CL_003",
+      "source_node_type": "Claim",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_PreviousLife",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_EV_002"
+      ],
+      "domain_tags": [
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "The claim concerns Prabhupāda's previous life.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730812_RC1_LONDON_S03_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "source_node_id": "LECTURE_730812_RC1_LONDON_S03_Q_002",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_730812_RC1_LONDON_S03_ANS_002",
+      "target_node_type": "Answer",
+      "source_text_reference": "S03 turns 9 and 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda's turn answers the family question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730812_RC1_LONDON_S03_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "source_node_id": "LECTURE_730812_RC1_LONDON_S03_T006",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_730812_RC1_LONDON_S03_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S03 turn 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 76,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda uses the śāstric term bhavauṣadhi; exact source is an allusion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730812_RC1_LONDON_S03_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "source_node_id": "LECTURE_730812_RC1_LONDON_S03_T012",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_730812_RC1_LONDON_S03_CIT_002",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S03 turn 12",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda refers to his Īśopaniṣad as the place his history is explained.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Reference-only pointer to Śrī Īśopaniṣad (introduction/biography).",
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_730812_RC1_LONDON_S03_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S03 turn 2",
+      "canonical_source_reference": "Room Conversation, London, 1973-08-12, S03 T002",
+      "raw_text_pointer": "So I would play that my playmates would come as patient...",
+      "short_evidence_phrase": "playmates would come as patient",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Directly narrated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730812_RC1_LONDON_S03_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S03 turn 6",
+      "canonical_source_reference": "Room Conversation, London, 1973-08-12, S03 T006",
+      "raw_text_pointer": "I know how to prepare so many medicines still... So that confirms my previous life also.",
+      "short_evidence_phrase": "confirms my previous life",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; previous-life referent relies on prior segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730812_RC1_LONDON_S03_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S03 turn 8",
+      "canonical_source_reference": "Room Conversation, London, 1973-08-12, S03 T008",
+      "raw_text_pointer": "My father was a businessman... Everything was sumptuous, by father's plan.",
+      "short_evidence_phrase": "my father was a businessman",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Directly narrated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730812_RC1_LONDON_S03_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S03 turn 10",
+      "canonical_source_reference": "Room Conversation, London, 1973-08-12, S03 T010",
+      "raw_text_pointer": "I have got sons. They are still there in Calcutta. A sannyāsī does not require the history of his previous life.",
+      "short_evidence_phrase": "A sannyāsī does not require the history of his previous life",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730812_RC1_LONDON_S03_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S03 turns 14 and 16",
+      "canonical_source_reference": "Room Conversation, London, 1973-08-12, S03 T014/T016",
+      "raw_text_pointer": "1922 I met my Guru Mahārāja... \"You preach in English language in the Western countries...\" ...He passed away in 1936, December 30th, and that letter was written 13th December, 1936.",
+      "short_evidence_phrase": "preach in English language in the Western countries",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 91,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with precise dates and quoted instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730812_RC1_LONDON_S03_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S03 turn 18",
+      "canonical_source_reference": "Room Conversation, London, 1973-08-12, S03 T018",
+      "raw_text_pointer": "I stopped my education 1920, and then '21 I was appointed manager in Bose's laboratory... I started my own laboratory in Lucknow, in Vārāṇasī, in Allahabad.",
+      "short_evidence_phrase": "I started my own laboratory in Lucknow, in Vārāṇasī, in Allahabad",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Directly narrated career sequence.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_730812_RC1_LONDON_S03_CIT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Śrīmad-Bhāgavatam (allusion via the term bhavauṣadhi)",
+      "source_reference": "uncertain (cf. SB 10.1.4 'bhavauṣadhāt')",
+      "citation_text_or_pointer": "bhavauṣadhi",
+      "quoted_text_as_appears": "bhavauṣadhi",
+      "quoted_text_iast": "bhavauṣadhi",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "the medicine for material existence",
+      "citation_marker_text": "bhavauṣadhi",
+      "appears_in_paragraph_id": "LECTURE_730812_RC1_LONDON_S03_T006",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "allusion",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_T006"
+      ],
+      "citation_function": "defines_concept",
+      "supports_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_Bhavausadhi",
+        "Concept_KrishnaConsciousness"
+      ],
+      "normalized_reference_candidate": "SB 10.1.4",
+      "quoted_source_work_type": "purana",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "bhavauṣadhi",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Srimad-Bhagavatam",
+      "canonical_passage_candidate_id": "SB_10_1_4",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 55,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S03 turn 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 60,
+      "confidence_band": "low",
+      "confidence_reason": "Single-word allusion; the precise scriptural locus is not stated and needs verification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_730812_RC1_LONDON_S03_CIT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Śrī Īśopaniṣad (Prabhupāda's edition/introduction)",
+      "source_reference": "Śrī Īśopaniṣad (reference to the work where Prabhupāda's history is explained)",
+      "citation_text_or_pointer": "That is already explained in that Īśopaniṣad.",
+      "quoted_text_as_appears": "Īśopaniṣad",
+      "quoted_text_iast": "Īśopaniṣad",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "that Īśopaniṣad",
+      "appears_in_paragraph_id": "LECTURE_730812_RC1_LONDON_S03_T012",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "reference_only",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_T012"
+      ],
+      "citation_function": "provides_parallel_reference",
+      "supports_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_SrilaPrabhupada",
+        "Concept_BhaktisiddhantaSarasvatiThakura"
+      ],
+      "normalized_reference_candidate": "Sri Isopanisad",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "A. C. Bhaktivedanta Swami Prabhupāda (translation and commentary)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "Īśopaniṣad",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Sri Isopanisad",
+      "canonical_passage_candidate_id": "ISO_INTRODUCTION",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 70,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S03 turn 12",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda explicitly points to his Īśopaniṣad as containing his history; specific passage not given.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_730812_RC1_LONDON_S03_AN_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Giving physical medicine ~ giving Kṛṣṇa consciousness (bhavauṣadhi)",
+      "source_domain": "physical medicine / physician's dispensing of remedies",
+      "target_domain": "distribution of Kṛṣṇa consciousness as the cure for material existence",
+      "analogy_summary": "The devotee compares Prabhupāda's former medicine-giving to his now 'giving Kṛṣṇa medicine'; Prabhupāda confirms with the term bhavauṣadhi, the medicine for material existence.",
+      "illustrates_claim_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaConsciousness",
+        "Concept_Bhavausadhi"
+      ],
+      "source_text_reference": "S03 turns 5 and 6",
+      "limitations": "The comparison was initiated by the devotee (non-authoritative) and only confirmed in passing; physical medicine cures the body while bhavauṣadhi cures the soul's material bondage — the two are not equivalent in scope.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy present and confirmed by Prabhupāda, though briefly.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_730812_RC1_LONDON_S03_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "Prabhupāda's chemical-business career timeline",
+      "process_type": "other",
+      "source_text_reference": "S03 turn 18",
+      "central_claim_id": "LECTURE_730812_RC1_LONDON_S03_CL_012",
+      "related_concept_ids": [
+        "Concept_SrilaPrabhupada",
+        "Concept_DrBoseLaboratory",
+        "Concept_Lucknow",
+        "Concept_Varanasi",
+        "Concept_Allahabad"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Economics"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_730812_RC1_LONDON_S03_PC_001_STEP_001",
+          "step_label": "gave up education (1920)",
+          "step_description": "As a Congress non-cooperator, Prabhupāda stopped his education in 1920.",
+          "source_text_reference": "S03 turn 18",
+          "related_concept_ids": [
+            "Concept_SrilaPrabhupada"
+          ],
+          "leads_to_step_id": "LECTURE_730812_RC1_LONDON_S03_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_730812_RC1_LONDON_S03_PC_001_STEP_002",
+          "step_label": "appointed manager at Bose's laboratory (1921)",
+          "step_description": "In 1921 he was appointed manager at Dr. Bose's laboratory.",
+          "source_text_reference": "S03 turn 18",
+          "related_concept_ids": [
+            "Concept_DrBoseLaboratory"
+          ],
+          "leads_to_step_id": "LECTURE_730812_RC1_LONDON_S03_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_730812_RC1_LONDON_S03_PC_001_STEP_003",
+          "step_label": "resigned and became Northern-India agent (1923)",
+          "step_description": "In 1923 he resigned the manager post and was appointed the firm's agent for Northern India.",
+          "source_text_reference": "S03 turn 18",
+          "related_concept_ids": [
+            "Concept_DrBoseLaboratory"
+          ],
+          "leads_to_step_id": "LECTURE_730812_RC1_LONDON_S03_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_730812_RC1_LONDON_S03_PC_001_STEP_004",
+          "step_label": "started own laboratories (Lucknow, Vārāṇasī, Allahabad)",
+          "step_description": "His business flourished and he started his own laboratories in Lucknow, Vārāṇasī and Allahabad, becoming well known in the chemical business.",
+          "source_text_reference": "S03 turn 18",
+          "related_concept_ids": [
+            "Concept_Lucknow",
+            "Concept_Varanasi",
+            "Concept_Allahabad"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear temporal sequence of biographical events with dates.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_730812_RC1_LONDON_S03_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Understand that a sannyāsī does not require the history of his previous (household) life — so his prior family affairs need not be dwelt upon.",
+      "basis_claim_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_Sannyasa"
+      ],
+      "source_text_reference": "S03 turn 10",
+      "application_domains": [
+        "devotee_training",
+        "biographical_presentation"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Derived from Prabhupāda's stated principle; conversational, context-bound.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_730812_RC1_LONDON_S03_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "personal_anecdote",
+      "title_or_short_label": "Childhood physician-play",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "As a very small child Prabhupāda would play at being a physician: his playmates came as patients, stood before him, and he gave them some medicine.",
+      "characters_or_persons": [
+        "Śrīla Prabhupāda",
+        "playmates"
+      ],
+      "places": [],
+      "time_context": "Prabhupāda's early childhood",
+      "source_text_reference": "S03 turn 2",
+      "teaching_purpose": "gives_history",
+      "related_claim_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_SrilaPrabhupada",
+        "Concept_PreviousLife"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_IC_001"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "senior_review_required": false,
+      "confidence_reason": "Directly narrated anecdote.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Biographical/illustrative; the link to a 'previous life as physician' depends on the astrologer account in S02.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "LECTURE_730812_RC1_LONDON_S03_ST_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "biography_memory",
+      "title_or_short_label": "Guru Mahārāja's final instruction to preach in English in the West",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda met his Guru Mahārāja in 1922, was initiated in 1933, and fifteen days before his guru's passing (30 December 1936; letter dated 13 December 1936) received the final instruction to preach Kṛṣṇa consciousness in English in the Western countries for his own good and the benefit of those among whom he preached.",
+      "characters_or_persons": [
+        "Śrīla Prabhupāda",
+        "Bhaktisiddhānta Sarasvatī Ṭhākura"
+      ],
+      "places": [],
+      "time_context": "1922–1936",
+      "source_text_reference": "S03 turns 14 and 16",
+      "teaching_purpose": "establishes_instructional_relationship",
+      "related_claim_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_CL_009",
+        "LECTURE_730812_RC1_LONDON_S03_CL_010",
+        "LECTURE_730812_RC1_LONDON_S03_CL_011"
+      ],
+      "related_concept_ids": [
+        "Concept_SrilaPrabhupada",
+        "Concept_BhaktisiddhantaSarasvatiThakura",
+        "Concept_PreachingInEnglishInstruction"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_IC_005"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Preaching and Mission Layer",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "senior_review_required": false,
+      "confidence_reason": "Directly narrated with dates and quoted instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Biographical/mission-historical; continues into S04.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "LECTURE_730812_RC1_LONDON_S03_ST_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "biography_memory",
+      "title_or_short_label": "Business career in the chemical trade",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "As a Congress non-cooperator Prabhupāda gave up his education in 1920, became manager at Bose's laboratory in 1921, resigned in 1923 to become the Northern-India agent, and then started his own laboratories in Lucknow, Vārāṇasī and Allahabad, becoming well known in the chemical business.",
+      "characters_or_persons": [
+        "Śrīla Prabhupāda"
+      ],
+      "places": [
+        "Lucknow",
+        "Vārāṇasī",
+        "Allahabad"
+      ],
+      "time_context": "1920–mid 1920s",
+      "source_text_reference": "S03 turn 18",
+      "teaching_purpose": "gives_history",
+      "related_claim_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_CL_012"
+      ],
+      "related_concept_ids": [
+        "Concept_SrilaPrabhupada",
+        "Concept_DrBoseLaboratory",
+        "Concept_Lucknow",
+        "Concept_Varanasi",
+        "Concept_Allahabad"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_IC_006"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "senior_review_required": false,
+      "confidence_reason": "Directly narrated biographical sequence.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Biographical; the thought continues into S04.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "History / Sacred History",
+    "Economics",
+    "Epistemology",
+    "Preaching and Mission Layer",
+    "Bhakti Science",
+    "Eschatology",
+    "Dharma and Duty"
+  ],
+  "siddhanta_validation_flags": [],
+  "source_gap_report": [
+    {
+      "gap_type": "refuted_views",
+      "layer_or_field": "refuted_views",
+      "description": "No refuted view appears in this biographical segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "Timestamps are null (PENDING_ALIGNMENT); only segment ids and turn ordinals are available.",
+      "impact": "low",
+      "action_required": "align later; no re-extraction needed since stable ids are used"
+    },
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "CIT_001 normalized_reference",
+      "description": "The bhavauṣadhi allusion has no explicit source locus in the segment; proposed SB 10.1.4 is a candidate only.",
+      "impact": "medium",
+      "action_required": "verify scriptural locus"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "The input speaker_turns labelled Prabhupāda's turns P0B, but the lecture manifest classifies this room conversation (RC1) as P0C (SRILA_PRABHUPADA_CONVERSATIONAL / can_define_siddhanta false). Per the mandatory authority-inheritance rule, all emitted nodes use P0C; the quoting_context_authority_code on scriptural_source_nodes retains the schema's P0B value. A human may decide whether to reconcile these.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "Turn T018 (business/guru narrative) continues directly into S04 ('Then in 1933 I was initiated...'). Continuation recorded as a cross_segment_link_candidate.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Relationship verbs MANAGED, FOUNDED_LABORATORY_IN, HAS_SONS_IN, HAS_FATHER, RECEIVES_INSTRUCTION_FROM are biographical and outside the core registered vocabulary; flagged for vocabulary review.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "RISKY_SIDDHANTA_PHRASE",
+      "detail": "The statement 'confirms my previous life' (reincarnation/previous-life claim) is conversational (P0C) autobiographical testimony; it must not be elevated to defined siddhānta.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "Several audience turns (Yadubara T007/T011/T013 documentary-planning statements; Haṁsadūta T003 confirmation) are logistical/context and yield no claims; modeled as audience context, not doctrine.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 6,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 1,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "WARNING",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P2_MEDIUM",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "NOT_APPLICABLE",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Relationship vocabulary includes non-standard biographical verbs pending review; bhavauṣadhi citation locus needs verification; authority reconciliation (P0B vs P0C) flagged."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_730812_RC1_LONDON_S03_Q_001",
+      "applies_to_verse_ids": []
+    },
+    {
+      "question_id": "LECTURE_730812_RC1_LONDON_S03_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "730812_RC1_LONDON_S03_T001",
+      "question_text_or_pointer": "Pills?",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S03 turn 1",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience clarification turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_730812_RC1_LONDON_S03_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "730812_RC1_LONDON_S03_T009",
+      "question_text_or_pointer": "What about your family after you were married?",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S03 turn 9",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_730812_RC1_LONDON_S03_Q_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "730812_RC1_LONDON_S03_T017",
+      "question_text_or_pointer": "Didn't he say something right away, after he met you personally?",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_ANS_003"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S03 turn 17",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question about the guru's first instruction.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_730812_RC1_LONDON_S03_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "answered_by_turn_id": "730812_RC1_LONDON_S03_T002",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_CL_001"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S03 turn 2",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda answers the clarification and tells the childhood anecdote.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_730812_RC1_LONDON_S03_ANS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "answered_by_turn_id": "730812_RC1_LONDON_S03_T010",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_Q_002"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_CL_007",
+        "LECTURE_730812_RC1_LONDON_S03_CL_008"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S03 turn 10",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda answers about his family briefly and invokes the sannyāsa principle.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_730812_RC1_LONDON_S03_ANS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730812_RC1_LONDON_S03"
+      ],
+      "answered_by_turn_id": "730812_RC1_LONDON_S03_T018",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_Q_003"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_730812_RC1_LONDON_S03_CL_012"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S03 turn 18",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda begins to answer (Caitanya / his early arguing and business career); the full answer continues into S04.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_730812_RC1_LONDON_S03_XL_001",
+      "link_type": "refers_back_to",
+      "from_node_id": "LECTURE_730812_RC1_LONDON_S03_CL_003",
+      "to_segment_id": "730812_RC1_LONDON_S02",
+      "to_reference_hint": "S02 astrologer account: 'in my previous life I was a physician'; and BG 6.41 (Kṛṣṇa consciousness from previous life)",
+      "evidence_span_or_pointer": "S03 turn 6: 'So that confirms my previous life also.'",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The 'previous life' referent is established in S02, not in the target segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_730812_RC1_LONDON_S03_XL_002",
+      "link_type": "refers_back_to",
+      "from_node_id": "LECTURE_730812_RC1_LONDON_S03_T010",
+      "to_segment_id": "730812_RC1_LONDON_S02",
+      "to_reference_hint": "'So summary I have already given' — the summary of his life/previous-life given earlier in S02",
+      "evidence_span_or_pointer": "S03 turn 10: 'So summary I have already given.'",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit back-reference to a summary provided in an earlier segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_730812_RC1_LONDON_S03_XL_003",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_730812_RC1_LONDON_S03_T018",
+      "to_segment_id": "730812_RC1_LONDON_S04",
+      "to_reference_hint": "S04 opens 'Then in 1933 I was initiated...' continuing the guru-relationship/business narrative begun in T018",
+      "evidence_span_or_pointer": "S03 turn 18 ends mid-narrative on the chemical business; S04 continues it.",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The biographical thread is explicitly continued in the next segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "One proposed domain (autobiographical/testimonial self-narration) surfaced; the registered domains cover doctrine and history but not first-person hagiographical testimony as a distinct type. All other categories mapped to existing schema.",
+    "proposed_domains": [
+      {
+        "proposed_domain_id": "AUTOBIOGRAPHICAL_TESTIMONY",
+        "domain_description": "First-person narration by Śrīla Prabhupāda of his own early life, career, family and spiritual-master relationship, used for biography, film/media, and training rather than doctrine.",
+        "trigger_terms": [
+          "my father",
+          "I met my Guru Mahārāja",
+          "previous life",
+          "I was appointed",
+          "my own laboratory"
+        ],
+        "typical_nodes": [
+          "PersonalAnecdote",
+          "BiographyMemory",
+          "InstructionalRelationship"
+        ],
+        "typical_relationships": [
+          "RECEIVES_INSTRUCTION_FROM",
+          "MANAGED",
+          "FOUNDED_LABORATORY_IN",
+          "HAS_FATHER"
+        ],
+        "example_source_refs": [
+          "S03 turns 2,8,14,18"
+        ],
+        "reviewer_type_needed": "historical",
+        "reason_for_addition": "Existing 'History / Sacred History' covers scriptural/sacred history; a distinct tag for Prabhupāda's own testimonial autobiography would help retrieval for biographical/media use without implying doctrinal weight.",
+        "source_text_reference": "S03 turns 2-18",
+        "evidence_span_or_pointer": "Whole segment is Prabhupāda narrating his own life.",
+        "confidence_score_percent": 70,
+        "senior_review_required": false,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [
+      {
+        "proposed_relationship_type": "FOUNDED_LABORATORY_IN",
+        "description": "A person established their own business/laboratory in a given place.",
+        "direction_rule": "person -> place",
+        "closest_existing_relationship_type": "HAS_PLACE",
+        "reason_for_addition": "Biographical business-founding is not captured by doctrinal/teaching verbs; HAS_PLACE is too generic to convey 'founded a laboratory there'.",
+        "example_edges_in_this_target_segment": [
+          "Concept_SrilaPrabhupada FOUNDED_LABORATORY_IN Concept_Lucknow"
+        ],
+        "source_text_reference": "S03 turn 18",
+        "evidence_span_or_pointer": "'I started my own laboratory in Lucknow, in Vārāṇasī, in Allahabad.'",
+        "confidence_score_percent": 70,
+        "senior_review_required": false,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": [
+      {
+        "observation_id": "LECTURE_730812_RC1_LONDON_S03_OBS_001",
+        "observation": "The segment establishes a thematic parallel between Prabhupāda's lifelong vocation of 'giving medicine' (literal pharmacy → bhavauṣadhi/Kṛṣṇa consciousness), spanning childhood play, business career, and preaching mission — a biographical through-line the schema captures only as separate stories/analogy.",
+        "why_not_captured": "No node type models a cross-event life-motif linking multiple biographical episodes under a single symbolic theme.",
+        "suggested_handling": "cross_verse_link",
+        "source_text_reference": "S03 turns 2, 4, 6",
+        "evidence_span_or_pointer": "Childhood medicine-play (T002) → business medicine (T004) → 'bhavauṣadhi' (T006).",
+        "confidence_score_percent": 68,
+        "senior_review_required": false,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ]
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_730812_RC1_LONDON_S03",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "All extracted node IDs use the LECTURE_730812_RC1_LONDON_S03_ prefix. Concept IDs use canonical Concept_* registry form (merge_candidate) rather than the segment prefix, per global concept-registry discipline."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "REL_009 (MANAGED), REL_010/011/012 (FOUNDED_LABORATORY_IN), REL_013 (HAS_SONS_IN): non-standard biographical verbs; directions read naturally person->place/org but verbs await vocabulary approval."
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "'So that confirms my previous life also' — autobiographical reincarnation testimony"
+    ],
+    "risk_level": "low",
+    "senior_review_required": false,
+    "safe_rewording_suggestion": "Record as Prabhupāda's own conversational testimony about his previous life; do not generalize into a defined doctrinal conclusion.",
+    "notes": "Conversational (P0C) authority; can support but not define siddhānta."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: question_nodes (+3); answer_nodes taken from continuation; cross_segment_link_candidates taken from continuation; emergent_discoveries taken from continuation; id_validation taken from continuation; relationship_direction_validation taken from continuation; siddhanta_risk_validation taken from continuation; repair_log taken from continuation; postprocessing_status taken from continuation; overall_status taken from continuation; validation_report taken from continuation. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-11-04T08:29:46"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Verify the scriptural locus of the bhavauṣadhi allusion (candidate SB 10.1.4).",
+      "Reconcile P0B (input turns) vs P0C (manifest) authority for this room conversation.",
+      "Review the non-standard biographical relationship verbs for vocabulary normalization."
+    ],
+    "minor_improvements": [
+      "Confirm identification of 'Guru Mahārāja' as Bhaktisiddhānta Sarasvatī Ṭhākura and of 'my father' for canonical person IDs."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

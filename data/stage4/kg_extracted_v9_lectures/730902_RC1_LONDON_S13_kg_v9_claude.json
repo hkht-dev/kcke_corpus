@@ -1,0 +1,3522 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_730902_RC1_LONDON_S13",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 97,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "730902_RC1_LONDON_S13",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "730902_RC1_LONDON.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_730902_RC1_LONDON_S13",
+    "lecture_id": "730902_RC1_LONDON",
+    "title": "Room Conversation with Indian Guests",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "730902_RC1_LONDON_S13",
+    "segment_index": 13,
+    "total_segments": 16,
+    "previous_segment_id": "730902_RC1_LONDON_S12",
+    "next_segment_id": "730902_RC1_LONDON_S14",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 730902_RC1_LONDON_S13>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 730902_RC1_LONDON_S13>>>",
+    "lecture_topic_refs": [
+      "BG_2_13"
+    ],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "verse_based",
+    "lecture_basis_refs": [
+      "BG_2_13"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 90,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "guests"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "Primarily English; some Bengali exchanges marked [Bengali] within the segment; Sanskrit verse-phrase and a Hindi/Sanskrit devotional song line quoted.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (with audience guests)",
+    "section_type": "qa_segment",
+    "date": "1973-09-02",
+    "place": "London",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "730902_RC1_LONDON_S13",
+    "canonical_source_reference": "Room Conversation with Indian Guests, London, September 2, 1973 — segment S13",
+    "raw_text_ref": "LECTURE_730902_RC1_LONDON_S13 target markers",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "contextual_only",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": "KCKE manifest",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "730902_RC1_LONDON",
+    "lecture_title": "Room Conversation with Indian Guests",
+    "date_iso": "1973-09-02",
+    "location": "London",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "730902_RC1_LONDON_S13",
+    "segment_index": 13,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Dialogue about materialists' disbelief in astrology and next life, presenting Bhagavad-gītā as it is, non-understanding of dehāntara-prāptiḥ (BG 2.13) by political leaders and Gandhi, and the potency of chanting the holy name of Rāma even without understanding.",
+    "verse_refs": [
+      "BG_2_13"
+    ],
+    "segment_discussed_refs": [
+      "BG_2_13"
+    ],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [
+      "BG_2_13"
+    ],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "730902_RC1_LONDON_S13_T001",
+        "speaker": "Guest (5)",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, I don't.",
+        "source_text_reference": "S13 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730902_RC1_LONDON_S13_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. In Delhi, one astrologer.",
+        "source_text_reference": "S13 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730902_RC1_LONDON_S13_T003",
+        "speaker": "Guest (5)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Delhi, some astrologer said?",
+        "source_text_reference": "S13 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730902_RC1_LONDON_S13_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "confirmation",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes.",
+        "source_text_reference": "S13 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730902_RC1_LONDON_S13_T005",
+        "speaker": "Guest (5)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "What does the government of India say about that? Any comment?",
+        "source_text_reference": "S13 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730902_RC1_LONDON_S13_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That I do not know.",
+        "source_text_reference": "S13 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730902_RC1_LONDON_S13_T007",
+        "speaker": "Guest (5)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Are they going to worship there? [laughter]",
+        "source_text_reference": "S13 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730902_RC1_LONDON_S13_T008",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Well, they do not believe in astrology ... The first thing is = tathā dehāntara-prāptiḥ Bg. 2.13 ... Even Gandhi, he did not understand dehāntara-prāptiḥ ... What do you think, Bhadra Kṛṣṇa?",
+        "source_text_reference": "S13 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730902_RC1_LONDON_S13_T009",
+        "speaker": "Bhadra Kṛṣṇa",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "It's not something known.",
+        "source_text_reference": "S13 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730902_RC1_LONDON_S13_T010",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. They do not understand.",
+        "source_text_reference": "S13 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730902_RC1_LONDON_S13_T011",
+        "speaker": "Guest (6)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "[Bengali] Gandhiji ... how the name of Rāma has come when he died? ... How it has come?",
+        "source_text_reference": "S13 turn 11",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730902_RC1_LONDON_S13_T012",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Practice, practice. Raghupati rāghava rājā rāma.",
+        "source_text_reference": "S13 turn 12",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730902_RC1_LONDON_S13_T013",
+        "speaker": "Guest (6)",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "So that came at the last word.",
+        "source_text_reference": "S13 turn 13",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730902_RC1_LONDON_S13_T014",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "confirmation",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes.",
+        "source_text_reference": "S13 turn 14",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730902_RC1_LONDON_S13_T015",
+        "speaker": "Guest (6)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "It is due to his pious or practice?",
+        "source_text_reference": "S13 turn 15",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730902_RC1_LONDON_S13_T016",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Practice. That will act, that will act, that will act.",
+        "source_text_reference": "S13 turn 16",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730902_RC1_LONDON_S13_T017",
+        "speaker": "Guest (6)",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "So this was my question about how, he was not acting, but...",
+        "source_text_reference": "S13 turn 17",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730902_RC1_LONDON_S13_T018",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No. He did not know, but because he was chanting raghupati rāghava rājā rāma, that has given him this effect ... the same example, the Muhammadan ... he said 'harāma,' it effected---yes.",
+        "source_text_reference": "S13 turn 18",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730902_RC1_LONDON_S13_T019",
+        "speaker": "Guest (6)",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Everybody.",
+        "source_text_reference": "S13 turn 19",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730902_RC1_LONDON_S13_T020",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. But Gandhi may not know the purpose of Bhagavad-gītā, but as he chanted 'hā rāma,' that has been effective.",
+        "source_text_reference": "S13 turn 20",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730902_RC1_LONDON_S13_T021",
+        "speaker": "Pearl",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "I wondered what 'Rāma' meant when we say the mantra, Hare Rāma, you see.",
+        "source_text_reference": "S13 turn 21",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730902_RC1_LONDON_S13_T022",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Rāma means... [answer cut off / continued after interjection]",
+        "source_text_reference": "S13 turn 22",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730902_RC1_LONDON_S13_T023",
+        "speaker": "Guest (6)",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "So it was not due to his pious activities, it was only he was practicing.",
+        "source_text_reference": "S13 turn 23",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730902_RC1_LONDON_S13_T024",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, that is pious activity. That is pious activity.",
+        "source_text_reference": "S13 turn 24",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730902_RC1_LONDON_S13_T025",
+        "speaker": "Guest (6)",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That is why at the time of death he spoke Rāma, raghupati rāghava rājā rāma.",
+        "source_text_reference": "S13 turn 25",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730902_RC1_LONDON_S13_T026",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "He was a pious man.",
+        "source_text_reference": "S13 turn 26",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730902_RC1_LONDON_S13_T027",
+        "speaker": "Guest (6)",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "confirmation",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "He was pious man.",
+        "source_text_reference": "S13 turn 27",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730902_RC1_LONDON_S13_T028",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "confirmation",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Undoubtedly.",
+        "source_text_reference": "S13 turn 28",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "730902_RC1_LONDON_S13",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_730902_RC1_LONDON_S13_SEG",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation London 1973-09-02 — Segment S13",
+      "work_id": "730902_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 13,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "parent_node_id": "730902_RC1_LONDON",
+      "source_text_reference": "S13 full segment",
+      "canonical_source_reference": "Room Conversation, London, 1973-09-02, segment S13",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries explicit in manifest and target markers.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730902_RC1_LONDON_S13_SN_T008",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T008 — disbelief in next life; BG 2.13 not understood",
+      "work_id": "730902_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": "BG_2_13",
+      "sequence_number": 8,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "parent_node_id": "LECTURE_730902_RC1_LONDON_S13_SEG",
+      "source_text_reference": "S13 turn 8",
+      "canonical_source_reference": "Room Conversation, London, 1973-09-02, S13 turn 8",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda teaching turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730902_RC1_LONDON_S13_SN_T018",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T018 — potency of chanting Rāma without understanding",
+      "work_id": "730902_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 18,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "parent_node_id": "LECTURE_730902_RC1_LONDON_S13_SEG",
+      "source_text_reference": "S13 turn 18",
+      "canonical_source_reference": "Room Conversation, London, 1973-09-02, S13 turn 18",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda teaching turn; nāma-tattva topic flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_730902_RC1_LONDON_S13_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Well, they do not believe in astrology. Therefore they cannot take any step. They do not believe in next life, so they cannot take any step. ... Is it as good as to say that Jawaharlal Nehru has become Indra?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "parent_ref": "LECTURE_730902_RC1_LONDON_S13_SN_T008",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Those who do not believe in astrology or in the next life cannot take any step regarding such claims; because they reject rebirth they would have to discard any such report (e.g. a soul becoming Indra or a dog).",
+      "source_text_reference": "S13 turn 8",
+      "summary": "Materialists who deny the next life cannot evaluate or act upon claims about rebirth.",
+      "answers_questions": [
+        "LECTURE_730902_RC1_LONDON_S13_Q_002"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Eschatology",
+        "Epistemology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_ST_003"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated in a conversational turn; some context dependency on prior Nehru-astrologer discussion (S12).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730902_RC1_LONDON_S13_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Simply by presenting Bhagavad-gītā as it is we can defy all these rascals. Everything is there. And Bhagavad-gītā was not presented as it is. That is the defect.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "parent_ref": "LECTURE_730902_RC1_LONDON_S13_SN_T008",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "APPLICATION",
+      "chunk_text_or_pointer": "By presenting Bhagavad-gītā as it is, all materialist deniers can be defeated; the defect has been that the Gītā was not presented as it is.",
+      "source_text_reference": "S13 turn 8",
+      "summary": "Presenting the Gītā as it is refutes materialist denial.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Hermeneutics and Interpretation"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_REL_004",
+        "LECTURE_730902_RC1_LONDON_S13_REL_017"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated preaching conviction in the turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730902_RC1_LONDON_S13_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "The first thing is = tathā dehāntara-prāptiḥ Bg. 2.13. Nobody understands. And they are students of Bhagavad-gītā. Even Gandhi, he did not understand dehāntara-prāptiḥ. All these political leaders, they do not understand what is dehāntara-prāptiḥ.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "parent_ref": "LECTURE_730902_RC1_LONDON_S13_SN_T008",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "The first teaching of the Gītā is transmigration of the soul (tathā dehāntara-prāptiḥ, BG 2.13); it is not understood even by students of the Gītā, by political leaders, or by Gandhi.",
+      "source_text_reference": "S13 turn 8, turn 10",
+      "summary": "BG 2.13 transmigration is the first teaching and is not understood by materialists/leaders/Gandhi.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Eschatology",
+        "Hermeneutics and Interpretation"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_REL_003",
+        "LECTURE_730902_RC1_LONDON_S13_REL_006",
+        "LECTURE_730902_RC1_LONDON_S13_REL_007",
+        "LECTURE_730902_RC1_LONDON_S13_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse phrase quoted explicitly; the transmigration doctrine is the quoted source's, the lamentation that leaders fail to grasp it is the conversational claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730902_RC1_LONDON_S13_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "No. He did not know, but because he was chanting raghupati rāghava rājā rāma, that has given him this effect. ... Practice. That will act, that will act, that will act. ... as he chanted 'hā rāma,' that has been effective.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "parent_ref": "LECTURE_730902_RC1_LONDON_S13_SN_T018",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Gandhi, though he did not understand the purpose of the Gītā, chanted the name of Rāma by habitual practice, and that chanting gave its effect at the time of death.",
+      "source_text_reference": "S13 turns 12, 16, 18, 20",
+      "summary": "Habitual chanting of Rāma's name was effective for Gandhi despite his lack of understanding.",
+      "answers_questions": [
+        "LECTURE_730902_RC1_LONDON_S13_Q_003",
+        "LECTURE_730902_RC1_LONDON_S13_Q_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_REL_009",
+        "LECTURE_730902_RC1_LONDON_S13_REL_010"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_INS_002"
+      ],
+      "story_or_event_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated across several turns; nāma-tattva (potency of the holy name) is confidential and flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730902_RC1_LONDON_S13_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Just like the same example, the Muhammadan. He said 'hā rāma.' He wanted to speak 'harāma,' but it become 'hā rāma.' ... He did not know anything about Rāma, but the name Rāma is so powerful that although he said, 'harāma,' it effected---yes.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "parent_ref": "LECTURE_730902_RC1_LONDON_S13_SN_T018",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "The holy name of Rāma is so powerful that even when uttered without knowledge of Rāma or mispronounced (as in a man intending to say 'harāma' who produced 'hā rāma'), it is effective.",
+      "source_text_reference": "S13 turn 18",
+      "summary": "The name Rāma is so potent that it acts even when chanted without understanding or by accident.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Philology and Sanskrit Semantics"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_REL_011",
+        "LECTURE_730902_RC1_LONDON_S13_REL_014"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_ST_002"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated clearly; nāma-tattva potency is a confidential/sensitive teaching requiring senior review before doctrinal use.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730902_RC1_LONDON_S13_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "No, that is pious activity. That is pious activity. ... He was a pious man. ... Undoubtedly.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "parent_ref": "LECTURE_730902_RC1_LONDON_S13_SEG",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Chanting the holy name of Rāma is itself pious activity; Gandhi's practice of chanting made him a pious man.",
+      "source_text_reference": "S13 turns 24, 26, 28",
+      "summary": "Chanting the holy name is pious activity; Gandhi was accordingly a pious man.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_CL_006",
+        "LECTURE_730902_RC1_LONDON_S13_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_REL_015"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly and repeatedly stated in conversational turns.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_730902_RC1_LONDON_S13_ST_dehantara_praptih",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "dehāntara-prāptiḥ",
+      "legacy_transliteration": null,
+      "base_form": "dehāntara-prāpti",
+      "english_gloss": "attainment / transference to another body; transmigration of the soul",
+      "grammar_note": "Compound phrase quoted from BG 2.13 (tathā dehāntara-prāptiḥ).",
+      "source_text_reference": "S13 turn 8",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "dehāntara",
+        "prāptiḥ"
+      ],
+      "related_concepts": [
+        "Concept_Transmigration"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Phrase explicitly spoken and attributed to BG 2.13.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_730902_RC1_LONDON_S13_ST_punya",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "puṇya",
+      "legacy_transliteration": null,
+      "base_form": "puṇya",
+      "english_gloss": "pious activity; piety",
+      "grammar_note": "Rendered by Prabhupāda as 'pious activity' in the dialogue.",
+      "source_text_reference": "S13 turn 24",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_PiousActivity"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 75,
+      "confidence_band": "medium",
+      "confidence_reason": "English 'pious activity' is explicit; the Sanskrit term puṇya is inferred as the underlying term, not spoken verbatim here.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Transmigration",
+      "label": "Transmigration of the soul (dehāntara-prāpti)",
+      "type": "theological_entity",
+      "aliases": [
+        "change of body",
+        "reincarnation",
+        "dehāntara-prāptiḥ"
+      ],
+      "sanskrit_labels": [
+        "dehāntara-prāptiḥ"
+      ],
+      "description": "The soul's passage from one body to another, the first teaching of the Gītā referenced here via BG 2.13.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 turn 8"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730902_RC1_LONDON_S13_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730902_RC1_LONDON_S13_ST_dehantara_praptih"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Transmigration",
+        "Concept_ChangeOfBody",
+        "Concept_DehantaraPrapti"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly the subject of the BG 2.13 reference in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PotencyOfTheHolyName",
+      "label": "Potency of the holy name (nāma)",
+      "type": "theological_entity",
+      "aliases": [
+        "power of the holy name",
+        "nāma potency"
+      ],
+      "sanskrit_labels": [],
+      "description": "The transcendental power of the holy name, which acts even when chanted without understanding or mispronounced.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 turn 18"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730902_RC1_LONDON_S13_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HolyName",
+        "Concept_NamaPotency",
+        "Concept_PotencyOfTheHolyName"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated; nāma-tattva is confidential and flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ChantingHolyName",
+      "label": "Chanting of the holy name (nāma-japa/kīrtana)",
+      "type": "practice",
+      "aliases": [
+        "chanting",
+        "japa",
+        "practice of chanting"
+      ],
+      "sanskrit_labels": [],
+      "description": "The practice of chanting the holy name of the Lord, here Rāma, done habitually by practice.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 turn 18"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730902_RC1_LONDON_S13_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_INS_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Chanting",
+        "Concept_NamaJapa",
+        "Concept_ChantingHolyName"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Chanting as practice is directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PiousActivity",
+      "label": "Pious activity (puṇya)",
+      "type": "domain_concept",
+      "aliases": [
+        "piety",
+        "puṇya"
+      ],
+      "sanskrit_labels": [
+        "puṇya"
+      ],
+      "description": "Virtuous/pious action; here chanting the holy name is identified as pious activity.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 turn 24"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730902_RC1_LONDON_S13_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730902_RC1_LONDON_S13_ST_punya"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ethics and Character",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_PiousActivity",
+        "Concept_Punya"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated: 'that is pious activity.'",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_NextLife",
+      "label": "Next life / rebirth",
+      "type": "theological_entity",
+      "aliases": [
+        "next life",
+        "life after death",
+        "rebirth"
+      ],
+      "sanskrit_labels": [],
+      "description": "Existence of the soul in a future body after death; its denial by materialists is noted.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 turn 8"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730902_RC1_LONDON_S13_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_NextLife",
+        "Concept_Rebirth",
+        "Concept_LifeAfterDeath"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced as the thing materialists deny.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BhagavadGitaAsItIs",
+      "label": "Bhagavad-gītā As It Is (presentation)",
+      "type": "domain_concept",
+      "aliases": [
+        "presenting Gītā as it is"
+      ],
+      "sanskrit_labels": [],
+      "description": "The faithful, undistorted presentation of the Bhagavad-gītā, by which materialist denial can be defeated.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 turn 8"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730902_RC1_LONDON_S13_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_INS_001"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BhagavadGitaAsItIs",
+        "Concept_FaithfulPresentationOfGita"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly referenced as the preaching instrument.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_MahatmaGandhi",
+      "label": "Mahatma Gandhi",
+      "type": "person",
+      "aliases": [
+        "Gandhi",
+        "Gandhiji"
+      ],
+      "sanskrit_labels": [],
+      "description": "Indian political leader, cited as a student of the Gītā who did not understand dehāntara-prāptiḥ yet chanted Rāma's name by practice and was pious.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 turn 8",
+        "S13 turn 18"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730902_RC1_LONDON_S13_IC_003",
+        "LECTURE_730902_RC1_LONDON_S13_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_CL_004",
+        "LECTURE_730902_RC1_LONDON_S13_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_MahatmaGandhi",
+        "Person_Gandhi"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly multiple times.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_JawaharlalNehru",
+      "label": "Jawaharlal Nehru",
+      "type": "person",
+      "aliases": [
+        "Nehru"
+      ],
+      "sanskrit_labels": [],
+      "description": "Indian political leader, named in a hypothetical about rebirth claims ('Jawaharlal Nehru has become Indra').",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 turn 8"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730902_RC1_LONDON_S13_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_JawaharlalNehru",
+        "Person_Nehru"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly in a hypothetical example.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Place_Delhi",
+      "label": "Delhi",
+      "type": "place",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "City in India; location of the astrologer referred to in the dialogue.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730902_RC1_LONDON_S13_ST_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Genealogy and Dynasties"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Place_Delhi"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_730902_RC1_LONDON_S13_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "They do not believe in next life, so they cannot take any step ... because they do not believe in next life, so what is the use of taking step?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "claim_text": "Those who do not believe in astrology or in the next life cannot evaluate or act upon claims about rebirth; denying the next life, they would have to discard any such report.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S13 turn 8",
+      "basis_chunk_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_EV_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated clearly in a conversational turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730902_RC1_LONDON_S13_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Simply by presenting Bhagavad-gītā as it is we can defy all these rascals. Everything is there. And Bhagavad-gītā was not presented as it is. That is the defect.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "claim_text": "By presenting the Bhagavad-gītā as it is, all materialist deniers can be defeated; the defect has been that it was not presented as it is.",
+      "claim_type": "application",
+      "source_text_reference": "S13 turn 8",
+      "basis_chunk_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_EV_002"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730902_RC1_LONDON_S13_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The first thing is = tathā dehāntara-prāptiḥ Bg. 2.13. Nobody understands. ... Even Gandhi, he did not understand dehāntara-prāptiḥ. All these political leaders, they do not understand what is dehāntara-prāptiḥ.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "claim_text": "The transmigration of the soul (tathā dehāntara-prāptiḥ, BG 2.13) is the first teaching of the Gītā, yet it is not understood even by students of the Gītā, by political leaders, or by Gandhi.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S13 turn 8, turn 10",
+      "basis_chunk_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_IC_003"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse phrase quoted; the doctrine belongs to the quoted BG 2.13, the assessment of non-understanding is the conversational claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730902_RC1_LONDON_S13_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "He did not know, but because he was chanting raghupati rāghava rājā rāma, that has given him this effect. ... But Gandhi may not know the purpose of Bhagavad-gītā, but as he chanted 'hā rāma,' that has been effective.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "claim_text": "Gandhi, although he did not understand the purpose of the Gītā, chanted the name of Rāma by habitual practice, and that chanting was effective for him at the time of death.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S13 turns 12, 16, 18, 20",
+      "basis_chunk_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated across turns; nāma-tattva flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730902_RC1_LONDON_S13_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "He did not know anything about Rāma, but the name Rāma is so powerful that although he said, 'harāma,' it effected---yes.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "claim_text": "The holy name of Rāma is so powerful that it is effective even when uttered without any knowledge of Rāma or mispronounced.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S13 turn 18",
+      "basis_chunk_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 81,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated clearly; confidential nāma-tattva — requires senior review before doctrinal use.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730902_RC1_LONDON_S13_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "No, that is pious activity. That is pious activity.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "claim_text": "Chanting the holy name of Rāma is itself pious activity.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S13 turn 24",
+      "basis_chunk_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_EV_006"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly and repeatedly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730902_RC1_LONDON_S13_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "He was a pious man. ... Undoubtedly.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "claim_text": "Gandhi was a pious man, by virtue of his habitual chanting of the name of Rāma.",
+      "claim_type": "historical",
+      "source_text_reference": "S13 turns 26, 28",
+      "basis_chunk_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_EV_006"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly affirmed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_730902_RC1_LONDON_S13_REL_001",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "source_node_id": "LECTURE_730902_RC1_LONDON_S13_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_730902_RC1_LONDON_S13_SN_T008",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S13 turn 8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment is explicit.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730902_RC1_LONDON_S13_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "source_node_id": "LECTURE_730902_RC1_LONDON_S13_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_730902_RC1_LONDON_S13_SN_T018",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S13 turn 18",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment is explicit.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730902_RC1_LONDON_S13_REL_003",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "source_node_id": "LECTURE_730902_RC1_LONDON_S13_SN_T008",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730902_RC1_LONDON_S13_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 turn 8",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's turn directly states this claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730902_RC1_LONDON_S13_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "source_node_id": "LECTURE_730902_RC1_LONDON_S13_SN_T008",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730902_RC1_LONDON_S13_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 turn 8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_EV_002"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn states the preaching conviction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730902_RC1_LONDON_S13_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "source_node_id": "LECTURE_730902_RC1_LONDON_S13_SN_T008",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730902_RC1_LONDON_S13_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 turn 8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_EV_001"
+      ],
+      "domain_tags": [
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn states this claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730902_RC1_LONDON_S13_REL_006",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "source_node_id": "LECTURE_730902_RC1_LONDON_S13_SN_T008",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_730902_RC1_LONDON_S13_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S13 turn 8",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "The verse phrase 'tathā dehāntara-prāptiḥ Bg. 2.13' is quoted in the turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730902_RC1_LONDON_S13_REL_007",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "source_node_id": "LECTURE_730902_RC1_LONDON_S13_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_730902_RC1_LONDON_S13_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 turn 8",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Ontology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "BG 2.13, Prabhupāda-translated/commented, supports the transmigration claim; quoted-source authority P0A retained on this edge.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted source keeps its own P0A authority; the surrounding conversational claim remains P0C.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730902_RC1_LONDON_S13_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "source_node_id": "LECTURE_730902_RC1_LONDON_S13_SN_T018",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_730902_RC1_LONDON_S13_CIT_002",
+      "target_node_type": "Song",
+      "source_text_reference": "S13 turns 12, 18, 25",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "The devotional line 'raghupati rāghava rājā rāma' is quoted within the turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730902_RC1_LONDON_S13_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "source_node_id": "LECTURE_730902_RC1_LONDON_S13_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "SUPPORTS_CLAIM",
+      "target_node_id": "LECTURE_730902_RC1_LONDON_S13_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 turns 11-28",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "The Gandhi narrative supports the claim about effective chanting; sensitive nāma-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730902_RC1_LONDON_S13_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "source_node_id": "LECTURE_730902_RC1_LONDON_S13_ST_002",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_730902_RC1_LONDON_S13_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 turn 18",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "The Muhammadan example illustrates the potency claim; sensitive nāma-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730902_RC1_LONDON_S13_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "source_node_id": "LECTURE_730902_RC1_LONDON_S13_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Person_MahatmaGandhi",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 turns 11-28",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Gandhi is the central character of the narrative.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730902_RC1_LONDON_S13_REL_013",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "source_node_id": "LECTURE_730902_RC1_LONDON_S13_CL_003",
+      "source_node_type": "Claim",
+      "relationship_type": "DESCRIBES",
+      "target_node_id": "Concept_Transmigration",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 turn 8",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim is about the concept of transmigration.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730902_RC1_LONDON_S13_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "source_node_id": "LECTURE_730902_RC1_LONDON_S13_CL_005",
+      "source_node_type": "Claim",
+      "relationship_type": "DESCRIBES",
+      "target_node_id": "Concept_PotencyOfTheHolyName",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 turn 18",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 81,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim describes the potency of the holy name.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730902_RC1_LONDON_S13_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "source_node_id": "Concept_ChantingHolyName",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_PiousActivity",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 turn 24",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_EV_006"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda identifies the chanting as pious activity ('that is pious activity').",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730902_RC1_LONDON_S13_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "source_node_id": "LECTURE_730902_RC1_LONDON_S13_CL_001",
+      "source_node_type": "Claim",
+      "relationship_type": "DESCRIBES",
+      "target_node_id": "Concept_NextLife",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 turn 8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_EV_001"
+      ],
+      "domain_tags": [
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim concerns disbelief in the next life.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730902_RC1_LONDON_S13_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "source_node_id": "LECTURE_730902_RC1_LONDON_S13_CL_002",
+      "source_node_type": "Claim",
+      "relationship_type": "REFERENCES",
+      "target_node_id": "Concept_BhagavadGitaAsItIs",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 turn 8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_EV_002"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim centers on presenting the Gītā as it is.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730902_RC1_LONDON_S13_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "source_node_id": "LECTURE_730902_RC1_LONDON_S13_Q_003",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_730902_RC1_LONDON_S13_ANS_003",
+      "target_node_type": "Answer",
+      "source_text_reference": "S13 turns 11, 12, 18",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Guest(6)'s question about how Rāma's name came at death is answered by Prabhupāda's 'practice/chanting' reply.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730902_RC1_LONDON_S13_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "source_node_id": "LECTURE_730902_RC1_LONDON_S13_ST_003",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Person_JawaharlalNehru",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 turn 8",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Nehru is named in the astrology/rebirth example.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730902_RC1_LONDON_S13_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "source_node_id": "LECTURE_730902_RC1_LONDON_S13_ST_003",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_PLACE",
+      "target_node_id": "Place_Delhi",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 turn 2",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Delhi named as the location of the astrologer.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_730902_RC1_LONDON_S13_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S13 turn 8",
+      "canonical_source_reference": "Room Conversation, London, 1973-09-02, S13 turn 8",
+      "raw_text_pointer": "They do not believe in next life, so they cannot take any step.",
+      "short_evidence_phrase": "They do not believe in next life, so they cannot take any step.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly quoted conversational statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730902_RC1_LONDON_S13_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S13 turn 8",
+      "canonical_source_reference": "Room Conversation, London, 1973-09-02, S13 turn 8",
+      "raw_text_pointer": "Simply by presenting Bhagavad-gītā as it is we can defy all these rascals.",
+      "short_evidence_phrase": "presenting Bhagavad-gītā as it is we can defy all these rascals",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly quoted.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730902_RC1_LONDON_S13_EV_003",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S13 turn 8",
+      "canonical_source_reference": "Bhagavad-gītā 2.13 (quoted phrase 'tathā dehāntara-prāptiḥ')",
+      "raw_text_pointer": "The first thing is = tathā dehāntara-prāptiḥ Bg. 2.13.",
+      "short_evidence_phrase": "tathā dehāntara-prāptiḥ Bg. 2.13",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verse phrase quoted and explicitly referenced to BG 2.13.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730902_RC1_LONDON_S13_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S13 turns 12, 18, 20",
+      "canonical_source_reference": "Room Conversation, London, 1973-09-02, S13 turns 12-20",
+      "raw_text_pointer": "because he was chanting raghupati rāghava rājā rāma, that has given him this effect.",
+      "short_evidence_phrase": "chanting raghupati rāghava rājā rāma ... has given him this effect",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 83,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly quoted; sensitive nāma-tattva topic.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730902_RC1_LONDON_S13_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S13 turn 18",
+      "canonical_source_reference": "Room Conversation, London, 1973-09-02, S13 turn 18",
+      "raw_text_pointer": "the name Rāma is so powerful that although he said, 'harāma,' it effected---yes.",
+      "short_evidence_phrase": "the name Rāma is so powerful ... it effected",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 81,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly quoted; confidential nāma-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730902_RC1_LONDON_S13_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S13 turns 24, 26, 28",
+      "canonical_source_reference": "Room Conversation, London, 1973-09-02, S13 turns 24-28",
+      "raw_text_pointer": "No, that is pious activity. ... He was a pious man. ... Undoubtedly.",
+      "short_evidence_phrase": "that is pious activity ... He was a pious man",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly quoted.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_730902_RC1_LONDON_S13_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "Bg. 2.13",
+      "citation_text_or_pointer": "tathā dehāntara-prāptiḥ",
+      "quoted_text_as_appears": "tathā dehāntara-prāptiḥ Bg. 2.13",
+      "quoted_text_iast": "tathā dehāntara-prāptiḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 2.13",
+      "appears_in_paragraph_id": "LECTURE_730902_RC1_LONDON_S13_SN_T008",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_SN_T008"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_Transmigration"
+      ],
+      "normalized_reference_candidate": "BG_2_13",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva / translated and commented by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "tathā dehāntara-prāptiḥ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_2_13",
+      "linked_prabhupada_translation_node_candidate_id": "BG_2_13_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_2_13_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_2_13"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S13 turn 8",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse phrase and reference 'Bg. 2.13' explicit; partial quote of the fourth pāda of BG 2.13.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_730902_RC1_LONDON_S13_CIT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Raghupati Rāghava Rājā Rāma (Rāma Dhun / devotional song line)",
+      "source_reference": "Raghupati rāghava rājā rāma",
+      "citation_text_or_pointer": "Raghupati rāghava rājā rāma",
+      "quoted_text_as_appears": "Raghupati rāghava rājā rāma",
+      "quoted_text_iast": "raghupati rāghava rājā rāma",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": null,
+      "appears_in_paragraph_id": "LECTURE_730902_RC1_LONDON_S13_SN_T018",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_SN_T018"
+      ],
+      "citation_function": "illustrates_point",
+      "supports_claim_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_ChantingHolyName",
+        "Concept_PotencyOfTheHolyName"
+      ],
+      "normalized_reference_candidate": null,
+      "quoted_source_work_type": "cultural_devotional_song",
+      "quoted_source_category": "cultural_devotional_song",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "other",
+      "quoted_source_original_language": "Hindi",
+      "quoted_text_language_code": "hi",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "bhajan / Rāma dhun",
+      "quoted_source_opening_words": "raghupati rāghava rājā rāma",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": null,
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 60,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S13 turns 12, 18, 25",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "CULT1",
+      "authority_family": "CULTURAL_PREACHING_SUPPORT",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "A well-known devotional song line quoted; category cultural devotional song, not a formal scripture.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "quoted_source_authority_code": "CULT1",
+      "quoted_source_authority_family": "CULTURAL_PREACHING_SUPPORT",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_730902_RC1_LONDON_S13_REFUTEDVIEW_001",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Denial / non-understanding of transmigration and the next life",
+      "view_summary": "Materialists, government leaders, and political figures (including Gandhi as a student of the Gītā) do not believe in or do not understand the transmigration of the soul (dehāntara-prāptiḥ) and the next life.",
+      "who_or_what_holds_view": "Materialists, the government of India (as described), political leaders, Gandhi",
+      "refuted_by_claim_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_CL_003"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_CL_003"
+      ],
+      "source_text_reference": "S13 turn 8, turn 10",
+      "refutation_reason": "By presenting Bhagavad-gītā as it is, beginning with BG 2.13 (dehāntara-prāptiḥ), the transmigration of the soul and continuity of life after death are established.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Eschatology",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "The denial/non-understanding is explicitly named and corrected in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_730902_RC1_LONDON_S13_INS_001",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "authority_instruction",
+      "instruction": "Present the Bhagavad-gītā as it is (beginning with BG 2.13, dehāntara-prāptiḥ) to defeat materialist denial of the soul and the next life.",
+      "basis_claim_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_CL_002",
+        "LECTURE_730902_RC1_LONDON_S13_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_BhagavadGitaAsItIs",
+        "Concept_Transmigration"
+      ],
+      "source_text_reference": "S13 turn 8",
+      "application_domains": [
+        "preaching_content",
+        "class_material"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "confidence_score_percent": 83,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Practical preaching conclusion drawn directly from the turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_730902_RC1_LONDON_S13_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "Chant the holy name of the Lord by regular practice; the name is potent and the chanting acts even for one who does not fully understand.",
+      "basis_claim_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_CL_004",
+        "LECTURE_730902_RC1_LONDON_S13_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_ChantingHolyName",
+        "Concept_PotencyOfTheHolyName"
+      ],
+      "source_text_reference": "S13 turns 16, 18",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "confidence_score_percent": 80,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction inferred from the emphatic 'Practice. That will act' statements; nāma-tattva flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_730902_RC1_LONDON_S13_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "historical_event",
+      "title_or_short_label": "Gandhi chanting Rāma's name at death",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Gandhi, though not understanding the purpose of the Gītā, habitually chanted 'raghupati rāghava rājā rāma' and uttered 'hā rāma' at the time of death; Prabhupāda explains this was effective because of his practice of chanting, which is pious activity, and that he was a pious man.",
+      "characters_or_persons": [
+        "Mahatma Gandhi"
+      ],
+      "places": [],
+      "time_context": "At the time of Gandhi's death",
+      "source_text_reference": "S13 turns 11-28",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_CL_004",
+        "LECTURE_730902_RC1_LONDON_S13_CL_006",
+        "LECTURE_730902_RC1_LONDON_S13_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_ChantingHolyName",
+        "Concept_PotencyOfTheHolyName",
+        "Person_MahatmaGandhi"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_IC_004",
+        "LECTURE_730902_RC1_LONDON_S13_IC_006"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "senior_review_required": true,
+      "confidence_reason": "Narrated by Prabhupāda; touches confidential nāma-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Conversational (P0C) illustration; not to be used to define siddhānta on the potency of the holy name without higher (P0A/S1/S2) support.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "LECTURE_730902_RC1_LONDON_S13_ST_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "preaching_example",
+      "title_or_short_label": "The Muhammadan who said 'hā rāma'",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "A Muhammadan who intended to say 'harāma' instead uttered 'hā rāma'; though he knew nothing of Rāma, the name was so powerful that it was effective.",
+      "characters_or_persons": [
+        "an unnamed Muhammadan"
+      ],
+      "places": [],
+      "time_context": null,
+      "source_text_reference": "S13 turn 18",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_PotencyOfTheHolyName"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_IC_005"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "senior_review_required": true,
+      "confidence_reason": "Prabhupāda's illustrative anecdote; confidential nāma-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Conversational illustration; not a doctrinal definition of nāma potency.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "LECTURE_730902_RC1_LONDON_S13_ST_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "argument_context",
+      "title_or_short_label": "Delhi astrologer and the Nehru rebirth claim",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda refers to an astrologer in Delhi (continuing a point from the prior segment) and poses the hypothetical that someone might say Jawaharlal Nehru has become Indra; materialists who deny the next life cannot evaluate or act upon such claims.",
+      "characters_or_persons": [
+        "Jawaharlal Nehru",
+        "an astrologer in Delhi"
+      ],
+      "places": [
+        "Delhi"
+      ],
+      "time_context": null,
+      "source_text_reference": "S13 turns 2, 8",
+      "teaching_purpose": "establishes_dialogue_context",
+      "related_claim_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_CL_001"
+      ],
+      "related_concept_ids": [
+        "Person_JawaharlalNehru",
+        "Place_Delhi",
+        "Concept_NextLife"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_IC_001"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Dialogue context partly continues the Nehru-astrologer discussion of S12; the Delhi astrologer and Nehru hypothetical are within this segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "The full astrologer claim (Nehru becoming a dog) belongs to segment S12; see cross_segment_link_candidates.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Bhakti Science",
+    "Ontology",
+    "Jiva-tattva",
+    "Eschatology",
+    "Epistemology",
+    "Comparative Philosophy",
+    "Sādhana and Practice",
+    "Preaching and Mission Layer",
+    "Hermeneutics and Interpretation",
+    "History / Sacred History",
+    "Ethics and Character"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_730902_RC1_LONDON_S13_SVF_001",
+      "topic": "nama-tattva (potency of the holy name)",
+      "related_node_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_CL_004",
+        "LECTURE_730902_RC1_LONDON_S13_CL_005",
+        "Concept_PotencyOfTheHolyName",
+        "LECTURE_730902_RC1_LONDON_S13_ST_001",
+        "LECTURE_730902_RC1_LONDON_S13_ST_002"
+      ],
+      "reason": "Statements on the holy name acting even without understanding / when mispronounced are confidential nāma-tattva; flagged for senior review.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "analogies",
+      "layer_or_field": "analogies",
+      "description": "No comparison-type analogy is present; the Gandhi and Muhammadan items are narrative examples (stories), not analogies, and are emitted under stories_or_events.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "No ordered/causal/stage sequence is developed in this segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "Timestamps are not provided; timestamp_status is PENDING_ALIGNMENT. Segment-prefixed IDs and turn references preserve alignment.",
+      "impact": "low",
+      "action_required": "align_timestamps_later"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "The input manifest tagged Prabhupāda speaker_turns as P0B, but this unit is a Room Conversation (RC1) which the governing authority-inheritance rule classifies as P0C (SRILA_PRABHUPADA_CONVERSATIONAL, can_define_siddhanta=false). All extracted Prabhupāda nodes were therefore emitted as P0C. A human may review whether any statement warrants higher authority; the pipeline must not silently escalate.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Potency of the holy name (nāma-tattva) and the avatāra Rāma are touched; relevant claims, concepts, and stories carry senior_review_required=true.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "CROSS_SEGMENT_ANSWER_PENDING",
+      "detail": "Pearl's question on the meaning of 'Rāma' (turn 21) receives only a cut-off beginning ('Rāma means...') in turn 22; a fuller answer, if any, lies outside this segment.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "The Delhi astrologer / Nehru-rebirth material continues a thread begun in S12 (the astrologer claim that Nehru became a dog); recorded as a cross_segment_link_candidate, not imported.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "Turn 11 is marked [Bengali]; the Bengali portion is not transcribed in Latin and its exact content is partially inaccessible.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 7,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 6,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "PASS",
+    "blocking_issues": [],
+    "warnings": [
+      "Prabhupāda turns emitted as P0C per RC-unit authority-inheritance rule, overriding the input manifest's P0B tagging (see validation_warnings).",
+      "nāma-tattva claims/stories flagged NEEDS_SENIOR_REVIEW."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_730902_RC1_LONDON_S13_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "730902_RC1_LONDON_S13_T005",
+      "question_text_or_pointer": "What does the government of India say about that? Any comment?",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S13 turn 5",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_730902_RC1_LONDON_S13_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "730902_RC1_LONDON_S13_T007",
+      "question_text_or_pointer": "Are they going to worship there?",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S13 turn 7",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Audience question, partly rhetorical; answered by Prabhupāda's extended reply.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_730902_RC1_LONDON_S13_Q_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "730902_RC1_LONDON_S13_T011",
+      "question_text_or_pointer": "Gandhi was not a devotee and could not understand the Gītā, but how did the name of Rāma come at his death?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_ANS_003"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S13 turn 11",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit audience question (partly in Bengali) answered within the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_730902_RC1_LONDON_S13_Q_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "730902_RC1_LONDON_S13_T015",
+      "question_text_or_pointer": "It is due to his pious [activity] or [his] practice?",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_ANS_004"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S13 turn 15",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit clarifying question answered by 'Practice.'",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_730902_RC1_LONDON_S13_Q_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "730902_RC1_LONDON_S13_T021",
+      "question_text_or_pointer": "I wondered what 'Rāma' meant when we say the mantra, Hare Rāma.",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [],
+      "cross_segment_answer_candidate_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_CSL_002"
+      ],
+      "source_text_reference": "S13 turn 21",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's answer ('Rāma means...') is cut off in turn 22; a fuller answer, if any, lies outside this segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_730902_RC1_LONDON_S13_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "answered_by_turn_id": "730902_RC1_LONDON_S13_T006",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_Q_001"
+      ],
+      "basis_claim_ids": [],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S13 turn 6",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "'That I do not know' directly answers the question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_730902_RC1_LONDON_S13_ANS_002",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "answered_by_turn_id": "730902_RC1_LONDON_S13_T008",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_Q_002"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_CL_001",
+        "LECTURE_730902_RC1_LONDON_S13_CL_002",
+        "LECTURE_730902_RC1_LONDON_S13_CL_003"
+      ],
+      "answer_scope": "general_teaching",
+      "source_text_reference": "S13 turn 8",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Extended teaching turn responding to the audience and pivoting to the Gītā.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_730902_RC1_LONDON_S13_ANS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "answered_by_turn_id": "730902_RC1_LONDON_S13_T018",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_Q_003"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_CL_004",
+        "LECTURE_730902_RC1_LONDON_S13_CL_005"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S13 turns 12, 18, 20",
+      "confidence_score_percent": 84,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Answers how Rāma's name came at Gandhi's death (practice/chanting); nāma-tattva flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_730902_RC1_LONDON_S13_ANS_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730902_RC1_LONDON_S13"
+      ],
+      "answered_by_turn_id": "730902_RC1_LONDON_S13_T016",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_Q_004"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_730902_RC1_LONDON_S13_CL_004"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S13 turn 16",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "'Practice. That will act' directly answers the pious-vs-practice question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_730902_RC1_LONDON_S13_CSL_001",
+      "link_type": "refers_back_to",
+      "from_node_id": "LECTURE_730902_RC1_LONDON_S13_ST_003",
+      "to_segment_id": "730902_RC1_LONDON_S12",
+      "to_reference_hint": "The astrologer's claim that Jawaharlal Nehru became a dog in Sweden (the specific claim is stated in S12).",
+      "evidence_span_or_pointer": "S13 turn 2 'In Delhi, one astrologer'; refers to the Nehru-astrologer discussion opened in S12.",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The Delhi astrologer reference clearly continues the S12 thread.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_730902_RC1_LONDON_S13_CSL_002",
+      "link_type": "question_answered_by",
+      "from_node_id": "LECTURE_730902_RC1_LONDON_S13_Q_005",
+      "to_segment_id": "730902_RC1_LONDON_S14",
+      "to_reference_hint": "Pearl's question on the meaning of 'Rāma' begins to be answered ('Rāma means...') and the discussion continues into S14; a fuller meaning is not completed within S13.",
+      "evidence_span_or_pointer": "S13 turn 22 'Rāma means...' (cut off).",
+      "confidence_score_percent": 55,
+      "senior_review_required": false,
+      "confidence_band": "very_low",
+      "confidence_reason": "The continuation is uncertain; the answer may not be completed in S14 either.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_730902_RC1_LONDON_S13_CSL_003",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_730902_RC1_LONDON_S13_ST_001",
+      "to_segment_id": "730902_RC1_LONDON_S14",
+      "to_reference_hint": "The discussion of Gandhi, his chanting of Rāma, and his resulting destination continues in S14.",
+      "evidence_span_or_pointer": "S13 turns 11-28 (Gandhi/Rāma discussion continues past the segment boundary).",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The Gandhi topic is manifestly carried into the next segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No unrepresentable domain, node, relationship, or chunk/claim type emerged; the segment is well covered by existing schema (dialogue, scriptural citation, nāma-tattva teaching, narrative examples).",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_730902_RC1_LONDON_S13",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Canonical/global concept and person/place IDs (Concept_*, Person_*, Place_*) intentionally use registry-style stable IDs per P0.5; all segment-specific objects use the LECTURE_730902_RC1_LONDON_S13_ prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "the name Rāma is so powerful that although he said, 'harāma,' it effected",
+        "node_ids": [
+          "LECTURE_730902_RC1_LONDON_S13_CL_005",
+          "LECTURE_730902_RC1_LONDON_S13_ST_002"
+        ],
+        "reason": "Potency of the holy name even when chanted without understanding/mispronounced is a confidential nāma-tattva teaching that can be over-generalised; requires qualified presentation (cf. nāma-aparādha noted in S14)."
+      }
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Present the potency of the holy name together with the śāstric context that offenseless chanting and avoidance of nāma-aparādha are required for full benefit.",
+    "notes": "Kept as spoken; flagged, not altered."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: quality_report taken from continuation; question_nodes taken from continuation; answer_nodes taken from continuation; cross_segment_link_candidates taken from continuation; emergent_discoveries taken from continuation; id_validation taken from continuation; relationship_direction_validation taken from continuation; siddhanta_risk_validation taken from continuation; repair_log taken from continuation; postprocessing_status taken from continuation; overall_status taken from continuation; validation_report taken from continuation. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-10-25T16:42:44"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Human review of the P0C-vs-P0B authority decision (manifest tagged turns P0B; RC-unit rule mandates P0C).",
+      "Senior devotee review of nāma-tattva claims/stories before any doctrinal use."
+    ],
+    "minor_improvements": [
+      "Align timestamps when available.",
+      "Confirm whether Pearl's 'what does Rāma mean' question is answered in a later segment."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

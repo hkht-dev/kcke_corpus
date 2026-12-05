@@ -1,0 +1,3586 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_730811_RC1_PARIS_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 96,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "730811_RC1_PARIS_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "730811_RC1_PARIS.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_730811_RC1_PARIS_S01",
+    "lecture_id": "730811_RC1_PARIS",
+    "title": "Room Conversation",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "730811_RC1_PARIS_S01",
+    "segment_index": 1,
+    "total_segments": 11,
+    "previous_segment_id": null,
+    "next_segment_id": "730811_RC1_PARIS_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 730811_RC1_PARIS_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 730811_RC1_PARIS_S01>>>",
+    "lecture_topic_refs": [
+      "BG_13_3"
+    ],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [
+      "BG_13_3"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 78,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with quoted Sanskrit verses (BG 13.3, SB 11.2.42) in IAST within the transcript.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); audience devotees (Shivananda, Bhagavān, Haṁsadūta, Boy)",
+    "section_type": "qa_segment",
+    "date": "1973-08-11",
+    "place": "Paris",
+    "language": "en",
+    "edition_or_collection": "PRABHUPADA_LECTURES / Conversations",
+    "source_path_or_reference": "730811_RC1_PARIS / segment S01",
+    "canonical_source_reference": "Room Conversation, Paris, August 11, 1973 — segment S01",
+    "raw_text_ref": "LECTURE_730811_RC1_PARIS_S01 target segment text",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "730811_RC1_PARIS",
+    "lecture_title": "Room Conversation",
+    "date_iso": "1973-08-11",
+    "location": "Paris",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "730811_RC1_PARIS_S01",
+    "segment_index": 1,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Target segment S01 (Gopal Ban story; invitation to question; Q&A on nature of transcendental knowledge and on the term kṣetrajña).",
+    "verse_refs": [
+      "BG_13_3",
+      "SB_11_2_42"
+    ],
+    "segment_discussed_refs": [
+      "BG_13_3"
+    ],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [
+      "BG_13_3"
+    ],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "730811_RC1_PARIS_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Gopal Ban story + application to foolish scientists + political diplomacy + aside about chanting sixteen rounds.",
+        "source_text_reference": "S01 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730811_RC1_PARIS_S01_T002",
+        "speaker": "Boy",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "I'm trying the best I can.",
+        "source_text_reference": "S01 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730811_RC1_PARIS_S01_T003",
+        "speaker": "Haṁsadūta",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "He says trying the best to do so.",
+        "source_text_reference": "S01 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730811_RC1_PARIS_S01_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Something is better than nothing. Invites questions. Quotes Kṣetra-kṣetrajñayor jñānam (Bg 13.3).",
+        "source_text_reference": "S01 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730811_RC1_PARIS_S01_T005",
+        "speaker": "Shivananda",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Question on nature of transcendental knowledge; how it burns reactions of sinful activity like fire.",
+        "source_text_reference": "S01 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730811_RC1_PARIS_S01_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Engage mind in transcendental topics → nonsense topics burned down. Quotes Bhaktiḥ pareśānubhavo viraktir anya (SB 11.2.42). The test of devotion is detachment; devotees lose interest in worldly topics/cinema.",
+        "source_text_reference": "S01 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730811_RC1_PARIS_S01_T007",
+        "speaker": "Bhagavān",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Śrīla Prabhupāda, the word kṣetrajña...",
+        "source_text_reference": "S01 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730811_RC1_PARIS_S01_T008",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "clarification",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Eh?",
+        "source_text_reference": "S01 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730811_RC1_PARIS_S01_T009",
+        "speaker": "Bhagavān",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Kṣetrajña, the knower of the body.",
+        "source_text_reference": "S01 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730811_RC1_PARIS_S01_T010",
+        "speaker": "Haṁsadūta",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "sa",
+        "turn_script": "Latin",
+        "text_or_pointer": "Kṣetrajña.",
+        "source_text_reference": "S01 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730811_RC1_PARIS_S01_T011",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "clarification",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "sa",
+        "turn_script": "Latin",
+        "text_or_pointer": "Kṣetrajña.",
+        "source_text_reference": "S01 turn 11",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730811_RC1_PARIS_S01_T012",
+        "speaker": "Bhagavān",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Is kṣetrajña the title for one who differentiates himself from the body, or also for one who cannot make that distinction?",
+        "source_text_reference": "S01 turn 12",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730811_RC1_PARIS_S01_T013",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No. Anyone who knows (he is distinct from the body) is the knower; example: everyone sitting on the floor knows he is not the floor; he is different from the floor. Is it very difficult? (answer continues into S02).",
+        "source_text_reference": "S01 turn 13",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "730811_RC1_PARIS_S01",
+    "paragraphs": [
+      {
+        "paragraph_id": "730811_RC1_PARIS_S01_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "Gopal Ban story and application to scientists / political diplomacy.",
+        "source_text_reference": "S01 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "730811_RC1_PARIS_S01_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "Answer on transcendental knowledge and detachment (SB 11.2.42).",
+        "source_text_reference": "S01 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "730811_RC1_PARIS_S01_P003",
+        "paragraph_number": 3,
+        "paragraph_text_or_pointer": "Answer on kṣetrajña / floor example.",
+        "source_text_reference": "S01 turn 13",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "730811_RC1_PARIS_S01_SEG",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation Paris 1973-08-11, Segment S01",
+      "work_id": "730811_RC1_PARIS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "parent_node_id": "730811_RC1_PARIS",
+      "source_text_reference": "S01 full segment",
+      "canonical_source_reference": "Room Conversation, Paris, Aug 11 1973, S01",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity directly given in input manifest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "730811_RC1_PARIS_S01_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 1 (Gopal Ban story)",
+      "work_id": "730811_RC1_PARIS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "parent_node_id": "730811_RC1_PARIS_S01_SEG",
+      "source_text_reference": "S01 turn 1",
+      "canonical_source_reference": "Room Conversation Paris 1973-08-11 S01 T001",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "730811_RC1_PARIS_S01_T004",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 4 (invites questions, quotes Bg 13.3)",
+      "work_id": "730811_RC1_PARIS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "parent_node_id": "730811_RC1_PARIS_S01_SEG",
+      "source_text_reference": "S01 turn 4",
+      "canonical_source_reference": "Room Conversation Paris 1973-08-11 S01 T004",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "730811_RC1_PARIS_S01_T005",
+      "node_type": "Question",
+      "label": "Shivananda question (nature of transcendental knowledge)",
+      "work_id": "730811_RC1_PARIS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 5,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "parent_node_id": "730811_RC1_PARIS_S01_SEG",
+      "source_text_reference": "S01 turn 5",
+      "canonical_source_reference": "Room Conversation Paris 1973-08-11 S01 T005",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "730811_RC1_PARIS_S01_T006",
+      "node_type": "Answer",
+      "label": "Prabhupāda answer (transcendental topics burn material interest)",
+      "work_id": "730811_RC1_PARIS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 6,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_11_2_42"
+      ],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "parent_node_id": "730811_RC1_PARIS_S01_SEG",
+      "source_text_reference": "S01 turn 6",
+      "canonical_source_reference": "Room Conversation Paris 1973-08-11 S01 T006",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "730811_RC1_PARIS_S01_T012",
+      "node_type": "Question",
+      "label": "Bhagavān question (meaning/title of kṣetrajña)",
+      "work_id": "730811_RC1_PARIS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 12,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "parent_node_id": "730811_RC1_PARIS_S01_SEG",
+      "source_text_reference": "S01 turn 12",
+      "canonical_source_reference": "Room Conversation Paris 1973-08-11 S01 T012",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "730811_RC1_PARIS_S01_T013",
+      "node_type": "Answer",
+      "label": "Prabhupāda answer (knower is one distinct from the body; floor example)",
+      "work_id": "730811_RC1_PARIS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 13,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "parent_node_id": "730811_RC1_PARIS_S01_SEG",
+      "source_text_reference": "S01 turn 13",
+      "canonical_source_reference": "Room Conversation Paris 1973-08-11 S01 T013",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit speaker marker; jīva-tattva sensitive; answer continues into S02.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "730811_RC1_PARIS_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "His name was Gopal Ban... 'you can pass stool, but if you urine one drop, I'll kill you.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "parent_ref": "730811_RC1_PARIS_S01_T001",
+      "parent_paragraph_id": "730811_RC1_PARIS_S01_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "The joker Gopal Ban, serving King Kṛṣṇacandra, outwits a man bribed to defile his newly built house by permitting him to pass stool but threatening to kill him if even one drop of urine falls — making the defilement practically impossible.",
+      "source_text_reference": "S01 turn 1",
+      "summary": "Gopal Ban's conditional-permission trick as a model of indirect refusal.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Ethics and Character"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "claim_ids": [
+        "730811_RC1_PARIS_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "730811_RC1_PARIS_S01_REL_010",
+        "730811_RC1_PARIS_S01_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "730811_RC1_PARIS_S01_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Story clearly narrated; cultural anecdote, non-doctrinal.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "730811_RC1_PARIS_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So these foolish scientific men, 'You can speak, but if you use microphone, then I'll kill you.' ... for political diplomacy. Not directly 'No,' but creating such position it is not.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "parent_ref": "730811_RC1_PARIS_S01_T001",
+      "parent_paragraph_id": "730811_RC1_PARIS_S01_P001",
+      "chunk_sequence_number": 2,
+      "chunk_type": "APPLICATION",
+      "chunk_text_or_pointer": "Prabhupāda applies Gopal Ban's method to dealing with foolish scientists: as political diplomacy one does not say 'no' directly, but creates a condition under which the opponent's demand becomes impossible.",
+      "source_text_reference": "S01 turn 1",
+      "summary": "Indirect refusal as a diplomatic preaching strategy against scientists.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Leadership and Political Science",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "730811_RC1_PARIS_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "730811_RC1_PARIS_S01_REL_001",
+        "730811_RC1_PARIS_S01_REL_012"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "730811_RC1_PARIS_S01_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Application clearly stated but [break] fragments the wording.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "730811_RC1_PARIS_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "All right. Something is better than nothing.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "parent_ref": "730811_RC1_PARIS_S01_T004",
+      "parent_paragraph_id": "730811_RC1_PARIS_S01_P001",
+      "chunk_sequence_number": 3,
+      "chunk_type": "APPLICATION",
+      "chunk_text_or_pointer": "Responding to the boy trying his best to chant sixteen rounds, Prabhupāda encourages that partial effort is still valuable: 'Something is better than nothing.'",
+      "source_text_reference": "S01 turn 4",
+      "summary": "Encouragement that even imperfect chanting effort has value.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "730811_RC1_PARIS_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "730811_RC1_PARIS_S01_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "730811_RC1_PARIS_S01_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "application_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Short encouragement; context-bound reply.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "730811_RC1_PARIS_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "If you always engage your mind in transcendental topics, naturally all other nonsense topics will be stopped... That is burned down.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "parent_ref": "730811_RC1_PARIS_S01_T006",
+      "parent_paragraph_id": "730811_RC1_PARIS_S01_P002",
+      "chunk_sequence_number": 4,
+      "chunk_type": "CAUSAL_CLAIM",
+      "chunk_text_or_pointer": "Constantly engaging the mind in transcendental topics naturally stops all other 'nonsense' (material) topics and removes interest in them — this is how transcendental knowledge 'burns down' material reactions.",
+      "source_text_reference": "S01 turn 6",
+      "summary": "Engaging mind in transcendental topics burns away material interest.",
+      "answers_questions": [
+        "730811_RC1_PARIS_S01_Q_001"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Psychology",
+        "Bhakti Science"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "730811_RC1_PARIS_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "730811_RC1_PARIS_S01_REL_002",
+        "730811_RC1_PARIS_S01_REL_014"
+      ],
+      "process_chain_ids": [
+        "730811_RC1_PARIS_S01_PC_001"
+      ],
+      "instruction_ids": [
+        "730811_RC1_PARIS_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear causal teaching answering the question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "730811_RC1_PARIS_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Bhaktiḥ pareśānubhavo viraktir anya... That is the test. If you increase your devotion, then you'll be not interested in ordinary things.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_11_2_42"
+      ],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "parent_ref": "730811_RC1_PARIS_S01_T006",
+      "parent_paragraph_id": "730811_RC1_PARIS_S01_P002",
+      "chunk_sequence_number": 5,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Quoting SB 11.2.42 (bhaktiḥ pareśānubhavo viraktir anya...), Prabhupāda states the test of advancing devotion is detachment (virakti) from ordinary/material things.",
+      "source_text_reference": "S01 turn 6",
+      "summary": "SB 11.2.42: increasing devotion simultaneously produces detachment — the test of bhakti.",
+      "answers_questions": [
+        "730811_RC1_PARIS_S01_Q_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Scriptural Citation Layer",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "730811_RC1_PARIS_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "730811_RC1_PARIS_S01_REL_003",
+        "730811_RC1_PARIS_S01_REL_004"
+      ],
+      "process_chain_ids": [
+        "730811_RC1_PARIS_S01_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse partially quoted; reference explicit (SB 11.2.42).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "730811_RC1_PARIS_S01_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Just like our devotees, they are no more interested in the worldly topics. They do not like to go to the cinema... We can see the film of Ratha-yātrā, but we are no more interested to see ordinary film.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "parent_ref": "730811_RC1_PARIS_S01_T006",
+      "parent_paragraph_id": "730811_RC1_PARIS_S01_P002",
+      "chunk_sequence_number": 6,
+      "chunk_type": "APPLICATION",
+      "chunk_text_or_pointer": "Practical example of virakti: the devotees lose interest in worldly topics and ordinary cinema, though they will still watch a Ratha-yātrā film (Kṛṣṇa-related).",
+      "source_text_reference": "S01 turn 6",
+      "summary": "Devotees' loss of interest in ordinary cinema illustrates detachment through devotion.",
+      "answers_questions": [
+        "730811_RC1_PARIS_S01_Q_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice",
+        "Psychology"
+      ],
+      "evidence_type": "APPLICATION",
+      "claim_ids": [
+        "730811_RC1_PARIS_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "730811_RC1_PARIS_S01_REL_015"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "application_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct illustrative example in the answer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "730811_RC1_PARIS_S01_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Anyone who knows that... everyone is sitting on the floor, so everyone knows that he is not floor; he's different from the floor. Is it very difficult?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "parent_ref": "730811_RC1_PARIS_S01_T013",
+      "parent_paragraph_id": "730811_RC1_PARIS_S01_P003",
+      "chunk_sequence_number": 7,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Answering whether kṣetrajña applies to one who distinguishes himself from the body: the knower is one who knows he is distinct from his body — just as everyone sitting on the floor knows he is not the floor, different from it.",
+      "source_text_reference": "S01 turn 13",
+      "summary": "The kṣetrajña (knower) is one who knows he is distinct from the body; floor example.",
+      "answers_questions": [
+        "730811_RC1_PARIS_S01_Q_002"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology",
+        "Epistemology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "730811_RC1_PARIS_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "730811_RC1_PARIS_S01_REL_005",
+        "730811_RC1_PARIS_S01_REL_006",
+        "730811_RC1_PARIS_S01_REL_016"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "730811_RC1_PARIS_S01_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear definition but jīva-tattva sensitive and answer continues into S02.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "730811_RC1_PARIS_S01_SKT_001",
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "kṣetrajña",
+      "legacy_transliteration": null,
+      "base_form": "kṣetrajña",
+      "english_gloss": "the knower of the field (the body); the conscious soul who knows he is distinct from the body",
+      "grammar_note": "kṣetra (field/body) + jña (knower)",
+      "source_text_reference": "S01 turns 4, 7–13",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "kṣetra",
+        "jña"
+      ],
+      "related_concepts": [
+        "Concept_KnowerOfTheField",
+        "Concept_IndividualSoul"
+      ],
+      "related_sanskrit_terms": [
+        "730811_RC1_PARIS_S01_SKT_002"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term explicitly discussed and glossed in segment.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "730811_RC1_PARIS_S01_SKT_002",
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "kṣetra",
+      "legacy_transliteration": null,
+      "base_form": "kṣetra",
+      "english_gloss": "the field; the body as the field of activity",
+      "grammar_note": null,
+      "source_text_reference": "S01 turns 9, 12",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_BodyAsField"
+      ],
+      "related_sanskrit_terms": [
+        "730811_RC1_PARIS_S01_SKT_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied within kṣetrajña discussion as the body/field.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "730811_RC1_PARIS_S01_SKT_003",
+      "applies_to_verse_ids": [
+        "SB_11_2_42"
+      ],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "virakti",
+      "legacy_transliteration": null,
+      "base_form": "virakti",
+      "english_gloss": "detachment; disinterest in material/ordinary things",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 6 (SB 11.2.42 quotation)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Detachment",
+        "Concept_DevotionalService"
+      ],
+      "related_sanskrit_terms": [
+        "730811_RC1_PARIS_S01_SKT_004"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Term appears in quoted verse and is explained as 'the test'.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "730811_RC1_PARIS_S01_SKT_004",
+      "applies_to_verse_ids": [
+        "SB_11_2_42"
+      ],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "bhakti",
+      "legacy_transliteration": null,
+      "base_form": "bhakti",
+      "english_gloss": "devotion; devotional service",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 6 (SB 11.2.42 quotation)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_DevotionalService"
+      ],
+      "related_sanskrit_terms": [
+        "730811_RC1_PARIS_S01_SKT_003"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Term in quoted verse, central to the answer.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_TranscendentalKnowledge",
+      "label": "Transcendental Knowledge",
+      "type": "domain_concept",
+      "aliases": [
+        "spiritual knowledge"
+      ],
+      "sanskrit_labels": [],
+      "description": "Knowledge of transcendental topics that, when the mind is constantly engaged in it, removes interest in material topics.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 6"
+      ],
+      "source_occurrence_refs": [
+        "730811_RC1_PARIS_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "730811_RC1_PARIS_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "730811_RC1_PARIS_S01_EV_001"
+      ],
+      "related_process_chain_ids": [
+        "730811_RC1_PARIS_S01_PC_001"
+      ],
+      "related_instruction_ids": [
+        "730811_RC1_PARIS_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_TranscendentalKnowledge",
+        "Concept_SpiritualKnowledge"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Central concept of the Q&A.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DevotionalService",
+      "label": "Devotional Service (bhakti)",
+      "type": "practice",
+      "aliases": [
+        "bhakti",
+        "devotion"
+      ],
+      "sanskrit_labels": [
+        "bhakti"
+      ],
+      "description": "Devotion whose increase is tested by detachment from ordinary material things (per SB 11.2.42).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 6"
+      ],
+      "source_occurrence_refs": [
+        "730811_RC1_PARIS_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "730811_RC1_PARIS_S01_SKT_004"
+      ],
+      "defined_by_claim_ids": [
+        "730811_RC1_PARIS_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "730811_RC1_PARIS_S01_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "730811_RC1_PARIS_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Bhakti",
+        "Concept_DevotionalService"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly discussed and tied to SB 11.2.42.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Detachment",
+      "label": "Detachment (virakti)",
+      "type": "state",
+      "aliases": [
+        "virakti",
+        "disinterest in material things"
+      ],
+      "sanskrit_labels": [
+        "virakti"
+      ],
+      "description": "Loss of interest in ordinary material topics that automatically accompanies increasing devotion.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 6"
+      ],
+      "source_occurrence_refs": [
+        "730811_RC1_PARIS_S01_IC_005",
+        "730811_RC1_PARIS_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "730811_RC1_PARIS_S01_SKT_003"
+      ],
+      "defined_by_claim_ids": [
+        "730811_RC1_PARIS_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "730811_RC1_PARIS_S01_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "730811_RC1_PARIS_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Virakti",
+        "Concept_Detachment"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named as 'the test' of devotion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_WorldlyTopics",
+      "label": "Worldly / Material Topics",
+      "type": "modern_concept",
+      "aliases": [
+        "nonsense topics",
+        "ordinary things",
+        "ordinary film"
+      ],
+      "sanskrit_labels": [],
+      "description": "Mundane subjects and entertainments (e.g. ordinary cinema) in which a devotee loses interest.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 6"
+      ],
+      "source_occurrence_refs": [
+        "730811_RC1_PARIS_S01_IC_004",
+        "730811_RC1_PARIS_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialTopics",
+        "Concept_WorldlyTopics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced as object of lost interest.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KnowerOfTheField",
+      "label": "Kṣetrajña (Knower of the Field)",
+      "type": "theological_entity",
+      "aliases": [
+        "kṣetrajña",
+        "knower of the body"
+      ],
+      "sanskrit_labels": [
+        "kṣetrajña"
+      ],
+      "description": "The one who knows that he is distinct from the body; the title applies to one who makes the field/knower distinction, not to one identified with the body.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 13"
+      ],
+      "source_occurrence_refs": [
+        "730811_RC1_PARIS_S01_IC_007"
+      ],
+      "related_sanskrit_terms": [
+        "730811_RC1_PARIS_S01_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "730811_RC1_PARIS_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "730811_RC1_PARIS_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "730811_RC1_PARIS_S01_INS_003"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Kshetrajna",
+        "Concept_KnowerOfTheField"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly defined; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BodyAsField",
+      "label": "Body as Field (kṣetra)",
+      "type": "ontological_entity",
+      "aliases": [
+        "kṣetra",
+        "the body",
+        "the field"
+      ],
+      "sanskrit_labels": [
+        "kṣetra"
+      ],
+      "description": "The material body, the field of activity, from which the knower is distinct.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 13"
+      ],
+      "source_occurrence_refs": [
+        "730811_RC1_PARIS_S01_IC_007"
+      ],
+      "related_sanskrit_terms": [
+        "730811_RC1_PARIS_S01_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "730811_RC1_PARIS_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Jīva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Kshetra",
+        "Concept_BodyAsField",
+        "Concept_MaterialBody"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Implicit counterpart in the kṣetrajña definition.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_IndividualSoul",
+      "label": "Individual Soul (knower distinct from body)",
+      "type": "theological_entity",
+      "aliases": [
+        "the self",
+        "the knower",
+        "conscious self"
+      ],
+      "sanskrit_labels": [
+        "ātmā"
+      ],
+      "description": "The conscious living entity who knows that he is not the body — 'It is my body,' not 'I body.'",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 13"
+      ],
+      "source_occurrence_refs": [
+        "730811_RC1_PARIS_S01_IC_007"
+      ],
+      "related_sanskrit_terms": [
+        "730811_RC1_PARIS_S01_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "730811_RC1_PARIS_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "730811_RC1_PARIS_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_IndividualSoul",
+        "Concept_Jiva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied as the knower; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_IndirectDiplomaticRefusal",
+      "label": "Indirect Diplomatic Refusal",
+      "type": "domain_concept",
+      "aliases": [
+        "political diplomacy",
+        "indirect 'no'"
+      ],
+      "sanskrit_labels": [],
+      "description": "A strategy of not directly saying 'No' but creating a condition under which the opponent's demand becomes impossible.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "730811_RC1_PARIS_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "730811_RC1_PARIS_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_PoliticalDiplomacy",
+        "Concept_IndirectDiplomaticRefusal"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda names it 'political diplomacy'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ModernScientists",
+      "label": "Foolish Modern Scientists",
+      "type": "modern_concept",
+      "aliases": [
+        "foolish scientific men"
+      ],
+      "sanskrit_labels": [],
+      "description": "The modern scientific men Prabhupāda critiques, used as the target of the diplomatic-refusal illustration.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "730811_RC1_PARIS_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ModernScientists"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced as target of the analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_GopalBan",
+      "label": "Gopal Ban",
+      "type": "person",
+      "aliases": [
+        "Gopāla Bhāṇḍa"
+      ],
+      "sanskrit_labels": [],
+      "description": "A famous court joker of King Kṛṣṇacandra of Bengal, known for witty tricks; protagonist of the anecdote.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "730811_RC1_PARIS_S01_ST_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_GopalBan",
+        "Person_GopalaBhanda"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly as the story's character.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_KingKrishnacandra",
+      "label": "King Kṛṣṇacandra",
+      "type": "person",
+      "aliases": [
+        "Kṛṣṇacandra"
+      ],
+      "sanskrit_labels": [],
+      "description": "The king served by the joker Gopal Ban; instigates the wager in the anecdote.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "730811_RC1_PARIS_S01_ST_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_KingKrishnacandra"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly as the king in the story.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "730811_RC1_PARIS_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "They would not say 'Not allow,' but in a different way... Not directly 'No,' but creating such position it is not (possible).",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "claim_text": "In dealing with foolish scientists (as in Gopal Ban's trick), one need not refuse directly; political diplomacy means creating a condition under which the opponent's demand becomes impossible.",
+      "claim_type": "application",
+      "source_text_reference": "S01 turn 1",
+      "basis_chunk_ids": [
+        "730811_RC1_PARIS_S01_IC_001",
+        "730811_RC1_PARIS_S01_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "730811_RC1_PARIS_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated application but [break]-fragmented and context-bound.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730811_RC1_PARIS_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "If you always engage your mind in transcendental topics, naturally all other nonsense topics will be stopped... That is burned down.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "claim_text": "Constantly engaging the mind in transcendental topics naturally stops interest in all other material topics — this is how transcendental knowledge 'burns to ashes' material reactions.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 6",
+      "basis_chunk_ids": [
+        "730811_RC1_PARIS_S01_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "730811_RC1_PARIS_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Bhakti Science",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated answer to the question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730811_RC1_PARIS_S01_CL_003",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "Bhaktiḥ pareśānubhavo viraktir anya... That is the test. If you increase your devotion, then you'll be not interested in ordinary things.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_11_2_42"
+      ],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "claim_text": "The test of advancing devotion (bhakti) is detachment (virakti): as one increases devotion one automatically loses interest in ordinary material things (SB 11.2.42).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 6",
+      "basis_chunk_ids": [
+        "730811_RC1_PARIS_S01_IC_005",
+        "730811_RC1_PARIS_S01_IC_006"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "730811_RC1_PARIS_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Backed by partial quotation of SB 11.2.42.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730811_RC1_PARIS_S01_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Anyone who knows... everyone is sitting on the floor, so everyone knows that he is not floor; he's different from the floor.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "claim_text": "The kṣetrajña (knower of the field) is one who knows he is distinct from the body — just as one sitting on the floor knows he is not the floor; the one identified with the body is not the knower.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 13",
+      "basis_chunk_ids": [
+        "730811_RC1_PARIS_S01_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "730811_RC1_PARIS_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear within-segment definition; jīva-tattva sensitive; full answer continues into S02.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730811_RC1_PARIS_S01_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Something is better than nothing.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "claim_text": "Even a partial/imperfect attempt at chanting the prescribed rounds is better than none at all.",
+      "claim_type": "practical",
+      "source_text_reference": "S01 turn 4",
+      "basis_chunk_ids": [
+        "730811_RC1_PARIS_S01_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "application_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Brief context-bound encouragement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "730811_RC1_PARIS_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "source_node_id": "730811_RC1_PARIS_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "730811_RC1_PARIS_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "730811_RC1_PARIS_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn clearly asserts the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730811_RC1_PARIS_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "source_node_id": "730811_RC1_PARIS_S01_T006",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "730811_RC1_PARIS_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "730811_RC1_PARIS_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn asserts the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730811_RC1_PARIS_S01_REL_003",
+      "applies_to_verse_ids": [
+        "SB_11_2_42"
+      ],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "source_node_id": "730811_RC1_PARIS_S01_T006",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "730811_RC1_PARIS_S01_CIT_002",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 11.2.42 explicitly quoted in the turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730811_RC1_PARIS_S01_REL_004",
+      "applies_to_verse_ids": [
+        "SB_11_2_42"
+      ],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "source_node_id": "730811_RC1_PARIS_S01_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "730811_RC1_PARIS_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "730811_RC1_PARIS_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse cited precisely to establish the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority P0A; quoting-context conversation P0C.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730811_RC1_PARIS_S01_REL_005",
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "source_node_id": "730811_RC1_PARIS_S01_T013",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "730811_RC1_PARIS_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 13",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "730811_RC1_PARIS_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn asserts the definition.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730811_RC1_PARIS_S01_REL_006",
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "source_node_id": "Concept_KnowerOfTheField",
+      "source_node_type": "Concept",
+      "relationship_type": "DISTINCT_FROM",
+      "target_node_id": "Concept_BodyAsField",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 13",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "730811_RC1_PARIS_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Knower explicitly distinguished from the body.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730811_RC1_PARIS_S01_REL_007",
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "source_node_id": "Concept_IndividualSoul",
+      "source_node_type": "Concept",
+      "relationship_type": "DISTINCT_FROM",
+      "target_node_id": "Concept_BodyAsField",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 13",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "730811_RC1_PARIS_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Soul-body distinction implied by the floor example.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730811_RC1_PARIS_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "source_node_id": "Concept_DevotionalService",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_Detachment",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "730811_RC1_PARIS_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Increasing devotion produces detachment (SB 11.2.42).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730811_RC1_PARIS_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "source_node_id": "Concept_TranscendentalKnowledge",
+      "source_node_type": "Concept",
+      "relationship_type": "REMOVES",
+      "target_node_id": "Concept_WorldlyTopics",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "730811_RC1_PARIS_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Engaging in transcendental topics removes interest in material topics.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730811_RC1_PARIS_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "source_node_id": "730811_RC1_PARIS_S01_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Person_GopalBan",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "730811_RC1_PARIS_S01_EV_004"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Gopal Ban is the named protagonist.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730811_RC1_PARIS_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "source_node_id": "730811_RC1_PARIS_S01_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Person_KingKrishnacandra",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "730811_RC1_PARIS_S01_EV_004"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "King Kṛṣṇacandra named in the story.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730811_RC1_PARIS_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "source_node_id": "730811_RC1_PARIS_S01_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "GIVES_PREACHING_APPLICATION",
+      "target_node_id": "Concept_ModernScientists",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "730811_RC1_PARIS_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Story applied to handling scientists.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730811_RC1_PARIS_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "source_node_id": "730811_RC1_PARIS_S01_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "730811_RC1_PARIS_S01_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "application_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn asserts the encouragement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730811_RC1_PARIS_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "source_node_id": "730811_RC1_PARIS_S01_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_TranscendentalKnowledge",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "730811_RC1_PARIS_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction to engage mind in transcendental topics.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730811_RC1_PARIS_S01_REL_015",
+      "applies_to_verse_ids": [
+        "SB_11_2_42"
+      ],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "source_node_id": "730811_RC1_PARIS_S01_ANALOGY_002",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "730811_RC1_PARIS_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 6",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Ratha-yātrā vs ordinary film illustrates selective detachment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730811_RC1_PARIS_S01_REL_016",
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "source_node_id": "730811_RC1_PARIS_S01_CL_004",
+      "source_node_type": "Claim",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_KnowerOfTheField",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 13",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "730811_RC1_PARIS_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim defines the concept kṣetrajña.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Direction: Concept DEFINED_BY Claim (claim provides definition).",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730811_RC1_PARIS_S01_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "source_node_id": "730811_RC1_PARIS_S01_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "Concept_IndirectDiplomaticRefusal",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "730811_RC1_PARIS_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Gopal Ban's conditional permission illustrates indirect refusal.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730811_RC1_PARIS_S01_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "source_node_id": "730811_RC1_PARIS_S01_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "730811_RC1_PARIS_S01_T006",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S01",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Segment contains the speaker turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730811_RC1_PARIS_S01_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "source_node_id": "730811_RC1_PARIS_S01_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "730811_RC1_PARIS_S01_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S01 turns 5–6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda directly answers Shivananda's question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730811_RC1_PARIS_S01_REL_020",
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "source_node_id": "730811_RC1_PARIS_S01_Q_002",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "730811_RC1_PARIS_S01_ANS_002",
+      "target_node_type": "Answer",
+      "source_text_reference": "S01 turns 12–13",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda answers Bhagavān's kṣetrajña question (answer continues into S02).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730811_RC1_PARIS_S01_REL_021",
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "source_node_id": "730811_RC1_PARIS_S01_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "730811_RC1_PARIS_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Bg 13.3 phrase quoted to introduce the Q&A topic.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730811_RC1_PARIS_S01_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "source_node_id": "730811_RC1_PARIS_S01_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "REFERENCES",
+      "target_node_id": "730811_RC1_PARIS_S01_CIT_003",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn 5",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 68,
+      "confidence_band": "low",
+      "confidence_reason": "Audience paraphrase of BG 'knowledge is like fire'; exact verse not stated.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": "Reference made by non-authoritative audience speaker (Shivananda).",
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "730811_RC1_PARIS_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 6",
+      "canonical_source_reference": "Room Conversation Paris 1973-08-11 S01 T006",
+      "raw_text_pointer": "If you always engage your mind in transcendental topics, naturally all other nonsense topics will be stopped... That is burned down.",
+      "short_evidence_phrase": "transcendental topics burn down nonsense topics",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 87,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quote from Prabhupāda's answer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "730811_RC1_PARIS_S01_EV_002",
+      "applies_to_verse_ids": [
+        "SB_11_2_42"
+      ],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 turn 6",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 11.2.42 (quoted)",
+      "raw_text_pointer": "Bhaktiḥ pareśānubhavo viraktir anya... That is the test.",
+      "short_evidence_phrase": "bhaktiḥ ... viraktiḥ — the test of devotion is detachment",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse partially quoted with explicit reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "730811_RC1_PARIS_S01_EV_003",
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 13",
+      "canonical_source_reference": "Room Conversation Paris 1973-08-11 S01 T013",
+      "raw_text_pointer": "everyone is sitting on the floor, so everyone knows that he is not floor; he's different from the floor.",
+      "short_evidence_phrase": "floor example — knower is distinct from the body",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quote; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "730811_RC1_PARIS_S01_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 1",
+      "canonical_source_reference": "Room Conversation Paris 1973-08-11 S01 T001",
+      "raw_text_pointer": "you can pass stool, but if you urine one drop, I'll kill you... They would not say 'Not allow,' but in a different way.",
+      "short_evidence_phrase": "Gopal Ban's conditional-permission trick",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Narrated anecdote, directly quoted.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "730811_RC1_PARIS_S01_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 13.3",
+      "citation_text_or_pointer": "Kṣetra-kṣetrajñayor jñānam",
+      "quoted_text_as_appears": "Kṣetra-kṣetrajñayor jñānam",
+      "quoted_text_iast": "kṣetra-kṣetrajñayor jñānam",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 13.3",
+      "appears_in_paragraph_id": "730811_RC1_PARIS_S01_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "730811_RC1_PARIS_S01_T004"
+      ],
+      "citation_function": "provides_parallel_reference",
+      "supports_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_KnowerOfTheField",
+        "Concept_BodyAsField"
+      ],
+      "normalized_reference_candidate": "BG_13_3",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "kṣetra-kṣetrajñayoḥ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_13_3",
+      "linked_prabhupada_translation_node_candidate_id": "BG_13_3_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_13_3_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 80,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse phrase quoted with explicit marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "730811_RC1_PARIS_S01_CIT_002",
+      "applies_to_verse_ids": [
+        "SB_11_2_42"
+      ],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 11.2.42",
+      "citation_text_or_pointer": "Bhaktiḥ pareśānubhavo viraktir anya...",
+      "quoted_text_as_appears": "Bhaktiḥ pareśānubhavo viraktir anya...",
+      "quoted_text_iast": "bhaktiḥ pareśānubhavo viraktir anya...",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "SB 11.2.42",
+      "appears_in_paragraph_id": "730811_RC1_PARIS_S01_P002",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "730811_RC1_PARIS_S01_T006"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "730811_RC1_PARIS_S01_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_DevotionalService",
+        "Concept_Detachment"
+      ],
+      "normalized_reference_candidate": "SB_11_2_42",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "bhaktiḥ pareśānubhavo",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_11_2_42",
+      "linked_prabhupada_translation_node_candidate_id": "SB_11_2_42_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_11_2_42_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse partially quoted with explicit reference; detected in input verse_refs.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "730811_RC1_PARIS_S01_CIT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "Bhagavad-gītā (unspecified; 'knowledge is like fire, burns reactions of sinful activity')",
+      "citation_text_or_pointer": "it said in Bhagavad-gītā that transcendental knowledge is of a nature that it is like fire. It burns to ashes the reactions to sinful activity.",
+      "quoted_text_as_appears": "transcendental knowledge ... is like fire. It burns to ashes the reactions to sinful activity.",
+      "quoted_text_iast": null,
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bhagavad-gītā",
+      "appears_in_paragraph_id": "730811_RC1_PARIS_S01_P002",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "paraphrase",
+      "quoted_or_referenced_by_node_ids": [
+        "730811_RC1_PARIS_S01_T005"
+      ],
+      "citation_function": "other",
+      "supports_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_TranscendentalKnowledge"
+      ],
+      "normalized_reference_candidate": "BG_4_37",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "en",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": null,
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_4_37",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [
+        "BG_4_37"
+      ],
+      "normalization_confidence_score_percent": 55,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 5",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 58,
+      "confidence_band": "very_low",
+      "confidence_reason": "Audience paraphrase; exact BG verse not specified (likely BG 4.37); non-authoritative speaker.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "730811_RC1_PARIS_S01_ANALOGY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Gopal Ban's stick vs. telling scientists not to use a microphone",
+      "source_domain": "Gopal Ban permitting stool but forbidding urine (impossible condition)",
+      "target_domain": "Telling foolish scientists 'you can speak, but if you use microphone I'll kill you' — indirect refusal",
+      "analogy_summary": "Just as Gopal Ban granted permission under an impossible condition to prevent the defilement, one can indirectly refuse the scientists by setting a condition that cannot be met — the diplomatic 'no' without saying 'no'.",
+      "illustrates_claim_ids": [
+        "730811_RC1_PARIS_S01_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_IndirectDiplomaticRefusal",
+        "Concept_ModernScientists"
+      ],
+      "source_text_reference": "S01 turn 1",
+      "limitations": "A humorous illustrative parallel; it conveys the diplomatic principle but does not literally prescribe threatening anyone.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Comparison explicitly drawn by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "730811_RC1_PARIS_S01_ANALOGY_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "example_comparison",
+      "title_or_label": "Ratha-yātrā film vs. ordinary film",
+      "source_domain": "Watching films",
+      "target_domain": "Detachment of devotees from material topics",
+      "analogy_summary": "Devotees will watch a Ratha-yātrā film (Kṛṣṇa-related) but have no interest in ordinary cinema — illustrating selective detachment (virakti) that comes with increasing devotion.",
+      "illustrates_claim_ids": [
+        "730811_RC1_PARIS_S01_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_Detachment",
+        "Concept_WorldlyTopics"
+      ],
+      "source_text_reference": "S01 turn 6",
+      "limitations": "Illustrative of interest/disinterest, not a formal definition of detachment.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Example explicitly given to illustrate detachment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [],
+  "process_chains": [
+    {
+      "process_chain_id": "730811_RC1_PARIS_S01_PC_001",
+      "applies_to_verse_ids": [
+        "SB_11_2_42"
+      ],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "Engaging in transcendental topics leading to detachment",
+      "process_type": "spiritual_progression",
+      "source_text_reference": "S01 turn 6",
+      "central_claim_id": "730811_RC1_PARIS_S01_CL_003",
+      "related_concept_ids": [
+        "Concept_TranscendentalKnowledge",
+        "Concept_DevotionalService",
+        "Concept_Detachment",
+        "Concept_WorldlyTopics"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "730811_RC1_PARIS_S01_PC_001_STEP_001",
+          "step_label": "engage mind in transcendental topics",
+          "step_description": "One constantly engages the mind in transcendental topics / increases devotion (bhakti).",
+          "source_text_reference": "S01 turn 6",
+          "related_concept_ids": [
+            "Concept_TranscendentalKnowledge",
+            "Concept_DevotionalService"
+          ],
+          "leads_to_step_id": "730811_RC1_PARIS_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "730811_RC1_PARIS_S01_PC_001_STEP_002",
+          "step_label": "detachment arises (virakti)",
+          "step_description": "Detachment from ordinary/material things automatically develops — the test of advancing devotion (SB 11.2.42).",
+          "source_text_reference": "S01 turn 6",
+          "related_concept_ids": [
+            "Concept_Detachment"
+          ],
+          "leads_to_step_id": "730811_RC1_PARIS_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "730811_RC1_PARIS_S01_PC_001_STEP_003",
+          "step_label": "no interest in material topics (burned down)",
+          "step_description": "All nonsense/material topics stop; interest in them is 'burned down'.",
+          "source_text_reference": "S01 turn 6",
+          "related_concept_ids": [
+            "Concept_WorldlyTopics"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence clearly implied by the answer and SB 11.2.42.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "730811_RC1_PARIS_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Always engage your mind in transcendental topics, so that interest in all material/nonsense topics is naturally stopped.",
+      "basis_claim_ids": [
+        "730811_RC1_PARIS_S01_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_TranscendentalKnowledge",
+        "Concept_WorldlyTopics"
+      ],
+      "source_text_reference": "S01 turn 6",
+      "application_domains": [
+        "devotee_training",
+        "spiritual_counseling",
+        "study_material"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 83,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated as the practical means.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "730811_RC1_PARIS_S01_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "Keep making your best effort at chanting the prescribed sixteen rounds — something is better than nothing.",
+      "basis_claim_ids": [
+        "730811_RC1_PARIS_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_DevotionalService"
+      ],
+      "source_text_reference": "S01 turn 4",
+      "application_domains": [
+        "devotee_training",
+        "sadhana"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "application_only",
+      "confidence_score_percent": 76,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Context-bound encouragement to a specific boy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "730811_RC1_PARIS_S01_INS_003",
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Understand that you are the knower (kṣetrajña), distinct from the body — as one knows he is not the floor he sits on; one who identifies with the body is not the knower.",
+      "basis_claim_ids": [
+        "730811_RC1_PARIS_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_KnowerOfTheField",
+        "Concept_IndividualSoul",
+        "Concept_BodyAsField"
+      ],
+      "source_text_reference": "S01 turn 13",
+      "application_domains": [
+        "devotee_training",
+        "study_material",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 80,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Understanding instruction; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "730811_RC1_PARIS_S01_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "historical_event",
+      "title_or_short_label": "Gopal Ban outwits the man sent to defile his new house",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "King Kṛṣṇacandra, for amusement, offered a friend one thousand rupees to go evacuate in the joker Gopal Ban's newly built (not-yet-opened) house. The man came pretending he urgently needed the privy. Gopal Ban, understanding the plot, welcomed him into the new lavatory but brought a big stick and said: 'You can pass stool, but if you urinate one drop, I'll kill you' — making the defilement impossible. Prabhupāda uses it as a model of indirect, diplomatic refusal.",
+      "characters_or_persons": [
+        "Gopal Ban",
+        "King Kṛṣṇacandra",
+        "the friend sent to defile the house"
+      ],
+      "places": [
+        "Bengal (royal court setting)"
+      ],
+      "time_context": "formerly (traditional royal-court era)",
+      "source_text_reference": "S01 turn 1",
+      "teaching_purpose": "supports_preaching",
+      "related_claim_ids": [
+        "730811_RC1_PARIS_S01_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_IndirectDiplomaticRefusal",
+        "Concept_ModernScientists",
+        "Person_GopalBan",
+        "Person_KingKrishnacandra"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "730811_RC1_PARIS_S01_IC_001",
+        "730811_RC1_PARIS_S01_IC_002"
+      ],
+      "related_analogy_ids": [
+        "730811_RC1_PARIS_S01_ANALOGY_001"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Preaching and Mission Layer",
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Clearly narrated anecdote by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "A cultural/humorous anecdote; illustrative of diplomatic strategy, not a doctrinal source.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Bhakti Science",
+    "Consciousness Studies",
+    "Jīva-tattva",
+    "Ontology",
+    "Epistemology",
+    "Psychology",
+    "Preaching and Mission Layer",
+    "Leadership and Political Science",
+    "Modern Commentary Layer",
+    "Scriptural Citation Layer",
+    "Sādhana and Practice",
+    "History / Sacred History"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "730811_RC1_PARIS_S01_SVF_001",
+      "topic": "jiva-tattva (kṣetrajña / soul-body distinction)",
+      "node_ids": [
+        "730811_RC1_PARIS_S01_CL_004",
+        "Concept_KnowerOfTheField",
+        "Concept_IndividualSoul",
+        "730811_RC1_PARIS_S01_IC_007"
+      ],
+      "reason": "Discussion of the knower (kṣetrajña) distinct from the body is jīva-tattva sensitive.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "refuted_views",
+      "layer_or_field": "refuted_views",
+      "description": "No explicit refuted view with a counter-claim is articulated within this target segment. (The editing correction regarding kṣetrajña occurs in S02, outside this segment.)",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/timestamp_end",
+      "description": "No timestamps supplied; timestamp_status PENDING_ALIGNMENT. Char offsets not provided in input.",
+      "impact": "low",
+      "action_required": "align_timestamps_later"
+    },
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "CIT_003 exact reference",
+      "description": "The 'knowledge is like fire' reference (audience paraphrase) could not be verse-verified; candidate BG 4.37 recorded pending verification.",
+      "impact": "low",
+      "action_required": "verify_verse_reference"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment discusses jīva-tattva (kṣetrajña, soul distinct from body). Related claims/concepts flagged senior_review_required.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "Input speaker_turns labeled Prabhupāda turns as P0B, but this is a room conversation (RC) whose inherited manifest authority is P0C (can_define_siddhanta false). Per the mandatory 'Authority is INHERITED' rule, all Prabhupāda nodes emitted as P0C, not P0B.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "Multiple [break] markers and an [aside to girl] occur in turn 1 and turn 4, fragmenting continuous wording.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "Prabhupāda's answer to the kṣetrajña question (floor example) continues into S02; cross-segment link candidate emitted.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Relationship verb REFERENCES used for an audience scriptural paraphrase (REL_022); retained as closest clear verb for a non-quoting reference.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 6,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 8,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE"
+  },
+  "question_nodes": [
+    {
+      "question_id": "730811_RC1_PARIS_S01_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "730811_RC1_PARIS_S01_T005",
+      "question_text_or_pointer": "What is the nature of transcendental knowledge such that it burns to ashes the reactions of sinful activity (like fire)?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "730811_RC1_PARIS_S01_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turn 5",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit question by named audience member Shivananda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "730811_RC1_PARIS_S01_Q_002",
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "730811_RC1_PARIS_S01_T012",
+      "question_text_or_pointer": "Is the title kṣetrajña given to one who differentiates himself from the body, or also to one who cannot make that distinction?",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "730811_RC1_PARIS_S01_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turns 7–12",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit question by named audience member Bhagavān.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "730811_RC1_PARIS_S01_ANS_001",
+      "applies_to_verse_ids": [
+        "SB_11_2_42"
+      ],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "answered_by_turn_id": "730811_RC1_PARIS_S01_T006",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "730811_RC1_PARIS_S01_Q_001"
+      ],
+      "basis_claim_ids": [
+        "730811_RC1_PARIS_S01_CL_002",
+        "730811_RC1_PARIS_S01_CL_003"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turn 6",
+      "confidence_score_percent": 87,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda directly answers the question on transcendental knowledge.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "730811_RC1_PARIS_S01_ANS_002",
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "730811_RC1_PARIS_S01"
+      ],
+      "answered_by_turn_id": "730811_RC1_PARIS_S01_T013",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "730811_RC1_PARIS_S01_Q_002"
+      ],
+      "basis_claim_ids": [
+        "730811_RC1_PARIS_S01_CL_004"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turn 13",
+      "confidence_score_percent": 84,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Answer begins here (floor example) and continues into S02.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "730811_RC1_PARIS_S01_XSL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "730811_RC1_PARIS_S01_ANS_002",
+      "to_segment_id": "730811_RC1_PARIS_S02",
+      "to_reference_hint": "Prabhupāda continues the kṣetrajña / knower-distinct-from-body answer and notes the purport was 'wrongly written/edited'.",
+      "evidence_span_or_pointer": "S01 turn 13: 'everyone knows that he is not floor; he's different from the floor. Is it very difficult?' — answer unfinished at segment boundary.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Answer clearly continues past the segment boundary into S02.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "730811_RC1_PARIS_S01_XSL_002",
+      "link_type": "refers_back_to",
+      "from_node_id": "730811_RC1_PARIS_S01_T004",
+      "to_segment_id": "730811_RC1_PARIS",
+      "to_reference_hint": "'...of our morning lecture, you can question if you like' — invites questions on the earlier morning lecture (Bg 13.3), not part of this segment.",
+      "evidence_span_or_pointer": "S01 turn 4: '...of our morning lecture, you can question if you like. Kṣetra-kṣetrajñayor jñānam.'",
+      "confidence_score_percent": 78,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit reference back to the morning lecture outside this segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No schema-unrepresentable material found; registered domains, node types, relationship types, and chunk/claim types fully cover this segment (story, Q&A, scriptural citation, causal process, instruction, analogy).",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "730811_RC1_PARIS_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept/Person node IDs use canonical global registry naming (Concept_*, Person_*) per P0.5 global registry convention; all segment-local artifact IDs use the 730811_RC1_PARIS_S01_ prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "730811_RC1_PARIS_S01_REL_022 (REFERENCES verb for audience paraphrase)"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": null,
+    "notes": "jīva-tattva (kṣetrajña soul-body distinction) is context-sensitive; statements are consistent with the personalist position (knower distinct from body, not identified with it). No Māyāvāda-style collapse present. Senior review flagged for jīva-tattva nodes."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: question_nodes taken from continuation; answer_nodes taken from continuation; cross_segment_link_candidates taken from continuation; emergent_discoveries taken from continuation; id_validation taken from continuation; relationship_direction_validation taken from continuation; siddhanta_risk_validation taken from continuation; repair_log taken from continuation; postprocessing_status taken from continuation; overall_status taken from continuation; validation_report taken from continuation. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-11-01T12:24:38"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Verify exact verse reference for CIT_003 ('knowledge is like fire', candidate BG 4.37).",
+      "Confirm authority resolution: P0C emitted per inherited RC manifest rule against P0B in input speaker_turns."
+    ],
+    "minor_improvements": [
+      "Align timestamps when available.",
+      "Add char offsets for scriptural citations once source file offsets are available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

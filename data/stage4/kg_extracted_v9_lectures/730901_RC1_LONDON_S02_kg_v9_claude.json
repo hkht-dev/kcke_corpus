@@ -1,0 +1,3382 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_730901_RC1_LONDON_S02",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 96,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "730901_RC1_LONDON_S02",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "730901_RC1_LONDON.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_730901_RC1_LONDON_S02",
+    "lecture_id": "730901_RC1_LONDON",
+    "title": "Room Conversation with Peter",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "730901_RC1_LONDON_S02",
+    "segment_index": 2,
+    "total_segments": 4,
+    "previous_segment_id": "730901_RC1_LONDON_S01",
+    "next_segment_id": "730901_RC1_LONDON_S03",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 730901_RC1_LONDON_S02>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 730901_RC1_LONDON_S02>>>",
+    "lecture_topic_refs": [
+      "BG_9_10"
+    ],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [
+      "BG_9_10"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 98,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "guests"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with a Sanskrit verse (BG 9.10) quoted in IAST within it.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (conversational); purport read aloud is Prabhupāda's BG As It Is purport; verse is Bhagavad-gītā 9.10",
+    "section_type": "qa_segment",
+    "date": "1973-09-01",
+    "place": "London",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES / CONV",
+    "source_path_or_reference": "730901_RC1_LONDON (Room Conversation with Peter), segment S02",
+    "canonical_source_reference": "Room Conversation with Peter, London, 1 September 1973, segment S02",
+    "raw_text_ref": "730901_RC1_LONDON_S02 target markers",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "730901_RC1_LONDON",
+    "lecture_title": "Room Conversation with Peter",
+    "date_iso": "1973-09-01",
+    "location": "London",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "730901_RC1_LONDON_S02",
+    "segment_index": 2,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Target-segment transcript as delimited by the EXTRACT markers (purport continuation read by Śrutakīrti + Peter/Prabhupāda Q&A on materialism + BG 9.10 recitation).",
+    "verse_refs": [
+      "BG_9_10"
+    ],
+    "segment_discussed_refs": [
+      "BG_9_10"
+    ],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [
+      "BG_9_10"
+    ],
+    "basis_ref_confidence_score_percent": 85,
+    "speaker_turns": [
+      {
+        "turn_id": "730901_RC1_LONDON_S02_T000_PURPORT",
+        "speaker": "Śrutakīrti",
+        "speaker_role": "reader",
+        "is_authoritative_teaching": false,
+        "turn_function": "reading",
+        "authority_code": "P0A",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "reader_context",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Reading continuation of BG 9.10 purport (living entities take bodies per past deeds; Lord glances over nature; smṛti flower-fragrance example; nature cannot act without superintendence).",
+        "source_text_reference": "S02 opening two paragraphs",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730901_RC1_LONDON_S02_T001",
+        "speaker": "Peter",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Is modern science materialism, Prabhupāda? Is it materialism?",
+        "source_text_reference": "S02 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730901_RC1_LONDON_S02_T004",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Just dealing with earth, water, air, fire, sky. That's all.",
+        "source_text_reference": "S02 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730901_RC1_LONDON_S02_T008",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "They do not know what is spiritual, even.",
+        "source_text_reference": "S02 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730901_RC1_LONDON_S02_T009",
+        "speaker": "Peter",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "And inside these people doing this work, is it Kṛṣṇa? Or what is it makes them do the work?",
+        "source_text_reference": "S02 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730901_RC1_LONDON_S02_T010",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No. The soul is a living being. So nature is supplying material, and he's molding in different forms... So ingredients are supplied by God. Nature means God's energy. We simply handle them. We cannot produce anything; we transform only... because we have got creative energy like God---not very great; in very minute quantity. So as God has created by His intelligence the whole universe---we are creating this table, this pillow, this harmonium---that's all.",
+        "source_text_reference": "S02 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730901_RC1_LONDON_S02_T012",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "[recites BG 9.10] The Bhagavad-gītā is the perfect information of everything. One has to study carefully... you can accept it with your good logic. Not that blindly you accept... 'The material elements are My energy.' ... The ocean, Atlantic Ocean, vast water. So it is created by God's energy.",
+        "source_text_reference": "S02 turn 12",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "730901_RC1_LONDON_S02",
+    "paragraphs": [
+      {
+        "paragraph_id": "730901_RC1_LONDON_S02_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "Purport continuation: living entities take bodies per past deeds; Lord glances and nature is activated; He has nothing to do with manifestation directly.",
+        "source_text_reference": "S02 paragraph 1 (purport)",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "730901_RC1_LONDON_S02_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "Purport continuation: smṛti flower-fragrance example; material nature cannot act without superintendence; Supreme Personality detached from all material activities.",
+        "source_text_reference": "S02 paragraph 2 (purport)",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_730901_RC1_LONDON_S02",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation with Peter — segment S02",
+      "work_id": "730901_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "parent_node_id": "730901_RC1_LONDON",
+      "source_text_reference": "S02 target markers",
+      "canonical_source_reference": "Room Conversation with Peter, London, 1 Sep 1973, S02",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and markers explicit in input.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730901_RC1_LONDON_S02_T010",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn — soul molds God-supplied material",
+      "work_id": "730901_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 10,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "parent_node_id": "LECTURE_730901_RC1_LONDON_S02",
+      "source_text_reference": "S02 turn 10",
+      "canonical_source_reference": "Room Conversation with Peter, S02, turn 10",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda speaker marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730901_RC1_LONDON_S02_T012",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn — BG 9.10 recitation and perfect-knowledge teaching",
+      "work_id": "730901_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": "BG_9_10",
+      "sequence_number": 12,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "parent_node_id": "LECTURE_730901_RC1_LONDON_S02",
+      "source_text_reference": "S02 turn 12",
+      "canonical_source_reference": "Room Conversation with Peter, S02, turn 12",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda speaker marker with recited verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730901_RC1_LONDON_S02_T000_PURPORT",
+      "node_type": "ScriptureRecitation",
+      "label": "Śrutakīrti reads BG 9.10 purport continuation",
+      "work_id": "730901_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": "BG_9_10",
+      "sequence_number": 0,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "parent_node_id": "LECTURE_730901_RC1_LONDON_S02",
+      "source_text_reference": "S02 paragraphs 1-2",
+      "canonical_source_reference": "BG 9.10 purport (read aloud)",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "reader_context",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Quoted purport text read by named disciple.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_730901_RC1_LONDON_S02_IC_001",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "All these living entities, although born under the glance of the Supreme Lord, still take their different bodies according to their past deeds and desires... He simply glances over material nature; material nature is thus activated, and everything is created immediately... but He has nothing to do with the manifestation of the material world directly.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "parent_ref": "730901_RC1_LONDON_S02_P001",
+      "parent_paragraph_id": "730901_RC1_LONDON_S02_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Purport: living entities born under the Lord's glance take bodies per past deeds; the Lord activates nature by His glance yet is not directly attached to the manifestation.",
+      "source_text_reference": "S02 paragraph 1 (purport)",
+      "summary": "Lord superintends creation by His glance but remains detached from the direct manifestation; living entities receive bodies according to past deeds.",
+      "answers_questions": [
+        "How does the Supreme Lord relate to material creation?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Cosmology",
+        "Jiva-tattva"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_CL_009",
+        "LECTURE_730901_RC1_LONDON_S02_CL_010"
+      ],
+      "relationship_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_REL_013",
+        "LECTURE_730901_RC1_LONDON_S02_REL_019"
+      ],
+      "process_chain_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation of BG 9.10 purport read in segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730901_RC1_LONDON_S02_IC_002",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "This example is given in the smṛti: when there is a fragrant flower before someone, the fragrance is touched by the smelling power of the person, yet the smelling and the flower are detached from one another... In summary, material nature, without the superintendence of the Supreme Personality of Godhead, cannot do anything.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "parent_ref": "730901_RC1_LONDON_S02_P002",
+      "parent_paragraph_id": "730901_RC1_LONDON_S02_P002",
+      "chunk_sequence_number": 2,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "Purport cites a smṛti example of flower and fragrance to show the Lord's detached connection to the material world; nature cannot act without His superintendence.",
+      "summary": "A smṛti flower-fragrance analogy illustrates that the Lord is detached yet material nature cannot function without His superintendence.",
+      "answers_questions": [
+        "How can the Lord be both the cause of creation and detached from it?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology",
+        "Hermeneutics and Interpretation"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_CL_009"
+      ],
+      "relationship_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_REL_016"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation of BG 9.10 purport (smṛti example) read in segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730901_RC1_LONDON_S02_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Just dealing with earth, water, air, fire, sky. That's all. ... All materialism. ... They do not know what is spiritual, even.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "parent_ref": "730901_RC1_LONDON_S02_T004",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Prabhupāda answers Peter that modern science is all materialism, dealing only with the five gross elements, and materialists do not even know what is spiritual.",
+      "summary": "Modern science is entirely materialistic, confined to the five gross elements, and ignorant of spirit.",
+      "answers_questions": [
+        "Is modern science materialism?"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer",
+        "Ontology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_CL_001",
+        "LECTURE_730901_RC1_LONDON_S02_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_REL_006",
+        "LECTURE_730901_RC1_LONDON_S02_REL_017"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct conversational statement by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730901_RC1_LONDON_S02_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "No. The soul is a living being. So nature is supplying material, and he's molding in different forms. Just like earth is not man's creation. Earth is God's creation, or it is product of God's energy. But we are using this earth and molding in different forms---different pots, different dolls. So ingredients are supplied by God. Nature means God's energy. We simply handle them. We cannot produce anything; we transform only.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "parent_ref": "730901_RC1_LONDON_S02_T010",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "The soul (living being) only molds and transforms the material ingredients that God supplies; earth is God's creation / product of God's energy; nature means God's energy, and we cannot produce anything, only transform.",
+      "summary": "The living being does not create matter; it only transforms God-supplied ingredients, since nature itself is God's energy.",
+      "answers_questions": [
+        "What makes people do their work — is it Kṛṣṇa?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Theology / Bhagavat-tattva"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_CL_003",
+        "LECTURE_730901_RC1_LONDON_S02_CL_004",
+        "LECTURE_730901_RC1_LONDON_S02_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_REL_010",
+        "LECTURE_730901_RC1_LONDON_S02_REL_014"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Direct conversational teaching by Prabhupāda.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730901_RC1_LONDON_S02_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Just like this iron, we cannot produce iron. It is gotten from the mine, iron bar. Now we have transformed into different forms, because we have got creative energy like God---not very great; in very minute quantity. So as God has created by His intelligence the whole universe---we are creating this table, this pillow, this harmonium---that's all.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "parent_ref": "730901_RC1_LONDON_S02_T010",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "The iron example and table/pillow/harmonium example: we cannot produce iron, only transform mined iron; the living being has creative energy like God but in minute quantity, just as God created the whole universe by His intelligence.",
+      "summary": "The living being's creative power mirrors God's but is minute; it transforms given matter (iron into objects) rather than producing it.",
+      "answers_questions": [
+        "What is the difference between God's creative power and the living being's?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Psychology"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_CL_005",
+        "LECTURE_730901_RC1_LONDON_S02_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_REL_014",
+        "LECTURE_730901_RC1_LONDON_S02_REL_015"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct conversational analogy by Prabhupāda.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730901_RC1_LONDON_S02_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "The Bhagavad-gītā is the perfect information of everything. One has to study carefully, that's all. It is perfect information. And you can accept it with your good logic. Not that blindly you accept.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "parent_ref": "730901_RC1_LONDON_S02_T012",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Bhagavad-gītā is the perfect information of everything; it must be studied carefully and can be accepted with good logic, not blindly.",
+      "summary": "The Bhagavad-gītā is perfect knowledge, to be studied carefully and accepted through reason rather than blindly.",
+      "answers_questions": [
+        "How should one approach the Bhagavad-gītā?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_INS_001",
+        "LECTURE_730901_RC1_LONDON_S02_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Direct conversational statement by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730901_RC1_LONDON_S02_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Now just like Kṛṣṇa says, 'The material elements are My energy.' ... Just like material elements, water, the vast water. The ocean, Atlantic Ocean, vast water. So it is created by God's energy.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "parent_ref": "730901_RC1_LONDON_S02_T012",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Kṛṣṇa states the material elements are His energy; thus the vast water of the ocean is created by God's energy.",
+      "summary": "The material elements, including the vast ocean water, are Kṛṣṇa's (God's) energy and are created by that energy.",
+      "answers_questions": [
+        "Where do the material elements and the vast ocean come from?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology",
+        "Cosmology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_REL_011",
+        "LECTURE_730901_RC1_LONDON_S02_REL_012"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct conversational teaching with paraphrased scriptural support.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_730901_RC1_LONDON_S02_ST_001",
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "prakṛti",
+      "legacy_transliteration": "prakrti",
+      "base_form": "prakṛti",
+      "english_gloss": "material nature",
+      "grammar_note": "Appears in recited BG 9.10 as prakṛtiḥ; also discussed as 'nature means God's energy'.",
+      "source_text_reference": "S02 turn 12 (recited verse) and purport",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_MaterialNaturePrakriti",
+        "Concept_GodsEnergy"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Term present in recited verse; no word-for-word synonym line in transcript.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_730901_RC1_LONDON_S02_ST_002",
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "smṛti",
+      "legacy_transliteration": "smrti",
+      "base_form": "smṛti",
+      "english_gloss": "remembered scripture (the smṛti literature)",
+      "grammar_note": "Referenced in the purport as the source of the flower-fragrance example.",
+      "source_text_reference": "S02 paragraph 2 (purport)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly named in the quoted purport.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_SupremeLordKrishna",
+      "label": "Supreme Lord / Kṛṣṇa (Bhagavān)",
+      "type": "theological_entity",
+      "aliases": [
+        "Kṛṣṇa",
+        "Supreme Personality of Godhead",
+        "God",
+        "Supreme Lord"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa",
+        "Bhagavān"
+      ],
+      "description": "The Supreme Personality of Godhead, the brain and ultimate creator behind material nature, whose energy constitutes the material elements.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 10",
+        "S02 turn 12",
+        "S02 purport"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730901_RC1_LONDON_S02_IC_001",
+        "LECTURE_730901_RC1_LONDON_S02_IC_004",
+        "LECTURE_730901_RC1_LONDON_S02_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_CL_008",
+        "LECTURE_730901_RC1_LONDON_S02_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_SupremePersonalityOfGodhead",
+        "Concept_Bhagavan"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Central entity clearly referenced; registry merge needed.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialNaturePrakriti",
+      "label": "Material nature (prakṛti)",
+      "type": "ontological_entity",
+      "aliases": [
+        "nature",
+        "material nature"
+      ],
+      "sanskrit_labels": [
+        "prakṛti"
+      ],
+      "description": "Material nature, an instrument and energy of God that supplies ingredients but cannot act independently without the Lord's superintendence.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 10",
+        "S02 purport"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730901_RC1_LONDON_S02_IC_001",
+        "LECTURE_730901_RC1_LONDON_S02_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730901_RC1_LONDON_S02_ST_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_CL_005",
+        "LECTURE_730901_RC1_LONDON_S02_CL_009"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Prakriti",
+        "Concept_MaterialNature"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly discussed concept.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_GodsEnergy",
+      "label": "God's energy (divine śakti)",
+      "type": "theological_entity",
+      "aliases": [
+        "God's energy",
+        "Kṛṣṇa's energy",
+        "divine energy"
+      ],
+      "sanskrit_labels": [
+        "śakti"
+      ],
+      "description": "The energy of God which constitutes material nature and the material elements; 'nature means God's energy'.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 10",
+        "S02 turn 12"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730901_RC1_LONDON_S02_IC_004",
+        "LECTURE_730901_RC1_LONDON_S02_IC_007"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730901_RC1_LONDON_S02_ST_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_CL_005",
+        "LECTURE_730901_RC1_LONDON_S02_CL_008"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DivineEnergy",
+        "Concept_Sakti"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly stated ('Nature means God's energy').",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LivingEntitySoul",
+      "label": "Living entity / soul (jīva)",
+      "type": "theological_entity",
+      "aliases": [
+        "soul",
+        "living being",
+        "living entity"
+      ],
+      "sanskrit_labels": [
+        "jīva",
+        "ātmā"
+      ],
+      "description": "The living being/soul which molds and transforms God-supplied material and possesses creative energy like God but in minute quantity.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 10"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730901_RC1_LONDON_S02_IC_004",
+        "LECTURE_730901_RC1_LONDON_S02_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_CL_003",
+        "LECTURE_730901_RC1_LONDON_S02_CL_006"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_IndividualSoul",
+        "Concept_Jiva",
+        "Concept_LivingEntity"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "high",
+      "confidence_reason": "Jīva-tattva clearly discussed; sensitive topic.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FiveGrossElements",
+      "label": "Five gross material elements",
+      "type": "ontological_entity",
+      "aliases": [
+        "earth, water, air, fire, sky",
+        "gross elements"
+      ],
+      "sanskrit_labels": [
+        "pañca-mahābhūta"
+      ],
+      "description": "Earth, water, air, fire and sky — the gross material elements that materialism exclusively deals with and which are themselves God's energy.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730901_RC1_LONDON_S02_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_CL_001"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FiveGrossElements",
+        "Concept_PancaMahabhuta"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Elements explicitly enumerated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ModernScienceMaterialism",
+      "label": "Modern science as materialism",
+      "type": "modern_concept",
+      "aliases": [
+        "modern science",
+        "materialism",
+        "physics chemistry mathematics"
+      ],
+      "sanskrit_labels": [],
+      "description": "Modern science (physics, chemistry, mathematics) characterized as entirely materialistic, confined to the gross elements and ignorant of spirit.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 4",
+        "S02 turn 6",
+        "S02 turn 8"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730901_RC1_LONDON_S02_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_CL_001",
+        "LECTURE_730901_RC1_LONDON_S02_CL_002"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Materialism",
+        "Concept_ModernScience"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly characterized by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualReality",
+      "label": "Spiritual reality / spirit",
+      "type": "ontological_entity",
+      "aliases": [
+        "spiritual",
+        "spirit"
+      ],
+      "sanskrit_labels": [],
+      "description": "The spiritual dimension of existence which materialists do not know even exists.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 8"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730901_RC1_LONDON_S02_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_CL_002"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpiritualNature",
+        "Concept_Spirit"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced only generally ('what is spiritual').",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BhagavadGitaPerfectKnowledge",
+      "label": "Bhagavad-gītā as perfect knowledge",
+      "type": "domain_concept",
+      "aliases": [
+        "Bhagavad-gītā",
+        "perfect information"
+      ],
+      "sanskrit_labels": [
+        "Bhagavad-gītā"
+      ],
+      "description": "The Bhagavad-gītā understood as the perfect and complete information of everything, to be studied carefully and accepted through reason.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 12"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730901_RC1_LONDON_S02_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_CL_007"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_INS_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Scriptural Citation Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BhagavadGita"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly stated by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_730901_RC1_LONDON_S02_CL_001",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Just dealing with earth, water, air, fire, sky. That's all. ... All materialism.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "claim_text": "Modern science is entirely materialism, dealing only with the five gross elements (earth, water, air, fire, sky).",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S02 turns 2-6",
+      "basis_chunk_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated in conversation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730901_RC1_LONDON_S02_CL_002",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "They do not know what is spiritual, even.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "claim_text": "Materialists (modern scientists) do not even know what the spiritual is.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S02 turn 8",
+      "basis_chunk_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated in conversation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730901_RC1_LONDON_S02_CL_003",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The soul is a living being. So nature is supplying material, and he's molding in different forms.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "claim_text": "The soul is a living being that molds into different forms the material that nature supplies.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 turn 10",
+      "basis_chunk_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 89,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730901_RC1_LONDON_S02_CL_004",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Earth is not man's creation. Earth is God's creation, or it is product of God's energy.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "claim_text": "Earth is not man's creation but God's creation, a product of God's energy.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 turn 10",
+      "basis_chunk_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730901_RC1_LONDON_S02_CL_005",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Nature means God's energy. We simply handle them. We cannot produce anything; we transform only.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "claim_text": "Nature is God's energy; living beings only handle and transform it and cannot produce anything themselves.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 turn 10",
+      "basis_chunk_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_IC_004",
+        "LECTURE_730901_RC1_LONDON_S02_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730901_RC1_LONDON_S02_CL_006",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "we have got creative energy like God---not very great; in very minute quantity. So as God has created by His intelligence the whole universe---we are creating this table, this pillow, this harmonium.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "claim_text": "The living being has creative energy like God but in a very minute quantity: as God created the whole universe by His intelligence, the living being makes small objects like a table, pillow, or harmonium.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 turn 10",
+      "basis_chunk_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_IC_005"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; soul-God relation sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730901_RC1_LONDON_S02_CL_007",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The Bhagavad-gītā is the perfect information of everything. One has to study carefully... you can accept it with your good logic. Not that blindly you accept.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "claim_text": "The Bhagavad-gītā is the perfect information of everything; it should be studied carefully and accepted through good logic, not blindly.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 turn 12",
+      "basis_chunk_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730901_RC1_LONDON_S02_CL_008",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Kṛṣṇa says, 'The material elements are My energy.' ... The ocean, Atlantic Ocean, vast water. So it is created by God's energy.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "claim_text": "The material elements are Kṛṣṇa's energy; thus the vast ocean water is created by God's energy.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 turn 12",
+      "basis_chunk_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_EV_003",
+        "LECTURE_730901_RC1_LONDON_S02_EV_004"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with a paraphrased scriptural reference (needs verse verification).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730901_RC1_LONDON_S02_CL_009",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "material nature, without the superintendence of the Supreme Personality of Godhead, cannot do anything. Yet the Supreme Personality is detached from all material activities.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "claim_text": "Material nature cannot do anything without the superintendence of the Supreme Personality of Godhead, yet the Lord creates by His glance and remains detached from all material activities.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 paragraphs 1-2 (BG 9.10 purport, read aloud)",
+      "basis_chunk_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_IC_001",
+        "LECTURE_730901_RC1_LONDON_S02_IC_002"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology",
+        "Cosmology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation of BG 9.10 purport; its own P0A authority preserved.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730901_RC1_LONDON_S02_CL_010",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "All these living entities, although born under the glance of the Supreme Lord, still take their different bodies according to their past deeds and desires.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "claim_text": "Living entities, though born under the glance of the Supreme Lord, take different bodies according to their past deeds and desires.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 paragraph 1 (BG 9.10 purport, read aloud)",
+      "basis_chunk_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_IC_001"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Eschatology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 89,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation of BG 9.10 purport.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_730901_RC1_LONDON_S02_REL_001",
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "source_node_id": "Concept_MaterialNaturePrakriti",
+      "source_node_type": "concept_node",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_GodsEnergy",
+      "target_node_type": "concept_node",
+      "source_text_reference": "S02 turn 10 ('Nature means God's energy')",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit equation in the text.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730901_RC1_LONDON_S02_REL_002",
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "source_node_id": "Concept_MaterialNaturePrakriti",
+      "source_node_type": "concept_node",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_SupremeLordKrishna",
+      "target_node_type": "concept_node",
+      "source_text_reference": "S02 purport ('material nature... cannot do anything' without superintendence)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 89,
+      "confidence_band": "high",
+      "confidence_reason": "Grounded in quoted BG 9.10 purport.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730901_RC1_LONDON_S02_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "source_node_id": "Concept_FiveGrossElements",
+      "source_node_type": "concept_node",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_GodsEnergy",
+      "target_node_type": "concept_node",
+      "source_text_reference": "S02 turn 12 ('The material elements are My energy')",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Elements stated to be God's energy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730901_RC1_LONDON_S02_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "source_node_id": "Concept_LivingEntitySoul",
+      "source_node_type": "concept_node",
+      "relationship_type": "DISTINCT_FROM",
+      "target_node_id": "Concept_SupremeLordKrishna",
+      "target_node_type": "concept_node",
+      "source_text_reference": "S02 turn 10 ('creative energy like God---not very great; in very minute quantity')",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Soul's creative energy is minute vs God's; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730901_RC1_LONDON_S02_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "source_node_id": "Concept_GodsEnergy",
+      "source_node_type": "concept_node",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_SupremeLordKrishna",
+      "target_node_type": "concept_node",
+      "source_text_reference": "S02 turn 10 ('product of God's energy'); turn 12",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Energy belongs to and emanates from God.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730901_RC1_LONDON_S02_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "source_node_id": "Concept_ModernScienceMaterialism",
+      "source_node_type": "concept_node",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_SpiritualReality",
+      "target_node_type": "concept_node",
+      "source_text_reference": "S02 turn 8 ('They do not know what is spiritual, even')",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Contrast implied by Prabhupāda's statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730901_RC1_LONDON_S02_REL_008",
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "source_node_id": "LECTURE_730901_RC1_LONDON_S02_CL_007",
+      "source_node_type": "claim_node",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_BhagavadGitaPerfectKnowledge",
+      "target_node_type": "concept_node",
+      "source_text_reference": "S02 turn 12",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Claim characterizes the Gītā concept.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730901_RC1_LONDON_S02_REL_009",
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "source_node_id": "LECTURE_730901_RC1_LONDON_S02",
+      "source_node_type": "source_structure_node",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_730901_RC1_LONDON_S02_T010",
+      "target_node_type": "source_structure_node",
+      "source_text_reference": "S02 turn 10",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment explicit.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730901_RC1_LONDON_S02_REL_010",
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "source_node_id": "LECTURE_730901_RC1_LONDON_S02_T010",
+      "source_node_type": "source_structure_node",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730901_RC1_LONDON_S02_CL_003",
+      "target_node_type": "claim_node",
+      "source_text_reference": "S02 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn clearly states the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730901_RC1_LONDON_S02_REL_011",
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "source_node_id": "LECTURE_730901_RC1_LONDON_S02_T012",
+      "source_node_type": "source_structure_node",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_730901_RC1_LONDON_S02_CIT_001",
+      "target_node_type": "scriptural_source_node",
+      "source_text_reference": "S02 turn 12 (recited BG 9.10)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim in the turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730901_RC1_LONDON_S02_REL_012",
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "source_node_id": "LECTURE_730901_RC1_LONDON_S02_CIT_001",
+      "source_node_type": "scriptural_source_node",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_730901_RC1_LONDON_S02_CL_008",
+      "target_node_type": "claim_node",
+      "source_text_reference": "S02 turn 12 (BG 9.10)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_EV_004"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Cosmology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "BG 9.10 supports the claim that nature/elements act under God's direction.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730901_RC1_LONDON_S02_REL_013",
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "source_node_id": "LECTURE_730901_RC1_LONDON_S02_CIT_002",
+      "source_node_type": "scriptural_source_node",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_730901_RC1_LONDON_S02_CL_009",
+      "target_node_type": "claim_node",
+      "source_text_reference": "S02 paragraphs 1-2 (BG 9.10 purport)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Purport text directly establishes the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730901_RC1_LONDON_S02_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "source_node_id": "LECTURE_730901_RC1_LONDON_S02_AN_001",
+      "source_node_type": "analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_730901_RC1_LONDON_S02_CL_005",
+      "target_node_type": "claim_node",
+      "source_text_reference": "S02 turn 10 (iron example)",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Iron analogy illustrates transform-not-produce.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730901_RC1_LONDON_S02_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "source_node_id": "LECTURE_730901_RC1_LONDON_S02_AN_002",
+      "source_node_type": "analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_730901_RC1_LONDON_S02_CL_006",
+      "target_node_type": "claim_node",
+      "source_text_reference": "S02 turn 10 (table/pillow/harmonium vs universe)",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy illustrates minute creative energy like God.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730901_RC1_LONDON_S02_REL_016",
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "source_node_id": "LECTURE_730901_RC1_LONDON_S02_AN_003",
+      "source_node_type": "analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_730901_RC1_LONDON_S02_CL_009",
+      "target_node_type": "claim_node",
+      "source_text_reference": "S02 paragraph 2 (smṛti flower-fragrance example)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Smṛti analogy in purport illustrates the Lord's detached superintendence.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730901_RC1_LONDON_S02_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "source_node_id": "LECTURE_730901_RC1_LONDON_S02_Q_001",
+      "source_node_type": "question_node",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_730901_RC1_LONDON_S02_ANS_001",
+      "target_node_type": "answer_node",
+      "source_text_reference": "S02 turns 1-8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct Q→A within segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730901_RC1_LONDON_S02_REL_018",
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "source_node_id": "LECTURE_730901_RC1_LONDON_S02_Q_002",
+      "source_node_type": "question_node",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_730901_RC1_LONDON_S02_ANS_002",
+      "target_node_type": "answer_node",
+      "source_text_reference": "S02 turns 9-10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct Q→A within segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730901_RC1_LONDON_S02_REL_019",
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "source_node_id": "LECTURE_730901_RC1_LONDON_S02_CL_009",
+      "source_node_type": "claim_node",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_730901_RC1_LONDON_S02_RV_001",
+      "target_node_type": "refuted_view",
+      "source_text_reference": "S02 paragraph 2 (purport)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "high",
+      "confidence_reason": "Purport refutes the idea of nature acting independently.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_730901_RC1_LONDON_S02_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S02 turns 2-8",
+      "canonical_source_reference": "Room Conversation with Peter, S02, turns 2-8",
+      "raw_text_pointer": "Yes. ... Just dealing with earth, water, air, fire, sky. That's all. ... All materialism. ... They do not know what is spiritual, even.",
+      "short_evidence_phrase": "modern science is all materialism; ignorant of spirit",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim conversational exchange.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730901_RC1_LONDON_S02_EV_002",
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S02 turn 10",
+      "canonical_source_reference": "Room Conversation with Peter, S02, turn 10",
+      "raw_text_pointer": "The soul is a living being... Nature means God's energy. We simply handle them. We cannot produce anything; we transform only... creative energy like God---not very great; in very minute quantity.",
+      "short_evidence_phrase": "soul transforms God-supplied matter; minute creative energy",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 91,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim conversational teaching.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730901_RC1_LONDON_S02_EV_003",
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S02 turn 12",
+      "canonical_source_reference": "Room Conversation with Peter, S02, turn 12",
+      "raw_text_pointer": "The Bhagavad-gītā is the perfect information of everything... Kṛṣṇa says, 'The material elements are My energy.'",
+      "short_evidence_phrase": "Gītā is perfect knowledge; elements are Kṛṣṇa's energy",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 89,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim conversational teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730901_RC1_LONDON_S02_EV_004",
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S02 turn 12 (recited verse)",
+      "canonical_source_reference": "Bhagavad-gītā 9.10",
+      "raw_text_pointer": "mayādhyakṣeṇa prakṛtiḥ sūyate sa-carācaram hetunānena kaunteya jagad viparivartate",
+      "short_evidence_phrase": "material nature works under My direction (BG 9.10)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730901_RC1_LONDON_S02_EV_005",
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S02 paragraphs 1-2 (purport read aloud)",
+      "canonical_source_reference": "Bhagavad-gītā 9.10 purport",
+      "raw_text_pointer": "He simply glances over material nature; material nature is thus activated... material nature, without the superintendence of the Supreme Personality of Godhead, cannot do anything. Yet the Supreme Personality is detached from all material activities.",
+      "short_evidence_phrase": "Lord superintends by glance yet is detached (BG 9.10 purport)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Purport quoted verbatim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_730901_RC1_LONDON_S02_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā As It Is",
+      "source_reference": "BG 9.10",
+      "citation_text_or_pointer": "S02 turn 12 recited verse",
+      "quoted_text_as_appears": "mayādhyakṣeṇa prakṛtiḥ\nsūyate sa-carācaram\nhetunānena kaunteya\njagad viparivartate",
+      "quoted_text_iast": "mayādhyakṣeṇa prakṛtiḥ sūyate sa-carācaram hetunānena kaunteya jagad viparivartate",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 9.10",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_T012"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_SupremeLordKrishna",
+        "Concept_MaterialNaturePrakriti",
+        "Concept_GodsEnergy"
+      ],
+      "normalized_reference_candidate": "BG_9_10",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Bhagavad-gītā (spoken by Kṛṣṇa); translation/purport by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "mayādhyakṣeṇa prakṛtiḥ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_9_10",
+      "linked_prabhupada_translation_node_candidate_id": "BG_9_10_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_9_10_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_9_10"
+      ],
+      "normalization_confidence_score_percent": 95,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S02 turn 12",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim in the segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_730901_RC1_LONDON_S02_CIT_002",
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā As It Is (purport)",
+      "source_reference": "BG 9.10 purport",
+      "citation_text_or_pointer": "S02 paragraphs 1-2 (purport read by Śrutakīrti)",
+      "quoted_text_as_appears": "All these living entities, although born under the glance of the Supreme Lord, still take their different bodies according to their past deeds and desires... material nature, without the superintendence of the Supreme Personality of Godhead, cannot do anything. Yet the Supreme Personality is detached from all material activities.",
+      "quoted_text_iast": null,
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 9.10 purport",
+      "appears_in_paragraph_id": "730901_RC1_LONDON_S02_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_T000_PURPORT"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_CL_009",
+        "LECTURE_730901_RC1_LONDON_S02_CL_010"
+      ],
+      "related_concept_ids": [
+        "Concept_SupremeLordKrishna",
+        "Concept_MaterialNaturePrakriti",
+        "Concept_LivingEntitySoul"
+      ],
+      "normalized_reference_candidate": "BG_9_10_PURPORT",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "other",
+      "quoted_text_language_code": "en",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "All these living entities",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_9_10_PURPORT",
+      "linked_prabhupada_translation_node_candidate_id": "BG_9_10_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_9_10_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_9_10_PURPORT"
+      ],
+      "normalization_confidence_score_percent": 92,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S02 paragraphs 1-2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Purport continuation quoted verbatim; continues from S01.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_730901_RC1_LONDON_S02_CIT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "smṛti (unspecified)",
+      "source_reference": "smṛti (as cited in BG 9.10 purport)",
+      "citation_text_or_pointer": "S02 paragraph 2 ('This example is given in the smṛti')",
+      "quoted_text_as_appears": "This example is given in the smṛti: when there is a fragrant flower before someone, the fragrance is touched by the smelling power of the person, yet the smelling and the flower are detached from one another.",
+      "quoted_text_iast": null,
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "smṛti",
+      "appears_in_paragraph_id": "730901_RC1_LONDON_S02_P002",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "reference_only",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_T000_PURPORT"
+      ],
+      "citation_function": "illustrates_point",
+      "supports_claim_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_SupremeLordKrishna",
+        "Concept_MaterialNaturePrakriti"
+      ],
+      "normalized_reference_candidate": null,
+      "quoted_source_work_type": "smriti",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "en",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": null,
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": null,
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 55,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S02 paragraph 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Generic smṛti reference without specific passage; mediated through purport.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_730901_RC1_LONDON_S02_CIT_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā (paraphrase)",
+      "source_reference": "BG 7.4 (candidate; 'the material elements are My energy')",
+      "citation_text_or_pointer": "S02 turn 12 ('Kṛṣṇa says, The material elements are My energy')",
+      "quoted_text_as_appears": "Kṛṣṇa says, \"The material elements are My energy.\"",
+      "quoted_text_iast": null,
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": null,
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "paraphrase",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_T012"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_FiveGrossElements",
+        "Concept_GodsEnergy",
+        "Concept_SupremeLordKrishna"
+      ],
+      "normalized_reference_candidate": "BG_7_4",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Bhagavad-gītā (spoken by Kṛṣṇa)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "en",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": null,
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_7_4",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [
+        "BG_7_4"
+      ],
+      "normalization_confidence_score_percent": 60,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S02 turn 12",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 62,
+      "confidence_band": "low",
+      "confidence_reason": "Paraphrase of a Gītā teaching without explicit verse number; candidate BG 7.4 needs verification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_730901_RC1_LONDON_S02_AN_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Iron is transformed, not produced",
+      "source_domain": "Metalwork / handling iron from a mine",
+      "target_domain": "The living being's relationship to matter",
+      "analogy_summary": "Just as we cannot produce iron but only transform mined iron into different forms, the living being cannot produce matter but only transforms God-supplied ingredients.",
+      "illustrates_claim_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_LivingEntitySoul",
+        "Concept_GodsEnergy"
+      ],
+      "source_text_reference": "S02 turn 10",
+      "limitations": "The analogy addresses production/transformation of matter only; it does not describe the soul's spiritual constitution.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy explicit in the turn.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "LECTURE_730901_RC1_LONDON_S02_AN_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Human making a table vs God creating the universe",
+      "source_domain": "Human craftsmanship (table, pillow, harmonium)",
+      "target_domain": "God's creation of the universe by intelligence",
+      "analogy_summary": "As God created the whole universe by His intelligence, the living being, having minute creative energy like God, makes small objects such as a table, pillow, or harmonium.",
+      "illustrates_claim_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_LivingEntitySoul",
+        "Concept_SupremeLordKrishna"
+      ],
+      "source_text_reference": "S02 turn 10",
+      "limitations": "The comparison is one of scale/quantity of creative energy (minute vs unlimited); it must not be taken to equate the soul with God.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy explicit in the turn.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "LECTURE_730901_RC1_LONDON_S02_AN_003",
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "scope": "quoted_scripture",
+      "analogy_type": "scriptural_analogy",
+      "title_or_label": "Flower and fragrance (smṛti example)",
+      "source_domain": "Smelling a fragrant flower",
+      "target_domain": "The Lord's connection to the material world",
+      "analogy_summary": "As the fragrance of a flower is touched by the smelling power yet the smelling and the flower remain detached, so the Supreme Lord creates by His glance and ordains, yet remains detached from the material world.",
+      "illustrates_claim_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_SupremeLordKrishna",
+        "Concept_MaterialNaturePrakriti"
+      ],
+      "source_text_reference": "S02 paragraph 2 (BG 9.10 purport, from smṛti)",
+      "limitations": "An illustrative comparison of detachment; it does not describe the full mechanics of creation.",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy quoted from the purport/smṛti.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_730901_RC1_LONDON_S02_RV_001",
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "scope": "quoted_scripture",
+      "view_label": "Material nature acts independently without God",
+      "view_summary": "The view that material nature (as held by materialism/modern science) can create and act on its own, without the superintendence of the Supreme Personality of Godhead.",
+      "who_or_what_holds_view": "Materialists / modern science (as characterized in the segment)",
+      "refuted_by_claim_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_CL_009"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_CL_005",
+        "LECTURE_730901_RC1_LONDON_S02_CL_008"
+      ],
+      "source_text_reference": "S02 paragraph 2 (purport) and turns 4-8",
+      "refutation_reason": "The purport states material nature cannot do anything without the Lord's superintendence; thus nature is His instrument, not an independent agent.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Refutation grounded in quoted purport and conversational teaching.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_730901_RC1_LONDON_S02_PC_001",
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "process_chain_scope": "quoted_scripture",
+      "title": "Creation by the Lord's glance over material nature",
+      "process_type": "causal_sequence",
+      "source_text_reference": "S02 paragraph 1 (BG 9.10 purport)",
+      "central_claim_id": "LECTURE_730901_RC1_LONDON_S02_CL_009",
+      "related_concept_ids": [
+        "Concept_SupremeLordKrishna",
+        "Concept_MaterialNaturePrakriti"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Cosmology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_730901_RC1_LONDON_S02_PC_001_STEP_001",
+          "step_label": "Lord glances over material nature",
+          "step_description": "The Supreme Lord simply glances over material nature.",
+          "source_text_reference": "S02 paragraph 1",
+          "related_concept_ids": [
+            "Concept_SupremeLordKrishna"
+          ],
+          "leads_to_step_id": "LECTURE_730901_RC1_LONDON_S02_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_730901_RC1_LONDON_S02_PC_001_STEP_002",
+          "step_label": "Material nature is activated",
+          "step_description": "By His glance, material nature is thus activated.",
+          "source_text_reference": "S02 paragraph 1",
+          "related_concept_ids": [
+            "Concept_MaterialNaturePrakriti"
+          ],
+          "leads_to_step_id": "LECTURE_730901_RC1_LONDON_S02_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_730901_RC1_LONDON_S02_PC_001_STEP_003",
+          "step_label": "Everything is created immediately",
+          "step_description": "Everything is created immediately, while the Lord remains detached from the direct manifestation.",
+          "source_text_reference": "S02 paragraph 1",
+          "related_concept_ids": [
+            "Concept_MaterialNaturePrakriti"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Sequence explicit in the quoted purport.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_730901_RC1_LONDON_S02_INS_001",
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Study the Bhagavad-gītā carefully, as it is the perfect information of everything.",
+      "basis_claim_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_BhagavadGitaPerfectKnowledge"
+      ],
+      "source_text_reference": "S02 turn 12",
+      "application_domains": [
+        "study_material",
+        "devotee_training",
+        "preaching_content"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_730901_RC1_LONDON_S02_INS_002",
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Accept the Bhagavad-gītā with good logic and reasoning, not blindly.",
+      "basis_claim_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_BhagavadGitaPerfectKnowledge"
+      ],
+      "source_text_reference": "S02 turn 12",
+      "application_domains": [
+        "epistemology",
+        "preaching_content",
+        "devotee_training"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [],
+  "domain_tags": [
+    "Theology / Bhagavat-tattva",
+    "Jiva-tattva",
+    "Ontology",
+    "Cosmology",
+    "Comparative Philosophy",
+    "Modern Commentary Layer",
+    "Epistemology",
+    "Consciousness Studies"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag": "KRISHNA_TATTVA_PRESENT",
+      "detail": "Claims establish Kṛṣṇa as supreme creator and source of material energy; Kṛṣṇa-tattva is sensitive and requires senior review.",
+      "senior_review_required": true,
+      "applies_to_node_ids": [
+        "Concept_SupremeLordKrishna",
+        "LECTURE_730901_RC1_LONDON_S02_CL_008",
+        "LECTURE_730901_RC1_LONDON_S02_CL_009"
+      ]
+    },
+    {
+      "flag": "JIVA_TATTVA_PRESENT",
+      "detail": "Soul's minute creative energy 'like God' must not be read as equating jīva with God; jīva-tattva sensitive.",
+      "senior_review_required": true,
+      "applies_to_node_ids": [
+        "Concept_LivingEntitySoul",
+        "LECTURE_730901_RC1_LONDON_S02_CL_006",
+        "LECTURE_730901_RC1_LONDON_S02_AN_002"
+      ]
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "stories_or_events",
+      "layer_or_field": "stories_or_events",
+      "description": "The target segment contains philosophical Q&A and analogies but no narrated incident, līlā, personal anecdote, or historical event to extract as a story/event.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "No timestamps supplied in input (timestamp_status PENDING_ALIGNMENT); transcript segment/turn references preserved for later alignment.",
+      "impact": "low",
+      "action_required": "align_timestamps_later"
+    },
+    {
+      "gap_type": "synonym_line",
+      "layer_or_field": "sanskrit_terms (word-for-word)",
+      "description": "The recited BG 9.10 verse was not accompanied by a word-for-word synonym line in the transcript, so per-synonym SynonymWord extraction is not applicable.",
+      "impact": "none",
+      "action_required": "none"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "Input per-turn metadata marks Prabhupāda turns as P0B, but the lecture manifest/category is a room conversation (RC1) with authority_code P0C. Per the inherited-authority rule, all extracted conversational nodes are emitted as P0C (can_define_siddhanta false). A human may review whether any of these statements warrant a higher tier; the pipeline must not escalate silently.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment touches Kṛṣṇa-tattva (Kṛṣṇa as supreme creator / source of energy) and jīva-tattva (soul's minute creative energy like God). senior_review_required set on affected nodes.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "Paraphrase 'The material elements are My energy' (S02 turn 12) has no explicit verse number; emitted as paraphrase citation with candidate BG 7.4 and review_status NEEDS_SOURCE_VERIFICATION.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "The BG 9.10 purport and verse begin in S01 and continue/recur in S02; recorded as cross_segment_link_candidates.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS"
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_730901_RC1_LONDON_S02_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "730901_RC1_LONDON_S02_T001",
+      "question_text_or_pointer": "Is modern science materialism, Prabhupāda? Is it materialism? (also 'All, all materialism?' / 'physics, chemistry, mathematics---is this all materialism?')",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S02 turns 1, 3, 5, 7",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question with speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_730901_RC1_LONDON_S02_Q_002",
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "730901_RC1_LONDON_S02_T009",
+      "question_text_or_pointer": "And inside these people doing this work, is it Kṛṣṇa? Or what is it makes them do the work?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S02 turn 9",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question with speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_730901_RC1_LONDON_S02_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "answered_by_turn_id": "730901_RC1_LONDON_S02_T004",
+      "speaker": "Śrīla Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "answers_question_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_CL_001",
+        "LECTURE_730901_RC1_LONDON_S02_CL_002"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S02 turns 2, 4, 6, 8",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda directly answers the materialism question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_730901_RC1_LONDON_S02_ANS_002",
+      "applies_to_verse_ids": [
+        "BG_9_10"
+      ],
+      "applies_to_segment_ids": [
+        "730901_RC1_LONDON_S02"
+      ],
+      "answered_by_turn_id": "730901_RC1_LONDON_S02_T010",
+      "speaker": "Śrīla Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "answers_question_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_Q_002"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_730901_RC1_LONDON_S02_CL_003",
+        "LECTURE_730901_RC1_LONDON_S02_CL_004",
+        "LECTURE_730901_RC1_LONDON_S02_CL_005",
+        "LECTURE_730901_RC1_LONDON_S02_CL_006"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S02 turn 10",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda directly answers who/what causes the work (the soul using God's energy).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_730901_RC1_LONDON_S02_XL_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_730901_RC1_LONDON_S02_CIT_002",
+      "to_segment_id": "730901_RC1_LONDON_S01",
+      "to_reference_hint": "BG 9.10 purport began being read in S01 ('The father gives seeds to the womb...'); S02 continues the same purport.",
+      "evidence_span_or_pointer": "S02 paragraph 1 'All these living entities...' continues the BG 9.10 purport started in S01.",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit textual continuation of the same purport across the segment boundary.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_730901_RC1_LONDON_S02_XL_002",
+      "link_type": "refers_back_to",
+      "from_node_id": "LECTURE_730901_RC1_LONDON_S02_CIT_001",
+      "to_segment_id": "730901_RC1_LONDON_S01",
+      "to_reference_hint": "BG 9.10 verse (mayādhyakṣeṇa...) was first recited in S01; recited again in S02 turn 12.",
+      "evidence_span_or_pointer": "S02 turn 12 re-recites the BG 9.10 verse introduced in S01.",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Same verse recurs across segments.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_730901_RC1_LONDON_S02_XL_003",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_730901_RC1_LONDON_S02_CL_008",
+      "to_segment_id": "730901_RC1_LONDON_S03",
+      "to_reference_hint": "The ocean/vast-water-from-God's-energy argument continues in S03 (urine/perspiration, water in body vs ocean).",
+      "evidence_span_or_pointer": "S02 turn 12 raises 'Atlantic Ocean... created by God's energy'; S03 develops it with the body-water analogy.",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Thematic continuation into next segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No schema-unrepresentable material found; all content maps to existing domains, node types, relationship types, and chunk/claim types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_730901_RC1_LONDON_S02",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept IDs use canonical global-registry form (Concept_*) per P0.5, pending registry merge; all segment-scoped node IDs carry the LECTURE_730901_RC1_LONDON_S02 prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "creative energy like God---not very great; in very minute quantity",
+        "node_id": "LECTURE_730901_RC1_LONDON_S02_CL_006",
+        "why_risky": "Comparing the soul's creative energy to God's could be misread as equating jīva with God; must be qualified by the 'minute quantity' distinction.",
+        "handling": "Preserved verbatim with DISTINCT_FROM relationship and analogy limitations; senior_review_required set."
+      }
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "The living being has a minute, qualitatively similar creative capacity derived from God, and remains eternally subordinate to and distinct from God.",
+    "notes": "No statement equates jīva and God in every respect; the segment maintains the distinction."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: question_nodes taken from continuation; answer_nodes taken from continuation; cross_segment_link_candidates taken from continuation; emergent_discoveries taken from continuation; id_validation taken from continuation; relationship_direction_validation taken from continuation; siddhanta_risk_validation taken from continuation; repair_log taken from continuation; postprocessing_status taken from continuation; overall_status taken from continuation; validation_report taken from continuation. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-11-04T09:33:29"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Confirm BG 7.4 as the referent for 'The material elements are My energy' (CIT_004).",
+      "Senior review of Kṛṣṇa-tattva and jīva-tattva claims/analogies.",
+      "Human decision on the P0B-vs-P0C authority discrepancy noted in validation_warnings."
+    ],
+    "minor_improvements": [
+      "Merge quality_report and quality_report_continued at ingestion (split for output-length only).",
+      "Align timestamps when available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

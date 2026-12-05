@@ -1,0 +1,3313 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "731225_CONV_LOS_ANGELES_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 95,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "731225_CONV_LOS_ANGELES_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "731225_IN_LOS_ANGELES.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_731225_CONV_LOS_ANGELES_S01",
+    "lecture_id": "731225_IN_LOS_ANGELES",
+    "title": "Initiation Ceremony",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "731225_CONV_LOS_ANGELES_S01",
+    "segment_index": 1,
+    "total_segments": 1,
+    "previous_segment_id": null,
+    "next_segment_id": null,
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 731225_CONV_LOS_ANGELES_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 731225_CONV_LOS_ANGELES_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "event_or_ceremony_lecture",
+    "lecture_occasion_name": "initiation",
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 90,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "initiation",
+      "occasion_name": "Initiation Ceremony",
+      "deity_or_person_honored": null,
+      "ceremony_stage": "instruction",
+      "audience_type": "initiates"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English with quoted Sanskrit terms (sat, asat, mantra, kīrtana) and Sanskrit spiritual names given during initiation.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda",
+    "section_type": "ceremony_instruction",
+    "date": "1973-12-25",
+    "place": "Los Angeles",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "731225_IN_LOS_ANGELES / 731225_CONV_LOS_ANGELES_S01",
+    "canonical_source_reference": "Initiation Ceremony, Los Angeles, December 25, 1973, segment S01",
+    "raw_text_ref": "731225_CONV_LOS_ANGELES_S01",
+    "verification_status": "unverified",
+    "authority_code": "P0B",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": true,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": "KCKE_pipeline",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "731225_IN_LOS_ANGELES",
+    "lecture_title": "Initiation Ceremony",
+    "date_iso": "1973-12-25",
+    "location": "Los Angeles",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "731225_CONV_LOS_ANGELES_S01",
+    "segment_index": 1,
+    "boundary_type": "full_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "NOT_AVAILABLE",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Initiation naming ceremony dialogue: Karandhara manages distribution of beads and names; Pradyumna gives ritual instruction; Prabhupāda gives a short teaching on sat and asat (bright vs dark side) and then confers spiritual names on new devotees.",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "ceremony_blessing",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "731225_CONV_LOS_ANGELES_S01_T001",
+        "speaker": "Karandhara",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Prabhupāda, do you want to give the names before the kīrtana?",
+        "source_text_reference": "S01 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "731225_CONV_LOS_ANGELES_S01_T010",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Oh. Yes. We can give. So come on. No, no, mantra, one mantra. That mantra. Chant mantra, then I will give the name.",
+        "source_text_reference": "S01 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "731225_CONV_LOS_ANGELES_S01_T013",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "...such atmosphere. So we have to maintain this.",
+        "source_text_reference": "S01 turn 13",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "731225_CONV_LOS_ANGELES_S01_T015",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Virāha dāsa. ... I was explaining sat and asat. These two things are side by side. Just like there is darkness and there is light... sat and asat, they are existing side by side. ... this Hare Kṛṣṇa is the bright side, and the other things, material activities and sinful activities—meat-eating, intoxication, gambling, illicit sex—the dark side. So it is your choice. If you remain the bright side, then your progress is certain, and if you fall down again on the dark side, that is your misfortune. You should always remember that.",
+        "source_text_reference": "S01 turn 15",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "731225_CONV_LOS_ANGELES_S01_T037",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "clarification",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Varā dāsī. Vara means excellent.",
+        "source_text_reference": "S01 turn 37",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "731225_CONV_LOS_ANGELES_S01",
+    "paragraphs": [
+      {
+        "paragraph_id": "731225_CONV_LOS_ANGELES_S01_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "Prabhupāda's sat/asat teaching turn (T015).",
+        "source_text_reference": "S01 turn 15",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "731225_CONV_LOS_ANGELES_S01_SEG",
+      "node_type": "LectureSegment",
+      "label": "Initiation Ceremony segment S01",
+      "work_id": "731225_IN_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "731225_IN_LOS_ANGELES",
+      "source_text_reference": "Segment S01",
+      "canonical_source_reference": "Initiation Ceremony, Los Angeles, December 25, 1973, segment S01",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity explicitly given in manifest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "731225_CONV_LOS_ANGELES_S01_T015",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn on sat and asat",
+      "work_id": "731225_IN_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 15,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "731225_CONV_LOS_ANGELES_S01_SEG",
+      "source_text_reference": "S01 turn 15",
+      "canonical_source_reference": "Initiation Ceremony, Los Angeles, 1973-12-25, turn 15",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker for Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "731225_CONV_LOS_ANGELES_S01_T010",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda answer: chant mantra then receive name",
+      "work_id": "731225_IN_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 10,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "731225_CONV_LOS_ANGELES_S01_SEG",
+      "source_text_reference": "S01 turn 10",
+      "canonical_source_reference": "Initiation Ceremony, Los Angeles, 1973-12-25, turn 10",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker for Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "731225_CONV_LOS_ANGELES_S01_T013",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: we have to maintain this atmosphere",
+      "work_id": "731225_IN_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 13,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "731225_CONV_LOS_ANGELES_S01_SEG",
+      "source_text_reference": "S01 turn 13",
+      "canonical_source_reference": "Initiation Ceremony, Los Angeles, 1973-12-25, turn 13",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn is partly cut ('...such atmosphere'); referent of 'this' partly implicit.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "731225_CONV_LOS_ANGELES_S01_T037",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: Vara means excellent",
+      "work_id": "731225_IN_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 37,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "731225_CONV_LOS_ANGELES_S01_SEG",
+      "source_text_reference": "S01 turn 37",
+      "canonical_source_reference": "Initiation Ceremony, Los Angeles, 1973-12-25, turn 37",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit gloss stated by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "731225_CONV_LOS_ANGELES_S01_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Karandhara question turn (procedural)",
+      "work_id": "731225_IN_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "731225_CONV_LOS_ANGELES_S01_SEG",
+      "source_text_reference": "S01 turn 1",
+      "canonical_source_reference": "Initiation Ceremony, Los Angeles, 1973-12-25, turn 1",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; non-authoritative audience turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "731225_CONV_LOS_ANGELES_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "just I was explaining sat and asat. These two things are side by side... Similarly, sat and asat, they are existing side by side.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "731225_CONV_LOS_ANGELES_S01_T015",
+      "parent_paragraph_id": "731225_CONV_LOS_ANGELES_S01_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "Sat and asat exist side by side, like darkness and light.",
+      "source_text_reference": "S01 turn 15",
+      "summary": "Prabhupāda teaches that sat (eternal/true existence) and asat (temporary/false) coexist side by side.",
+      "answers_questions": [
+        "What is the relationship between sat and asat?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "731225_CONV_LOS_ANGELES_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "731225_CONV_LOS_ANGELES_S01_REL_001",
+        "731225_CONV_LOS_ANGELES_S01_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; term boundary of 'side by side' is conversational and slightly contextual.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "731225_CONV_LOS_ANGELES_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Just like there is darkness and there is light, you can see merging in the sunlight. You'll see, one side is light, and one side is dark.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "731225_CONV_LOS_ANGELES_S01_T015",
+      "parent_paragraph_id": "731225_CONV_LOS_ANGELES_S01_P001",
+      "chunk_sequence_number": 2,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "Analogy: darkness and light existing side by side in sunlight illustrates the coexistence of sat and asat.",
+      "source_text_reference": "S01 turn 15",
+      "summary": "The coexistence of light and dark in sunlight illustrates how sat and asat exist side by side.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [],
+      "relationship_ids": [
+        "731225_CONV_LOS_ANGELES_S01_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy clearly stated; exact imagery ('merging in the sunlight') slightly ambiguous.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "731225_CONV_LOS_ANGELES_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "this Hare Kṛṣṇa is the bright side, and the other things, material activities and sinful activities—meat-eating, intoxication, gambling, illicit sex—the dark side.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "731225_CONV_LOS_ANGELES_S01_T015",
+      "parent_paragraph_id": "731225_CONV_LOS_ANGELES_S01_P001",
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Hare Kṛṣṇa (Kṛṣṇa consciousness) is the bright side (sat); material/sinful activities—meat-eating, intoxication, gambling, illicit sex—are the dark side (asat).",
+      "source_text_reference": "S01 turn 15",
+      "summary": "Kṛṣṇa consciousness is identified with the bright/sat side; the four prohibited sinful activities with the dark/asat side.",
+      "answers_questions": [
+        "What is the bright side and what is the dark side?"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "731225_CONV_LOS_ANGELES_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "731225_CONV_LOS_ANGELES_S01_REL_002",
+        "731225_CONV_LOS_ANGELES_S01_REL_007",
+        "731225_CONV_LOS_ANGELES_S01_REL_008",
+        "731225_CONV_LOS_ANGELES_S01_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "731225_CONV_LOS_ANGELES_S01_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly and explicitly stated with the four regulative-principle violations enumerated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "731225_CONV_LOS_ANGELES_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So it is your choice. If you remain the bright side, then your progress is certain, and if you fall down again on the dark side, that is your misfortune. You should always remember that.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "731225_CONV_LOS_ANGELES_S01_T015",
+      "parent_paragraph_id": "731225_CONV_LOS_ANGELES_S01_P001",
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "It is one's own choice: remaining on the bright side makes spiritual progress certain; falling to the dark side is misfortune.",
+      "source_text_reference": "S01 turn 15",
+      "summary": "Remaining in Kṛṣṇa consciousness is a matter of personal choice; it ensures certain progress, while relapse into sinful life is misfortune.",
+      "answers_questions": [
+        "What determines spiritual progress?"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Psychology",
+        "Soteriology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "731225_CONV_LOS_ANGELES_S01_CL_003",
+        "731225_CONV_LOS_ANGELES_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "731225_CONV_LOS_ANGELES_S01_REL_003",
+        "731225_CONV_LOS_ANGELES_S01_REL_004",
+        "731225_CONV_LOS_ANGELES_S01_REL_014"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "731225_CONV_LOS_ANGELES_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated conclusion and exhortation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "731225_CONV_LOS_ANGELES_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "No, no, mantra, one mantra. That mantra. Chant mantra, then I will give the name.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "731225_CONV_LOS_ANGELES_S01_T010",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "The mantra is to be chanted first, and then the spiritual name is given.",
+      "source_text_reference": "S01 turn 10",
+      "summary": "In the initiation procedure, the mantra is chanted before the spiritual name is conferred.",
+      "answers_questions": [
+        "In what order are mantra and name given at initiation?"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "731225_CONV_LOS_ANGELES_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "731225_CONV_LOS_ANGELES_S01_REL_015"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "731225_CONV_LOS_ANGELES_S01_INS_003"
+      ],
+      "story_or_event_ids": [
+        "731225_CONV_LOS_ANGELES_S01_ST_001"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Procedural instruction clearly stated in the ceremony context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "731225_CONV_LOS_ANGELES_S01_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Varā dāsī. Vara means excellent.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "731225_CONV_LOS_ANGELES_S01_T037",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "The Sanskrit word 'vara' means 'excellent'.",
+      "source_text_reference": "S01 turn 37",
+      "summary": "Prabhupāda glosses the spiritual name element 'vara' as meaning 'excellent'.",
+      "answers_questions": [
+        "What does 'vara' mean?"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "731225_CONV_LOS_ANGELES_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "731225_CONV_LOS_ANGELES_S01_REL_016"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit lexical gloss directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "731225_CONV_LOS_ANGELES_S01_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "...such atmosphere. So we have to maintain this.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "731225_CONV_LOS_ANGELES_S01_T013",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "The (spiritual, Kṛṣṇa conscious) atmosphere must be maintained.",
+      "source_text_reference": "S01 turn 13",
+      "summary": "Prabhupāda states that the spiritual atmosphere established at initiation must be maintained.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "731225_CONV_LOS_ANGELES_S01_CL_007"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "731225_CONV_LOS_ANGELES_S01_INS_004"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Turn is cut ('...such atmosphere'); the referent of 'this' must be inferred from context.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "731225_CONV_LOS_ANGELES_S01_ST_sat",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "sat",
+      "legacy_transliteration": "sat",
+      "base_form": "sat",
+      "english_gloss": "eternal / real / true existence (the 'bright side', Kṛṣṇa consciousness)",
+      "grammar_note": "Used in contrast with asat.",
+      "source_text_reference": "S01 turn 15",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Sat"
+      ],
+      "related_sanskrit_terms": [
+        "731225_CONV_LOS_ANGELES_S01_ST_asat"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term spoken and contextually explained but not formally defined.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "731225_CONV_LOS_ANGELES_S01_ST_asat",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "asat",
+      "legacy_transliteration": "asat",
+      "base_form": "asat",
+      "english_gloss": "temporary / unreal / non-eternal (the 'dark side', material and sinful activities)",
+      "grammar_note": "Used in contrast with sat.",
+      "source_text_reference": "S01 turn 15",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Asat"
+      ],
+      "related_sanskrit_terms": [
+        "731225_CONV_LOS_ANGELES_S01_ST_sat"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term spoken and contextually explained but not formally defined.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "731225_CONV_LOS_ANGELES_S01_ST_mantra",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "mantra_term",
+      "sanskrit": null,
+      "iast": "mantra",
+      "legacy_transliteration": "mantra",
+      "base_form": "mantra",
+      "english_gloss": "sacred sound/formula chanted at initiation",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 10",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_HareKrishnaMantra"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term used clearly in procedural context.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "731225_CONV_LOS_ANGELES_S01_ST_kirtana",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "kīrtana",
+      "legacy_transliteration": "kirtana",
+      "base_form": "kīrtana",
+      "english_gloss": "congregational chanting of the holy names",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [],
+      "related_sanskrit_terms": [],
+      "authority_code": null,
+      "authority_family": null,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term appears in audience (Karandhara) turn; non-authoritative context.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "731225_CONV_LOS_ANGELES_S01_ST_vara",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "vara",
+      "legacy_transliteration": "vara",
+      "base_form": "vara",
+      "english_gloss": "excellent",
+      "grammar_note": "Explicitly glossed by Prabhupāda as 'excellent'.",
+      "source_text_reference": "S01 turn 37",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Directly glossed by the speaker.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "731225_CONV_LOS_ANGELES_S01_ST_dasa",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "dāsa",
+      "legacy_transliteration": "dasa",
+      "base_form": "dāsa",
+      "english_gloss": "servant (masculine suffix of spiritual names); dāsī is the feminine form",
+      "grammar_note": "dāsa (m.), dāsī (f.)",
+      "source_text_reference": "S01 turns 15-39",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_SpiritualName"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Suffix applied consistently to conferred spiritual names.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "731225_CONV_LOS_ANGELES_S01_ST_names",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "Virabāhu; Havi; Tamohara; Pramāṇa; Manīndrā; Kusumikā; Kartā; Varā; Dhattreyī",
+      "legacy_transliteration": "Virabahu; Havi; Tamohara; Pramana; Manindra; Kusumika; Karta; Vara; Dhattreyi",
+      "base_form": null,
+      "english_gloss": "Spiritual names conferred on new initiates during this ceremony (only 'Varā' = excellent is glossed in-text).",
+      "grammar_note": "Conferred with -dāsa (m.) / -dāsī (f.) suffix.",
+      "source_text_reference": "S01 turns 15-39",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_SpiritualName"
+      ],
+      "related_sanskrit_terms": [
+        "731225_CONV_LOS_ANGELES_S01_ST_vara",
+        "731225_CONV_LOS_ANGELES_S01_ST_dasa"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Names explicitly conferred; some spellings (e.g. Dhattreyī) uncertain in transcript.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Sat",
+      "label": "Sat (eternal existence)",
+      "type": "ontological_entity",
+      "aliases": [
+        "the bright side",
+        "true existence"
+      ],
+      "sanskrit_labels": [
+        "sat"
+      ],
+      "description": "The eternal, real, spiritual side of existence; here identified with Kṛṣṇa consciousness.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 15"
+      ],
+      "source_occurrence_refs": [
+        "731225_CONV_LOS_ANGELES_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [
+        "731225_CONV_LOS_ANGELES_S01_ST_sat"
+      ],
+      "defined_by_claim_ids": [
+        "731225_CONV_LOS_ANGELES_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Sat",
+        "Concept_EternalExistence"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear concept but conversational definition.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Asat",
+      "label": "Asat (temporary existence)",
+      "type": "ontological_entity",
+      "aliases": [
+        "the dark side",
+        "unreal existence"
+      ],
+      "sanskrit_labels": [
+        "asat"
+      ],
+      "description": "The temporary, unreal, material side of existence; here identified with material and sinful activities.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 15"
+      ],
+      "source_occurrence_refs": [
+        "731225_CONV_LOS_ANGELES_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [
+        "731225_CONV_LOS_ANGELES_S01_ST_asat"
+      ],
+      "defined_by_claim_ids": [
+        "731225_CONV_LOS_ANGELES_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Asat",
+        "Concept_TemporaryExistence"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear concept but conversational definition.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaConsciousness",
+      "label": "Kṛṣṇa consciousness (Hare Kṛṣṇa, the bright side)",
+      "type": "state",
+      "aliases": [
+        "Hare Kṛṣṇa",
+        "bright side"
+      ],
+      "sanskrit_labels": [],
+      "description": "The practice and consciousness of Kṛṣṇa, identified here as the bright/sat side leading to certain progress.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 15"
+      ],
+      "source_occurrence_refs": [
+        "731225_CONV_LOS_ANGELES_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "731225_CONV_LOS_ANGELES_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "731225_CONV_LOS_ANGELES_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaConsciousness"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly identified with the bright/sat side.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SinfulActivities",
+      "label": "Material and sinful activities (the four prohibitions, the dark side)",
+      "type": "domain_concept",
+      "aliases": [
+        "dark side",
+        "the four regulative-principle violations"
+      ],
+      "sanskrit_labels": [],
+      "description": "Material and sinful activities—meat-eating, intoxication, gambling, and illicit sex—identified as the dark/asat side.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 15"
+      ],
+      "source_occurrence_refs": [
+        "731225_CONV_LOS_ANGELES_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "731225_CONV_LOS_ANGELES_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "731225_CONV_LOS_ANGELES_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FourRegulativePrinciples",
+        "Concept_SinfulActivities"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly enumerated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MeatEating",
+      "label": "Meat-eating",
+      "type": "domain_concept",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "One of the four prohibited sinful activities enumerated as part of the dark side.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 15"
+      ],
+      "source_occurrence_refs": [
+        "731225_CONV_LOS_ANGELES_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MeatEating"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly named.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Intoxication",
+      "label": "Intoxication",
+      "type": "domain_concept",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "One of the four prohibited sinful activities enumerated as part of the dark side.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 15"
+      ],
+      "source_occurrence_refs": [
+        "731225_CONV_LOS_ANGELES_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Intoxication"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly named.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Gambling",
+      "label": "Gambling",
+      "type": "domain_concept",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "One of the four prohibited sinful activities enumerated as part of the dark side.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 15"
+      ],
+      "source_occurrence_refs": [
+        "731225_CONV_LOS_ANGELES_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Gambling"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly named.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_IllicitSex",
+      "label": "Illicit sex",
+      "type": "domain_concept",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "One of the four prohibited sinful activities enumerated as part of the dark side.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 15"
+      ],
+      "source_occurrence_refs": [
+        "731225_CONV_LOS_ANGELES_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_IllicitSex"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly named.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualProgress",
+      "label": "Spiritual progress",
+      "type": "state",
+      "aliases": [
+        "progress is certain"
+      ],
+      "sanskrit_labels": [],
+      "description": "Assured spiritual advancement that results from remaining on the bright side (Kṛṣṇa consciousness).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 15"
+      ],
+      "source_occurrence_refs": [
+        "731225_CONV_LOS_ANGELES_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "731225_CONV_LOS_ANGELES_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "731225_CONV_LOS_ANGELES_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpiritualProgress"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly implied as outcome of remaining on the bright side.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FreeChoice",
+      "label": "Free choice (of the living entity)",
+      "type": "domain_concept",
+      "aliases": [
+        "it is your choice"
+      ],
+      "sanskrit_labels": [],
+      "description": "The living entity's own choice to remain on the bright side or fall to the dark side.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 15"
+      ],
+      "source_occurrence_refs": [
+        "731225_CONV_LOS_ANGELES_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "731225_CONV_LOS_ANGELES_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "731225_CONV_LOS_ANGELES_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FreeWill",
+        "Concept_FreeChoice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated ('it is your choice').",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualInitiation",
+      "label": "Spiritual initiation",
+      "type": "practice",
+      "aliases": [
+        "initiation",
+        "dīkṣā"
+      ],
+      "sanskrit_labels": [],
+      "description": "The ceremony in which a disciple chants the mantra and receives a spiritual name and beads.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 10"
+      ],
+      "source_occurrence_refs": [
+        "731225_CONV_LOS_ANGELES_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "731225_CONV_LOS_ANGELES_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "731225_CONV_LOS_ANGELES_S01_INS_003"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpiritualInitiation",
+        "Concept_Diksha"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Ceremony context explicit.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualName",
+      "label": "Spiritual name",
+      "type": "domain_concept",
+      "aliases": [
+        "dāsa name",
+        "dāsī name"
+      ],
+      "sanskrit_labels": [
+        "dāsa",
+        "dāsī"
+      ],
+      "description": "The Sanskrit name conferred on a disciple at initiation, carrying the servant suffix dāsa/dāsī.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 15-39"
+      ],
+      "source_occurrence_refs": [
+        "731225_CONV_LOS_ANGELES_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "731225_CONV_LOS_ANGELES_S01_ST_names",
+        "731225_CONV_LOS_ANGELES_S01_ST_dasa"
+      ],
+      "defined_by_claim_ids": [
+        "731225_CONV_LOS_ANGELES_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "731225_CONV_LOS_ANGELES_S01_INS_003"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpiritualName"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Names conferred explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HareKrishnaMantra",
+      "label": "Mantra (chanted at initiation)",
+      "type": "practice",
+      "aliases": [
+        "mantra"
+      ],
+      "sanskrit_labels": [
+        "mantra"
+      ],
+      "description": "The mantra chanted by the initiate before the spiritual name is given.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 10"
+      ],
+      "source_occurrence_refs": [
+        "731225_CONV_LOS_ANGELES_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "731225_CONV_LOS_ANGELES_S01_ST_mantra"
+      ],
+      "defined_by_claim_ids": [
+        "731225_CONV_LOS_ANGELES_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "731225_CONV_LOS_ANGELES_S01_INS_003"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HareKrishnaMantra",
+        "Concept_Mantra"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced in procedural context.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_SrilaPrabhupada",
+      "label": "Śrīla Prabhupāda",
+      "type": "person",
+      "aliases": [
+        "Prabhupāda",
+        "A.C. Bhaktivedanta Swami"
+      ],
+      "sanskrit_labels": [],
+      "description": "The initiating spiritual master (dīkṣā-guru) conferring names in this ceremony; primary authoritative speaker.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01"
+      ],
+      "source_occurrence_refs": [
+        "731225_CONV_LOS_ANGELES_S01_ST_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_SrilaPrabhupada"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Primary speaker explicitly identified.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "731225_CONV_LOS_ANGELES_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "sat and asat, they are existing side by side.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Sat (eternal existence) and asat (temporary existence) exist side by side, like darkness and light.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 15",
+      "basis_chunk_ids": [
+        "731225_CONV_LOS_ANGELES_S01_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "731225_CONV_LOS_ANGELES_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "this Hare Kṛṣṇa is the bright side, and the other things, material activities and sinful activities—meat-eating, intoxication, gambling, illicit sex—the dark side.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Kṛṣṇa consciousness (Hare Kṛṣṇa) is the bright side (sat); material and sinful activities—meat-eating, intoxication, gambling, and illicit sex—are the dark side (asat).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 15",
+      "basis_chunk_ids": [
+        "731225_CONV_LOS_ANGELES_S01_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly and explicitly stated with enumeration.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "731225_CONV_LOS_ANGELES_S01_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So it is your choice.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Whether one remains on the bright side or falls to the dark side is the individual's own choice.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 15",
+      "basis_chunk_ids": [
+        "731225_CONV_LOS_ANGELES_S01_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "731225_CONV_LOS_ANGELES_S01_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "If you remain the bright side, then your progress is certain, and if you fall down again on the dark side, that is your misfortune.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Remaining on the bright side (Kṛṣṇa consciousness) makes spiritual progress certain, while falling again to the dark side is one's misfortune.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 15",
+      "basis_chunk_ids": [
+        "731225_CONV_LOS_ANGELES_S01_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated conclusion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "731225_CONV_LOS_ANGELES_S01_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Chant mantra, then I will give the name.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "In this initiation procedure, the mantra is chanted first, after which the spiritual name is conferred.",
+      "claim_type": "practical",
+      "source_text_reference": "S01 turn 10",
+      "basis_chunk_ids": [
+        "731225_CONV_LOS_ANGELES_S01_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated procedural statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "731225_CONV_LOS_ANGELES_S01_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Vara means excellent.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "The Sanskrit word 'vara' means 'excellent'.",
+      "claim_type": "lexical",
+      "source_text_reference": "S01 turn 37",
+      "basis_chunk_ids": [
+        "731225_CONV_LOS_ANGELES_S01_IC_006"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit gloss.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "731225_CONV_LOS_ANGELES_S01_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "...such atmosphere. So we have to maintain this.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "The (spiritual, Kṛṣṇa conscious) atmosphere established must be maintained.",
+      "claim_type": "practical",
+      "source_text_reference": "S01 turn 13",
+      "basis_chunk_ids": [
+        "731225_CONV_LOS_ANGELES_S01_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Turn is cut; referent of 'this atmosphere' inferred from context.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "731225_CONV_LOS_ANGELES_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "731225_CONV_LOS_ANGELES_S01_T015",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "731225_CONV_LOS_ANGELES_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct attribution.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731225_CONV_LOS_ANGELES_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "731225_CONV_LOS_ANGELES_S01_T015",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "731225_CONV_LOS_ANGELES_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct attribution.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731225_CONV_LOS_ANGELES_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "731225_CONV_LOS_ANGELES_S01_T015",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "731225_CONV_LOS_ANGELES_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Psychology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct attribution.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731225_CONV_LOS_ANGELES_S01_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "731225_CONV_LOS_ANGELES_S01_T015",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "731225_CONV_LOS_ANGELES_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct attribution.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731225_CONV_LOS_ANGELES_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "731225_CONV_LOS_ANGELES_S01_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "731225_CONV_LOS_ANGELES_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy explicitly used to explain coexistence of sat/asat.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731225_CONV_LOS_ANGELES_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_Sat",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_Asat",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit contrast between sat and asat.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731225_CONV_LOS_ANGELES_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_KrishnaConsciousness",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_SinfulActivities",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Bright side contrasted with dark side.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731225_CONV_LOS_ANGELES_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_KrishnaConsciousness",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_Sat",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda identifies Hare Kṛṣṇa as the bright (sat) side.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731225_CONV_LOS_ANGELES_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_SinfulActivities",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_Asat",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda identifies material/sinful activities as the dark (asat) side.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731225_CONV_LOS_ANGELES_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_MeatEating",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_SinfulActivities",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly enumerated as a sinful activity.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731225_CONV_LOS_ANGELES_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_Intoxication",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_SinfulActivities",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly enumerated as a sinful activity.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731225_CONV_LOS_ANGELES_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_Gambling",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_SinfulActivities",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly enumerated as a sinful activity.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731225_CONV_LOS_ANGELES_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_IllicitSex",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_SinfulActivities",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly enumerated as a sinful activity.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731225_CONV_LOS_ANGELES_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_KrishnaConsciousness",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_SpiritualProgress",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Remaining on the bright side (Kṛṣṇa consciousness) makes progress certain.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731225_CONV_LOS_ANGELES_S01_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "731225_CONV_LOS_ANGELES_S01_T010",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "731225_CONV_LOS_ANGELES_S01_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct attribution.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731225_CONV_LOS_ANGELES_S01_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "731225_CONV_LOS_ANGELES_S01_T037",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "731225_CONV_LOS_ANGELES_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 37",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Direct attribution of a lexical gloss.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731225_CONV_LOS_ANGELES_S01_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_HareKrishnaMantra",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_SpiritualInitiation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Mantra is part of the initiation procedure described.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731225_CONV_LOS_ANGELES_S01_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_SpiritualName",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_SpiritualInitiation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 10-39",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "731225_CONV_LOS_ANGELES_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Name-giving is part of the initiation procedure described.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731225_CONV_LOS_ANGELES_S01_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "731225_CONV_LOS_ANGELES_S01_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "SPOKEN_BY",
+      "target_node_id": "Person_SrilaPrabhupada",
+      "target_node_type": "Person",
+      "source_text_reference": "S01 turns 10-41",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda conducts the naming ceremony.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731225_CONV_LOS_ANGELES_S01_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "731225_CONV_LOS_ANGELES_S01_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "731225_CONV_LOS_ANGELES_S01_T015",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "Segment S01",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "731225_CONV_LOS_ANGELES_S01_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "731225_CONV_LOS_ANGELES_S01_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "731225_CONV_LOS_ANGELES_S01_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S01 turns 1-10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Karandhara's procedural question answered by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "731225_CONV_LOS_ANGELES_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 15",
+      "canonical_source_reference": "Initiation Ceremony, Los Angeles, 1973-12-25, turn 15",
+      "raw_text_pointer": "just I was explaining sat and asat. These two things are side by side... sat and asat, they are existing side by side.",
+      "short_evidence_phrase": "sat and asat exist side by side",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation of Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "731225_CONV_LOS_ANGELES_S01_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 15",
+      "canonical_source_reference": "Initiation Ceremony, Los Angeles, 1973-12-25, turn 15",
+      "raw_text_pointer": "this Hare Kṛṣṇa is the bright side, and the other things, material activities and sinful activities—meat-eating, intoxication, gambling, illicit sex—the dark side.",
+      "short_evidence_phrase": "Hare Kṛṣṇa bright side; sinful activities dark side",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation with enumeration.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "731225_CONV_LOS_ANGELES_S01_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 15",
+      "canonical_source_reference": "Initiation Ceremony, Los Angeles, 1973-12-25, turn 15",
+      "raw_text_pointer": "So it is your choice. If you remain the bright side, then your progress is certain, and if you fall down again on the dark side, that is your misfortune.",
+      "short_evidence_phrase": "choice; bright side = certain progress; dark side = misfortune",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "731225_CONV_LOS_ANGELES_S01_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 10",
+      "canonical_source_reference": "Initiation Ceremony, Los Angeles, 1973-12-25, turn 10",
+      "raw_text_pointer": "Chant mantra, then I will give the name.",
+      "short_evidence_phrase": "chant mantra, then name given",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "731225_CONV_LOS_ANGELES_S01_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 37",
+      "canonical_source_reference": "Initiation Ceremony, Los Angeles, 1973-12-25, turn 37",
+      "raw_text_pointer": "Vara means excellent.",
+      "short_evidence_phrase": "vara = excellent",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation of a lexical gloss.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "731225_CONV_LOS_ANGELES_S01_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 13",
+      "canonical_source_reference": "Initiation Ceremony, Los Angeles, 1973-12-25, turn 13",
+      "raw_text_pointer": "...such atmosphere. So we have to maintain this.",
+      "short_evidence_phrase": "we have to maintain this atmosphere",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 70,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Turn is cut; referent inferred.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [],
+  "analogies": [
+    {
+      "analogy_id": "731225_CONV_LOS_ANGELES_S01_AN_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "lecture_analogy",
+      "title_or_label": "Darkness and light side by side in sunlight",
+      "source_domain": "Natural phenomena (light and darkness)",
+      "target_domain": "Coexistence of sat and asat",
+      "analogy_summary": "Just as light and darkness exist side by side (one can see light on one side and dark on the other), sat and asat exist side by side, and one must choose which side to remain on.",
+      "illustrates_claim_ids": [
+        "731225_CONV_LOS_ANGELES_S01_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_Sat",
+        "Concept_Asat"
+      ],
+      "source_text_reference": "S01 turn 15",
+      "limitations": "The physical juxtaposition of light and dark is natural and fixed, whereas Prabhupāda stresses that for the living entity choosing between sat and asat is a matter of personal will; the analogy addresses coexistence, not the mechanism of choice.",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy explicitly stated by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [],
+  "process_chains": [],
+  "instructions": [
+    {
+      "instruction_id": "731225_CONV_LOS_ANGELES_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Always remember that Kṛṣṇa consciousness is the bright side and remain on it; remaining there makes spiritual progress certain.",
+      "basis_claim_ids": [
+        "731225_CONV_LOS_ANGELES_S01_CL_003",
+        "731225_CONV_LOS_ANGELES_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaConsciousness",
+        "Concept_SpiritualProgress",
+        "Concept_FreeChoice"
+      ],
+      "source_text_reference": "S01 turn 15",
+      "application_domains": [
+        "devotee_training",
+        "spiritual_counseling",
+        "class_material"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit exhortation 'You should always remember that.'",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "731225_CONV_LOS_ANGELES_S01_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "avoidance_instruction",
+      "instruction": "Avoid the sinful activities of meat-eating, intoxication, gambling, and illicit sex, which constitute the dark side.",
+      "basis_claim_ids": [
+        "731225_CONV_LOS_ANGELES_S01_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_SinfulActivities",
+        "Concept_MeatEating",
+        "Concept_Intoxication",
+        "Concept_Gambling",
+        "Concept_IllicitSex"
+      ],
+      "source_text_reference": "S01 turn 15",
+      "application_domains": [
+        "devotee_training",
+        "initiation_vows",
+        "preaching_content"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied by identifying these as the dark side to be avoided in favor of the bright side.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "731225_CONV_LOS_ANGELES_S01_INS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "At initiation, chant the mantra first, after which the spiritual name is given.",
+      "basis_claim_ids": [
+        "731225_CONV_LOS_ANGELES_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_SpiritualInitiation",
+        "Concept_HareKrishnaMantra",
+        "Concept_SpiritualName"
+      ],
+      "source_text_reference": "S01 turn 10",
+      "application_domains": [
+        "initiation_procedure",
+        "devotee_training"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear procedural instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "731225_CONV_LOS_ANGELES_S01_INS_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "Maintain the (spiritual, Kṛṣṇa conscious) atmosphere.",
+      "basis_claim_ids": [
+        "731225_CONV_LOS_ANGELES_S01_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaConsciousness"
+      ],
+      "source_text_reference": "S01 turn 13",
+      "application_domains": [
+        "temple_culture",
+        "devotee_training"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "confidence_score_percent": 68,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Turn is cut; referent of 'this' inferred from context.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "731225_CONV_LOS_ANGELES_S01_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "source_context",
+      "title_or_short_label": "Initiation naming ceremony in Los Angeles",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "During an initiation ceremony, after instructing the chanting of the mantra, Śrīla Prabhupāda confers spiritual names on new disciples (e.g. Virabāhu dāsa, Havi dāsa, Tamohara, Pramāṇa dāsa, Manīndrā, Kusumikā, Kartā dāsī, Varā dāsī, Dhattreyī dāsī), interspersed with a short teaching on sat and asat.",
+      "characters_or_persons": [
+        "Śrīla Prabhupāda",
+        "Karandhara",
+        "Pradyumna",
+        "new initiates"
+      ],
+      "places": [
+        "Los Angeles"
+      ],
+      "time_context": "1973-12-25",
+      "source_text_reference": "S01 turns 10-41",
+      "teaching_purpose": "source_context",
+      "related_claim_ids": [
+        "731225_CONV_LOS_ANGELES_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_SpiritualInitiation",
+        "Concept_SpiritualName",
+        "Concept_HareKrishnaMantra"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "731225_CONV_LOS_ANGELES_S01_IC_005"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Event directly recorded in transcript.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "This is ceremonial/historical context, not a doctrinal source; use only to support history and practice, not to define siddhānta.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Ontology",
+    "Ethics and Character",
+    "Bhakti Science",
+    "Sādhana and Practice",
+    "Soteriology",
+    "Psychology",
+    "Philology and Sanskrit Semantics"
+  ],
+  "siddhanta_validation_flags": [],
+  "source_gap_report": [
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "timestamp_start / timestamp_end",
+      "description": "No timestamps are provided in the manifest; timestamp_status is NOT_AVAILABLE. Transcript turn offsets (turn ids) are used instead.",
+      "impact": "low",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "char_offsets",
+      "layer_or_field": "char_start / char_end",
+      "description": "No character offsets supplied for the segment; turn-level references are used for traceability.",
+      "impact": "low",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "scriptural_source_nodes",
+      "description": "No scripture, song, or ācārya work is quoted or paraphrased in this segment; the sat/asat teaching is given in Prabhupāda's own conversational words.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "The segment presents a conditional contrast (bright side vs dark side) rather than an ordered or causal sequence; no process chain was extracted.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "refuted_views",
+      "layer_or_field": "refuted_views",
+      "description": "No philosophical view is refuted in this segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "truncated_turn",
+      "layer_or_field": "speaker_turn T013",
+      "description": "Turn 13 begins with '...such atmosphere', indicating the preceding words were not captured; the referent of 'this' is inferred.",
+      "impact": "medium",
+      "action_required": "human_review"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "scriptural_source_nodes, refuted_views, and process_chains are empty; no quoted scripture, refuted view, or ordered/causal sequence is present in this segment.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "In T015 Prabhupāda says 'just I was explaining sat and asat', referring to a prior explanation not present within this segment (total_segments=1; no previous segment available). The referenced explanation is outside the extractable scope; recorded as a cross-segment link candidate.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "Turn 33 contains an [indistinct] marker and turn 13 is cut ('...such atmosphere'); affected content extracted with reduced confidence.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment touches guru-tattva/initiation context (conferring spiritual names, dīkṣā). Treated as P0B conversational/ceremony teaching; flagged for awareness, not escalated.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 2,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 2,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "NOT_APPLICABLE",
+    "citation_occurrence_normalization_status": "NOT_APPLICABLE",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "NOT_AVAILABLE",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P2_MEDIUM",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Turn 13 truncated; referent of 'this atmosphere' inferred (CL_007/INS_004 reduced confidence)."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "731225_CONV_LOS_ANGELES_S01_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "731225_CONV_LOS_ANGELES_S01_T001",
+      "question_text_or_pointer": "Do you want to give the names before the kīrtana (and then go on the walk)?",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "731225_CONV_LOS_ANGELES_S01_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turns 1-9",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Procedural question from Karandhara, non-authoritative.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "731225_CONV_LOS_ANGELES_S01_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "731225_CONV_LOS_ANGELES_S01"
+      ],
+      "answered_by_turn_id": "731225_CONV_LOS_ANGELES_S01_T010",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "731225_CONV_LOS_ANGELES_S01_Q_001"
+      ],
+      "basis_claim_ids": [
+        "731225_CONV_LOS_ANGELES_S01_CL_005"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turn 10",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda agrees to give names and directs mantra to be chanted first.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "731225_CONV_LOS_ANGELES_S01_XL_001",
+      "link_type": "refers_back_to",
+      "from_node_id": "731225_CONV_LOS_ANGELES_S01_T015",
+      "to_segment_id": "UNKNOWN_PRIOR_CONTEXT",
+      "to_reference_hint": "An earlier explanation of sat and asat referenced by 'just I was explaining sat and asat', not present within this single-segment unit.",
+      "evidence_span_or_pointer": "S01 turn 15: 'just I was explaining sat and asat.'",
+      "confidence_score_percent": 70,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Explicit back-reference, but no prior segment exists in this unit (total_segments=1).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No novel domain, node type, relationship type, or chunk/claim type was required; the segment's sat/asat teaching and the initiation-ceremony procedure map cleanly onto existing schema categories.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "731225_CONV_LOS_ANGELES_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Structure/turn/claim/evidence IDs use the segment prefix; concept IDs use canonical registry form (Concept_*, Person_*) per P0.5."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "none",
+    "senior_review_required": false,
+    "safe_rewording_suggestion": null,
+    "notes": "The bright-side/dark-side (sat/asat) teaching and the four prohibitions are standard; no theologically unsafe wording detected."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Turn 13 is truncated; CL_007/INS_004 depend on an inferred referent and should be confirmed by a reviewer."
+    ],
+    "minor_improvements": [
+      "Spellings of some conferred spiritual names (e.g. Dhattreyī, Manīndrā) should be verified against official records."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "excellent",
+    "recommended_action": "approve_for_staging"
+  }
+}

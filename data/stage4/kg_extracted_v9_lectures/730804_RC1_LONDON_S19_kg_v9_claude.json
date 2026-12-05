@@ -1,0 +1,4020 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_730804_RC1_LONDON_S19",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "730804_RC1_LONDON_S19",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "730804_RC1_LONDON.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_730804_RC1_LONDON_S19",
+    "lecture_id": "730804_RC1_LONDON",
+    "title": "Room Conversation with John Papworth and Schumacher",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "730804_RC1_LONDON_S19",
+    "segment_index": 19,
+    "total_segments": 35,
+    "previous_segment_id": "730804_RC1_LONDON_S18",
+    "next_segment_id": "730804_RC1_LONDON_S20",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 730804_RC1_LONDON_S19>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 730804_RC1_LONDON_S19>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [
+      "BG_5_18",
+      "BG_18_54"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 98,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "guests"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English room conversation; Sanskrit verse BG 5.18 quoted within the English dialogue.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (room conversation)",
+    "section_type": "qa_segment",
+    "date": "1973-08-04",
+    "place": "London",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "730804_RC1_LONDON_S19",
+    "canonical_source_reference": "Room Conversation, London, 4 August 1973, segment 19",
+    "raw_text_ref": "LECTURE_730804_RC1_LONDON_S19",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": "KCKE_pipeline",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "730804_RC1_LONDON",
+    "lecture_title": "Room Conversation with John Papworth and Schumacher",
+    "date_iso": "1973-08-04",
+    "location": "London",
+    "primary_speaker": "Prabhupāda",
+    "segment_id": "730804_RC1_LONDON_S19",
+    "segment_index": 19,
+    "boundary_type": "speaker_turn_block",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Dialogue on self-defense/killing an aggressor and on the learned person's equal vision of the spiritual spark in all beings (BG 5.18).",
+    "verse_refs": [
+      "BG_5_18",
+      "BG_18_54"
+    ],
+    "segment_discussed_refs": [
+      "BG_5_18",
+      "BG_18_54"
+    ],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [
+      "BG_5_18",
+      "BG_18_54"
+    ],
+    "basis_ref_confidence_score_percent": 85,
+    "speaker_turns": [
+      {
+        "turn_id": "730804_RC1_LONDON_S19_T001",
+        "speaker": "Guest",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "But, eh according to the Christian teachings you should love your neighbour.",
+        "source_text_reference": "S19 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730804_RC1_LONDON_S19_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "But that is not our teaching that we shall become a grand fool, somebody is coming to attack me and kill me and I shall say, \"yes sir kill me, yeah you are very good\". That is not our philosophy... If somebody.",
+        "source_text_reference": "S19 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730804_RC1_LONDON_S19_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Generally I don't want to kill you but if you become my enemy, if you want to kill me, I must kill you first. That is Kṛṣṇa. That is means. Just like Arjuna.",
+        "source_text_reference": "S19 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730804_RC1_LONDON_S19_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Whatever it may be but on the material platform I may be God conscious you may not be God conscious, then why you should come to kill me? So it is not our philosophy that anyone comes to attack you, a tiger, we shall embrace them, \"yes sir, come on kill me.\" That is not our philosophy. If you are aggressor, if you are coming to attack me, so it is my first duty to kill you first.",
+        "source_text_reference": "S19 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730804_RC1_LONDON_S19_T007",
+        "speaker": "Guest",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "By what right?",
+        "source_text_reference": "S19 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730804_RC1_LONDON_S19_T010",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Because you are my enemy.",
+        "source_text_reference": "S19 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730804_RC1_LONDON_S19_T012",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "This is useless argument, if enemy you must be killed. Must be killed. That is the whole philosophy of Bhagavad-gītā. That as God conscious person Arjuna, you have read Bhagavad-gītā? He was sensitively, \"no, no why should I kill\" but Kṛṣṇa said.",
+        "source_text_reference": "S19 turn 12",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730804_RC1_LONDON_S19_T018",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "You must kill them because they are enemy, this is our philosophy.",
+        "source_text_reference": "S19 turn 18",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730804_RC1_LONDON_S19_T019",
+        "speaker": "Papworth",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Suppose you are mistaken?",
+        "source_text_reference": "S19 turn 19",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730804_RC1_LONDON_S19_T024",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No if you are guided by the perfect person you cannot be mistaken.",
+        "source_text_reference": "S19 turn 24",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730804_RC1_LONDON_S19_T031",
+        "speaker": "Dr. Schumacher",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Em I'm not bothered about that, I am bothered about any teaching which really asserts that the brāhmaṇa and the cat are in effect on the same, the same level because it seems to me that...",
+        "source_text_reference": "S19 turn 31",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730804_RC1_LONDON_S19_T032",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "mixed",
+        "text_or_pointer": "This is higher level because one sees the same spiritual spark within the brāhmaṇa and within the dog. That is clear vision, paṇḍitāḥ sama-darśinaḥ. Bg. 5.18 ... vidyā-vinaya-sampanne brāhmaṇe gavi hastini śuni caiva śva-pāke ca paṇḍitāḥ sama-darśinaḥ. That paṇḍita I have already explained, Cāṇakya Paṇḍita also said = samaḥ sarveṣu bhūteṣu Bg. 18.54 He is paṇḍita he is learned.",
+        "source_text_reference": "S19 turn 32",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730804_RC1_LONDON_S19_T033",
+        "speaker": "Pradyumna",
+        "speaker_role": "reader",
+        "is_authoritative_teaching": false,
+        "turn_function": "reading",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "reader_context",
+        "turn_language_code": "mixed",
+        "turn_script": "mixed",
+        "text_or_pointer": "vidyā-vinaya-sampanne brāhmaṇe gavi hastini śuni caiva śva-pāke ca paṇḍitāḥ sama-darśinaḥ. Bg. 5.18. \"The humble sage, by virtue of true knowledge, sees with equal vision a learned and gentle brāhmaṇa, a cow, an elephant, a dog and a dog-eater.\"",
+        "source_text_reference": "S19 turn 33",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "730804_RC1_LONDON_S19",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_730804_RC1_LONDON_S19",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation London 1973-08-04 — Segment 19",
+      "work_id": "730804_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 19,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_5_18",
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "parent_node_id": "730804_RC1_LONDON",
+      "source_text_reference": "S19",
+      "canonical_source_reference": "Room Conversation, London, 4 August 1973, segment 19",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment boundaries and speaker turns explicitly provided in manifest.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730804_RC1_LONDON_S19_TURN_T002",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn (grand fool / not passive)",
+      "work_id": "730804_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "parent_node_id": "LECTURE_730804_RC1_LONDON_S19",
+      "source_text_reference": "S19 turn 2",
+      "canonical_source_reference": "Room Conversation, London, 4 August 1973, S19 T002",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730804_RC1_LONDON_S19_TURN_T006",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn (first duty to kill aggressor)",
+      "work_id": "730804_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 6,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "parent_node_id": "LECTURE_730804_RC1_LONDON_S19",
+      "source_text_reference": "S19 turn 6",
+      "canonical_source_reference": "Room Conversation, London, 4 August 1973, S19 T006",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730804_RC1_LONDON_S19_TURN_T012",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn (enemy must be killed / Arjuna)",
+      "work_id": "730804_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 12,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "parent_node_id": "LECTURE_730804_RC1_LONDON_S19",
+      "source_text_reference": "S19 turn 12",
+      "canonical_source_reference": "Room Conversation, London, 4 August 1973, S19 T012",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730804_RC1_LONDON_S19_TURN_T024",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn (guided by perfect person)",
+      "work_id": "730804_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 24,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "parent_node_id": "LECTURE_730804_RC1_LONDON_S19",
+      "source_text_reference": "S19 turn 24",
+      "canonical_source_reference": "Room Conversation, London, 4 August 1973, S19 T024",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730804_RC1_LONDON_S19_TURN_T032",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn (same spiritual spark / BG 5.18)",
+      "work_id": "730804_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 32,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_5_18",
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "parent_node_id": "LECTURE_730804_RC1_LONDON_S19",
+      "source_text_reference": "S19 turn 32",
+      "canonical_source_reference": "Room Conversation, London, 4 August 1973, S19 T032",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; quotes BG 5.18.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730804_RC1_LONDON_S19_TURN_T033",
+      "node_type": "ScriptureRecitation",
+      "label": "Pradyumna reads BG 5.18 with translation",
+      "work_id": "730804_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": "BG_5_18",
+      "sequence_number": 33,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "parent_node_id": "LECTURE_730804_RC1_LONDON_S19",
+      "source_text_reference": "S19 turn 33",
+      "canonical_source_reference": "Room Conversation, London, 4 August 1973, S19 T033",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "reader_context",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Reader turn reciting the verse and its translation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_730804_RC1_LONDON_S19_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "But that is not our teaching that we shall become a grand fool, somebody is coming to attack me and kill me and I shall say, \"yes sir kill me\"... it is not our philosophy that anyone comes to attack you, a tiger, we shall embrace them.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "parent_ref": "LECTURE_730804_RC1_LONDON_S19_TURN_T002",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "Kṛṣṇa consciousness does not mean becoming a 'grand fool' who passively submits to an aggressor; one does not embrace an attacking tiger inviting it to kill.",
+      "source_text_reference": "S19 turns 2, 6",
+      "summary": "KC is not passive non-resistance to a killer.",
+      "answers_questions": [
+        "According to Christian teaching should one love the neighbour and submit to attack?"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Comparative Philosophy",
+        "Dharma and Duty"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_REL_001",
+        "LECTURE_730804_RC1_LONDON_S19_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear conversational statement; P0C context reduces weight; topic (violence) sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730804_RC1_LONDON_S19_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Generally I don't want to kill you but if you become my enemy, if you want to kill me, I must kill you first. That is Kṛṣṇa... If you are aggressor... it is my first duty to kill you first. Because you are my enemy.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "parent_ref": "LECTURE_730804_RC1_LONDON_S19_TURN_T006",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "If an aggressor comes intending to kill you, it is your first duty to kill him first, because he is your enemy; this is sanctioned.",
+      "source_text_reference": "S19 turns 4, 6, 10",
+      "answers_questions": [
+        "By what right may one kill an aggressor?"
+      ],
+      "summary": "Self-defense: kill the aggressor first.",
+      "domain_tags": [
+        "Ethics and Character",
+        "Dharma and Duty"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_REL_002",
+        "LECTURE_730804_RC1_LONDON_S19_REL_021"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit statement; context-bound (self-defense); risky if universalized.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730804_RC1_LONDON_S19_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "if enemy you must be killed. Must be killed. That is the whole philosophy of Bhagavad-gītā. That as God conscious person Arjuna... He was sensitively, \"no, no why should I kill\" but Kṛṣṇa said... You must kill them because they are enemy, this is our philosophy.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "parent_ref": "LECTURE_730804_RC1_LONDON_S19_TURN_T012",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "The sanction to fight/kill an enemy accords with Bhagavad-gītā: Arjuna hesitated to kill but Kṛṣṇa instructed him that the enemy must be fought.",
+      "source_text_reference": "S19 turns 12, 18",
+      "summary": "BG basis: Arjuna hesitated, Kṛṣṇa said to kill the enemy.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Ethics and Character",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_REL_003",
+        "LECTURE_730804_RC1_LONDON_S19_REL_010",
+        "LECTURE_730804_RC1_LONDON_S19_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_STORY_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "References BG/Arjuna paraphrastically in conversation; the verse itself not quoted here.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730804_RC1_LONDON_S19_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "No if you are guided by the perfect person you cannot be mistaken.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "parent_ref": "LECTURE_730804_RC1_LONDON_S19_TURN_T024",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "One who acts under the guidance of the perfect person cannot be mistaken.",
+      "source_text_reference": "S19 turn 24",
+      "summary": "Guidance of the perfect person removes error.",
+      "answers_questions": [
+        "Suppose you are mistaken?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Dharma and Duty"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_REL_004",
+        "LECTURE_730804_RC1_LONDON_S19_REL_022"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct answer; epistemic principle clearly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730804_RC1_LONDON_S19_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "This is higher level because one sees the same spiritual spark within the brāhmaṇa and within the dog. That is clear vision, paṇḍitāḥ sama-darśinaḥ.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_5_18",
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "parent_ref": "LECTURE_730804_RC1_LONDON_S19_TURN_T032",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Seeing the same spiritual spark in the brāhmaṇa and the dog is the higher, clear vision of the learned (paṇḍita), who sees all beings with equal vision (sama-darśana).",
+      "source_text_reference": "S19 turn 32",
+      "summary": "The paṇḍita's equal vision of the soul in all beings is the higher vision.",
+      "answers_questions": [
+        "Does the teaching assert the brāhmaṇa and the cat are on the same level?"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology",
+        "Epistemology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_CL_005",
+        "LECTURE_730804_RC1_LONDON_S19_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_REL_005",
+        "LECTURE_730804_RC1_LONDON_S19_REL_006",
+        "LECTURE_730804_RC1_LONDON_S19_REL_007",
+        "LECTURE_730804_RC1_LONDON_S19_REL_020",
+        "LECTURE_730804_RC1_LONDON_S19_REL_023"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated and backed by quoted BG 5.18; jīva-tattva sensitivity lowers score.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_730804_RC1_LONDON_S19_SKT_001",
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "paṇḍita",
+      "legacy_transliteration": null,
+      "base_form": "paṇḍita",
+      "english_gloss": "learned person; one with true knowledge and equal vision",
+      "grammar_note": null,
+      "source_text_reference": "S19 turn 32",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Pandita"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730804_RC1_LONDON_S19_SKT_002"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term explicitly used and explained by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_730804_RC1_LONDON_S19_SKT_002",
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "sama-darśinaḥ",
+      "legacy_transliteration": null,
+      "base_form": "sama-darśin",
+      "english_gloss": "seeing with equal vision",
+      "grammar_note": "compound: sama (equal) + darśin (seer)",
+      "source_text_reference": "S19 turn 32",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "sama",
+        "darśin"
+      ],
+      "related_concepts": [
+        "Concept_EqualVision",
+        "Concept_Pandita"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730804_RC1_LONDON_S19_SKT_001"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Compound from quoted verse; parsed from standard IAST.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_730804_RC1_LONDON_S19_SKT_003",
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "śva-pāka",
+      "legacy_transliteration": null,
+      "base_form": "śva-pāka",
+      "english_gloss": "dog-eater; outcaste",
+      "grammar_note": null,
+      "source_text_reference": "S19 turn 32/33",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_DogEater"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term appears in quoted verse; translation 'dog-eater' given.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_KrishnaConsciousness",
+      "label": "Kṛṣṇa consciousness",
+      "type": "theological_entity",
+      "aliases": [
+        "God consciousness",
+        "KC"
+      ],
+      "sanskrit_labels": [],
+      "description": "The process and state of acting in relation to and for Kṛṣṇa; here contrasted with foolish passive non-resistance.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S19 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "S19 turn 2",
+        "S19 turn 6"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_INS_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrsnaConsciousness",
+        "Concept_GodConsciousness"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Central concept, clearly present; per-segment registry merge needed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SelfDefenseAgainstAggressor",
+      "label": "Self-defense against an aggressor",
+      "type": "domain_concept",
+      "aliases": [
+        "killing an aggressor",
+        "necessary defensive violence"
+      ],
+      "sanskrit_labels": [],
+      "description": "The sanctioned duty to kill an aggressor who comes intending to kill, as distinct from gratuitous violence.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S19 turn 6"
+      ],
+      "source_occurrence_refs": [
+        "S19 turns 4, 6, 10, 18"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_INS_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DefensiveViolence"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated but context-bound and doctrinally sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krsna",
+      "label": "Kṛṣṇa",
+      "type": "theological_entity",
+      "aliases": [
+        "Krishna",
+        "the Supreme Lord"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa"
+      ],
+      "description": "The Supreme Personality of Godhead; here referenced as the one who instructed Arjuna to fight the enemy.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S19 turns 4, 12"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṛṣṇa-tattva sensitive; clearly referenced.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Arjuna",
+      "label": "Arjuna",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [
+        "Arjuna"
+      ],
+      "description": "The warrior-disciple who hesitated to kill but was instructed by Kṛṣṇa in the Bhagavad-gītā.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S19 turns 4, 12"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly named.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PerfectPersonGuidance",
+      "label": "Guidance of the perfect person",
+      "type": "domain_concept",
+      "aliases": [
+        "perfect guidance",
+        "guidance of guru/Kṛṣṇa"
+      ],
+      "sanskrit_labels": [],
+      "description": "Being directed by a perfect authority, by which one is freed from the possibility of mistake.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S19 turn 24"
+      ],
+      "source_occurrence_refs": [
+        "S19 turn 24"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_INS_002"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Paramparua",
+        "Concept_GuruGuidance"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear statement; relates to guru-tattva (sensitive).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Pandita",
+      "label": "Paṇḍita (the learned one)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "learned man",
+        "humble sage"
+      ],
+      "sanskrit_labels": [
+        "paṇḍita"
+      ],
+      "description": "One who, by true knowledge, sees with equal vision the spiritual spark in all beings.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S19 turn 32"
+      ],
+      "source_occurrence_refs": [
+        "S19 turns 32, 33"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730804_RC1_LONDON_S19_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_INS_003"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Jiva-tattva",
+        "Philology and Sanskrit Semantics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_LearnedPerson"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Defined by quoted BG 5.18.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_EqualVision",
+      "label": "Equal vision (sama-darśana)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "sama-darśinaḥ",
+        "clear vision",
+        "samaḥ sarveṣu bhūteṣu"
+      ],
+      "sanskrit_labels": [
+        "sama-darśana",
+        "sama-darśinaḥ"
+      ],
+      "description": "The learned person's vision that perceives the equal spiritual presence/soul in all living entities regardless of bodily form.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S19 turn 32"
+      ],
+      "source_occurrence_refs": [
+        "S19 turns 32, 33"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730804_RC1_LONDON_S19_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_005",
+        "LECTURE_730804_RC1_LONDON_S19_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_INS_003"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SamaDarshana"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Backed by BG 5.18; jīva-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualSpark",
+      "label": "Spiritual spark (soul)",
+      "type": "ontological_entity",
+      "aliases": [
+        "spiritual spark",
+        "soul",
+        "jīva",
+        "ātmā"
+      ],
+      "sanskrit_labels": [
+        "ātmā",
+        "jīva"
+      ],
+      "description": "The individual spiritual living force present equally in all bodies, distinct from the material body.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S19 turn 32"
+      ],
+      "source_occurrence_refs": [
+        "S19 turn 32"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_IndividualSoul",
+        "Concept_Jiva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Core jīva-tattva concept, source-backed.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialBody",
+      "label": "Material body",
+      "type": "ontological_entity",
+      "aliases": [
+        "body",
+        "bodily dress"
+      ],
+      "sanskrit_labels": [
+        "deha",
+        "śarīra"
+      ],
+      "description": "The material covering/form (brāhmaṇa, cow, elephant, dog, etc.) that differs while the spiritual spark within remains the same.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S19 turn 32"
+      ],
+      "source_occurrence_refs": [
+        "S19 turn 32"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_PhysicalBody"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied contrast in the teaching on equal vision.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AllLivingEntities",
+      "label": "All living entities",
+      "type": "ontological_entity",
+      "aliases": [
+        "sarva-bhūta",
+        "all beings"
+      ],
+      "sanskrit_labels": [
+        "sarva-bhūteṣu"
+      ],
+      "description": "The collective of all living beings enumerated in BG 5.18 (brāhmaṇa, cow, elephant, dog, dog-eater), seen with equal vision by the paṇḍita.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S19 turns 32, 33"
+      ],
+      "source_occurrence_refs": [
+        "S19 turns 32, 33"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Anthropology of Life Forms"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AllBeings"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Group enumerated in quoted verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Brahmana",
+      "label": "Brāhmaṇa",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "learned brāhmaṇa"
+      ],
+      "sanskrit_labels": [
+        "brāhmaṇa"
+      ],
+      "description": "A learned and gentle brāhmaṇa, one of the beings enumerated in BG 5.18.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S19 turn 33"
+      ],
+      "source_occurrence_refs": [
+        "S19 turns 31, 32, 33"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Anthropology of Life Forms"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Enumerated in verse and spoken.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Cow",
+      "label": "Cow (gavi)",
+      "type": "sanskrit_concept",
+      "aliases": [],
+      "sanskrit_labels": [
+        "go",
+        "gavi"
+      ],
+      "description": "A cow, one of the beings enumerated in BG 5.18.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S19 turn 33"
+      ],
+      "source_occurrence_refs": [
+        "S19 turn 33"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Anthropology of Life Forms"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Enumerated in verse.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Elephant",
+      "label": "Elephant (hastini)",
+      "type": "sanskrit_concept",
+      "aliases": [],
+      "sanskrit_labels": [
+        "hastin"
+      ],
+      "description": "An elephant, one of the beings enumerated in BG 5.18.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S19 turn 33"
+      ],
+      "source_occurrence_refs": [
+        "S19 turn 33"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Anthropology of Life Forms"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Enumerated in verse.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Dog",
+      "label": "Dog (śuni)",
+      "type": "sanskrit_concept",
+      "aliases": [],
+      "sanskrit_labels": [
+        "śvan",
+        "śuni"
+      ],
+      "description": "A dog, one of the beings enumerated in BG 5.18; used by Prabhupāda in the brāhmaṇa-and-dog example.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S19 turns 32, 33"
+      ],
+      "source_occurrence_refs": [
+        "S19 turns 32, 33"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Anthropology of Life Forms"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Enumerated in verse and used in example.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DogEater",
+      "label": "Dog-eater (śva-pāka)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "outcaste",
+        "caṇḍāla"
+      ],
+      "sanskrit_labels": [
+        "śva-pāka"
+      ],
+      "description": "A dog-eater/outcaste, the lowest-ranked being enumerated in BG 5.18.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S19 turn 33"
+      ],
+      "source_occurrence_refs": [
+        "S19 turn 33"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730804_RC1_LONDON_S19_SKT_003"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Anthropology of Life Forms"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Enumerated in verse; translation given.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_CanakyaPandita",
+      "label": "Cāṇakya Paṇḍita",
+      "type": "person",
+      "aliases": [
+        "Cāṇakya"
+      ],
+      "sanskrit_labels": [
+        "Cāṇakya Paṇḍita"
+      ],
+      "description": "The moralist referenced by Prabhupāda as also teaching the equal vision of all beings (samaḥ sarveṣu bhūteṣu).",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S19 turn 32"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ethics and Character",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Named; Prabhupāda attributes samaḥ sarveṣu bhūteṣu to him (which is also a BG 18.54 pāda) — attribution to be verified.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_730804_RC1_LONDON_S19_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "But that is not our teaching that we shall become a grand fool... anyone comes to attack you, a tiger, we shall embrace them, 'yes sir, come on kill me.' That is not our philosophy.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "claim_text": "Kṛṣṇa consciousness does not require one to become a 'grand fool' who passively submits to an aggressor coming to kill him.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S19 turns 2, 6",
+      "basis_chunk_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated; P0C conversational authority; sensitive topic.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730804_RC1_LONDON_S19_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "if you become my enemy, if you want to kill me, I must kill you first... If you are aggressor, if you are coming to attack me, so it is my first duty to kill you first. Because you are my enemy.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "claim_text": "If an aggressor comes intending to kill you, it is your first duty to kill him first, because he is your enemy.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S19 turns 4, 6, 10, 18",
+      "basis_chunk_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_002"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit; strongly context-bound to self-defense, must not be universalized as license to kill.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730804_RC1_LONDON_S19_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "if enemy you must be killed... That is the whole philosophy of Bhagavad-gītā... Arjuna... 'no, no why should I kill' but Kṛṣṇa said... You must kill them because they are enemy, this is our philosophy.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "claim_text": "The duty to fight/kill an enemy accords with the Bhagavad-gītā: Arjuna hesitated to kill but Kṛṣṇa instructed him that the enemy must be fought.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S19 turns 12, 18",
+      "basis_chunk_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_003"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Paraphrastic reference to BG/Arjuna within conversation; verse not quoted here.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730804_RC1_LONDON_S19_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "No if you are guided by the perfect person you cannot be mistaken.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "claim_text": "One who acts under the guidance of the perfect person cannot be mistaken.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S19 turn 24",
+      "basis_chunk_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct answer; relates to guru/authority (sensitive).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730804_RC1_LONDON_S19_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "one sees the same spiritual spark within the brāhmaṇa and within the dog. That is clear vision, paṇḍitāḥ sama-darśinaḥ.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_5_18",
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "claim_text": "The learned (paṇḍita) sees with equal vision the same spiritual spark in a brāhmaṇa, a cow, an elephant, a dog, and a dog-eater, irrespective of their differing bodies.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S19 turns 32, 33",
+      "basis_chunk_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_IC_005"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_005",
+        "LECTURE_730804_RC1_LONDON_S19_EV_006"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Supported by quoted BG 5.18; jīva-tattva sensitivity requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730804_RC1_LONDON_S19_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "This is higher level because one sees the same spiritual spark within the brāhmaṇa and within the dog.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "claim_text": "Equal vision of the spiritual spark in brāhmaṇa and dog is a higher (clear) vision, not a reduction of the brāhmaṇa and the animal to the same bodily level.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S19 turns 31, 32",
+      "basis_chunk_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_IC_005"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_005"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Clarification responding to Schumacher's 'same level' concern; sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_730804_RC1_LONDON_S19_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "source_node_id": "LECTURE_730804_RC1_LONDON_S19_TURN_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730804_RC1_LONDON_S19_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S19 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct speaker-to-claim mapping.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730804_RC1_LONDON_S19_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "source_node_id": "LECTURE_730804_RC1_LONDON_S19_TURN_T006",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730804_RC1_LONDON_S19_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S19 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_002"
+      ],
+      "domain_tags": [
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct speaker-to-claim mapping.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730804_RC1_LONDON_S19_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "source_node_id": "LECTURE_730804_RC1_LONDON_S19_TURN_T012",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730804_RC1_LONDON_S19_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S19 turn 12",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_003"
+      ],
+      "domain_tags": [
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct speaker-to-claim mapping.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730804_RC1_LONDON_S19_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "source_node_id": "LECTURE_730804_RC1_LONDON_S19_TURN_T024",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730804_RC1_LONDON_S19_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S19 turn 24",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct speaker-to-claim mapping.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730804_RC1_LONDON_S19_REL_005",
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "source_node_id": "LECTURE_730804_RC1_LONDON_S19_TURN_T032",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730804_RC1_LONDON_S19_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S19 turn 32",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_005"
+      ],
+      "domain_tags": [
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct speaker-to-claim mapping.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730804_RC1_LONDON_S19_REL_006",
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "source_node_id": "LECTURE_730804_RC1_LONDON_S19_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_730804_RC1_LONDON_S19_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S19 turns 32, 33 (BG 5.18)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_005"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "BG 5.18 directly supports the equal-vision claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730804_RC1_LONDON_S19_REL_007",
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "source_node_id": "LECTURE_730804_RC1_LONDON_S19_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_730804_RC1_LONDON_S19_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S19 turn 32 (samaḥ sarveṣu bhūteṣu)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_006"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Partial pāda quoted; also attributed to Cāṇakya — reference to verify.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": "samaḥ sarveṣu bhūteṣu is a BG 18.54 pāda; Prabhupāda also attributes an equivalent sense to Cāṇakya Paṇḍita.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730804_RC1_LONDON_S19_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "source_node_id": "LECTURE_730804_RC1_LONDON_S19_CL_001",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_730804_RC1_LONDON_S19_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S19 turns 1, 2, 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's claim corrects the guest's 'love your neighbour'='submit to attacker' reading.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730804_RC1_LONDON_S19_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "source_node_id": "Concept_KrishnaConsciousness",
+      "source_node_type": "Concept",
+      "relationship_type": "SANCTIONS",
+      "target_node_id": "Concept_SelfDefenseAgainstAggressor",
+      "target_node_type": "Concept",
+      "source_text_reference": "S19 turns 2, 4, 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_002"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Concept-to-concept link; SANCTIONS is a non-standard verb; context-bound.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard relationship verb; flagged in validation_warnings.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730804_RC1_LONDON_S19_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "source_node_id": "Concept_Krsna",
+      "source_node_type": "Concept",
+      "relationship_type": "INSTRUCTS",
+      "target_node_id": "Concept_Arjuna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S19 turns 4, 12",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_003"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṛṣṇa instructing Arjuna to fight the enemy is explicitly referenced.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730804_RC1_LONDON_S19_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "source_node_id": "LECTURE_730804_RC1_LONDON_S19_STORY_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_730804_RC1_LONDON_S19_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S19 turns 12, 18",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_003"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "The Arjuna episode is used to illustrate the enemy-must-be-fought claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730804_RC1_LONDON_S19_REL_012",
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "source_node_id": "LECTURE_730804_RC1_LONDON_S19_TURN_T032",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_730804_RC1_LONDON_S19_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S19 turn 32",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_005"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda recites BG 5.18.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730804_RC1_LONDON_S19_REL_013",
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "source_node_id": "LECTURE_730804_RC1_LONDON_S19_TURN_T033",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_730804_RC1_LONDON_S19_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S19 turn 33",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_005"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Pradyumna reads the verse and its translation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Reader turn (not authoritative teaching).",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730804_RC1_LONDON_S19_REL_014",
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "source_node_id": "Concept_Brahmana",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_AllLivingEntities",
+      "target_node_type": "Concept",
+      "source_text_reference": "S19 turn 33",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_005"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Member enumerated in the verse.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730804_RC1_LONDON_S19_REL_015",
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "source_node_id": "Concept_Cow",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_AllLivingEntities",
+      "target_node_type": "Concept",
+      "source_text_reference": "S19 turn 33",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_005"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Member enumerated in the verse.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730804_RC1_LONDON_S19_REL_016",
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "source_node_id": "Concept_Elephant",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_AllLivingEntities",
+      "target_node_type": "Concept",
+      "source_text_reference": "S19 turn 33",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_005"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Member enumerated in the verse.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730804_RC1_LONDON_S19_REL_017",
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "source_node_id": "Concept_Dog",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_AllLivingEntities",
+      "target_node_type": "Concept",
+      "source_text_reference": "S19 turns 32, 33",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_005"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Member enumerated in the verse and used in the brāhmaṇa-dog example.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730804_RC1_LONDON_S19_REL_018",
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "source_node_id": "Concept_DogEater",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_AllLivingEntities",
+      "target_node_type": "Concept",
+      "source_text_reference": "S19 turn 33",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_005"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Member enumerated in the verse.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730804_RC1_LONDON_S19_REL_019",
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "source_node_id": "Concept_Pandita",
+      "source_node_type": "Concept",
+      "relationship_type": "PERCEIVES_EQUALLY",
+      "target_node_id": "Concept_AllLivingEntities",
+      "target_node_type": "Concept",
+      "source_text_reference": "S19 turns 32, 33",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_005"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "The verse states the paṇḍita sees all beings with equal vision; PERCEIVES_EQUALLY is a non-standard verb.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard relationship verb; applies uniformly to the enumerated group.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730804_RC1_LONDON_S19_REL_020",
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "source_node_id": "Concept_SpiritualSpark",
+      "source_node_type": "Concept",
+      "relationship_type": "DISTINCT_FROM",
+      "target_node_id": "Concept_MaterialBody",
+      "target_node_type": "Concept",
+      "source_text_reference": "S19 turn 32",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_005"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Same spark seen within differing bodies implies spark distinct from body.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730804_RC1_LONDON_S19_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "source_node_id": "Concept_SelfDefenseAgainstAggressor",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "LECTURE_730804_RC1_LONDON_S19_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S19 turns 4, 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_002"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept defined by the claim on killing an aggressor first.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730804_RC1_LONDON_S19_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "source_node_id": "Concept_PerfectPersonGuidance",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "LECTURE_730804_RC1_LONDON_S19_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S19 turn 24",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept characterized by the 'cannot be mistaken' claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730804_RC1_LONDON_S19_REL_023",
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "source_node_id": "Concept_EqualVision",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "LECTURE_730804_RC1_LONDON_S19_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S19 turn 32",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_005"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Equal vision concept defined by the paṇḍita claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730804_RC1_LONDON_S19_REL_024",
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "source_node_id": "Concept_Pandita",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_EqualVision",
+      "target_node_type": "Concept",
+      "source_text_reference": "S19 turn 32",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_005"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "The paṇḍita is characterized by equal vision (sama-darśana).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730804_RC1_LONDON_S19_REL_025",
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "source_node_id": "Concept_CanakyaPandita",
+      "source_node_type": "Concept",
+      "relationship_type": "CONFIRMS",
+      "target_node_id": "LECTURE_730804_RC1_LONDON_S19_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S19 turn 32",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_006"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Prabhupāda says Cāṇakya also taught equal vision (samaḥ sarveṣu bhūteṣu); exact attribution to be verified.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730804_RC1_LONDON_S19_REL_026",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "source_node_id": "LECTURE_730804_RC1_LONDON_S19_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_730804_RC1_LONDON_S19_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S19 turns 7/9, 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_002"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Guest's 'By what right?' answered by 'Because you are my enemy.'",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730804_RC1_LONDON_S19_REL_027",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "source_node_id": "LECTURE_730804_RC1_LONDON_S19_Q_002",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_730804_RC1_LONDON_S19_ANS_002",
+      "target_node_type": "Answer",
+      "source_text_reference": "S19 turns 19/21, 24",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Papworth's 'Suppose you are mistaken?' answered by the perfect-guidance statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730804_RC1_LONDON_S19_REL_028",
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "source_node_id": "LECTURE_730804_RC1_LONDON_S19_CL_006",
+      "source_node_type": "Claim",
+      "relationship_type": "CORRECTS",
+      "target_node_id": "LECTURE_730804_RC1_LONDON_S19_RV_002",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S19 turns 31, 32",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_EV_005"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda corrects the 'same bodily level' misunderstanding with the higher spiritual-spark vision.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_730804_RC1_LONDON_S19_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S19 turns 2, 6",
+      "canonical_source_reference": "Room Conversation, London, 4 Aug 1973, S19 T002/T006",
+      "raw_text_pointer": "But that is not our teaching that we shall become a grand fool...",
+      "short_evidence_phrase": "not our teaching that we shall become a grand fool",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim conversational statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730804_RC1_LONDON_S19_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S19 turns 4, 6, 10, 18",
+      "canonical_source_reference": "Room Conversation, London, 4 Aug 1973, S19 T004/T006/T010/T018",
+      "raw_text_pointer": "if you become my enemy... I must kill you first... Because you are my enemy.",
+      "short_evidence_phrase": "it is my first duty to kill you first",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim conversational statement.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730804_RC1_LONDON_S19_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S19 turns 12, 18",
+      "canonical_source_reference": "Room Conversation, London, 4 Aug 1973, S19 T012/T018",
+      "raw_text_pointer": "That is the whole philosophy of Bhagavad-gītā... Arjuna... Kṛṣṇa said... You must kill them because they are enemy.",
+      "short_evidence_phrase": "whole philosophy of Bhagavad-gītā",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Paraphrastic reference to BG within conversation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730804_RC1_LONDON_S19_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S19 turn 24",
+      "canonical_source_reference": "Room Conversation, London, 4 Aug 1973, S19 T024",
+      "raw_text_pointer": "No if you are guided by the perfect person you cannot be mistaken.",
+      "short_evidence_phrase": "guided by the perfect person you cannot be mistaken",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim conversational statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730804_RC1_LONDON_S19_EV_005",
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S19 turns 32, 33",
+      "canonical_source_reference": "Bhagavad-gītā As It Is 5.18",
+      "raw_text_pointer": "vidyā-vinaya-sampanne brāhmaṇe gavi hastini śuni caiva śva-pāke ca paṇḍitāḥ sama-darśinaḥ",
+      "short_evidence_phrase": "paṇḍitāḥ sama-darśinaḥ",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "BG 5.18 quoted in Sanskrit with translation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730804_RC1_LONDON_S19_EV_006",
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S19 turn 32",
+      "canonical_source_reference": "Bhagavad-gītā As It Is 18.54 (pāda: samaḥ sarveṣu bhūteṣu)",
+      "raw_text_pointer": "samaḥ sarveṣu bhūteṣu",
+      "short_evidence_phrase": "samaḥ sarveṣu bhūteṣu",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 76,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Partial pāda cited and attributed to Cāṇakya Paṇḍita by Prabhupāda; reference to verify.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_730804_RC1_LONDON_S19_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 5.18",
+      "citation_text_or_pointer": "vidyā-vinaya-sampanne brāhmaṇe gavi hastini / śuni caiva śva-pāke ca / paṇḍitāḥ sama-darśinaḥ",
+      "quoted_text_as_appears": "vidyā-vinaya-sampanne\nbrāhmaṇe gavi hastini\nśuni caiva śva-pāke ca\npaṇḍitāḥ sama-darśinaḥ",
+      "quoted_text_iast": "vidyā-vinaya-sampanne brāhmaṇe gavi hastini śuni caiva śva-pāke ca paṇḍitāḥ sama-darśinaḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "The humble sage, by virtue of true knowledge, sees with equal vision a learned and gentle brāhmaṇa, a cow, an elephant, a dog and a dog-eater.",
+      "citation_marker_text": "Bg. 5.18",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_TURN_T032",
+        "LECTURE_730804_RC1_LONDON_S19_TURN_T033"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_CL_005",
+        "LECTURE_730804_RC1_LONDON_S19_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_Pandita",
+        "Concept_EqualVision",
+        "Concept_SpiritualSpark"
+      ],
+      "normalized_reference_candidate": "BG_5_18",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (Bhagavad-gītā); translation/purport by A.C. Bhaktivedanta Swami Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "anuṣṭubh śloka",
+      "quoted_source_opening_words": "vidyā-vinaya-sampanne",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is 5.18",
+      "canonical_passage_candidate_id": "BG_5_18",
+      "linked_prabhupada_translation_node_candidate_id": "BG_5_18_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_5_18_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_5_18"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S19 turns 32, 33",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Full verse quoted with standard translation; canonical reference clear.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_730804_RC1_LONDON_S19_CIT_002",
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 18.54 (pāda)",
+      "citation_text_or_pointer": "samaḥ sarveṣu bhūteṣu",
+      "quoted_text_as_appears": "samaḥ sarveṣu bhūteṣu",
+      "quoted_text_iast": "samaḥ sarveṣu bhūteṣu",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 18.54",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_TURN_T032"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_EqualVision",
+        "Concept_CanakyaPandita"
+      ],
+      "normalized_reference_candidate": "BG_18_54",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (Bhagavad-gītā); translation/purport by A.C. Bhaktivedanta Swami Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "samaḥ sarveṣu bhūteṣu",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is 18.54",
+      "canonical_passage_candidate_id": "BG_18_54",
+      "linked_prabhupada_translation_node_candidate_id": "BG_18_54_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_18_54_PURPORT",
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [
+        "BG_18_54"
+      ],
+      "normalization_confidence_score_percent": 70,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S19 turn 32",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 74,
+      "confidence_band": "low",
+      "confidence_reason": "Prabhupāda cites the pāda with marker 'Bg. 18.54' but also attributes it to Cāṇakya Paṇḍita; attribution/reference to verify.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_730804_RC1_LONDON_S19_ANALOGY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "example_comparison",
+      "title_or_label": "Embracing the attacking tiger",
+      "source_domain": "An attacking tiger that one would foolishly embrace inviting it to kill",
+      "target_domain": "The mistaken idea that God consciousness requires passive non-resistance to an aggressor",
+      "analogy_summary": "To passively submit to an aggressor is like embracing an attacking tiger and saying 'come on, kill me' — which is not Kṛṣṇa consciousness but foolishness.",
+      "illustrates_claim_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaConsciousness",
+        "Concept_SelfDefenseAgainstAggressor"
+      ],
+      "source_text_reference": "S19 turn 6",
+      "limitations": "Applies to a literal lethal aggressor; not a general license against nonviolence toward non-aggressors.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear illustrative comparison within the conversation.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_730804_RC1_LONDON_S19_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Love-your-neighbour requires passive submission to a killer",
+      "view_summary": "That the Christian teaching to 'love your neighbour' means one should become a 'grand fool' and let an aggressor kill him without resistance.",
+      "who_or_what_holds_view": "Guest (audience, invoking Christian teaching)",
+      "refuted_by_claim_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_CL_001",
+        "LECTURE_730804_RC1_LONDON_S19_CL_002"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_CL_002"
+      ],
+      "source_text_reference": "S19 turns 1, 2, 6",
+      "refutation_reason": "KC does not require foolish non-resistance; self-defense against a lethal aggressor is one's first duty.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Audience view explicitly countered by Prabhupāda.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "LECTURE_730804_RC1_LONDON_S19_RV_002",
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Equal vision means brāhmaṇa and animal are on the same (bodily) level",
+      "view_summary": "That the teaching asserts the brāhmaṇa and the cat/dog are in effect on the same level.",
+      "who_or_what_holds_view": "Dr. Schumacher (audience)",
+      "refuted_by_claim_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_CL_006"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_CL_005",
+        "LECTURE_730804_RC1_LONDON_S19_CL_006"
+      ],
+      "source_text_reference": "S19 turns 31, 32",
+      "refutation_reason": "The equality is of the spiritual spark (soul), a higher/clear vision, not an equality of material bodies.",
+      "domain_tags": [
+        "Jiva-tattva",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Audience misreading explicitly corrected by Prabhupāda.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_730804_RC1_LONDON_S19_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Do not become a 'grand fool': when a lethal aggressor comes to kill you, it is your first duty to defend yourself, even to the point of killing him first.",
+      "basis_claim_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_CL_001",
+        "LECTURE_730804_RC1_LONDON_S19_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_SelfDefenseAgainstAggressor",
+        "Concept_KrishnaConsciousness"
+      ],
+      "source_text_reference": "S19 turns 2, 6",
+      "application_domains": [
+        "ethics_teaching",
+        "preaching_content"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 78,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Context-bound self-defense instruction; must not be universalized.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_730804_RC1_LONDON_S19_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "authority_instruction",
+      "instruction": "Act under the guidance of the perfect person (Kṛṣṇa or His representative), by which one is protected from being mistaken.",
+      "basis_claim_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_PerfectPersonGuidance"
+      ],
+      "source_text_reference": "S19 turn 24",
+      "application_domains": [
+        "epistemology",
+        "devotee_training",
+        "guru_tattva"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated authority principle.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_730804_RC1_LONDON_S19_INS_003",
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Cultivate the higher, clear vision of the paṇḍita that sees the same spiritual spark in all living beings regardless of their bodily form.",
+      "basis_claim_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_EqualVision",
+        "Concept_Pandita",
+        "Concept_SpiritualSpark"
+      ],
+      "source_text_reference": "S19 turn 32",
+      "application_domains": [
+        "jiva_tattva",
+        "study_material",
+        "preaching_content"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Backed by quoted BG 5.18; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_730804_RC1_LONDON_S19_STORY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "lila_reference",
+      "title_or_short_label": "Arjuna's hesitation and Kṛṣṇa's instruction to fight the enemy",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda refers to the Bhagavad-gītā: as a God-conscious person Arjuna hesitated, thinking 'no, no, why should I kill,' but Kṛṣṇa said he must kill the enemy.",
+      "characters_or_persons": [
+        "Arjuna",
+        "Kṛṣṇa"
+      ],
+      "places": [],
+      "time_context": "Battlefield of Kurukṣetra (referenced)",
+      "source_text_reference": "S19 turns 12, 18",
+      "teaching_purpose": "illustrates_claim",
+      "related_claim_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_CL_003",
+        "LECTURE_730804_RC1_LONDON_S19_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_Arjuna",
+        "Concept_Krsna",
+        "Concept_SelfDefenseAgainstAggressor"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_IC_003"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Dharma and Duty",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "senior_review_required": true,
+      "confidence_reason": "Paraphrastic reference to the Gītā episode within conversation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Conversational (P0C) reference; for doctrinal use link to the canonical Gītā verses/purports.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Ethics and Character",
+    "Dharma and Duty",
+    "Jiva-tattva",
+    "Ontology",
+    "Epistemology",
+    "Comparative Philosophy",
+    "Theology / Bhagavat-tattva",
+    "Scriptural Citation Layer",
+    "Hermeneutics and Interpretation",
+    "Anthropology of Life Forms"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_730804_RC1_LONDON_S19_SF_001",
+      "topic": "jiva-tattva (equal spiritual spark in all beings)",
+      "related_node_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_CL_005",
+        "LECTURE_730804_RC1_LONDON_S19_CL_006",
+        "Concept_SpiritualSpark",
+        "Concept_EqualVision"
+      ],
+      "reason": "Statement of equal spiritual spark/soul in brāhmaṇa and dog touches jīva-tattva; must be reviewed so spiritual equality is not misread as bodily equality or as oneness (Māyāvāda).",
+      "senior_review_required": true
+    },
+    {
+      "flag_id": "LECTURE_730804_RC1_LONDON_S19_SF_002",
+      "topic": "violence / killing ethics",
+      "related_node_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_CL_002",
+        "LECTURE_730804_RC1_LONDON_S19_CL_003",
+        "Concept_SelfDefenseAgainstAggressor"
+      ],
+      "reason": "Statements that an enemy/aggressor 'must be killed' are context-bound to self-defense and the Kurukṣetra duty; risk of being universalized into a license to kill.",
+      "senior_review_required": true
+    },
+    {
+      "flag_id": "LECTURE_730804_RC1_LONDON_S19_SF_003",
+      "topic": "guru-tattva / authority",
+      "related_node_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_CL_004",
+        "Concept_PerfectPersonGuidance"
+      ],
+      "reason": "'Guided by the perfect person you cannot be mistaken' relates to guru/authority (guru-tattva) and should be reviewed for qualification.",
+      "senior_review_required": true
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "No ordered multi-step/causal/transformation sequence is present in this target segment; the teachings are discrete claims and an epistemic principle, not a staged process.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/timestamp_end",
+      "description": "Timestamps are not provided (timestamp_status PENDING_ALIGNMENT); char offsets also absent. Segment ids and turn ids preserve alignment.",
+      "impact": "low",
+      "action_required": "align_timestamps_in_later_pass"
+    },
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "CIT_002 reference verification",
+      "description": "Prabhupāda cites 'samaḥ sarveṣu bhūteṣu' with marker Bg. 18.54 but attributes it also to Cāṇakya Paṇḍita; exact source/attribution needs verification.",
+      "impact": "medium",
+      "action_required": "verify_citation_source"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment touches jīva-tattva (equal spiritual spark), guru/authority-tattva, Kṛṣṇa-tattva, and killing/violence ethics; relevant nodes carry senior_review_required true.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "RISKY_SIDDHANTA_PHRASE",
+      "detail": "'if enemy you must be killed' / 'brāhmaṇa and the cat are... the same level' — context-bound (self-defense; spiritual not bodily equality); flagged against the risky-phrase registry.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Relationship verbs SANCTIONS (REL_009) and PERCEIVES_EQUALLY (REL_019) are outside the registered vocabulary; proposed for review.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "process_chains is empty — no ordered sequence present (see source_gap_report).",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "Input manifest speaker_turns marked Prabhupāda turns P0B, but per the mandatory RC/MW/IV authority rule and lecture metadata (authority_code P0C) all extracted nodes were emitted as P0C/can_define_siddhanta=false. A human may decide whether any node merits a different tier; the pipeline must not silently change it.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "The BG 5.18 quotation's purport continues into S20 (read by Pradyumna); recorded as a cross_segment_link_candidate, not extracted here.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 18,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 16,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Non-standard relationship verbs used (SANCTIONS, PERCEIVES_EQUALLY); CIT_002 attribution needs verification; several nodes require senior siddhanta review."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_730804_RC1_LONDON_S19_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "730804_RC1_LONDON_S19_T007",
+      "question_text_or_pointer": "By what right? (asking justification for killing an aggressor)",
+      "question_type": "objection",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S19 turns 7, 9",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit audience question repeated twice.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_730804_RC1_LONDON_S19_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "730804_RC1_LONDON_S19_T019",
+      "question_text_or_pointer": "Suppose you are mistaken? / Supposing you are mistaken? People have been mistaken before.",
+      "question_type": "objection",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S19 turns 19, 21, 23",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit audience objection by Papworth.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_730804_RC1_LONDON_S19_Q_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "730804_RC1_LONDON_S19_T001",
+      "question_text_or_pointer": "According to Christian teachings you should love your neighbour (objection to defensive killing).",
+      "question_type": "objection",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_ANS_003"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S19 turn 1",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Audience objection invoking Christian teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_730804_RC1_LONDON_S19_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "answered_by_turn_id": "730804_RC1_LONDON_S19_T010",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_CL_002"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S19 turn 10",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "'Because you are my enemy' directly answers 'By what right?'",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_730804_RC1_LONDON_S19_ANS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "answered_by_turn_id": "730804_RC1_LONDON_S19_T024",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_Q_002"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_CL_004"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S19 turn 24",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly answers the 'suppose you are mistaken' objection.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_730804_RC1_LONDON_S19_ANS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730804_RC1_LONDON_S19"
+      ],
+      "answered_by_turn_id": "730804_RC1_LONDON_S19_T002",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_Q_003"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_730804_RC1_LONDON_S19_CL_001"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S19 turn 2",
+      "confidence_score_percent": 84,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Responds to the 'love your neighbour' objection with the not-a-grand-fool teaching.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_730804_RC1_LONDON_S19_XSEG_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_730804_RC1_LONDON_S19_CIT_001",
+      "to_segment_id": "730804_RC1_LONDON_S20",
+      "to_reference_hint": "BG 5.18 purport read by Pradyumna in S20 (Paramātmā, soul/Supersoul distinction)",
+      "evidence_span_or_pointer": "S19 ends on the BG 5.18 verse; S20 opens with Prabhupāda asking for the purport, which Pradyumna reads.",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted here, purport continues in the next segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_730804_RC1_LONDON_S19_XSEG_002",
+      "link_type": "refers_back_to",
+      "from_node_id": "LECTURE_730804_RC1_LONDON_S19_TURN_T032",
+      "to_segment_id": "730804_RC1_LONDON_S07",
+      "to_reference_hint": "'That paṇḍita I have already explained, Cāṇakya Paṇḍita also said' — earlier Cāṇakya verse (mātṛvat para-dāreṣu... ātmavat sarva-bhūteṣu yaḥ paśyati sa paṇḍitaḥ) in S07.",
+      "evidence_span_or_pointer": "S19 turn 32: 'That paṇḍita I have already explained, Cāṇakya Paṇḍita also said'.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit back-reference to Prabhupāda's prior explanation of the paṇḍita/Cāṇakya.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_730804_RC1_LONDON_S19_XSEG_003",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_730804_RC1_LONDON_S19_CL_002",
+      "to_segment_id": "730804_RC1_LONDON_S18",
+      "to_reference_hint": "Self-defense / killing-a-tiger-vs-innocent-animal theme carried over from S18.",
+      "evidence_span_or_pointer": "S18 discusses killing a tiger that attacks vs. innocent slaughterhouse animals; S19 continues the enemy/aggressor theme.",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Thematic continuity across the segment boundary.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No schema-breaking novelty; registered domains, node types, relationship types and chunk/claim types cover this segment. Two relationship verbs (SANCTIONS, PERCEIVES_EQUALLY) are noted as candidates but map closely to existing verbs.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [
+      {
+        "proposed_relationship_type": "PERCEIVES_EQUALLY",
+        "description": "A knower perceives multiple distinct entities as equal in a specified respect (here, the equal spiritual spark).",
+        "direction_rule": "knower -> perceived collective/entity",
+        "closest_existing_relationship_type": "SEES / sama-darśana (no exact concept-to-concept verb exists)",
+        "reason_for_addition": "Existing verbs (DISTINCT_FROM, CONTRASTS_WITH) express difference, not equal perception; the verse asserts equal perception across differing bodies.",
+        "example_edges_in_this_target_segment": [
+          "Concept_Pandita PERCEIVES_EQUALLY Concept_AllLivingEntities"
+        ],
+        "source_text_reference": "S19 turns 32, 33",
+        "evidence_span_or_pointer": "paṇḍitāḥ sama-darśinaḥ",
+        "confidence_score_percent": 70,
+        "senior_review_required": true,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_730804_RC1_LONDON_S19",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Canonical concept IDs (Concept_*) intentionally use the global-registry prefix rather than the segment prefix, per the global concept registry rule; all segment-specific node IDs use the LECTURE_730804_RC1_LONDON_S19_ prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "LECTURE_730804_RC1_LONDON_S19_REL_009 (SANCTIONS)",
+      "LECTURE_730804_RC1_LONDON_S19_REL_019 (PERCEIVES_EQUALLY)"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "if enemy you must be killed",
+      "it is my first duty to kill you first",
+      "the brāhmaṇa and the cat are... the same level"
+    ],
+    "risk_level": "high",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Scope the killing statements explicitly to self-defense against a lethal aggressor and the Kurukṣetra duty; clarify that equal vision refers to the equal spiritual spark (soul), a higher vision, not equality of material bodies nor oneness of soul and Supreme.",
+    "notes": "All risky phrases are faithfully preserved; they are flagged for senior siddhanta review, not altered."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: spliced at the re-emitted key. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-11-03T21:05:34"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Verify the 'samaḥ sarveṣu bhūteṣu' citation (CIT_002) attribution between BG 18.54 and Cāṇakya Paṇḍita.",
+      "Senior siddhanta review of killing/self-defense claims and the jīva-tattva equal-spark claims before canonical import.",
+      "Normalize the non-standard relationship verbs SANCTIONS and PERCEIVES_EQUALLY against the registry."
+    ],
+    "minor_improvements": [
+      "Align timestamps in a later pass (currently PENDING_ALIGNMENT).",
+      "Resolve authority tier discrepancy (input turns P0B vs emitted P0C) in human review."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

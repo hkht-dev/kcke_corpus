@@ -1,0 +1,4380 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_730907_CONV_STOCKHOLM_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 97,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "730907_CONV_STOCKHOLM_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "730907_CONV_STOCKHOLM.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_730907_CONV_STOCKHOLM",
+    "lecture_id": "730907_CONV_STOCKHOLM",
+    "title": "Lecture at Uppsala University Faculty, Bhagavad-gītā 13.1",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "730907_CONV_STOCKHOLM_S01",
+    "segment_index": 1,
+    "total_segments": 11,
+    "previous_segment_id": null,
+    "next_segment_id": "730907_CONV_STOCKHOLM_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 730907_CONV_STOCKHOLM_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 730907_CONV_STOCKHOLM_S01>>>",
+    "lecture_topic_refs": [
+      "BG_13_1"
+    ],
+    "lecture_category_type": "university_or_public_address",
+    "lecture_occasion_name": "university_address",
+    "lecture_basis_type": "verse_based",
+    "lecture_basis_refs": [
+      "BG_13_1"
+    ],
+    "lecture_basis_detection_source": "title",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 92,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 98,
+    "occasion_context": {
+      "occasion_type": "university_address",
+      "occasion_name": "Uppsala University Faculty lecture",
+      "deity_or_person_honored": null,
+      "ceremony_stage": "main_talk",
+      "audience_type": "professors"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English talk with quoted Sanskrit verses (BG 13.1, BG 4.34, BG 2.7, Muṇḍaka Upaniṣad 1.2.12) in IAST.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda",
+    "section_type": "lecture_segment",
+    "date": "1973-09-07",
+    "place": "Stockholm",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "730907_CONV_STOCKHOLM_S01",
+    "canonical_source_reference": "Bhagavad-gītā 13.1 Lecture, Uppsala University Faculty, Stockholm, 7 September 1973, segment S01",
+    "raw_text_ref": "730907_CONV_STOCKHOLM_S01 turn T001",
+    "verification_status": "unverified",
+    "authority_code": "P0B",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "730907_CONV_STOCKHOLM",
+    "lecture_title": "Lecture at Uppsala University Faculty, Bhagavad-gītā 13.1",
+    "date_iso": "1973-09-07",
+    "location": "Stockholm",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "730907_CONV_STOCKHOLM_S01",
+    "segment_index": 1,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Target segment S01: introduction of BG Chapter 13 (nature, enjoyer, consciousness); background of the Kurukṣetra conflict; recitation of BG 13.1; definitions of prakṛti, puruṣa, kṣetra, kṣetra-jña; teacher-student relationship and the submissive process of receiving knowledge.",
+    "verse_refs": [
+      "BG_13_1"
+    ],
+    "segment_discussed_refs": [
+      "BG_13_1"
+    ],
+    "target_segment_basis_type": "verse_expounding",
+    "target_segment_occasion_role": "public_address_context",
+    "target_segment_basis_refs": [
+      "BG_13_1"
+    ],
+    "basis_ref_confidence_score_percent": 92,
+    "speaker_turns": [
+      {
+        "turn_id": "730907_CONV_STOCKHOLM_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Full Prabhupāda teaching turn T001 of segment S01 (from 'So I shall try to discuss Bhagavad-gītā, Thirteenth Chapter...' to '...And Arjuna submitted to Arjuna, er, Kṛṣṇa.')",
+        "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "730907_CONV_STOCKHOLM_S01",
+    "paragraphs": [
+      {
+        "paragraph_id": "730907_CONV_STOCKHOLM_S01_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "Introduction: discussion of BG Chapter 13 — nature, the enjoyer, and consciousness.",
+        "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 1",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "730907_CONV_STOCKHOLM_S01_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "Background narrative of the Kurukṣetra conflict, Kṛṣṇa's non-combatant role, and Arjuna's reluctance.",
+        "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 2-3",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "730907_CONV_STOCKHOLM_S01_P003",
+        "paragraph_number": 3,
+        "paragraph_text_or_pointer": "Recitation of BG 13.1 and definition of prakṛti, puruṣa, kṣetra, kṣetra-jña with the agricultural-field example.",
+        "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 4-5",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "730907_CONV_STOCKHOLM_S01_P004",
+        "paragraph_number": 4,
+        "paragraph_text_or_pointer": "Teacher-student relationship, surrender of Arjuna, and the submissive process of receiving knowledge (praṇipāta, paripraśna, sevā).",
+        "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 6-8",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_730907_CONV_STOCKHOLM",
+      "node_type": "Lecture",
+      "label": "BG 13.1 Lecture, Uppsala University Faculty, Stockholm",
+      "work_id": "LECTURE_730907_CONV_STOCKHOLM",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 0,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "parent_node_id": null,
+      "source_text_reference": "Lecture metadata",
+      "canonical_source_reference": "BG 13.1 Lecture, Stockholm, 1973-09-07",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Lecture identity given in metadata.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730907_CONV_STOCKHOLM_S01",
+      "node_type": "LectureSegment",
+      "label": "Segment S01 — Introduction, Kurukṣetra background, BG 13.1, submissive reception of knowledge",
+      "work_id": "LECTURE_730907_CONV_STOCKHOLM",
+      "chapter_id": null,
+      "verse_id": "BG_13_1",
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "parent_node_id": "LECTURE_730907_CONV_STOCKHOLM",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01",
+      "canonical_source_reference": "BG 13.1 Lecture, Stockholm, segment S01",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment clearly delimited by extract markers.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730907_CONV_STOCKHOLM_S01_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn T001",
+      "work_id": "LECTURE_730907_CONV_STOCKHOLM",
+      "chapter_id": null,
+      "verse_id": "BG_13_1",
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "parent_node_id": "LECTURE_730907_CONV_STOCKHOLM_S01",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001",
+      "canonical_source_reference": "BG 13.1 Lecture, segment S01, turn T001",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker 'Prabhupāda'.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_730907_CONV_STOCKHOLM_S01_IC_001",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So I shall try to discuss Bhagavad-gītā, Thirteenth Chapter, in which nature, the enjoyer, and consciousness is described.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "parent_ref": "730907_CONV_STOCKHOLM_S01_T001",
+      "parent_paragraph_id": "730907_CONV_STOCKHOLM_S01_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Bhagavad-gītā Thirteenth Chapter describes nature (prakṛti), the enjoyer (puruṣa), and consciousness.",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 1",
+      "summary": "Chapter 13 subject matter: nature, enjoyer, consciousness.",
+      "answers_questions": [
+        "What does BG Chapter 13 describe?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_REL_001"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated opening of the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730907_CONV_STOCKHOLM_S01_IC_002",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Arjuna belonged to the royal family of the Pāṇḍavas... Kṛṣṇa decided not to take part in the fighting because both of them were equally related to Him... Arjuna declined to fight... 'I don't want victory. Better not to fight.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "parent_ref": "730907_CONV_STOCKHOLM_S01_T001",
+      "parent_paragraph_id": "730907_CONV_STOCKHOLM_S01_P002",
+      "chunk_sequence_number": 2,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "Background of the Kurukṣetra conflict: Pāṇḍavas vs Kauravas, Kṛṣṇa dividing His soldiers and Himself on opposite sides on condition of not fighting, Arjuna choosing Kṛṣṇa and declining to fight out of compassion; this occasioned the speaking of Bhagavad-gītā to induce Arjuna to act as a dutiful soldier.",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 2-3",
+      "summary": "Historical/narrative background of why Bhagavad-gītā was spoken.",
+      "answers_questions": [
+        "Why was Bhagavad-gītā spoken?",
+        "What is the background of the Kurukṣetra battle?"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Dharma and Duty",
+        "Theology / Bhagavat-tattva"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "claim_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_002",
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_REL_016"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_ST_001"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Narrative directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730907_CONV_STOCKHOLM_S01_IC_003",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "sa",
+      "original_text_or_pointer": "śrī arjuna uvāca / prakṛtiṁ puruṣaṁ caiva / kṣetraṁ kṣetra-jñam eva ca / etad veditum icchāmi / jñānaṁ jñeyaṁ ca keśava",
+      "english_rendering_for_retrieval": "Arjuna inquires about prakṛti and puruṣa, the field and the knower of the field, knowledge and the object of knowledge.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "parent_ref": "730907_CONV_STOCKHOLM_S01_T001",
+      "parent_paragraph_id": "730907_CONV_STOCKHOLM_S01_P003",
+      "chunk_sequence_number": 3,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Recitation of BG 13.1 and Prabhupāda's word-meaning: prakṛti = material nature; puruṣa = the enjoyer / living entities; kṣetra = field of activity; kṣetra-jña = the knower of the field.",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 4-5",
+      "summary": "BG 13.1 recited; definitions of prakṛti, puruṣa, kṣetra, kṣetra-jña given.",
+      "answers_questions": [
+        "What did Arjuna want to know?",
+        "What do prakṛti, puruṣa, kṣetra, kṣetra-jña mean?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Philology and Sanskrit Semantics"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_004",
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_005",
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted and defined directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730907_CONV_STOCKHOLM_S01_IC_004",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Just like an agricultural field, the field is there and the cultivator is there. The cultivator knows that 'It is my field of activity.' So he's to be supposed as kṣetra-jña.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "parent_ref": "730907_CONV_STOCKHOLM_S01_T001",
+      "parent_paragraph_id": "730907_CONV_STOCKHOLM_S01_P003",
+      "chunk_sequence_number": 4,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "Agricultural field + cultivator analogy illustrating kṣetra (field) and kṣetra-jña (knower of the field).",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 5",
+      "summary": "Field-and-cultivator analogy for kṣetra / kṣetra-jña.",
+      "answers_questions": [
+        "What is the meaning of kṣetra-jña?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy stated explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730907_CONV_STOCKHOLM_S01_IC_005",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "when Arjuna saw it that friendly talking will not make any solution of the problem, so at that time, he surrendered to Kṛṣṇa... 'I become Your disciple'... The student must receive knowledge submissively, not by challenge.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "parent_ref": "730907_CONV_STOCKHOLM_S01_T001",
+      "parent_paragraph_id": "730907_CONV_STOCKHOLM_S01_P004",
+      "chunk_sequence_number": 5,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Arjuna accepted Kṛṣṇa as teacher and surrendered as disciple; the teacher-student relationship requires that knowledge be received submissively, not by challenge.",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 6",
+      "summary": "Teacher-student relationship; submissive reception of knowledge.",
+      "answers_questions": [
+        "How should a student receive knowledge?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_007",
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_REL_013",
+        "LECTURE_730907_CONV_STOCKHOLM_S01_REL_014"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_INS_001"
+      ],
+      "story_or_event_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_ST_002"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730907_CONV_STOCKHOLM_S01_IC_006",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Tad viddhi praṇipātena paripraśnena sevayā... Praṇipāt means submission; and paripraśnena, then question; and sevayā, and service also. These three things are the basic principle of receiving knowledge.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "parent_ref": "730907_CONV_STOCKHOLM_S01_T001",
+      "parent_paragraph_id": "730907_CONV_STOCKHOLM_S01_P004",
+      "chunk_sequence_number": 6,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Per BG 4.34, the three basic principles of receiving knowledge are submission (praṇipāta), inquiry (paripraśna), and service (sevā).",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 6-7",
+      "summary": "Three principles of receiving knowledge from BG 4.34.",
+      "answers_questions": [
+        "What are the three principles of approaching a teacher?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_010",
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_011"
+      ],
+      "relationship_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_REL_004",
+        "LECTURE_730907_CONV_STOCKHOLM_S01_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted and glossed directly; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730907_CONV_STOCKHOLM_S01_IC_007",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "You cannot challenge... That is not allowed in Vedic system. Samit-pāṇiḥ śrotriyaṁ brahma-niṣṭham. Therefore before selecting a teacher, you must decide whether you can submit there. If you cannot submit there, don't approach, don't waste time.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "parent_ref": "730907_CONV_STOCKHOLM_S01_T001",
+      "parent_paragraph_id": "730907_CONV_STOCKHOLM_S01_P004",
+      "chunk_sequence_number": 7,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "One must approach a teacher in a higher position and inquire submissively, never by challenge; before selecting a teacher one should decide whether one can submit, and if not, should not approach.",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 7-8",
+      "summary": "Practical instruction on how to select and approach a bona fide teacher.",
+      "answers_questions": [
+        "How should one select a teacher?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_011",
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_012"
+      ],
+      "relationship_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_REL_006",
+        "LECTURE_730907_CONV_STOCKHOLM_S01_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Stated directly with Upaniṣadic support; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_730907_CONV_STOCKHOLM_S01_SKT_001",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "prakṛti",
+      "legacy_transliteration": null,
+      "base_form": "prakṛti",
+      "english_gloss": "material nature; that which is enjoyed",
+      "grammar_note": null,
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 4",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_MaterialNature"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_SKT_002"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Term defined by speaker.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_730907_CONV_STOCKHOLM_S01_SKT_002",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "puruṣa",
+      "legacy_transliteration": null,
+      "base_form": "puruṣa",
+      "english_gloss": "the enjoyer; the living entity",
+      "grammar_note": null,
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 4",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Purusha",
+        "Concept_LivingEntity"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_SKT_001"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Term defined by speaker.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_730907_CONV_STOCKHOLM_S01_SKT_003",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "kṣetra",
+      "legacy_transliteration": null,
+      "base_form": "kṣetra",
+      "english_gloss": "field of activity; the body",
+      "grammar_note": null,
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 4-5",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Kshetra"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_SKT_004"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Term defined by speaker.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_730907_CONV_STOCKHOLM_S01_SKT_004",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "kṣetra-jña",
+      "legacy_transliteration": null,
+      "base_form": "kṣetra-jña",
+      "english_gloss": "the knower of the field",
+      "grammar_note": "compound: kṣetra (field) + jña (knower)",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 4-5",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "kṣetra",
+        "jña"
+      ],
+      "related_concepts": [
+        "Concept_KshetraJna"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_SKT_003"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Term defined by speaker.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_730907_CONV_STOCKHOLM_S01_SKT_005",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "praṇipāta",
+      "legacy_transliteration": null,
+      "base_form": "praṇipāta",
+      "english_gloss": "submission",
+      "grammar_note": "appears as praṇipātena (instrumental)",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 6",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Submission"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_SKT_006",
+        "LECTURE_730907_CONV_STOCKHOLM_S01_SKT_007"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term glossed by speaker.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_730907_CONV_STOCKHOLM_S01_SKT_006",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "paripraśna",
+      "legacy_transliteration": null,
+      "base_form": "paripraśna",
+      "english_gloss": "inquiry; submissive question",
+      "grammar_note": "appears as paripraśnena (instrumental)",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 6",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Pariprashna"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_SKT_005",
+        "LECTURE_730907_CONV_STOCKHOLM_S01_SKT_007"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term glossed by speaker.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_730907_CONV_STOCKHOLM_S01_SKT_007",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "sevā",
+      "legacy_transliteration": null,
+      "base_form": "sevā",
+      "english_gloss": "service",
+      "grammar_note": "appears as sevayā (instrumental)",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 6-7",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Seva"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_SKT_005",
+        "LECTURE_730907_CONV_STOCKHOLM_S01_SKT_006"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term glossed by speaker.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_730907_CONV_STOCKHOLM_S01_SKT_008",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "śiṣya",
+      "legacy_transliteration": null,
+      "base_form": "śiṣya",
+      "english_gloss": "disciple; student",
+      "grammar_note": "from 'śiṣyas te 'ham'",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 6",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Disciple"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term used and translated by speaker.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_BhagavadGita",
+      "label": "Bhagavad-gītā",
+      "type": "domain_concept",
+      "aliases": [
+        "Gītā",
+        "The Song of God"
+      ],
+      "sanskrit_labels": [
+        "Bhagavad-gītā"
+      ],
+      "description": "The 700-verse scripture spoken by Kṛṣṇa to Arjuna; its Thirteenth Chapter describes nature, the enjoyer, and consciousness.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730907_CONV_STOCKHOLM_S01 turn T001 para 1,4"
+      ],
+      "source_occurrence_refs": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BhagavadGita",
+        "Concept_BhagavadGitaAsItIs"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central subject of the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialNature",
+      "label": "Material Nature (prakṛti)",
+      "type": "ontological_entity",
+      "aliases": [
+        "prakṛti",
+        "nature"
+      ],
+      "sanskrit_labels": [
+        "prakṛti"
+      ],
+      "description": "The material nature; that which is enjoyed by the living entities in the material world.",
+      "canonical_definition": "prakṛti — material nature, the enjoyed",
+      "definition_source_refs": [
+        "730907_CONV_STOCKHOLM_S01 turn T001 para 4"
+      ],
+      "source_occurrence_refs": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialNature",
+        "Concept_Prakriti"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Defined directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Purusha",
+      "label": "Enjoyer (puruṣa)",
+      "type": "ontological_entity",
+      "aliases": [
+        "puruṣa",
+        "enjoyer"
+      ],
+      "sanskrit_labels": [
+        "puruṣa"
+      ],
+      "description": "The enjoyer; the living entity that attempts to enjoy material nature.",
+      "canonical_definition": "puruṣa — the enjoyer, the living entity",
+      "definition_source_refs": [
+        "730907_CONV_STOCKHOLM_S01 turn T001 para 4"
+      ],
+      "source_occurrence_refs": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Purusha",
+        "Concept_Enjoyer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Defined directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LivingEntity",
+      "label": "Living Entity",
+      "type": "ontological_entity",
+      "aliases": [
+        "living entity",
+        "jīva"
+      ],
+      "sanskrit_labels": [
+        "jīva"
+      ],
+      "description": "Every living being in the material world, which is trying to enjoy material nature.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730907_CONV_STOCKHOLM_S01 turn T001 para 4"
+      ],
+      "source_occurrence_refs": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jiva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_LivingEntity",
+        "Concept_Jiva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Jīva-tattva sensitive; stated directly.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Kshetra",
+      "label": "Field of Activity (kṣetra)",
+      "type": "ontological_entity",
+      "aliases": [
+        "kṣetra",
+        "field"
+      ],
+      "sanskrit_labels": [
+        "kṣetra"
+      ],
+      "description": "The field of activity, i.e. the body, in which the living entity acts.",
+      "canonical_definition": "kṣetra — field of activity",
+      "definition_source_refs": [
+        "730907_CONV_STOCKHOLM_S01 turn T001 para 4-5"
+      ],
+      "source_occurrence_refs": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_SKT_003"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Kshetra",
+        "Concept_FieldOfActivity"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Defined directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KshetraJna",
+      "label": "Knower of the Field (kṣetra-jña)",
+      "type": "ontological_entity",
+      "aliases": [
+        "kṣetra-jña",
+        "knower of the field"
+      ],
+      "sanskrit_labels": [
+        "kṣetra-jña"
+      ],
+      "description": "The knower of the field of activity, i.e. the proprietor/conscious occupant of the body.",
+      "canonical_definition": "kṣetra-jña — the knower of the field",
+      "definition_source_refs": [
+        "730907_CONV_STOCKHOLM_S01 turn T001 para 4-5"
+      ],
+      "source_occurrence_refs": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_SKT_004"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KshetraJna",
+        "Concept_KnowerOfTheField"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Jīva-tattva sensitive; defined directly.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Consciousness",
+      "label": "Consciousness",
+      "type": "domain_concept",
+      "aliases": [
+        "consciousness"
+      ],
+      "sanskrit_labels": [],
+      "description": "One of the three subjects (with nature and enjoyer) described in BG Chapter 13.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730907_CONV_STOCKHOLM_S01 turn T001 para 1"
+      ],
+      "source_occurrence_refs": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Consciousness"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named as chapter topic but not elaborated in this segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa",
+      "type": "theological_entity",
+      "aliases": [
+        "Kṛṣṇa",
+        "Keśava"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa"
+      ],
+      "description": "The Supreme Personality of Godhead, spoken of as the accepted teacher of Arjuna in Bhagavad-gītā.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730907_CONV_STOCKHOLM_S01 turn T001 para 2,6"
+      ],
+      "source_occurrence_refs": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Kṛṣṇa-tattva; central figure named directly.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Arjuna",
+      "label": "Arjuna",
+      "type": "person",
+      "aliases": [
+        "Arjuna"
+      ],
+      "sanskrit_labels": [
+        "Arjuna"
+      ],
+      "description": "A member of the royal Pāṇḍava family, friend of Kṛṣṇa, who surrendered to Kṛṣṇa as a disciple and inquired about prakṛti and puruṣa.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730907_CONV_STOCKHOLM_S01 turn T001 para 2,6"
+      ],
+      "source_occurrence_refs": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Arjuna"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Named directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Duryodhana",
+      "label": "Duryodhana",
+      "type": "person",
+      "aliases": [
+        "Duryodhana"
+      ],
+      "sanskrit_labels": [
+        "Duryodhana"
+      ],
+      "description": "Leader of the opposing party who chose to take Kṛṣṇa's soldiers rather than Kṛṣṇa Himself.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730907_CONV_STOCKHOLM_S01 turn T001 para 3"
+      ],
+      "source_occurrence_refs": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Duryodhana"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named directly in narrative.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Pandavas",
+      "label": "Pāṇḍavas",
+      "type": "person",
+      "aliases": [
+        "Pāṇḍavas"
+      ],
+      "sanskrit_labels": [
+        "Pāṇḍava"
+      ],
+      "description": "The royal family to which Arjuna belonged, one of the two groups of cousin-brothers in the Kurukṣetra conflict.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730907_CONV_STOCKHOLM_S01 turn T001 para 2"
+      ],
+      "source_occurrence_refs": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Genealogy and Dynasties"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Pandavas"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named directly in narrative.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Kauravas",
+      "label": "Kauravas",
+      "type": "person",
+      "aliases": [
+        "Kauravas"
+      ],
+      "sanskrit_labels": [
+        "Kaurava"
+      ],
+      "description": "The opposing group of cousin-brothers in the Kurukṣetra conflict.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730907_CONV_STOCKHOLM_S01 turn T001 para 2"
+      ],
+      "source_occurrence_refs": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Genealogy and Dynasties"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Kauravas"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named directly in narrative.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_TeacherStudentRelationship",
+      "label": "Teacher-Student Relationship",
+      "type": "domain_concept",
+      "aliases": [
+        "guru-śiṣya relationship"
+      ],
+      "sanskrit_labels": [],
+      "description": "The relationship in which a student submissively receives knowledge from a teacher in a higher position.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730907_CONV_STOCKHOLM_S01 turn T001 para 6"
+      ],
+      "source_occurrence_refs": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_SKT_008"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_TeacherStudentRelationship",
+        "Concept_GuruTattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Guru-tattva sensitive; described directly.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Submission",
+      "label": "Submission (praṇipāta)",
+      "type": "practice",
+      "aliases": [
+        "praṇipāta",
+        "submission"
+      ],
+      "sanskrit_labels": [
+        "praṇipāta"
+      ],
+      "description": "Humble submission to a teacher in a higher position; the first of three principles of receiving knowledge.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730907_CONV_STOCKHOLM_S01 turn T001 para 6"
+      ],
+      "source_occurrence_refs": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_SKT_005"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Submission",
+        "Concept_Pranipata"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Glossed directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Pariprashna",
+      "label": "Submissive Inquiry (paripraśna)",
+      "type": "practice",
+      "aliases": [
+        "paripraśna",
+        "inquiry"
+      ],
+      "sanskrit_labels": [
+        "paripraśna"
+      ],
+      "description": "Submissive questioning of the teacher; the second of three principles of receiving knowledge.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730907_CONV_STOCKHOLM_S01 turn T001 para 6"
+      ],
+      "source_occurrence_refs": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_SKT_006"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Pariprashna"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Glossed directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Seva",
+      "label": "Service (sevā)",
+      "type": "practice",
+      "aliases": [
+        "sevā",
+        "service"
+      ],
+      "sanskrit_labels": [
+        "sevā"
+      ],
+      "description": "Rendering service to the teacher; the third of three principles of receiving knowledge.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730907_CONV_STOCKHOLM_S01 turn T001 para 6-7"
+      ],
+      "source_occurrence_refs": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_SKT_007"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Seva",
+        "Concept_Service"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Glossed directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ReceivingKnowledgeProcess",
+      "label": "Process of Receiving Transcendental Knowledge",
+      "type": "process",
+      "aliases": [
+        "process of receiving knowledge"
+      ],
+      "sanskrit_labels": [],
+      "description": "The Vedic process by which knowledge is received: submission, inquiry and service rendered to a teacher in a higher position.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730907_CONV_STOCKHOLM_S01 turn T001 para 6-8"
+      ],
+      "source_occurrence_refs": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_SKT_005",
+        "LECTURE_730907_CONV_STOCKHOLM_S01_SKT_006",
+        "LECTURE_730907_CONV_STOCKHOLM_S01_SKT_007"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_010",
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_011"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_006"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_INS_002",
+        "LECTURE_730907_CONV_STOCKHOLM_S01_INS_003"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ReceivingKnowledgeProcess"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Process assembled from the teaching; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Disciple",
+      "label": "Disciple (śiṣya)",
+      "type": "domain_concept",
+      "aliases": [
+        "śiṣya",
+        "disciple",
+        "student"
+      ],
+      "sanskrit_labels": [
+        "śiṣya"
+      ],
+      "description": "One who surrenders to and submissively receives knowledge from a teacher.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730907_CONV_STOCKHOLM_S01 turn T001 para 6"
+      ],
+      "source_occurrence_refs": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_SKT_008"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Disciple"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Guru-tattva sensitive; stated directly.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_730907_CONV_STOCKHOLM_S01_CL_001",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Bhagavad-gītā, Thirteenth Chapter, in which nature, the enjoyer, and consciousness is described.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "claim_text": "The Thirteenth Chapter of Bhagavad-gītā describes nature (prakṛti), the enjoyer (puruṣa), and consciousness.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 1",
+      "basis_chunk_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730907_CONV_STOCKHOLM_S01_CL_002",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Kṛṣṇa decided not to take part in the fighting because both of them were equally related to Him.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "claim_text": "Kṛṣṇa chose not to personally fight because both the Kauravas and the Pāṇḍavas were equally related to Him, dividing His soldiers to one side and Himself to the other on condition He would not fight.",
+      "claim_type": "historical",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 2",
+      "basis_chunk_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_IC_002"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_002"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly narrated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730907_CONV_STOCKHOLM_S01_CL_003",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "that is the cause of describing the science of Bhagavad-gītā before Arjuna, just to induce him to act as a dutiful soldier.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "claim_text": "Bhagavad-gītā was spoken to Arjuna, who out of compassion declined to fight, in order to induce him to act as a dutiful soldier.",
+      "claim_type": "historical",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 3",
+      "basis_chunk_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_IC_002"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_002"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated as the cause.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730907_CONV_STOCKHOLM_S01_CL_004",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Arjuna wanted to know prakṛti, the nature, the material nature, and puruṣa. Puruṣa means the enjoyer, the living entities.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "claim_text": "Prakṛti means the material nature and puruṣa means the enjoyer, i.e. the living entities.",
+      "claim_type": "lexical",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 4",
+      "basis_chunk_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_IC_003"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Defined directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730907_CONV_STOCKHOLM_S01_CL_005",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Here in this material world every living entity is trying to enjoy this material nature.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "claim_text": "In this material world every living entity is trying to enjoy the material nature.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 4",
+      "basis_chunk_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Jīva-tattva sensitive; stated directly.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730907_CONV_STOCKHOLM_S01_CL_006",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Kṣetra means field of activity, and kṣetra-jña means the knower of the field.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "claim_text": "Kṣetra means the field of activity and kṣetra-jña means the knower of that field, as a cultivator knows his own field.",
+      "claim_type": "lexical",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 4-5",
+      "basis_chunk_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_IC_003",
+        "LECTURE_730907_CONV_STOCKHOLM_S01_IC_004"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Defined directly with example.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730907_CONV_STOCKHOLM_S01_CL_007",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "when Arjuna saw it that friendly talking will not make any solution of the problem... he surrendered to Kṛṣṇa, that 'I become Your disciple'... 'and I surrender unto You.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "claim_text": "When friendly conversation could not solve the problem, Arjuna surrendered to Kṛṣṇa and accepted Him as teacher, saying he had become His disciple.",
+      "claim_type": "historical",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 5-6",
+      "basis_chunk_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_IC_005"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Guru-tattva sensitive; stated directly with BG 2.7 citation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730907_CONV_STOCKHOLM_S01_CL_008",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The student must receive knowledge submissively, not by challenge.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "claim_text": "A student must receive knowledge submissively from the teacher, not by challenge.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 6",
+      "basis_chunk_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_IC_005"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Guru-tattva sensitive; stated directly.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730907_CONV_STOCKHOLM_S01_CL_009",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Therefore, one has to select a teacher where one can submit.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "claim_text": "One must select a teacher to whom one is able to submit.",
+      "claim_type": "instruction",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 6",
+      "basis_chunk_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_IC_005"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Guru-tattva sensitive; stated directly.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730907_CONV_STOCKHOLM_S01_CL_010",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Tad viddhi praṇipātena paripraśnena sevayā... These three things are the basic principle of receiving knowledge.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "claim_text": "According to BG 4.34, the three basic principles of receiving knowledge are submission (praṇipāta), inquiry (paripraśna), and service (sevā).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 6",
+      "basis_chunk_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_IC_006"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Quoted verse glossed directly; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730907_CONV_STOCKHOLM_S01_CL_011",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "submission means I must approach somebody who is actually in better position or higher position... You can inquire submissively, but you cannot challenge. That is not allowed in Vedic system.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "claim_text": "Submission means approaching a teacher who is in a higher position; one may inquire submissively but may not challenge, as the Vedic system does not allow challenge.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 7",
+      "basis_chunk_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_IC_006",
+        "LECTURE_730907_CONV_STOCKHOLM_S01_IC_007"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_007"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Guru-tattva sensitive; stated directly with MU support.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730907_CONV_STOCKHOLM_S01_CL_012",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "before selecting a teacher, you must decide whether you can submit there. If you cannot submit there, don't approach, don't waste time.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "claim_text": "Before selecting a teacher one must decide whether one can submit to him; if one cannot submit, one should not approach him.",
+      "claim_type": "instruction",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 8",
+      "basis_chunk_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_IC_007"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_007"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Guru-tattva sensitive; stated directly.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_730907_CONV_STOCKHOLM_S01_REL_001",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "source_node_id": "LECTURE_730907_CONV_STOCKHOLM_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730907_CONV_STOCKHOLM_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda turn directly states the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730907_CONV_STOCKHOLM_S01_REL_002",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "source_node_id": "LECTURE_730907_CONV_STOCKHOLM_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_730907_CONV_STOCKHOLM_S01_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 97,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730907_CONV_STOCKHOLM_S01_REL_003",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "source_node_id": "LECTURE_730907_CONV_STOCKHOLM_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_730907_CONV_STOCKHOLM_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "BG 13.1 recited in full.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730907_CONV_STOCKHOLM_S01_REL_004",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "source_node_id": "LECTURE_730907_CONV_STOCKHOLM_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_730907_CONV_STOCKHOLM_S01_CIT_002",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "BG 4.34 partially quoted and glossed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730907_CONV_STOCKHOLM_S01_REL_005",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "source_node_id": "LECTURE_730907_CONV_STOCKHOLM_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_730907_CONV_STOCKHOLM_S01_CIT_003",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "BG 2.7 (śiṣyas te 'ham) partially quoted.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730907_CONV_STOCKHOLM_S01_REL_006",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "source_node_id": "LECTURE_730907_CONV_STOCKHOLM_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_730907_CONV_STOCKHOLM_S01_CIT_004",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 7",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_007"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Muṇḍaka Upaniṣad 1.2.12 partially quoted.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730907_CONV_STOCKHOLM_S01_REL_007",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "source_node_id": "LECTURE_730907_CONV_STOCKHOLM_S01_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_730907_CONV_STOCKHOLM_S01_CL_010",
+      "target_node_type": "Claim",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "BG 4.34 is the scriptural basis for the three principles.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority P0A; quoting context P0B.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730907_CONV_STOCKHOLM_S01_REL_008",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "source_node_id": "LECTURE_730907_CONV_STOCKHOLM_S01_CIT_004",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_730907_CONV_STOCKHOLM_S01_CL_011",
+      "target_node_type": "Claim",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 7",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_007"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Muṇḍaka Upaniṣad supports approaching a teacher submissively.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority S1; quoting context P0B.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730907_CONV_STOCKHOLM_S01_REL_009",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "source_node_id": "LECTURE_730907_CONV_STOCKHOLM_S01_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "Concept_KshetraJna",
+      "target_node_type": "Concept",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 5",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Field-cultivator analogy illustrates knower of the field.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730907_CONV_STOCKHOLM_S01_REL_010",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "source_node_id": "Concept_Purusha",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_MaterialNature",
+      "target_node_type": "Concept",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Enjoyer (puruṣa) and enjoyed material nature (prakṛti) contrasted in the verse-gloss.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730907_CONV_STOCKHOLM_S01_REL_011",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "source_node_id": "Concept_LivingEntity",
+      "source_node_type": "Concept",
+      "relationship_type": "ATTEMPTS_TO_ENJOY",
+      "target_node_id": "Concept_MaterialNature",
+      "target_node_type": "Concept",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Every living entity is said to try to enjoy material nature.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Relationship verb ATTEMPTS_TO_ENJOY proposed; see validation_warnings.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730907_CONV_STOCKHOLM_S01_REL_012",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "source_node_id": "Concept_KshetraJna",
+      "source_node_type": "Concept",
+      "relationship_type": "KNOWS",
+      "target_node_id": "Concept_Kshetra",
+      "target_node_type": "Concept",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 4-5",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "The kṣetra-jña is the knower of the kṣetra.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730907_CONV_STOCKHOLM_S01_REL_013",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "source_node_id": "Concept_Krishna",
+      "source_node_type": "Concept",
+      "relationship_type": "INSTRUCTS",
+      "target_node_id": "Concept_Arjuna",
+      "target_node_type": "Concept",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 6",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Kṛṣṇa accepted as teacher of Arjuna.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730907_CONV_STOCKHOLM_S01_REL_014",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "source_node_id": "Concept_Arjuna",
+      "source_node_type": "Concept",
+      "relationship_type": "RECEIVES_INSTRUCTION_FROM",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 5-6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Arjuna surrendered as disciple to receive knowledge.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730907_CONV_STOCKHOLM_S01_REL_015",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "source_node_id": "LECTURE_730907_CONV_STOCKHOLM_S01_INS_002",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_ReceivingKnowledgeProcess",
+      "target_node_type": "Concept",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction prescribes the submissive process of receiving knowledge.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730907_CONV_STOCKHOLM_S01_REL_016",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "source_node_id": "LECTURE_730907_CONV_STOCKHOLM_S01_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "GIVES_HISTORICAL_CONTEXT",
+      "target_node_id": "Concept_BhagavadGita",
+      "target_node_type": "Concept",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 2-3",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_002"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Kurukṣetra narrative gives the historical setting of Bhagavad-gītā.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730907_CONV_STOCKHOLM_S01_REL_017",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "source_node_id": "Concept_Arjuna",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_Pandavas",
+      "target_node_type": "Concept",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 2",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Genealogy and Dynasties"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Arjuna belonged to the royal Pāṇḍava family.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730907_CONV_STOCKHOLM_S01_REL_018",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "source_node_id": "LECTURE_730907_CONV_STOCKHOLM_S01_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Duryodhana",
+      "target_node_type": "Concept",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 3",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_002"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Duryodhana is a character in the narrated episode.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730907_CONV_STOCKHOLM_S01_REL_019",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "source_node_id": "LECTURE_730907_CONV_STOCKHOLM_S01_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Kauravas",
+      "target_node_type": "Concept",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 2",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_002"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Kauravas are one of the two parties in the episode.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730907_CONV_STOCKHOLM_S01_REL_020",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "source_node_id": "Concept_Submission",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_ReceivingKnowledgeProcess",
+      "target_node_type": "Concept",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Submission is one of the three principles.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730907_CONV_STOCKHOLM_S01_REL_021",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "source_node_id": "Concept_Pariprashna",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_ReceivingKnowledgeProcess",
+      "target_node_type": "Concept",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Inquiry is one of the three principles.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730907_CONV_STOCKHOLM_S01_REL_022",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "source_node_id": "Concept_Seva",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_ReceivingKnowledgeProcess",
+      "target_node_type": "Concept",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 6-7",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Service is one of the three principles.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730907_CONV_STOCKHOLM_S01_REL_023",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "source_node_id": "Concept_Arjuna",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_A",
+      "target_node_id": "Concept_Disciple",
+      "target_node_type": "Concept",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Arjuna declared himself Kṛṣṇa's disciple.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730907_CONV_STOCKHOLM_S01_REL_024",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "source_node_id": "LECTURE_730907_CONV_STOCKHOLM_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_Consciousness",
+      "target_node_type": "Concept",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Consciousness named as a chapter topic to be discussed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_730907_CONV_STOCKHOLM_S01_EV_001",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 1",
+      "canonical_source_reference": "BG 13.1 Lecture, Stockholm, S01",
+      "raw_text_pointer": "So I shall try to discuss Bhagavad-gītā, Thirteenth Chapter, in which nature, the enjoyer, and consciousness is described.",
+      "short_evidence_phrase": "nature, the enjoyer, and consciousness is described",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct opening statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730907_CONV_STOCKHOLM_S01_EV_002",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 2-3",
+      "canonical_source_reference": "BG 13.1 Lecture, Stockholm, S01",
+      "raw_text_pointer": "Kṛṣṇa decided not to take part in the fighting because both of them were equally related to Him... Arjuna took compassion... 'I don't want victory. Better not to fight.'",
+      "short_evidence_phrase": "Kṛṣṇa decided not to take part in the fighting",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Directly narrated background.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730907_CONV_STOCKHOLM_S01_EV_003",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 4",
+      "canonical_source_reference": "BG 13.1 and Prabhupāda gloss",
+      "raw_text_pointer": "Puruṣa means the enjoyer, the living entities. Here in this material world every living entity is trying to enjoy this material nature.",
+      "short_evidence_phrase": "puruṣa means the enjoyer, the living entities",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 93,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited and glossed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730907_CONV_STOCKHOLM_S01_EV_004",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 4-5",
+      "canonical_source_reference": "BG 13.1 Lecture, Stockholm, S01",
+      "raw_text_pointer": "Kṣetra means field of activity, and kṣetra-jña means the knower of the field. Just like an agricultural field, the field is there and the cultivator is there.",
+      "short_evidence_phrase": "kṣetra-jña means the knower of the field",
+      "evidence_type": "ANALOGY_BASED",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Definition with agricultural example.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730907_CONV_STOCKHOLM_S01_EV_005",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 5-6",
+      "canonical_source_reference": "BG 13.1 Lecture, Stockholm, S01 (with BG 2.7 citation)",
+      "raw_text_pointer": "he surrendered to Kṛṣṇa, that 'I become Your disciple,' śiṣyas te 'ham śādhi māṁ [tvāṁ] prapannam. The student must receive knowledge submissively, not by challenge.",
+      "short_evidence_phrase": "The student must receive knowledge submissively, not by challenge",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Teaching stated with BG 2.7 citation; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730907_CONV_STOCKHOLM_S01_EV_006",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 6",
+      "canonical_source_reference": "BG 4.34 as quoted in lecture",
+      "raw_text_pointer": "Tad viddhi praṇipātena paripraśnena sevayā. Praṇipāt means submission; and paripraśnena, then question; and sevayā, and service also. These three things are the basic principle of receiving knowledge.",
+      "short_evidence_phrase": "praṇipāta, paripraśna, sevā — the basic principle of receiving knowledge",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "BG 4.34 quoted and glossed; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730907_CONV_STOCKHOLM_S01_EV_007",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 7-8",
+      "canonical_source_reference": "BG 13.1 Lecture, Stockholm, S01 (with MU 1.2.12 citation)",
+      "raw_text_pointer": "You can inquire submissively, but you cannot challenge. That is not allowed in Vedic system. Samit-pāṇiḥ śrotriyaṁ brahma-niṣṭham. Therefore before selecting a teacher, you must decide whether you can submit there.",
+      "short_evidence_phrase": "you cannot challenge... before selecting a teacher, decide whether you can submit",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 89,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction stated with MU 1.2.12 support; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_730907_CONV_STOCKHOLM_S01_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 13.1",
+      "citation_text_or_pointer": "730907_CONV_STOCKHOLM_S01 turn T001 para 3-4",
+      "quoted_text_as_appears": "śrī arjuna uvāca prakṛtiṁ puruṣaṁ caiva kṣetraṁ kṣetra-jñam eva ca etad veditum icchāmi jñānaṁ jñeyaṁ ca keśava",
+      "quoted_text_iast": "śrī arjuna uvāca / prakṛtiṁ puruṣaṁ caiva / kṣetraṁ kṣetra-jñam eva ca / etad veditum icchāmi / jñānaṁ jñeyaṁ ca keśava",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "[Bg. 13.1]",
+      "appears_in_paragraph_id": "730907_CONV_STOCKHOLM_S01_P003",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_T001"
+      ],
+      "citation_function": "defines_concept",
+      "supports_claim_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_004",
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_MaterialNature",
+        "Concept_Purusha",
+        "Concept_Kshetra",
+        "Concept_KshetraJna"
+      ],
+      "normalized_reference_candidate": "BG_13_1",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva / Kṛṣṇa (spoken); Bhagavad-gītā As It Is translated by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "prakṛtiṁ puruṣaṁ caiva",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_13_1",
+      "linked_prabhupada_translation_node_candidate_id": "BG_13_1_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_13_1_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 93,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 3-4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited in full with citation marker.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_730907_CONV_STOCKHOLM_S01_CIT_002",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 4.34",
+      "citation_text_or_pointer": "730907_CONV_STOCKHOLM_S01 turn T001 para 6",
+      "quoted_text_as_appears": "Tad viddhi praṇipātena paripraśnena sevayā",
+      "quoted_text_iast": "tad viddhi praṇipātena paripraśnena sevayā",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 4.34",
+      "appears_in_paragraph_id": "730907_CONV_STOCKHOLM_S01_P004",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_010",
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_011"
+      ],
+      "related_concept_ids": [
+        "Concept_Submission",
+        "Concept_Pariprashna",
+        "Concept_Seva",
+        "Concept_ReceivingKnowledgeProcess"
+      ],
+      "normalized_reference_candidate": "BG_4_34",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇa (spoken); Bhagavad-gītā As It Is translated by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "tad viddhi praṇipātena",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_4_34",
+      "linked_prabhupada_translation_node_candidate_id": "BG_4_34_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_4_34_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 92,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "First line of BG 4.34 quoted with reference and gloss.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_730907_CONV_STOCKHOLM_S01_CIT_003",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 2.7",
+      "citation_text_or_pointer": "730907_CONV_STOCKHOLM_S01 turn T001 para 6",
+      "quoted_text_as_appears": "śiṣyas te 'ham śādhi māṁ [tvāṁ] prapannam",
+      "quoted_text_iast": "śiṣyas te 'haṁ śādhi māṁ tvāṁ prapannam",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "I become Your disciple, and I surrender unto You",
+      "citation_marker_text": null,
+      "appears_in_paragraph_id": "730907_CONV_STOCKHOLM_S01_P004",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_Arjuna",
+        "Concept_Krishna",
+        "Concept_Disciple",
+        "Concept_TeacherStudentRelationship"
+      ],
+      "normalized_reference_candidate": "BG_2_7",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Arjuna (spoken); Bhagavad-gītā As It Is translated by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "śiṣyas te 'ham",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_2_7",
+      "linked_prabhupada_translation_node_candidate_id": "BG_2_7_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_2_7_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Portion of BG 2.7 quoted without explicit marker; reference inferred from standard text.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_730907_CONV_STOCKHOLM_S01_CIT_004",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Muṇḍaka Upaniṣad",
+      "source_reference": "Muṇḍaka Upaniṣad 1.2.12",
+      "citation_text_or_pointer": "730907_CONV_STOCKHOLM_S01 turn T001 para 7",
+      "quoted_text_as_appears": "Samit-pāṇiḥ śrotriyaṁ brahma-niṣṭham",
+      "quoted_text_iast": "samit-pāṇiḥ śrotriyaṁ brahma-niṣṭham",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "[MU 1.2.12]",
+      "appears_in_paragraph_id": "730907_CONV_STOCKHOLM_S01_P004",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_011",
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_012"
+      ],
+      "related_concept_ids": [
+        "Concept_TeacherStudentRelationship",
+        "Concept_Submission"
+      ],
+      "normalized_reference_candidate": "MU_1_2_12",
+      "quoted_source_work_type": "upanisad",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "other",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "samit-pāṇiḥ śrotriyaṁ",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": "Muṇḍaka Upaniṣad",
+      "canonical_passage_candidate_id": "MU_1_2_12",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 86,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 7",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Upaniṣadic line quoted with marker [MU 1.2.12].",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_730907_CONV_STOCKHOLM_S01_ANALOGY_001",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "lecture_analogy",
+      "title_or_label": "Agricultural field and its cultivator",
+      "source_domain": "Agriculture (field and cultivator)",
+      "target_domain": "Body (kṣetra) and its knower (kṣetra-jña)",
+      "analogy_summary": "As an agricultural field has a cultivator who knows 'It is my field of activity,' so the body is the field (kṣetra) and the living entity is the knower of the field (kṣetra-jña).",
+      "illustrates_claim_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_Kshetra",
+        "Concept_KshetraJna"
+      ],
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 5",
+      "limitations": "The cultivator-field relation is purely material and proprietary; it does not convey the spiritual nature of the soul or the simultaneous presence of the Supersoul as a second knower of the field, which are developed elsewhere.",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy explicitly drawn by the speaker.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_730907_CONV_STOCKHOLM_S01_PC_001",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Process of receiving transcendental knowledge from a teacher",
+      "process_type": "instruction_sequence",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 6-8",
+      "central_claim_id": "LECTURE_730907_CONV_STOCKHOLM_S01_CL_010",
+      "related_concept_ids": [
+        "Concept_Submission",
+        "Concept_Pariprashna",
+        "Concept_Seva",
+        "Concept_ReceivingKnowledgeProcess"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Sādhana and Practice"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_730907_CONV_STOCKHOLM_S01_PC_001_STEP_001",
+          "step_label": "submission (praṇipāta)",
+          "step_description": "Approach a teacher in a higher position with humble submission.",
+          "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 6",
+          "related_concept_ids": [
+            "Concept_Submission"
+          ],
+          "leads_to_step_id": "LECTURE_730907_CONV_STOCKHOLM_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_730907_CONV_STOCKHOLM_S01_PC_001_STEP_002",
+          "step_label": "inquiry (paripraśna)",
+          "step_description": "Submissively question the teacher, never by challenge.",
+          "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 6-7",
+          "related_concept_ids": [
+            "Concept_Pariprashna"
+          ],
+          "leads_to_step_id": "LECTURE_730907_CONV_STOCKHOLM_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_730907_CONV_STOCKHOLM_S01_PC_001_STEP_003",
+          "step_label": "service (sevā)",
+          "step_description": "Render service to the teacher as part of receiving knowledge.",
+          "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 6-7",
+          "related_concept_ids": [
+            "Concept_Seva"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 89,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Three-part sequence stated per BG 4.34; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_730907_CONV_STOCKHOLM_S01_INS_001",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Receive transcendental knowledge submissively from the teacher, not by challenge.",
+      "basis_claim_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_TeacherStudentRelationship",
+        "Concept_Submission"
+      ],
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 6",
+      "application_domains": [
+        "devotee_training",
+        "study_material",
+        "preaching_content"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_730907_CONV_STOCKHOLM_S01_INS_002",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "authority_instruction",
+      "instruction": "Approach a bona fide teacher through the three principles of submission (praṇipāta), inquiry (paripraśna), and service (sevā).",
+      "basis_claim_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_010"
+      ],
+      "related_concept_ids": [
+        "Concept_ReceivingKnowledgeProcess",
+        "Concept_Submission",
+        "Concept_Pariprashna",
+        "Concept_Seva"
+      ],
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 6",
+      "application_domains": [
+        "devotee_training",
+        "guru_tattva",
+        "study_material"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Based on BG 4.34; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_730907_CONV_STOCKHOLM_S01_INS_003",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "avoidance_instruction",
+      "instruction": "Before selecting a teacher, decide whether you can submit to him; if you cannot submit, do not approach and do not waste time.",
+      "basis_claim_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_012"
+      ],
+      "related_concept_ids": [
+        "Concept_TeacherStudentRelationship",
+        "Concept_Submission"
+      ],
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 8",
+      "application_domains": [
+        "devotee_training",
+        "spiritual_counseling",
+        "guru_tattva"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 89,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_730907_CONV_STOCKHOLM_S01_ST_001",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "scriptural_episode",
+      "title_or_short_label": "Background of the Kurukṣetra conflict and the speaking of Bhagavad-gītā",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Arjuna of the royal Pāṇḍava family was Kṛṣṇa's friend. In the conflict between the cousin-brothers (Kauravas and Pāṇḍavas), Kṛṣṇa, equally related to both, declined to fight and divided His soldiers to one side and Himself to the other on condition He would not fight. Arjuna chose Kṛṣṇa; Duryodhana chose Kṛṣṇa's soldiers. As the fight was to begin, Arjuna, out of compassion for his relatives, declined to fight ('I don't want victory. Better not to fight.'), which occasioned the speaking of Bhagavad-gītā to induce him to act as a dutiful soldier.",
+      "characters_or_persons": [
+        "Arjuna",
+        "Kṛṣṇa",
+        "Duryodhana",
+        "Pāṇḍavas",
+        "Kauravas"
+      ],
+      "places": [],
+      "time_context": "Just before the Battle of Kurukṣetra",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 2-3",
+      "teaching_purpose": "gives_history",
+      "related_claim_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_002",
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_BhagavadGita",
+        "Concept_Arjuna",
+        "Concept_Krishna",
+        "Concept_Duryodhana",
+        "Concept_Pandavas",
+        "Concept_Kauravas"
+      ],
+      "related_verse_ids": [
+        "BG_13_1"
+      ],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_IC_002"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Dharma and Duty",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "senior_review_required": false,
+      "confidence_reason": "Narrative related directly by the speaker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Contextual/historical background; not to be used independently to define doctrine.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "LECTURE_730907_CONV_STOCKHOLM_S01_ST_002",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730907_CONV_STOCKHOLM_S01"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "instructional_relationship",
+      "title_or_short_label": "Arjuna surrenders to Kṛṣṇa as disciple",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "When friendly talk could not resolve the problem, Arjuna surrendered to Kṛṣṇa, saying 'I become Your disciple... and I surrender unto You,' thereby establishing the teacher-student (guru-śiṣya) relationship in which knowledge is received submissively.",
+      "characters_or_persons": [
+        "Arjuna",
+        "Kṛṣṇa"
+      ],
+      "places": [],
+      "time_context": "At the outset of the Bhagavad-gītā teaching",
+      "source_text_reference": "730907_CONV_STOCKHOLM_S01 turn T001 para 6",
+      "teaching_purpose": "establishes_instructional_relationship",
+      "related_claim_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_007",
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_Arjuna",
+        "Concept_Krishna",
+        "Concept_TeacherStudentRelationship",
+        "Concept_Disciple"
+      ],
+      "related_verse_ids": [
+        "BG_13_1"
+      ],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_IC_005"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "senior_review_required": true,
+      "confidence_reason": "Instructional relationship stated with BG 2.7 citation; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": true,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "strong_supporting_authority",
+      "limitations": "Supports the principle of submissive reception of knowledge; tied to CL_007/CL_008 and BG 2.7.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Ontology",
+    "Jiva-tattva",
+    "Consciousness Studies",
+    "Epistemology",
+    "Theology / Bhagavat-tattva",
+    "History / Sacred History",
+    "Dharma and Duty",
+    "Philology and Sanskrit Semantics",
+    "Hermeneutics and Interpretation",
+    "Sādhana and Practice",
+    "Scriptural Citation Layer",
+    "Genealogy and Dynasties"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_730907_CONV_STOCKHOLM_S01_SF_001",
+      "topic": "guru-tattva / teacher-student relationship",
+      "related_node_ids": [
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_008",
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_010",
+        "LECTURE_730907_CONV_STOCKHOLM_S01_INS_002",
+        "Concept_TeacherStudentRelationship"
+      ],
+      "reason": "Statements on surrender, submission, and selecting a teacher touch guru-tattva and require senior review.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "LECTURE_730907_CONV_STOCKHOLM_S01_SF_002",
+      "topic": "Kṛṣṇa-tattva",
+      "related_node_ids": [
+        "Concept_Krishna",
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_002"
+      ],
+      "reason": "Kṛṣṇa referenced as the Supreme Being / accepted teacher; Kṛṣṇa-tattva is sensitive.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "LECTURE_730907_CONV_STOCKHOLM_S01_SF_003",
+      "topic": "jīva-tattva",
+      "related_node_ids": [
+        "Concept_LivingEntity",
+        "Concept_KshetraJna",
+        "LECTURE_730907_CONV_STOCKHOLM_S01_CL_005"
+      ],
+      "reason": "Living entity as enjoyer and knower of the field touches jīva-tattva.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "refuted_views",
+      "layer_or_field": "refuted_views",
+      "description": "No view is refuted in this introductory segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "question_nodes",
+      "layer_or_field": "question_nodes / answer_nodes",
+      "description": "Target segment is a continuous Prabhupāda monologue (has_audience_qa=false); no audience Q&A present.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamp",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "Timestamps not provided; timestamp_status PENDING_ALIGNMENT. Char offsets also absent in input; segment-prefixed IDs preserve alignment.",
+      "impact": "low",
+      "action_required": "align_timestamps_later"
+    },
+    {
+      "gap_type": "authority_profile_conflict",
+      "layer_or_field": "source_record.authority_code",
+      "description": "Lecture metadata carries authority_code P0C while the target-segment speaker_turn carries P0B. Extraction followed the explicit per-turn P0B (lecture default) and flagged the discrepancy for human review.",
+      "impact": "medium",
+      "action_required": "human_review_of_authority_tier"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment touches guru-tattva (surrender, submission, selecting a teacher), Kṛṣṇa-tattva, and jīva-tattva; senior_review_required set on affected nodes.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Relationship verb 'ATTEMPTS_TO_ENJOY' (REL_011) is outside the registered vocabulary; used to capture that the living entity tries to enjoy material nature. Proposed for review.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "Authority discrepancy: lecture metadata authority_code=P0C vs speaker_turn authority_code=P0B. Followed P0B per explicit turn marker and lecture default; AUTHORITY_ESCALATION/DE-ESCALATION decision left to human reviewer.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SCRIPT_TYPE_NOTE",
+      "detail": "Quoted Sanskrit verses (BG 13.1, BG 4.34, BG 2.7, MU 1.2.12) appear in IAST (Latin script), not Devanagari.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "INPUT_TYPO_CORRECTED",
+      "detail": "Transcript reads 'And Arjuna submitted to Arjuna, er, Kṛṣṇa' — a self-correction; interpreted as Arjuna submitting to Kṛṣṇa.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 18,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 14,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority discrepancy (metadata P0C vs turn P0B) flagged for human review.",
+      "One non-standard relationship verb (ATTEMPTS_TO_ENJOY) proposed."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_730907_CONV_STOCKHOLM_S01_XLINK_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_730907_CONV_STOCKHOLM_S01_CL_004",
+      "to_segment_id": "730907_CONV_STOCKHOLM_S02",
+      "to_reference_hint": "Continued discussion of material nature (prakṛti) as māyā and the enjoyer/living entities.",
+      "evidence_span_or_pointer": "730907_CONV_STOCKHOLM_S01 turn T001 para 4 ('Arjuna wanted to know prakṛti...'); continued in S02.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Topic of prakṛti/puruṣa explicitly carried into the next segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_730907_CONV_STOCKHOLM_S01_XLINK_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_730907_CONV_STOCKHOLM_S01_CIT_001",
+      "to_segment_id": "730907_CONV_STOCKHOLM_S08",
+      "to_reference_hint": "Arjuna's inquiry (BG 13.1) is answered by Kṛṣṇa's reply at BG 13.2 (idaṁ śarīraṁ kaunteya kṣetram...) recited in a later segment.",
+      "evidence_span_or_pointer": "730907_CONV_STOCKHOLM_S01 recites BG 13.1 (the question); Kṛṣṇa's answer BG 13.2 appears later in the lecture.",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Question-answer dependency across segments recognized from full-lecture context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No unrepresentable domain, node, relationship, or chunk/claim type emerged; the segment maps cleanly onto the registered schema. One non-standard relationship verb was logged as a validation warning rather than a discovery.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_730907_CONV_STOCKHOLM_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Segment-specific node IDs use the LECTURE_730907_CONV_STOCKHOLM_S01 prefix. Concept IDs use canonical global-registry form (Concept_*) per P0.5 and are marked global_registry_action=merge_candidate."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "REL_011 uses proposed verb ATTEMPTS_TO_ENJOY; direction (living entity -> material nature) is correct but verb needs vocabulary review."
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": null,
+    "notes": "No risky-registry phrase detected. Guru-tattva, Kṛṣṇa-tattva and jīva-tattva content flagged for senior review as sensitive topics, not as risky phrasing."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Resolve the authority discrepancy (metadata P0C vs speaker_turn P0B) at the human-review stage.",
+      "Review the proposed relationship verb ATTEMPTS_TO_ENJOY against the controlled vocabulary."
+    ],
+    "minor_improvements": [
+      "Align timestamps when available.",
+      "Populate input_file_trace fields once the source file is identified."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}
