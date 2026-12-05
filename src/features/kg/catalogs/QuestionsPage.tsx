@@ -44,7 +44,7 @@ export function QuestionCard({ row, tokens = [], className }: { row: Row; tokens
           {it.text && (
             <p className="mt-2.5 flex gap-2 font-serif text-base leading-relaxed text-muted">
               <CornerDownRight className="mt-1.5 size-4 shrink-0 text-faint" aria-hidden />
-              <span className="min-w-0"><span className="mr-1.5 font-sans text-[11px] font-semibold uppercase tracking-wider text-faint">In brief</span><Inline text={it.text} /></span>
+              <span className="min-w-0"><span className="mr-1.5 label">In brief</span><Inline text={it.text} /></span>
             </p>
           )}
           <CardFoot row={row} cta="Read the answer in context" />

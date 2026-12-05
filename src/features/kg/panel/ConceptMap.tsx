@@ -181,7 +181,7 @@ export function ConceptMap({ parts, kind, className }: { parts: KgPart[]; kind: 
         )}
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-line px-4 py-3 text-[11px] text-muted sm:px-5">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-line px-4 py-3 text-xs text-muted sm:px-5">
         {fams.map(({ fam, n }) => (
           <span key={fam.key} className="inline-flex items-center gap-1.5"><FamilyMark fam={fam} size={11} />{fam.label}<span className="tabular-nums text-faint">{n}</span></span>
         ))}

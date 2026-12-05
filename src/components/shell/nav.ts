@@ -7,7 +7,8 @@ import {
 import { to } from "@/lib/refs";
 import { kgTo } from "@/lib/kg";
 
-export type Tone = "accent" | "verses" | "lectures" | "letters" | "books" | "convo";
+/** Only the five collections carry their colour in the menus (verses, talks, letters, books, songs); every other entry is accent. */
+export type Tone = "accent" | "verses" | "lectures" | "letters" | "books" | "songs";
 export interface NavChild { to: string; label: string }
 /** `children` are the item's sub-pages: shown as small links under it; any of them makes the item current. */
 export interface NavItem { to: string; label: string; desc: string; icon: LucideIcon; tone: Tone; children?: NavChild[] }
@@ -23,31 +24,31 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { to: to.library(), label: "Scriptures", desc: "Bhagavad-gītā, Bhāgavatam, Caitanya-caritāmṛta and more", icon: BookOpen, tone: "verses" },
       { to: to.proseBooks(), label: "Books", desc: "The prose books, chapter by chapter", icon: Library, tone: "books" },
-      { to: to.songs(), label: "Songs", desc: "Vaiṣṇava songs: lyrics, translations, sing-along", icon: Music, tone: "letters" },
-      { to: to.slokas(), label: "Śloka index", desc: "Find any verse by its first line", icon: ScrollText, tone: "verses" },
-      { to: to.dictionary(), label: "Sanskrit dictionary", desc: "Every word-for-word meaning, across the corpus", icon: Languages, tone: "convo" },
+      { to: to.songs(), label: "Songs", desc: "Vaiṣṇava songs: lyrics, translations, sing-along", icon: Music, tone: "songs" },
+      { to: to.slokas(), label: "Śloka index", desc: "Find any verse by its first line", icon: ScrollText, tone: "accent" },
+      { to: to.dictionary(), label: "Sanskrit dictionary", desc: "Every word-for-word meaning, across the corpus", icon: Languages, tone: "accent" },
     ],
   },
   {
     id: "listen", label: "Listen & Letters", short: "Listen", blurb: "The spoken and written word: classes, walks, conversations and correspondence, dated and placed.",
     items: [
       { to: to.lectures(), label: "Talks", desc: "Lectures, morning walks and room conversations", icon: MicVocal, tone: "lectures" },
-      { to: to.qa(), label: "Q&A", desc: "Questions asked, and how they were answered", icon: MessageCircleQuestion, tone: "convo" },
+      { to: to.qa(), label: "Q&A", desc: "Questions asked, and how they were answered", icon: MessageCircleQuestion, tone: "accent" },
       { to: to.letters(), label: "Letters", desc: "Three decades of correspondence", icon: Mail, tone: "letters" },
-      { to: to.people(), label: "People", desc: "Disciples, guests and correspondents", icon: Users, tone: "letters" },
-      { to: to.network(), label: "Network", desc: "Who is connected to whom", icon: Waypoints, tone: "books" },
+      { to: to.people(), label: "People", desc: "Disciples, guests and correspondents", icon: Users, tone: "accent" },
+      { to: to.network(), label: "Network", desc: "Who is connected to whom", icon: Waypoints, tone: "accent" },
     ],
   },
   {
     id: "explore", label: "Explore", short: "Explore", blurb: "See the teachings in time and space — where each word was spoken, and how everything connects.",
     items: [
-      { to: to.timeline(), label: "Timeline", desc: "Every talk and letter along the years", icon: CalendarRange, tone: "lectures" },
-      { to: to.globe(), label: "Globe", desc: "Follow the travels around the world", icon: Globe, tone: "books" },
-      { to: to.places(), label: "Places", desc: "Cities, temples and what was said there", icon: MapPin, tone: "letters" },
+      { to: to.timeline(), label: "Timeline", desc: "Every talk and letter along the years", icon: CalendarRange, tone: "accent" },
+      { to: to.globe(), label: "Globe", desc: "Follow the travels around the world", icon: Globe, tone: "accent" },
+      { to: to.places(), label: "Places", desc: "Cities, temples and what was said there", icon: MapPin, tone: "accent" },
       { to: to.today(), label: "On this day", desc: "What happened on today's date", icon: CalendarDays, tone: "accent" },
-      { to: to.journeys(), label: "Journeys", desc: "Guided paths through the corpus", icon: Route, tone: "verses" },
-      { to: to.explore(), label: "Explore hub", desc: "Atlases, flows and trends", icon: Compass, tone: "convo" },
-      { to: to.constellation(), label: "Constellation", desc: "The corpus as a night sky", icon: Orbit, tone: "books" },
+      { to: to.journeys(), label: "Journeys", desc: "Guided paths through the corpus", icon: Route, tone: "accent" },
+      { to: to.explore(), label: "Explore hub", desc: "Atlases, flows and trends", icon: Compass, tone: "accent" },
+      { to: to.constellation(), label: "Constellation", desc: "The corpus as a night sky", icon: Orbit, tone: "accent" },
     ],
   },
   {
@@ -55,28 +56,28 @@ export const NAV_GROUPS: NavGroup[] = [
     blurb: "A study layer drawn out of the texts — concepts, analogies, arguments, instructions — each tied back to the passage it came from.",
     items: [
       { to: kgTo.hub(), label: "Knowledge hub", desc: "The teachings as a map of ideas — start here", icon: Lightbulb, tone: "accent" },
-      { to: kgTo.atlas(), label: "Concept galaxy", desc: "The concept atlas: every idea on one map", icon: BrainCircuit, tone: "convo" },
+      { to: kgTo.atlas(), label: "Concept galaxy", desc: "The concept atlas: every idea on one map", icon: BrainCircuit, tone: "accent" },
       {
-        to: to.catalogues(), label: "Catalogues", desc: "Six catalogues, every entry linked to its source passage", icon: Shapes, tone: "books",
+        to: to.catalogues(), label: "Catalogues", desc: "Six catalogues, every entry linked to its source passage", icon: Shapes, tone: "accent",
         // names and order as on the catalogue pages themselves
         children: [
           { to: kgTo.catalog("questions"), label: "Questions" }, { to: kgTo.catalog("analogies"), label: "Analogies" }, { to: kgTo.catalog("refuted"), label: "Views answered" },
           { to: kgTo.catalog("chains"), label: "Processes" }, { to: kgTo.catalog("instructions"), label: "Instructions" }, { to: kgTo.catalog("stories"), label: "Stories" },
         ],
       },
-      { to: kgTo.review(), label: "Review status", desc: "Pipeline health: what a person has checked, what is pending", icon: ClipboardCheck, tone: "lectures" },
-      { to: to.pipeline(), label: "Stage 3 → Stage 4", desc: "Extraction coverage, source file by source file", icon: Workflow, tone: "letters" },
+      { to: kgTo.review(), label: "Review status", desc: "What a person has checked, and what is still pending", icon: ClipboardCheck, tone: "accent" },
     ],
   },
   {
     id: "more", label: "More", short: "More", blurb: "Your own reading, and how this site is made: every page is traceable to its unaltered source file.",
     items: [
-      { to: to.me(), label: "My dashboard", desc: "Reading time, streaks and saved items", icon: LayoutDashboard, tone: "accent" },
-      { to: to.highlights(), label: "Highlights", desc: "Passages you have marked", icon: Highlighter, tone: "verses" },
-      { to: to.whatsNew(), label: "What's new", desc: "Recent additions and changes", icon: Sparkles, tone: "convo" },
-      { to: to.sources(), label: "Source files", desc: "Browse the original JSON, untouched", icon: Braces, tone: "lectures" },
-      { to: to.openData(), label: "Open data", desc: "Download the indexes", icon: Database, tone: "books" },
-      { to: to.embed(), label: "Embed", desc: "Put a verse or a talk on your own site", icon: CodeXml, tone: "letters" },
+      { to: to.me(), label: "My Atlas", desc: "Reading time, streaks and saved items", icon: LayoutDashboard, tone: "accent" },
+      { to: to.highlights(), label: "Highlights", desc: "Passages you have marked", icon: Highlighter, tone: "accent" },
+      { to: to.whatsNew(), label: "What's new", desc: "Recent additions and changes", icon: Sparkles, tone: "accent" },
+      { to: to.sources(), label: "Source files", desc: "Browse the original JSON, untouched", icon: Braces, tone: "accent" },
+      { to: to.pipeline(), label: "Extraction coverage", desc: "Which texts have a knowledge file, and which are waiting", icon: Workflow, tone: "accent" },
+      { to: to.openData(), label: "Open data", desc: "Download the indexes", icon: Database, tone: "accent" },
+      { to: to.embed(), label: "Embed", desc: "Put a verse or a talk on your own site", icon: CodeXml, tone: "accent" },
       { to: to.about(), label: "About", desc: "The project and its sources", icon: Info, tone: "accent" },
     ],
   },
@@ -127,5 +128,5 @@ export const TONE: Record<Tone, { text: string; tile: string }> = {
   lectures: { text: "text-lectures", tile: "bg-lectures/12 text-lectures ring-lectures/20" },
   letters: { text: "text-letters", tile: "bg-letters/12 text-letters ring-letters/20" },
   books: { text: "text-books", tile: "bg-books/12 text-books ring-books/20" },
-  convo: { text: "text-convo", tile: "bg-convo/12 text-convo ring-convo/20" },
+  songs: { text: "text-songs", tile: "bg-songs/12 text-songs ring-songs/20" },
 };

@@ -53,19 +53,10 @@ export default function DomainPage() {
         lede={<>Passages that the extraction tagged with this subject area{rank >= 0 ? <> — the {ordinal(rank + 1)} most discussed of {nf(total)} domains</> : null}.</>} />
       <KgNotice className="mb-6" />
 
-      <dl className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-        <div className="card col-span-2 p-4 sm:col-span-1">
-          <dt className="text-xs uppercase tracking-wider text-faint">Tagged passages</dt>
-          <dd className="mt-1 font-display text-3xl font-semibold tabular-nums text-ink">{nf(d.n)}</dd>
-        </div>
-        {kinds.map(({ k, n }) => (
-          <div key={k} className="card p-4">
-            <dt className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-faint"><span className={cn("size-2 rounded-full", KIND[k].dot)} />{KIND[k].many}</dt>
-            <dd className="mt-1 font-display text-3xl font-semibold tabular-nums text-ink">{nf(n)}</dd>
-            <dd className="text-xs tabular-nums text-muted">{Math.round((n / sum) * 100)}%</dd>
-          </div>
-        ))}
-      </dl>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+        <Stat className="col-span-2 sm:col-span-1" label="Tagged passages" value={nf(d.n)} sub="in all" />
+        {kinds.map(({ k, n }) => <Stat key={k} label={KIND[k].many} value={nf(n)} sub={`${Math.round((n / sum) * 100)}%`} tone={KIND[k].tone} />)}
+      </div>
 
       <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-2">
         <div className="card p-4 sm:p-5">

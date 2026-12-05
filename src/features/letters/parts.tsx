@@ -200,3 +200,13 @@ export function Tally({ n, noun, of, children, className }: { n: number; noun: s
 
 /** Selected look of a filter chip: the `.tab` look (accent on accent-soft), never a solid fill. */
 export const CHIP_ON = "!border-accent/50 !bg-accent-soft !text-accent";
+
+/** One row of filter chips with its name in front. On a phone the chips scroll sideways and the name stays put. */
+export function FacetRow({ label, children, className }: { label: string; children: ReactNode; className?: string }) {
+  return (
+    <div className={cn("flex items-center gap-2 sm:items-start", className)} role="group" aria-label={label}>
+      <span aria-hidden className="label w-[4.75rem] shrink-0 sm:pt-[0.4rem]">{label}</span>
+      <div className="scrollbar-thin -mr-4 flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto pb-1 pr-4 sm:mr-0 sm:flex-wrap sm:pr-0">{children}</div>
+    </div>
+  );
+}

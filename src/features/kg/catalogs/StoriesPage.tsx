@@ -40,7 +40,7 @@ function CastFilter({ ex, who, cast }: { ex: Explorer; who: string; cast: [strin
   const current = cast.find((c) => c[0] === who);
   return (
     <div className={ROW}>
-      <span className="mr-1 inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-faint"><Users className="size-3.5" />Who appears</span>
+      <span className="mr-1 inline-flex shrink-0 items-center gap-1.5 label"><Users className="size-3.5" />Who appears</span>
       <label className="relative shrink-0">
         <span className="sr-only">Filter by character name</span>
         <input list="kg-cast" value={current ? current[1] : ex.sp.get("who") ?? ""} placeholder="Type a name…"

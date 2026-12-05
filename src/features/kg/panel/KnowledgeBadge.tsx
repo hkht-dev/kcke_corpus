@@ -31,7 +31,7 @@ function Badge({ kind, id, className }: { kind: KgKind; id: string; className?: 
   if (!any) return null;
   const label = points > 0 ? `Knowledge layer: ${points} key point${points === 1 ? "" : "s"} (AI-extracted, pending review)` : "Knowledge layer available (AI-extracted, pending review)";
   return (
-    <span title={label} className={cn("inline-flex shrink-0 items-center gap-0.5 align-middle text-[11px] font-medium leading-none tabular-nums text-accent", className)}>
+    <span title={label} className={cn("inline-flex shrink-0 items-center gap-0.5 align-middle text-xs font-medium leading-none tabular-nums text-accent", className)}>
       <Sparkles aria-hidden className="size-3" />
       {points > 0 && <span aria-hidden>{points}</span>}
       <span className="sr-only">{label}</span>

@@ -72,11 +72,11 @@ export default function ConceptPage() {
       {(c.aliases?.length > 0 || c.sanskrit?.length > 0) && (
         <dl className="-mt-3 mb-5 space-y-2 text-sm">
           {c.sanskrit?.length > 0 && (
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1"><dt className="text-xs uppercase tracking-wider text-faint">Sanskrit</dt>
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1"><dt className="label">Sanskrit</dt>
               <dd className="flex flex-wrap items-baseline gap-x-3 gap-y-1">{c.sanskrit.map((s) => <span key={s} className={/[ऀ-ॿ]/.test(s) ? "deva text-lg text-ink" : "font-serif text-base italic text-ink"}>{s}</span>)}</dd></div>
           )}
           {c.aliases?.length > 0 && (
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1"><dt className="text-xs uppercase tracking-wider text-faint">Also called</dt>
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1"><dt className="label">Also called</dt>
               <dd className="flex flex-wrap gap-1.5">{c.aliases.map((a) => <span key={a} className="chip">{a}</span>)}</dd></div>
           )}
         </dl>
@@ -84,7 +84,7 @@ export default function ConceptPage() {
       {c.desc && <p className="prose-reading max-w-3xl text-ink"><Inline text={c.desc} /></p>}
       {twins.length > 0 && (
         <div className="mt-4 flex flex-wrap items-center gap-1.5 text-sm">
-          <span className="mr-1 text-xs uppercase tracking-wider text-faint" title="The extraction recorded this name under more than one entry; they have not been merged, so each has its own counts and sources.">Also recorded as</span>
+          <span className="mr-1 label" title="The extraction recorded this name under more than one entry; they have not been merged, so each has its own counts and sources.">Also recorded as</span>
           {twins.map((x) => <Link key={x.id} to={kgTo.concept(x.id)} title={x.id} className={cn(pill, "px-2.5 py-0.5 text-xs")}>{x.label} <span className="text-faint">· {human(x.type)} ·</span> <span className="tabular-nums text-faint">{nf(x.n)}</span></Link>)}
           <span className="basis-full text-xs text-faint">Separate entries of the same name in the extraction, not yet merged — the figures on this page are for this entry only.</span>
         </div>
@@ -92,14 +92,9 @@ export default function ConceptPage() {
       <KgNotice className="mt-5" />
 
       <Section title="Mentions" hint={<><span className="tabular-nums text-ink">{nf(total)}</span> in all</>}>
-        <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {KIND_ORDER.map((k) => (
-            <div key={k} className="card p-4">
-              <dt className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-faint"><span className={cn("size-2 rounded-full", KIND[k].dot)} />{KIND[k].many}</dt>
-              <dd className="mt-1 font-display text-3xl font-semibold tabular-nums text-ink">{nf(c.byKind?.[k])}</dd>
-            </div>
-          ))}
-        </dl>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {KIND_ORDER.map((k) => <Stat key={k} label={KIND[k].many} value={nf(c.byKind?.[k])} tone={KIND[k].tone} />)}
+        </div>
         <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-2">
           <div className="card p-4 sm:p-5">
             <h3 className="mb-2 text-sm font-semibold text-ink">Mentions over time <span className="font-normal text-muted">· dated talks and letters, per year</span></h3>
@@ -113,7 +108,7 @@ export default function ConceptPage() {
         </div>
         {c.tags?.length > 0 && (
           <div className="mt-4 flex flex-wrap items-center gap-1.5">
-            <span className="mr-1 text-xs uppercase tracking-wider text-faint">Domains</span>
+            <span className="mr-1 label">Domains</span>
             {c.tags.map(([tag, n]) => {
               const slug = domSlug.get(tag);
               const body = <>{labelOf(tag)} <span className="tabular-nums text-faint">{nf(n)}</span></>;

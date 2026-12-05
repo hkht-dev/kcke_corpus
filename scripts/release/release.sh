@@ -23,6 +23,7 @@
 #   PUSH         1 (default): commit and push the Lovable clone when every stage has passed.
 #                0: stop BEFORE the commit and leave the clone as the sync made it, for you to look at.
 #   COMMIT_TRAILER  optional extra lines for the end of the commit message (e.g. Co-Authored-By: …)
+#   SMOKE_CONCURRENCY  how many pages the smoke test opens at once, default 3 (use 1 or 2 on a small machine)
 #
 # Stages, in order — the release stops at the first one that fails:
 #   export             the commit, without the data folders, into WORK_DIR/src

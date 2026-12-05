@@ -61,14 +61,9 @@ export default function ReviewPage() {
       {review.isLoading || manifest.isLoading ? <Loading label="Reading the review report…" /> : review.isError && manifest.isError ? <KgPreparing what="The review report" /> : (
         <>
           {m && (
-            <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {KIND_ORDER.map((k) => (
-                <div key={k} className="card p-4">
-                  <dt className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-faint"><span className={`size-2 rounded-full ${KIND[k].dot}`} />{KIND[k].units} processed</dt>
-                  <dd className="mt-1 font-display text-3xl font-semibold tabular-nums text-ink">{nf(m.units?.[k])}</dd>
-                </div>
-              ))}
-            </dl>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {KIND_ORDER.map((k) => <Stat key={k} label={KIND[k].units} value={nf(m.units?.[k])} sub="read by the extraction" tone={KIND[k].tone} />)}
+            </div>
           )}
 
           {status.length > 0 && (
@@ -94,7 +89,7 @@ export default function ReviewPage() {
                     <summary className="cursor-pointer text-accent hover:underline">All {nf(status.length)} wordings, as the extraction wrote them</summary>
                     <div className="scrollbar-thin mt-3 max-h-[26rem] overflow-auto rounded-xl border border-line">
                       <table className="w-full min-w-[30rem] text-sm">
-                        <thead className="sticky top-0 bg-raised text-left text-xs uppercase tracking-wider text-faint">
+                        <thead className="sticky top-0 bg-raised text-left label">
                           <tr><th scope="col" className="px-3 py-2 font-semibold">Status</th><th scope="col" className="px-3 py-2 font-semibold">Code in the files</th><th scope="col" className="px-3 py-2 text-right font-semibold">Units</th><th scope="col" className="px-3 py-2 text-right font-semibold">Share</th></tr>
                         </thead>
                         <tbody>
@@ -146,7 +141,7 @@ export default function ReviewPage() {
                   <div className="card scrollbar-thin overflow-x-auto">
                     <table className="w-full min-w-[620px] text-sm">
                       <thead>
-                        <tr className="border-b border-line text-left text-xs uppercase tracking-wider text-faint">
+                        <tr className="border-b border-line text-left label">
                           <th scope="col" className="px-4 py-3 font-semibold">Collection</th>
                           <th scope="col" className="px-4 py-3 text-right font-semibold">Units</th>
                           <th scope="col" className="px-4 py-3 text-right font-semibold">Claims</th>
@@ -230,7 +225,7 @@ function WarningList({ rows, cap }: { rows: [string, number][]; cap: number }) {
       <ol className="card divide-y divide-line/60">
         {shown.map(([w, n]) => (
           <li key={w} className="flex items-baseline justify-between gap-4 px-4 py-2.5 text-sm">
-            <span className="min-w-0"><span className="text-ink">{words(w)}</span> <code className="break-all text-[11px] text-faint">{w}</code></span>
+            <span className="min-w-0"><span className="text-ink">{words(w)}</span> <code className="break-all text-xs text-faint">{w}</code></span>
             <span className="shrink-0 tabular-nums text-muted">{nf(n)}</span>
           </li>
         ))}

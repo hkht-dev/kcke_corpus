@@ -41,7 +41,7 @@ export function Stepper({ steps }: { steps: string[] }) {
               {i < n - 1 && <span className="absolute bottom-0 left-4 top-8 w-px -translate-x-1/2 bg-gradient-to-b from-accent/60 to-accent/15" aria-hidden />}
               <Node n={i + 1} />
               <p className="min-w-0 pt-1 font-serif text-base leading-snug text-ink [overflow-wrap:anywhere]">
-                {label && <span className="font-sans text-[0.93rem] font-semibold">{label}<span className="text-faint"> — </span></span>}
+                {label && <span className="font-sans text-[0.9375rem] font-semibold">{label}<span className="text-faint"> — </span></span>}
                 <span className={label ? "text-muted" : undefined}>{rest}</span>
               </p>
             </li>
@@ -65,7 +65,7 @@ export function ChainCard({ row }: { row: Row }) {
     <CardShell>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
         <Eyebrow><Workflow className="size-3.5 text-accent" />{steps.length ? `${steps.length} step${steps.length === 1 ? "" : "s"}` : "Process"}<span className="font-normal normal-case tracking-normal text-faint">· {domain(row.shard)}</span></Eyebrow>
-        {type && <span className="chip !py-0 !text-[11px]">{type}</span>}
+        {type && <span className="chip !py-0">{type}</span>}
       </div>
       <h3 className="mt-2 text-balance font-display text-xl font-semibold leading-snug text-ink [overflow-wrap:anywhere] sm:text-[1.4rem]">{soft(it.title)}</h3>
       {!type && it.text && <p className="mt-2 font-serif text-base leading-relaxed text-muted"><Inline text={it.text} /></p>}

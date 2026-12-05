@@ -79,7 +79,7 @@ export function SourceLink({ row, cta = "Read it in the source", className }: { 
       className={cn("group/src @container flex min-w-0 items-center gap-2.5 rounded-xl border border-line bg-bg/50 px-3 py-2 text-left transition-colors hover:border-accent/60 hover:bg-accent-soft/30", className)}>
       <span className="min-h-8 w-1 shrink-0 self-stretch rounded-full" style={{ background: k?.color ?? "var(--faint)" }} aria-hidden />
       <span className="min-w-0 flex-1">
-        <span className="block text-[11px] font-semibold uppercase tracking-wider text-faint">{cta}</span>
+        <span className="block label">{cta}</span>
         {/* where the link is narrow (a phone, a three-column gallery) the date and place get a line of their own,
             so the name of the text is not cut to make room for them */}
         <span className="block truncate text-sm font-medium text-ink group-hover/src:text-accent">{s.label}{sub && <span className="hidden font-normal text-muted @sm:inline"> · {sub}</span>}</span>
@@ -108,7 +108,7 @@ export function ConceptChips({ ids, className, label }: { ids: string[] | undefi
   if (!ids?.length) return null;
   return (
     <div className={cn("flex flex-wrap items-center gap-1.5", className)}>
-      {label && <span className="text-[11px] font-semibold uppercase tracking-wider text-faint">{label}</span>}
+      {label && <span className="label">{label}</span>}
       {ids.slice(0, 5).map((id) => (
         <Link key={id} to={kgTo.concept(id)} title={`Concept: ${concept(id)}`} className="chip max-w-full !py-0.5 transition-colors hover:!border-accent/60 hover:!text-accent">
           <span className="truncate">{concept(id)}</span>

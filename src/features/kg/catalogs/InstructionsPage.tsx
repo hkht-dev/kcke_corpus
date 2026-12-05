@@ -18,7 +18,7 @@ type Line =
     letters): say so, so that a direction meant for one person in one circumstance is not read as a general rule. */
 function Situation({ text, title, className }: { text: string | undefined; title: string; className?: string }) {
   if (!text || text === title) return null;
-  return <p className={cn("leading-relaxed text-muted [overflow-wrap:anywhere]", className)}><span className="mr-1.5 text-[11px] font-semibold uppercase tracking-wider text-faint">Situation</span><Inline text={text} /></p>;
+  return <p className={cn("leading-relaxed text-muted [overflow-wrap:anywhere]", className)}><span className="mr-1.5 label">Situation</span><Inline text={text} /></p>;
 }
 /** One line of the checklist. The instruction is an AI summary of a direction given in the source — not its wording. */
 function Item({ row, last, app, onApp }: { row: Row; last: boolean; app: string; onApp: (k: string) => void }) {
@@ -35,7 +35,7 @@ function Item({ row, last, app, onApp }: { row: Row; last: boolean; app: string;
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
             {apps.slice(0, 5).map((a, i) => (
               <button key={`${a}${i}`} type="button" onClick={() => onApp(keys[i])} aria-pressed={keys[i] === app} title={`Instructions for ${a}`}
-                className={cn("chip !py-0 !text-[11px] transition-colors hover:!border-books", keys[i] === app ? "!border-books !bg-books/15 !text-ink" : "!border-books/30")}>{pretty(a)}</button>
+                className={cn("chip !py-0 transition-colors hover:!border-accent/60 hover:!text-ink", keys[i] === app && "!border-accent/50 !bg-accent-soft !text-accent")}>{pretty(a)}</button>
             ))}
             <ConceptChips ids={it.concepts} />
           </div>
@@ -71,7 +71,7 @@ function AppFilter({ ex, app, apps }: { ex: Explorer; app: string; apps: [string
   const pick = (k: string | null) => ex.set({ dom: k });
   return (
     <div className={ROW}>
-      <span className="mr-1 inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-faint"><ListChecks className="size-3.5" />Applies to</span>
+      <span className="mr-1 inline-flex shrink-0 items-center gap-1.5 label"><ListChecks className="size-3.5" />Applies to</span>
       {apps.slice(0, 9).map((a) => <Facet key={a[0]} active={app === a[0]} onClick={() => pick(app === a[0] ? null : a[0])} count={a[2]}>{pretty(a[1])}</Facet>)}
       {apps.length > 9 && (
         <select aria-label="More areas of application" value={apps.slice(9).some((a) => a[0] === app) ? app : ""} onChange={(e) => pick(e.target.value || null)}

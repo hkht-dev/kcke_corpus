@@ -23,15 +23,15 @@ export interface SectionCtx {
 
 /** A machine code (snake_case / SCREAMING_SNAKE) rather than a written label. */
 const isCode = (s: string) => /^[A-Za-z0-9]+(?:_[A-Za-z0-9]+)+$/.test(s);
-/** Small-caps margin label. */
-export const LABEL = "text-[10px] font-semibold uppercase tracking-[0.16em] text-faint";
+/** Small-caps margin label: the shared `.label` (11 px, 12 px on a phone). */
+export const LABEL = "label";
 const NOTE = "rounded-xl border border-line bg-surface px-3 py-2.5";
 
 /* ------------------------------------------------------------------ atoms */
 function SegMark({ c, seg }: { c: SectionCtx; seg: number | null }) {
   if (!c.showSeg || seg == null) return null;
   const name = `${partNoun(c.kind).toLowerCase()} ${seg}`;
-  const cls = "shrink-0 rounded-md border border-line px-1.5 py-px text-[10px] font-medium tabular-nums text-faint";
+  const cls = "shrink-0 rounded-md border border-line px-1.5 py-px text-xs font-medium tabular-nums text-faint";
   return c.kind === "l"
     ? <Link to={to.lecture(c.id, seg)} title={`Read ${name} of the talk`} aria-label={`Read ${name} of the talk`} className={cn(cls, "transition-colors hover:border-accent hover:text-accent")}>§{seg}</Link>
     : <span title={`From ${name}`} className={cls}><span className="sr-only">From {name}</span><span aria-hidden>§{seg}</span></span>;
@@ -39,7 +39,7 @@ function SegMark({ c, seg }: { c: SectionCtx; seg: number | null }) {
 
 function TypeBadge({ type, title }: { type: string; title?: string }) {
   if (!type) return null;
-  return <span title={title} className="rounded-md border border-line bg-raised px-1.5 py-px text-[10px] font-semibold uppercase tracking-wider text-muted">{humanize(type)}</span>;
+  return <span title={title} className="label rounded-md border border-line bg-raised px-1.5 py-px text-muted">{humanize(type)}</span>;
 }
 
 /** Confidence meter: the extraction model's own estimate — an integer percentage (0–100) in the digest. */
@@ -58,7 +58,7 @@ function Confidence({ value }: { value: number }) {
 
 function ReviewMark() {
   return (
-    <span title="Flagged by the extraction pipeline for review by senior devotees" className="inline-flex items-center gap-1 rounded-md border border-warn/45 bg-warn/10 px-1.5 py-px text-[10px] font-semibold uppercase tracking-wider text-warn">
+    <span title="Flagged by the extraction pipeline for review by senior devotees" className="label inline-flex items-center gap-1 rounded-md border border-warn/45 bg-warn/10 px-1.5 py-px text-warn">
       <ShieldAlert className="size-3" aria-hidden />Needs senior review
     </span>
   );
@@ -159,7 +159,7 @@ function KeyPoints({ v, c }: { v: KgView; c: SectionCtx }) {
               <p className="min-w-0 flex-1 text-sm leading-relaxed text-ink"><Inline text={cl.t} /></p>
               <SegMark c={c} seg={cl.seg} />
             </div>
-            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px]">
+            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
               <TypeBadge type={cl.type || "claim"} title="Kind of statement" />
               <Confidence value={cl.conf} />
               {cl.review && <ReviewMark />}
@@ -197,7 +197,7 @@ function Concepts({ v, c }: { v: KgView; c: SectionCtx }) {
           );
         }}
       </Capped>
-      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted">
+      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
         {hov
           ? <span aria-live="polite"><span className="font-medium text-ink">{hov.label}</span> · {humanize(hov.type).toLowerCase() || "concept"}{hov.n > 1 ? ` · in ${hov.n} ${noun}s` : ""}</span>
           : fams.map(({ fam, n }) => (
@@ -264,7 +264,7 @@ function Steps({ v, c }: { v: KgView; c: SectionCtx }) {
               {ch.steps.map((s, j) => (
                 <li key={j} className="relative flex gap-3 pb-3 last:pb-0">
                   {j < ch.steps.length - 1 && <span aria-hidden className="absolute bottom-0 left-[11px] top-6 w-px bg-line-strong" />}
-                  <span aria-hidden className="relative grid size-[23px] shrink-0 place-items-center rounded-full border border-accent/50 bg-accent-soft text-[11px] font-semibold tabular-nums text-accent">{j + 1}</span>
+                  <span aria-hidden className="relative grid size-[23px] shrink-0 place-items-center rounded-full border border-accent/50 bg-accent-soft text-xs font-semibold tabular-nums text-accent">{j + 1}</span>
                   <span className="min-w-0 pt-0.5 text-sm leading-snug text-ink"><span className="sr-only">Step {j + 1}: </span><Inline text={s} /></span>
                 </li>
               ))}
@@ -328,7 +328,7 @@ function Instructions({ v, c }: { v: KgView; c: SectionCtx }) {
           <div className="min-w-0 flex-1">
             <p className="text-sm leading-relaxed text-ink"><Inline text={x.t} /></p>
             {(x.type || x.dom.length > 0) && (
-              <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px] text-faint">
+              <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-faint">
                 <TypeBadge type={x.type} title="Kind of instruction" />
                 {x.dom.map((d) => <span key={d} title="Where it applies">{humanize(d).toLowerCase()}</span>).flatMap((el, j) => (j ? [<span key={`s${j}`} aria-hidden>·</span>, el] : [el]))}
               </div>
@@ -356,7 +356,7 @@ function Cites({ v, c }: { v: KgView; c: SectionCtx }) {
                 {also && <span className="text-xs text-faint">{also}</span>}
               </div>
               {ci.quote && (
-                <p className="mt-1 text-[0.82rem] leading-relaxed text-muted" title="What the extraction recorded for this citation — the passage as it appears in the text, or only a pointer to it. Read the original for the exact words.">
+                <p className="mt-1 text-sm leading-relaxed text-muted" title="What the extraction recorded for this citation — the passage as it appears in the text, or only a pointer to it. Read the original for the exact words.">
                   <span className={cn(LABEL, "mr-1.5")}>Citation note</span><Inline text={ci.quote} />
                 </p>
               )}
@@ -391,7 +391,7 @@ export function ReviewLine({ v, max = 4, className }: { v: KgView; max?: number;
   if (!v.status.length && !v.flags.length) return null;
   const flags = all ? v.flags : v.flags.slice(0, max);
   return (
-    <div className={cn("flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-muted", className)}>
+    <div className={cn("flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted", className)}>
       {v.status.length > 0 && (
         <span className="inline-flex flex-wrap items-center gap-x-1.5">
           <span className={LABEL} title="The closing status the extraction run gave itself — a self-check by the AI, not a review by senior devotees">Extraction status</span>
@@ -401,7 +401,7 @@ export function ReviewLine({ v, max = 4, className }: { v: KgView; max?: number;
       {v.flags.length > 0 && (
         <span className="inline-flex flex-wrap items-center gap-1.5">
           <span className={cn(LABEL, "inline-flex items-center gap-1")}><ShieldAlert aria-hidden className="size-3 text-warn" />Siddhānta review</span>
-          {flags.map((f) => <span key={f} title={isCode(f) ? f : undefined} className="max-w-full break-words rounded-md border border-warn/35 bg-warn/5 px-1.5 py-px text-[11px] text-muted">{isCode(f) ? humanize(f) : f}</span>)}
+          {flags.map((f) => <span key={f} title={isCode(f) ? f : undefined} className="max-w-full break-words rounded-md border border-warn/35 bg-warn/5 px-1.5 py-px text-xs text-muted">{isCode(f) ? humanize(f) : f}</span>)}
           {v.flags.length > max && <button type="button" onClick={() => setAll((a) => !a)} aria-expanded={all} className="font-medium text-accent hover:underline">{all ? "fewer" : `+${v.flags.length - max} more`}</button>}
         </span>
       )}

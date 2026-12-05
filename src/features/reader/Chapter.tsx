@@ -7,12 +7,12 @@ import { useVerse, useVerseChapter } from "@/lib/data";
 import type { VerseStub } from "@/lib/types";
 import { BOOK_TITLES, divisionLabel, to, verseBook } from "@/lib/refs";
 import { usePrefs } from "@/lib/store";
-import { ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
+import { ErrorState, Page, PageHeader, nf } from "@/components/ui";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { cn } from "@/lib/cn";
-import { btn, NavArrow, PrevNext, SizeControl } from "./bits";
-import { continuesChord } from "@/features/shell/dom";
-import { clearPosition, heat, heatBg, isTyping, loadPositions, savePosition, useDocTitle, verseQuery } from "./lib";
+import { btn, NavArrow, PrevNext } from "./bits";
+import { PageSkeleton, warmReadingFonts } from "./skeleton";
+import { clearPosition, heatBg, heatScale, isTyping, lastNum, loadPositions, savePosition, stubEnd, useDocTitle, verseQuery, type HeatScale } from "./lib";
 import { VerseLayers, type Layers } from "./VerseLayers";
 
 const short = (label: string) => label.slice(label.lastIndexOf(".") + 1);
@@ -38,7 +38,10 @@ export default function Chapter() {
   useDocTitle(ch ? `${title} · ${ch.label}` : null);
 
   const verses = useMemo(() => ch?.verses ?? [], [ch]);
-  const max = useMemo(() => Math.max(0, ...verses.map((v) => v.cites)), [verses]);
+  const scale = useMemo(() => heatScale(Math.max(0, ...verses.map((v) => v.cites))), [verses]);
+  /* a file ("text") can hold several verses translated together — "Texts 16–18" — so the two counts differ */
+  const verseCount = useMemo(() => verses.reduce((n, s) => n + Math.max(1, stubEnd(s) - lastNum(s.id) + 1), 0), [verses]);
+  useEffect(() => { void warmReadingFonts(book !== "CC"); }, [book]);
   const totalCites = useMemo(() => verses.reduce((s, v) => s + v.cites, 0), [verses]);
   const byId = useMemo(() => new Map(verses.map((v) => [v.id, v])), [verses]);
 
@@ -106,7 +109,7 @@ export default function Chapter() {
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey || isTyping(e) || !verses.length) return;
-      if (continuesChord(e)) return;      // "g j" / "g e" are the global "go to" shortcuts, not this page's keys
+      if (e.defaultPrevented) return;      // already taken (the global dispatcher takes the second key of a "g …" chord before this runs)
       const i = active ? verses.findIndex((v) => v.id === active) : -1;
       if (e.key === "j" && i < verses.length - 1) jump(verses[i + 1].id);
       else if (e.key === "k" && i > 0) jump(verses[i - 1].id);
@@ -118,7 +121,7 @@ export default function Chapter() {
     return () => window.removeEventListener("keydown", h);
   }, [verses, active, jump, toggle]);
 
-  if (q.isLoading) return <Page><Loading label="Opening the chapter…" /></Page>;
+  if (q.isLoading) return <PageSkeleton label="Opening the chapter…" reading />;
   if (q.error || !ch) {
     return <Page><PageHeader crumbs={[{ label: "Scriptures", to: to.library() }, { label: BOOK_TITLES[book] ?? book, to: to.book(book) }, { label: divisionLabel(divKey) }]} title={divisionLabel(divKey)} /><ErrorState error={q.error ?? "Chapter not found"} /></Page>;
   }
@@ -134,7 +137,11 @@ export default function Chapter() {
         crumbs={[{ label: "Scriptures", to: to.library() }, { label: BOOK_TITLES[book] ?? book, to: single ? undefined : to.book(book) }, ...(single ? [] : [{ label: divisionLabel(divKey) }])]}
         eyebrow={ch.label}
         title={title}
-        lede={<><span className="tabular-nums">{nf(verses.length)}</span> {verses.length === 1 ? "text" : "texts"}{totalCites > 0 && <> · cited <span className="tabular-nums">{nf(totalCites)}</span> times elsewhere in the corpus</>}</>}
+        lede={<>
+          <span className="tabular-nums">{nf(verseCount)}</span> {verseCount === 1 ? "verse" : "verses"}
+          {verseCount !== verses.length && <> in <span className="tabular-nums">{nf(verses.length)}</span> texts</>}
+          {totalCites > 0 && <> · cited <span className="tabular-nums">{nf(totalCites)}</span> times elsewhere in the corpus</>}
+        </>}
         actions={<>
           <NavArrow dir="prev" href={ch.prev ? to.chapter(ch.prev) : null} label={ch.prev ? `Previous: ${divisionLabel(ch.prev)}` : "Previous chapter"} />
           <NavArrow dir="next" href={ch.next ? to.chapter(ch.next) : null} label={ch.next ? `Next: ${divisionLabel(ch.next)}` : "Next chapter"} />
@@ -145,12 +152,11 @@ export default function Chapter() {
       {/* sticky strip: mobile minimap + chapter tools */}
       <div className="sticky top-14 z-20 -mx-4 mb-2 border-b border-line bg-bg/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6">
         <div className="flex items-center gap-2">
-          <Minimap verses={verses} active={active} max={max} onJump={jump} horizontal className="min-w-0 flex-1 lg:hidden" />
+          <Minimap verses={verses} active={active} scale={scale} onJump={jump} horizontal className="min-w-0 flex-1 lg:hidden" />
           <div className="hidden min-w-0 flex-1 items-baseline gap-2 lg:flex">
             <span className="truncate font-display text-sm font-medium text-ink">{title}</span>
             {active && byId.get(active) && <span className="shrink-0 text-xs tabular-nums text-accent">Text {byId.get(active)!.label}</span>}
           </div>
-          <SizeControl className="hidden sm:inline-flex" />
           <button type="button" onClick={() => { if (anyOpen) { setAllOpen(false); setOpen(new Set()); } else setAllOpen(true); }} className={cn(btn, "shrink-0")} title={anyOpen ? "Collapse every verse" : "Show every layer of every verse (loads as you scroll)"}>
             {anyOpen ? <ChevronsDownUp className="size-4" /> : <ChevronsUpDown className="size-4" />}<span className="hidden sm:inline">{anyOpen ? "Collapse all" : "Expand all"}</span>
           </button>
@@ -176,8 +182,18 @@ export default function Chapter() {
         </div>
         <aside aria-label="Verse minimap" className="hidden lg:block">
           <div className="sticky top-32">
-            <div className="mb-2 flex items-center justify-between text-[10px] uppercase tracking-wider text-faint"><span>Texts</span><span title="Darker cells are cited more often">by citations</span></div>
-            <Minimap verses={verses} active={active} max={max} onJump={jump} />
+            <div className="label mb-2">Texts of this chapter</div>
+            <Minimap verses={verses} active={active} scale={scale} onJump={jump} />
+            {scale.legend.length > 0 && (
+              <div className="mt-3 border-t border-line pt-2 text-[11px] leading-4 text-faint">
+                <div className="mb-1">Colour: times cited elsewhere in the corpus</div>
+                <ul className="flex flex-wrap gap-x-2.5 gap-y-0.5 tabular-nums">
+                  {scale.legend.map((l) => (
+                    <li key={l.to} className="flex items-center gap-1"><i className="size-2.5 rounded-[3px] border border-line/70" style={{ background: heatBg(l.level * 0.7) }} />{l.from === l.to ? nf(l.to) : `${nf(l.from)}–${nf(l.to)}`}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </aside>
       </div>
@@ -186,8 +202,19 @@ export default function Chapter() {
 }
 
 /* ------------------------------------------------------------------ minimap */
-function Minimap({ verses, active, max, onJump, horizontal, className }: { verses: VerseStub[]; active: string | null; max: number; onJump: (id: string) => void; horizontal?: boolean; className?: string }) {
+function Minimap({ verses, active, scale, onJump, horizontal, className }: { verses: VerseStub[]; active: string | null; scale: HeatScale; onJump: (id: string) => void; horizontal?: boolean; className?: string }) {
   const box = useRef<HTMLDivElement>(null);
+  /* a rail longer than its box fades out at the bottom edge instead of being cut through a row */
+  const [long, setLong] = useState(false);
+  useEffect(() => {
+    const el = box.current;
+    if (!el || horizontal) return;
+    const check = () => setLong(el.scrollHeight > el.clientHeight + 4);
+    check();
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [horizontal, verses.length]);
   useEffect(() => {
     const el = box.current;
     const cell = active ? el?.querySelector<HTMLElement>(`[data-cell="${CSS.escape(active)}"]`) : null;
@@ -196,10 +223,11 @@ function Minimap({ verses, active, max, onJump, horizontal, className }: { verse
     else el.scrollTop = cell.offsetTop - el.clientHeight / 2 + cell.offsetHeight / 2;
   }, [active, horizontal]);
   return (
-    <div ref={box} className={cn("relative scrollbar-thin", horizontal ? "flex gap-1 overflow-x-auto py-0.5" : "grid max-h-[calc(100dvh-11rem)] grid-cols-3 gap-1 overflow-y-auto p-0.5", className)}>
+    <div ref={box} className={cn("relative scrollbar-thin", horizontal ? "flex gap-1 overflow-x-auto py-0.5" : "grid max-h-[calc(100dvh-17rem)] grid-cols-3 gap-1 overflow-y-auto p-0.5",
+      long && "pb-7 [mask-image:linear-gradient(to_bottom,black_calc(100%-1.5rem),transparent)]", className)}>
       {verses.map((v) => {
         const on = active === v.id;
-        const h = heat(v.cites, max);
+        const h = scale.level(v.cites);
         return (
           <button key={v.id} type="button" data-cell={v.id} onClick={() => onJump(v.id)} aria-current={on ? "location" : undefined}
             title={`Text ${v.label}${v.cites ? ` · cited ${v.cites}×` : ""}`} aria-label={`Go to text ${v.label}`}
@@ -222,8 +250,8 @@ const VerseRow = memo(function VerseRow({ stub, open, near, active, onToggle, la
   return (
     <article id={`v-${stub.id}`} data-vid={stub.id} aria-label={`Text ${stub.label}`} className="group/verse relative scroll-mt-32 border-b border-line/60 py-9 last:border-b-0">
       <span aria-hidden className={cn("absolute -left-4 top-9 hidden h-6 w-0.5 rounded-full bg-accent transition-opacity sm:block", active ? "opacity-100" : "opacity-0")} />
-      <header className="mb-5 flex items-center gap-2">
-        <Link to={to.verse(stub.id)} className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-accent hover:underline">Text {stub.label}</Link>
+      <header className="measure mx-auto mb-5 flex items-center gap-2">
+        <Link to={to.verse(stub.id)} className="eyebrow underline-offset-4 hover:underline">Text {stub.label}</Link>
         {stub.cites > 0 && <span className="chip tabular-nums" title={`Cited ${stub.cites} times elsewhere in the corpus`}>{nf(stub.cites)} cited</span>}
         <span className="ml-auto flex items-center gap-1 opacity-70 transition-opacity focus-within:opacity-100 group-hover/verse:opacity-100">
           <button type="button" onClick={() => onToggle(stub.id)} aria-expanded={open} aria-label={open ? `Collapse text ${stub.label}` : `Expand text ${stub.label}: script, word-for-word and purport`}
@@ -236,8 +264,8 @@ const VerseRow = memo(function VerseRow({ stub, open, near, active, onToggle, la
       {full ? <VerseLayers verse={q.data!} id={stub.id} layers={layers} compact /> : (
         <>
           {stub.iast && <div lang="sa-Latn" className="whitespace-pre-line text-center font-serif italic leading-[1.75] text-ink/90" style={{ fontSize: scaled(1.15) }}>{stub.iast}</div>}
-          {stub.tr && <p className="mt-6 text-pretty font-serif font-semibold leading-[1.6] text-ink" style={{ fontSize: scaled(1.2) }}>{stub.tr.replace(/\*+/g, "")}</p>}
-          {open && q.isError && <p className="mt-3 text-sm text-faint">The full text of this verse could not be loaded.</p>}
+          {stub.tr && <p className="measure mx-auto mt-6 text-pretty font-serif font-semibold leading-[1.6] text-ink" style={{ fontSize: scaled(1.2) }}>{stub.tr.replace(/\*+/g, "")}</p>}
+          {open && q.isError && <p className="measure mx-auto mt-3 text-sm text-faint">The full text of this verse could not be loaded.</p>}
         </>
       )}
     </article>

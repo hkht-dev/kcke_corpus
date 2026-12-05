@@ -86,7 +86,7 @@ function Panel({ kind, id, seg, className }: KnowledgePanelProps) {
           className="flex w-full items-center gap-3 rounded-2xl px-3.5 py-2.5 text-left sm:px-4">
           <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-accent-soft text-accent"><Sparkles className="size-4" /></span>
           <span className="min-w-0 flex-1">
-            <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">Knowledge layer{fixed ? <span className="text-faint"> · {noun.toLowerCase()} {seg}</span> : null}</span>
+            <span className="eyebrow block">Knowledge layer{fixed ? <span className="text-faint"> · {noun.toLowerCase()} {seg}</span> : null}</span>
             <span className="mt-0.5 block text-xs leading-snug text-muted sm:text-[13px]">{headline(whole).join(" · ")}</span>
           </span>
           <span className="hidden shrink-0 text-xs text-faint sm:inline">{open ? "Hide notes" : "Study notes"}</span>

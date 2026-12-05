@@ -177,7 +177,7 @@ export default function GalaxyPage() {
             <button type="button" onClick={sheet.open} aria-haspopup="dialog" aria-label={active ? `Filters (${active} active)` : "Filters"}
               className="relative inline-flex h-11 shrink-0 items-center gap-2 rounded-full border border-line bg-surface px-3.5 text-sm text-ink hover:border-accent sm:hidden">
               <SlidersHorizontal aria-hidden className="size-4" /><span className="hidden min-[400px]:inline">Filters</span>
-              {active > 0 && <span className="grid size-5 place-items-center rounded-full bg-accent text-[11px] font-semibold tabular-nums text-accent-ink">{active}</span>}
+              {active > 0 && <span className="grid size-5 place-items-center rounded-full bg-accent text-xs font-semibold tabular-nums text-accent-ink">{active}</span>}
             </button>
             <div className="hidden sm:contents">{modeToggle}{domainSelect(false)}{mentions(false)}</div>
             <div className="inline-flex h-11 shrink-0 items-center rounded-full border border-line bg-surface p-1 text-sm sm:ml-auto" role="group" aria-label="View">
@@ -197,10 +197,10 @@ export default function GalaxyPage() {
               <button type="button" onClick={sheet.close} className="btn btn-primary" data-autofocus>Show {nf(visible.length)} concepts</button>
             </>}>
             <div className="space-y-4">
-              <div><div className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-faint">Colour and shape show</div>{modeToggle}</div>
-              <div><div className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-faint">Only one domain</div>{domainSelect(true)}</div>
-              <div><div className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-faint">Most-mentioned only</div>{mentions(true)}</div>
-              <div><div className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-faint">Kinds of concept</div>{kindChips()}</div>
+              <div><div className="mb-1.5 label">Colour and shape show</div>{modeToggle}</div>
+              <div><div className="mb-1.5 label">Only one domain</div>{domainSelect(true)}</div>
+              <div><div className="mb-1.5 label">Most-mentioned only</div>{mentions(true)}</div>
+              <div><div className="mb-1.5 label">Kinds of concept</div>{kindChips()}</div>
             </div>
           </Sheet>
 
@@ -211,7 +211,7 @@ export default function GalaxyPage() {
                 style={{ background: "radial-gradient(120% 90% at 50% 38%, color-mix(in oklab, var(--raised) 60%, var(--bg)) 0%, var(--bg) 64%)" }}>
                 <GalaxyCanvas stubs={stubs} links={links.data} pal={pal} colors={colors} shapes={shapes} pass={pass} selected={selected} onSelect={select} fly={fly} padRight={wide && selected ? 364 : 0} />
                 <div className="pointer-events-none absolute left-3 top-3 z-10 hidden max-w-[15rem] rounded-xl border border-line bg-surface/85 px-3 py-2 text-xs text-muted backdrop-blur md:block">
-                  <div className="mb-1 font-semibold uppercase tracking-wider text-faint">{mode === "type" ? "Kind of concept" : "Dominant domain"}</div>
+                  <div className="mb-1 label">{mode === "type" ? "Kind of concept" : "Dominant domain"}</div>
                   <ul className="space-y-0.5">{legendItems}</ul>
                   {sizeKey && <div className="mt-2 border-t border-line pt-1.5">{sizeKey}</div>}
                 </div>
@@ -222,7 +222,7 @@ export default function GalaxyPage() {
               </div>
               {/* the same legend below the picture where an overlay would hide the map */}
               <div className="mt-3 text-xs text-muted md:hidden">
-                <div className="mb-1.5 font-semibold uppercase tracking-wider text-faint">{mode === "type" ? "Kind of concept" : "Dominant domain"}</div>
+                <div className="mb-1.5 label">{mode === "type" ? "Kind of concept" : "Dominant domain"}</div>
                 <ul className="flex flex-wrap gap-x-4 gap-y-1.5">{legendItems}</ul>
                 {sizeKey && <div className="mt-2">{sizeKey}</div>}
               </div>
@@ -248,7 +248,7 @@ function ConceptDrawer({ id, stub, fallbackRelated, onClose, onGo, domName }: { 
       className="scrollbar-thin absolute inset-x-2 bottom-2 z-20 max-h-[52%] overflow-y-auto rounded-2xl border border-line bg-surface/95 p-4 shadow-e3 backdrop-blur md:inset-x-auto md:bottom-3 md:right-3 md:top-3 md:max-h-none md:w-[340px]">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <div className="text-xs font-semibold uppercase tracking-wider text-accent">{human(c?.type ?? stub?.type)}</div>
+          <div className="eyebrow">{human(c?.type ?? stub?.type)}</div>
           <h2 className="mt-0.5 font-display text-2xl font-semibold leading-tight text-ink">{label}</h2>
         </div>
         <button type="button" onClick={onClose} aria-label="Close details" className="grid size-8 shrink-0 place-items-center rounded-full text-muted hover:bg-raised hover:text-ink"><X className="size-4" /></button>
@@ -262,7 +262,7 @@ function ConceptDrawer({ id, stub, fallbackRelated, onClose, onGo, domName }: { 
               {KIND_ORDER.map((k) => (
                 <div key={k} className="rounded-xl bg-raised/70 px-1 py-2">
                   <dd className="font-display text-lg font-semibold tabular-nums text-ink">{nf(c.byKind?.[k])}</dd>
-                  <dt className="flex items-center justify-center gap-1 text-[11px] text-muted"><span className={cn("size-1.5 rounded-full", KIND[k].dot)} />{KIND[k].many}</dt>
+                  <dt className="flex items-center justify-center gap-1 text-xs text-muted"><span className={cn("size-1.5 rounded-full", KIND[k].dot)} />{KIND[k].many}</dt>
                 </div>
               ))}
             </dl>
@@ -270,7 +270,7 @@ function ConceptDrawer({ id, stub, fallbackRelated, onClose, onGo, domName }: { 
         ) : <p className="mt-3 text-sm text-muted">The full description of this concept is still being prepared.</p>}
       {related.length > 0 && (
         <div className="mt-4">
-          <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-faint">Closely related</h3>
+          <h3 className="mb-1.5 label">Closely related</h3>
           <ul className="space-y-0.5">
             {related.map(([rid, rlabel, rel]) => (
               <li key={rid}>
@@ -281,7 +281,7 @@ function ConceptDrawer({ id, stub, fallbackRelated, onClose, onGo, domName }: { 
               </li>
             ))}
           </ul>
-          <p className="mt-1 px-2 text-[11px] text-faint">The link names come from the extraction and carry no direction.</p>
+          <p className="mt-1 px-2 text-xs text-faint">The link names come from the extraction and carry no direction.</p>
         </div>
       )}
       <Link to={kgTo.concept(id)} className="btn btn-primary mt-4 w-full">Open concept page <ArrowRight className="size-4" aria-hidden /></Link>
@@ -309,7 +309,7 @@ function ConceptTable({ rows, domName, onShow }: { rows: ConceptStub[]; domName:
   const cols = "grid grid-cols-[minmax(0,1fr)_5rem_2.75rem] items-center gap-3 px-4 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_6rem_2.75rem]";
   const Head = ({ k, children, className }: { k: SortKey; children: string; className?: string }) => (
     <div role="columnheader" aria-sort={sort.key === k ? (sort.dir === 1 ? "ascending" : "descending") : "none"} className={className}>
-      <button type="button" onClick={() => setSort((s) => (s.key === k ? { key: k, dir: s.dir === 1 ? -1 : 1 } : { key: k, dir: k === "n" ? -1 : 1 }))} className={cn("inline-flex items-center gap-1 py-2.5 uppercase tracking-wider hover:text-ink", sort.key === k && "text-ink")}>
+      <button type="button" onClick={() => setSort((s) => (s.key === k ? { key: k, dir: s.dir === 1 ? -1 : 1 } : { key: k, dir: k === "n" ? -1 : 1 }))} className={cn("inline-flex items-center gap-1 py-2.5 uppercase hover:text-ink", sort.key === k && "text-ink")}>
         {children}{sort.key === k ? (sort.dir === 1 ? <ChevronUp className="size-3.5" /> : <ChevronDown className="size-3.5" />) : null}
       </button>
     </div>
@@ -317,7 +317,7 @@ function ConceptTable({ rows, domName, onShow }: { rows: ConceptStub[]; domName:
   if (!rows.length) return <div className="card py-16 text-center text-muted">No concept matches these filters.</div>;
   return (
     <div role="table" aria-label="Concepts" aria-rowcount={sorted.length + 1} className="card overflow-hidden">
-      <div role="row" className={cn(cols, "border-b border-line bg-raised/50 text-xs font-semibold uppercase tracking-wider text-faint")}>
+      <div role="row" className={cn(cols, "border-b border-line bg-raised/50 label")}>
         <Head k="label">Concept</Head>
         <Head k="type" className="hidden md:block">Kind</Head>
         <div role="columnheader" className="hidden md:block">Dominant domain</div>
