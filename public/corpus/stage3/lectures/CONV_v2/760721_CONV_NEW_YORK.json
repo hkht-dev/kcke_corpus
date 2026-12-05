@@ -1,0 +1,440 @@
+{
+  "source_file_type": "lecture_extraction_ready_manifest",
+  "schema_version": "kcke_lecture_extraction_ready_v2.0",
+  "lecture_id": "760721_CONV_NEW_YORK",
+  "lecture_title": "Car Conversation",
+  "raw_title": "Car Conversation",
+  "date_code": "760721",
+  "date_iso": "1976-07-21",
+  "date_str_verbatim": "July 21st 1976",
+  "location": "New York",
+  "source_type": "lecture",
+  "source_subtype": "lecture_transcript",
+  "corpus_id": "PRABHUPADA_LECTURES",
+  "collection_id": "VANISOURCE_CONVERSATIONS",
+  "book_context_code": "CONV",
+  "lecture_category_type": "regular_class",
+  "lecture_occasion_name": "General Lecture / Conversation",
+  "source_paths": {
+    "gcs_path": null,
+    "local_filename": "760721crny.md",
+    "local_path": "data/stage1_2/source/vedabase-repo/lectures-and-conversations/1976/760721crny.md",
+    "audio_file": "760721CR.NY.mp3"
+  },
+  "authority_profile": {
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "source_type": "lecture",
+    "source_subtype": "lecture_transcript",
+    "author_attribution": "A.C. Bhaktivedanta Swami Prabhupada",
+    "verification_status": "source_file_uploaded_and_parsed",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "default_context_sensitivity": "medium",
+    "default_requires_context_check": true,
+    "default_requires_senior_review": false,
+    "usage_scope": [
+      "research",
+      "teaching",
+      "preaching",
+      "class_preparation",
+      "media",
+      "siddhanta_support"
+    ],
+    "source_metadata_confidence_score_percent": 90
+  },
+  "lecture_level_refs": {
+    "primary_work_context": "GENERAL_TEACHINGS",
+    "lecture_topic_refs": [],
+    "detected_cited_refs": []
+  },
+  "lecture_level_citation_candidates": [],
+  "initial_display_translation": "",
+  "full_lecture_context": {
+    "context_id": "760721_CONV_NEW_YORK_FULL_CONTEXT_V1",
+    "context_role": "READ_ONLY_CONTEXT_FOR_EVERY_TARGET_SEGMENT_EXTRACTION",
+    "assembly_rule": "Segments concatenated in ascending segment_index with boundary markers.",
+    "segment_boundary_marker_format": "<<<SEGMENT {segment_index}: {segment_id}>>> ... <<<END SEGMENT {segment_index}: {segment_id}>>>",
+    "context_text_hash_sha256": "4334b25f84e81592b447c6d5f84fc2cb22a6b73c17bb559868afdee3bcc99b8b",
+    "full_lecture_text": "<<<SEGMENT 1: 760721_CONV_NEW_YORK_S01>>>\nRāmeśvara: And I've been told that all the TV stations showed our Ratha-yātrā. That means millions of people saw the *ratha* cart. And everyone has seen it in the newspapers.\n\nPrabhupāda: Yes.\n\nRāmeśvara: That *Newsday* also had coverage. We didn't get that paper for Prabhupāda, but they also... This is even before their article, interview.\n\nTamāla Kṛṣṇa: Oh. What about *Newsweek* and...?\n\nRāmeśvara: When those interviews that those reporters took are published, we'll send them to you immediately. [aside:] *Newsday,* Associated Press and *Newsweek.* [break]\n\nPrabhupāda: ...higher[?] to temple.\n\nTamāla Kṛṣṇa: Not exactly. We'll go, probably, over the Fifty-ninth Street bridge, right?\n\nĀdi-keśava: I think it would be better now to go through the tunnel.\n\nTamāla Kṛṣṇa: Tunnel?\n\nĀdi-keśava: Little easier ride.\n\nTamāla Kṛṣṇa: We're going over the tunnel, into the tunnel. What street is that? Fifty...?\n\nĀdi-keśava: About Thirtieth Street.\n\nTamāla Kṛṣṇa: You think that's faster?\n\nĀdi-keśava: Yes, it goes right under... [indistinct discussion about route] [break]\n\nRāmeśvara: ...people of New York are appreciating, Prabhupāda, how you came here alone, and now you have a big building with many followers. Actually the people are aware, very much aware of how you started this movement in New York.\n\nTamāla Kṛṣṇa: And were struggling personally. [break]\n\nPrabhupāda: ...life there is struggle. Without struggling there is no...\n\nTamāla Kṛṣṇa: We should not be..., try to avoid struggle.\n\nPrabhupāda: No. Because we have got preaching point of view. Preaching means struggling. If it was simply *bhajana,* you can sit down and chant Hare Kṛṣṇa like Haridāsa Ṭhākura. [break]\n\nTamāla Kṛṣṇa: \"There's one credit that I have. I was never a lazy fellow.\"\n\nPrabhupāda: Yes, throughout my life. [end]\n<<<END SEGMENT 1: 760721_CONV_NEW_YORK_S01>>>"
+  },
+  "extraction_strategy": {
+    "physical_file_policy": "one_json_file_per_lecture",
+    "llm_context_policy": "send_full_lecture_as_cached_read_only_context_for_each_target_segment_call",
+    "llm_output_scope": "target_segment_only",
+    "target_marker_required": true,
+    "target_marker_start_template": "<<<EXTRACT THIS SEGMENT: 760721_CONV_NEW_YORK_SXX>>>",
+    "target_marker_end_template": "<<<END EXTRACT THIS SEGMENT: 760721_CONV_NEW_YORK_SXX>>>",
+    "context_claim_extraction_allowed": false,
+    "cross_segment_link_candidates_allowed": true,
+    "audience_question_claim_extraction_allowed": false,
+    "speaker_turn_resolution_required": true
+  },
+  "llm_extraction_prompt_contract": {
+    "contract_id": "760721_CONV_NEW_YORK_SEGMENT_EXTRACTION_PROMPT_CONTRACT_V1",
+    "input_to_claude_each_call": {
+      "read_only_context": "full_lecture_context.full_lecture_text",
+      "target_segment": "one item from segments[] delimited with target markers",
+      "metadata": [
+        "lecture_id",
+        "authority_profile",
+        "source_paths",
+        "lecture_level_refs",
+        "lecture_level_citation_candidates"
+      ]
+    },
+    "claude_must_do": [
+      "Read the full lecture only for context.",
+      "Extract KG objects only from the delimited target segment.",
+      "Use context to resolve speaker attribution, Q&A linkage, pronoun resolution.",
+      "Assign authority_code P0B only to Prabhupāda speaker turns.",
+      "Flag audience questions as context/question nodes only.",
+      "Set global_registry_action to merge_candidate for all concepts."
+    ],
+    "claude_must_not_do": [
+      "Extract claims from read-only context outside the target markers.",
+      "Treat audience questions as Prabhupāda-authored claims.",
+      "Treat title-range verse refs as quoted in every segment.",
+      "Emit claims from scriptures quoted in other segments.",
+      "Promote output to canonical without Stage 7 and Stage 8 review."
+    ]
+  },
+  "dialogue_and_qna_modeling_policy": {
+    "speaker_roles_required": true,
+    "primary_authoritative_speaker": "Prabhupāda",
+    "audience_questioners_are_authoritative": false,
+    "question_nodes_allowed": true,
+    "answer_to_question_relationship_allowed": true,
+    "cross_segment_question_answer_links_allowed": true,
+    "relationship_examples": [
+      "AnswerSegment ANSWERS QuestionTurn",
+      "PrabhupadaAnswer ASSERTS Claim",
+      "AudienceQuestion PROVIDES_CONTEXT_FOR PrabhupadaAnswer"
+    ],
+    "caution": "Audience questions may contain assumptions or misunderstandings. Do not extract as accepted Siddhanta unless Prabhupāda explicitly confirms."
+  },
+  "extraction_batches": [
+    {
+      "batch_id": "760721_CONV_NEW_YORK_BATCH_001",
+      "primary_source_unit_id": "LECTURE_760721_CONV_NEW_YORK_S01",
+      "primary_segment_id": "760721_CONV_NEW_YORK_S01",
+      "target_segment_marker_start": "<<<EXTRACT THIS SEGMENT: 760721_CONV_NEW_YORK_S01>>>",
+      "target_segment_marker_end": "<<<END EXTRACT THIS SEGMENT: 760721_CONV_NEW_YORK_S01>>>",
+      "read_only_context_id": "760721_CONV_NEW_YORK_FULL_CONTEXT_V1",
+      "include_full_lecture_context": true,
+      "context_mode": "FULL_LECTURE_READ_ONLY_CONTEXT",
+      "context_segment_ids": [],
+      "output_scope": "target_segment_only",
+      "expected_output_file": "LECT_760721_CONV_NEW_YORK_S01_kg_v8_claude.json"
+    }
+  ],
+  "production_storage_decision": {
+    "master_source_policy": "one_physical_json_file_per_lecture",
+    "permanent_segment_source_files_required": false,
+    "segments_remain_addressable_source_units": true,
+    "kg_extraction_output_policy": "store_one_output_json_per_target_segment"
+  },
+  "processing_metadata": {
+    "created_by": "make_all_lectures_v2.py",
+    "schema_version": "kcke_lecture_extraction_ready_v2.0",
+    "extraction_prompt_family": "KCKE_LECTURE_EXTRACTION_PROMPT_v9_4",
+    "target_graph_version": "lecture_conv_v1_staging",
+    "canonical_status": "NOT_CANONICAL",
+    "registry_status": "PENDING",
+    "validation_status": "PENDING"
+  },
+  "qa_status": {
+    "total_segments": 1,
+    "segments_with_verse_refs": 0,
+    "segments_with_qa": 1,
+    "ready_for_llm_extraction": true
+  },
+  "segments": [
+    {
+      "source_unit_id": "LECTURE_760721_CONV_NEW_YORK_S01",
+      "source_unit_type": "lecture_segment",
+      "source_unit_version": "lecture_segment_v2",
+      "segment_id": "760721_CONV_NEW_YORK_S01",
+      "lecture_id": "760721_CONV_NEW_YORK",
+      "segment_index": 1,
+      "total_segments": 1,
+      "previous_segment_id": null,
+      "next_segment_id": null,
+      "word_count": 275,
+      "char_start": 42,
+      "char_end": 1843,
+      "timestamp_start": null,
+      "timestamp_end": null,
+      "timestamp_status": "PENDING_ALIGNMENT",
+      "boundary_type": "paragraph_preserving_word_chunk",
+      "boundary_quality": "adequate_for_extraction_pending_semantic_review",
+      "overlap_with_previous": false,
+      "overlap_with_next": false,
+      "overlap_policy": "no_overlap_in_manifest; extraction_payload_may_include_previous_next_context_not_for_claim_extraction",
+      "verse_refs": [],
+      "segment_discussed_refs": [],
+      "scriptural_citation_candidates": [],
+      "speaker_turns": [
+        {
+          "turn_id": "760721_CONV_NEW_YORK_S01_T001",
+          "speaker": "Rāmeśvara",
+          "speaker_role": "audience",
+          "is_authoritative_teaching": false,
+          "authority_code": null,
+          "authority_family": null,
+          "text": "And I've been told that all the TV stations showed our Ratha-yātrā. That means millions of people saw the *ratha* cart. And everyone has seen it in the newspapers.",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "760721_CONV_NEW_YORK_S01_T002",
+          "speaker": "Prabhupāda",
+          "speaker_role": "primary_lecturer",
+          "is_authoritative_teaching": true,
+          "authority_code": "P0B",
+          "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+          "text": "Yes.",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "760721_CONV_NEW_YORK_S01_T003",
+          "speaker": "Rāmeśvara",
+          "speaker_role": "audience",
+          "is_authoritative_teaching": false,
+          "authority_code": null,
+          "authority_family": null,
+          "text": "That *Newsday* also had coverage. We didn't get that paper for Prabhupāda, but they also... This is even before their article, interview.",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "760721_CONV_NEW_YORK_S01_T004",
+          "speaker": "Tamāla Kṛṣṇa",
+          "speaker_role": "audience",
+          "is_authoritative_teaching": false,
+          "authority_code": null,
+          "authority_family": null,
+          "text": "Oh. What about *Newsweek* and...?",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "760721_CONV_NEW_YORK_S01_T005",
+          "speaker": "Rāmeśvara",
+          "speaker_role": "audience",
+          "is_authoritative_teaching": false,
+          "authority_code": null,
+          "authority_family": null,
+          "text": "When those interviews that those reporters took are published, we'll send them to you immediately. [aside:] *Newsday,* Associated Press and *Newsweek.* [break]",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "760721_CONV_NEW_YORK_S01_T006",
+          "speaker": "Prabhupāda",
+          "speaker_role": "primary_lecturer",
+          "is_authoritative_teaching": true,
+          "authority_code": "P0B",
+          "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+          "text": "...higher[?] to temple.",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "760721_CONV_NEW_YORK_S01_T007",
+          "speaker": "Tamāla Kṛṣṇa",
+          "speaker_role": "audience",
+          "is_authoritative_teaching": false,
+          "authority_code": null,
+          "authority_family": null,
+          "text": "Not exactly. We'll go, probably, over the Fifty-ninth Street bridge, right?",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "760721_CONV_NEW_YORK_S01_T008",
+          "speaker": "Ādi-keśava",
+          "speaker_role": "audience",
+          "is_authoritative_teaching": false,
+          "authority_code": null,
+          "authority_family": null,
+          "text": "I think it would be better now to go through the tunnel.",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "760721_CONV_NEW_YORK_S01_T009",
+          "speaker": "Tamāla Kṛṣṇa",
+          "speaker_role": "audience",
+          "is_authoritative_teaching": false,
+          "authority_code": null,
+          "authority_family": null,
+          "text": "Tunnel?",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "760721_CONV_NEW_YORK_S01_T010",
+          "speaker": "Ādi-keśava",
+          "speaker_role": "audience",
+          "is_authoritative_teaching": false,
+          "authority_code": null,
+          "authority_family": null,
+          "text": "Little easier ride.",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "760721_CONV_NEW_YORK_S01_T011",
+          "speaker": "Tamāla Kṛṣṇa",
+          "speaker_role": "audience",
+          "is_authoritative_teaching": false,
+          "authority_code": null,
+          "authority_family": null,
+          "text": "We're going over the tunnel, into the tunnel. What street is that? Fifty...?",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "760721_CONV_NEW_YORK_S01_T012",
+          "speaker": "Ādi-keśava",
+          "speaker_role": "audience",
+          "is_authoritative_teaching": false,
+          "authority_code": null,
+          "authority_family": null,
+          "text": "About Thirtieth Street.",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "760721_CONV_NEW_YORK_S01_T013",
+          "speaker": "Tamāla Kṛṣṇa",
+          "speaker_role": "audience",
+          "is_authoritative_teaching": false,
+          "authority_code": null,
+          "authority_family": null,
+          "text": "You think that's faster?",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "760721_CONV_NEW_YORK_S01_T014",
+          "speaker": "Ādi-keśava",
+          "speaker_role": "audience",
+          "is_authoritative_teaching": false,
+          "authority_code": null,
+          "authority_family": null,
+          "text": "Yes, it goes right under... [indistinct discussion about route] [break]",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "760721_CONV_NEW_YORK_S01_T015",
+          "speaker": "Rāmeśvara",
+          "speaker_role": "audience",
+          "is_authoritative_teaching": false,
+          "authority_code": null,
+          "authority_family": null,
+          "text": "...people of New York are appreciating, Prabhupāda, how you came here alone, and now you have a big building with many followers. Actually the people are aware, very much aware of how you started this movement in New York.",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "760721_CONV_NEW_YORK_S01_T016",
+          "speaker": "Tamāla Kṛṣṇa",
+          "speaker_role": "audience",
+          "is_authoritative_teaching": false,
+          "authority_code": null,
+          "authority_family": null,
+          "text": "And were struggling personally. [break]",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "760721_CONV_NEW_YORK_S01_T017",
+          "speaker": "Prabhupāda",
+          "speaker_role": "primary_lecturer",
+          "is_authoritative_teaching": true,
+          "authority_code": "P0B",
+          "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+          "text": "...life there is struggle. Without struggling there is no...",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "760721_CONV_NEW_YORK_S01_T018",
+          "speaker": "Tamāla Kṛṣṇa",
+          "speaker_role": "audience",
+          "is_authoritative_teaching": false,
+          "authority_code": null,
+          "authority_family": null,
+          "text": "We should not be..., try to avoid struggle.",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "760721_CONV_NEW_YORK_S01_T019",
+          "speaker": "Prabhupāda",
+          "speaker_role": "primary_lecturer",
+          "is_authoritative_teaching": true,
+          "authority_code": "P0B",
+          "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+          "text": "No. Because we have got preaching point of view. Preaching means struggling. If it was simply *bhajana,* you can sit down and chant Hare Kṛṣṇa like Haridāsa Ṭhākura. [break]",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "760721_CONV_NEW_YORK_S01_T020",
+          "speaker": "Tamāla Kṛṣṇa",
+          "speaker_role": "audience",
+          "is_authoritative_teaching": false,
+          "authority_code": null,
+          "authority_family": null,
+          "text": "\"There's one credit that I have. I was never a lazy fellow.\"",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "760721_CONV_NEW_YORK_S01_T021",
+          "speaker": "Prabhupāda",
+          "speaker_role": "primary_lecturer",
+          "is_authoritative_teaching": true,
+          "authority_code": "P0B",
+          "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+          "text": "Yes, throughout my life. [end]",
+          "turn_status": "explicit_speaker_marker"
+        }
+      ],
+      "has_audience_qa": true,
+      "text": "Rāmeśvara: And I've been told that all the TV stations showed our Ratha-yātrā. That means millions of people saw the *ratha* cart. And everyone has seen it in the newspapers.\n\nPrabhupāda: Yes.\n\nRāmeśvara: That *Newsday* also had coverage. We didn't get that paper for Prabhupāda, but they also... This is even before their article, interview.\n\nTamāla Kṛṣṇa: Oh. What about *Newsweek* and...?\n\nRāmeśvara: When those interviews that those reporters took are published, we'll send them to you immediately. [aside:] *Newsday,* Associated Press and *Newsweek.* [break]\n\nPrabhupāda: ...higher[?] to temple.\n\nTamāla Kṛṣṇa: Not exactly. We'll go, probably, over the Fifty-ninth Street bridge, right?\n\nĀdi-keśava: I think it would be better now to go through the tunnel.\n\nTamāla Kṛṣṇa: Tunnel?\n\nĀdi-keśava: Little easier ride.\n\nTamāla Kṛṣṇa: We're going over the tunnel, into the tunnel. What street is that? Fifty...?\n\nĀdi-keśava: About Thirtieth Street.\n\nTamāla Kṛṣṇa: You think that's faster?\n\nĀdi-keśava: Yes, it goes right under... [indistinct discussion about route] [break]\n\nRāmeśvara: ...people of New York are appreciating, Prabhupāda, how you came here alone, and now you have a big building with many followers. Actually the people are aware, very much aware of how you started this movement in New York.\n\nTamāla Kṛṣṇa: And were struggling personally. [break]\n\nPrabhupāda: ...life there is struggle. Without struggling there is no...\n\nTamāla Kṛṣṇa: We should not be..., try to avoid struggle.\n\nPrabhupāda: No. Because we have got preaching point of view. Preaching means struggling. If it was simply *bhajana,* you can sit down and chant Hare Kṛṣṇa like Haridāsa Ṭhākura. [break]\n\nTamāla Kṛṣṇa: \"There's one credit that I have. I was never a lazy fellow.\"\n\nPrabhupāda: Yes, throughout my life. [end]",
+      "normalized_text": "Rāmeśvara: And I've been told that all the TV stations showed our Ratha-yātrā. That means millions of people saw the ratha cart. And everyone has seen it in the newspapers.\n\nPrabhupāda: Yes.\n\nRāmeśvara: That Newsday also had coverage. We didn't get that paper for Prabhupāda, but they also... This is even before their article, interview.\n\nTamāla Kṛṣṇa: Oh. What about Newsweek and...?\n\nRāmeśvara: When those interviews that those reporters took are published, we'll send them to you immediately. [aside:] Newsday, Associated Press and Newsweek. [break]\n\nPrabhupāda: ...higher[?] to temple.\n\nTamāla Kṛṣṇa: Not exactly. We'll go, probably, over the Fifty-ninth Street bridge, right?\n\nĀdi-keśava: I think it would be better now to go through the tunnel.\n\nTamāla Kṛṣṇa: Tunnel?\n\nĀdi-keśava: Little easier ride.\n\nTamāla Kṛṣṇa: We're going over the tunnel, into the tunnel. What street is that? Fifty...?\n\nĀdi-keśava: About Thirtieth Street.\n\nTamāla Kṛṣṇa: You think that's faster?\n\nĀdi-keśava: Yes, it goes right under... [indistinct discussion about route] [break]\n\nRāmeśvara: ...people of New York are appreciating, Prabhupāda, how you came here alone, and now you have a big building with many followers. Actually the people are aware, very much aware of how you started this movement in New York.\n\nTamāla Kṛṣṇa: And were struggling personally. [break]\n\nPrabhupāda: ...life there is struggle. Without struggling there is no...\n\nTamāla Kṛṣṇa: We should not be..., try to avoid struggle.\n\nPrabhupāda: No. Because we have got preaching point of view. Preaching means struggling. If it was simply bhajana, you can sit down and chant Hare Kṛṣṇa like Haridāsa Ṭhākura. [break]\n\nTamāla Kṛṣṇa: \"There's one credit that I have. I was never a lazy fellow.\"\n\nPrabhupāda: Yes, throughout my life. [end]",
+      "text_hash": "9b78bc28bf97ba9c472429361b0875c84b969469cd627cb93a04c1d4362241b4",
+      "qa_status": {
+        "text_not_empty": true,
+        "speaker_turns_preserved": true,
+        "scriptural_citations_detected_count": 0,
+        "ready_for_llm_extraction": true,
+        "warnings": [
+          "Timestamp alignment pending.",
+          "Q&A detected — audience turns must not be extracted as authoritative claims."
+        ],
+        "full_lecture_context_required": true,
+        "target_segment_only_output_required": true,
+        "context_only_claim_extraction_blocked": true
+      },
+      "extraction_scope": "TARGET_SEGMENT_ONLY",
+      "full_lecture_context_required": true,
+      "context_role_in_llm_call": "TARGET_SEGMENT_WITH_FULL_LECTURE_READ_ONLY_CONTEXT",
+      "claim_extraction_from_context_allowed": false,
+      "emit_cross_segment_link_candidates": true,
+      "target_marker_start": "<<<EXTRACT THIS SEGMENT: 760721_CONV_NEW_YORK_S01>>>",
+      "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 760721_CONV_NEW_YORK_S01>>>",
+      "context_resolution_requirements": [
+        "speaker_attribution",
+        "question_answer_resolution",
+        "pronoun_reference_resolution",
+        "cross_segment_continuity",
+        "scriptural_citation_context"
+      ],
+      "audience_question_policy": "store_as_context_or_question_node_only; do_not_extract_as_authoritative_claim",
+      "output_policy": "emit_KG_objects_only_for_this_target_segment"
+    }
+  ],
+  "last_updated_for_partner": "2026-07-20",
+  "lecture_citation_policy": {
+    "lecture_topic_refs": "References from lecture title only.",
+    "segment_discussed_refs": "References actually discussed in a segment.",
+    "scriptural_citation_candidates": "Quoted, paraphrased, alluded, or referenced scriptures in transcript text.",
+    "citation_occurrences_must_remain_separate": true,
+    "quoted_source_authority_and_quoting_context_authority_must_both_be_preserved": true,
+    "do_not_auto_merge_citation_occurrences": true,
+    "example": {
+      "quoted_source_name": "Bhagavad-gītā",
+      "quoted_reference": "4.11",
+      "quoted_source_authority_code_candidate": "P0A",
+      "quoting_context_authority_code": "P0B"
+    }
+  }
+}

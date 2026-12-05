@@ -1,0 +1,420 @@
+{
+  "source_file_type": "lecture_extraction_ready_manifest",
+  "schema_version": "kcke_lecture_extraction_ready_v2.0",
+  "lecture_id": "750608_MW_HONOLULU",
+  "lecture_title": "Morning Walk at Kailua Beach",
+  "raw_title": "Morning Walk at Kailua Beach",
+  "date_code": "750608",
+  "date_iso": "1975-06-08",
+  "date_str_verbatim": "June 8th 1975",
+  "location": "Honolulu",
+  "source_type": "lecture",
+  "source_subtype": "lecture_transcript",
+  "corpus_id": "PRABHUPADA_LECTURES",
+  "collection_id": "VANISOURCE_CONVERSATIONS",
+  "book_context_code": "CONV",
+  "lecture_category_type": "morning_walk",
+  "lecture_occasion_name": "Morning Walk",
+  "source_paths": {
+    "gcs_path": null,
+    "local_filename": "750608mwhon.md",
+    "local_path": "data/stage1_2/source/vedabase-repo/lectures-and-conversations/1975/750608mwhon.md",
+    "audio_file": "750608MW.HON.mp3"
+  },
+  "authority_profile": {
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "source_type": "lecture",
+    "source_subtype": "lecture_transcript",
+    "author_attribution": "A.C. Bhaktivedanta Swami Prabhupada",
+    "verification_status": "source_file_uploaded_and_parsed",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "default_context_sensitivity": "medium",
+    "default_requires_context_check": true,
+    "default_requires_senior_review": false,
+    "usage_scope": [
+      "research",
+      "teaching",
+      "preaching",
+      "class_preparation",
+      "media",
+      "siddhanta_support"
+    ],
+    "source_metadata_confidence_score_percent": 90
+  },
+  "lecture_level_refs": {
+    "primary_work_context": "GENERAL_TEACHINGS",
+    "lecture_topic_refs": [],
+    "detected_cited_refs": []
+  },
+  "lecture_level_citation_candidates": [],
+  "initial_display_translation": "",
+  "full_lecture_context": {
+    "context_id": "750608_MW_HONOLULU_FULL_CONTEXT_V1",
+    "context_role": "READ_ONLY_CONTEXT_FOR_EVERY_TARGET_SEGMENT_EXTRACTION",
+    "assembly_rule": "Segments concatenated in ascending segment_index with boundary markers.",
+    "segment_boundary_marker_format": "<<<SEGMENT {segment_index}: {segment_id}>>> ... <<<END SEGMENT {segment_index}: {segment_id}>>>",
+    "context_text_hash_sha256": "130e3b21017d8ba321f468e485b28df695b5a9ae819bea03a735dc9a930babce",
+    "full_lecture_text": "<<<SEGMENT 1: 750608_MW_HONOLULU_S01>>>\nŚrutakīrti: [introducing recording] The following conversation takes place on Śrīla Prabhupāda's morning walk, on June 8th, 1975, at Kailua Beach, Hawaii.\n\nPrabhupāda: ...devotees are described as *siddha-sattva-maṇi, siddha-sattva-maṇi.* [break]\n\nHarikeśa: I haven't listened to it all, though. That's why the tapes aren't done. [break]\n\nPrabhupāda: ...people, by not believing in the next life, they have dismissed all problems. Very happy life.\n\nBali-mardana: They have one saying, \"Eat, drink and be merry, for tomorrow you'll die.\"\n\nPrabhupāda: That's right. Very good civilization. [break] ...Āryan civilization. This is not Āryan civilization. Barbarian. [break] A small child, he knows that \"I shall become like my elder brother. I shall get this body, next body.\" And these people, they cannot understand that there is next body. That means their civilization is less than a child's civilization. [break] *...dehantara prāptiḥ.*\n\nBali-mardana: Even every child knows that \"When I grow up, I will have a different body,\"...\n\nPrabhupāda: Yes.\n\nBali-mardana: ...but they do not know.\n\nPrabhupāda: These people, they do not understand. What kind of civilized men they are? Less than a child, and they are proud of their science. [break]\n\nDevotee: They're trying to catch some fish.\n\nParamahaṁsa: What are they doing?\n\nDevotee: They're fishing.\n\nPrabhupāda: Oh.\n\nDevotee: Crabs. [break]\n\nPrabhupāda: ...fisherman?\n\nDevotee (2): Yes.\n\nPrabhupāda: They keep this side open and this side covered. You see that?\n\nDevotee (2): Yes.\n\nPrabhupāda: Front side covered, back side open. [break] ...some fishermen. [end]\n<<<END SEGMENT 1: 750608_MW_HONOLULU_S01>>>"
+  },
+  "extraction_strategy": {
+    "physical_file_policy": "one_json_file_per_lecture",
+    "llm_context_policy": "send_full_lecture_as_cached_read_only_context_for_each_target_segment_call",
+    "llm_output_scope": "target_segment_only",
+    "target_marker_required": true,
+    "target_marker_start_template": "<<<EXTRACT THIS SEGMENT: 750608_MW_HONOLULU_SXX>>>",
+    "target_marker_end_template": "<<<END EXTRACT THIS SEGMENT: 750608_MW_HONOLULU_SXX>>>",
+    "context_claim_extraction_allowed": false,
+    "cross_segment_link_candidates_allowed": true,
+    "audience_question_claim_extraction_allowed": false,
+    "speaker_turn_resolution_required": true
+  },
+  "llm_extraction_prompt_contract": {
+    "contract_id": "750608_MW_HONOLULU_SEGMENT_EXTRACTION_PROMPT_CONTRACT_V1",
+    "input_to_claude_each_call": {
+      "read_only_context": "full_lecture_context.full_lecture_text",
+      "target_segment": "one item from segments[] delimited with target markers",
+      "metadata": [
+        "lecture_id",
+        "authority_profile",
+        "source_paths",
+        "lecture_level_refs",
+        "lecture_level_citation_candidates"
+      ]
+    },
+    "claude_must_do": [
+      "Read the full lecture only for context.",
+      "Extract KG objects only from the delimited target segment.",
+      "Use context to resolve speaker attribution, Q&A linkage, pronoun resolution.",
+      "Assign authority_code P0B only to Prabhupāda speaker turns.",
+      "Flag audience questions as context/question nodes only.",
+      "Set global_registry_action to merge_candidate for all concepts."
+    ],
+    "claude_must_not_do": [
+      "Extract claims from read-only context outside the target markers.",
+      "Treat audience questions as Prabhupāda-authored claims.",
+      "Treat title-range verse refs as quoted in every segment.",
+      "Emit claims from scriptures quoted in other segments.",
+      "Promote output to canonical without Stage 7 and Stage 8 review."
+    ]
+  },
+  "dialogue_and_qna_modeling_policy": {
+    "speaker_roles_required": true,
+    "primary_authoritative_speaker": "Prabhupāda",
+    "audience_questioners_are_authoritative": false,
+    "question_nodes_allowed": true,
+    "answer_to_question_relationship_allowed": true,
+    "cross_segment_question_answer_links_allowed": true,
+    "relationship_examples": [
+      "AnswerSegment ANSWERS QuestionTurn",
+      "PrabhupadaAnswer ASSERTS Claim",
+      "AudienceQuestion PROVIDES_CONTEXT_FOR PrabhupadaAnswer"
+    ],
+    "caution": "Audience questions may contain assumptions or misunderstandings. Do not extract as accepted Siddhanta unless Prabhupāda explicitly confirms."
+  },
+  "extraction_batches": [
+    {
+      "batch_id": "750608_MW_HONOLULU_BATCH_001",
+      "primary_source_unit_id": "LECTURE_750608_MW_HONOLULU_S01",
+      "primary_segment_id": "750608_MW_HONOLULU_S01",
+      "target_segment_marker_start": "<<<EXTRACT THIS SEGMENT: 750608_MW_HONOLULU_S01>>>",
+      "target_segment_marker_end": "<<<END EXTRACT THIS SEGMENT: 750608_MW_HONOLULU_S01>>>",
+      "read_only_context_id": "750608_MW_HONOLULU_FULL_CONTEXT_V1",
+      "include_full_lecture_context": true,
+      "context_mode": "FULL_LECTURE_READ_ONLY_CONTEXT",
+      "context_segment_ids": [],
+      "output_scope": "target_segment_only",
+      "expected_output_file": "LECT_750608_MW_HONOLULU_S01_kg_v8_claude.json"
+    }
+  ],
+  "production_storage_decision": {
+    "master_source_policy": "one_physical_json_file_per_lecture",
+    "permanent_segment_source_files_required": false,
+    "segments_remain_addressable_source_units": true,
+    "kg_extraction_output_policy": "store_one_output_json_per_target_segment"
+  },
+  "processing_metadata": {
+    "created_by": "make_all_lectures_v2.py",
+    "schema_version": "kcke_lecture_extraction_ready_v2.0",
+    "extraction_prompt_family": "KCKE_LECTURE_EXTRACTION_PROMPT_v9_4",
+    "target_graph_version": "lecture_conv_v1_staging",
+    "canonical_status": "NOT_CANONICAL",
+    "registry_status": "PENDING",
+    "validation_status": "PENDING"
+  },
+  "qa_status": {
+    "total_segments": 1,
+    "segments_with_verse_refs": 0,
+    "segments_with_qa": 1,
+    "ready_for_llm_extraction": true
+  },
+  "segments": [
+    {
+      "source_unit_id": "LECTURE_750608_MW_HONOLULU_S01",
+      "source_unit_type": "lecture_segment",
+      "source_unit_version": "lecture_segment_v2",
+      "segment_id": "750608_MW_HONOLULU_S01",
+      "lecture_id": "750608_MW_HONOLULU",
+      "segment_index": 1,
+      "total_segments": 1,
+      "previous_segment_id": null,
+      "next_segment_id": null,
+      "word_count": 237,
+      "char_start": 40,
+      "char_end": 1652,
+      "timestamp_start": null,
+      "timestamp_end": null,
+      "timestamp_status": "PENDING_ALIGNMENT",
+      "boundary_type": "paragraph_preserving_word_chunk",
+      "boundary_quality": "adequate_for_extraction_pending_semantic_review",
+      "overlap_with_previous": false,
+      "overlap_with_next": false,
+      "overlap_policy": "no_overlap_in_manifest; extraction_payload_may_include_previous_next_context_not_for_claim_extraction",
+      "verse_refs": [],
+      "segment_discussed_refs": [],
+      "scriptural_citation_candidates": [],
+      "speaker_turns": [
+        {
+          "turn_id": "750608_MW_HONOLULU_S01_T001",
+          "speaker": "Prabhupāda",
+          "speaker_role": "primary_lecturer",
+          "is_authoritative_teaching": true,
+          "authority_code": "P0B",
+          "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+          "text": "...devotees are described as *siddha-sattva-maṇi, siddha-sattva-maṇi.* [break]",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "750608_MW_HONOLULU_S01_T002",
+          "speaker": "Harikeśa",
+          "speaker_role": "audience",
+          "is_authoritative_teaching": false,
+          "authority_code": null,
+          "authority_family": null,
+          "text": "I haven't listened to it all, though. That's why the tapes aren't done. [break]",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "750608_MW_HONOLULU_S01_T003",
+          "speaker": "Prabhupāda",
+          "speaker_role": "primary_lecturer",
+          "is_authoritative_teaching": true,
+          "authority_code": "P0B",
+          "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+          "text": "...people, by not believing in the next life, they have dismissed all problems. Very happy life.",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "750608_MW_HONOLULU_S01_T004",
+          "speaker": "Bali-mardana",
+          "speaker_role": "audience",
+          "is_authoritative_teaching": false,
+          "authority_code": null,
+          "authority_family": null,
+          "text": "They have one saying, \"Eat, drink and be merry, for tomorrow you'll die.\"",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "750608_MW_HONOLULU_S01_T005",
+          "speaker": "Prabhupāda",
+          "speaker_role": "primary_lecturer",
+          "is_authoritative_teaching": true,
+          "authority_code": "P0B",
+          "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+          "text": "That's right. Very good civilization. [break] ...Āryan civilization. This is not Āryan civilization. Barbarian. [break] A small child, he knows that \"I shall become like my elder brother. I shall get this body, next body.\" And these people, they cannot understand that there is next body. That means their civilization is less than a child's civilization. [break] *...dehantara prāptiḥ.*",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "750608_MW_HONOLULU_S01_T006",
+          "speaker": "Bali-mardana",
+          "speaker_role": "audience",
+          "is_authoritative_teaching": false,
+          "authority_code": null,
+          "authority_family": null,
+          "text": "Even every child knows that \"When I grow up, I will have a different body,\"...",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "750608_MW_HONOLULU_S01_T007",
+          "speaker": "Prabhupāda",
+          "speaker_role": "primary_lecturer",
+          "is_authoritative_teaching": true,
+          "authority_code": "P0B",
+          "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+          "text": "Yes.",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "750608_MW_HONOLULU_S01_T008",
+          "speaker": "Bali-mardana",
+          "speaker_role": "audience",
+          "is_authoritative_teaching": false,
+          "authority_code": null,
+          "authority_family": null,
+          "text": "...but they do not know.",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "750608_MW_HONOLULU_S01_T009",
+          "speaker": "Prabhupāda",
+          "speaker_role": "primary_lecturer",
+          "is_authoritative_teaching": true,
+          "authority_code": "P0B",
+          "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+          "text": "These people, they do not understand. What kind of civilized men they are? Less than a child, and they are proud of their science. [break]",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "750608_MW_HONOLULU_S01_T010",
+          "speaker": "Devotee",
+          "speaker_role": "audience",
+          "is_authoritative_teaching": false,
+          "authority_code": null,
+          "authority_family": null,
+          "text": "They're trying to catch some fish.",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "750608_MW_HONOLULU_S01_T011",
+          "speaker": "Paramahaṁsa",
+          "speaker_role": "audience",
+          "is_authoritative_teaching": false,
+          "authority_code": null,
+          "authority_family": null,
+          "text": "What are they doing?",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "750608_MW_HONOLULU_S01_T012",
+          "speaker": "Devotee",
+          "speaker_role": "audience",
+          "is_authoritative_teaching": false,
+          "authority_code": null,
+          "authority_family": null,
+          "text": "They're fishing.",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "750608_MW_HONOLULU_S01_T013",
+          "speaker": "Prabhupāda",
+          "speaker_role": "primary_lecturer",
+          "is_authoritative_teaching": true,
+          "authority_code": "P0B",
+          "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+          "text": "Oh.",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "750608_MW_HONOLULU_S01_T014",
+          "speaker": "Devotee",
+          "speaker_role": "audience",
+          "is_authoritative_teaching": false,
+          "authority_code": null,
+          "authority_family": null,
+          "text": "Crabs. [break]",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "750608_MW_HONOLULU_S01_T015",
+          "speaker": "Prabhupāda",
+          "speaker_role": "primary_lecturer",
+          "is_authoritative_teaching": true,
+          "authority_code": "P0B",
+          "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+          "text": "...fisherman?",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "750608_MW_HONOLULU_S01_T016",
+          "speaker": "Devotee (2)",
+          "speaker_role": "audience",
+          "is_authoritative_teaching": false,
+          "authority_code": null,
+          "authority_family": null,
+          "text": "Yes.",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "750608_MW_HONOLULU_S01_T017",
+          "speaker": "Prabhupāda",
+          "speaker_role": "primary_lecturer",
+          "is_authoritative_teaching": true,
+          "authority_code": "P0B",
+          "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+          "text": "They keep this side open and this side covered. You see that?",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "750608_MW_HONOLULU_S01_T018",
+          "speaker": "Devotee (2)",
+          "speaker_role": "audience",
+          "is_authoritative_teaching": false,
+          "authority_code": null,
+          "authority_family": null,
+          "text": "Yes.",
+          "turn_status": "explicit_speaker_marker"
+        },
+        {
+          "turn_id": "750608_MW_HONOLULU_S01_T019",
+          "speaker": "Prabhupāda",
+          "speaker_role": "primary_lecturer",
+          "is_authoritative_teaching": true,
+          "authority_code": "P0B",
+          "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+          "text": "Front side covered, back side open. [break] ...some fishermen. [end]",
+          "turn_status": "explicit_speaker_marker"
+        }
+      ],
+      "has_audience_qa": true,
+      "text": "Śrutakīrti: [introducing recording] The following conversation takes place on Śrīla Prabhupāda's morning walk, on June 8th, 1975, at Kailua Beach, Hawaii.\n\nPrabhupāda: ...devotees are described as *siddha-sattva-maṇi, siddha-sattva-maṇi.* [break]\n\nHarikeśa: I haven't listened to it all, though. That's why the tapes aren't done. [break]\n\nPrabhupāda: ...people, by not believing in the next life, they have dismissed all problems. Very happy life.\n\nBali-mardana: They have one saying, \"Eat, drink and be merry, for tomorrow you'll die.\"\n\nPrabhupāda: That's right. Very good civilization. [break] ...Āryan civilization. This is not Āryan civilization. Barbarian. [break] A small child, he knows that \"I shall become like my elder brother. I shall get this body, next body.\" And these people, they cannot understand that there is next body. That means their civilization is less than a child's civilization. [break] *...dehantara prāptiḥ.*\n\nBali-mardana: Even every child knows that \"When I grow up, I will have a different body,\"...\n\nPrabhupāda: Yes.\n\nBali-mardana: ...but they do not know.\n\nPrabhupāda: These people, they do not understand. What kind of civilized men they are? Less than a child, and they are proud of their science. [break]\n\nDevotee: They're trying to catch some fish.\n\nParamahaṁsa: What are they doing?\n\nDevotee: They're fishing.\n\nPrabhupāda: Oh.\n\nDevotee: Crabs. [break]\n\nPrabhupāda: ...fisherman?\n\nDevotee (2): Yes.\n\nPrabhupāda: They keep this side open and this side covered. You see that?\n\nDevotee (2): Yes.\n\nPrabhupāda: Front side covered, back side open. [break] ...some fishermen. [end]",
+      "normalized_text": "Śrutakīrti: [introducing recording] The following conversation takes place on Śrīla Prabhupāda's morning walk, on June 8th, 1975, at Kailua Beach, Hawaii.\n\nPrabhupāda: ...devotees are described as siddha-sattva-maṇi, siddha-sattva-maṇi. [break]\n\nHarikeśa: I haven't listened to it all, though. That's why the tapes aren't done. [break]\n\nPrabhupāda: ...people, by not believing in the next life, they have dismissed all problems. Very happy life.\n\nBali-mardana: They have one saying, \"Eat, drink and be merry, for tomorrow you'll die.\"\n\nPrabhupāda: That's right. Very good civilization. [break] ...Āryan civilization. This is not Āryan civilization. Barbarian. [break] A small child, he knows that \"I shall become like my elder brother. I shall get this body, next body.\" And these people, they cannot understand that there is next body. That means their civilization is less than a child's civilization. [break] ...dehantara prāptiḥ.\n\nBali-mardana: Even every child knows that \"When I grow up, I will have a different body,\"...\n\nPrabhupāda: Yes.\n\nBali-mardana: ...but they do not know.\n\nPrabhupāda: These people, they do not understand. What kind of civilized men they are? Less than a child, and they are proud of their science. [break]\n\nDevotee: They're trying to catch some fish.\n\nParamahaṁsa: What are they doing?\n\nDevotee: They're fishing.\n\nPrabhupāda: Oh.\n\nDevotee: Crabs. [break]\n\nPrabhupāda: ...fisherman?\n\nDevotee (2): Yes.\n\nPrabhupāda: They keep this side open and this side covered. You see that?\n\nDevotee (2): Yes.\n\nPrabhupāda: Front side covered, back side open. [break] ...some fishermen. [end]",
+      "text_hash": "d0b60c7be8bd40a15fbf38ebc3444394a7d118a24a84c6097932012dec7d7ac9",
+      "qa_status": {
+        "text_not_empty": true,
+        "speaker_turns_preserved": true,
+        "scriptural_citations_detected_count": 0,
+        "ready_for_llm_extraction": true,
+        "warnings": [
+          "Timestamp alignment pending.",
+          "Q&A detected — audience turns must not be extracted as authoritative claims."
+        ],
+        "full_lecture_context_required": true,
+        "target_segment_only_output_required": true,
+        "context_only_claim_extraction_blocked": true
+      },
+      "extraction_scope": "TARGET_SEGMENT_ONLY",
+      "full_lecture_context_required": true,
+      "context_role_in_llm_call": "TARGET_SEGMENT_WITH_FULL_LECTURE_READ_ONLY_CONTEXT",
+      "claim_extraction_from_context_allowed": false,
+      "emit_cross_segment_link_candidates": true,
+      "target_marker_start": "<<<EXTRACT THIS SEGMENT: 750608_MW_HONOLULU_S01>>>",
+      "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 750608_MW_HONOLULU_S01>>>",
+      "context_resolution_requirements": [
+        "speaker_attribution",
+        "question_answer_resolution",
+        "pronoun_reference_resolution",
+        "cross_segment_continuity",
+        "scriptural_citation_context"
+      ],
+      "audience_question_policy": "store_as_context_or_question_node_only; do_not_extract_as_authoritative_claim",
+      "output_policy": "emit_KG_objects_only_for_this_target_segment"
+    }
+  ],
+  "last_updated_for_partner": "2026-07-20",
+  "lecture_citation_policy": {
+    "lecture_topic_refs": "References from lecture title only.",
+    "segment_discussed_refs": "References actually discussed in a segment.",
+    "scriptural_citation_candidates": "Quoted, paraphrased, alluded, or referenced scriptures in transcript text.",
+    "citation_occurrences_must_remain_separate": true,
+    "quoted_source_authority_and_quoting_context_authority_must_both_be_preserved": true,
+    "do_not_auto_merge_citation_occurrences": true,
+    "example": {
+      "quoted_source_name": "Bhagavad-gītā",
+      "quoted_reference": "4.11",
+      "quoted_source_authority_code_candidate": "P0A",
+      "quoting_context_authority_code": "P0B"
+    }
+  }
+}
