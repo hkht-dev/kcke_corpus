@@ -111,13 +111,13 @@ export default function DayPage() {
     window.addEventListener("keydown", h); return () => window.removeEventListener("keydown", h);
   }, [prev, next, nav]);
 
-  if (!valid) return <Page><Empty>“{date}” is not a date. <Link to={to.today()} className="text-accent underline">See on this day</Link></Empty></Page>;
+  if (!valid) return <Page wide><Empty>“{date}” is not a date. <Link to={to.today()} className="text-accent underline">See on this day</Link></Empty></Page>;
   const total = (entry?.L?.length ?? 0) + (entry?.T?.length ?? 0);
   const stayLen = stay ? Math.round((isoToMs(stay.to) - isoToMs(stay.from)) / DAY) + 1 : 0;
   const stayDay = stay ? Math.round((isoToMs(date) - isoToMs(stay.from)) / DAY) + 1 : 0;
 
   return (
-    <Page>
+    <Page wide>
       <PageHeader crumbs={[{ label: "Timeline", to: to.timeline() }, { label: date.slice(0, 4), to: `${to.timeline()}?from=${date.slice(0, 4)}-01-01&to=${date.slice(0, 4)}-12-31` }, { label: fmtDate(date, { day: "numeric", month: "long" }) }]}
         eyebrow={`A day in the life · ${fmtDate(date, { weekday: "long" })}`} title={fmtDate(date)}
         lede={days.isLoading ? undefined : total ? <>

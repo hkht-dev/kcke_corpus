@@ -62,7 +62,7 @@ export default function UnitPage() {
   const { kind, id = "" } = useParams();
   if (!isKgKind(kind) || !id) {
     return (
-      <Page>
+      <Page wide>
         <PageHeader eyebrow="Knowledge view" title="No such item" crumbs={[{ label: "Knowledge", to: kgTo.hub() }, { label: "Unknown item" }]} />
         <Empty icon={<Sparkles />} title="This address does not name a text" action={<Link to={kgTo.hub()} className="btn">Explore the knowledge layer</Link>}>
           A knowledge view belongs to one verse, talk, letter or book chapter.
@@ -119,7 +119,7 @@ function UnitView({ kind, id, info }: { kind: KgKind; id: string; info: SourceIn
   );
 
   return (
-    <Page>
+    <Page wide>
       <PageHeader
         crumbs={[{ label: "Knowledge", to: kgTo.hub() }, { label: `${KIND_LABEL[kind]} notes` }, { label: info.title }]}
         eyebrow={<>Knowledge view · {KIND_LABEL[kind]}</>}

@@ -1,12 +1,13 @@
 /* WebGL globe (globe.gl + three). Lazy-loaded by GlobePage. No external textures: the earth is drawn from
-   the bundled world-atlas polygons with theme-aware colours. */
+   the bundled world-atlas polygons with theme-aware colours. Place names are HTML labels, so they are set in the
+   site's own type and keep their diacritics. */
 import { useEffect, useRef } from "react";
 import Globe, { type GlobeInstance } from "globe.gl";
 import { MeshPhongMaterial } from "three";
 import { interpolateRgb } from "d3";
-import { TALKS_LETTERS, alpha, type ThemeColors, type World } from "./shared";
+import { alpha, canRender3D, type ThemeColors, type World } from "./shared";
 
-export interface GPoint { slug: string; name: string; lat: number; lng: number; weight: number; visited: boolean }
+export interface GPoint { slug: string; name: string; lat: number; lng: number; weight: number; visited: boolean; /** second line of the hover label, e.g. "214 talks & letters"; "" for none */ note: string }
 export interface GArc { key: string; a: { lat: number; lng: number }; b: { lat: number; lng: number }; hot: boolean }
 export interface Globe3DProps {
   world: World; points: GPoint[]; arcs: GArc[];
@@ -15,20 +16,58 @@ export interface Globe3DProps {
   activeSlug: string | null; colors: ThemeColors; width: number; height: number;
   onSelect: (slug: string) => void; onFail?: () => void;
 }
-const plain = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
+type Tag = { kind: "here" | "name"; slug: string; lat: number; lng: number; name: string; size: number };
 const esc = (s: string) => s.replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch] ?? ch);
+const NAMES = 26;      // at most this many places are named at once; every place is named on hover and in the panel beside the globe
 
 export default function Globe3D({ world, points, arcs, current, focus, activeSlug, colors, width, height, onSelect, onFail }: Globe3DProps) {
   const elRef = useRef<HTMLDivElement>(null);
   const gRef = useRef<GlobeInstance | null>(null);
   const cb = useRef({ onSelect, onFail }); cb.current = { onSelect, onFail };
   const reduced = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  const data = useRef({ points, current, width, height }); data.current = { points, current, width, height };
+  const tags = useRef({ pool: new Map<string, Tag>(), here: null as Tag | null, shown: "", timer: 0 });
+
+  /* Which places to name: the largest first, each only where its label has room on screen right now (and is not at the
+     very edge of the globe). Labels already showing keep their turn, so the set stays calm while the globe turns. */
+  const relabel = () => {
+    const g = gRef.current; if (!g) return;
+    const { points, current, width: W, height: H } = data.current; const T = tags.current;
+    const pov = g.pointOfView(); const rad = Math.PI / 180;
+    const horizon = Math.acos(1 / (1 + Math.max(0.05, pov.altitude))) * 0.88;
+    const front = (lat: number, lng: number) => Math.acos(Math.max(-1, Math.min(1, Math.sin(pov.lat * rad) * Math.sin(lat * rad) + Math.cos(pov.lat * rad) * Math.cos(lat * rad) * Math.cos((lng - pov.lng) * rad)))) < horizon;
+    const max = points.reduce((m, p) => Math.max(m, p.weight), 1);
+    const boxes: [number, number, number, number][] = []; const names: Tag[] = [];
+    if (current) { const c = g.getScreenCoords(current.lat, current.lng, 0.04); const hw = current.name.length * 3.7 + 14; if (c) boxes.push([c.x - hw, c.y - 40, c.x + hw, c.y - 6]); }
+    const was = new Set(T.shown.split("#")[0].split("|").map((k) => k.split(":")[0]));
+    for (const p of [...points].sort((a, b) => +was.has(b.slug) - +was.has(a.slug) || b.weight - a.weight)) {
+      if (names.length >= NAMES) break;
+      if (p.name === current?.name || !front(p.lat, p.lng)) continue;      // the place he is in wears its own tag
+      const size = Math.round(10.5 + 3 * Math.sqrt(p.weight / max));
+      const c = g.getScreenCoords(p.lat, p.lng, 0.012); if (!c) continue;
+      const box: [number, number, number, number] = [c.x - 4, c.y - size * 0.75, c.x + 14 + p.name.length * size * 0.6, c.y + size * 0.75];
+      if (box[0] < 0 || box[2] > W || box[1] < 0 || box[3] > H || boxes.some((o) => box[0] < o[2] && box[2] > o[0] && box[1] < o[3] && box[3] > o[1])) continue;
+      boxes.push(box);
+      let t = T.pool.get(p.slug);
+      if (!t || t.size !== size || t.name !== p.name) T.pool.set(p.slug, (t = { kind: "name", slug: p.slug, lat: p.lat, lng: p.lng, name: p.name, size }));
+      names.push(t);
+    }
+    if (!current) T.here = null;
+    else if (!T.here || T.here.name !== current.name || T.here.lat !== current.lat || T.here.lng !== current.lng) T.here = { kind: "here", slug: "@here", lat: current.lat, lng: current.lng, name: current.name, size: 12 };
+    const full = `${names.map((t) => `${t.slug}:${t.size}`).sort().join("|")}#${T.here?.name ?? ""}`;
+    if (full === T.shown) return;      // nothing to change: the globe keeps its label elements
+    T.shown = full;
+    g.htmlElementsData(T.here ? [...names, T.here] : names);
+  };
+  const relabelSoon = () => { const T = tags.current; if (!T.timer) T.timer = window.setTimeout(() => { T.timer = 0; relabel(); }, 220); };
 
   useEffect(() => {
     const el = elRef.current; if (!el) return;
+    // ask first: a renderer that cannot get its context throws, and logs the failure, before anyone can catch it quietly
+    if (!canRender3D()) { cb.current.onFail?.(); return; }
     let g: GlobeInstance;
     try { g = new Globe(el, { animateIn: !reduced, waitForGlobeReady: false, rendererConfig: { antialias: true, alpha: true, powerPreference: "high-performance" } }); }
-    catch (e) { console.warn("Globe unavailable", e); cb.current.onFail?.(); return; }
+    catch { cb.current.onFail?.(); return; }
     gRef.current = g;
     g.backgroundColor("rgba(0,0,0,0)").showGlobe(true).showAtmosphere(true).atmosphereAltitude(0.17).showGraticules(true)
       .polygonsTransitionDuration(0).polygonAltitude(0.007)
@@ -38,16 +77,19 @@ export default function Globe3D({ world, points, arcs, current, focus, activeSlu
       .arcDashLength((d) => ((d as GArc).hot ? 0.45 : 1)).arcDashGap((d) => ((d as GArc).hot ? 0.18 : 0)).arcDashAnimateTime((d) => ((d as GArc).hot && !reduced ? 1500 : 0))
       .arcStroke((d) => ((d as GArc).hot ? 0.62 : 0.2))
       .ringLat("lat").ringLng("lng").ringAltitude(0.012).ringMaxRadius(4.5).ringPropagationSpeed(2.4).ringRepeatPeriod(reduced ? 0 : 850)
-      .labelLat("lat").labelLng("lng").labelText((d) => plain((d as GPoint).name)).labelIncludeDot(true).labelDotRadius(0.1).labelDotOrientation(() => "right").labelAltitude(0.012).labelResolution(2).labelsTransitionDuration(0)
-      .htmlLat("lat").htmlLng("lng").htmlAltitude(0.04)
+      .htmlLat("lat").htmlLng("lng").htmlAltitude((d) => ((d as Tag).kind === "here" ? 0.04 : 0.012)).htmlTransitionDuration(0)
       .htmlElement((d) => {
-        const n = document.createElement("div");
-        n.style.cssText = "pointer-events:none;transform:translate(-50%,-150%);white-space:nowrap;padding:3px 10px;border-radius:999px;font:600 12px 'Inter Variable',system-ui,sans-serif;background:var(--ink);color:var(--bg);box-shadow:0 4px 18px rgba(0,0,0,.35)";
-        n.textContent = (d as { name: string }).name; return n;
+        // the renderer owns the outer element's transform (it pins its centre to the place), so the tag is an inner element with its own offset
+        const t = d as Tag; const pin = document.createElement("div"); const n = document.createElement("span");
+        pin.style.cssText = "width:0;height:0;pointer-events:none";
+        n.style.cssText = t.kind === "here"
+          ? "position:absolute;left:0;bottom:12px;transform:translateX(-50%);white-space:nowrap;padding:3px 10px;border-radius:999px;font:600 12px 'Inter Variable',system-ui,sans-serif;background:var(--ink);color:var(--bg);box-shadow:0 4px 18px rgba(0,0,0,.35)"
+          : `position:absolute;left:8px;top:0;transform:translateY(-50%);white-space:nowrap;font:500 ${t.size}px 'Inter Variable',system-ui,sans-serif;color:var(--ink);text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 6px var(--bg)`;
+        n.textContent = t.name; pin.appendChild(n); return pin;
       })
-      .pointLabel((d) => { const p = d as GPoint; return `<div style="background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:500 12px 'Inter Variable',system-ui,sans-serif"><b>${esc(p.name)}</b><br/><span style="color:var(--muted)">${p.weight.toLocaleString("en-US")} ${esc(TALKS_LETTERS[p.weight === 1 ? 0 : 1])}</span></div>`; })
+      .pointLabel((d) => { const p = d as GPoint; return `<div style="background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:500 12px 'Inter Variable',system-ui,sans-serif"><b>${esc(p.name)}</b>${p.note ? `<br/><span style="color:var(--muted)">${esc(p.note)}</span>` : ""}</div>`; })
       .onPointClick((d) => cb.current.onSelect((d as GPoint).slug))
-      .onLabelClick((d) => cb.current.onSelect((d as GPoint).slug));
+      .onZoom(() => relabelSoon());
     const controls = g.controls();
     controls.autoRotate = !reduced; controls.autoRotateSpeed = 0.5; controls.enableDamping = true; controls.minDistance = 125; controls.maxDistance = 560;
     const stop = () => { controls.autoRotate = false; };
@@ -55,6 +97,7 @@ export default function Globe3D({ world, points, arcs, current, focus, activeSlu
     g.pointOfView({ lat: 22, lng: 58, altitude: 2.2 }, 0);
     return () => {
       el.removeEventListener("pointerdown", stop); el.removeEventListener("wheel", stop); el.removeEventListener("touchstart", stop); el.removeEventListener("keydown", stop);
+      window.clearTimeout(tags.current.timer); tags.current.timer = 0;
       try { g.pauseAnimation(); g._destructor(); } catch { /* already gone */ }
       el.replaceChildren(); gRef.current = null;
     };
@@ -79,8 +122,14 @@ export default function Globe3D({ world, points, arcs, current, focus, activeSlu
       .pointAltitude((d) => 0.01 + 0.11 * Math.sqrt((d as GPoint).weight / max))
       .pointRadius((d) => 0.2 + 0.62 * Math.sqrt((d as GPoint).weight / max))
       .pointColor((d) => { const p = d as GPoint; return p.slug === activeSlug ? colors.ink : p.visited ? colors.accent : alpha(colors.faint, 0.7); });
-    g.labelsData([...points].sort((a, b) => b.weight - a.weight).slice(0, 18).filter((p) => p.name !== current?.name)).labelSize((d) => 0.75 + 0.9 * Math.sqrt((d as GPoint).weight / max)).labelColor(() => alpha(colors.ink, 0.85));
-  }, [points, activeSlug, colors, current?.name]);
+  }, [points, activeSlug, colors]);
+
+  // the place he is in (rings + its tag), and the names of the largest places that have room
+  useEffect(() => {
+    const g = gRef.current; if (!g) return;
+    g.ringsData(current ? [current] : []).ringColor(() => (t: number) => alpha(colors.ink, Math.max(0, 1 - t)));
+    relabel();
+  }, [points, current, colors]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // route
   useEffect(() => {
@@ -88,25 +137,18 @@ export default function Globe3D({ world, points, arcs, current, focus, activeSlu
     g.arcsData(arcs).arcColor((d: object) => ((d as GArc).hot ? [colors.accent, colors.ink] : [alpha(colors.accent, 0.42), alpha(colors.accent, 0.42)]));
   }, [arcs, colors]);
 
-  // current location
-  useEffect(() => {
-    const g = gRef.current; if (!g) return;
-    g.ringsData(current ? [current] : []).ringColor(() => (t: number) => alpha(colors.ink, Math.max(0, 1 - t)));
-    g.htmlElementsData(current ? [current] : []);
-  }, [current, colors]);
-
   useEffect(() => {
     const g = gRef.current; if (!g || !focus) return;
     g.controls().autoRotate = false;
     g.pointOfView({ lat: focus.lat, lng: focus.lng, altitude: focus.altitude ?? 1.7 }, reduced ? 0 : 1000);
   }, [focus]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  useEffect(() => { const g = gRef.current; if (g && width > 0 && height > 0) g.width(width).height(height); }, [width, height]);
+  useEffect(() => { const g = gRef.current; if (g && width > 0 && height > 0) { g.width(width).height(height); relabelSoon(); } }, [width, height]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <>
-      <style>{".float-tooltip-kap{background:transparent!important;padding:0!important}"}</style>
-      <div ref={elRef} className="size-full cursor-grab active:cursor-grabbing" role="img" aria-label="Interactive globe of the places Śrīla Prabhupāda visited. The same information is available in the panel and on the places page." />
+      <style>{".float-tooltip-kap{background:transparent!important;padding:0!important;z-index:3}"}</style>
+      <div ref={elRef} className="size-full cursor-grab active:cursor-grabbing" role="img" aria-label="Interactive globe of the places Śrīla Prabhupāda visited, with the journeys between them. The same places are listed in the panel beside it and on the places page." />
     </>
   );
 }

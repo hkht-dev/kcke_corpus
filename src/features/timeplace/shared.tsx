@@ -131,23 +131,11 @@ export const KEY_DATES: KeyDate[] = [
 ];
 
 /* ------------------------------------------------------------------ talks and letters as chart series */
-/* Colour follows the collection: talks teal, letters rose. On their own those two tokens are hard to tell apart with
-   red–green colour blindness (OKLab ΔE 4.3 under simulated deuteranopia in the dark theme), so letters are never a plain
-   fill: they are drawn in a soft step of their colour under a diagonal hatch, they sit above the talks in a stack, and
-   every legend names them. As drawn the two fills are ΔE ≥ 18 apart under protanopia and deuteranopia in all themes. */
-export const LETTER_SOFT = "color-mix(in oklab, var(--c-letters) 34%, var(--surface))";
-export const TALK_FILL: CSSProperties = { backgroundColor: "var(--c-lectures)" };
-export const LETTER_FILL: CSSProperties = { backgroundColor: LETTER_SOFT, backgroundImage: "repeating-linear-gradient(135deg, var(--c-letters) 0 1.5px, transparent 1.5px 4px)" };
-export const seriesFill = (kind: "talks" | "letters"): CSSProperties => (kind === "letters" ? LETTER_FILL : TALK_FILL);
-/** The same hatch for SVG marks: put it in <defs> and fill letters with `url(#id)`. */
-export function LetterHatch({ id }: { id: string }) {
-  return (
-    <pattern id={id} width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
-      <rect width="4" height="4" style={{ fill: LETTER_SOFT }} />
-      <rect width="1.5" height="4" style={{ fill: "var(--c-letters)" }} />
-    </pattern>
-  );
-}
+/* Colour follows the collection: talks in the talks colour, letters in the letters colour, both as plain fills. On their
+   own those two tokens are hard to tell apart with red–green colour blindness (OKLab ΔE 4.3 under simulated deuteranopia
+   in the dark theme), so no chart here leaves the reading to colour: in a stack talks always sit below and letters above
+   with a gap between them, every legend names the two in that order, and every mark carries its numbers as text. */
+export const seriesFill = (kind: "talks" | "letters"): CSSProperties => ({ backgroundColor: kind === "letters" ? "var(--c-letters)" : "var(--c-lectures)" });
 /** Legend entry: the swatch as drawn in the chart, then the name (text stays in a text colour). */
 export function SeriesKey({ kind, children, className }: { kind: "talks" | "letters"; children?: ReactNode; className?: string }) {
   return (
@@ -177,12 +165,14 @@ export function distanceKm(a: { lat: number; lng: number }, b: { lat: number; ln
 
 /* ------------------------------------------------------------------ lanes */
 export type LaneKey = "letters" | "classes" | "walks" | "convo" | "other";
+/* One colour per collection: letters wear the letters colour and every kind of talk the talks colour. The kinds are told
+   apart by their own row, name and icon, never by a second colour. */
 export const LANES: { key: LaneKey; label: string; one: string; cssVar: string; color: keyof ThemeColors }[] = [
   { key: "letters", label: "Letters", one: "Letter", cssVar: "--c-letters", color: "letters" },
   { key: "classes", label: "Classes", one: "Class", cssVar: "--c-lectures", color: "lectures" },
-  { key: "walks", label: "Morning walks", one: "Morning walk", cssVar: "--c-verses", color: "verses" },
-  { key: "convo", label: "Conversations", one: "Conversation", cssVar: "--c-convo", color: "convo" },
-  { key: "other", label: "Other talks", one: "Talk", cssVar: "--c-books", color: "books" },
+  { key: "walks", label: "Morning walks", one: "Morning walk", cssVar: "--c-lectures", color: "lectures" },
+  { key: "convo", label: "Conversations", one: "Conversation", cssVar: "--c-lectures", color: "lectures" },
+  { key: "other", label: "Other talks", one: "Talk", cssVar: "--c-lectures", color: "lectures" },
 ];
 export const LANE_INDEX: Record<LaneKey, number> = { letters: 0, classes: 1, walks: 2, convo: 3, other: 4 };
 const CONVO = new Set(["room_conversation", "interview", "general_conversation", "discussion", "press_conference"]);
@@ -230,16 +220,6 @@ export function alpha(hex: string, a: number) {
   const f = h.length === 3 ? h.split("").map((x) => x + x).join("") : h;
   return `rgba(${parseInt(f.slice(0, 2), 16)},${parseInt(f.slice(2, 4), 16)},${parseInt(f.slice(4, 6), 16)},${a})`;
 }
-const PLACE_KEYS: (keyof ThemeColors)[] = ["lectures", "verses", "letters", "books", "convo", "accent"];
-/** Stable categorical colour for a place (drawn from the collection tokens, so it follows the theme). */
-export function placeColor(slug: string, c: ThemeColors): string {
-  let h = 0; for (let i = 0; i < slug.length; i++) h = (h * 31 + slug.charCodeAt(i)) >>> 0;
-  return c[PLACE_KEYS[h % PLACE_KEYS.length]] as string;
-}
-export function placeVar(slug: string): string {
-  let h = 0; for (let i = 0; i < slug.length; i++) h = (h * 31 + slug.charCodeAt(i)) >>> 0;
-  return ["var(--c-lectures)", "var(--c-verses)", "var(--c-letters)", "var(--c-books)", "var(--c-convo)", "var(--accent)"][h % 6];
-}
 
 /* ------------------------------------------------------------------ element size */
 export function useSize<T extends HTMLElement = HTMLDivElement>() {
@@ -254,6 +234,19 @@ export function useSize<T extends HTMLElement = HTMLDivElement>() {
     return () => ro.disconnect();
   }, [el]);
   return [setEl, size, el] as const;
+}
+
+/* ------------------------------------------------------------------ WebGL */
+/** Can this device give the 3D globe the drawing context its renderer asks for (WebGL 2, antialiased, transparent)?
+    Asked before the heavy chunk is used, so that a "no" leads quietly to the flat map instead of an error thrown by the renderer. */
+export function canRender3D(): boolean {
+  try {
+    const c = document.createElement("canvas");
+    const gl = c.getContext("webgl2", { alpha: true, antialias: true, powerPreference: "high-performance" });
+    if (!gl) return false;
+    gl.getExtension("WEBGL_lose_context")?.loseContext();      // hand the probe's context back at once
+    return true;
+  } catch { return false; }
 }
 
 /* ------------------------------------------------------------------ world geometry (bundled, no CDN) */

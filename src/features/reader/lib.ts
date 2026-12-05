@@ -60,11 +60,12 @@ export function verseEnd(v: RawVerse): number {
 const isInvocation = (id: string) => /^ISO_0+$/.test(id);
 /** verseLabel() of @/lib/refs, with the one verse that has no number named: "Īśo Invocation". */
 export const shortLabel = (id: string) => (isInvocation(id) ? "Īśo Invocation" : verseLabel(id));
-/** "Bg. 1.16–18" when the file is a range, else the plain label. */
-export function fullLabel(id: string, v?: RawVerse | null): string {
+/** "Bg. 1.16–18" when the file is a range, else the plain label. `v`: the verse file, or — before it has arrived —
+ *  its entry in the chapter index, which already knows the range. */
+export function fullLabel(id: string, v?: RawVerse | Pick<VerseStub, "id" | "label"> | null): string {
   const base = shortLabel(id);
   if (!v) return base;
-  const end = verseEnd(v), start = lastNum(id);
+  const end = "translation" in v ? verseEnd(v as RawVerse) : stubEnd(v as Pick<VerseStub, "id" | "label">), start = lastNum(id);
   return end > start ? `${base}–${end}` : base;
 }
 /** Long form for citations: "Bhagavad-gītā As It Is 2.13" */

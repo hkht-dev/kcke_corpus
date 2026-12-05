@@ -7,7 +7,7 @@ import { fmtDate, fold, to } from "@/lib/refs";
 import { useTimeLens } from "@/lib/store";
 import { cn } from "@/lib/cn";
 import { ForceGraph, type FGHandle, type FGLink, type FGNode } from "./ForceGraph";
-import { toConstellation, useCorrespondence, usePeopleNet, yearOf, type CorrRow, type NetLink, type NetNode, type PeopleNet } from "./lib";
+import { toConstellation, useCorrespondence, useRecordingNet, yearOf, type CorrRow, type NetNode, type PeopleNet } from "./lib";
 
 const key = (s: string, t: string) => `${s}|${t}`;
 const LETTERS = "--c-letters", TALKS = "--c-lectures";
@@ -56,7 +56,7 @@ function PersonRow({ name, sub, value, max, color, onClick }: { name: string; su
   );
 }
 
-function NetworkView({ net }: { net: PeopleNet }) {
+function NetworkView({ net, perFile }: { net: PeopleNet; perFile: boolean }) {
   const graph = useRef<FGHandle>(null);
   const lens = useTimeLens();
   const [minW, setMinW] = useState(4);
@@ -225,6 +225,11 @@ function NetworkView({ net }: { net: PeopleNet }) {
               <p className="mt-2 text-sm text-muted">
                 {nf(net.nodes.length)} people who appear at least three times in the letters and conversations. A line joins two people who spoke in the same recorded talks; {nf(links.length)} such ties are drawn. Correspondents who were never recorded in conversation drift at the rim.
               </p>
+              <p className="mt-2 text-xs text-faint">
+                {perFile
+                  ? "Talks are counted per transcript file here; a recording that is kept in two files counts twice."
+                  : "A recording that the archive keeps in two transcript files counts once, with the speakers of either file."}
+              </p>
               <p className="mt-2 text-sm text-muted">Drag to pan, scroll or pinch to zoom, drag a person to pull the web, select someone for details.</p>
               <h3 className="mb-1 mt-5 px-2 text-xs font-medium uppercase tracking-wider text-faint">Most connected · {periodLabel}</h3>
               {hubs.length === 0 ? <p className="px-2 text-sm text-muted">No shared conversations in this period.</p>
@@ -295,7 +300,7 @@ function CorrespondenceStrip({ rows }: { rows: CorrRow[] }) {
   }, [rows, sort]);
   const lo = yearOf(lens.from) ?? -Infinity, hi = yearOf(lens.to) ?? Infinity;
   const open = useCallback((slug: string) => navigate(to.person(slug)), [navigate]);
-  const total = rows.reduce((s, r) => s + r.total, 0);
+  const loose = rows.reduce((s, r) => s + r.undated, 0);
   const tab = (active: boolean) => cn("rounded-full px-3 py-1 text-sm transition-colors", active ? "bg-accent-soft text-accent" : "text-muted hover:text-ink");
 
   return (
@@ -303,7 +308,7 @@ function CorrespondenceStrip({ rows }: { rows: CorrRow[] }) {
       <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 id="corr-h" className="font-display text-2xl font-semibold text-ink sm:text-3xl">Who was written to, when, and how often</h2>
-          <p className="mt-2 max-w-3xl text-muted">The {rows.length} people who received the most letters — {nf(total)} letters in all. Each cell is one year; the deeper the colour, the more letters that year.</p>
+          <p className="mt-2 max-w-3xl text-muted">The {rows.length} people who received the most letters. Each cell is one year; the deeper the colour, the more letters that year.</p>
         </div>
         <div className="flex items-center gap-1 rounded-full border border-line bg-surface p-1" role="group" aria-label="Sort recipients">
           <button type="button" aria-pressed={sort === "total"} onClick={() => setSort("total")} className={tab(sort === "total")}>Most letters</button>
@@ -332,6 +337,10 @@ function CorrespondenceStrip({ rows }: { rows: CorrRow[] }) {
             {sorted.map((r, i) => <StripRow key={r.slug} row={r} rank={i + 1} years={years} max={max} lo={lo} hi={hi} place={r.places[0] ? placeName.get(r.places[0][0]) : undefined} onTip={setTip} onOpen={open} />)}
           </tbody>
         </table>
+        <p className="mt-3 text-xs text-faint">
+          A letter addressed to several of these people counts in the row of each.
+          {loose > 0 && <> The totals include the letters without a full date ({nf(loose)} across these rows); those stand in no year.</>}
+        </p>
       </div>
       {tip && (
         <div role="presentation" className="pointer-events-none fixed z-50 -translate-x-1/2 -translate-y-full rounded-lg border border-line bg-raised px-2.5 py-1.5 text-xs shadow-lg" style={{ left: tip.x, top: tip.y - 6 }}>
@@ -344,7 +353,7 @@ function CorrespondenceStrip({ rows }: { rows: CorrRow[] }) {
 }
 
 export default function NetworkPage() {
-  const net = usePeopleNet();
+  const net = useRecordingNet();
   const corr = useCorrespondence();
   return (
     <Page wide>
@@ -355,7 +364,7 @@ export default function NetworkPage() {
         lede="The circle around Śrīla Prabhupāda, drawn from the record itself: who spoke in the same conversations, who received letters, and how both changed from year to year."
         actions={<Link to={toConstellation()} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-sm text-muted hover:text-ink"><Orbit className="size-4" />Constellation</Link>}
       />
-      {net.isLoading ? <Loading label="Drawing the network…" /> : net.error || !net.data ? <ErrorState error={net.error ?? "The network index has not been generated yet (run scripts/build_graph.py)."} /> : <NetworkView net={net.data} />}
+      {net.isLoading ? <Loading label="Drawing the network…" /> : net.error || !net.data ? <ErrorState error={net.error ?? "The network index has not been generated yet (run scripts/build_graph.py)."} /> : <NetworkView net={net.data} perFile={net.perFile} />}
       {corr.data && corr.data.length > 0 && <CorrespondenceStrip rows={corr.data} />}
       {corr.error != null && !corr.isLoading && <div className="mt-10"><ErrorState error={corr.error} /></div>}
     </Page>

@@ -1,4 +1,4 @@
-/* /knowledge/review — pipeline health for the team: review status, extraction confidence, siddhānta flags by topic,
+/* /knowledge/review — "Review status" (nav label = h1, design ruling D93): the extraction's own status, extraction confidence, siddhānta flags by topic,
    coverage per collection and the most common validation warnings. */
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
@@ -54,11 +54,11 @@ export default function ReviewPage() {
   const sums = collections.reduce((a, [, c]) => ({ units: a.units + c.units, claims: a.claims + c.claims, flagged: a.flagged + c.flagged, conf: a.conf + c.avgConf * c.claims }), { units: 0, claims: 0, flagged: 0, conf: 0 });
 
   return (
-    <Page className="pb-14">
-      <PageHeader crumbs={[{ label: "Knowledge", to: kgTo.hub() }, { label: "Pipeline health" }]} eyebrow="For the team" title="Pipeline health"
-        lede="The state of the stage-4 extraction: how much of the corpus has been processed, how confident the extraction is, and what is waiting for review by senior devotees." />
+    <Page wide className="pb-14">
+      <PageHeader crumbs={[{ label: "Knowledge", to: kgTo.hub() }, { label: "Review status" }]} eyebrow="Knowledge layer" title="Review status"
+        lede="Where the extraction stands: how much of the corpus has been read, how confident the extraction is, and what is waiting for review by senior devotees." />
       <KgNotice className="mb-6" />
-      {review.isLoading || manifest.isLoading ? <Loading label="Reading the pipeline reports…" /> : review.isError && manifest.isError ? <KgPreparing what="The pipeline report" /> : (
+      {review.isLoading || manifest.isLoading ? <Loading label="Reading the review report…" /> : review.isError && manifest.isError ? <KgPreparing what="The review report" /> : (
         <>
           {m && (
             <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">

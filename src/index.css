@@ -41,7 +41,8 @@
    Component classes (all in @layer components, so any Tailwind utility on the same element wins):
    .card .card-hover .chip .glass .glass-strong .popover .glow .glow-aurora .gradient-text .gradient-text-aurora
    .gradient-border .grid-bg .grid-fade .aurora .kbd .btn .btn-primary .btn-ghost .btn-sm .btn-lg .btn-icon
-   .input .tab .skeleton .divider-ornament .eyebrow .prose-reading .deva .scrollbar-thin .no-print .print-only
+   .input .tab .skeleton .divider-ornament .eyebrow .label .h-section .h-card .measure .prose-reading .deva
+   .scrollbar-thin .no-print .print-only
    ════════════════════════════════════════════════════════════════════════════════════════════ */
 @theme {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
@@ -66,6 +67,7 @@
   --color-letters: var(--c-letters);
   --color-books: var(--c-books);
   --color-convo: var(--c-convo);
+  --color-songs: var(--c-songs);
 
   --color-success: var(--success);
   --color-warn: var(--warn);
@@ -100,7 +102,7 @@
   --bg: #0a0b14; --surface: #11131f; --raised: #1a1d2e;
   --ink: #f3efe6; --muted: #b9b5c6; --faint: #8d8aa0; --line: #262a41; --line-strong: #3a3f5e;
   --accent: #f6b94c; --accent-soft: #33270f; --accent-ink: #1a1204;
-  --c-verses: #f6b94c; --c-lectures: #3dd6c6; --c-letters: #ff8fab; --c-books: #93abff; --c-convo: #c4a3ff;
+  --c-verses: #f6b94c; --c-lectures: #3dd6c6; --c-letters: #ff8fab; --c-books: #93abff; --c-convo: #c4a3ff; --c-songs: #c4a3ff;
   --success: #4ade80; --warn: #fbbf24; --danger: #ff7a7a;
   --aurora-rose: #ff7eb6; --aurora-violet: #a78bfa; --aurora-teal: #2dd4bf;
   --ring: #f6b94c;
@@ -127,7 +129,7 @@
   --bg: #fbf8f1; --surface: #fffefb; --raised: #f3eee2;
   --ink: #16131f; --muted: #524d5e; --faint: #6b6577; --line: #e5dece; --line-strong: #d0c6b0;
   --accent: #a65206; --accent-soft: #fbe7c6; --accent-ink: #fffaf0;
-  --c-verses: #a25503; --c-lectures: #08736f; --c-letters: #b23158; --c-books: #3550b8; --c-convo: #6f41c2;
+  --c-verses: #a25503; --c-lectures: #08736f; --c-letters: #b23158; --c-books: #3550b8; --c-convo: #6f41c2; --c-songs: #6f41c2;
   --success: #137a39; --warn: #975b05; --danger: #c62828;
   --aurora-rose: #d6336c; --aurora-violet: #7048e8; --aurora-teal: #0c8f85;
   --ring: #a65206;
@@ -153,7 +155,7 @@
   --bg: #f3e9d2; --surface: #f9f1df; --raised: #e9dcbf;
   --ink: #30251a; --muted: #5a4a36; --faint: #6c5b42; --line: #d8c8a4; --line-strong: #c2ae84;
   --accent: #8e4504; --accent-soft: #efdab0; --accent-ink: #fff8ea;
-  --c-verses: #914b03; --c-lectures: #06655f; --c-letters: #a32b50; --c-books: #2f48a8; --c-convo: #63389f;
+  --c-verses: #914b03; --c-lectures: #06655f; --c-letters: #a32b50; --c-books: #2f48a8; --c-convo: #63389f; --c-songs: #63389f;
   --success: #166534; --warn: #855000; --danger: #b3261e;
   --aurora-rose: #b93a62; --aurora-violet: #6741b8; --aurora-teal: #0b7a70;
   --ring: #8e4504;
@@ -332,6 +334,17 @@
   .divider-ornament:empty { gap: 2.75rem; min-height: 1.25rem; background: var(--ornament) center / 1.125rem 1.125rem no-repeat; }
 
   .eyebrow { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+
+  /* One scale for headings and small labels, site-wide.
+     .eyebrow   the accent line above a page or section title — nothing else
+     .label     stat labels, rail headings, table headers, legends (never smaller than 12 px on a phone)
+     .h-section the heading of a section of a page;  .h-card  the title of a card;  list items use plain sans semibold
+     .measure   running serif text: about 71 characters a line */
+  .label { font-size: 0.6875rem; line-height: 1rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); }
+  @media (max-width: 639.98px) { .label { font-size: 0.75rem; } }
+  .h-section { font-family: var(--font-display); font-size: 1.5rem; line-height: 2rem; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); }
+  .h-card { font-family: var(--font-display); font-size: 1.125rem; line-height: 1.5rem; font-weight: 600; color: var(--ink); }
+  .measure { max-width: 41rem; }
   .print-only { display: none; }
 }
 
@@ -402,7 +415,7 @@
     color-scheme: light;
     --bg: #fff; --surface: #fff; --raised: #f3f3f3; --ink: #000; --muted: #222; --faint: #4a4a4a; --line: #c4c4c4; --line-strong: #8c8c8c;
     --accent: #000; --accent-soft: #ececec; --accent-ink: #fff; --ring: #000;
-    --c-verses: #000; --c-lectures: #000; --c-letters: #000; --c-books: #000; --c-convo: #000;
+    --c-verses: #000; --c-lectures: #000; --c-letters: #000; --c-books: #000; --c-convo: #000; --c-songs: #000;
     --grad-accent: linear-gradient(#000, #000); --grad-aurora: linear-gradient(#000, #000);
     --elev-1: none; --elev-2: none; --elev-3: none; --glow-accent: none; --glow-aurora: none; --aurora-opacity: 0; --grid-line: transparent;
     --reading-scale: 1 !important;

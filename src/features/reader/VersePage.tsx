@@ -13,6 +13,7 @@ import { BookmarkButton } from "@/components/BookmarkButton";
 import { cn } from "@/lib/cn";
 import { AuthorityBadge, BodySkeleton, btn, CopyButton, Eyebrow, iconBtn, NavArrow, Ornament, PrevNext, Segmented, SizeControl, SourceLink, TextSkeleton } from "./bits";
 import { authorityOf, canonicalId, editionOf, fullLabel, isBengali, isTyping, longLabel, shortLabel, stemKnown, translatorOf, useDocTitle, useReaderMode, useResolvedVerse, verseQuery, type ReadMode } from "./lib";
+import { useReadingFonts } from "./skeleton";
 import { VerseLayers, type Layers } from "./VerseLayers";
 import { VerseHub } from "./VerseHub";
 import { ShareCard } from "./ShareCard";
@@ -49,6 +50,7 @@ function Verse({ id }: { id: string }) {
   const layers = usePrefs((s) => s.layers);
   const { mode, setMode } = useReaderMode();
   const [share, setShare] = useState(false);
+  const fontsReady = useReadingFonts(book !== "CC");            // the text is drawn once, in its own faces (Devanāgarī has a web face; Bengali does not)
 
   /* ---- which file? The chapter index lists every file of the chapter, so a verse that is not a file of its own
      (one of a grouped range, or a mistaken number) is never asked for — nothing is fetched that can fail. ---- */
@@ -58,7 +60,7 @@ function Verse({ id }: { id: string }) {
   const q = useVerse(isFile ? id : undefined);
   const inGroup = !isFile && !!verses;
   const group = useResolvedVerse(inGroup ? id : null);
-  const v = q.data;
+  const v = fontsReady ? q.data : undefined;
   const failed = !inCorpus || q.isError || (inGroup && group.isError) || (!isFile && ch.isError);
 
   /* ---- neighbours from the chapter index (crossing into adjacent chapters at the edges) ---- */
@@ -115,8 +117,8 @@ function Verse({ id }: { id: string }) {
     return () => { document.documentElement.style.overflow = o; };
   }, [overlay]);
 
-  const label = fullLabel(id, v);
-  useDocTitle(v ? label : null);
+  const label = fullLabel(id, v ?? (i >= 0 && verses ? verses[i] : null));      // the chapter index knows a range before the file is in
+  useDocTitle(v || i >= 0 ? label : null);
   const citation = useCallback(() => {
     if (!v) return "";
     const text = (v.verse_text_iast || v.verse_text || "").trim();
@@ -181,7 +183,7 @@ function Verse({ id }: { id: string }) {
           <div className="mx-auto mt-10 flex max-w-3xl flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-line pt-5">
             <AuthorityBadge profile={v.authority_profile} />
             {edition && <span className="text-xs text-muted">{edition}</span>}
-            {nCites > 0 && <span className="text-xs tabular-nums text-muted">Cited {nf(nCites)}×</span>}
+            {nCites > 0 && <span title="Every passage that cites this verse: each passage of a talk, each letter, book chapter and purport" className="text-xs tabular-nums text-muted">Cited {nf(nCites)}×</span>}
             <Link to={chapterHref} className="inline-flex items-center gap-1.5 text-xs text-faint underline-offset-4 hover:text-accent hover:underline"><ScrollText className="size-3.5" />Read in chapter</Link>
             <SourceLink path={rawPath.verse(id)} />
           </div>
@@ -278,7 +280,7 @@ function Toolbar({ id, mode, setMode, scriptName, citation, onShare }: { id: str
         <CopyButton text={citation ?? ""} disabled={!citation} label="Copy with citation" icon={<Quote className="size-4" />} className={square} labelClassName="max-sm:sr-only" />
         <button type="button" onClick={onShare ?? undefined} disabled={!onShare} aria-label="Share card" className={cn(btn, square)}><ImageIcon className="size-4" /><span className="max-sm:hidden">Share card</span></button>
         {/* the embed feature arrives on its own; its place is kept so its neighbours do not move */}
-        <span className="inline-flex min-h-9 min-w-[5.6rem] justify-end"><EmbedButton kind="verse" id={id} className={btn} /></span>
+        <span className="inline-flex min-h-9 min-w-[5.6rem] justify-end max-sm:min-h-11"><EmbedButton kind="verse" id={id} className={cn(btn, "max-sm:h-11")} /></span>
       </div>
       <div className="hidden basis-full items-center justify-between gap-3 sm:flex">
         <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Layers shown">{chips()}</div>

@@ -10,6 +10,7 @@ import { SelectionToolbar } from "@/features/highlights/SelectionToolbar";
 import { Shortcuts } from "@/features/shell/Shortcuts";
 import { TimeLensChip } from "@/features/shell/TimeLens";
 import { recoverFromStaleChunks } from "@/features/shell/stale";
+import { useTabTitle } from "@/features/shell/title";
 import { JourneyBar } from "@/features/journeys/JourneyBar";
 import { Brand } from "./shell/Brand";
 import { MegaNav } from "./shell/MegaNav";
@@ -34,19 +35,8 @@ export function Layout() {
   useEffect(() => { const c = document.documentElement.classList; c.remove("light", "sepia", "dark"); c.add(theme); applyTheme(theme); }, [theme]);
   useEffect(() => { document.documentElement.style.setProperty("--reading-scale", String(readingScale)); }, [readingScale]);
   useEffect(() => setOpen(false), [loc.pathname]);
-  // Browser tab title follows the page heading, so every page gets a meaningful title (and "Continue reading" a label).
-  useEffect(() => {
-    const SITE = "Vāṇī Atlas"; let raf = 0;
-    const apply = () => {
-      const h = document.querySelector("main h1")?.textContent?.trim();
-      const t = h && h !== SITE ? `${h.slice(0, 90)} · ${SITE}` : `${SITE} — The Prabhupāda Corpus`;
-      if (document.title !== t) document.title = t;
-    };
-    const mo = new MutationObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(apply); });
-    mo.observe(document.getElementById("root")!, { childList: true, subtree: true, characterData: true });
-    apply();
-    return () => { mo.disconnect(); cancelAnimationFrame(raf); };
-  }, []);
+  // The tab title: the page's own if it sets one, else its name in the menu or its heading (features/shell/title).
+  useTabTitle(loc.key);
   useEffect(() => {
     const h = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setPalette(true); } };
     window.addEventListener("keydown", h); return () => window.removeEventListener("keydown", h);

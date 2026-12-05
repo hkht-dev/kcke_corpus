@@ -1,23 +1,49 @@
-import { memo, useMemo, useState } from "react";
+import { memo, useMemo, useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
 import * as d3 from "d3";
-import { ArrowLeft, FileJson, Mic, ScrollText, X } from "lucide-react";
-import { indexUrl, useLectureMap, useLetterMap, usePerson } from "@/lib/data";
-import { catLabel, to } from "@/lib/refs";
+import { ArrowLeft, BookOpenText, FileJson, Mic, ScrollText } from "lucide-react";
+import { indexUrl, useLectureMap, useLectures, useLetterMap, useLetters, usePerson } from "@/lib/data";
+import { catLabel, to, verseLabel } from "@/lib/refs";
 import type { LectureStub, LetterStub } from "@/lib/types";
 import { cn } from "@/lib/cn";
 import { Empty, ErrorState, Loading, Page, PageHeader, Stat, nf } from "@/components/ui";
+import { VerseRef } from "@/components/RichText";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { LensBanner, useLensFilter } from "@/features/shell/TimeLens";
-import { ChartTip, Segmented, VirtualGrid } from "./parts";
-import { MONTHS, activeYears, byDate, dateParts, inLensLoose, isFullDate, letterDate, monthKey, niceDate, plural, snippet, tint, useFilters, useWidth } from "./lib";
+import { s4To } from "@/lib/stage4";
+import { ChartTip, SectionTitle, Segmented, VirtualGrid } from "./parts";
+import {
+  MONTHS, activeYears, addressParts, byDate, dateParts, inLensLoose, isFullDate, isJointAddress, letterDate, monthKey, nameKeyStrict, niceDate, plural,
+  snippet, talkLooseDate, tint, useFilters, useWidth,
+} from "./lib";
+import { NoLayerMark, useLettersWithoutLayer } from "./layer";
+
+/* =====================================================================================
+   One person: the letters written to them and the talks in which they are heard.
+   What the numbers cover — one rule for the whole page:
+   · the time lens narrows everything (stats, portrait, tabs, list); the chart keeps every year and dims what lies outside;
+     wherever a number is narrowed, the figure for all years stands beside it;
+   · a recording kept in two transcript files is counted and listed once;
+   · a letter addressed to several people is on the page of each of them (the people index lists it there).
+   ===================================================================================== */
 
 type Item = { kind: "T"; id: string; d: string | null; letter?: LetterStub } | { kind: "L"; id: string; d: string | null; talk?: LectureStub };
 type TypeKey = "all" | "letters" | "talks";
+type Lens = ReturnType<typeof useLensFilter>;
+interface TallyRow { key: string; label: string; n: number; href?: string }
+const C = { letters: "var(--c-letters)", talks: "var(--c-lectures)" };
+
+function tally<X>(list: X[], of: (x: X) => { key: string; label: string; href?: string } | null): TallyRow[] {
+  const m = new Map<string, TallyRow>();
+  for (const x of list) { const k = of(x); if (!k) continue; const r = m.get(k.key); if (r) r.n++; else m.set(k.key, { ...k, n: 1 }); }
+  return [...m.values()].sort((a, b) => b.n - a.n || a.label.localeCompare(b.label));
+}
+const split = (list: Item[]) => { let T = 0; for (const it of list) if (it.kind === "T") T++; return { T, L: list.length - T }; };
 
 export default function PersonPage() {
   const { slug = "" } = useParams<{ slug: string }>();
   const person = usePerson(slug);
+  const letterList = useLetters(), talkList = useLectures();
   const letters = useLetterMap();
   const talks = useLectureMap();
   const [sp, setParams] = useFilters();
@@ -25,22 +51,68 @@ export default function PersonPage() {
   const order = sp.get("order") === "new" ? "new" : "old";
   const month = sp.get("m");
   const p = person.data;
+  const lens = useLensFilter();
+  const layer = useLettersWithoutLayer();
 
   const items = useMemo<Item[]>(() => {
-    if (!p) return [];
     const out: Item[] = [];
-    for (const id of p.letterIds ?? []) { const l = letters.data?.get(id); out.push({ kind: "T", id, d: letterDate({ id, d: l?.d ?? null }), letter: l }); }
-    for (const id of p.lectureIds ?? []) { const t = talks.data?.get(id); out.push({ kind: "L", id, d: t?.d ?? null, talk: t }); }
+    if (!p) return out;
+    for (const id of p.letterIds ?? []) { const l = letters.data?.get(id); out.push({ kind: "T", id, d: letterDate({ id, d: l?.d ?? null, dp: l?.dp }), letter: l }); }
+    const listed = new Set(p.lectureIds ?? []);
+    for (const id of p.lectureIds ?? []) {
+      const t = talks.data?.get(id);
+      if (t?.dupOf && listed.has(t.dupOf)) continue;            // the second transcript file of a recording that is already here
+      out.push({ kind: "L", id, d: t ? talkLooseDate(t) : null, talk: t });
+    }
     return out.sort((a, b) => byDate(a.d, b.d) || a.id.localeCompare(b.id));
   }, [p, letters.data, talks.data]);
-  // This page is about one person, so the stats and the activity chart stay whole; the list below follows the site-wide time lens.
-  const lens = useLensFilter();
+  const seen = useMemo(() => (lens.active ? items.filter((it) => inLensLoose(it.d, lens)) : items), [items, lens]);      // inside the time lens
+  const scope = useMemo(() => (month ? seen.filter((it) => monthKey(it.d) === month) : seen), [seen, month]);              // … and the chosen month
   const feed = useMemo(() => {
-    const f = items.filter((it) => inLensLoose(it.d, lens) && (type === "all" || (type === "letters") === (it.kind === "T")) && (!month || monthKey(it.d) === month));
-    return order === "new" ? f.reverse() : f;
-  }, [items, type, month, order, lens]);
-  const words = useMemo(() => items.reduce((s, it) => s + (it.kind === "T" ? it.letter?.wc ?? 0 : 0), 0), [items]);
-  const places = useMemo(() => new Set(items.flatMap((it) => (it.kind === "T" && it.letter?.loc ? [it.letter.loc] : []))).size, [items]);
+    const f = type === "all" ? scope : scope.filter((it) => (type === "letters") === (it.kind === "T"));
+    return order === "new" ? [...f].reverse() : f;
+  }, [scope, type, order]);
+  const total = useMemo(() => split(items), [items]);
+  const inLens = useMemo(() => split(seen), [seen]);
+  const tab = useMemo(() => split(scope), [scope]);
+
+  // the portrait: drawn from what the time lens leaves
+  const portrait = useMemo<PortraitData>(() => {
+    const ls = seen.flatMap((it) => (it.kind === "T" && it.letter ? [{ d: it.d, l: it.letter }] : []));
+    const ts = seen.flatMap((it) => (it.kind === "L" && it.talk ? [it.talk] : []));
+    // a letter known only to its year or month sorts at the start of that period, so it cannot say which letter came first
+    const full = ls.filter((x) => isFullDate(x.d));
+    const dated = full.length ? full : ls.filter((x) => dateParts(x.d));
+    let words = 0; for (const x of ls) words += x.l.wc;
+    const cited = new Map<string, number>(); let citing = 0;
+    for (const x of ls) { if (x.l.refs.length) citing++; for (const v of x.l.refs) cited.set(v, (cited.get(v) ?? 0) + 1); }
+    return {
+      words, first: dated[0], last: dated.length > 1 ? dated[dated.length - 1] : undefined,
+      longest: ls.length > 2 ? ls.reduce((a, b) => (b.l.wc > a.l.wc ? b : a)) : undefined,
+      from: tally(ls, (x) => (x.l.loc ? { key: x.l.place ?? `~${x.l.loc}`, label: x.l.loc, href: x.l.place ? to.place(x.l.place) : undefined } : null)),
+      verses: [...cited].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])), citing,
+      occasions: tally(ts, (t) => ({ key: t.cat, label: catLabel(t.cat) })),
+      heardAt: tally(ts, (t) => (t.loc ? { key: t.place ?? `~${t.loc}`, label: t.loc, href: t.place ? to.place(t.place) : undefined } : null)),
+    };
+  }, [seen]);
+
+  // how the letters of this person are filed (all years)
+  const filing = useMemo(() => {
+    if (!p || !letters.data || isJointAddress(p.name)) return null;
+    const own = new Set(p.letterIds ?? []);
+    let shared = 0, underOther = 0;
+    for (const id of own) { const l = letters.data.get(id); if (!l || !isJointAddress(l.to)) continue; shared++; if (l.toSlug !== p.slug) underOther++; }
+    // letters that name this person inside an address the index keeps as one entry, and so are not on this page
+    const keys = new Set([p.name, ...(p.aliases ?? [])].map(nameKeyStrict).filter(Boolean));
+    const inGroups: LetterStub[] = [];
+    for (const l of letters.data.values()) {
+      if (own.has(l.id) || !isJointAddress(l.to)) continue;
+      if (addressParts(l.to).some((part) => keys.has(nameKeyStrict(part)))) inGroups.push(l);
+    }
+    inGroups.sort((a, b) => byDate(letterDate(a), letterDate(b)) || a.id.localeCompare(b.id));
+    return { shared, underOther, inGroups };
+  }, [p, letters.data]);
+  const bare = useMemo(() => (p && layer.none ? (p.letterIds ?? []).filter((id) => layer.none!.has(id)).length : 0), [p, layer.none]);
 
   if (person.isLoading) return <Page><Loading label="Finding this person…" /></Page>;
   if (person.error || !p) {
@@ -52,47 +124,92 @@ export default function PersonPage() {
       </Page>
     );
   }
-  const nLetters = p.letterIds?.length ?? p.letters; const nTalks = p.lectureIds?.length ?? p.talks;
+  const nLetters = p.letterIds?.length ?? p.letters; const nFiles = p.lectureIds?.length ?? p.talks;
   const years = activeYears(p);
-  const indexLoading = (nLetters > 0 && letters.isLoading) || (nTalks > 0 && talks.isLoading) || (!letters.data && !talks.data);
+  // both lists are needed before anything can be counted honestly (dates, duplicate recordings)
+  const ready = !((nLetters > 0 && !letters.data && !letterList.isError) || (nFiles > 0 && !talks.data && !talkList.isError));
+  const nTalks = ready ? total.L : nFiles;
+  const twice = nFiles - nTalks;                          // transcript files that repeat a recording already counted
   const monthLabel = month ? `${MONTHS[+month.slice(5) - 1] ?? ""} ${month.slice(0, 4)}` : "";
+  const ofAll = (n: number) => (lens.active && ready ? <>of {nf(n)} in all years</> : undefined);
+  const places = portrait.from.length;
+  const showFiling = !!filing && (filing.shared > 0 || filing.inGroups.length > 0);
 
   return (
     <Page wide>
       <PageHeader
         crumbs={[{ label: "Letters", to: to.letters() }, { label: "People", to: to.people() }, { label: p.name }]}
-        eyebrow={nLetters > 0 && nTalks > 0 ? "Correspondent & voice in the talks" : nLetters > 0 ? "Correspondent" : "Voice in the talks"}
+        eyebrow={nLetters > 0 && nFiles > 0 ? "Correspondent & voice in the talks" : nLetters > 0 ? "Correspondent" : "Voice in the talks"}
         title={p.name}
         lede={p.aliases?.length ? <span className="text-base">Also appears as {p.aliases.map((a, i) => <span key={a}>{i > 0 && ", "}<span className="text-ink">{a}</span></span>)}</span> : undefined}
         actions={<BookmarkButton kind="person" id={p.slug} title={p.name} href={to.person(p.slug)} />}
       />
 
+      <LensBanner className="mb-4" />
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="Letters received" value={nf(nLetters)} sub={nLetters > 0 ? <Link to={`${to.letters()}?to=${encodeURIComponent(p.slug)}`} className="hover:text-accent">Open in the letter explorer →</Link> : undefined} />
-        <Stat label="Talks with their voice" value={nf(nTalks)} sub={nTalks > 0 ? "Recorded talks & conversations" : undefined} />
-        <Stat label="Active" value={years ?? "—"} sub={p.first && p.last ? `${niceDate(p.first, true)} → ${niceDate(p.last, true)}` : undefined} />
-        <Stat label="Words written to them" value={nf(words)} sub={places > 0 ? `from ${plural(places, "place")}` : undefined} />
+        <Stat label="Letters received" value={nf(lens.active && ready ? inLens.T : nLetters)}
+          sub={ofAll(nLetters) ?? (nLetters > 0 ? <Link to={`${to.letters()}?to=${encodeURIComponent(p.slug)}`} className="hover:text-accent">Open in the letter explorer →</Link> : undefined)} />
+        <Stat label="Talks with their voice" value={nf(lens.active && ready ? inLens.L : nTalks)}
+          sub={ofAll(nTalks) ?? (twice > 0 ? `${nf(nFiles)} transcript files; each recording counted once` : nTalks > 0 ? "Recorded talks & conversations" : undefined)} />
+        <Stat label={lens.active ? "In the record · all years" : "In the record"} value={years ?? "—"} sub={p.first && p.last ? `${niceDate(p.first, true)} → ${niceDate(p.last, true)}` : undefined} />
+        {nLetters > 0
+          ? <Stat label="Words written to them" value={ready ? nf(portrait.words) : "—"} sub={ready && places > 0 ? `from ${plural(places, "place")}${lens.active ? " in this period" : ""}` : undefined} />
+          : <Stat label="Heard at" value={ready ? plural(portrait.heardAt.length, "place") : "—"} sub={ready && portrait.heardAt[0] ? `most often ${portrait.heardAt[0].label}` : undefined} />}
       </div>
 
-      {indexLoading ? <Loading label="Collecting letters and talks…" /> : (
+      {!ready ? <Loading label="Collecting letters and talks…" /> : (
         <>
-          <ActivityTimeline items={items} month={month} onMonth={(m) => setParams({ m })} />
+          <Portrait p={portrait} lensOn={lens.active} letters={inLens.T} talks={inLens.L} />
+          <ActivityTimeline items={items} lens={lens} month={month} onMonth={(m) => setParams({ m })} />
+
+          {(showFiling || bare > 0) && (
+            <section aria-label="How these letters are filed" className="mt-3 space-y-2 rounded-2xl border border-line bg-surface/60 px-4 py-3 text-sm leading-relaxed text-muted">
+              {filing && filing.shared > 0 && (
+                <p>
+                  <b className="font-semibold text-ink">Shared letters.</b>{" "}
+                  {filing.shared === nLetters ? (nLetters === 1 ? "The letter is" : `All ${nf(nLetters)} letters are`) : `${nf(filing.shared)} of the ${nf(nLetters)} letters ${filing.shared === 1 ? "is" : "are"}`} addressed
+                  to {p.name} together with others.
+                  {filing.underOther > 0 && <> In the letter index {filing.underOther === filing.shared ? (filing.shared === 1 ? "it stands" : "they stand") : `${nf(filing.underOther)} of them ${filing.underOther === 1 ? "stands" : "stand"}`} under another recipient's name; here {filing.underOther === 1 ? "it is" : "they are"} counted all the same.</>}
+                </p>
+              )}
+              {filing && filing.inGroups.length > 0 && (
+                <p>
+                  <b className="font-semibold text-ink">Not counted here.</b>{" "}
+                  {plural(filing.inGroups.length, "more letter")} {filing.inGroups.length === 1 ? "names" : "name"} {p.name} inside a longer address that the index keeps as one entry (matched by name, so a namesake is possible):{" "}
+                  {filing.inGroups.slice(0, 4).map((l, i) => (
+                    <span key={l.id}>{i > 0 && " · "}<Link to={to.letter(l.id)} className="text-ink underline decoration-line underline-offset-4 hover:text-accent hover:decoration-accent">{niceDate(letterDate(l), true)}, to {l.to.length > 46 ? `${l.to.slice(0, 44).replace(/[\s,;]+$/, "")}…` : l.to}</Link></span>
+                  ))}
+                  {filing.inGroups.length > 4 && <> · and {nf(filing.inGroups.length - 4)} more</>}
+                </p>
+              )}
+              {bare > 0 && (
+                <p>
+                  <b className="font-semibold text-ink">Knowledge layer.</b>{" "}
+                  {nLetters === 1 ? "This letter has" : bare === nLetters ? `All ${nf(nLetters)} letters are still without` : `${nf(bare)} of the ${nf(nLetters)} letters ${bare === 1 ? "has" : "have"}`}{bare === nLetters && nLetters > 1 ? " a knowledge layer" : " no knowledge layer yet"} (stage 4 not extracted).
+                  {" "}In the list {bare === 1 ? "it carries" : "they carry"} the mark <span aria-hidden className="mx-0.5 inline-block size-2.5 rounded-full border border-danger align-[-1px]" /><span className="sr-only">“Knowledge layer not extracted yet”</span>.{" "}
+                  <Link to={s4To.collection("letters")} className="text-accent hover:underline">Stage 4 status of the letters →</Link>
+                </p>
+              )}
+            </section>
+          )}
 
           <div className="mb-4 mt-8 flex flex-wrap items-center gap-2">
             <h2 className="mr-auto font-display text-xl font-semibold text-ink sm:text-2xl">In date order</h2>
-            {month && (
-              <button type="button" onClick={() => setParams({ m: null })} className="inline-flex h-9 items-center gap-1.5 rounded-full border border-accent/60 bg-accent-soft px-3 text-sm text-accent">
-                {monthLabel}<X className="size-3.5" aria-hidden /><span className="sr-only">Clear month filter</span>
-              </button>
-            )}
+            <MonthPicker items={seen} month={month} onMonth={(m) => setParams({ m })} />
             <Segmented label="Show" value={type} onChange={(v) => setParams({ type: v === "all" ? null : v })}
-              options={[{ value: "all", label: <>All <span className="tabular-nums text-faint">{nf(nLetters + nTalks)}</span></> }, { value: "letters", label: <>Letters <span className="tabular-nums text-faint">{nf(nLetters)}</span></> }, { value: "talks", label: <>Talks <span className="tabular-nums text-faint">{nf(nTalks)}</span></> }]} />
+              options={[{ value: "all", label: <>All <span className="tabular-nums text-faint">{nf(tab.T + tab.L)}</span></> }, { value: "letters", label: <>Letters <span className="tabular-nums text-faint">{nf(tab.T)}</span></> }, { value: "talks", label: <>Talks <span className="tabular-nums text-faint">{nf(tab.L)}</span></> }]} />
             <Segmented label="Order" value={order} onChange={(v) => setParams({ order: v === "old" ? null : v })} options={[{ value: "old", label: "Oldest" }, { value: "new", label: "Newest" }]} />
           </div>
-          <LensBanner className="mb-4" />
+          {(lens.active || month) && (
+            <p className="-mt-2 mb-4 text-xs text-muted" aria-live="polite">
+              {nf(tab.T + tab.L)} of {nf(total.T + total.L)} {total.T + total.L === 1 ? "item" : "items"}
+              {month ? <> · {monthLabel} · <button type="button" onClick={() => setParams({ m: null })} className="text-accent hover:underline">show every month</button></> : null}
+              {lens.active ? <> · within the time lens ({lens.label})</> : null}
+            </p>
+          )}
           {feed.length === 0
             ? <Empty>Nothing of this kind{month ? ` in ${monthLabel}` : ""}{lens.active ? " within the time lens" : ""}.</Empty>
-            : <VirtualGrid label={`Letters and talks: ${p.name}`} items={feed} rowHeight={124} minCol={360} maxCols={2} render={(it) => <FeedCard key={it.kind + it.id} it={it} />} />}
+            : <VirtualGrid label={`Letters and talks: ${p.name}`} items={feed} rowHeight={124} minCol={360} maxCols={2} render={(it) => <FeedCard key={it.kind + it.id} it={it} bare={it.kind === "T" && !!layer.none?.has(it.id)} />} />}
         </>
       )}
       <p className="mt-8 text-xs text-faint">
@@ -102,7 +219,7 @@ export default function PersonPage() {
   );
 }
 
-const FeedCard = memo(function FeedCard({ it }: { it: Item }) {
+const FeedCard = memo(function FeedCard({ it, bare }: { it: Item; bare?: boolean }) {
   const isLetter = it.kind === "T";
   const stub = isLetter ? it.letter : it.talk;
   const href = isLetter ? to.letter(it.id) : to.lecture(it.id);
@@ -114,7 +231,7 @@ const FeedCard = memo(function FeedCard({ it }: { it: Item }) {
       </div>
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex min-w-0 items-center gap-1.5 text-xs text-muted">
-          {isFullDate(it.d) ? <Link to={to.day(it.d)} className="relative z-10 shrink-0 font-medium tabular-nums hover:text-accent">{niceDate(it.d, true)}</Link> : <span className="shrink-0 font-medium">{niceDate(it.d)}</span>}
+          {isFullDate(it.d) ? <Link to={to.day(it.d)} className="relative z-10 shrink-0 font-medium tabular-nums hover:text-accent">{niceDate(it.d, true)}</Link> : <span className="shrink-0 font-medium">{niceDate(it.d, true)}</span>}
           {loc && <span aria-hidden className="text-faint">·</span>}
           {loc && (place ? <Link to={to.place(place)} className="relative z-10 truncate hover:text-accent">{loc}</Link> : <span className="truncate">{loc}</span>)}
           <span className="ml-auto shrink-0 pl-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-faint">{isLetter ? "Letter" : it.talk ? catLabel(it.talk.cat) : "Talk"}</span>
@@ -124,18 +241,134 @@ const FeedCard = memo(function FeedCard({ it }: { it: Item }) {
             ? <p className="line-clamp-2 font-serif text-[15px] leading-snug text-ink/90 group-hover:text-ink">{it.letter ? snippet(it.letter.sn) : it.id}</p>
             : <p className="line-clamp-2 font-display text-[17px] font-semibold leading-snug text-ink group-hover:text-accent">{it.talk?.t || it.id}</p>}
         </Link>
-        <div className="mt-auto flex items-center gap-3 pt-1.5 text-xs text-faint">
-          {stub && <span className="tabular-nums">{nf(stub.wc)} words</span>}
-          {stub && stub.refs.length > 0 && <span className="tabular-nums">{plural(stub.refs.length, "verse")} cited</span>}
-          {!isLetter && it.talk?.qa && <span>Q&amp;A</span>}
+        <div className="mt-auto flex min-w-0 items-center gap-3 pt-1.5 text-xs text-faint">
+          {stub && <span className="shrink-0 tabular-nums">{nf(stub.wc)} words</span>}
+          {stub && stub.refs.length > 0 && <span className="shrink-0 tabular-nums">{plural(stub.refs.length, "verse")} cited</span>}
+          {!isLetter && it.talk?.qa && <span className="shrink-0">Q&amp;A</span>}
+          {isLetter && it.letter && isJointAddress(it.letter.to) && <span className="min-w-0 truncate">To {it.letter.to}</span>}
+          {bare && <NoLayerMark id={it.id} />}
         </div>
       </div>
     </article>
   );
 });
 
+/* ---------- portrait ---------- */
+type Dated = { d: string | null; l: LetterStub };
+interface PortraitData {
+  words: number; first?: Dated; last?: Dated; longest?: Dated;
+  from: TallyRow[]; verses: [string, number][]; citing: number; occasions: TallyRow[]; heardAt: TallyRow[];
+}
+const VERSE = "inline-flex items-center gap-1.5 rounded-full border border-verses/40 bg-verses/10 px-2.5 py-1 font-sans text-xs font-medium text-ink no-underline hover:border-verses";
+
+/** The correspondence and the voice at a glance: first and last letter, where the letters were written, the verses they cite, the occasions of the talks. */
+function Portrait({ p, lensOn, letters, talks }: { p: PortraitData; lensOn: boolean; letters: number; talks: number }) {
+  const cards: ReactNode[] = [];
+  if (letters > 0 && p.first) {
+    const row = (label: string, x: Dated, note?: string) => (
+      <li className="flex items-baseline gap-3">
+        <span className="w-[4.75rem] shrink-0 text-xs text-faint">{label}</span>
+        <Link to={to.letter(x.l.id)} className="group min-w-0 flex-1">
+          <span className="text-ink underline decoration-line underline-offset-4 group-hover:text-accent group-hover:decoration-accent">{niceDate(x.d, true)}</span>
+          <span className="text-faint">{x.l.loc ? ` · ${x.l.loc}` : ""}{note ? ` · ${note}` : ""}</span>
+        </Link>
+      </li>
+    );
+    cards.push(
+      <section key="span" className="card p-4" aria-label="The correspondence">
+        <SectionTitle aside={<span className="tabular-nums">{plural(letters, "letter")}</span>}>The correspondence</SectionTitle>
+        <ul className="space-y-2 text-sm">
+          {row(p.last ? "First letter" : "The letter", p.first)}
+          {p.last && row("Last letter", p.last)}
+          {p.longest && row("Longest", p.longest, `${nf(p.longest.l.wc)} words`)}
+        </ul>
+        <p className="mt-3 text-xs text-faint">{nf(p.words)} words in all{letters > 1 ? `, about ${nf(Math.round(p.words / letters))} to a letter` : ""}.</p>
+      </section>,
+    );
+  }
+  if (p.from.length > 0) cards.push(<TallyCard key="from" title="Written from" aside={plural(p.from.length, "place")} rows={p.from} color={C.letters} unit="letter" />);
+  if (p.verses.length > 0) {
+    const ranked = p.verses[0][1] > 1;
+    cards.push(
+      <section key="verses" className="card p-4" aria-label="Verses cited in the letters">
+        <SectionTitle aside={<>{plural(p.verses.length, "verse")} in {plural(p.citing, "letter")}</>}>Verses cited in the letters</SectionTitle>
+        <ul className="flex flex-wrap gap-1.5">
+          {p.verses.slice(0, 12).map(([v, n]) => (
+            <li key={v}>
+              <VerseRef id={v} className={VERSE}>
+                <BookOpenText className="size-3 text-verses" aria-hidden />{verseLabel(v)}
+                {ranked && <span className="tabular-nums text-muted" title={`Cited in ${plural(n, "letter")}`}>{n}<span className="sr-only"> {n === 1 ? "letter" : "letters"}</span></span>}
+              </VerseRef>
+            </li>
+          ))}
+        </ul>
+        {(ranked || p.verses.length > 12) && (
+          <p className="mt-2 text-xs text-faint">
+            {ranked ? "The number is how many of the letters cite the verse." : ""}
+            {p.verses.length > 12 ? `${ranked ? " " : ""}${ranked ? "The twelve cited most are shown" : "Twelve are shown"}; ${nf(p.verses.length - 12)} more are cited.` : ""}
+          </p>
+        )}
+      </section>,
+    );
+  }
+  if (talks > 0 && p.occasions.length > 0) cards.push(<TallyCard key="occ" title="Heard in" aside={plural(talks, "talk")} rows={p.occasions} color={C.talks} unit="talk" more="more kind" />);
+  if (talks > 0 && p.heardAt.length > 1) cards.push(<TallyCard key="at" title="Heard at" aside={plural(p.heardAt.length, "place")} rows={p.heardAt} color={C.talks} unit="talk" />);
+  if (!cards.length) return null;
+  // rows of three, or of two when that fills the last row: 1 · 2 · 3 · 2+2 · 3+2
+  const n = cards.length;
+  const span = (i: number) => cn(
+    n === 1 ? "md:col-span-2 xl:col-span-6" : n === 2 || n === 4 ? "xl:col-span-3" : n === 5 && i >= 3 ? "xl:col-span-3" : "xl:col-span-2",
+    n % 2 === 1 && n > 1 && i === n - 1 && "md:max-xl:col-span-2",
+  );
+  return (
+    <section aria-label={lensOn ? "Portrait, within the time lens" : "Portrait"} className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-6">
+      {cards.map((c, i) => <div key={i} className={cn("min-w-0 [&>section]:h-full", span(i))}>{c}</div>)}
+    </section>
+  );
+}
+
+function TallyCard({ title, aside, rows, color, unit, more = "more place" }: { title: string; aside: ReactNode; rows: TallyRow[]; color: string; unit: string; more?: string }) {
+  const top = rows[0]?.n ?? 1; const shown = rows.slice(0, 6);
+  return (
+    <section className="card p-4" aria-label={title}>
+      <SectionTitle aside={aside}>{title}</SectionTitle>
+      <ol className="space-y-1.5">
+        {shown.map((r) => (
+          <li key={r.key} className="grid grid-cols-[minmax(0,9.5rem)_minmax(0,1fr)_2.5rem] items-center gap-2 text-sm">
+            {r.href ? <Link to={r.href} className="truncate text-ink hover:text-accent">{r.label}</Link> : <span className="truncate text-ink">{r.label}</span>}
+            <span aria-hidden className="h-2 rounded-r-[4px]" style={{ width: `${Math.max(2, (r.n / top) * 100)}%`, background: color }} />
+            <span className="text-right tabular-nums text-muted">{nf(r.n)}<span className="sr-only"> {r.n === 1 ? unit : `${unit}s`}</span></span>
+          </li>
+        ))}
+      </ol>
+      {rows.length > shown.length && <p className="mt-2 text-xs text-faint">and {plural(rows.length - shown.length, more)}</p>}
+    </section>
+  );
+}
+
+/* ---------- month filter: the keyboard and touch way into what the chart offers by pointer ---------- */
+function MonthPicker({ items, month, onMonth }: { items: Item[]; month: string | null; onMonth: (m: string | null) => void }) {
+  const months = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const it of items) { const k = monthKey(it.d); if (k) m.set(k, (m.get(k) ?? 0) + 1); }
+    return [...m].sort((a, b) => a[0].localeCompare(b[0]));
+  }, [items]);
+  if (months.length < 2 && !month) return null;
+  const label = (k: string) => `${MONTHS[+k.slice(5) - 1] ?? ""} ${k.slice(0, 4)}`;
+  return (
+    <label className={cn("flex h-9 items-center gap-2 rounded-full border bg-surface pl-3.5 pr-2 text-sm", month ? "border-accent/60 text-ink" : "border-line text-muted")}>
+      <span className="text-faint">Month</span>
+      <select value={month ?? ""} onChange={(e) => onMonth(e.target.value || null)} className="h-full max-w-[9.5rem] cursor-pointer rounded-full bg-transparent pr-1 font-medium text-ink focus:outline-none">
+        <option value="" className="bg-surface text-ink">Every month</option>
+        {month && !months.some(([k]) => k === month) && <option value={month} className="bg-surface text-ink">{label(month)} (0)</option>}
+        {months.map(([k, n]) => <option key={k} value={k} className="bg-surface text-ink">{label(k)} ({n})</option>)}
+      </select>
+    </label>
+  );
+}
+
 /** Letters received (up) and talks spoken in (down) per month, on one shared count scale. Click a month to filter the feed. */
-function ActivityTimeline({ items, month, onMonth }: { items: Item[]; month: string | null; onMonth: (m: string | null) => void }) {
+function ActivityTimeline({ items, lens, month, onMonth }: { items: Item[]; lens: Lens; month: string | null; onMonth: (m: string | null) => void }) {
   const [ref, width] = useWidth<HTMLDivElement>();
   const [hover, setHover] = useState<number | null>(null);
   const model = useMemo(() => {
@@ -148,12 +381,23 @@ function ActivityTimeline({ items, month, onMonth }: { items: Item[]; month: str
     }
     if (!counts.size) return null;
     const months: { key: string; y: number; m: number; letters: number; talks: number }[] = [];
-    for (let y = y0; y <= y1; y++) for (let m = 1; m <= 12; m++) { const key = `${y}-${String(m).padStart(2, "0")}`; const c = counts.get(key); months.push({ key, y, m, letters: c?.[0] ?? 0, talks: c?.[1] ?? 0 }); }
-    return { months, y0, y1, undated, maxL: d3.max(months, (d) => d.letters) ?? 0, maxT: d3.max(months, (d) => d.talks) ?? 0 };
+    const perYear: { y: number; letters: number; talks: number }[] = [];
+    for (let y = y0; y <= y1; y++) {
+      const yr = { y, letters: 0, talks: 0 };
+      for (let m = 1; m <= 12; m++) {
+        const key = `${y}-${String(m).padStart(2, "0")}`; const c = counts.get(key);
+        months.push({ key, y, m, letters: c?.[0] ?? 0, talks: c?.[1] ?? 0 }); yr.letters += c?.[0] ?? 0; yr.talks += c?.[1] ?? 0;
+      }
+      perYear.push(yr);
+    }
+    const peakL = months.reduce((a, b) => (b.letters > a.letters ? b : a)), peakT = months.reduce((a, b) => (b.talks > a.talks ? b : a));
+    return { months, perYear, y0, y1, undated, maxL: peakL.letters, maxT: peakT.talks, peakL, peakT, nL: d3.sum(months, (d) => d.letters), nT: d3.sum(months, (d) => d.talks) };
   }, [items]);
   if (!model) return null;
 
   const { months, maxL, maxT } = model;
+  // a month wholly outside the time lens is dimmed and cannot be chosen
+  const outside = (key: string) => lens.active && ((!!lens.to && `${key}-01` > lens.to) || (!!lens.from && `${key}-31` < lens.from));
   const both = maxL > 0 && maxT > 0;
   const M = { l: 30, r: 10, t: 12, b: 24 };
   const H = both ? 220 : 170;
@@ -169,14 +413,18 @@ function ActivityTimeline({ items, month, onMonth }: { items: Item[]; month: str
     const px = clientX - el.getBoundingClientRect().left - M.l;
     return px < 0 || px > innerW ? null : Math.max(0, Math.min(months.length - 1, Math.floor((px / innerW) * months.length)));
   };
-  const C = { letters: "var(--c-letters)", talks: "var(--c-lectures)" };
+  const name = (d: { m: number; y: number }) => `${MONTHS[d.m - 1]} ${d.y}`;
+  const summary = [maxL > 0 ? `${plural(model.nL, "letter")} received` : "", maxT > 0 ? plural(model.nT, "talk") : ""].filter(Boolean).join(" and ");
 
   return (
-    <section aria-label="Activity over time" className="card mt-6 overflow-hidden p-4 sm:p-6">
+    <section aria-label="Activity over time" className="card mt-3 overflow-hidden p-4 sm:p-6">
       <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="font-display text-xl font-semibold text-ink sm:text-2xl">Activity, month by month</h2>
-          <p className="mt-1 text-sm text-muted">Select a month to see only what happened then.</p>
+          <h2 className="font-display text-xl font-semibold text-ink sm:text-2xl">Month by month</h2>
+          <p className="mt-1 max-w-2xl text-sm text-muted">
+            Every year from {model.y0}{model.y1 > model.y0 ? ` to ${model.y1}` : ""}. Select a month to see only what happened then.
+            {lens.active && <> The time lens ({lens.label}) narrows the rest of this page; here the months outside it are dimmed.</>}
+          </p>
         </div>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
           {maxL > 0 && <span className="flex items-center gap-1.5"><span className="inline-block size-3 rounded-[3px]" style={{ background: C.letters }} />Letters received{both ? " (up)" : ""}</span>}
@@ -186,9 +434,9 @@ function ActivityTimeline({ items, month, onMonth }: { items: Item[]; month: str
       <div ref={ref} className="relative">
         {width > 0 && (
           <svg width={width} height={H} role="img" className="block select-none"
-            aria-label={`Letters and talks per month, ${model.y0} to ${model.y1}. Busiest month: ${maxL} letters, ${maxT} talks.`}
+            aria-label={`${summary} per month, ${model.y0} to ${model.y1}.${maxL > 0 ? ` Most letters in one month: ${maxL}, in ${name(model.peakL)}.` : ""}${maxT > 0 ? ` Most talks in one month: ${maxT}, in ${name(model.peakT)}.` : ""} A table by year follows.`}
             onMouseMove={(e) => setHover(pick(e.clientX, e.currentTarget))} onMouseLeave={() => setHover(null)}
-            onClick={(e) => { const i = pick(e.clientX, e.currentTarget); if (i === null) return; const d = months[i]; if (d.letters + d.talks > 0) onMonth(month === d.key ? null : d.key); }}>
+            onClick={(e) => { const i = pick(e.clientX, e.currentTarget); if (i === null) return; const d = months[i]; if (d.letters + d.talks > 0 && !outside(d.key)) onMonth(month === d.key ? null : d.key); }}>
             {/* count axis: one scale, read up for letters and down for talks */}
             {maxL > 0 && ticks(maxL).map((t) => (
               <g key={`u${t}`}><line x1={M.l} x2={width - M.r} y1={base - t * unit} y2={base - t * unit} style={{ stroke: "var(--line)" }} strokeDasharray="2 4" /><text x={M.l - 6} y={base - t * unit} textAnchor="end" dominantBaseline="central" fontSize={10} style={{ fill: "var(--faint)", fontVariantNumeric: "tabular-nums" }}>{t}</text></g>
@@ -199,7 +447,7 @@ function ActivityTimeline({ items, month, onMonth }: { items: Item[]; month: str
             {h && <rect x={M.l + (x(h.key) ?? 0) - 1} y={M.t} width={bw + 2} height={innerH} rx={2} style={{ fill: tint("var(--ink)", 9, "transparent") }} />}
             <g transform={`translate(${M.l},0)`}>
               {months.map((d) => {
-                const dim = month !== null && month !== d.key;
+                const dim = (month !== null && month !== d.key) || outside(d.key);
                 const r = Math.min(3, bw / 2);
                 return (
                   <g key={d.key} opacity={dim ? 0.3 : 1}>
@@ -224,12 +472,18 @@ function ActivityTimeline({ items, month, onMonth }: { items: Item[]; month: str
         )}
         {h && (
           <ChartTip x={M.l + (x(h.key) ?? 0) + bw / 2} y={M.t + 6} width={width}>
-            <div className="font-medium text-ink">{MONTHS[h.m - 1]} {h.y}</div>
+            <div className="font-medium text-ink">{name(h)}{outside(h.key) ? <span className="font-normal text-faint"> · outside the time lens</span> : null}</div>
             {maxL > 0 && <div className="mt-0.5 flex items-center gap-1.5"><span className="inline-block size-2.5 rounded-sm" style={{ background: C.letters }} /><span className="tabular-nums text-ink">{h.letters}</span> {h.letters === 1 ? "letter" : "letters"} received</div>}
             {maxT > 0 && <div className="flex items-center gap-1.5"><span className="inline-block size-2.5 rounded-sm" style={{ background: C.talks }} /><span className="tabular-nums text-ink">{h.talks}</span> {h.talks === 1 ? "talk" : "talks"}</div>}
           </ChartTip>
         )}
       </div>
+      {/* the same numbers as text */}
+      <table className="sr-only">
+        <caption>{summary} per year, {model.y0} to {model.y1}{model.undated > 0 ? `; ${plural(model.undated, "item")} without a known month ${model.undated === 1 ? "is" : "are"} not included` : ""}.</caption>
+        <thead><tr><th scope="col">Year</th>{maxL > 0 && <th scope="col">Letters received</th>}{maxT > 0 && <th scope="col">Talks</th>}</tr></thead>
+        <tbody>{model.perYear.map((r) => <tr key={r.y}><th scope="row">{r.y}</th>{maxL > 0 && <td>{r.letters}</td>}{maxT > 0 && <td>{r.talks}</td>}</tr>)}</tbody>
+      </table>
       {model.undated > 0 && <p className="mt-2 text-xs text-faint">{plural(model.undated, "item")} without a known month {model.undated === 1 ? "is" : "are"} listed below but not charted.</p>}
     </section>
   );

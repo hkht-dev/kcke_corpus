@@ -54,10 +54,10 @@ function CatalogCard({ name, i }: { name: CatalogName; i: number }) {
 
 export default function BrowsePage() {
   return (
-    <Page>
+    <Page wide>
       <PageHeader crumbs={[{ label: "Knowledge", to: kgTo.hub() }, { label: "Catalogues" }]} eyebrow="Knowledge layer"
         title="Six catalogues of the teachings"
-        lede="Analogies, answered objections, step-by-step processes, practical instructions, stories and the questions the texts address — each entry gathered from a passage and linked straight back to it." />
+        lede="Analogies, views answered, processes, practical instructions, stories and the questions the texts address — each entry gathered from a passage and linked straight back to it." />
       <KgNotice className="mb-8" />
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {CATALOG_ORDER.map((n, i) => <CatalogCard key={n} name={n} i={i} />)}

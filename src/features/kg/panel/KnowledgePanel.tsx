@@ -76,7 +76,7 @@ function Panel({ kind, id, seg, className }: KnowledgePanelProps) {
 
   return (
     <div ref={host} className={className}>
-      <motion.section aria-label="Knowledge layer — AI-extracted study notes" data-kg-panel
+      <motion.section aria-label="Knowledge layer — AI-extracted, pending review" data-kg-panel
         initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: dur, ease: EASE }}
         className={cn("relative rounded-2xl border border-dashed bg-raised/45 font-sans transition-colors", open ? "border-line-strong" : "border-line hover:border-line-strong")}>
         {/* the margin rule that sets these notes apart from the text itself */}

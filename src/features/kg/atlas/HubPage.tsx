@@ -16,8 +16,8 @@ import { ConceptSearch, HBars, KIND, KIND_ORDER, KgPreparing, SHAPES, Section, S
 const CATALOGS: { name: CatalogName; count: keyof KgManifest["counts"]; title: string; text: string; icon: LucideIcon }[] = [
   { name: "questions", count: "questions", title: "Questions answered", text: "The questions each passage answers — start from what you want to know.", icon: MessageCircleQuestion },
   { name: "analogies", count: "analogies", title: "Analogies", text: "The everyday pictures used to make subtle points clear, and what each one illustrates.", icon: Lightbulb },
-  { name: "chains", count: "chains", title: "Step-by-step processes", text: "How one thing leads to another: the stages of a practice, a fall or an awakening.", icon: ListOrdered },
-  { name: "refuted", count: "refuted", title: "Views refuted", text: "Opposing positions as they are stated, who holds them and how they are answered.", icon: ShieldX },
+  { name: "chains", count: "chains", title: "Processes", text: "How one thing leads to another: the stages of a practice, a fall or an awakening.", icon: ListOrdered },
+  { name: "refuted", count: "refuted", title: "Views answered", text: "Opposing positions as they are stated, who holds them and how they are answered.", icon: ShieldX },
   { name: "instructions", count: "instructions", title: "Instructions", text: "Practical directions for daily life and devotional practice, by area of life.", icon: Compass },
   { name: "stories", count: "stories", title: "Stories", text: "Histories and anecdotes told along the way, with the people and places in them.", icon: BookOpen },
 ];
@@ -52,8 +52,8 @@ export default function HubPage() {
     { label: "Claims", value: m.counts.claims, sub: "statements traced to a source" },
     { label: "Questions answered", value: m.counts.questions, to: kgTo.catalog("questions"), sub: held("questions", "what each passage answers") },
     { label: "Analogies", value: m.counts.analogies, to: kgTo.catalog("analogies"), sub: held("analogies", "pictures that explain") },
-    { label: "Step-by-step processes", value: m.counts.chains, to: kgTo.catalog("chains"), sub: held("chains", "how one thing leads to another") },
-    { label: "Views refuted", value: m.counts.refuted, to: kgTo.catalog("refuted"), sub: held("refuted", "positions answered") },
+    { label: "Processes", value: m.counts.chains, to: kgTo.catalog("chains"), sub: held("chains", "how one thing leads to another") },
+    { label: "Views answered", value: m.counts.refuted, to: kgTo.catalog("refuted"), sub: held("refuted", "positions answered") },
     { label: "Stories", value: m.counts.stories, to: kgTo.catalog("stories"), sub: held("stories", "histories and anecdotes") },
   ] : [];
 
@@ -61,18 +61,18 @@ export default function HubPage() {
     <Page wide className="pb-14">
       <PageHeader eyebrow="Knowledge layer" title="The teachings as a map of ideas"
         lede="Every verse, talk, letter and chapter has been read for the ideas it carries: the concepts it names, what it says about them, the questions it answers and the pictures it uses. Explore them as one connected map — and step from any point straight back to the original words."
-        actions={<Link to={kgTo.review()} className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 text-sm text-muted hover:border-accent hover:text-ink"><Activity className="size-4" />Pipeline health</Link>} />
+        actions={<Link to={kgTo.review()} className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 text-sm text-muted hover:border-accent hover:text-ink"><Activity className="size-4" />Review status</Link>} />
       <KgNotice className="mb-6" />
       <ConceptSearch onPick={(r) => navigate(kgTo.concept(r[0]))} placeholder="Look up a concept — try “karma”, “guru”, “ātmā”…" className="mb-8 max-w-xl" limit={12} />
 
       {manifest.isError ? <KgPreparing what="The knowledge hub" /> : (
         <>
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7">
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {(m ? numbers : Array.from({ length: 7 }, () => null)).map((s, i) => {
               if (!s) return <li key={i}><Skeleton className="h-[104px] rounded-2xl" /></li>;
               const body = (
                 <>
-                  <div className="text-xs uppercase tracking-wider text-faint">{s.label}</div>
+                  <div className="label">{s.label}</div>
                   <div className="mt-1 font-display text-3xl font-semibold tabular-nums text-ink"><CountUp value={s.value} /></div>
                   <div className="mt-0.5 text-xs text-muted">{s.sub}</div>
                 </>
@@ -150,7 +150,7 @@ export default function HubPage() {
             <span className="flex min-w-0 items-center gap-4">
               <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-raised text-muted"><Activity className="size-5" /></span>
               <span className="min-w-0">
-                <span className="block font-display text-xl font-semibold text-ink group-hover:text-accent">Pipeline health</span>
+                <span className="block font-display text-xl font-semibold text-ink group-hover:text-accent">Review status</span>
                 <span className="block text-sm text-muted">How much has been extracted, how confident the extraction is and what still awaits review.</span>
               </span>
             </span>

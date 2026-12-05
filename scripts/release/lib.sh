@@ -129,6 +129,7 @@ run_fg() {     # run_fg <log> <command…>     a step we wait for; a signal inte
   PIDS+=("$p")
   wait "$p" || rc=$?
   forget "$p"
+  step_ended "$rc"
   return "$rc"
 }
 run_in() {     # run_in <folder> <log> <command…>   the same, with the command started inside <folder>
@@ -138,7 +139,14 @@ run_in() {     # run_in <folder> <log> <command…>   the same, with the command
   PIDS+=("$p")
   wait "$p" || rc=$?
   forget "$p"
+  step_ended "$rc"
   return "$rc"
+}
+step_ended() { # what the exit status of a step says about how it ended
+  case "$1" in
+    129|130|143) exit "$1" ;;   # the step itself was interrupted (Ctrl-C reaches it as well as this script): the run is over
+    137) say "note: this step was killed (signal 9) — is the machine out of memory?" ;;
+  esac
 }
 stop_pid() {   # end one process of ours: TERM, up to 8 s to finish, then KILL
   local p="$1" i=0

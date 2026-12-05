@@ -34,11 +34,11 @@ class Boundary extends Component<{ fallback: ReactNode; children: ReactNode }, {
 export default function JourneyPage() {
   const { slug = "" } = useParams();
   const { bySlug, list, pending, error } = useJourneys();
-  if (pending) return <Page><Loading label="Loading the journey…" /></Page>;
+  if (pending) return <Page wide><Loading label="Loading the journey…" /></Page>;
   const j = bySlug.get(slug);
   if (!j) {
     return (
-      <Page>
+      <Page wide>
         <PageHeader crumbs={[{ label: "Journeys", to: to.journeys() }, { label: "Not found" }]} title="Journey not found" lede="No journey with this address can be built from the current indexes." />
         {error ? <ErrorState error={error} /> : null}
         <Link to={to.journeys()} className="mt-4 inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-ink"><ArrowLeft className="size-4" />All journeys</Link>
@@ -145,7 +145,7 @@ function JourneyView({ j, list }: { j: Journey; list: Journey[] }) {
   ) : null;
 
   return (
-    <Page>
+    <Page wide>
       <div ref={aboveRef}>
       <PageHeader crumbs={[{ label: "Journeys", to: to.journeys() }, ...(group ? [{ label: group.label, to: to.journeys() }] : []), { label: j.title }]}
         eyebrow={j.family} title={j.title} lede={j.blurb} />

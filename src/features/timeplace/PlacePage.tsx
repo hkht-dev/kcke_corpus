@@ -75,13 +75,13 @@ export default function PlacePage() {
   const others = useMemo(() => (places.data ?? []).filter((p) => p.lat != null && p.lng != null).map((p) => ({ lat: p.lat!, lng: p.lng!, weight: p.lectures + p.letters, label: p.name, slug: p.slug })), [places.data]);
   const showTab = tab === "talks" && talks.length === 0 && lets.length > 0 ? "letters" : tab === "letters" && lets.length === 0 && talks.length > 0 ? "talks" : tab;
 
-  if (places.isLoading) return <Page><Loading /></Page>;
-  if (places.error) return <Page><ErrorState error={places.error} /></Page>;
-  if (!place) return <Page><Empty>No place called “{slug}” in the corpus. <Link to={to.places()} className="text-accent underline">See all places</Link></Empty></Page>;
+  if (places.isLoading) return <Page wide><Loading /></Page>;
+  if (places.error) return <Page wide><ErrorState error={places.error} /></Page>;
+  if (!place) return <Page wide><Empty>No place called “{slug}” in the corpus. <Link to={to.places()} className="text-accent underline">See all places</Link></Empty></Page>;
   const hasGeo = place.lat != null && place.lng != null;
 
   return (
-    <Page>
+    <Page wide>
       <PageHeader crumbs={[{ label: "Places", to: to.places() }, { label: place.name }]} eyebrow={place.country || "Place"} title={place.name}
         lede={place.first ? `Records from ${place.name} span ${place.first === place.last ? fmtDate(place.first) : fmtRange(place.first, place.last ?? place.first)}.` : undefined}
         actions={<BookmarkButton kind="place" id={place.slug} title={place.name} href={to.place(place.slug)} />} />

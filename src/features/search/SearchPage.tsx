@@ -12,6 +12,7 @@ import {
 } from "./pagefind";
 import { parseRef, resolveRef, useRefsFile, type RefTarget } from "./refparse";
 import { planQuery } from "./deva";
+import { setPageTitle } from "@/features/shell/title";
 
 const PAGE_SIZE = 12;
 const SORTS = { relevance: "Best match", oldest: "Oldest first", newest: "Newest first" } as const;
@@ -199,6 +200,8 @@ export default function SearchPage() {
   const tabCounts: Record<string, number> | undefined = s.kindCounts ?? (!selected.kind.length ? s.filters.kind : onlyKindSelected ? s.totals.kind : undefined);
   const pickKind = (k: Kind | null) => setParam("kind", k);
 
+  // the tab says what was searched for (several searches side by side, and the history list)
+  useEffect(() => setPageTitle(urlQ && `“${urlQ}”`, "Search"), [urlQ]);
   // preload the index as soon as the page opens; focus the box
   useEffect(() => { loadPagefind().catch(() => {}); loadKindIndex().catch(() => {}); inputRef.current?.focus({ preventScroll: true }); }, []);
   // "/" focuses the box from anywhere on the page

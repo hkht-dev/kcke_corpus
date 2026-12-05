@@ -163,16 +163,16 @@ export function buildView(parts: KgPart[]): KgView {
 
 /* ------------------------------------------------------------------ sections */
 export const SECTIONS = [
-  { key: "brief", label: "In brief", short: "In brief" },
-  { key: "points", label: "Key points", short: "Key points" },
-  { key: "concepts", label: "Concepts", short: "Concepts" },
-  { key: "questions", label: "Questions answered", short: "Questions" },
-  { key: "analogies", label: "Analogies", short: "Analogies" },
-  { key: "steps", label: "Step-by-step", short: "Step-by-step" },
-  { key: "views", label: "Views answered", short: "Views answered" },
-  { key: "stories", label: "Stories", short: "Stories" },
-  { key: "instr", label: "Instructions", short: "Instructions" },
-  { key: "cites", label: "Scriptures cited", short: "Scriptures" },
+  { key: "brief", label: "In brief", one: "In brief", short: "In brief" },
+  { key: "points", label: "Key points", one: "Key point", short: "Key points" },
+  { key: "concepts", label: "Concepts", one: "Concept", short: "Concepts" },
+  { key: "questions", label: "Questions answered", one: "Question answered", short: "Questions" },
+  { key: "analogies", label: "Analogies", one: "Analogy", short: "Analogies" },
+  { key: "steps", label: "Processes", one: "Process", short: "Processes" },
+  { key: "views", label: "Views answered", one: "View answered", short: "Views answered" },
+  { key: "stories", label: "Stories", one: "Story", short: "Stories" },
+  { key: "instr", label: "Instructions", one: "Instruction", short: "Instructions" },
+  { key: "cites", label: "Scriptures cited", one: "Scripture cited", short: "Scriptures" },
 ] as const;
 export type SectionKey = (typeof SECTIONS)[number]["key"];
 const SECTION_KEYS = SECTIONS.map((s) => s.key) as readonly string[];
@@ -202,7 +202,7 @@ export function headline(v: KgView): string[] {
   add(v.analogies.length, "analogy", "analogies");
   add(v.questions.length, "question answered", "questions answered");
   if (out.length < 2) {
-    add(v.chains.length, "step-by-step outline", "step-by-step outlines");
+    add(v.chains.length, "process", "processes");
     add(v.instr.length, "instruction", "instructions");
     add(v.stories.length, "story", "stories");
     add(v.cites.length, "scripture cited", "scriptures cited");

@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { getJSON, indexUrl } from "@/lib/data";
 import { to, xrefShard } from "@/lib/refs";
@@ -34,6 +35,48 @@ export const usePersonPlace = (enabled = true) => useIdx<PersonPlace>("network/p
 export const useLecturesWhen = (enabled: boolean) => useIdx<LectureStub[]>("lectures.json", enabled);
 export const useLettersWhen = (enabled: boolean) => useIdx<LetterStub[]>("letters.json", enabled);
 export const useDaysWhen = (enabled: boolean) => useIdx<Days>("days.json", enabled);
+
+/* ---------- the people network, each recording counted once ----------
+   network/people.json is built per transcript file, and some recordings are kept in two files (LectureStub.dupOf).
+   Here the files of one recording are merged (a speaker named in either file counts), ties are counted again by the
+   generator's own rule (scripts/build_graph.py: two people are tied when they speak in at least two talks), and a person
+   stays in the network with at least three items, as the generator requires. With no duplicate files the result is the
+   generated file, link for link. */
+const NODE_MIN_ITEMS = 3, LINK_MIN_W = 2;
+export function recordingNet(net: PeopleNet, lectures: LectureStub[]): PeopleNet {
+  const known = new Set(net.nodes.map((n) => n.id));
+  const recs = new Map<string, { sp: Set<string>; y: string | null }>();
+  for (const l of lectures) {
+    const key = l.dupOf ?? l.id;
+    let r = recs.get(key); if (!r) recs.set(key, (r = { sp: new Set(), y: null }));
+    for (const s of l.sp ?? []) if (known.has(s)) r.sp.add(s);
+    const d = l.d ?? l.dp ?? null;
+    if (d && (!l.dupOf || !r.y)) r.y = d.slice(0, 4);
+  }
+  const talks = new Map<string, number>();
+  for (const r of recs.values()) for (const s of r.sp) talks.set(s, (talks.get(s) ?? 0) + 1);
+  const nodes = net.nodes.map((n) => ({ ...n, talks: talks.get(n.id) ?? n.talks })).filter((n) => n.letters + n.talks >= NODE_MIN_ITEMS);
+  const kept = new Set(nodes.map((n) => n.id));
+  const pairs = new Map<string, NetLink>();
+  for (const r of recs.values()) {
+    const sp = [...r.sp].filter((s) => kept.has(s)).sort();
+    for (let i = 0; i < sp.length; i++) for (let j = i + 1; j < sp.length; j++) {
+      const key = `${sp[i]}|${sp[j]}`;
+      let p = pairs.get(key); if (!p) pairs.set(key, (p = { s: sp[i], t: sp[j], w: 0, years: {} }));
+      p.w++; if (r.y) p.years[r.y] = (p.years[r.y] ?? 0) + 1;
+    }
+  }
+  const links = [...pairs.values()].filter((l) => l.w >= LINK_MIN_W).sort((a, b) => b.w - a.w || (a.s < b.s ? -1 : a.s > b.s ? 1 : a.t < b.t ? -1 : a.t > b.t ? 1 : 0));
+  return { nodes, links };
+}
+/** The people network with every recording counted once. `perFile` is true only when the list of talks could not be
+ *  loaded and the generated file (counted per transcript file) is shown as it is. */
+export function useRecordingNet(enabled = true) {
+  const net = usePeopleNet();
+  const lec = useLecturesWhen(enabled);
+  const data = useMemo(() => (!net.data ? undefined : lec.data ? recordingNet(net.data, lec.data) : lec.isError ? net.data : undefined), [net.data, lec.data, lec.isError]);
+  return { data, isLoading: !data && !net.error, error: net.error, perFile: !!data && !lec.data };
+}
 
 /* ---------- the universal constellation ---------- */
 export const KINDS = ["verse", "person", "place", "talk", "letter"] as const;

@@ -9,17 +9,19 @@
  * Books saved from /me ("Save this book for offline") live in separate "vani-offline-<BOOK>" caches written by
  * the page itself; they are read here and never trimmed.
  *
- * On the locked site the data files are handed out only with a reader's pass (request header X-Vani-Pass, a new
- * one every few minutes), and the answers say `Vary: Cookie, X-Vani-Pass`. Two things follow:
+ * On the locked site the data files are handed out only with a reader's pass (request header X-Vani-Pass; a new
+ * one about every quarter of an hour and on every page load), and the answers say `Vary: Cookie, X-Vani-Pass`.
+ * Two things follow:
  *   1. Every lookup ignores Vary. A copy kept under one pass has to be found under the next one, or nothing
  *      kept here could be read again once the pass was renewed — and offline reading would not work at all.
  *   2. A kept copy is therefore readable whatever the pass is, and this worker cannot tell a good pass from a
  *      bad one. Who may read is decided elsewhere:
- *        - the page empties these caches the moment access ends (lockDevice in src/features/me/access.ts);
+ *        - the page empties these caches the moment access ends, and again at every later check that finds
+ *          the reader signed out, waiting or blocked (lockDevice in src/features/me/access.ts);
  *        - a copy the server gave out under a pass goes straight back only to a request that carries a pass.
  *          A request without one (a signed-out visitor, an address typed into the browser) is always answered
- *          by the server — with its 401 when that is the answer — and gets the kept copy only when there is
- *          no connection at all;
+ *          by the server — with its 401 when that is the answer — and gets the kept copy only when the
+ *          server cannot be reached at all (no connection);
  *        - an answer that was fetched without a pass header is not kept, and an answer that is not a plain
  *          200 (401, 403, 503 …) is never kept, so it cannot replace a good copy.
  */

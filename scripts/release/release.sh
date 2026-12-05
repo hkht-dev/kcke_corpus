@@ -126,15 +126,16 @@ wait_http "the server for the smoke test" "$QA_PID" "http://127.0.0.1:$PORT_QA/"
 rc=0
 run_fg "$LOGS/smoke.log" node "$REPO/scripts/qa/smoke.mjs" --base "http://127.0.0.1:$PORT_QA" --concurrency "${SMOKE_CONCURRENCY:-3}" --out "$WORK_DIR/smoke" || rc=$?
 LAST=$(tail -n 1 "$LOGS/smoke.log" 2>/dev/null || true)       # "74/74 passed → …/report.json"
-SMOKE_OK=0; OKS=0; ALL=0
+SMOKE_OK=0; OKS=0; ALL=0; SMOKE="it did not finish (exit $rc)"
 case "$LAST" in
   [0-9]*/[0-9]*" passed"*)
     OKS="${LAST%%/*}"; REST="${LAST#*/}"; ALL="${REST%% *}"
+    SMOKE="$OKS of $ALL addresses passed"
     if [ "$rc" = 0 ] && [ "$OKS" = "$ALL" ] && [ "$ALL" -ge 1 ] 2>/dev/null; then SMOKE_OK=1; fi ;;
 esac
 if [ "$SMOKE_OK" != 1 ]; then
   { grep -v '^ok ' "$LOGS/smoke.log" | head -n 30 | sed 's/^/    /'; } || true
-  die "the smoke test failed: ${LAST:-no result} (log: $LOGS/smoke.log, report: $WORK_DIR/smoke/report.json)"
+  die "the smoke test failed: $SMOKE (log: $LOGS/smoke.log, report: $WORK_DIR/smoke/report.json)"
 fi
 say "smoke — $OKS/$ALL addresses passed"
 if [ -n "$USER_DATA_ORIGIN" ]; then

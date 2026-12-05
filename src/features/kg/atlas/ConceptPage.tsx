@@ -50,11 +50,11 @@ export default function ConceptPage() {
   const grouped = useMemo(() => KIND_ORDER.map((k) => [k, (c?.sources ?? []).filter((s) => s[0] === k)] as [KgKind, KgSrc[]]).filter(([, l]) => l.length), [c]);
   const [allRelated, setAllRelated] = useState(false);
 
-  if (q.isLoading) return <Page><Loading label="Gathering what is said…" /></Page>;
-  if (q.isError) return <Page><PageHeader crumbs={[{ label: "Knowledge", to: kgTo.hub() }, { label: "Concept" }]} title="Concept" /><KgNotice className="mb-6" /><KgPreparing what="This concept" /></Page>;
+  if (q.isLoading) return <Page wide><Loading label="Gathering what is said…" /></Page>;
+  if (q.isError) return <Page wide><PageHeader crumbs={[{ label: "Knowledge", to: kgTo.hub() }, { label: "Concept" }]} title="Concept" /><KgNotice className="mb-6" /><KgPreparing what="This concept" /></Page>;
   if (!c || !id) {
     return (
-      <Page>
+      <Page wide>
         <PageHeader crumbs={[{ label: "Knowledge", to: kgTo.hub() }, { label: "Concept" }]} title="Concept not found" lede="No concept with this identifier is in the knowledge layer. It may have been merged with another one." />
         <div className="flex flex-wrap gap-2"><Link to={kgTo.atlas()} className={pill}>Open the concept galaxy</Link><Link to={kgTo.hub()} className={pill}>Knowledge hub</Link></div>
       </Page>
@@ -62,7 +62,7 @@ export default function ConceptPage() {
   }
   const total = c.n || KIND_ORDER.reduce((s, k) => s + (c.byKind?.[k] ?? 0), 0);
   return (
-    <Page className="pb-14">
+    <Page wide className="pb-14">
       <PageHeader crumbs={[{ label: "Knowledge", to: kgTo.hub() }, { label: "Concept galaxy", to: kgTo.atlas() }, { label: c.label }]} eyebrow={human(c.type)} title={c.label}
         actions={<>
           {inGalaxy && <Link to={`${kgTo.atlas()}?c=${encodeURIComponent(c.id)}`} className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 text-sm text-muted hover:border-accent hover:text-ink"><Orbit className="size-4" />Show in galaxy</Link>}

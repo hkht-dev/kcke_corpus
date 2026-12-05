@@ -10,7 +10,7 @@ const PlacePage = lazy(() => import("./PlacePage"));
 const Day = lazy(() => import("./DayPage"));
 const Today = lazy(() => import("./TodayPage"));
 
-const wrap = (el: ReactNode) => <Suspense fallback={<Page><Loading /></Page>}>{el}</Suspense>;
+const wrap = (el: ReactNode) => <Suspense fallback={<Page wide><Loading /></Page>}>{el}</Suspense>;
 
 export const routes: RouteObject[] = [
   { path: "/timeline", element: wrap(<Timeline />) },

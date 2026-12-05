@@ -129,20 +129,22 @@ export const Empty = ({ children, icon, title, action, className }: { children?:
 
 /* ───────────────────────────── data display ───────────────────────────── */
 
-export type Tone = "neutral" | "accent" | "success" | "warn" | "danger" | "verses" | "lectures" | "letters" | "books" | "convo";
+/** The five collection tones are reserved: verses, lectures (every kind of talk), letters, books, songs. "convo" is the old
+ *  name of the violet now used for songs — do not use it in new code. Everything else is accent or a status tone. */
+export type Tone = "neutral" | "accent" | "success" | "warn" | "danger" | "verses" | "lectures" | "letters" | "books" | "songs" | "convo";
 const TONE_TEXT: Record<Tone, string> = {
   neutral: "text-muted", accent: "text-accent", success: "text-success", warn: "text-warn", danger: "text-danger",
-  verses: "text-verses", lectures: "text-lectures", letters: "text-letters", books: "text-books", convo: "text-convo",
+  verses: "text-verses", lectures: "text-lectures", letters: "text-letters", books: "text-books", songs: "text-songs", convo: "text-convo",
 };
 const TONE_SOFT: Record<Tone, string> = {
   neutral: "border-line bg-raised text-muted", accent: "border-accent/30 bg-accent/12 text-accent", success: "border-success/30 bg-success/12 text-success",
   warn: "border-warn/30 bg-warn/12 text-warn", danger: "border-danger/30 bg-danger/12 text-danger", verses: "border-verses/30 bg-verses/12 text-verses",
   lectures: "border-lectures/30 bg-lectures/12 text-lectures", letters: "border-letters/30 bg-letters/12 text-letters",
-  books: "border-books/30 bg-books/12 text-books", convo: "border-convo/30 bg-convo/12 text-convo",
+  books: "border-books/30 bg-books/12 text-books", songs: "border-songs/30 bg-songs/12 text-songs", convo: "border-convo/30 bg-convo/12 text-convo",
 };
 const TONE_BAR: Record<Tone, string> = {
   neutral: "bg-line-strong", accent: "bg-accent", success: "bg-success", warn: "bg-warn", danger: "bg-danger",
-  verses: "bg-verses", lectures: "bg-lectures", letters: "bg-letters", books: "bg-books", convo: "bg-convo",
+  verses: "bg-verses", lectures: "bg-lectures", letters: "bg-letters", books: "bg-books", songs: "bg-songs", convo: "bg-convo",
 };
 
 export function Stat({ label, value, sub, className, icon, tone }: { label: string; value: ReactNode; sub?: ReactNode; className?: string; icon?: ReactNode; tone?: Tone }) {
@@ -150,7 +152,7 @@ export function Stat({ label, value, sub, className, icon, tone }: { label: stri
     <div className={cn("card relative p-4", className)}>
       {tone && <span aria-hidden className={cn("absolute inset-y-3 left-0 w-0.5 rounded-full", TONE_BAR[tone])} />}
       <div className="flex items-center justify-between gap-2">
-        <div className="text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-faint">{label}</div>
+        <div className="label">{label}</div>
         {icon && <span aria-hidden className={cn("shrink-0 [&>svg]:size-4", TONE_TEXT[tone ?? "neutral"])}>{icon}</span>}
       </div>
       <div className="mt-1.5 font-display text-3xl font-semibold leading-none tabular-nums tracking-tight text-ink">{value}</div>

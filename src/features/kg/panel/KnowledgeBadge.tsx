@@ -29,7 +29,7 @@ function Badge({ kind, id, className }: { kind: KgKind; id: string; className?: 
   const points = parts.reduce((n, p) => n + (Array.isArray(p?.claims) ? p.claims.length : 0), 0);
   const any = points > 0 || parts.some((p) => (p?.concepts?.length ?? 0) + (p?.summary?.length ?? 0) + (p?.questions?.length ?? 0) > 0);
   if (!any) return null;
-  const label = points > 0 ? `Knowledge layer: ${points} key point${points === 1 ? "" : "s"} (AI-extracted study notes)` : "Knowledge layer available (AI-extracted study notes)";
+  const label = points > 0 ? `Knowledge layer: ${points} key point${points === 1 ? "" : "s"} (AI-extracted, pending review)` : "Knowledge layer available (AI-extracted, pending review)";
   return (
     <span title={label} className={cn("inline-flex shrink-0 items-center gap-0.5 align-middle text-[11px] font-medium leading-none tabular-nums text-accent", className)}>
       <Sparkles aria-hidden className="size-3" />

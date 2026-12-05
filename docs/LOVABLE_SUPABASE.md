@@ -42,8 +42,13 @@ Good to know:
 - A passage embedded on another website (`/embed/…`) shows a short notice instead: "This passage belongs to a private
   library. Members can read it after signing in."
 - The site never opens "from memory": every page load asks the server first. The one exception is a device **without a
-  connection**: it opens what that reader saved for offline reading if the last successful check on that device is less
-  than 30 days old. (Offline reading on the locked site is not finished — see section 12.)
+  connection**: it opens what is kept on that device — the pages that reader opened recently (about the last 300) and
+  the books saved whole from the dashboard — if the last successful check on that device is less than 30 days old.
+- The texts kept on a device leave it together with the right to read. Signing out, and every check that finds the
+  reader signed out, waiting or blocked, removes them from the device; and while there is a connection, a visitor
+  who is not let in is answered by the server (with its refusal), never from those kept texts. A device that has no
+  connection cannot be told about a block: it goes on opening what it holds until it connects again — 30 days at
+  most — and is cleaned at that first check.
 - Signing out is for **that device only**. It sends a last sync, removes from the device the texts kept for faster and
   offline reading and — once it is safely in the account — the device's copy of the personal record, and returns to the
   landing page. Anything that could not be synced stays on the device and is later sent for the same account only.
@@ -53,7 +58,7 @@ How quickly a decision takes effect:
 | Decision | Takes effect |
 |---|---|
 | Approve | within half a minute on an open waiting page, or at once with **Check again** |
-| Block | an open page closes within about five minutes: it re-checks every five minutes, whenever its tab comes to the front, and whenever a data request is refused. The data pass that browser already holds (section 5) cannot be called back; it runs out after 15 minutes at most. |
+| Block | an open page closes within about five minutes: it re-checks every five minutes, whenever its tab comes to the front, and whenever a data request is refused. At that moment the texts kept on that device for reading are removed. The data pass that browser already holds (section 5) cannot be called back; it runs out after 15 minutes at most. |
 | Make or remove an administrator | at that person's next check — within five minutes, or on reload |
 | Sign out | at once, on that device |
 
@@ -459,7 +464,8 @@ select count(*) as administrators from public.user_roles where role = 'admin';
 | Highlights and their notes | `vani-highlights` | `highlights` |
 | Which verses, chapters, talks and letters were opened | `vani-progress` | `reading_progress` |
 | Time per recently read page, last page read | `vani-time`, `vani-last` | *not uploaded* |
-| Which books were saved for offline reading | `vani-offline` (+ the browser's cache storage) | *not uploaded* |
+| Which books were saved for offline reading | `vani-offline` | *not uploaded* |
+| The texts kept for reading without a connection: pages opened recently (about 300) and books saved whole | the browser's cache storage (not `localStorage`); removed at sign-out and whenever a check finds the reader not let in | *not uploaded* |
 | Name and picture from the sign-in provider | — | the login service (`auth.users`), `profiles.display_name` |
 
 "Active" means the tab is visible and there was a scroll, key press, pointer movement or touch in the last 60 seconds.
@@ -524,6 +530,14 @@ Tested, all on 5 December 2026:
   checks passed. The three failures were one defect — search in a browser that drops the cookie — which was then fixed
   and passed its own run (7 of 7).
 - The server lock itself: 54 of 54 checks on the built server bundle; a further end-to-end run 35 of 35.
+- Reading without a connection, and the cleaning of a device (Chrome). The service worker alone on a stand-in host:
+  54 of 54 checks, 17 of which the earlier worker failed. Inside the app, on the same harness with the server lock
+  on: a recently opened verse and index files read after the pass was renewed (by a page load, and by the page's own
+  13-minute timer with its clock moved forward) and with no connection at all; a whole book saved from the dashboard;
+  sign-out; a reader blocked, or set back to waiting, while reading; two tabs. This passed on the server bundle
+  (reading, saved book, sign-out and block also with the pass cookie stripped) and on a plain build of the app
+  carrying the final gate code — 265 checks in the last runs, one of them repeated because the test itself had
+  looked at the page too early. A site without sign-in behaves as before (7 of 7).
 - The database rules of `0003` and the SQL of section 2 on a scratch PostgreSQL 16 database. `0003` was also
   scenario-tested on the live database when it was applied.
 
@@ -537,15 +551,19 @@ Tested, all on 5 December 2026:
 4. **The Lovable settings of section 4** were not inspected: that email confirmation is on, anonymous users are off,
    sign-up is open, the redirect addresses are complete. The hourly email limit was not measured.
 5. **Returning to a deep link** after a sign-in round trip that lands on `/`.
-6. **Behaviour over real time**: pass renewal after 13 minutes, the re-check when a tab comes back after the pass has
-   run out, a block closing an open page.
+6. **Behaviour over real time.** The page renewing its pass after 13 minutes, and a block closing an open page at the
+   five-minute check, were run with the page's clock moved forward, not over real minutes; the server's clock was not
+   moved, so a pass actually running out at the server was not waited for. Not run at all: the re-check when a tab
+   comes back after the pass has run out.
 7. **Signing out with real synced data**, and two accounts using one device one after the other.
-8. **Offline reading on the locked site** — not tested, and known to be incomplete. A guarded file that the service
-   worker (`public/sw.js`) keeps is only found again by a request carrying the very same pass (the answers say
-   `Vary: X-Vani-Pass`; confirmed in Chrome with a small experiment). So what was read recently does not open without
-   a connection, and the speed-up from that cache ends with each pass. Books saved with "Save this book for offline"
-   are stored without a pass and should still open on a device without a connection — untested as well. Treat offline
-   reading on the locked site as not working until `public/sw.js` looks files up with `ignoreVary` and that is tested.
+8. **Offline reading on the locked site** has been run in Chrome on the local harness only (see above). Not tried:
+   Firefox, Safari, a phone, the app installed to the home screen, the published site. Its limits: a device without a
+   connection cannot learn of a block (section 1, "Good to know"); the service worker (`public/sw.js`) cannot judge a
+   pass — it relies on the page emptying what it keeps and, whenever there is a connection, on the server's own
+   answer; and a pass copied out of a browser keeps working at the server until it runs out, 15 minutes at most. One
+   wrinkle on the Lovable host: a page loaded without a connection at another address than the last one loaded with
+   a connection opens correctly but logs a rendering notice (React error #418) in the browser console, because that
+   host sends its first HTML per address.
 9. **Lists beyond 1,000 people** on the access page (the paging code exists and has never met that many).
 10. **Screens checked by their text only**, not by eye in all three themes: waiting, blocked, "cannot verify", the
     embed notice, the Emails and History tabs, the confirmation dialog.

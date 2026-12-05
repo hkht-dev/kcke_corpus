@@ -124,7 +124,7 @@ export default function LetterPage() {
               <Info className="mt-0.5 size-4 shrink-0 text-letters" aria-hidden />
               <span>
                 Personal correspondence — read in context.
-                {sensitivity && <span className="text-faint"> Written to one person at one moment; context sensitivity: {sensitivity.replace(/_/g, " ")}.</span>}
+                {sensitivity && <span className="text-faint"> Written to {recipients.joint ? "particular people" : "one person"} at one moment; context sensitivity: {sensitivity.replace(/_/g, " ")}.</span>}
               </span>
             </p>
           )}

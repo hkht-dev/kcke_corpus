@@ -16,15 +16,11 @@ export const KIND: Record<StopKind, { label: string; one: string; many: string; 
 };
 const KIND_ORDER: StopKind[] = ["talk", "letter", "verse", "chapter", "prose"];
 export const tint = (color: string, pct = 16) => `color-mix(in oklab, ${color} ${pct}%, transparent)`;
-/** Fill of a chart mark or legend swatch. Talks and letters share most charts, and the site's teal and rose are hard to
-    tell apart with red-green colour blindness (worst in the dark theme), so letters are also hatched: the two series
-    differ by texture and by position (talks at the base of a bar, letters above), not by hue alone. */
-export function fillOf(kind: StopKind): CSSProperties {
-  const c = KIND[kind].color;
-  return kind === "letter"
-    ? { backgroundColor: tint(c, 34), backgroundImage: `repeating-linear-gradient(135deg, ${c} 0 1.5px, transparent 1.5px 4px)` }
-    : { backgroundColor: c };
-}
+/** Fill of a chart mark or legend swatch: the plain collection colour. Talks and letters share most charts, and the
+    site's teal and rose are hard to tell apart with red-green colour blindness (worst in the dark theme), so the two
+    never differ by hue alone: in a bar talks are always at the base and letters above them with a gap between, the
+    legend lists the kinds in that order with their icons and counts, and every bar reads out its numbers. */
+export const fillOf = (kind: StopKind): CSSProperties => ({ backgroundColor: KIND[kind].color });
 
 export const GROUPS: { key: GroupKey; label: string; hint: string; Icon: LucideIcon }[] = [
   { key: "time", label: "Through time", hint: "Periods and single years, in date order.", Icon: Hourglass },
@@ -52,12 +48,16 @@ export function KindLegend({ j, className }: { j: Journey; className?: string })
       {kindCounts(j).map(([k, n]) => (
         <li key={k} className="inline-flex items-center gap-1.5">
           <span aria-hidden className="size-2.5 rounded-[3px]" style={fillOf(k)} />
+          <KindIcon kind={k} />
           {nf(n)} {n === 1 ? KIND[k].one : KIND[k].many}
         </li>
       ))}
     </ul>
   );
 }
+
+/** The kind's own icon, in a text colour: the shape that goes with the colour of the swatch beside it. */
+function KindIcon({ kind }: { kind: StopKind }) { const I = KIND[kind].Icon; return <I aria-hidden className="size-3 text-faint" />; }
 
 export function KindBadge({ stop, className }: { stop: Stop; className?: string }) {
   const k = KIND[stop.kind];
@@ -101,7 +101,7 @@ export function Spark({ data, height = 36, onPick, className }: { data: SparkDat
         className="flex items-end gap-0.5 border-b border-line" style={{ height }} onMouseLeave={() => setHover(null)}>
         {data.buckets.map((bk, i) => {
           const title = `${bk.label} · ${bucketValue(bk, data.mode)}`;
-          const cls = cn("flex h-full min-w-0 flex-1 flex-col-reverse gap-px transition-opacity", hover != null && hover !== i && "opacity-40");
+          const cls = cn("flex h-full min-w-0 flex-1 flex-col-reverse gap-0.5 transition-opacity", hover != null && hover !== i && "opacity-40");
           const bars = bk.parts.map(([kind, v]) => (
             <span key={kind} className="block w-full last:rounded-t-[3px]" style={{ height: `${(v / data.max) * 100}%`, minHeight: 2, ...fillOf(kind) }} />
           ));

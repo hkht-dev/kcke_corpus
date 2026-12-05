@@ -89,11 +89,16 @@ const data = (net) => net.filter((n) => !n.p.startsWith('/api/') && !/^\/pagefin
     t('approved: verse page renders', /dehino|embodied/i.test(await text(page)));
     // search (Pagefind: library via import(), index via worker/fetch)
     net.length = 0;
-    await page.goto(BASE + '/search?q=surrender', { waitUntil: 'domcontentloaded' }); await page.waitForLoadState('networkidle').catch(() => {}); await page.waitForTimeout(2500);
-    const sbody = await text(page);
+    // The check is that search WORKS under the lock, so wait for the result list instead of a fixed pause: a reader's
+    // first search also builds a per-kind index (kept afterwards), which takes a few seconds. The time is reported.
+    await page.goto(BASE + '/search?q=surrender', { waitUntil: 'domcontentloaded' });
+    const st0 = Date.now(); let sbody = '';
+    for (;;) { sbody = await text(page); if ((/results/i.test(sbody) && /surrender/i.test(sbody)) || Date.now() - st0 > 20000) break; await page.waitForTimeout(250); }
+    const searchMs = Date.now() - st0;
+    await page.waitForLoadState('networkidle').catch(() => {}); await page.waitForTimeout(800);
     await page.screenshot({ path: OUT + '/4-approved-search.png' });
     const pf = net.filter((n) => n.p.startsWith('/pagefind/'));
-    t('approved: search returns results', /results/i.test(sbody) && /surrender/i.test(sbody), sbody.slice(0, 160));
+    t('approved: search returns results', /results/i.test(sbody) && /surrender/i.test(sbody), `${searchMs} ms to the first results${searchMs > 4000 ? ' (SLOW)' : ''} — ` + sbody.slice(0, 120));
     t('approved: search index requests all succeed', pf.length > 0 && pf.every((n) => n.s === 200 || n.s === 304), JSON.stringify(pf.filter((n) => n.s !== 200 && n.s !== 304).slice(0, 5)) + ` of ${pf.length}`);
     // cookie-only route (no header): simulates worker / import() fetches
     const viaCookie = await page.evaluate(async () => { const f = document.createElement('iframe'); document.body.appendChild(f); const r = await f.contentWindow.fetch('/index/manifest.json'); f.remove(); return r.status; });

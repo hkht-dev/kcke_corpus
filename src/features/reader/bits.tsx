@@ -2,7 +2,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Check, Copy, FileJson, Minus, Plus, ShieldCheck } from "lucide-react";
-import { Page } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { to } from "@/lib/refs";
 import { usePrefs } from "@/lib/store";
@@ -68,41 +67,8 @@ export function PrevNext({ prev, next, pending, className }: { prev?: Step | nul
   );
 }
 
-/* ------------------------------------------------------------------ loading states
-   A reading page that is still loading keeps the viewport filled: the site footer never flashes into view under a
-   spinner, and what arrives takes the place of what was drawn instead of pushing it away. */
-const FILL = "min-h-[calc(100svh-var(--header-h,3.5rem)-4rem)]";
-const bar = (w: string, h = "h-3.5") => <span className={cn("skeleton block", h)} style={{ width: w }} />;
-/** Grey lines standing in for running text (centred for verse lines). */
-export function TextSkeleton({ lines, centered, className }: { lines: number; centered?: boolean; className?: string }) {
-  const widths = centered ? ["46%", "58%", "50%", "62%", "44%"] : ["100%", "96%", "99%", "91%", "97%", "74%"];
-  return <div aria-hidden className={cn("flex flex-col gap-3", centered && "items-center", className)}>{Array.from({ length: lines }, (_, i) => <span key={i} className="skeleton block h-3.5" style={{ width: widths[i % widths.length] }} />)}</div>;
-}
-/** The whole page as placeholders — the Suspense fallback of the reader's routes, before the page's own code has arrived. */
-export function PageSkeleton({ label = "Loading…" }: { label?: string }) {
-  return (
-    <Page>
-      <div role="status" aria-live="polite" aria-busy="true" className={FILL}>
-        <span className="sr-only">{label}</span>
-        <div aria-hidden>
-          <div className="mb-3 flex h-5 items-center">{bar("14rem", "h-3")}</div>
-          <div className="mb-2 flex h-4 items-center">{bar("9rem", "h-2.5")}</div>
-          <div className="mb-8 flex h-9 items-center sm:h-12">{bar("min(22rem, 70%)", "h-7 rounded-xl sm:h-9")}</div>
-          <TextSkeleton lines={9} className="mx-auto max-w-3xl" />
-        </div>
-      </div>
-    </Page>
-  );
-}
-/** The body of a page whose header is already drawn: fills the rest of the viewport while the text loads. */
-export function BodySkeleton({ label, children, className }: { label: string; children?: ReactNode; className?: string }) {
-  return (
-    <div role="status" aria-live="polite" aria-busy="true" className={cn("min-h-[60svh]", className)}>
-      <span className="sr-only">{label}</span>
-      {children ?? <TextSkeleton lines={12} className="mx-auto max-w-3xl" />}
-    </div>
-  );
-}
+/* loading states live in ./skeleton (the route tables import them without the rest of this file) */
+export { BodySkeleton, PageSkeleton, TextSkeleton } from "./skeleton";
 
 export function CopyButton({ text, label, done = "Copied", className, labelClassName, icon, disabled }: { text: string | (() => string); label: string; done?: string; className?: string; labelClassName?: string; icon?: ReactNode; disabled?: boolean }) {
   const [copied, copy] = useCopied();

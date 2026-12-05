@@ -38,8 +38,8 @@ export default function DomainPage() {
     return (d?.topConcepts ?? []).filter(([, label]) => { const k = fold(label); if (seen.has(k)) return false; seen.add(k); return true; });
   }, [d]);
 
-  if (q.isLoading) return <Page><Loading label="Surveying the domain…" /></Page>;
-  if (q.isError || !d) return <Page><PageHeader crumbs={crumbs} title={slug ? human(slug) : "Domain"} /><KgNotice className="mb-6" /><KgPreparing what="This domain" /></Page>;
+  if (q.isLoading) return <Page wide><Loading label="Surveying the domain…" /></Page>;
+  if (q.isError || !d) return <Page wide><PageHeader crumbs={crumbs} title={slug ? human(slug) : "Domain"} /><KgNotice className="mb-6" /><KgPreparing what="This domain" /></Page>;
 
   const kinds = KIND_ORDER.map((k) => ({ k, n: d.byKind?.[k] ?? 0 }));
   const sum = kinds.reduce((s, x) => s + x.n, 0) || 1;
@@ -48,7 +48,7 @@ export default function DomainPage() {
   const verses = d.topSources.filter((s) => s[0] === "v");
   const others = d.topSources.filter((s) => s[0] !== "v");
   return (
-    <Page className="pb-14">
+    <Page wide className="pb-14">
       <PageHeader crumbs={crumbs} eyebrow="Domain of the teaching" title={labelOf(d.tag)}
         lede={<>Passages that the extraction tagged with this subject area{rank >= 0 ? <> — the {ordinal(rank + 1)} most discussed of {nf(total)} domains</> : null}.</>} />
       <KgNotice className="mb-6" />

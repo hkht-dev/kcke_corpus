@@ -54,6 +54,16 @@ export function splitDate(iso: string | null | undefined): { d: string | null; d
    out the files that have `dupOf` unless the reader asks to see them. */
 export const isDup = (l: Pick<LectureStub, "dupOf">) => !!l.dupOf;
 export const uniqueTalks = <T extends Pick<LectureStub, "dupOf">>(ls: T[]): T[] => ls.filter((l) => !l.dupOf);
+/** Recordings each person is heard in, by person slug. The two transcript files of one recording count once, also when
+ *  only one of the two names the speaker. */
+export function recordingsBySpeaker(lectures: Pick<LectureStub, "id" | "dupOf" | "sp">[]): Map<string, number> {
+  const heard = new Map<string, Set<string>>();
+  for (const l of lectures) {
+    const rec = l.dupOf ?? l.id;
+    for (const s of l.sp ?? []) { let set = heard.get(s); if (!set) heard.set(s, (set = new Set())); set.add(rec); }
+  }
+  return new Map([...heard].map(([s, set]) => [s, set.size]));
+}
 
 /* ---------- topic verses (`tv`: the verse or verses a class is about) ---------- */
 /** Does a topic-verse list match a `?tv=` filter? The filter is a verse id (BG_2_13) or the start of one at a "_"

@@ -33,7 +33,7 @@ export default function TodayPage() {
   const max = Math.max(1, ...groups.map((g) => g.nL + g.nT));
 
   return (
-    <Page>
+    <Page wide>
       <PageHeader eyebrow={md === real ? "On this day" : "On a day"} title={mdLabel(md)}
         lede={isLoading ? "Looking through thirty-one years…" : groups.length ? `${groups.length === 1 ? "1 year has" : `${groups.length} years have`} records for this day — ${nf(totals.L)} talk${totals.L === 1 ? "" : "s"} and ${nf(totals.T)} letter${totals.T === 1 ? "" : "s"}.` : hidden ? "Nothing dated for this day falls inside the time lens." : "Nothing dated survives for this day."}
         actions={<>
