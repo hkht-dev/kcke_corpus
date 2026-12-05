@@ -314,6 +314,13 @@ function Fold({ title, count, tone, children, open }: { title: string; count: nu
     </details>
   );
 }
+/** Where the quarantine list was read: the mirror leaves that folder out, so it can come from another copy than the counted files. */
+function quarantineOrigin(source: string): string | null {
+  if (source === "stage4") return null;
+  if (source === "fallback") return "The mirror of stage 4 leaves the quarantine folder out, so this list was read from a separate copy of the source repository; it can be older than the files counted on this page.";
+  if (source.startsWith("carried over")) return "The quarantine folder could not be read for this build; this list is carried over from an earlier build.";
+  return null;
+}
 const Mono = ({ children }: { children: ReactNode }) => <span className="break-all font-mono text-[0.8125rem] text-ink">{children}</span>;
 
 function LooseEnds({ s, o, scope }: { s: S4Summary; o: S4Orphans; scope: S4Collection | null }) {
@@ -324,6 +331,8 @@ function LooseEnds({ s, o, scope }: { s: S4Summary; o: S4Orphans; scope: S4Colle
   const colls = scope ? [scope] : s.order.map((k) => s.collections[k]);
   const empty = colls.reduce((a, c) => a + c.empty, 0), irregular = colls.reduce((a, c) => a + c.structureIssues, 0);
   const kindOf = (c: S4CollectionKey): S4Kind => S4_KIND[c];
+  // what upstream itself says its quarantine labels mean ("orphan = …", "wrong = …"), taken from the batch's README
+  const upstreamNotes = [...new Set((o.quarantined.notes ?? []).flatMap((n) => n.text.split("\n")).map((l) => l.trim()).filter((l) => /^[a-z_]+\s+=\s+\S/i.test(l)))].slice(0, 6);
   return (
     <div className="grid items-start gap-3 lg:grid-cols-2">
       <Fold title="Orphans — stage 4 files without a stage 3 source" count={orphans.length} tone={orphans.length ? "note" : "ok"}>
@@ -331,9 +340,11 @@ function LooseEnds({ s, o, scope }: { s: S4Summary; o: S4Orphans; scope: S4Colle
           : <ul className="space-y-1.5">{orphans.map((x) => <li key={x.folder + x.file}><Mono>{x.folder}/{x.file}</Mono> — {x.reason} · {s4Bytes(x.bytes)}</li>)}</ul>}
       </Fold>
       <Fold title="Quarantined upstream" count={quarantined.length}>
-        {quarantined.length === 0 ? "None." : (
+        {quarantined.length === 0 ? (o.quarantined.source === "not available" ? "The quarantine folder could not be read for this build, so its content is not known." : "None.") : (
           <>
             <p>Withdrawn extractions kept in <Mono>{o.quarantined.path}</Mono>. They are not counted as stage 4 and not linked from any item.</p>
+            {quarantineOrigin(o.quarantined.source) && <p className="mt-1.5">{quarantineOrigin(o.quarantined.source)}</p>}
+            {upstreamNotes.length > 0 && <p className="mt-1.5">Upstream note: {upstreamNotes.join("; ")}.</p>}
             <ul className="mt-2 space-y-1">{quarantined.map((x) => <li key={x.batch + x.file}><Mono>{x.file}</Mono> — {x.reason} · {s4Bytes(x.bytes)}</li>)}</ul>
           </>
         )}

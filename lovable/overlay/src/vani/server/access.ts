@@ -12,7 +12,9 @@
  *            200 { ok: true, enforced: false, pass: null, exp: null }    the guard is off: no pass is needed
  *            401 { ok: false, reason: "signed_out" }      missing / invalid / expired token
  *            403 { ok: false, reason: "pending" | "blocked" }
- *            503 { ok: false, reason: "unavailable" }     database unreachable, or the guard is not configured
+ *            503 { ok: false, reason: "unavailable", detail }   the lock is on but could not check this person;
+ *                 detail (a code for support, never a secret): not_configured · database_unreachable ·
+ *                 database_<http status> · database_answer · server_error
  *   GET    /api/access/session    → { ok: true, enforced, ready, valid, exp? }   diagnostics: `enforced` = data needs a
  *            pass on this host, `ready` = the lock has everything it needs to check people, `valid` = this request
  *            carries a good pass (says nothing about why not)
@@ -208,7 +210,7 @@ async function openSession(request: Request): Promise<Response> {
   if (!cfg.enforced) return json(200, { ok: true, enforced: false, pass: null, exp: null });
   if (!cfg.secret || !cfg.supabaseUrl || !cfg.supabaseKey) {
     console.error("[access] cannot open a session: SUPABASE_URL / SUPABASE_PUBLISHABLE_KEY / signing secret missing");
-    return json(503, { ok: false, reason: "unavailable" });
+    return json(503, { ok: false, reason: "unavailable", detail: "not_configured" });
   }
   const token = /^Bearer\s+(\S+)$/i.exec(request.headers.get("authorization") ?? "")?.[1];
   if (!token || token.length > 8_192 || token.split(".").length !== 3) return json(401, { ok: false, reason: "signed_out" }, cookieOff());
@@ -226,20 +228,20 @@ async function openSession(request: Request): Promise<Response> {
     });
   } catch (err) {
     console.error(`[access] database unreachable: ${err instanceof Error ? err.message : String(err)}`);
-    return json(503, { ok: false, reason: "unavailable" });
+    return json(503, { ok: false, reason: "unavailable", detail: "database_unreachable" });
   } finally {
     clearTimeout(timer);
   }
   if (res.status === 401 || res.status === 403) return json(401, { ok: false, reason: "signed_out" }, cookieOff());
   if (!res.ok) {
     console.error(`[access] my_access answered ${res.status}`);
-    return json(503, { ok: false, reason: "unavailable" });
+    return json(503, { ok: false, reason: "unavailable", detail: `database_${res.status}` });
   }
   const who = (await res.json().catch(() => null)) as { status?: unknown; is_admin?: unknown; user_id?: unknown } | null;
   const userId = typeof who?.user_id === "string" ? who.user_id : "";
   if (!UUID.test(userId)) {
     console.error("[access] my_access returned no user id");
-    return json(503, { ok: false, reason: "unavailable" });
+    return json(503, { ok: false, reason: "unavailable", detail: "database_answer" });
   }
   if (who?.status !== "approved") return json(403, { ok: false, reason: who?.status === "blocked" ? "blocked" : "pending" }, cookieOff());
 
@@ -261,7 +263,7 @@ export function sessionHandlers() {
       return await fn(request);
     } catch (err) {
       console.error(`[access] ${err instanceof Error ? err.stack ?? err.message : String(err)}`);
-      return json(503, { ok: false, reason: "unavailable" });
+      return json(503, { ok: false, reason: "unavailable", detail: "server_error" });
     }
   };
   return {

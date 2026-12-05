@@ -18,7 +18,7 @@ import { create } from "zustand";
 import type { Session } from "@supabase/supabase-js";
 import { getSession, onUserChange } from "./supabase";
 import { supabase } from "./supabaseClient";
-import { closePass, ensurePass, installPassShim, onPassDenied } from "./pass";
+import { closePass, ensurePass, installPassShim, onPassDenied, passProblem } from "./pass";
 import { useProgress, useSaved, useTime } from "./store";
 import { syncNow } from "./sync";
 
@@ -165,7 +165,8 @@ async function ask(): Promise<void> {
     const pass = earlyPass ?? await ensurePass();
     if (pass !== "ok" && pass !== "absent") {
       // the lock is on but no pass could be had: every data request would be refused, so wait here instead
-      useAccess.setState({ status: "error", isAdmin: false, userId: uid, email: shownEmail, checkedAt: at, offline: false, error: UNVERIFIED });
+      const code = passProblem();
+      useAccess.setState({ status: "error", isAdmin: false, userId: uid, email: shownEmail, checkedAt: at, offline: false, error: code ? `${UNVERIFIED} (Code for support: ${code})` : UNVERIFIED });
       return;
     }
     writePass({ uid, email: shownEmail, admin: isAdmin, at });

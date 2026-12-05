@@ -47,6 +47,9 @@ let inflight: Promise<PassResult> | null = null;
 let lastFailure: { result: PassResult; at: number } | null = null;
 let renewTimer: ReturnType<typeof setTimeout> | undefined;
 let onDenied: ((reason: PassResult) => void) | null = null;
+/** why the last request for a pass ended in "unavailable": a short code from the server, for support */
+let problem: string | null = null;
+export const passProblem = (): string | null => problem;
 
 /**
  * Called when a renewal learns that this reader may no longer enter, or when a data request was refused and no
@@ -79,7 +82,7 @@ async function renew(): Promise<void> {
   }
 }
 
-interface SessionAnswer { ok?: unknown; enforced?: unknown; ready?: unknown; pass?: unknown; exp?: unknown; reason?: unknown; valid?: unknown }
+interface SessionAnswer { ok?: unknown; enforced?: unknown; ready?: unknown; pass?: unknown; exp?: unknown; reason?: unknown; valid?: unknown; detail?: unknown }
 async function readJson(res: Response): Promise<SessionAnswer | null> {
   if (!/json/i.test(res.headers.get("content-type") ?? "")) return null;
   try { const v: unknown = await res.json(); return v && typeof v === "object" ? (v as SessionAnswer) : null; } catch { return null; }
@@ -92,9 +95,10 @@ async function request(): Promise<PassResult> {
   try { token = (await supabase.auth.getSession()).data.session?.access_token; } catch { /* treated as signed out */ }
   if (!token) { drop(); return "signed_out"; }
   let res: Response;
+  problem = null;
   try {
     res = await send(ENDPOINT, { method: "POST", headers: { Authorization: `Bearer ${token}`, Accept: "application/json" }, credentials: "same-origin", cache: "no-store" });
-  } catch { return "unavailable"; }
+  } catch { problem = "network"; return "unavailable"; }
   const body = await readJson(res);
   if (res.status === 404 || res.status === 405 || !body || typeof body.ok !== "boolean") { server = "absent"; drop(); return "absent"; }
   if (res.ok && body.ok && body.enforced === false) { server = "absent"; drop(); return "absent"; } // the guard is switched off here
@@ -104,7 +108,9 @@ async function request(): Promise<PassResult> {
   if (reason === "pending" || reason === "blocked") { drop(); return reason; }
   if (reason === "signed_out" || res.status === 401) { drop(); return "signed_out"; }
   if (res.status === 403) { drop(); return "pending"; }
-  return "unavailable"; // 503: the lock is on but cannot check anyone right now — a pass still held stays until it runs out
+  // 503: the lock is on but cannot check anyone right now — a pass still held stays until it runs out
+  problem = typeof body.detail === "string" && /^[a-z0-9_]{1,40}$/.test(body.detail) ? body.detail : `http_${res.status}`;
+  return "unavailable";
 }
 
 /**

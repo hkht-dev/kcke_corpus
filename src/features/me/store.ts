@@ -158,8 +158,28 @@ export const KIND_META: Record<string, { label: string; plural: string; color: s
   word: { label: "Word", plural: "Words", color: "var(--muted)" },
   place: { label: "Place", plural: "Places", color: "var(--muted)" },
   person: { label: "Person", plural: "People", color: "var(--muted)" },
+  day: { label: "Day", plural: "Days", color: "var(--muted)" },
+  song: { label: "Song", plural: "Songs", color: "var(--c-convo)" },
+  // knowledge pages — the kind strings are the ones saved by src/features/kg (ConceptPage and CATALOGS[...].kind),
+  // the colours are the tints those catalogues use themselves
+  concept: { label: "Concept", plural: "Concepts", color: "var(--accent)" },
+  "kg-question": { label: "Question", plural: "Questions", color: "var(--accent)" },
+  "kg-analogy": { label: "Analogy", plural: "Analogies", color: "var(--c-verses)" },
+  "kg-view": { label: "View answered", plural: "Views answered", color: "var(--c-letters)" },
+  "kg-process": { label: "Process", plural: "Processes", color: "var(--c-lectures)" },
+  "kg-instruction": { label: "Instruction", plural: "Instructions", color: "var(--c-books)" },
+  "kg-story": { label: "Story", plural: "Stories", color: "var(--c-convo)" },
 };
-export const kindMeta = (kind: string) => KIND_META[kind] ?? { label: kind, plural: kind, color: "var(--faint)" };
+/** A kind this table does not know yet still reads as words, never as a code: "kg-new_thing" → "New thing". */
+const plainKind = (kind: string) => {
+  const s = kind.replace(/^kg-/, "").replace(/[-_]+/g, " ").trim();
+  return s ? s[0].toUpperCase() + s.slice(1) : "Saved";
+};
+export const kindMeta = (kind: string) => {
+  if (Object.prototype.hasOwnProperty.call(KIND_META, kind)) return KIND_META[kind];
+  const label = plainKind(kind);
+  return { label, plural: label, color: "var(--faint)" };
+};
 
 /* ------------------------------------------------------------------ reading progress */
 /**
