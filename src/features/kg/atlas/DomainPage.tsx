@@ -7,9 +7,9 @@ import { fold, verseLabel } from "@/lib/refs";
 import { Loading, Page, PageHeader, Stat, nf } from "@/components/ui";
 import { VerseRef } from "@/components/RichText";
 import { KgNotice } from "@/features/kg/KgNotice";
-import { kgTo, kgUrl, useCatalogIndex, useDomain, useKgManifest, type CatalogName, type KgKind } from "@/lib/kg";
+import { kgTo, kgUrl, useCatalogIndex, useDomain, useKgManifest, type CatalogName } from "@/lib/kg";
 import { CATALOGS, CATALOG_ORDER } from "@/features/kg/catalogs/lib";
-import { HBars, KIND, KIND_ORDER, KgPreparing, Section, YearChart, human, labelOf, pill, useSrcInfo } from "./shared";
+import { KIND, KIND_ORDER, KgPreparing, Section, YearChart, human, labelOf, pill, useSrcInfo } from "./shared";
 
 /** How many items a catalogue holds for one domain (catalogue shards are keyed by domain slug). */
 function useCatalogCount(name: CatalogName, slug?: string) {

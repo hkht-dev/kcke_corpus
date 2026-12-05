@@ -60,8 +60,7 @@ export default function Library() {
                 <Link to={to.book(b.book)} className="card group relative flex h-full min-h-64 flex-col overflow-hidden p-6 transition-colors hover:border-accent/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:p-7">
                   <div aria-hidden className="pointer-events-none absolute inset-0 opacity-70" style={{ background: "radial-gradient(90% 70% at 100% 0%, color-mix(in oklab, var(--c-verses) 14%, transparent), transparent 70%)" }} />
                   <div className="relative flex items-start justify-between gap-3">
-                    <div aria-hidden lang={b.book === "CC" ? "bn" : "sa"} className="deva min-w-0 select-none truncate text-3xl leading-[1.5] text-accent/35 transition-colors group-hover:text-accent/60 sm:text-4xl"
-                      style={b.book === "CC" ? { fontFamily: '"Noto Serif Bengali", "Noto Sans Bengali", var(--font-deva)' } : undefined}>{art?.script}</div>
+                    <div aria-hidden lang={b.book === "CC" ? "bn" : "sa"} className={cn(b.book === "CC" ? "beng" : "deva", "min-w-0 select-none truncate text-3xl leading-[1.5] text-accent/35 transition-colors group-hover:text-accent/60 sm:text-4xl")}>{art?.script}</div>
                     <span className="grid size-9 shrink-0 place-items-center rounded-full border border-line text-muted transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-accent-ink"><ArrowRight className="size-4" /></span>
                   </div>
                   <div className="relative mt-auto pt-6">

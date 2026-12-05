@@ -8,6 +8,7 @@ import { BOOK_TITLES, divisionKey, divisionLabel, to, verseBook, verseLabel } fr
 import { usePrefs, useUi } from "@/lib/store";
 import { Loading, nf } from "@/components/ui";
 import { Inline, RichText } from "@/components/RichText";
+import { cn } from "@/lib/cn";
 import { fullLabel, isBengali, useResolvedVerse, VerseNotFound } from "@/features/reader/lib";
 
 export function VerseDrawer() {
