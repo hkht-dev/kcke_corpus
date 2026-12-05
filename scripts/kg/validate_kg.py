@@ -4,7 +4,9 @@
     python3 scripts/kg/validate_kg.py [--out public/kg] [--full]
 
 Checks every file family exists and parses, field presence/types, id conventions, shard function, link integrity
-(catalogue indexes -> shard files, concept ids -> shards, verse ids -> mirror), size limits. Exit code 1 on errors.
+(catalogue indexes -> shard files, concept ids -> shards, verse ids -> mirror), size limits. The asked family (asked/index.json,
+its shards, asked/all.json) and timeline.json are checked item by item and recounted against the other families and the
+stage-3 index. Exit code 1 on errors.
 """
 import argparse, json, os, re, sys, unicodedata
 from collections import Counter
@@ -28,6 +30,14 @@ SUB = {"claims": {"t": str, "type": str, "ev": str, "conf": int, "review": bool}
 CONCEPT_KEYS = {"id": str, "label": str, "type": str, "aliases": list, "sanskrit": list, "desc": str, "n": int, "byKind": dict, "byYear": dict,
                 "byBook": dict, "tags": list, "related": list, "claims": list, "sources": list}
 CATS = ["analogies", "refuted", "chains", "instructions", "stories", "questions"]
+ASKED_KEYS = {"id": str, "q": str, "type": str, "who": str, "whoSlug": (str, type(None)), "talk": str, "seg": int, "d": (str, type(None)),
+              "y": (int, type(None)), "loc": (str, type(None)), "place": (str, type(None)), "title": str, "cat": str, "a": list, "concepts": list,
+              "tags": list, "review": bool}
+ASKED_OPT = {"dp": str, "more": int, "dupOf": str}
+ASKED_INDEX = {"total": int, "answered": int, "unanswered": int, "named": int, "withPerson": int, "talks": int, "byYear": dict, "answeredByYear": dict,
+               "byCat": dict, "byType": dict, "byTag": list, "shards": list, "caps": dict, "notice": str}
+ASKED_SHARD_MAX = 1500000        # bytes: the contract promises shards under ~1.5 MB
+TOTAL_MB = 260                   # what `du -sh public/kg` may print
 errors, warns = [], []
 
 
@@ -86,10 +96,271 @@ def check_unit(p, kind, uid, verse_ids):
     return len(u["parts"])
 
 
+def year_of(row):
+    """the year the digest files a talk / letter under: of its date, else of its partial date (dp)"""
+    for x in (row.get("d"), row.get("dp")) if isinstance(row, dict) else ():
+        if isinstance(x, str) and re.match(r"^[0-9]{4}", x) and x[:4] != "0000":
+            return x[:4]
+    return None
+
+
+def check_asked(out, index_dir, man, units, searchable, rep):
+    """asked/index.json + shards + all.json: every item, every total recounted, links into the other families"""
+    adir = os.path.join(out, "asked")
+    if not os.path.isfile(os.path.join(adir, "index.json")):
+        err("asked/index.json missing")
+        return
+    idx = load(os.path.join(adir, "index.json"))
+    for k, t in ASKED_INDEX.items():
+        if k not in idx or not isinstance(idx[k], t) or isinstance(idx[k], bool):
+            err("asked/index.json: %s missing or wrong type" % k)
+            return
+    caps = idx["caps"]
+    for k in ("q", "a", "aLen", "concepts", "tags"):
+        if not isinstance(caps.get(k), int):
+            err("asked/index.json: caps.%s missing" % k)
+            return
+    ids = [s.get("id") for s in idx["shards"]]
+    on_disk = {f[:-5] for f in os.listdir(adir) if f.endswith(".json")}
+    if on_disk != set(ids) | {"index", "all"} or len(set(ids)) != len(ids):
+        err("asked: shard list and files differ: %s" % sorted(on_disk ^ (set(ids) | {"index", "all"})))
+    lect = load(os.path.join(index_dir, "lectures.json")) if os.path.isfile(os.path.join(index_dir, "lectures.json")) else None
+    rows = {r["id"]: r for r in lect} if isinstance(lect, list) else None
+    if rows is None:
+        warns.append("index/lectures.json not found: talk metadata of the asked items not compared")
+    pdir = os.path.join(index_dir, "people")
+    tags_ok = {d["tag"] for d in man["domains"]}
+    seen, segs = set(), {}
+    cnt = {k: Counter() for k in ("year", "ansyear", "cat", "type", "tag")}
+    tot = Counter()
+    talks, order, last_key = set(), [], None
+    for s in idx["shards"]:
+        p = os.path.join(adir, "%s.json" % s.get("id"))
+        if not os.path.isfile(p):
+            err("asked: shard file %s missing" % s.get("id"))
+            continue
+        if os.path.getsize(p) > ASKED_SHARD_MAX:
+            err("asked/%s.json is %.2f MB — over the 1.5 MB promised" % (s["id"], os.path.getsize(p) / 1e6))
+        items = load(p)
+        if not isinstance(items, list) or len(items) != s.get("n") or not items:
+            err("asked/%s.json: not a list of n=%s items" % (s["id"], s.get("n")))
+            continue
+        dates = [it.get("d") or it.get("dp") for it in items if isinstance(it, dict) and (it.get("d") or it.get("dp"))]
+        if (s.get("from"), s.get("to")) != ((min(dates), max(dates)) if dates else (None, None)):
+            err("asked/%s.json: from/to of the index do not match the items" % s["id"])
+        for it in items:
+            where = "asked/%s.json %s" % (s["id"], it.get("id") if isinstance(it, dict) else "?")
+            bad = [k for k, t in ASKED_KEYS.items() if k not in it or not isinstance(it[k], t) or (t is not bool and isinstance(it[k], bool))]
+            bad += [k for k, t in ASKED_OPT.items() if k in it and not isinstance(it[k], t)]
+            bad += sorted(set(it) - set(ASKED_KEYS) - set(ASKED_OPT))
+            if bad:
+                err("%s: fields missing, of the wrong type or unexpected: %s" % (where, bad))
+                continue
+            if it["id"] in seen:
+                err("%s: id used twice" % where)
+            seen.add(it["id"])
+            m = re.match(r"^(.+)_S(\d{2,})_Q(\d{2,})$", it["id"])
+            if not m or m.group(1) != it["talk"] or int(m.group(2)) != it["seg"]:
+                err("%s: id is not {talk}_S{seg}_Q{n}" % where)
+            if it["y"] != s.get("year") or (it["y"] is None) != (s["id"] == "undated") or (it["y"] is not None and not s["id"].startswith(str(it["y"]))):
+                err("%s: year %r does not belong in shard %s" % (where, it["y"], s["id"]))
+            if it["d"] is not None and (not re.match(r"^\d{4}-\d{2}-\d{2}$", it["d"]) or "dp" in it or it["y"] != int(it["d"][:4])):
+                err("%s: d / dp / y disagree" % where)
+            if it["d"] is None and it["y"] is not None and ("dp" not in it or it["y"] != int(it["dp"][:4])):
+                err("%s: y without a date" % where)
+            if not it["q"] or len(it["q"]) > caps["q"] or it["q"] != " ".join(it["q"].split()):
+                err("%s: question text empty, over the cap or not trimmed" % where)
+            if len(it["a"]) > caps["a"] or any(not isinstance(t, str) or not t or len(t) > caps["aLen"] for t in it["a"]):
+                err("%s: answer caps exceeded or empty claim text" % where)
+            if "more" in it and (it["more"] < 1 or len(it["a"]) != caps["a"]):
+                err("%s: more without a full answer list" % where)
+            if len(it["concepts"]) > caps["concepts"] or len(set(it["concepts"])) != len(it["concepts"]) or any(c not in searchable for c in it["concepts"]):
+                err("%s: concept ids over the cap, repeated or not in concepts/search.json" % where)
+            if len(it["tags"]) > caps["tags"] or len(set(it["tags"])) != len(it["tags"]) or any(t not in tags_ok for t in it["tags"]):
+                err("%s: tags over the cap, repeated or not a manifest domain" % where)
+            if it["whoSlug"] is not None and (not it["who"] or (os.path.isdir(pdir) and not os.path.isfile(os.path.join(pdir, it["whoSlug"] + ".json")))):
+                err("%s: whoSlug %s without a name or without a person file" % (where, it["whoSlug"]))
+            if not it["type"] or not it["cat"]:
+                err("%s: empty type or cat" % where)
+            if it["talk"] not in units["l"]:
+                err("%s: talk has no unit file" % where)
+            else:
+                if it["talk"] not in segs:
+                    segs[it["talk"]] = {pp.get("seg") for pp in load(os.path.join(out, "unit", "l", it["talk"] + ".json"))["parts"]}
+                if it["seg"] not in segs[it["talk"]]:
+                    err("%s: segment %s is not a part of unit/l/%s.json" % (where, it["seg"], it["talk"]))
+            if rows is not None:
+                r = rows.get(it["talk"])
+                if r is None:
+                    err("%s: talk not in index/lectures.json" % where)
+                elif (it["d"], it.get("dp"), it["loc"], it["place"], it["title"], it["cat"], it.get("dupOf")) != (
+                        r.get("d"), r.get("dp") if r.get("d") is None else None, r.get("loc"), r.get("place"), " ".join((r.get("t") or "").split()),
+                        r.get("cat"), r.get("dupOf")):
+                    err("%s: date / place / title / category differ from index/lectures.json" % where)
+            key = (str(it["y"] or 9999), it["d"] or it.get("dp") or "9999", it["talk"], it["seg"], int(m.group(3)) if m else 0)
+            if last_key is not None and key <= last_key:
+                err("%s: items are not in date / talk / segment order" % where)
+            last_key = key
+            yk = str(it["y"]) if it["y"] is not None else "undated"
+            cnt["year"][yk] += 1
+            cnt["cat"][it["cat"]] += 1
+            cnt["type"][it["type"]] += 1
+            for t in it["tags"]:
+                cnt["tag"][t] += 1
+            if it["a"]:
+                cnt["ansyear"][yk] += 1
+            tot["named"] += 1 if it["who"] else 0
+            tot["withPerson"] += 1 if it["whoSlug"] else 0
+            talks.add(it["talk"])
+            order.append((it, s["id"]))
+    n = len(order)
+    ans = sum(cnt["ansyear"].values())
+    for k, v in (("total", n), ("answered", ans), ("unanswered", n - ans), ("named", tot["named"]), ("withPerson", tot["withPerson"]), ("talks", len(talks))):
+        if idx[k] != v:
+            err("asked/index.json: %s is %s, the shards hold %s" % (k, idx[k], v))
+    if idx["byYear"] != dict(cnt["year"]) or {k: v for k, v in idx["answeredByYear"].items() if v} != dict(cnt["ansyear"]) or set(idx["answeredByYear"]) != set(idx["byYear"]):
+        err("asked/index.json: byYear / answeredByYear do not match the shards")
+    if idx["byCat"] != dict(cnt["cat"]) or idx["byType"] != dict(cnt["type"]) or {t: c for t, c in idx["byTag"]} != dict(cnt["tag"]):
+        err("asked/index.json: byCat / byType / byTag do not match the shards")
+    al = load(os.path.join(adir, "all.json"))
+    if not (isinstance(al, dict) and isinstance(al.get("tags"), list) and isinstance(al.get("cats"), list) and isinstance(al.get("rows"), list)):
+        err("asked/all.json: not {tags, cats, rows}")
+    elif len(al["rows"]) != n:
+        err("asked/all.json: %d rows, the shards hold %d items" % (len(al["rows"]), n))
+    else:
+        for row, (it, sid) in zip(al["rows"], order):
+            ok = (isinstance(row, list) and len(row) == 8 and row[:5] == [it["id"], it["q"], it["y"], it["talk"], sid] and row[5] == (1 if it["a"] else 0)
+                  and isinstance(row[6], int) and 0 <= row[6] < len(al["cats"]) and al["cats"][row[6]] == it["cat"] and isinstance(row[7], list)
+                  and all(isinstance(x, int) and 0 <= x < len(al["tags"]) for x in row[7]) and [al["tags"][x] for x in row[7]] == it["tags"])
+            if not ok:
+                err("asked/all.json: row %r does not match its item in shard %s" % (row[:1], sid))
+                break
+    for f in ("index", "all"):
+        if '"generatedAt"' in open(os.path.join(adir, f + ".json"), encoding="utf-8").read(4000):
+            err("asked/%s.json carries a time stamp (the family must be byte-stable)" % f)
+    ra = (rep or {}).get("asked")
+    if ra and (ra.get("published") != n or ra.get("answered") != ans):
+        err("build_report.json: asked.published / answered do not match the files")
+    print("asked: %d questions in %d talks, %d answered, %d with a speaker label (%d with a person page); %d shards, largest %.2f MB; all.json %.2f MB" % (
+        n, len(talks), ans, tot["named"], tot["withPerson"], len(idx["shards"]),
+        max([os.path.getsize(os.path.join(adir, f)) for f in os.listdir(adir) if f not in ("all.json", "index.json")] or [0]) / 1e6,
+        os.path.getsize(os.path.join(adir, "all.json")) / 1e6))
+
+
+def check_timeline(out, index_dir, man, units, known, search, top):
+    """timeline.json: aligned series, and every number recounted from the concept records, the domain files and the index"""
+    p = os.path.join(out, "timeline.json")
+    if not os.path.isfile(p):
+        err("timeline.json missing")
+        return
+    tl = load(p)
+    for k, t in (("years", list), ("units", dict), ("parts", dict), ("mentions", dict), ("concepts", list), ("domains", list), ("leftOut", dict), ("note", str)):
+        if not isinstance(tl.get(k), t):
+            err("timeline.json: %s missing or wrong type" % k)
+            return
+    if "generatedAt" in tl:
+        err("timeline.json carries a time stamp (the file must be byte-stable)")
+    years = tl["years"]
+    ny = len(years)
+    if not years or any(not isinstance(y, int) for y in years) or years != list(range(years[0], years[0] + ny)):
+        err("timeline.json: years are not a gapless ascending run")
+        return
+
+    def series(o, where):
+        ok = isinstance(o, dict) and all(isinstance(o.get(k), list) and len(o[k]) == ny and all(isinstance(x, int) and not isinstance(x, bool) and x >= 0 for x in o[k]) for k in ("l", "t"))
+        if not ok:
+            err("timeline.json: %s does not hold l and t series of %d non-negative numbers" % (where, ny))
+        return ok
+
+    if not all(series(tl[k], k) for k in ("units", "parts", "mentions")):
+        return
+    if any(tl["units"]["l"][i] + tl["units"]["t"][i] == 0 for i in (0, ny - 1)):
+        err("timeline.json: the first or last year has no dated unit")
+    lo = tl["leftOut"]
+    if set(lo) != set("vltb") or any(not isinstance(lo[k].get(m), int) for k in lo for m in ("units", "parts", "mentions")):
+        err("timeline.json: leftOut must give units / parts / mentions for v, l, t, b")
+        return
+    for k in ("l", "t"):
+        if sum(tl["units"][k]) + lo[k]["units"] != man["units"][k]:
+            err("timeline.json: %s units per year + left out != manifest.units" % k)
+    for k in ("v", "b"):
+        if lo[k]["units"] != man["units"][k]:
+            err("timeline.json: leftOut.%s.units != manifest.units" % k)
+    if "parts" in man and sum(sum(tl["parts"][k]) for k in "lt") + sum(lo[k]["parts"] for k in lo) != man["parts"]:
+        err("timeline.json: parts per year + left out != manifest.parts")
+    if sum(sum(tl["mentions"][k]) for k in "lt") + sum(lo[k]["mentions"] for k in lo) != man["counts"]["conceptMentions"]:
+        err("timeline.json: mentions per year + left out != manifest.counts.conceptMentions")
+    for i in range(ny):
+        if tl["units"]["t"][i] != tl["parts"]["t"][i] or tl["units"]["l"][i] > tl["parts"]["l"][i]:
+            err("timeline.json: %d: a letter is one part, a talk at least one" % years[i])
+    # dated units recounted from the stage-3 index
+    for kind, name in (("l", "lectures.json"), ("t", "letters.json")):
+        ip = os.path.join(index_dir, name)
+        if not os.path.isfile(ip):
+            warns.append("index/%s not found: units per year not recounted" % name)
+            continue
+        yr = {r["id"]: year_of(r) for r in load(ip)}
+        c = Counter(yr.get(u) for u in units[kind])
+        if [c.get(str(y), 0) for y in years] != tl["units"][kind] or c.get(None, 0) != lo[kind]["units"] or any(k is not None and not years[0] <= int(k) <= years[-1] for k in c):
+            err("timeline.json: units.%s does not match the dates in index/%s" % (kind, name))
+    # concepts
+    srow = {r[0]: r for r in search}
+    tlab = {t["id"]: t["label"] for t in top}
+    cs = tl["concepts"]
+    if len(cs) > 400 or len({c.get("id") for c in cs}) != len(cs):
+        err("timeline.json: more than 400 concepts or an id twice")
+    last = None
+    for c in cs:
+        cid = c.get("id")
+        if not (isinstance(cid, str) and isinstance(c.get("label"), str) and c["label"] and isinstance(c.get("type"), str) and isinstance(c.get("n"), int) and isinstance(c.get("all"), int)) or not series(c, "concept %s" % cid):
+            err("timeline.json: concept %r incomplete" % cid)
+            continue
+        if cid not in srow or srow[cid][3] != c["all"] or srow[cid][2] != c["type"] or (cid in tlab and tlab[cid] != c["label"]):
+            err("timeline.json: concept %s: label / type / all differ from concepts/search.json or top.json" % cid)
+        if c["n"] != sum(c["l"]) + sum(c["t"]) or c["n"] > c["all"] or (last is not None and c["n"] > last):
+            err("timeline.json: concept %s: n is not the sum of its series, exceeds all, or the list is not sorted" % cid)
+        last = c["n"]
+        rec = known.get(cid, {}).get("byYear")
+        if rec is not None and {str(y): c["l"][i] + c["t"][i] for i, y in enumerate(years) if c["l"][i] + c["t"][i]} != rec:
+            err("timeline.json: concept %s: series differ from byYear of its concept record" % cid)
+        bk = known.get(cid, {}).get("byKind")
+        if bk and (sum(c["l"]) > bk["l"] or sum(c["t"]) > bk["t"]):
+            err("timeline.json: concept %s: more dated mentions than byKind has" % cid)
+        if any(c[k][i] > tl["parts"][k][i] for k in "lt" for i in range(ny)):
+            err("timeline.json: concept %s: more mentions in a year than there are parts" % cid)
+    # the least-mentioned concept listed must not have fewer dated mentions than a searchable concept that is left out
+    if cs and len(cs) == 400:
+        inl = {c["id"] for c in cs}
+        best_out = max((sum(v.get("byYear", {}).values()) for k, v in known.items() if k not in inl and k in srow), default=0)
+        if best_out > cs[-1]["n"]:
+            err("timeline.json: a concept with %d dated mentions is left out while one with %d is listed" % (best_out, cs[-1]["n"]))
+    # domains
+    ds = tl["domains"]
+    if [(d.get("tag"), d.get("slug"), d.get("all")) for d in ds] != [(d["tag"], d["slug"], d["n"]) for d in man["domains"]]:
+        err("timeline.json: domains are not the manifest's domains (tag, slug, all) in the same order")
+    for d in ds:
+        if not series(d, "domain %s" % d.get("slug")) or d.get("n") != sum(d["l"]) + sum(d["t"]):
+            err("timeline.json: domain %s: n is not the sum of its series" % d.get("slug"))
+            continue
+        dp = os.path.join(out, "domains", "%s.json" % d.get("slug"))
+        if os.path.isfile(dp):
+            dd = load(dp)
+            if {str(y): d["l"][i] + d["t"][i] for i, y in enumerate(years) if d["l"][i] + d["t"][i]} != dd.get("byYear"):
+                err("timeline.json: domain %s: series differ from byYear of domains/%s.json" % (d["slug"], d["slug"]))
+            if sum(d["l"]) > dd["byKind"]["l"] or sum(d["t"]) > dd["byKind"]["t"]:
+                err("timeline.json: domain %s: more dated parts than byKind has" % d["slug"])
+        if any(d[k][i] > tl["parts"][k][i] for k in "lt" for i in range(ny)):
+            err("timeline.json: domain %s: more tagged parts in a year than there are parts" % d.get("slug"))
+    print("timeline: %d-%d, %d concepts (least: %d dated mentions), %d domains; dated units l=%d t=%d, left out v=%d b=%d l=%d t=%d" % (
+        years[0], years[-1], len(cs), cs[-1]["n"] if cs else 0, len(ds), sum(tl["units"]["l"]), sum(tl["units"]["t"]),
+        lo["v"]["units"], lo["b"]["units"], lo["l"]["units"], lo["t"]["units"]))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=os.path.join(ROOT, "public", "kg"))
     ap.add_argument("--corpus", default=os.path.join(ROOT, "public", "corpus", "stage3"))
+    ap.add_argument("--index", default=os.path.join(ROOT, "public", "index"), help="stage-3 index (talk dates, titles, people) the asked family and the timeline are checked against")
     ap.add_argument("--full", action="store_true", help="parse every unit file (default: every 9th)")
     a = ap.parse_args()
     out = a.out
@@ -111,7 +382,14 @@ def main():
     for s, f in big:
         if s > 5 * 1024 * 1024:
             err("file over 5 MB: %s (%.2f MB)" % (f, s / 1048576.0))
-    print("files: %d   total: %.1f MB (sum of bytes)" % (nfiles, total / 1e6))
+    blocks = 0
+    for dp, ds, fs in os.walk(out):                    # as `du -s` counts: allocated blocks of every file and directory
+        blocks += os.lstat(dp).st_blocks
+        blocks += sum(os.lstat(os.path.join(dp, f)).st_blocks for f in fs)
+    du_mb = blocks * 512 / 1048576.0
+    print("files: %d   total: %.1f MB (sum of bytes)   on disk: %.1f MiB (as du counts; budget %d)" % (nfiles, total / 1e6, du_mb, TOTAL_MB))
+    if du_mb > TOTAL_MB + 0.5:                          # `du -sh` rounds up to the next whole M
+        err("public/kg takes %.1f MiB on disk — over the %dM budget" % (du_mb, TOTAL_MB))
     print("largest:", ", ".join("%s %.2fMB" % (f, s / 1e6) for s, f in big[:5]))
 
     man = load(os.path.join(out, "manifest.json"))
@@ -242,6 +520,18 @@ def main():
     for k in ("status", "confidence", "flagsByTopic", "byCollection", "warnings"):
         if k not in rv:
             err("review.%s missing" % k)
+
+    # the audience's questions, knowledge over time
+    rp = os.path.join(out, "build_report.json")
+    rep = load(rp) if os.path.isfile(rp) else None
+    try:
+        check_asked(out, a.index, man, units, {r[0] for r in search}, rep)
+    except Exception as e:
+        err("asked: %s %s" % (type(e).__name__, e))
+    try:
+        check_timeline(out, a.index, man, units, known, search, top)
+    except Exception as e:
+        err("timeline: %s %s" % (type(e).__name__, e))
 
     # spot checks named in the task
     def spot(desc, ok):
