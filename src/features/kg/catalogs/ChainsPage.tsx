@@ -2,7 +2,7 @@ import { ChevronRight, Workflow } from "lucide-react";
 import { Inline } from "@/components/RichText";
 import { cn } from "@/lib/cn";
 import { ExplorerShell, useExplorer } from "./Explorer";
-import { CardFoot, CardShell, Eyebrow, VirtualGrid, useCatalogCtx, useLanes } from "./parts";
+import { CardFoot, CardShell, Eyebrow, VirtualGrid, soft, useCatalogCtx, useLanes } from "./parts";
 import { looksLikeType, pretty, type Row } from "./lib";
 
 /** "Label: description" steps are split so the label can lead. */
@@ -63,7 +63,7 @@ export function ChainCard({ row }: { row: Row }) {
         <Eyebrow><Workflow className="size-3.5 text-lectures" />{steps.length ? `${steps.length} step${steps.length === 1 ? "" : "s"}` : "Process"}<span className="font-normal normal-case tracking-normal text-faint">· {domain(row.shard)}</span></Eyebrow>
         {type && <span className="chip !border-lectures/40 !py-0 !text-[11px] !text-lectures">{type}</span>}
       </div>
-      <h3 className="mt-2 text-balance font-display text-xl font-semibold leading-snug text-ink [overflow-wrap:anywhere] sm:text-[1.4rem]">{it.title}</h3>
+      <h3 className="mt-2 text-balance font-display text-xl font-semibold leading-snug text-ink [overflow-wrap:anywhere] sm:text-[1.4rem]">{soft(it.title)}</h3>
       {!type && it.text && <p className="mt-2 font-serif text-[1.02rem] leading-relaxed text-muted"><Inline text={it.text} /></p>}
       {steps.length > 0 ? <Stepper steps={steps} /> : <p className="mt-3 text-sm text-faint">The individual steps were not extracted for this one — follow it in the source.</p>}
       <CardFoot row={row} cta="Follow the steps in the source" />

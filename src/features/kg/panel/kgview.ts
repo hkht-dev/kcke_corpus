@@ -147,7 +147,10 @@ export function buildView(parts: KgPart[]): KgView {
       if (seenCite.has(k)) continue;
       seenCite.add(k); v.cites.push({ ...c, seg });
     }
-    for (const q of strs(p.questions)) { const k = fold(q).trim(); if (!seenQ.has(k)) { seenQ.add(k); v.questions.push({ t: q, seg }); } }
+    for (const q of strs(p.questions)) {
+      if (!/\s/.test(q.trim())) continue;   // an identifier where the wording should be ("760502_RC1_FIJI_S02_Q_001"): not a question
+      const k = fold(q).trim(); if (!seenQ.has(k)) { seenQ.add(k); v.questions.push({ t: q, seg }); }
+    }
     for (const f of strs(p.flags)) flags.add(f);
     if (p.status) status.set(p.status, (status.get(p.status) ?? 0) + 1);
   }
@@ -169,7 +172,7 @@ export const SECTIONS = [
   { key: "views", label: "Views answered", short: "Views answered" },
   { key: "stories", label: "Stories", short: "Stories" },
   { key: "instr", label: "Instructions", short: "Instructions" },
-  { key: "cites", label: "Scriptures quoted", short: "Scriptures" },
+  { key: "cites", label: "Scriptures cited", short: "Scriptures" },
 ] as const;
 export type SectionKey = (typeof SECTIONS)[number]["key"];
 const SECTION_KEYS = SECTIONS.map((s) => s.key) as readonly string[];
@@ -202,7 +205,7 @@ export function headline(v: KgView): string[] {
     add(v.chains.length, "step-by-step outline", "step-by-step outlines");
     add(v.instr.length, "instruction", "instructions");
     add(v.stories.length, "story", "stories");
-    add(v.cites.length, "scripture quoted", "scriptures quoted");
+    add(v.cites.length, "scripture cited", "scriptures cited");
   }
   return out;
 }

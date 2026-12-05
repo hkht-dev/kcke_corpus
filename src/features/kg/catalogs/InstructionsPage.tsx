@@ -4,8 +4,8 @@ import { ArrowRight, CircleCheck, ListChecks, X } from "lucide-react";
 import { Inline } from "@/components/RichText";
 import { nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
-import { ExplorerShell, useExplorer, type Explorer } from "./Explorer";
-import { CardShell, ConceptChips, Eyebrow, Facet, Save, SourceLine, SourceLink, VirtualGrid } from "./parts";
+import { ExplorerShell, ROW, useExplorer, type Explorer } from "./Explorer";
+import { CardFoot, CardShell, ConceptChips, Eyebrow, Facet, Save, SourceLine, VirtualGrid, soft } from "./parts";
 import { pretty, tallyExtra, xkeys, type Row } from "./lib";
 
 const PER_GROUP = 6, MAX_GROUPS = 40;
@@ -30,7 +30,7 @@ function Item({ row, last, app, onApp }: { row: Row; last: boolean; app: string;
       <div className="flex gap-3">
         <CircleCheck className="mt-0.5 size-5 shrink-0 text-books/70" aria-hidden />
         <div className="min-w-0 flex-1">
-          <h3 className="font-serif text-[1.08rem] leading-snug text-ink [overflow-wrap:anywhere]">{it.title}</h3>
+          <h3 className="font-serif text-[1.08rem] leading-snug text-ink [overflow-wrap:anywhere]">{soft(it.title)}</h3>
           <Situation text={it.text} title={it.title} className="mt-1 text-sm" />
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
             {apps.slice(0, 5).map((a, i) => (
@@ -58,14 +58,11 @@ export function InstructionCard({ row }: { row: Row }) {
       <div className="mt-2 flex gap-3">
         <CircleCheck className="mt-1 size-5 shrink-0 text-books/70" aria-hidden />
         <div className="min-w-0">
-          <h3 className="font-serif text-xl leading-snug text-ink [overflow-wrap:anywhere]">{it.title}</h3>
+          <h3 className="font-serif text-xl leading-snug text-ink [overflow-wrap:anywhere]">{soft(it.title)}</h3>
           <Situation text={it.text} title={it.title} className="mt-1.5" />
         </div>
       </div>
-      <footer className="mt-4 space-y-3">
-        <ConceptChips ids={it.concepts} />
-        <div className="flex items-center gap-2"><SourceLink row={row} cta="Read the instruction in the source" className="flex-1" /><Save row={row} className="shrink-0" /></div>
-      </footer>
+      <CardFoot row={row} cta="Read the instruction in the source" />
     </CardShell>
   );
 }
@@ -73,17 +70,17 @@ export function InstructionCard({ row }: { row: Row }) {
 function AppFilter({ ex, app, apps }: { ex: Explorer; app: string; apps: [string, string, number][] }) {
   const pick = (k: string | null) => ex.set({ dom: k });
   return (
-    <div className="flex flex-wrap items-center gap-1.5">
-      <span className="mr-1 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-faint"><ListChecks className="size-3.5" />Applies to</span>
+    <div className={ROW}>
+      <span className="mr-1 inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-faint"><ListChecks className="size-3.5" />Applies to</span>
       {apps.slice(0, 9).map((a) => <Facet key={a[0]} active={app === a[0]} onClick={() => pick(app === a[0] ? null : a[0])} count={a[2]}>{pretty(a[1])}</Facet>)}
       {apps.length > 9 && (
         <select aria-label="More areas of application" value={apps.slice(9).some((a) => a[0] === app) ? app : ""} onChange={(e) => pick(e.target.value || null)}
-          className="h-7 max-w-[11rem] rounded-full border border-line bg-surface px-2 text-xs text-ink outline-none focus-visible:border-accent">
+          className="h-7 max-w-[11rem] shrink-0 rounded-full border border-line bg-surface px-2 text-xs text-ink outline-none focus-visible:border-accent">
           <option value="">More areas…</option>
           {apps.slice(9, 300).map((a) => <option key={a[0]} value={a[0]}>{pretty(a[1])} ({nf(a[2])})</option>)}
         </select>
       )}
-      {app && <button type="button" onClick={() => pick(null)} className="inline-flex items-center gap-1 text-xs text-accent hover:underline"><X className="size-3" />All areas</button>}
+      {app && <button type="button" onClick={() => pick(null)} className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs text-accent hover:underline"><X className="size-3" />All areas</button>}
     </div>
   );
 }

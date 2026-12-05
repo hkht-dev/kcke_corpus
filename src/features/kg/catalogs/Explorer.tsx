@@ -115,6 +115,9 @@ function YearBars({ years, y1, y2, onPick }: { years: Map<number, number>; y1: n
 }
 
 const selectCls = "h-8 rounded-full border border-line bg-surface px-2.5 text-xs text-ink outline-none focus-visible:border-accent";
+/** A row of filter chips: wraps on wide screens; on a phone it stays one line that scrolls sideways, out to the screen
+    edges, so the list below starts on the first screen. Children must not shrink. */
+export const ROW = "-mx-4 flex items-center gap-1.5 overflow-x-auto px-4 pb-1 scrollbar-thin sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0";
 function Toolbar({ ex, slot, search = true, placeholder }: { ex: Explorer; slot?: ReactNode; search?: boolean; placeholder?: string }) {
   const { f, view, set } = ex;
   const ys = [...view.years.keys()];
@@ -134,8 +137,11 @@ function Toolbar({ ex, slot, search = true, placeholder }: { ex: Explorer; slot?
             {ex.text && <button type="button" aria-label="Clear the text filter" onClick={() => ex.setText("")} className="absolute right-2 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded-full text-faint hover:text-ink"><X className="size-4" /></button>}
           </label>
         )}
-        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Source type">
-          {KINDS.map((k) => <Facet key={k.k} active={f.kinds.has(k.k)} onClick={() => ex.toggleKind(k.k)} dot={k.color} count={view.kindCounts[k.k]}>{k.label}</Facet>)}
+        {/* on a phone: one row that scrolls sideways (to the screen edge), not two wrapped rows */}
+        <div className="w-full sm:w-auto">
+          <div className={ROW} role="group" aria-label="Source type">
+            {KINDS.map((k) => <Facet key={k.k} active={f.kinds.has(k.k)} onClick={() => ex.toggleKind(k.k)} dot={k.color} count={view.kindCounts[k.k]}>{k.label}</Facet>)}
+          </div>
         </div>
         {years.length > 0 && (
           <div className="flex items-center gap-1.5 text-xs text-muted">

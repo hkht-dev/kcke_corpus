@@ -24,13 +24,14 @@ bunx vite build && bunx tsc --noEmit             # both must pass; the build als
 git add -A && git commit -m "Sync Vāṇī Atlas from kcke_corpus" && git push   # a NORMAL push to the default branch
 ```
 
-`apply_overlay.sh <clone> [--dry-run] [--no-install] [--force]` — what it does, every time:
+`apply_overlay.sh <clone> [--dry-run] [--no-install] [--force] [--no-pin | --data-ref <commit>]` — what it does, every time:
 
 | Step | Detail |
 | --- | --- |
 | app source | `src/lib`, `src/components`, `src/features`, `src/App.tsx`, `src/vite-env.d.ts`, `src/index.css` (its `@import "tailwindcss";` line is commented out — `src/styles.css` imports Tailwind). `__smoke*` scratch files are skipped. |
 | public assets | everything in `public/` **except** `corpus*`, `index*`, `kg*`, `pagefind*` (data, incl. scratch copies like `pagefind.tmp/`), `_redirects` (Netlify-style SPA fallback, meaningless here), files > 5 MB and folders > 200 files / 20 MB. |
 | overlay | `lovable/overlay/**` → same paths in the clone (routes, `src/vani/**`, `src/router.tsx`, `src/styles.css`, `.env.example`). |
+| data snapshot | writes the newest **pushed** commit of `kcke_corpus` that changed `public/index`, `public/corpus`, `public/kg`, `public/pagefind` or `data/stage4` into `src/vani/data-ref.ts`; the data proxy reads that commit (see §4 "New data release"). The script prints the commit and warns about uncommitted or unpushed data. |
 | `package.json` | adds what the app needs and Lovable lacks (see §5). Lovable's versions of everything it already has are kept. The lockfile is refreshed with `bun install` (the template is locked with bun; do not commit a `package-lock.json`). |
 | `tsconfig.json` | sets 7 extra-strict flags to `false` and `lib` to ES2023 (see §5). |
 | `.prettierignore`, `eslint.config.js` | our folders are excluded so `npm run format` / `lint` in the Lovable repo never restyle code that is synced from here. |
@@ -57,7 +58,7 @@ Safety rules built into the script:
    | Name | Value |
    | --- | --- |
    | `GITHUB_DATA_TOKEN` | optional today: `hkht-dev/kcke_corpus` is public, so the proxy works without it (verified). Add a fine-grained personal access token, **read-only "Contents"** on that repository only, for GitHub's higher rate limit — it becomes **required** the day the repository is made private. |
-   | `DATA_REF` | only to read another branch, tag or commit. The built-in default is `claude/kind-dirac-nvp8a3`, the corpus repository's default (and only) branch — there is no `main` on the remote. Once `main` exists, set `DATA_REF=main` or change `DEFAULT_REF` in `lovable/overlay/src/vani/server/data-proxy.ts`. |
+   | `DATA_REF` | normally **unset**. Each sync records in `src/vani/data-ref.ts` the newest pushed commit of `kcke_corpus` that changed a data folder, and the release reads exactly that commit. Set `DATA_REF` only to read something else: a commit or tag (fixed), or a branch name (the site then follows the branch, and a changed file can take up to 24 h to appear). Without a recorded commit the built-in fallback is the branch `claude/kind-dirac-nvp8a3`. |
    | `DATA_REPO` | only if the data moves; default `hkht-dev/kcke_corpus`. |
 
    The ref must contain `public/index/**`, `public/corpus/stage3/**`, `public/kg/**`, `public/pagefind/**` and
@@ -108,9 +109,15 @@ Safety rules built into the script:
   overwrites it. `src/index.css` in the Lovable repo differs from ours by one line (the Tailwind import).
 - **Lovable changed its template files / package.json?** `git pull --ff-only` in the clone first, then run the script;
   it merges `package.json` again and stops if one of the five replaced files changed upstream.
-- **New data release:** push the data to `kcke_corpus`, then point `DATA_REF` at the new tag / commit — the cache key
-  changes, so every file is fresh at once. With a moving branch as `DATA_REF`, the edge may serve a file for up to
-  24 h (browsers: 5 min) after it changed.
+- **New data release:** push the data to `kcke_corpus` FIRST, then run the sync, build, commit, push and publish.
+  The sync records the newest pushed commit that changed a data folder (`src/vani/data-ref.ts`; the script prints it
+  and warns when data is uncommitted or unpushed), so the published app and its data always change together: the
+  cache key contains the commit, every file is fresh at once, and files of a commit are kept at the edge for 30 days
+  because they can never change. A sync that changes only the app keeps the same commit, so the cache stays warm.
+  Every data answer carries `X-Data-Ref` (first 12 characters of the commit) — the quickest way to see which data a
+  deployment serves. Browsers keep a data file for 5 minutes, and the offline cache shows the previous copy once
+  before it updates, so a returning reader may need one reload to see new data.
+  `--no-pin` syncs without recording a commit; `--data-ref <40-hex commit>` records a chosen one.
 
 ## 5. What the overlay adds to Lovable's configuration
 

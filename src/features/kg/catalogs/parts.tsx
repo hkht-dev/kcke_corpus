@@ -1,5 +1,5 @@
 /** Building blocks shared by every catalogue page: source links, concept chips, card chrome, the virtual grid. */
-import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Fragment, createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useWindowVirtualizer } from "@tanstack/react-virtual";
 import { motion, useReducedMotion } from "framer-motion";
@@ -55,6 +55,18 @@ export function CatalogProvider({ name, domains, children }: { name: CatalogName
 }
 
 /* ------------------------------------------------------------------ source link, concept chips, card chrome */
+/** Lets a long slash-joined word ("eating/sleeping/mating/defending") break after a slash rather than mid-word. */
+export function soft(text: string): ReactNode {
+  if (text.indexOf("/") < 0) return text;
+  const out: ReactNode[] = []; let from = 0;
+  for (let i = 1; i < text.length - 1; i++) {
+    if (text[i] !== "/" || /[\s/]/.test(text[i - 1]) || /[\s/]/.test(text[i + 1])) continue;
+    out.push(<Fragment key={i}>{text.slice(from, i + 1)}<wbr /></Fragment>); from = i + 1;
+  }
+  if (!out.length) return text;
+  out.push(text.slice(from));
+  return out;
+}
 /** The way back to the original text. Deliberately a reference, never a quotation. */
 export function SourceLink({ row, cta = "Read it in the source", className }: { row: Row; cta?: string; className?: string }) {
   const { resolve } = useCatalogCtx();
@@ -62,11 +74,14 @@ export function SourceLink({ row, cta = "Read it in the source", className }: { 
   const k = KIND_META[s.kind];
   return (
     <Link to={s.href} title={`${cta}: ${s.label}`}
-      className={cn("group/src flex min-w-0 items-center gap-2.5 rounded-xl border border-line bg-bg/50 px-3 py-2 text-left transition-colors hover:border-accent/60 hover:bg-accent-soft/30", className)}>
-      <span className="h-8 w-1 shrink-0 rounded-full" style={{ background: k?.color ?? "var(--faint)" }} aria-hidden />
+      className={cn("group/src @container flex min-w-0 items-center gap-2.5 rounded-xl border border-line bg-bg/50 px-3 py-2 text-left transition-colors hover:border-accent/60 hover:bg-accent-soft/30", className)}>
+      <span className="min-h-8 w-1 shrink-0 self-stretch rounded-full" style={{ background: k?.color ?? "var(--faint)" }} aria-hidden />
       <span className="min-w-0 flex-1">
         <span className="block text-[11px] font-semibold uppercase tracking-wider text-faint">{cta}</span>
-        <span className="block truncate text-sm font-medium text-ink group-hover/src:text-accent">{s.label}{s.sub && <span className="font-normal text-muted"> · {s.sub}</span>}</span>
+        {/* where the link is narrow (a phone, a three-column gallery) the date and place get a line of their own,
+            so the name of the text is not cut to make room for them */}
+        <span className="block truncate text-sm font-medium text-ink group-hover/src:text-accent">{s.label}{s.sub && <span className="hidden font-normal text-muted @sm:inline"> · {s.sub}</span>}</span>
+        {s.sub && <span className="block truncate text-xs text-muted @sm:hidden">{s.sub}</span>}
       </span>
       <ArrowUpRight className="size-4 shrink-0 text-faint transition-transform group-hover/src:-translate-y-0.5 group-hover/src:translate-x-0.5 group-hover/src:text-accent" />
     </Link>
@@ -78,10 +93,11 @@ export function SourceLine({ row, className }: { row: Row; className?: string })
   const s = resolve(row.it.src, row.it.d);
   const k = KIND_META[s.kind];
   return (
-    <Link to={s.href} className={cn("group/src inline-flex min-w-0 max-w-full items-center gap-1.5 text-xs text-muted hover:text-accent", className)}>
-      <span className="size-1.5 shrink-0 rounded-full" style={{ background: k?.color ?? "var(--faint)" }} aria-hidden />
-      <span className="truncate"><span className="text-faint">{k?.one ?? "Source"} · </span>{s.label}{s.sub ? ` · ${s.sub}` : ""}</span>
-      <ArrowUpRight className="size-3 shrink-0" />
+    <Link to={s.href} className={cn("group/src inline-flex min-w-0 max-w-full items-start gap-1.5 text-xs text-muted hover:text-accent sm:items-center", className)}>
+      <span className="mt-[0.3rem] size-1.5 shrink-0 rounded-full sm:mt-0" style={{ background: k?.color ?? "var(--faint)" }} aria-hidden />
+      {/* wraps on a phone rather than hiding the date and place behind an ellipsis */}
+      <span className="min-w-0 [overflow-wrap:anywhere] sm:truncate"><span className="text-faint">{k?.one ?? "Source"} · </span>{s.label}{s.sub ? ` · ${s.sub}` : ""}</span>
+      <ArrowUpRight className="mt-0.5 size-3 shrink-0 sm:mt-0" />
     </Link>
   );
 }
@@ -103,15 +119,16 @@ export function Save({ row, className }: { row: Row; className?: string }) {
   const { name, meta } = useCatalogCtx();
   return <BookmarkButton kind={meta.kind} id={`${name}:${row.id}`} title={row.it.title} href={itemHref(name, row)} className={className} />;
 }
-/** Concept chips, then the source link with the bookmark beside it — the same on every card. */
+/** Concept chips, then the source link with the bookmark beside it — the same on every card. On a phone the link back
+    to the source takes the full width of the card, so the name of the text stays readable, and the bookmark sits
+    beside the chips instead. */
 export function CardFoot({ row, cta, className }: { row: Row; cta?: string; className?: string }) {
+  const chips = !!row.it.concepts?.length;
   return (
-    <footer className={cn("mt-4 space-y-3", className)}>
-      <ConceptChips ids={row.it.concepts} />
-      <div className="flex items-center gap-2">
-        <SourceLink row={row} cta={cta} className="flex-1" />
-        <Save row={row} className="shrink-0" />
-      </div>
+    <footer className={cn("mt-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-3 [grid-template-areas:'chips_save'_'link_link'] sm:[grid-template-areas:'chips_chips'_'link_save']", !chips && "sm:gap-y-0", className)}>
+      <ConceptChips ids={row.it.concepts} className="[grid-area:chips]" />
+      <SourceLink row={row} cta={cta} className="[grid-area:link]" />
+      <Save row={row} className="self-start [grid-area:save] sm:self-center" />
     </footer>
   );
 }

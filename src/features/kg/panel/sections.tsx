@@ -1,6 +1,8 @@
 /* The sections of the knowledge layer, shared by the embedded panel (one tab each) and the full knowledge view.
    Everything here is an AI paraphrase of the source: set in the UI sans, never in quotation marks or as a
-   block quote — only "Scriptures quoted" shows quoted text, labelled as such. */
+   block quote. That includes the note kept with each scripture citation: the digest fills it with the passage as it
+   appears in the text when the extraction recorded one, otherwise with the extraction's own pointer — the two cannot
+   be told apart here, so it is labelled a note, not a quotation. */
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { BookOpen, Check, HelpCircle, Lightbulb, Link2, ListChecks, MapPin, MessageSquareReply, ScrollText, ShieldAlert, Users, Workflow } from "lucide-react";
@@ -348,8 +350,8 @@ function Cites({ v, c }: { v: KgView; c: SectionCtx }) {
                 {also && <span className="text-xs text-faint">{also}</span>}
               </div>
               {ci.quote && (
-                <p className="mt-1 font-serif text-[0.95rem] leading-relaxed text-ink/90">
-                  <span className={cn(LABEL, "mr-1.5 font-sans")}>Quoted text</span><Inline text={ci.quote} />
+                <p className="mt-1 text-[0.82rem] leading-relaxed text-muted" title="What the extraction recorded for this citation — the passage as it appears in the text, or only a pointer to it. Read the original for the exact words.">
+                  <span className={cn(LABEL, "mr-1.5")}>Citation note</span><Inline text={ci.quote} />
                 </p>
               )}
             </div>
@@ -376,7 +378,8 @@ export function SectionBody({ k, v, c }: { k: SectionKey; v: KgView; c: SectionC
   }
 }
 
-/** Review status + siddhānta review topics, as one quiet line of margin notes. */
+/** The extraction's closing status + siddhānta review topics, as one quiet line of margin notes. The status is the
+    run's own self-check ("pass with warnings"), not a review by a person — hence "Extraction status". */
 export function ReviewLine({ v, max = 4, className }: { v: KgView; max?: number; className?: string }) {
   const [all, setAll] = useState(false);
   if (!v.status.length && !v.flags.length) return null;
@@ -385,7 +388,7 @@ export function ReviewLine({ v, max = 4, className }: { v: KgView; max?: number;
     <div className={cn("flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-muted", className)}>
       {v.status.length > 0 && (
         <span className="inline-flex flex-wrap items-center gap-x-1.5">
-          <span className={LABEL}>Review status</span>
+          <span className={LABEL} title="The closing status the extraction run gave itself — a self-check by the AI, not a review by senior devotees">Extraction status</span>
           {v.status.map(({ s, n }, i) => <span key={s}>{i > 0 && <span aria-hidden className="mr-1.5 text-faint">·</span>}{humanize(s)}{v.status.length > 1 && <span className="tabular-nums text-faint"> ×{n}</span>}</span>)}
         </span>
       )}

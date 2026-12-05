@@ -62,6 +62,10 @@ export function hay(r: Row): Row {
   return r;
 }
 
+/** An identifier or machine code where words were expected ("760502_RC1_FIJI_S02_Q_001", "recipient_inquiry_about_books").
+    A few catalogue items carry the id of a question instead of its wording — nothing a reader can use, so they are left out. */
+export const isCodeLike = (s: string) => /^[A-Za-z0-9]+(?:_[A-Za-z0-9.-]+)+$/.test(s.trim());
+
 const prepared = new WeakMap<CatalogItem[], Row[]>();
 /** Rows of one shard, computed once per fetched array (exact duplicates inside a shard are dropped). */
 function rowsOf(data: CatalogItem[], shard: string): Row[] {
@@ -70,7 +74,7 @@ function rowsOf(data: CatalogItem[], shard: string): Row[] {
   rows = [];
   const seen = new Set<string>();
   for (const it of data) {
-    if (!it || !Array.isArray(it.src) || !it.title) continue;
+    if (!it || !Array.isArray(it.src) || !it.title || isCodeLike(it.title)) continue;
     const id = hash53(`${it.src[0]}|${it.src[1]}|${it.src[2] ?? ""}|${it.title}`).toString(36);
     if (seen.has(id)) continue;
     seen.add(id);

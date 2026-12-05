@@ -50,8 +50,11 @@ export interface KgPart {
   analogies: { title: string; text: string; illustrates: string }[];
   refuted: { label: string; text: string; holder: string; reply: string }[];
   stories: { title: string; text: string; who: string[]; where: string[] }[];
-  cites: { ref: string; id: string | null; quote: string }[];   // scriptures quoted; id = canonical verse id when resolved
-  questions: string[];                                  // questions this part answers (≤ 8)
+  cites: { ref: string; id: string | null; quote: string }[];   // scriptures cited; id = canonical verse id when resolved.
+                                                        // `quote` is NOT always a quotation: the passage as it appears in the text when the
+                                                        // extraction recorded one, else its own pointer/paraphrase — show it as a note
+  questions: string[];                                  // questions this part answers (≤ 8). In the real data ~6 % of the talk
+                                                        // entries are question ids ("760502_RC1_FIJI_S02_Q_001"), not wording — the UI skips those
   flags: string[];                                      // siddhānta review topics (free-form: written topics and machine codes mixed)
   status: string;
 }

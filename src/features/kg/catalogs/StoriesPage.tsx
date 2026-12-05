@@ -4,8 +4,8 @@ import { BookOpenText, Users, X } from "lucide-react";
 import { Inline } from "@/components/RichText";
 import { nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
-import { ExplorerShell, useExplorer, type Explorer } from "./Explorer";
-import { CardFoot, CardShell, Eyebrow, Facet, VirtualGrid, useCatalogCtx, useLanes } from "./parts";
+import { ExplorerShell, ROW, useExplorer, type Explorer } from "./Explorer";
+import { CardFoot, CardShell, Eyebrow, Facet, VirtualGrid, soft, useCatalogCtx, useLanes } from "./parts";
 import { ffold, tallyExtra, xkeys, type Row } from "./lib";
 
 export function StoryCard({ row, who, onWho }: { row: Row; who?: string; onWho?: (name: string) => void }) {
@@ -15,7 +15,7 @@ export function StoryCard({ row, who, onWho }: { row: Row; who?: string; onWho?:
   return (
     <CardShell>
       <Eyebrow><BookOpenText className="size-3.5 text-convo" />Story<span className="font-normal normal-case tracking-normal text-faint">· {domain(row.shard)}</span></Eyebrow>
-      <h3 className="mt-2 text-balance font-display text-xl font-semibold leading-snug text-ink [overflow-wrap:anywhere] sm:text-[1.4rem]">{it.title}</h3>
+      <h3 className="mt-2 text-balance font-display text-xl font-semibold leading-snug text-ink [overflow-wrap:anywhere] sm:text-[1.4rem]">{soft(it.title)}</h3>
       {cast.length > 0 && (
         <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
           <Users className="size-3.5 text-faint" aria-label="Who appears" />
@@ -38,16 +38,16 @@ export function StoryCard({ row, who, onWho }: { row: Row; who?: string; onWho?:
 function CastFilter({ ex, who, cast }: { ex: Explorer; who: string; cast: [string, string, number][] }) {
   const current = cast.find((c) => c[0] === who);
   return (
-    <div className="flex flex-wrap items-center gap-1.5">
-      <span className="mr-1 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-faint"><Users className="size-3.5" />Who appears</span>
-      <label className="relative">
+    <div className={ROW}>
+      <span className="mr-1 inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-faint"><Users className="size-3.5" />Who appears</span>
+      <label className="relative shrink-0">
         <span className="sr-only">Filter by character name</span>
         <input list="kg-cast" value={current ? current[1] : ex.sp.get("who") ?? ""} placeholder="Type a name…"
           onChange={(e) => ex.set({ who: e.target.value ? ffold(e.target.value.trim()) : null })}
           className="h-8 w-44 rounded-full border border-line bg-surface px-3 text-xs text-ink outline-none placeholder:text-faint focus:border-accent" />
         <datalist id="kg-cast">{cast.slice(0, 400).map((c) => <option key={c[0]} value={c[1]}>{nf(c[2])}</option>)}</datalist>
       </label>
-      {who && <button type="button" onClick={() => ex.set({ who: null })} aria-label="Clear the character filter" className="grid size-7 place-items-center rounded-full border border-line text-muted hover:text-ink"><X className="size-3.5" /></button>}
+      {who && <button type="button" onClick={() => ex.set({ who: null })} aria-label="Clear the character filter" className="grid size-7 shrink-0 place-items-center rounded-full border border-line text-muted hover:text-ink"><X className="size-3.5" /></button>}
       {cast.slice(0, 10).map((c) => <Facet key={c[0]} active={who === c[0]} onClick={() => ex.set({ who: who === c[0] ? null : c[0] })} count={c[2]}>{c[1]}</Facet>)}
     </div>
   );

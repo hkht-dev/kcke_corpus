@@ -31,10 +31,10 @@ function highlight(text: string, tokens: string[]): ReactNode {
 }
 
 /** A question with the gist of the answer and the way to the passage. The gist is an AI summary — the answer itself is in the source. */
-export function QuestionCard({ row, tokens = [] }: { row: Row; tokens?: string[] }) {
+export function QuestionCard({ row, tokens = [], className }: { row: Row; tokens?: string[]; className?: string }) {
   const { it } = row;
   return (
-    <CardShell>
+    <CardShell className={className}>
       {/* the mark and the question share the first line; on a phone the answer and the way to the source take the full
           width of the card below them, on wider screens they stay in the question's column */}
       <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 sm:gap-x-4">
@@ -64,7 +64,9 @@ function AskBox({ ex }: { ex: Explorer }) {
   const has = L.rows.length > 0;
   useEffect(() => {
     if (!has) return;
-    const next = () => { const short = pickRandom(L.rows.slice(0, 4000).filter((r) => r.it.title.length <= 64)); if (short) setHint(short.it.title); };
+    // a question that fits the box: about 22 characters on a phone, 64 on a wide screen
+    const max = typeof window !== "undefined" && window.innerWidth < 640 ? 22 : 64;
+    const next = () => { const short = pickRandom(L.rows.slice(0, 4000).filter((r) => r.it.title.length <= max)); if (short) setHint(short.it.title); };
     next();
     const h = setInterval(next, 6000);
     return () => clearInterval(h);
@@ -132,7 +134,8 @@ function Grouped({ ex, tokens }: { ex: Explorer; tokens: string[] }) {
           : <>Not sure where to begin? Here are a few questions from each of the larger subjects.</>}
       </p>
       {shownGroups.map(([key, rows]) => {
-        const n = searching ? STEP + (more[key] ?? 0) : 3;
+        // without a query: four from each subject on a two-column screen (no orphan card), three on one column
+        const n = searching ? STEP + (more[key] ?? 0) : 4;
         const shown = sample(rows, n);
         return (
           <section key={key} aria-label={domain(key)}>
@@ -143,7 +146,7 @@ function Grouped({ ex, tokens }: { ex: Explorer; tokens: string[] }) {
               </Link>
             </div>
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-              {shown.map((r) => <QuestionCard key={r.id} row={r} tokens={tokens} />)}
+              {shown.map((r, i) => <QuestionCard key={r.id} row={r} tokens={tokens} className={!searching && i === 3 ? "hidden lg:block" : undefined} />)}
             </div>
             {searching && rows.length > shown.length && (
               <button type="button" onClick={() => setMore((m) => ({ ...m, [key]: (m[key] ?? 0) + 12 }))}

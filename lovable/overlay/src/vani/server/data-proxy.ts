@@ -14,7 +14,9 @@
  * runtime secrets are injected per request. `process.env["NAME"]` is what Lovable guarantees; the Cloudflare env
  * binding (nitro: request.runtime.cloudflare.env / globalThis.__env__) is accepted as well.
  *   DATA_REPO           owner/name of the data repository         default  hkht-dev/kcke_corpus
- *   DATA_REF            branch, tag or commit SHA                 default  claude/kind-dirac-nvp8a3
+ *   DATA_REF            branch, tag or commit SHA                 default  the commit this release was synced with
+ *                                                                           (../data-ref.ts, written by apply_overlay.sh);
+ *                                                                           without one, the branch claude/kind-dirac-nvp8a3
  *   GITHUB_DATA_TOKEN   SECRET. Read-only token for the data repository. Required while it is private; recommended
  *                       anyway (anonymous raw.githubusercontent.com is heavily rate-limited). Only ever sent to
  *                       raw.githubusercontent.com — never to DATA_ORIGIN and never to the browser.
@@ -30,25 +32,35 @@
  * Caching: every 200 carries
  *   Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
  * and is stored in the Workers Cache API (caches.default) when that exists, so GitHub is only asked on a cache miss.
- * The cache key contains DATA_REPO and DATA_REF: point DATA_REF at a new tag / commit and every file is fresh at once.
+ * The cache key contains DATA_REPO and DATA_REF, so a new ref means every file is fresh at once. A release is pinned
+ * to a commit (see ../data-ref.ts): its files can never change, so the edge keeps them for 30 days instead of one;
+ * only a moving ref (a branch, set through DATA_REF or when no commit was recorded) uses the one-day lifetime, and
+ * may then serve a file for up to a day after it changed. Every data answer names its snapshot in X-Data-Ref.
  * Hosting compresses responses at the edge — never set Content-Encoding here.
  */
 
+import { BUILD_DATA_REF } from "../data-ref";
 import { dataAccess, privately } from "./access";
 
 const PREFIXES = ["index", "corpus", "kg", "pagefind"] as const;
 export type DataPrefix = (typeof PREFIXES)[number];
 
 const CACHE_OK = "public, max-age=300, s-maxage=86400, stale-while-revalidate=604800";
+const CACHE_PINNED = "public, max-age=300, s-maxage=2592000, stale-while-revalidate=604800"; // a commit never changes
 const CACHE_MISSING = "public, max-age=60";
 const EDGE_TTL = 86_400;
+const EDGE_TTL_PINNED = 2_592_000;
 const NEGATIVE_TTL_MS = 60_000; // a path the source answered 404 for is not asked again for a minute
 const NEGATIVE_MAX = 5_000;
 const BREAKER_MS = 30_000; // after 401 / 403 / 429 from upstream, stop asking for half a minute
 const UPSTREAM_TIMEOUT_MS = 25_000;
 const MAX_PATH = 1_024;
 const DEFAULT_REPO = "hkht-dev/kcke_corpus";
-const DEFAULT_REF = "claude/kind-dirac-nvp8a3"; // the corpus repository's published branch (switch to "main" once it exists; or set DATA_REF)
+const DEFAULT_BRANCH = "claude/kind-dirac-nvp8a3"; // the corpus repository's published branch (switch to "main" once it exists; or set DATA_REF)
+/** The commit recorded at sync time when there is one — otherwise the branch. */
+const DEFAULT_REF = typeof BUILD_DATA_REF === "string" && /^[0-9a-f]{40}$/.test(BUILD_DATA_REF) ? BUILD_DATA_REF : DEFAULT_BRANCH;
+/** A full commit id names content that can never change. */
+const isCommit = (ref: string) => /^[0-9a-f]{40}$/.test(ref);
 
 const TYPES: Record<string, string> = {
   json: "application/json; charset=utf-8",
@@ -71,6 +83,8 @@ type RuntimeRequest = Request & {
 };
 
 interface Source { repo: string; ref: string; origin: string | undefined; originStage4: string | undefined; token: string | undefined }
+/** Cache lifetimes for a source: thirty days for a pinned commit on GitHub, one day for anything that can move. */
+const lifetime = (src: Source, github: boolean) => (github && isCommit(src.ref) ? { header: CACHE_PINNED, edge: EDGE_TTL_PINNED } : { header: CACHE_OK, edge: EDGE_TTL });
 
 /** Call per request, inside the handler (see the header comment). */
 function source(request: Request): Source {
@@ -175,6 +189,8 @@ async function fetchData(request: Request, prefix: DataPrefix, segs: string[], u
   const target = upstream(src, prefix, segs);
   const file = segs.map(encodeURIComponent).join("/");
   const scope = target.github ? `${src.repo}@${src.ref}` : (src.origin ?? "");
+  const life = lifetime(src, target.github);
+  const snapshot = target.github ? src.ref.slice(0, 12) : "origin"; // which data this answer came from (for support)
   const key = `${scope}/${prefix}/${file}`;
   if (knownMissing(key)) return plain(404, "Not found", { "Cache-Control": CACHE_MISSING, "X-Data-Cache": "NEGATIVE" });
 
@@ -214,7 +230,7 @@ async function fetchData(request: Request, prefix: DataPrefix, segs: string[], u
       redirect: "follow",
       signal: deadline.signal,
       // Cloudflare only (ignored elsewhere): let the edge keep the upstream response as well.
-      cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": EDGE_TTL, "404": 60, "500-599": 0 } },
+      cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": life.edge, "404": 60, "500-599": 0 } },
     } as RequestInit);
   } catch (err) {
     console.error(`[data-proxy] upstream fetch failed for /${prefix}/${file}: ${err instanceof Error ? err.message : String(err)}`);
@@ -223,7 +239,7 @@ async function fetchData(request: Request, prefix: DataPrefix, segs: string[], u
     clearTimeout(timer);
   }
 
-  if (up.status === 304) return notModified(new Headers({ etag: up.headers.get("etag") ?? inm ?? "", "cache-control": CACHE_OK }));
+  if (up.status === 304) return notModified(new Headers({ etag: up.headers.get("etag") ?? inm ?? "", "cache-control": life.header }));
   if (up.status === 404) {
     rememberMissing(key);
     return plain(404, "Not found", { "Cache-Control": CACHE_MISSING, "X-Data-Cache": "MISS" });
@@ -240,9 +256,10 @@ async function fetchData(request: Request, prefix: DataPrefix, segs: string[], u
 
   const out = new Headers({
     "Content-Type": contentType(segs[segs.length - 1] ?? ""),
-    "Cache-Control": CACHE_OK,
+    "Cache-Control": life.header,
     "X-Content-Type-Options": "nosniff",
     "X-Data-Cache": "MISS",
+    "X-Data-Ref": snapshot,
   });
   for (const k of ["etag", "last-modified"]) { const v = up.headers.get(k); if (v) out.set(k, v); }
   // fetch() hands back a decoded body: the upstream length is only right when nothing was compressed

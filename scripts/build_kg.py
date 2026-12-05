@@ -19,7 +19,28 @@ DEFAULT_SRC = os.path.join(ROOT, "data", "stage4")          # in-repo mirror of 
 if not os.path.isdir(DEFAULT_SRC) and os.path.isdir(SCRATCH_SRC):
     DEFAULT_SRC = SCRATCH_SRC
 NOTICE = "Machine-extracted study aid, pending review by senior devotees. Always consult the original text."
-SOURCE = {"repo": "zelarhq/kkce-kg-poc", "commit": "1bca1210a", "path": "data/stage4"}
+SOURCE = {"repo": "zelarhq/kkce-kg-poc", "commit": "1bca1210a", "path": "data/stage4"}   # fallback when the mirror has no provenance record
+
+
+def read_source(src, commit=None):
+    """Provenance of the stage-4 mirror that is being digested: the record the sync writes beside it (data/SOURCE_stage4.json,
+    or $STAGE4_SOURCE_JSON as scripts/build_all.py exports it), same precedence as scripts/build_coverage.py. --commit overrides."""
+    out = dict(SOURCE)
+    for rec in (os.environ.get("STAGE4_SOURCE_JSON"), os.path.join(os.path.dirname(os.path.abspath(src)), "SOURCE_stage4.json")):
+        if not rec:
+            continue
+        try:
+            with open(rec, encoding="utf-8") as fh:
+                j = json.load(fh)
+        except Exception:
+            continue
+        c = j.get("head") or j.get("commit") if isinstance(j, dict) else None
+        if isinstance(c, str) and c:
+            out = {"repo": str(j.get("repo") or SOURCE["repo"]), "commit": c, "path": str(j.get("path") or SOURCE["path"])}
+            break
+    if commit:
+        out["commit"] = commit
+    return out
 
 # ----------------------------------------------------------------------------- size budget knobs
 BUDGET_MB = 228                  # default hard budget for the whole of public/kg (MiB, as `du -sh` reports it: 4 KB blocks)
@@ -1737,7 +1758,7 @@ def finish(A, meta, out_dir, rep, t0, budget, mode):
         "byCollection": {k: {"units": v[0], "claims": v[1], "flagged": v[2], "avgConf": round(v[3] / v[1], 1) if v[1] else 0} for k, v in sorted(A.coll.items())},
         "warnings": warnings,
     })
-    write(os.path.join(out_dir, "SOURCE.json"), dict(SOURCE, generatedAt=gen))
+    write(os.path.join(out_dir, "SOURCE.json"), dict(rep["source"], generatedAt=gen))
 
     # ---- catalogues: share out exactly what is left of the budget (water-filling over the catalogue shares); inside a
     #      catalogue every source kind gets a quota (weight x items extracted from it) and items compete within their kind
@@ -1817,7 +1838,7 @@ def finish(A, meta, out_dir, rep, t0, budget, mode):
 
     # ---- manifest
     manifest = {
-        "generatedAt": gen, "source": SOURCE,
+        "generatedAt": gen, "source": rep["source"],
         "units": {k: A.units.get(k, 0) for k in ("v", "l", "t", "b")},
         "counts": {"concepts": N, "conceptMentions": st["mentions"], "claims": st["claims"], "questions": st["questions"], "analogies": st["analogies"],
                    "refuted": st["refuted"], "chains": st["chains"], "instructions": st["instructions"], "stories": st["stories"], "citations": st["cites"]},
@@ -1868,6 +1889,7 @@ def main():
     ap.add_argument("--index", default=os.path.join(ROOT, "public", "index"))
     ap.add_argument("--corpus", default=os.path.join(ROOT, "public", "corpus", "stage3"))
     ap.add_argument("--budget-mb", type=float, default=BUDGET_MB, help="hard size budget for the whole output folder, MiB (default %d)" % BUDGET_MB)
+    ap.add_argument("--commit", default=None, help="commit of the source repository the stage-4 files come from (default: the one recorded in SOURCE_stage4.json beside --src)")
     ap.add_argument("--budget-mode", choices=("disk", "bytes"), default="disk",
                     help="disk = as `du -sh` counts it (4 KB blocks; ~31k small unit files round up); bytes = sum of file sizes (deploy payload)")
     args = ap.parse_args()
@@ -1875,6 +1897,8 @@ def main():
     OUT = os.path.abspath(args.out)
     budget = int(args.budget_mb * 1048576)
     rep = {"notes": [], "skipped_names": defaultdict(list), "units_not_in_mirror": defaultdict(list), "units_remapped": defaultdict(list)}
+    rep["source"] = read_source(args.src, args.commit)
+    print("source: %(repo)s@%(commit)s:%(path)s" % rep["source"], flush=True)
     VMAP, VIDS = build_verse_map(args.corpus, args.index)
     print("verse resolver: %d files, %d divisions" % (len(VIDS), len(VMAP)), flush=True)
     tasks, meta = discover(args.src, args.index, args.corpus, args.limit, rep)

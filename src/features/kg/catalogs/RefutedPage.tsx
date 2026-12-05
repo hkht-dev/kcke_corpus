@@ -1,7 +1,7 @@
 import { Scale } from "lucide-react";
 import { Inline } from "@/components/RichText";
 import { ExplorerShell, useExplorer } from "./Explorer";
-import { CardFoot, CardShell, Eyebrow, VirtualGrid, useCatalogCtx } from "./parts";
+import { CardFoot, CardShell, Eyebrow, VirtualGrid, soft, useCatalogCtx } from "./parts";
 import type { Row } from "./lib";
 
 /** A debate card: the view on the left, the reply on the right, the scale between them. Both sides are AI summaries. */
@@ -16,7 +16,7 @@ export function DebateCard({ row }: { row: Row }) {
       <div className="grid md:grid-cols-[minmax(0,5fr)_auto_minmax(0,6fr)]">
         <section className="bg-letters/[0.07] p-4 sm:p-6" aria-label="The view">
           <Eyebrow className="text-letters">The view<span className="font-normal normal-case tracking-normal text-faint">· {domain(row.shard)}</span></Eyebrow>
-          <h3 className="mt-2 text-balance font-display text-xl font-semibold leading-snug text-ink [overflow-wrap:anywhere] sm:text-[1.4rem]">{it.title}</h3>
+          <h3 className="mt-2 text-balance font-display text-xl font-semibold leading-snug text-ink [overflow-wrap:anywhere] sm:text-[1.4rem]">{soft(it.title)}</h3>
           {holders.length > 0 && <p className="mt-3 text-sm text-muted [overflow-wrap:anywhere]"><span className="text-[11px] font-semibold uppercase tracking-wider text-faint">Held by </span>{holders.join(" · ")}</p>}
           {notes.map((n, i) => <p key={i} className="mt-2 font-serif text-[0.98rem] leading-relaxed text-muted"><Inline text={n} /></p>)}
         </section>

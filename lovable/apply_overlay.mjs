@@ -7,7 +7,9 @@
  *   1. copies the app source      src/lib, src/components, src/features, src/App.tsx, src/vite-env.d.ts, src/index.css
  *                                 (index.css loses its own `@import "tailwindcss";` line — src/styles.css imports Tailwind)
  *   2. copies small public assets everything in public/ EXCEPT corpus/ index/ kg/ pagefind/ (data is proxied) and _redirects
- *   3. installs lovable/overlay/** (TanStack routes, data proxy, router options, styles entry, .env.example)
+ *   3. installs lovable/overlay/** (TanStack routes, data proxy, router options, styles entry, .env.example) and
+ *      records in src/vani/data-ref.ts the newest PUSHED commit that changed a data folder, so the release reads exactly
+ *      the data it was synced with (--no-pin leaves it following the branch; --data-ref <40-hex commit> names one)
  *   4. merges our dependencies into package.json (Lovable's versions of anything it already has are kept)
  *   5. relaxes the few tsconfig flags our code was not written for, and keeps prettier / eslint off our folders
  *   6. removes files that an EARLIER run installed and that no longer exist in the source (tracked in .vani-overlay.json)
@@ -17,14 +19,20 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.resolve(HERE, "..");
 const OVERLAY = path.join(HERE, "overlay");
-const args = process.argv.slice(2).filter((a) => !a.startsWith("--"));
+const argv = process.argv.slice(2);
+const refAt = argv.indexOf("--data-ref");
+const DATA_REF_ARG = refAt >= 0 ? argv[refAt + 1] : undefined;
+if (refAt >= 0) argv.splice(refAt, 2);
+const args = argv.filter((a) => !a.startsWith("--"));
 const DRY = process.argv.includes("--dry-run");
 const FORCE = process.argv.includes("--force");
-if (args.length !== 1) fail("usage: apply_overlay.sh <path-to-lovable-repo-clone> [--dry-run] [--no-install] [--force]");
+const NO_PIN = process.argv.includes("--no-pin");
+if (args.length !== 1) fail("usage: apply_overlay.sh <path-to-lovable-repo-clone> [--dry-run] [--no-install] [--force] [--no-pin | --data-ref <commit>]");
 const DEST = path.resolve(args[0]);
 
 const MANIFEST = ".vani-overlay.json";
@@ -123,6 +131,40 @@ const skippedPublic = [];
   }
 }
 for (const rel of walk(OVERLAY)) add(rel, path.join(OVERLAY, rel)); // the overlay wins over anything copied above
+
+/* ---------- 3b: the data snapshot of this release ---------- */
+/** Folders the site reads through the data proxy (see overlay/src/vani/server/data-proxy.ts). */
+const DATA_PATHS = ["public/index", "public/corpus", "public/kg", "public/pagefind", "data/stage4"];
+const DATA_REF_FILE = "src/vani/data-ref.ts";
+const pinNotes = [];
+function dataCommit() {
+  if (NO_PIN) { pinNotes.push("--no-pin: the release follows the data branch (a changed file can take up to a day to reach readers)"); return null; }
+  if (DATA_REF_ARG !== undefined) {
+    if (!/^[0-9a-f]{40}$/.test(DATA_REF_ARG)) fail("--data-ref takes a full 40-character commit id (for a branch or tag set the DATA_REF setting on the host instead)");
+    return DATA_REF_ARG;
+  }
+  const git = (...a) => execFileSync("git", ["-C", SRC, ...a], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+  try {
+    const upstream = git("rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}"); // what GitHub has, as of the last push / fetch
+    const sha = git("log", "-1", "--format=%H", upstream, "--", ...DATA_PATHS);
+    if (!/^[0-9a-f]{40}$/.test(sha)) { pinNotes.push(`no pushed commit on ${upstream} touches the data folders — the release follows the branch`); return null; }
+    const unpushed = Number(git("rev-list", "--count", `${upstream}..HEAD`, "--", ...DATA_PATHS)) || 0;
+    if (unpushed) pinNotes.push(`${unpushed} local commit(s) that change data are NOT pushed: this release reads the last pushed data (${sha.slice(0, 12)}). Push kcke_corpus and run the sync again.`);
+    const dirty = git("status", "--porcelain", "--", ...DATA_PATHS).split("\n").filter(Boolean).length;
+    if (dirty) pinNotes.push(`${dirty} data file(s) have uncommitted changes: this release reads the committed versions (${sha.slice(0, 12)}).`);
+    return sha;
+  } catch {
+    pinNotes.push("git could not name the pushed data commit (no upstream branch?) — the release follows the branch");
+    return null;
+  }
+}
+const DATA_COMMIT = dataCommit();
+if (!plan.has(DATA_REF_FILE)) fail(`${DATA_REF_FILE} is missing from lovable/overlay`);
+plan.get(DATA_REF_FILE).transform = (ts) => {
+  const line = /^export const BUILD_DATA_REF: string \| null = null;$/m;
+  if (!line.test(ts)) fail(`${DATA_REF_FILE}: the line  export const BUILD_DATA_REF: string | null = null;  was not found`);
+  return DATA_COMMIT ? ts.replace(line, `export const BUILD_DATA_REF: string | null = "${DATA_COMMIT}";`) : ts;
+};
 
 /* ---------- guards ---------- */
 const sha = (buf) => createHash("sha256").update(buf).digest("hex");
@@ -268,6 +310,8 @@ const manifest = JSON.stringify({ note: "Files installed by kcke_corpus/lovable/
 if (!DRY && (!exists(path.join(DEST, MANIFEST)) || fs.readFileSync(path.join(DEST, MANIFEST), "utf8") !== manifest)) fs.writeFileSync(path.join(DEST, MANIFEST), manifest);
 
 console.log(`apply_overlay${DRY ? " (dry run)" : ""}: ${plan.size} files planned — ${written} written, ${unchanged} unchanged, ${removed} removed`);
+console.log(`  data snapshot: ${DATA_COMMIT ? `commit ${DATA_COMMIT.slice(0, 12)} (newest pushed commit that changed a data folder)` : "none — follows the data branch"}`);
+for (const n of pinNotes) console.log(`  NOTE: ${n}`);
 if (touched.length && touched.length <= 40) for (const t of touched) console.log(`  ${t}`);
 if (merged.length) console.log(`  package.json: added/changed ${merged.join(", ")}`);
 if (kept.length) console.log(`  package.json: kept Lovable's version of ${kept.join("; ")}`);
