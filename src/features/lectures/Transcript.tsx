@@ -129,7 +129,8 @@ export function NameChip({ voice, href, className }: { voice: Voice; href?: stri
   return href ? <Link to={href} title={`${voice.name} — letters and talks`} className="inline-flex max-w-full rounded-full underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-accent [&>span]:hover:text-ink">{chip}</Link> : chip;
 }
 
-const TurnView = memo(function TurnView({ turn, voice, showName, href, dim }: { turn: Turn; voice: Voice; showName: boolean; href?: string; dim: boolean }) {
+/** One turn of a talk (exported for pages that show passages of several talks side by side, such as /compare/:id). */
+export const TurnView = memo(function TurnView({ turn, voice, showName, href, dim }: { turn: Turn; voice: Voice; showName: boolean; href?: string; dim: boolean }) {
   const blocks = turn.blocks.map((b, i) => <BlockView key={i} b={b} />);
   if (turn.isP) {
     return (

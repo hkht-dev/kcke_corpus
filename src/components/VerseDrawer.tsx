@@ -4,12 +4,12 @@ import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, BookOpen, SearchX, X } from "lucide-react";
 import { useCiteCounts } from "@/lib/data";
-import { BOOK_TITLES, divisionKey, divisionLabel, to, verseBook, verseLabel } from "@/lib/refs";
+import { BOOK_TITLES, divisionKey, divisionLabel, to, verseBook } from "@/lib/refs";
 import { usePrefs, useUi } from "@/lib/store";
 import { Loading, nf } from "@/components/ui";
 import { Inline, RichText } from "@/components/RichText";
 import { cn } from "@/lib/cn";
-import { fullLabel, isBengali, useResolvedVerse, VerseNotFound } from "@/features/reader/lib";
+import { fullLabel, isBengali, shortLabel, useResolvedVerse, VerseNotFound } from "@/features/reader/lib";
 
 export function VerseDrawer() {
   const id = useUi((s) => s.drawerVerse);
@@ -65,7 +65,7 @@ export function VerseDrawer() {
       {id && (
         <div key="verse-drawer" className="fixed inset-0 z-[60]">
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} onClick={close} aria-hidden className="absolute inset-0 bg-black/45 backdrop-blur-[2px]" />
-          <motion.aside ref={panel} tabIndex={-1} role="dialog" aria-modal="true" aria-label={`Verse ${verseLabel(id)}`}
+          <motion.aside ref={panel} tabIndex={-1} role="dialog" aria-modal="true" aria-label={`Verse ${shortLabel(id)}`}
             initial={reduce ? { opacity: 0 } : { x: "100%" }} animate={reduce ? { opacity: 1 } : { x: 0 }} exit={reduce ? { opacity: 0 } : { x: "100%" }}
             transition={{ type: "spring", damping: 34, stiffness: 330, mass: 0.9 }}
             className="absolute inset-y-0 right-0 flex w-full flex-col border-l border-line bg-surface shadow-2xl outline-none sm:w-[30rem] sm:max-w-[92vw]">
@@ -86,7 +86,7 @@ function DrawerBody({ id, canBack, onBack, onClose }: { id: string; canBack: boo
   const v = r?.verse;
   const book = verseBook(rid);
   const key = divisionKey(rid);
-  const label = r ? fullLabel(rid, v) : verseLabel(id);
+  const label = r ? fullLabel(rid, v) : shortLabel(id);
   const n = cites.data?.[rid] ?? 0;
   const paras = v?.purport_paragraphs?.length ? v.purport_paragraphs.map((p) => p.text) : v?.purport_full?.trim() ? v.purport_full.split(/\n{2,}/) : [];
   const lead = paras.slice(0, paras[0] && paras[0].length < 500 ? 2 : 1);
@@ -110,7 +110,7 @@ function DrawerBody({ id, canBack, onBack, onClose }: { id: string; canBack: boo
         {q.isLoading ? <Loading label="Opening the verse…" /> : !v ? (
           <div className="py-10 text-center">
             <SearchX className="mx-auto size-9 text-faint" />
-            <p className="mt-4 font-display text-xl text-ink">{verseLabel(id)} was not found</p>
+            <p className="mt-4 font-display text-xl text-ink">{shortLabel(id)} was not found</p>
             <p className="mx-auto mt-2 max-w-xs text-sm text-muted">The citation does not match a verse in the corpus — the numbering in the transcript may differ from the published edition.</p>
             <div className="mt-6 flex flex-wrap justify-center gap-2">
               {missKey && <Link onClick={onClose} to={to.chapter(missKey)} className="inline-flex items-center gap-1.5 rounded-full border border-accent/50 bg-accent-soft px-4 py-2 text-sm text-ink hover:border-accent"><BookOpen className="size-4 text-accent" />Open {divisionLabel(missKey)}</Link>}
@@ -119,7 +119,7 @@ function DrawerBody({ id, canBack, onBack, onClose }: { id: string; canBack: boo
           </div>
         ) : (
           <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
-            {r && r.via === "range" && <p className="mb-5 rounded-xl bg-accent-soft/60 px-3 py-2 text-center text-xs text-muted">{verseLabel(id)} is translated together with its neighbours as <span className="text-ink">{label}</span>.</p>}
+            {r && r.via === "range" && <p className="mb-5 rounded-xl bg-accent-soft/60 px-3 py-2 text-center text-xs text-muted">{shortLabel(id)} is translated together with its neighbours as <span className="text-ink">{label}</span>.</p>}
             {showScript && script && (
               <div lang={isBengali(script) ? "bn" : "sa"} className={cn(isBengali(script) ? "beng" : "deva", "mb-5 text-center text-[1.2rem] text-ink")}>
                 {script.split("\n").map((l, i) => <div key={i}>{l}</div>)}

@@ -8,14 +8,19 @@ import { to } from "@/lib/refs";
 import type { AtlasNode } from "@/lib/types";
 import { ErrorState, Loading, Page, PageHeader, compact, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
+import { COL_LABEL } from "@/features/lectures/lib";
 import { ExploreNav, Legend, Seg, Tip, TipHint, TipRow, TipTitle, VizCard, collectionOf, fitText, useBox, usePalette, useTip, type Palette } from "./viz";
 
 type HN = d3.HierarchyNode<AtlasNode>;
 type Metric = "words" | "items";
 interface Model { root: HN; ids: Map<HN, string>; byId: Map<string, HN> }
 
-function build(atlas: AtlasNode | undefined, metric: Metric): Model | null {
-  if (!atlas) return null;
+/** The site's names for the parts of the tree: "Talks" for the collection, "classes" for the lectures on a scripture. */
+const NAMES: Record<string, string> = { lectures: "Talks", "lectures/BG": COL_LABEL.BG, "lectures/SB": COL_LABEL.SB, "lectures/CC": COL_LABEL.CC, "lectures/CONV": COL_LABEL.CONV };
+const renamed = (n: AtlasNode): AtlasNode => ({ ...n, name: (n.key && NAMES[n.key]) || n.name, children: n.children?.map(renamed) });
+function build(raw: AtlasNode | undefined, metric: Metric): Model | null {
+  if (!raw) return null;
+  const atlas = renamed(raw);
   const root = d3.hierarchy(atlas, (d) => (d.children && d.children.length ? d.children : undefined))
     .sum((d) => (d.children && d.children.length ? 0 : Math.max(0, (metric === "words" ? d.words : (d.items ?? 1)) ?? 0)));
   const ids = new Map<HN, string>(), byId = new Map<string, HN>();
@@ -27,15 +32,12 @@ function sub(focus: HN, levels: number) {
   return d3.hierarchy<HN>(focus, (n) => (n.depth - focus.depth < levels ? n.children : undefined))
     .sum((n) => (n.depth - focus.depth >= levels || !n.children ? (n.value ?? 0) : 0));
 }
-const isConvo = (n: HN) => /(^|\/)conv/i.test(n.data.key ?? "") || /^conversation/i.test(n.data.name);
+/** One colour per collection: a region wears the colour of the collection it belongs to (every kind of talk the talks colour). */
 function colorOf(n: HN, pal: Palette): string {
-  const chain = n.ancestors();
-  const top = chain.find((a) => a.depth === 1);
-  if (!top) return pal.accent;
+  const top = n.ancestors().find((a) => a.depth === 1);
+  if (!top) return pal.faint;
   const c = collectionOf(top.data.key) ?? collectionOf(top.data.name);
-  const second = chain.find((a) => a.depth === 2);
-  if (c === "lectures" && second && isConvo(second)) return pal.convo;
-  return c ? pal[c] : pal.cat[(top.parent?.children?.indexOf(top) ?? 0) % pal.cat.length];
+  return c ? pal[c === "convo" ? "lectures" : c] : pal.cat[(top.parent?.children?.indexOf(top) ?? 0) % pal.cat.length];
 }
 const trail = (n: HN) => n.ancestors().reverse().slice(1).map((a) => a.data.name).join(" › ");
 
@@ -126,7 +128,8 @@ export default function AtlasPage() {
   const [ref, width] = useBox();
   const { tip, show, hide } = useTip();
   const [metric, setMetric] = useState<Metric>("words");
-  const [view, setView] = useState<"treemap" | "sunburst">("treemap");
+  const [viewRaw, setView] = useState<"treemap" | "sunburst" | "list" | null>(null);      // null: the list on a phone, the treemap elsewhere
+  const view = viewRaw ?? (typeof window !== "undefined" && window.innerWidth < 640 ? "list" : "treemap");
   const [focusId, setFocusId] = useState("0");
   const model = useMemo(() => build(stats.data?.atlas, metric), [stats.data, metric]);
   const focus = model ? (model.byId.get(focusId) ?? model.root) : null;
@@ -150,6 +153,23 @@ export default function AtlasPage() {
   const kids = focus?.children ? [...focus.children].sort((a, b) => (b.value ?? 0) - (a.value ?? 0)) : [];
   const kidMax = kids[0]?.value ?? 1;
   const tops = model?.root.children ?? [];
+  // the parts of the region in view, ranked: the list view on a phone, and the text alternative under the map
+  const list = (
+    <>
+      <ol className="grid grid-cols-1 gap-x-8 gap-y-1 sm:grid-cols-2 xl:grid-cols-3">
+        {kids.slice(0, 60).map((k) => (
+          <li key={idOf(k)}>
+            <button type="button" onClick={() => pick(k)} disabled={!k.children && !k.data.href} className="group grid min-h-11 w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 rounded py-1 text-left text-sm focus-visible:outline-2 focus-visible:outline-accent sm:min-h-0">
+              <span className="truncate text-muted group-hover:text-accent group-disabled:group-hover:text-muted">{k.data.name}</span>
+              <span className="tabular-nums text-ink">{nf(k.value)}</span>
+              <span className="col-span-2 mt-0.5 h-1 overflow-hidden rounded-full bg-raised"><span className="block h-full rounded-full" style={{ width: `${Math.max(1, (100 * (k.value ?? 0)) / kidMax)}%`, background: colorOf(k, pal) }} /></span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      {kids.length > 60 && <p className="mt-3 text-xs text-faint">…and {nf(kids.length - 60)} smaller parts. Zoom in to reach them.</p>}
+    </>
+  );
 
   return (
     <Page wide>
@@ -170,35 +190,20 @@ export default function AtlasPage() {
             sub={<span className="tabular-nums">{nf(focus.value)} {unit}{focus.children ? ` in ${nf(focus.children.length)} parts` : ""}</span>}
             actions={<>
               <Seg label="Size by" value={metric} onChange={setMetric} options={[{ value: "words", label: "By words" }, { value: "items", label: "By items" }]} />
-              <Seg label="Chart type" value={view} onChange={setView} options={[{ value: "treemap", label: "Treemap" }, { value: "sunburst", label: "Sunburst" }]} />
+              <Seg label="Shown as" value={view} onChange={setView} options={[{ value: "treemap", label: "Treemap" }, { value: "sunburst", label: "Sunburst" }, { value: "list", label: "List" }]} />
             </>}>
-            <Legend className="mb-3" items={[
-              ...tops.map((t) => ({ key: idOf(t), label: t.data.name, color: colorOf(t, pal), value: compact(t.value) })),
-              ...tops.flatMap((t) => (t.children ?? []).filter((k) => colorOf(k, pal) === pal.convo && colorOf(t, pal) !== pal.convo).map((k) => ({ key: idOf(k), label: k.data.name, color: pal.convo, value: compact(k.value) }))),
-            ]} />
+            <Legend className="mb-3" items={tops.map((t) => ({ key: idOf(t), label: t.data.name, color: colorOf(t, pal), value: `${compact(t.value)} ${unit}` }))} />
             <div ref={ref} className="w-full">
-              {width > 0 && (focus.children
-                ? view === "treemap"
-                  ? <Treemap focus={focus} width={width} pal={pal} metric={metric} pick={pick} up={up} tipFor={tipFor} show={show} hide={hide} idOf={idOf} />
-                  : <Sunburst focus={focus} width={width} pal={pal} metric={metric} pick={pick} up={up} tipFor={tipFor} show={show} hide={hide} idOf={idOf} />
-                : <p className="py-16 text-center text-muted">{focus.data.name} has no further parts.</p>)}
+              {view === "list" ? (kids.length > 0 ? list : <p className="py-16 text-center text-muted">{focus.data.name} has no further parts.</p>)
+                : width > 0 && (focus.children
+                  ? view === "treemap"
+                    ? <Treemap focus={focus} width={width} pal={pal} metric={metric} pick={pick} up={up} tipFor={tipFor} show={show} hide={hide} idOf={idOf} />
+                    : <Sunburst focus={focus} width={width} pal={pal} metric={metric} pick={pick} up={up} tipFor={tipFor} show={show} hide={hide} idOf={idOf} />
+                  : <p className="py-16 text-center text-muted">{focus.data.name} has no further parts.</p>)}
             </div>
           </VizCard>
-          {kids.length > 0 && (
-            <VizCard title={`Inside ${focus.data.name}`} sub={`Ranked by ${unit}. The same figures as the map, as a list.`}>
-              <ol className="grid grid-cols-1 gap-x-8 gap-y-1 sm:grid-cols-2 xl:grid-cols-3">
-                {kids.slice(0, 60).map((k) => (
-                  <li key={idOf(k)}>
-                    <button type="button" onClick={() => pick(k)} disabled={!k.children && !k.data.href} className={cn("group grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 rounded py-1 text-left text-sm focus-visible:outline-2 focus-visible:outline-accent")}>
-                      <span className="truncate text-muted group-hover:text-accent">{k.data.name}</span>
-                      <span className="tabular-nums text-ink">{nf(k.value)}</span>
-                      <span className="col-span-2 mt-0.5 h-1 overflow-hidden rounded-full bg-raised"><span className="block h-full rounded-full" style={{ width: `${Math.max(1, (100 * (k.value ?? 0)) / kidMax)}%`, background: colorOf(k, pal) }} /></span>
-                    </button>
-                  </li>
-                ))}
-              </ol>
-              {kids.length > 60 && <p className="mt-3 text-xs text-faint">…and {nf(kids.length - 60)} smaller parts. Zoom in on the map to reach them.</p>}
-            </VizCard>
+          {view !== "list" && kids.length > 0 && (
+            <VizCard title={`Inside ${focus.data.name}`} sub={`Ranked by ${unit}: the figures of the map, for reading and for the keyboard.`}>{list}</VizCard>
           )}
         </div>
       )}

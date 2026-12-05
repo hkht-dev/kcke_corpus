@@ -7,7 +7,7 @@ import { toBlob } from "html-to-image";
 import type { RawVerse } from "@/lib/types";
 import { cn } from "@/lib/cn";
 import { btn, iconBtn, Segmented } from "./bits";
-import { isBengali, longLabel } from "./lib";
+import { isBengali, longLabel, translatorOf } from "./lib";
 
 /* Export palettes — the three site themes, pinned so a card looks the same whatever theme the reader is using. */
 const PALETTES = {
@@ -117,7 +117,7 @@ export function ShareCard({ verse, id, onClose }: { verse: RawVerse; id: string;
                 <div className="relative flex items-end justify-between gap-4 px-10 pb-9">
                   <div className="text-left">
                     <div className="font-sans text-[8.5px] uppercase tracking-[0.22em] text-faint">Translation</div>
-                    <div className="mt-0.5 font-serif text-[11px] text-muted">His Divine Grace A.C. Bhaktivedanta Swami Prabhupāda</div>
+                    <div className="mt-0.5 font-serif text-[11px] text-muted">{translatorOf(verse)}</div>
                   </div>
                   <div className="shrink-0 font-display text-[13px] font-semibold tracking-tight text-accent">Vāṇī Atlas</div>
                 </div>
