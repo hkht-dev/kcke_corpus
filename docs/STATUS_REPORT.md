@@ -1,0 +1,162 @@
+# Vāṇī Atlas — status report
+
+**As of 5 December 2026, 22:45 UTC.** What is done, what is not, and what can be done next — measured against the
+original ten-section feature list and everything added since. Details per feature: `docs/FEATURE_TRACKER.md`.
+How to continue the work: `HANDOFF.md`. This report is rewritten at the end of every working session.
+
+Marks: ✅ built and verified in a real browser on the real data · 🟡 built, verification incomplete (the tracker row
+says what was and was not checked) · 🔨 being built now · ⏸ on hold (reason given) · ⏳ waiting for someone.
+
+## 1. In one minute
+
+- **Live and locked.** <https://vani-atlas.lovable.app>, seventh release, published 22:21 UTC. A visitor who is not
+  approved sees only the sign-in page; the server refuses every data file without an access pass. Checked from
+  outside after the publish, by plain requests and in a real browser at desktop and phone width.
+- **The original list: 49 ideas.** 45 are built (3 fully verified ✅, 42 built and partly verified 🟡), 1 is being
+  built now (search by meaning), 3 are on hold because the site is locked (embeddable widgets, link previews,
+  search-engine pages). Nothing on the list is untouched.
+- **Beyond the list** (58 more tracker rows): songs (1,566), the AI-extracted knowledge layer (hub, concept galaxy,
+  concept and subject pages, six catalogues, Question atlas, the knowledge view of any text, the panel on reading
+  pages), stage 3 ↔ stage 4 coverage for every file, the access lock with an administrators' page, a design system
+  with written rules, and release tooling that tests the lock before anything is published.
+- **The data is complete and verified**: 32,705 stage 3 files unchanged; 50,933 stage 4 files byte-identical to the
+  source; 31,095 of 32,705 texts (95.1 %) have their stage 4 file — every verse, talk and book chapter; 6,538 of
+  6,582 letters (44 not yet extracted upstream); songs have no stage 4 upstream.
+- **What "partly verified" means:** every page loads without errors in an automatic test of all 75 addresses
+  (three themes, desktop and phone), and each builder clicked through its own pages — but no single test yet clicks
+  through every feature on the published site. That test is the first recommendation below.
+- **Being worked on now (six builders):** search by meaning; Themes over time; the speed of the first search and of
+  the sign-in page; and the finishing of the design review on the reading, knowledge, coverage, talks, time-and-place
+  and My Atlas pages.
+- **Needs the owner:** a true content lock (the repository is public), the first readers and further
+  administrators, and seven smaller decisions (§6).
+
+## 2. The original list, idea by idea
+
+| # | Idea | State | What is missing or next |
+|---|---|---|---|
+| 1.1 | Layered verse page (Devanagari, IAST, word-for-word, translation, purport) | 🟡 | Bengali script font added (live since 21:19). Next: try every switch in all three themes on the live site. |
+| 1.2 | Living word-for-word (tap a word: meaning and every other verse) | 🟡 | Split sandhi for the last 4 % of words; page through all verses of a word. |
+| 1.3 | Jump anywhere (⌘K: `bg 2.13`, a name, a date) | 🟡 | Commands above "See all results"; natural-language dates later. |
+| 1.4 | Chapter as one scroll with a minimap, position remembered | 🟡 | Keep the position in the account across devices. |
+| 1.5 | Shareable verse cards and "copy with citation" | 🟡 | Re-check on a phone. |
+| 1.6 | Light, dark, sepia; font size; keyboard | 🟡 | One pass in Safari and Firefox. |
+| 1.7 | Keyboard shortcuts with a help overlay (added) | 🟡 | Test key by key; a footer link to the overlay. |
+| 2.1 | Verse hub: every talk, letter and chapter that quotes the verse | 🟡 | Show the quoting sentence inline; rank by how central the verse is. |
+| 2.2 | Side-by-side lectures on the same verse | 🟡 | Take "class on this verse" from the index instead of guessing. |
+| 2.3 | Context drawer for any quoted verse | 🟡 | Check it from every kind of page. |
+| 2.4 | Constellation view around a verse, person or place | 🟡 | Being reworked (design review: weakest page group); merge the two views. |
+| 2.5 | Citation flows | 🟡 | Filter by year or place; drill into the talks behind a flow. |
+| 2.6 | Often quoted together (added) | 🟡 | Spot-check each book. |
+| 3.1 | Master timeline 1947–1977 | 🟡 | Zoom only with Ctrl/⌘ + wheel; keyboard focus for the dots. |
+| 3.2 | Drag a period to filter the whole site (time lens) | 🟡 | Keep partly dated items visible; lens presets for known tours. |
+| 3.3 | 3D globe, travels month by month | 🟡 | A device without WebGL; travel arcs in real order. |
+| 3.4 | City pages | 🟡 | Photos and temple history if such data appears. |
+| 3.5 | A day in the life | 🟡 | Bookmark button. |
+| 3.6 | On this day | 🟡 | — |
+| 4.1 | Person pages (letters + conversations in one timeline) | 🟡 | Alias table for spiritual vs. legal names. |
+| 4.2 | Questions people asked Śrīla Prabhupāda | 🟡 | Now also the **Question atlas** (16,901 questions by year, kind and asker; live since 22:21). Group similar questions. |
+| 4.3 | Correspondence network | 🟡 | Count every recipient of a shared letter (undercount today). |
+| 5.1 | Sanskrit dictionary from all word-for-word pairs | 🟡 | English → Sanskrit reverse index; lemma grouping. |
+| 5.2 | Śloka index by first line | 🟡 | Skip "uvāca" lines; search any pāda. |
+| 5.3 | Forgiving search (`krsna` = `kṛṣṇa`, Devanagari input) | 🟡 🔨 | Re-test after the search speed fix. |
+| 6.1 | Instant search with filters | 🟡 🔨 | **First search takes 3–5 s — being fixed (target < 1.5 s).** Place filter. |
+| 6.2 | Serendipity (verse of the day, surprise me) | 🟡 | "Because you read…" later. |
+| 6.3 | Guided journeys (71 journeys) | 🟡 | Walk one end to end on a phone. |
+| 6.4 | **Search by meaning** | 🔨 | Being built: a model trained on the corpus, running in the reader's browser (no outside service). Plain word search still wins on the first test (top-10 hit rate 0.367 vs. ≤ 0.094 for the first meaning model); it ships only if it helps honestly. |
+| 7.1 | Corpus atlas | ✅ | Add songs and the knowledge layer to the picture. |
+| 7.2 | Verse heat grids | 🟡 | Keyboard access; split by who quoted. |
+| 7.3 | Trends | ✅ | Topic trends — coming as **Themes over time** (being built). |
+| 7.4 | Sanskrit words picture (added) | 🟡 | Light and sepia by eye. |
+| 7.5 | Explore hub and corpus pulse (added) | ✅ | — |
+| 8.1 | Reading-time tracking (active time only) | 🟡 | Test the cut-offs. |
+| 8.2 | Private dashboard — **My Atlas** | 🟡 🔨 | New year calendar and time-by-section bars live; being finished. |
+| 8.3 | Carry-over between device and account | 🟡 | One full test with one account on two devices. |
+| 8.4 | Reading progress, bookmarks, notes, continue reading | 🟡 | Export to PDF; study groups later. |
+| 8.5 | Highlights and notes (added) | 🟡 | Test on a phone; keyboard route for the toolbar. |
+| 9.1 | Provenance (authority, original JSON, checksum, source commit) | 🟡 | "Report an issue with this text". |
+| 9.2 | Sync history ("What's new") | 🟡 | Needs the scheduled sync on GitHub (owner decision 4). |
+| 9.3 | Permanent citation links | 🟡 | "Cite this" in academic formats. |
+| 9.4 | Open data | 🟡 | Decide what open data means for a locked site. |
+| 9.5 | Embeddable widgets | ⏸ | Built, on hold: an embed would show text outside the lock (owner decision 7). |
+| 10.1 | Phone-first, installable, offline reading | 🟡 | Offline reading under the lock fixed (21:05). Test on a real Android phone and iPhone. |
+| 10.2 | Fast on slow connections | 🟡 🔨 | **The sign-in page downloads most of the app first (~0.45 MB of code, 0.35 MB of fonts) — being fixed.** |
+| 10.3 | Accessible | 🟡 | An automated audit on every address, a keyboard-only walk, a screen reader. |
+| 10.4 | Link previews | ⏸ | On hold: would reveal content of a locked site (owner decision 7). |
+| 10.5 | Search-engine pages | ⏸ | Built (31,475 pre-rendered pages), on hold for the same reason. |
+
+## 3. Added beyond the list
+
+| Area | State | Notes |
+|---|---|---|
+| Songs (1,566; 93 authors; 26 songbooks; sing-along mode) | 🟡 | No knowledge layer (none exists upstream); translations are marked "translator unnamed, reference only" (owner decision 6). |
+| Knowledge layer: hub, concept galaxy (4,000 concepts), concept and subject pages, six catalogues, unit view, panel on reading pages | 🟡 🔨 | On the real digest (102,170 concepts, 342,883 claims, 308,060 questions answered …); always labelled "AI-extracted, pending review". Being finished. |
+| Question atlas (`/knowledge/asked`) | 🟡 | New, live since 22:21. |
+| Themes over time (`/knowledge/time`) | 🔨 | Being built. |
+| Stage 3 ↔ stage 4 coverage for every file ("Extraction coverage") | ✅ data · 🟡 pages | The owner's request: every text shows whether its knowledge file exists and links to it; summary statistics per collection. The marker on reading pages is becoming one quiet line. |
+| Talks, letters, books library, home page, About | 🟡 | Being finished against the design review. |
+| Access lock: sign-in (Google, e-mail link), approval, administrators' page, server lock | ✅ lock · 🟡 flows | The lock is verified from outside after every release. Not yet tried live: a second person waiting/approved/blocked; e-mail sign-in. |
+| Design system and written design rules | 🟡 | Rules adopted after a full review (`docs/DESIGN_RULES.md`); being applied page by page. |
+| Release tooling, lock test suites, operations scripts | ✅ | In the repository; used for release 7. |
+| Hand-over records (`HANDOFF.md`, `CLAUDE.md`, this report) | ✅ | A new session continues from the repository alone. |
+
+## 4. Being built right now (started 22:20 UTC)
+
+| Builder | Delivers |
+|---|---|
+| Search by meaning | `/meaning`; "Close in meaning" beside each text; data for a map of the corpus by meaning |
+| Themes over time | `/knowledge/time`; checks of the Question atlas |
+| Speed | first search under 1.5 s; a small sign-in page; a lighter home page |
+| Reading pages | the design review's reader findings; smooth long chapters; no reflow when fonts arrive |
+| Knowledge and coverage | the one-line stage 4 marker; the names "Extraction coverage" and "Review status"; the review's knowledge findings |
+| Talks, time and place, My Atlas | finishing My Atlas, the globe and the constellation; the review's findings for talks, letters, people, time, place, explore |
+
+Each result is released and published as soon as it passes the release tests.
+
+## 5. What can be done next (recommendations, in order)
+
+1. **A click-through test of every feature, inside every release.** Today the automatic test loads every page; a
+   second suite should *use* each feature (filters, keys, deep links, back and forward, bookmarks, highlights,
+   reading progress, the time lens, the drawer) and run before each publish. This is what turns most 🟡 into ✅,
+   and it catches regressions before the owner sees them. About half a day of work.
+2. **Finish what is in flight** (§4) and publish it.
+3. **Prove the lock with real people** (with the owner): approve a second reader; try an e-mail sign-in link; block
+   and restore someone; open the site on a real iPhone and Android phone and in Safari and Firefox.
+4. **A reviewer's tool for the knowledge layer.** Everything from stage 4 is "pending review". A simple page where
+   senior devotees approve, correct or reject extracted items (stored in the existing database) would let the layer
+   graduate from "AI-extracted" to "reviewed", item by item — and answers owner decision 5 in practice.
+5. **Questions → passages.** Combine the Question atlas, the "questions answered" catalogue and search by meaning
+   into one "ask" box that returns the passages where Śrīla Prabhupāda answered something similar — always his own
+   words, never generated text.
+6. **Reading continuity.** Position, progress and notes follow the reader to every device; "continue reading" on
+   the sign-in-complete screen; reading plans with a gentle daily reminder (for approved readers).
+7. **Data quality:** show partly dated items with their year or month instead of "undated"; mark duplicate
+   recordings; count every recipient of shared letters; a manual alias table for names.
+8. **Per-page titles on the hosting** (each address gets its own title in the first response, not only after the app
+   starts).
+9. **Operations:** a `main` branch and the read token for the scheduled sync (owner decision 4), so new source content
+   arrives without a session running; later a GitHub workflow that runs the release tests on every push.
+10. **Audio**, if recordings can be provided: the talks are transcripts today; synchronised audio would be the
+    single biggest addition to the reading experience.
+
+## 6. Decisions for the owner
+
+1. **True content lock**: make `hkht-dev/kcke_corpus` private again and add a read-only `GITHUB_DATA_TOKEN` in
+   Lovable. Until then every file can be read on GitHub, whatever the site shows.
+2. Who else becomes an administrator, and who are the first readers to approve?
+3. Sign-in: Google only, or e-mail links as well?
+4. A `main` branch and the `SOURCE_REPO_TOKEN` secret for the scheduled sync.
+5. May approved readers see the AI-extracted layer as it is, labelled "pending review"?
+6. Song translations (translator unnamed): show with that label, or hide?
+7. Embeds, link previews, search-engine pages: drop them, or allow a small public surface (e.g. a verse of the day)?
+8. What the sign-in page shows everyone (collection totals); Lovable's badge (covers part of the e-mail button on
+   phones — removable only with a paid plan); Lovable's visitor statistics.
+9. A custom domain. 10. Long-term data hosting (6 GB on GitHub, or a bucket/CDN). 11. Lovable plan.
+
+## 7. How this report was made
+
+From the release logs and outside checks of this session (all quoted in `HANDOFF.md` §11 and the tracker), the data
+validators (`scripts/kg/validate_kg.py --full`, `scripts/verify_mirror.py`), the builders' final reports and the
+tracker rows that quote them, and screenshots of the release build taken by the coordinator (Question atlas at 1440
+and 375 px, My Atlas, globe, knowledge hub, concept galaxy, coverage page, talks list, Q&A page, home, a CC verse with
+Bengali script, a Bhagavad-gītā verse at 375 px). Where a builder had not reported, the report says so.

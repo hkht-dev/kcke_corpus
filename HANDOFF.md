@@ -168,7 +168,7 @@ flagged changes only.
 ## 6. Work in progress (at 22:40 UTC, 5 Dec)
 
 At 21:43–21:47 every builder of the third wave stopped together on a model usage limit; their edits were committed
-(`df4022b`, one type error fixed by the coordinator). At 22:20 six builders were started again to continue:
+(`df4022b`, one type error fixed by the coordinator). At 22:20 six builders were started again to continue, and at 22:45 a seventh for behaviour tests:
 
 | Builder | Folders it owns | Task | QA port |
 |---|---|---|---|
@@ -178,6 +178,7 @@ At 21:43–21:47 every builder of the third wave stopped together on a model usa
 | reader | `src/features/{reader,language,provenance,highlights}/**`, VerseDrawer, RichText, Guarded, BookmarkButton | Review §E2; reading experience end to end; font reflow | 4818 |
 | knowledge | `src/features/kg/{atlas,catalogs,panel}/**`, KgNotice, `src/features/pipeline/**` | Stage 4 marker as one quiet line; names ("Extraction coverage", "Review status"); review §E5; Maintainers/Gaps pages finished or unrouted | 4819 |
 | talks-time-me | `src/features/{lectures,letters,network,timeplace,journeys,explore,me}/**` (not the gate files) | Finish My Atlas, globe, constellation; review §E3, §E4, §E6 | 4820 |
+| flows | `scripts/qa/flows.mjs`, `scripts/qa/flows/**`, one `package.json` script, a section of `docs/RELEASING.md` | A click-through (behaviour) test suite, pass/fail per tracker row, fast enough for every release; reports defects, fixes nothing in `src/` | 4825 |
 
 If this session ends before they report: their edits are in the working tree of the machine they ran on and in the
 last savepoint on GitHub; continue from the code (`git log -- <folder>`), the review sections and this table.
@@ -262,3 +263,5 @@ The tracker's "Open decisions" section has the details; the short list:
   probes moved into the repository. In-repository release script rehearsed (`PUSH=0`, all stages passed) and then
   used for **release 7** (v-atlas `1698cd3` from `b673c69`, data `d126d23`; deployment `170caf69`, live 22:21:42;
   Question atlas wired into the Knowledge menu and smoke test). Six builders restarted (§6).
+- **22:45** — `docs/FEATURE_TRACKER.md` brought to 22:40 (new rows 14.10, 14.11, 17.7, 17.8); `docs/STATUS_REPORT.md`
+  written (original list: 49 ideas — 45 built, 1 being built, 3 on hold for the lock). Seventh builder: behaviour tests.
