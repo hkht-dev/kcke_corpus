@@ -1,0 +1,2618 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_680620_SB_1_4_25_MONTREAL_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 100,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "680620_SB_1_4_25_MONTREAL_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "680620_SB_1_4_25_MONTREAL.json",
+    "prompt_version": "05_LECTURE_AUDIO_COMPLETE_PROMPT_v9_4"
+  },
+  "source_record": {
+    "source_id": "LECTURE_680620_SB_1_4_25_MONTREAL_S01",
+    "lecture_id": "680620_SB_1_4_25_MONTREAL",
+    "title": "Śrīmad-Bhāgavatam 1.4.25",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "680620_SB_1_4_25_MONTREAL_S01",
+    "segment_index": 1,
+    "total_segments": 10,
+    "previous_segment_id": null,
+    "next_segment_id": "680620_SB_1_4_25_MONTREAL_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 680620_SB_1_4_25_MONTREAL_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 680620_SB_1_4_25_MONTREAL_S01>>>",
+    "lecture_topic_refs": [
+      "SB_1_4_25"
+    ],
+    "lecture_category_type": "regular_scripture_class",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "verse_based",
+    "lecture_basis_refs": [
+      "SB_1_4_25"
+    ],
+    "lecture_basis_detection_source": "metadata",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 95,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 98,
+    "occasion_context": {
+      "occasion_type": null,
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": "opening",
+      "audience_type": "mixed"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English talk with quoted Sanskrit invocation and verse (IAST)",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "SB",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda",
+    "section_type": "lecture_segment",
+    "date": "1968-06-20",
+    "place": "Montreal",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "680620_SB_1_4_25_MONTREAL_S01",
+    "canonical_source_reference": "Śrīmad-Bhāgavatam 1.4.25 Lecture, Montreal, June 20, 1968, Segment 1",
+    "raw_text_ref": "target_segment_text",
+    "verification_status": "unverified",
+    "authority_code": "P0B",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": true,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": false,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": "user_prompt",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "680620_SB_1_4_25_MONTREAL",
+    "lecture_title": "Śrīmad-Bhāgavatam 1.4.25",
+    "date_iso": "1968-06-20",
+    "location": "Montreal",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "680620_SB_1_4_25_MONTREAL_S01",
+    "segment_index": 1,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Opening invocation prayers, then Prabhupāda introduces Mahārāja Parīkṣit as hero of Śrīmad-Bhāgavatam, explains Mahābhārata as history, why Vyāsadeva compiled it for common people (strī-śūdra-dvijabandhūnaṁ), and defines twice-born (dvija).",
+    "verse_refs": [
+      "SB_1_4_25"
+    ],
+    "segment_discussed_refs": [
+      "SB_1_4_25"
+    ],
+    "target_segment_basis_type": "verse_expounding",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [
+      "SB_1_4_25"
+    ],
+    "basis_ref_confidence_score_percent": 95,
+    "speaker_turns": [
+      {
+        "turn_id": "680620_SB_1_4_25_MONTREAL_S01_T001",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Opening invocation (guru-vandana, Rūpa Gosvāmī prayer, Kṛṣṇa prayer, oṁ namo bhagavate vāsudevāya) followed by teaching on Mahārāja Parīkṣit, Mahābhārata as history, Vyāsadeva compiling it for common men, and definition of dvija (twice-born).",
+        "source_text_reference": "S01 turn 1 (Prabhupāda)",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "680620_SB_1_4_25_MONTREAL_S01",
+    "paragraphs": [
+      {
+        "paragraph_id": "680620_SB_1_4_25_MONTREAL_S01_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "Opening invocation verses (guru-praṇāma, Rūpa Gosvāmī prayer, Kṛṣṇa prayer, oṁ namo bhagavate vāsudevāya).",
+        "source_text_reference": "S01 invocation",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "680620_SB_1_4_25_MONTREAL_S01_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "Today I shall speak before you about Mahārāja Parīkṣit. The hero of Śrīmad-Bhāgavatam is King Parīkṣit as the hero of Mahābhārata... Bhārata means this planet, and Mahābhārata means the complete history of the whole world.",
+        "source_text_reference": "S01 para 2",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "680620_SB_1_4_25_MONTREAL_S01_P003",
+        "paragraph_number": 3,
+        "paragraph_text_or_pointer": "Nowadays history means a chronological record, but previously history means only the important incidences... especially in connection with God realization, they are recorded.",
+        "source_text_reference": "S01 para 3",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "680620_SB_1_4_25_MONTREAL_S01_P004",
+        "paragraph_number": 4,
+        "paragraph_text_or_pointer": "So this Mahābhārata is also history... written by Vyāsadeva for understanding of the most common men. Strī-śūdra-dvijabandhūnaṁ trayī na śruti-gocarā.",
+        "source_text_reference": "S01 para 4",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "680620_SB_1_4_25_MONTREAL_S01_P005",
+        "paragraph_number": 5,
+        "paragraph_text_or_pointer": "The Vyāsadeva has given explanation why he compiled Mahābhārata... The Vedic principle, Vedic instructions, they are not directly understandable by common men and women.",
+        "source_text_reference": "S01 para 5",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "680620_SB_1_4_25_MONTREAL_S01_P006",
+        "paragraph_number": 6,
+        "paragraph_text_or_pointer": "Who are common men? Women class; śūdra, laborer class; dvija-bandhu. Dvija means twice-born. One birth is father and mother, the next birth is spiritual master and the Vedas.",
+        "source_text_reference": "S01 para 6",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "680620_SB_1_4_25_MONTREAL_S01_SEG",
+      "node_type": "LectureSegment",
+      "label": "SB 1.4.25 Montreal Lecture Segment 1",
+      "work_id": "680620_SB_1_4_25_MONTREAL",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "parent_node_id": "680620_SB_1_4_25_MONTREAL",
+      "source_text_reference": "Segment 1",
+      "canonical_source_reference": "SB 1.4.25 Lecture Montreal 1968-06-20 S01",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 98,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity explicit in markers and metadata.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "680620_SB_1_4_25_MONTREAL_S01_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn S01",
+      "work_id": "680620_SB_1_4_25_MONTREAL",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "parent_node_id": "680620_SB_1_4_25_MONTREAL_S01_SEG",
+      "source_text_reference": "S01 turn 1",
+      "canonical_source_reference": "SB 1.4.25 Lecture Montreal S01 T001",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 98,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker for Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "680620_SB_1_4_25_MONTREAL_S01_CIT_001",
+      "node_type": "ScripturalCitation",
+      "label": "SB 1.4.25 quoted in segment",
+      "work_id": "SB",
+      "chapter_id": "SB_1_4",
+      "verse_id": "SB_1_4_25",
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "parent_node_id": "680620_SB_1_4_25_MONTREAL_S01_T001",
+      "source_text_reference": "S01 para 4-5",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 1.4.25",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 97,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly quoted (partial) with reference.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "680620_SB_1_4_25_MONTREAL_S01_IC_001",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Bhārata means this planet, and Mahābhārata means the complete history of the whole world.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "parent_ref": "680620_SB_1_4_25_MONTREAL_S01_P002",
+      "parent_paragraph_id": "680620_SB_1_4_25_MONTREAL_S01_P002",
+      "chunk_sequence_number": 1,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Bhārata means this planet, and Mahābhārata means the complete history of the whole world.",
+      "source_text_reference": "S01 para 2",
+      "summary": "Prabhupāda defines Bhārata as this planet and Mahābhārata as the complete history of the whole world.",
+      "answers_questions": [
+        "What does Bhārata mean? What does Mahābhārata mean?"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Philology and Sanskrit Semantics"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_REL_001"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated definition in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "680620_SB_1_4_25_MONTREAL_S01_IC_002",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "previously, history means only the important incidences at different times... especially in connection with God realization, they are recorded.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "parent_ref": "680620_SB_1_4_25_MONTREAL_S01_P003",
+      "parent_paragraph_id": "680620_SB_1_4_25_MONTREAL_S01_P003",
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Nowadays history means a chronological record, but previously history means only the important incidences at different times, they were recorded. Purāṇas are also history... the most important selected incidences, especially in connection with God realization, they are recorded.",
+      "source_text_reference": "S01 para 3",
+      "summary": "Prabhupāda contrasts modern chronological history with Vedic history/Purāṇas, which record only important incidences connected with God realization.",
+      "answers_questions": [
+        "What is the difference between modern history and Vedic history/Purāṇas?"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Hermeneutics and Interpretation"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly stated distinction in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "680620_SB_1_4_25_MONTREAL_S01_IC_003",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Mahābhārata was written by Vyāsadeva for understanding of the most common men... The Vedic principle, Vedic instructions, they are not directly understandable by common men and women.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "parent_ref": "680620_SB_1_4_25_MONTREAL_S01_P004",
+      "parent_paragraph_id": "680620_SB_1_4_25_MONTREAL_S01_P004",
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "So this Mahābhārata is also history, and as history is liked by common man, so Mahābhārata was written by Vyāsadeva for understanding of the most common men. Strī-śūdra-dvijabandhūnaṁ trayī na śruti-gocarā. The Vedic principle, Vedic instructions, they are not directly understandable by common men and women.",
+      "source_text_reference": "S01 para 4-5",
+      "summary": "Vyāsadeva compiled Mahābhārata as history for the common people because the direct Vedic instructions are not easily understandable by women, laborers, and dvija-bandhus.",
+      "answers_questions": [
+        "Why did Vyāsadeva compile the Mahābhārata?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "History / Sacred History",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_CL_003",
+        "680620_SB_1_4_25_MONTREAL_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_REL_003",
+        "680620_SB_1_4_25_MONTREAL_S01_REL_004",
+        "680620_SB_1_4_25_MONTREAL_S01_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Supported by quoted verse SB 1.4.25 and explicit explanation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "680620_SB_1_4_25_MONTREAL_S01_IC_004",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "dvija means twice-born, the higher caste... One birth is father and mother, and the next birth is spiritual master and the Vedas.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "parent_ref": "680620_SB_1_4_25_MONTREAL_S01_P006",
+      "parent_paragraph_id": "680620_SB_1_4_25_MONTREAL_S01_P006",
+      "chunk_sequence_number": 4,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "dvija means twice-born, the higher caste. The higher caste means they must be twice-born. One birth is father and mother, real father and mother, and the next birth is spiritual master and the Vedas. That means when one is trained up in the matter of real knowledge—Veda means real knowledge—by the guidance of the spiritual master, he is supposed to be twice-born.",
+      "source_text_reference": "S01 para 6",
+      "summary": "Prabhupāda defines dvija (twice-born): first birth from father and mother, second birth from spiritual master and the Vedas, i.e. being trained in real knowledge under guidance of the spiritual master.",
+      "answers_questions": [
+        "What does dvija (twice-born) mean? How does one become twice-born?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Sociology",
+        "Education",
+        "Philology and Sanskrit Semantics"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_CL_005",
+        "680620_SB_1_4_25_MONTREAL_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_REL_006",
+        "680620_SB_1_4_25_MONTREAL_S01_REL_007"
+      ],
+      "process_chain_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit definition given in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "680620_SB_1_4_25_MONTREAL_S01_IC_005",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "The hero of Śrīmad-Bhāgavatam is King Parīkṣit as the hero of Mahābhārata.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "parent_ref": "680620_SB_1_4_25_MONTREAL_S01_P002",
+      "parent_paragraph_id": "680620_SB_1_4_25_MONTREAL_S01_P002",
+      "chunk_sequence_number": 5,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Today I shall speak before you about Mahārāja Parīkṣit. The hero of Śrīmad-Bhāgavatam is King Parīkṣit as the hero of Mahābhārata, the great history of India.",
+      "source_text_reference": "S01 para 2",
+      "summary": "King Parīkṣit is the hero of Śrīmad-Bhāgavatam, as the (unnamed here) hero of Mahābhārata; Mahābhārata is the great history of India.",
+      "answers_questions": [
+        "Who is the hero of Śrīmad-Bhāgavatam?"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_CL_007"
+      ],
+      "relationship_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "680620_SB_1_4_25_MONTREAL_S01_ST_001",
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "Mahābhārata",
+      "legacy_transliteration": null,
+      "base_form": "Mahābhārata",
+      "english_gloss": "the complete history of the whole world; great history of India/Bhārata",
+      "grammar_note": "mahā (great) + Bhārata",
+      "source_text_reference": "S01 para 2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "mahā",
+        "Bhārata"
+      ],
+      "related_concepts": [
+        "Concept_Mahabharata",
+        "Concept_VedicHistory"
+      ],
+      "related_sanskrit_terms": [
+        "680620_SB_1_4_25_MONTREAL_S01_ST_002"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term defined explicitly by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "680620_SB_1_4_25_MONTREAL_S01_ST_002",
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "Bhārata",
+      "legacy_transliteration": null,
+      "base_form": "Bhārata",
+      "english_gloss": "this planet; the earth (also called Bhārata-varṣa); now called India",
+      "grammar_note": null,
+      "source_text_reference": "S01 para 2, 5",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_BharataPlanet"
+      ],
+      "related_sanskrit_terms": [
+        "680620_SB_1_4_25_MONTREAL_S01_ST_001"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Term defined explicitly by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "680620_SB_1_4_25_MONTREAL_S01_ST_003",
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "dvija",
+      "legacy_transliteration": null,
+      "base_form": "dvija",
+      "english_gloss": "twice-born; the higher caste, trained in real knowledge under a spiritual master",
+      "grammar_note": "dvi (two) + ja (born)",
+      "source_text_reference": "S01 para 6",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_TwiceBorn",
+        "Concept_SpiritualMaster"
+      ],
+      "related_sanskrit_terms": [
+        "680620_SB_1_4_25_MONTREAL_S01_ST_005",
+        "680620_SB_1_4_25_MONTREAL_S01_ST_006"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly defined by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "680620_SB_1_4_25_MONTREAL_S01_ST_004",
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "śūdra",
+      "legacy_transliteration": null,
+      "base_form": "śūdra",
+      "english_gloss": "laborer class, working class",
+      "grammar_note": null,
+      "source_text_reference": "S01 para 6",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Sudra",
+        "Concept_CommonMen"
+      ],
+      "related_sanskrit_terms": [
+        "680620_SB_1_4_25_MONTREAL_S01_ST_005"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Glossed explicitly by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "680620_SB_1_4_25_MONTREAL_S01_ST_005",
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "strī-śūdra-dvijabandhūnām",
+      "legacy_transliteration": null,
+      "base_form": "strī-śūdra-dvija-bandhu",
+      "english_gloss": "women, laborers, and friends/unqualified relatives of the twice-born",
+      "grammar_note": "compound from SB 1.4.25; strī (women) + śūdra (laborers) + dvija-bandhu (unworthy sons of the twice-born)",
+      "source_text_reference": "S01 para 4-6",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "strī",
+        "śūdra",
+        "dvija-bandhu"
+      ],
+      "related_concepts": [
+        "Concept_CommonMen",
+        "Concept_Sudra",
+        "Concept_DvijaBandhu"
+      ],
+      "related_sanskrit_terms": [
+        "680620_SB_1_4_25_MONTREAL_S01_ST_003",
+        "680620_SB_1_4_25_MONTREAL_S01_ST_004",
+        "680620_SB_1_4_25_MONTREAL_S01_ST_006"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Compound quoted from SB 1.4.25 and explained in segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "680620_SB_1_4_25_MONTREAL_S01_ST_006",
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "dvija-bandhu",
+      "legacy_transliteration": null,
+      "base_form": "dvija-bandhu",
+      "english_gloss": "boys born in a cultured (twice-born) family but whose habits differ; unqualified relatives of the twice-born",
+      "grammar_note": "dvija (twice-born) + bandhu (friend/relative)",
+      "source_text_reference": "S01 para 6",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "dvija",
+        "bandhu"
+      ],
+      "related_concepts": [
+        "Concept_DvijaBandhu",
+        "Concept_TwiceBorn"
+      ],
+      "related_sanskrit_terms": [
+        "680620_SB_1_4_25_MONTREAL_S01_ST_003"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Partly defined in this segment; fuller explanation appears in later context.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "680620_SB_1_4_25_MONTREAL_S01_ST_007",
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "Veda",
+      "legacy_transliteration": null,
+      "base_form": "Veda",
+      "english_gloss": "real knowledge",
+      "grammar_note": null,
+      "source_text_reference": "S01 para 6",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Veda",
+        "Concept_RealKnowledge"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly glossed by Prabhupāda as 'real knowledge'.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "680620_SB_1_4_25_MONTREAL_S01_ST_008",
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "Purāṇa",
+      "legacy_transliteration": null,
+      "base_form": "Purāṇa",
+      "english_gloss": "histories recording important incidences, especially connected with God realization",
+      "grammar_note": null,
+      "source_text_reference": "S01 para 3",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Purana",
+        "Concept_VedicHistory"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Characterized explicitly as history in segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Mahabharata",
+      "label": "Mahābhārata",
+      "type": "domain_concept",
+      "aliases": [
+        "Great history of India",
+        "complete history of the whole world"
+      ],
+      "sanskrit_labels": [
+        "Mahābhārata"
+      ],
+      "description": "The great historical narration compiled by Vyāsadeva; complete history of the whole world, recording important incidences especially connected with God realization.",
+      "canonical_definition": "The complete history of the whole world, compiled by Vyāsadeva for the understanding of common people.",
+      "definition_source_refs": [
+        "680620_SB_1_4_25_MONTREAL_S01_IC_001"
+      ],
+      "source_occurrence_refs": [
+        "680620_SB_1_4_25_MONTREAL_S01_IC_001",
+        "680620_SB_1_4_25_MONTREAL_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "680620_SB_1_4_25_MONTREAL_S01_ST_001"
+      ],
+      "defined_by_claim_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Mahabharata"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly defined in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_VedicHistory",
+      "label": "Vedic History",
+      "type": "domain_concept",
+      "aliases": [
+        "Purāṇic history",
+        "history of important incidences"
+      ],
+      "sanskrit_labels": [],
+      "description": "History in the Vedic sense: not chronological record but selected important incidences, especially connected with God realization, as found in Mahābhārata and Purāṇas.",
+      "canonical_definition": "Record of the most important selected incidences, especially in connection with God realization, rather than an exhaustive chronological record.",
+      "definition_source_refs": [
+        "680620_SB_1_4_25_MONTREAL_S01_IC_002"
+      ],
+      "source_occurrence_refs": [
+        "680620_SB_1_4_25_MONTREAL_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "680620_SB_1_4_25_MONTREAL_S01_ST_008"
+      ],
+      "defined_by_claim_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Hermeneutics and Interpretation"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_VedicHistory",
+        "Concept_Purana"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly explained in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_TwiceBorn",
+      "label": "Twice-born (dvija)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "dvija",
+        "higher caste"
+      ],
+      "sanskrit_labels": [
+        "dvija"
+      ],
+      "description": "One who has taken a second, spiritual birth from the spiritual master and the Vedas after the first material birth from father and mother; one trained in real knowledge under the guidance of the spiritual master.",
+      "canonical_definition": "A person twice-born: first from father and mother, second from the spiritual master and the Vedas.",
+      "definition_source_refs": [
+        "680620_SB_1_4_25_MONTREAL_S01_IC_004"
+      ],
+      "source_occurrence_refs": [
+        "680620_SB_1_4_25_MONTREAL_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "680620_SB_1_4_25_MONTREAL_S01_ST_003"
+      ],
+      "defined_by_claim_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_CL_005",
+        "680620_SB_1_4_25_MONTREAL_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Sociology",
+        "Education"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_TwiceBorn",
+        "Concept_Dvija"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit definition in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualMaster",
+      "label": "Spiritual Master (guru)",
+      "type": "theological_entity",
+      "aliases": [
+        "guru",
+        "spiritual master"
+      ],
+      "sanskrit_labels": [],
+      "description": "The guide under whose direction one is trained in real knowledge (the Vedas), giving one the second (spiritual) birth.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "680620_SB_1_4_25_MONTREAL_S01_IC_004"
+      ],
+      "source_occurrence_refs": [
+        "680620_SB_1_4_25_MONTREAL_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Education"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpiritualMaster",
+        "Concept_Guru",
+        "Concept_GuruTattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Referenced in segment; guru-tattva is sensitive so flagged for review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Veda",
+      "label": "Veda (real knowledge)",
+      "type": "domain_concept",
+      "aliases": [
+        "Vedas",
+        "real knowledge"
+      ],
+      "sanskrit_labels": [
+        "Veda"
+      ],
+      "description": "Real knowledge; the Vedic instructions. Prabhupāda glosses Veda as meaning real knowledge.",
+      "canonical_definition": "Veda means real knowledge.",
+      "definition_source_refs": [
+        "680620_SB_1_4_25_MONTREAL_S01_IC_004"
+      ],
+      "source_occurrence_refs": [
+        "680620_SB_1_4_25_MONTREAL_S01_IC_004",
+        "680620_SB_1_4_25_MONTREAL_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "680620_SB_1_4_25_MONTREAL_S01_ST_007"
+      ],
+      "defined_by_claim_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Veda"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit gloss in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_CommonMen",
+      "label": "Common men (strī-śūdra-dvijabandhu)",
+      "type": "domain_concept",
+      "aliases": [
+        "women, laborers, and friends of the twice-born",
+        "less intelligent class"
+      ],
+      "sanskrit_labels": [
+        "strī-śūdra-dvijabandhu"
+      ],
+      "description": "The classes for whom Mahābhārata was compiled: women, laborer (śūdra) class, and dvija-bandhus, who cannot directly understand the Vedic instructions.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "680620_SB_1_4_25_MONTREAL_S01_IC_003"
+      ],
+      "source_occurrence_refs": [
+        "680620_SB_1_4_25_MONTREAL_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "680620_SB_1_4_25_MONTREAL_S01_ST_005",
+        "680620_SB_1_4_25_MONTREAL_S01_ST_004",
+        "680620_SB_1_4_25_MONTREAL_S01_ST_006"
+      ],
+      "defined_by_claim_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_CL_003",
+        "680620_SB_1_4_25_MONTREAL_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_CommonMen"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Explained via quoted verse and segment text.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Vyasadeva",
+      "label": "Vyāsadeva",
+      "type": "person",
+      "aliases": [
+        "Vyāsa",
+        "the great sage"
+      ],
+      "sanskrit_labels": [
+        "Vyāsadeva"
+      ],
+      "description": "The great sage who compiled the Mahābhārata as a historical narration for the understanding of common men, and gave the explanation (in SB 1.4.25) of why he did so.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "680620_SB_1_4_25_MONTREAL_S01_IC_003"
+      ],
+      "source_occurrence_refs": [
+        "680620_SB_1_4_25_MONTREAL_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Vyasadeva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named person explicitly in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaharajaPariksit",
+      "label": "Mahārāja Parīkṣit",
+      "type": "person",
+      "aliases": [
+        "King Parīkṣit"
+      ],
+      "sanskrit_labels": [
+        "Parīkṣit"
+      ],
+      "description": "The king who is the hero of Śrīmad-Bhāgavatam; subject of the lecture.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "680620_SB_1_4_25_MONTREAL_S01_IC_005"
+      ],
+      "source_occurrence_refs": [
+        "680620_SB_1_4_25_MONTREAL_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaharajaPariksit"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named person explicitly in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BharataPlanet",
+      "label": "Bhārata (this planet)",
+      "type": "place",
+      "aliases": [
+        "Bhārata-varṣa",
+        "this planet",
+        "India"
+      ],
+      "sanskrit_labels": [
+        "Bhārata",
+        "Bhārata-varṣa"
+      ],
+      "description": "This planet/earth, formerly called Bhārata or Bhārata-varṣa, now called India.",
+      "canonical_definition": "Bhārata means this planet.",
+      "definition_source_refs": [
+        "680620_SB_1_4_25_MONTREAL_S01_IC_001"
+      ],
+      "source_occurrence_refs": [
+        "680620_SB_1_4_25_MONTREAL_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [
+        "680620_SB_1_4_25_MONTREAL_S01_ST_002"
+      ],
+      "defined_by_claim_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BharataPlanet"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "high",
+      "confidence_reason": "Defined explicitly, though geographic vs planetary scope may need review.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "680620_SB_1_4_25_MONTREAL_S01_CL_001",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Bhārata means this planet, and Mahābhārata means the complete history of the whole world.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "claim_text": "Bhārata means this planet, and Mahābhārata means the complete history of the whole world.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 para 2",
+      "basis_chunk_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_EV_001"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "680620_SB_1_4_25_MONTREAL_S01_CL_002",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "previously, history means only the important incidences at different times... especially in connection with God realization, they are recorded.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "claim_text": "Vedic history (Mahābhārata and Purāṇas) records not chronological events but the most important selected incidences, especially those connected with God realization.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 para 3",
+      "basis_chunk_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_EV_002"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "680620_SB_1_4_25_MONTREAL_S01_CL_003",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Mahābhārata was written by Vyāsadeva for understanding of the most common men.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "claim_text": "Vyāsadeva compiled the Mahābhārata as a historical narration for the understanding of the most common men.",
+      "claim_type": "historical",
+      "source_text_reference": "S01 para 4",
+      "basis_chunk_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_IC_003"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_EV_004"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Supported by quoted verse SB 1.4.25.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "680620_SB_1_4_25_MONTREAL_S01_CL_004",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The Vedic principle, Vedic instructions, they are not directly understandable by common men and women.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "claim_text": "The Vedic principles/instructions are not directly understandable by common men and women (women, laborers, and dvija-bandhus); therefore the same knowledge is given through history and stories.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 para 5",
+      "basis_chunk_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_IC_003"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Sociology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Supported by quoted verse and explicit explanation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "680620_SB_1_4_25_MONTREAL_S01_CL_005",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "dvija means twice-born, the higher caste.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "claim_text": "Dvija means twice-born; the higher caste must be twice-born.",
+      "claim_type": "lexical",
+      "source_text_reference": "S01 para 6",
+      "basis_chunk_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Sociology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit definition.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "680620_SB_1_4_25_MONTREAL_S01_CL_006",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "One birth is father and mother... and the next birth is spiritual master and the Vedas. Veda means real knowledge.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "claim_text": "The twice-born status comes from two births: the first from father and mother, and the second from the spiritual master and the Vedas; one becomes twice-born when trained in real knowledge (Veda) under the guidance of the spiritual master.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 para 6",
+      "basis_chunk_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Education",
+        "Sociology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly stated; touches guru-tattva so flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "680620_SB_1_4_25_MONTREAL_S01_CL_007",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The hero of Śrīmad-Bhāgavatam is King Parīkṣit as the hero of Mahābhārata.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "claim_text": "King Parīkṣit is the hero of Śrīmad-Bhāgavatam.",
+      "claim_type": "historical",
+      "source_text_reference": "S01 para 2",
+      "basis_chunk_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_IC_005"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_EV_005"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "680620_SB_1_4_25_MONTREAL_S01_REL_001",
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "source_node_id": "680620_SB_1_4_25_MONTREAL_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "680620_SB_1_4_25_MONTREAL_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 para 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_EV_001"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda directly states the definition.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "680620_SB_1_4_25_MONTREAL_S01_REL_002",
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "source_node_id": "680620_SB_1_4_25_MONTREAL_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "680620_SB_1_4_25_MONTREAL_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 para 3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_EV_002"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda directly states the contrast.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "680620_SB_1_4_25_MONTREAL_S01_REL_003",
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "source_node_id": "680620_SB_1_4_25_MONTREAL_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "680620_SB_1_4_25_MONTREAL_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 para 4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_EV_004"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda states, backed by quoted verse.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "680620_SB_1_4_25_MONTREAL_S01_REL_004",
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "source_node_id": "680620_SB_1_4_25_MONTREAL_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "680620_SB_1_4_25_MONTREAL_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 para 4-5",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Verse SB 1.4.25 explicitly quoted (partial).",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "680620_SB_1_4_25_MONTREAL_S01_REL_005",
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "source_node_id": "680620_SB_1_4_25_MONTREAL_S01_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "680620_SB_1_4_25_MONTREAL_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 para 4-5",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Epistemology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "SB 1.4.25 directly supports the claim about Vedic instructions being inaccessible to common people.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "680620_SB_1_4_25_MONTREAL_S01_REL_006",
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "source_node_id": "680620_SB_1_4_25_MONTREAL_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "680620_SB_1_4_25_MONTREAL_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 para 6",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Education"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda states the twice-born definition; guru-tattva sensitivity flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "680620_SB_1_4_25_MONTREAL_S01_REL_007",
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "source_node_id": "680620_SB_1_4_25_MONTREAL_S01_CL_006",
+      "source_node_type": "Claim",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_TwiceBorn",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 para 6",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "The claim defines the concept of twice-born.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "680620_SB_1_4_25_MONTREAL_S01_REL_008",
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "source_node_id": "680620_SB_1_4_25_MONTREAL_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "680620_SB_1_4_25_MONTREAL_S01_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 para 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_EV_005"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda directly identifies Parīkṣit as hero.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "680620_SB_1_4_25_MONTREAL_S01_REL_009",
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "source_node_id": "Concept_Vyasadeva",
+      "source_node_type": "Concept",
+      "relationship_type": "COMPILED",
+      "target_node_id": "Concept_Mahabharata",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 para 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_EV_004"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated that Vyāsadeva compiled the Mahābhārata.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Relationship verb COMPILED proposed; see emergent_discoveries.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "680620_SB_1_4_25_MONTREAL_S01_REL_010",
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "source_node_id": "680620_SB_1_4_25_MONTREAL_S01_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "680620_SB_1_4_25_MONTREAL_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 para 4-5",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Segment expounds SB 1.4.25.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "680620_SB_1_4_25_MONTREAL_S01_EV_001",
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 para 2",
+      "canonical_source_reference": "SB 1.4.25 Lecture Montreal S01",
+      "raw_text_pointer": "Bhārata means this planet, and Mahābhārata means the complete history of the whole world.",
+      "short_evidence_phrase": "Bhārata means this planet; Mahābhārata means the complete history of the whole world.",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quote from segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "680620_SB_1_4_25_MONTREAL_S01_EV_002",
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 para 3",
+      "canonical_source_reference": "SB 1.4.25 Lecture Montreal S01",
+      "raw_text_pointer": "previously, history means only the important incidences at different times, they were recorded... especially in connection with God realization, they are recorded.",
+      "short_evidence_phrase": "History records important incidences especially connected with God realization.",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quote from segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "680620_SB_1_4_25_MONTREAL_S01_EV_003",
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 para 6",
+      "canonical_source_reference": "SB 1.4.25 Lecture Montreal S01",
+      "raw_text_pointer": "One birth is father and mother, real father and mother, and the next birth is spiritual master and the Vedas... Veda means real knowledge.",
+      "short_evidence_phrase": "Second birth from spiritual master and the Vedas makes one twice-born.",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quote; guru-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "680620_SB_1_4_25_MONTREAL_S01_EV_004",
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 para 4-5",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 1.4.25",
+      "raw_text_pointer": "Strī-śūdra-dvijabandhūnaṁ trayī na śruti-gocarā (SB 1.4.25)",
+      "short_evidence_phrase": "SB 1.4.25: Vedic knowledge not accessible to women, śūdras, dvija-bandhus.",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 93,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted with reference in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "680620_SB_1_4_25_MONTREAL_S01_EV_005",
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 para 2",
+      "canonical_source_reference": "SB 1.4.25 Lecture Montreal S01",
+      "raw_text_pointer": "The hero of Śrīmad-Bhāgavatam is King Parīkṣit.",
+      "short_evidence_phrase": "King Parīkṣit is the hero of Śrīmad-Bhāgavatam.",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quote from segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "680620_SB_1_4_25_MONTREAL_S01_CIT_001",
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 1.4.25",
+      "citation_text_or_pointer": "S01 para 4-5",
+      "quoted_text_as_appears": "Strī-śūdra-dvijabandhūnaṁ trayī na śruti-gocarā",
+      "quoted_text_iast": "strī-śūdra-dvija-bandhūnāṁ trayī na śruti-gocarā",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Out of compassion, the great sage thought it wise that this would enable men to achieve the ultimate goal of life. Thus he compiled the great historical narration called the Mahābhārata for women, laborers and friends of the twice-born.",
+      "citation_marker_text": "SB 1.4.25",
+      "appears_in_paragraph_id": "680620_SB_1_4_25_MONTREAL_S01_P004",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_CL_003",
+        "680620_SB_1_4_25_MONTREAL_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_CommonMen",
+        "Concept_Mahabharata",
+        "Concept_Vyasadeva"
+      ],
+      "normalized_reference_candidate": "SB_1_4_25",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (Prabhupāda translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "strī-śūdra-dvija-bandhūnāṁ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_1_4_25",
+      "linked_prabhupada_translation_node_candidate_id": "SB_1_4_25_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_1_4_25_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_1_4_25"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 para 4-5",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verse partially quoted twice with explicit SB 1.4.25 reference; it is the lecture's basis verse.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [],
+  "analogies_empty_reason": "No source-target domain comparison used to explain a principle appears in the target segment.",
+  "refuted_views": [],
+  "refuted_views_empty_reason": "No view is presented and refuted in the target segment.",
+  "process_chains": [
+    {
+      "process_chain_id": "680620_SB_1_4_25_MONTREAL_S01_PC_001",
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Becoming twice-born (dvija)",
+      "process_type": "epistemic_spiritual_qualification_sequence",
+      "source_text_reference": "S01 para 6",
+      "central_claim_id": "680620_SB_1_4_25_MONTREAL_S01_CL_006",
+      "related_concept_ids": [
+        "Concept_TwiceBorn",
+        "Concept_SpiritualMaster",
+        "Concept_Veda"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Education"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "680620_SB_1_4_25_MONTREAL_S01_PC_001_STEP_001",
+          "step_label": "first birth",
+          "step_description": "One takes the first (material) birth from real father and mother.",
+          "source_text_reference": "S01 para 6",
+          "related_concept_ids": [],
+          "leads_to_step_id": "680620_SB_1_4_25_MONTREAL_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "680620_SB_1_4_25_MONTREAL_S01_PC_001_STEP_002",
+          "step_label": "training under spiritual master",
+          "step_description": "One is trained in real knowledge (Veda) under the guidance of the spiritual master.",
+          "source_text_reference": "S01 para 6",
+          "related_concept_ids": [
+            "Concept_SpiritualMaster",
+            "Concept_Veda"
+          ],
+          "leads_to_step_id": "680620_SB_1_4_25_MONTREAL_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "680620_SB_1_4_25_MONTREAL_S01_PC_001_STEP_003",
+          "step_label": "second (spiritual) birth",
+          "step_description": "Through this training one takes a second, spiritual birth and is supposed to be twice-born (dvija).",
+          "source_text_reference": "S01 para 6",
+          "related_concept_ids": [
+            "Concept_TwiceBorn"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Sequence explicitly given; guru-tattva sensitivity flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "680620_SB_1_4_25_MONTREAL_S01_INS_001",
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Understand that becoming genuinely cultured/twice-born requires training in real knowledge (the Vedas) under the guidance of a spiritual master, not merely material birth.",
+      "basis_claim_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_TwiceBorn",
+        "Concept_SpiritualMaster",
+        "Concept_Veda"
+      ],
+      "source_text_reference": "S01 para 6",
+      "application_domains": [
+        "devotee_training",
+        "education",
+        "study_material"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 80,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied practical conclusion from the definition; guru-tattva sensitivity flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "680620_SB_1_4_25_MONTREAL_S01_ST_001",
+      "applies_to_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "applies_to_segment_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "source_context",
+      "title_or_short_label": "Vyāsadeva compiling the Mahābhārata for common men",
+      "narrator_or_speaker": "Śrīla Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda relates the historical fact that Vyāsadeva compiled the Mahābhārata as a historical narration for the understanding of common men (women, laborers, dvija-bandhus), because the direct Vedic instructions are not easily understood by them; Vyāsadeva himself gave this explanation in SB 1.4.25.",
+      "characters_or_persons": [
+        "Vyāsadeva"
+      ],
+      "places": [
+        "Bhārata"
+      ],
+      "time_context": "Ancient Vedic period",
+      "source_text_reference": "S01 para 4-5",
+      "teaching_purpose": "gives_history",
+      "related_claim_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_CL_003",
+        "680620_SB_1_4_25_MONTREAL_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_Vyasadeva",
+        "Concept_Mahabharata",
+        "Concept_CommonMen"
+      ],
+      "related_verse_ids": [
+        "SB_1_4_25"
+      ],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_IC_003"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Historical context supported by quoted SB 1.4.25.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": true,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "strong_supporting_authority",
+      "limitations": "Historical/contextual; doctrinal use tied to SB 1.4.25 evidence.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "History / Sacred History",
+    "Epistemology",
+    "Sociology",
+    "Education",
+    "Philology and Sanskrit Semantics",
+    "Hermeneutics and Interpretation",
+    "Preaching and Mission Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "680620_SB_1_4_25_MONTREAL_S01_SF_001",
+      "topic": "guru-tattva (second birth from spiritual master)",
+      "related_node_ids": [
+        "680620_SB_1_4_25_MONTREAL_S01_CL_006",
+        "680620_SB_1_4_25_MONTREAL_S01_PC_001",
+        "Concept_SpiritualMaster"
+      ],
+      "senior_review_required": true,
+      "reason": "Definition of twice-born involves guru-tattva, a sensitive topic requiring senior review.",
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "TIMESTAMP_MISSING",
+      "detail": "timestamp_start/timestamp_end not provided in metadata (a mid-transcript marker [22:58] appears but no aligned segment boundary timestamps).",
+      "impact": "Timestamp alignment pending; not penalized because segment ids and paragraph offsets preserved.",
+      "review_priority": "P3_LOW"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "warning_type": "EMPTY_ARRAY_EXPLAINED",
+      "issue": "analogies and refuted_views arrays are empty; no such material present in target segment.",
+      "review_priority": "P3_LOW"
+    },
+    {
+      "warning_type": "SENSITIVE_TOPIC_PRESENT",
+      "issue": "guru-tattva referenced in twice-born definition; senior review required for related nodes.",
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 4,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 3,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Guru-tattva sensitivity flagged; senior review required for twice-born definition nodes."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "680620_SB_1_4_25_MONTREAL_S01_XLINK_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "680620_SB_1_4_25_MONTREAL_S01_ST_006",
+      "to_segment_id": "680620_SB_1_4_25_MONTREAL_S02",
+      "to_reference_hint": "dvija-bandhu, varṇa-saṅkara, and eight divisions of human society explained further",
+      "evidence_span_or_pointer": "S01: 'dvija-bandhu... their habit is different. They are called dvija-bandhu.' continued in S02 discussion of varṇa-saṅkara and Vedic culture.",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "S02 continues the dvija-bandhu / common-men theme.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "680620_SB_1_4_25_MONTREAL_S01_XLINK_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "680620_SB_1_4_25_MONTREAL_S01_CL_007",
+      "to_segment_id": "680620_SB_1_4_25_MONTREAL_S02",
+      "to_reference_hint": "Hero of Mahābhārata identified as Arjuna; Parīkṣit as Arjuna's grandson (narrative of Parīkṣit begins)",
+      "evidence_span_or_pointer": "S01: 'The hero of Śrīmad-Bhāgavatam is King Parīkṣit as the hero of Mahābhārata.' Narrative continued in S02.",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "S02 continues and names the Mahābhārata hero and begins Parīkṣit's history.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "One relationship-verb proposal (COMPILED, for author→work authorship) since existing verbs do not cleanly cover scripture authorship; otherwise segment is fully representable.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [
+      {
+        "proposed_relationship_type": "COMPILED",
+        "description": "A sage/author compiled or authored a scriptural/historical work.",
+        "direction_rule": "Author/Person -> Work compiled",
+        "closest_existing_relationship_type": "STATES / DEFINES",
+        "reason_for_addition": "Existing controlled verbs do not cleanly capture authorship/compilation of a scripture by a person; used here for Vyāsadeva → Mahābhārata.",
+        "example_edges_in_this_target_segment": [
+          "Concept_Vyasadeva COMPILED Concept_Mahabharata"
+        ],
+        "source_text_reference": "S01 para 4",
+        "evidence_span_or_pointer": "Mahābhārata was written by Vyāsadeva for understanding of the most common men.",
+        "confidence_score_percent": 75,
+        "senior_review_required": false,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "680620_SB_1_4_25_MONTREAL_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept node IDs use global canonical concept-registry prefixes (Concept_*) per P0.5 rather than segment prefixes; this is intentional for the global registry."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "680620_SB_1_4_25_MONTREAL_S01_REL_009 (COMPILED is a proposed verb pending governance)"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "the next birth is spiritual master and the Vedas (twice-born from guru)",
+        "risk_reason": "Touches guru-tattva; must be presented carefully and not universalized beyond source intent.",
+        "node_ids": [
+          "680620_SB_1_4_25_MONTREAL_S01_CL_006"
+        ]
+      }
+    ],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Present the second birth from the spiritual master and the Vedas exactly as Prabhupāda states it, in the context of the Vedic definition of dvija.",
+    "notes": "No doctrinal error detected; sensitivity flag only."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Confirm S2/registry classification of the invocation prayers (guru-praṇāma, Rūpa Gosvāmī prayer) — these were left in context/invocation and not extracted as separate quoted-source nodes since they are opening maṅgalācaraṇa, not the segment's taught scripture.",
+      "Senior review of guru-tattva nodes for the twice-born definition."
+    ],
+    "minor_improvements": [
+      "Timestamp alignment pending.",
+      "Governance decision on proposed COMPILED relationship verb."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

@@ -1,0 +1,2427 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_680521_CONV_BOSTON_S07",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "680521_CONV_BOSTON_S07",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "680521_IN_BOSTON.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_680521_CONV_BOSTON_S07",
+    "lecture_id": "680521_IN_BOSTON",
+    "title": "Initiation Lecture",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "680521_CONV_BOSTON_S07",
+    "segment_index": 7,
+    "total_segments": 7,
+    "previous_segment_id": "680521_CONV_BOSTON_S06",
+    "next_segment_id": null,
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 680521_CONV_BOSTON_S07>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 680521_CONV_BOSTON_S07>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "event_or_ceremony_lecture",
+    "lecture_occasion_name": "initiation",
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [
+      "BG_9_32",
+      "BG_4_3"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 90,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 98,
+    "occasion_context": {
+      "occasion_type": "initiation",
+      "occasion_name": "Initiation Lecture",
+      "deity_or_person_honored": null,
+      "ceremony_stage": "conclusion",
+      "audience_type": "initiates"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English talk with quoted Sanskrit verses (Bhagavad-gītā) and a Sanskrit praṇāma-mantra chanted by devotees",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (A.C. Bhaktivedanta Swami)",
+    "section_type": "qa_segment",
+    "date": "1968-05-21",
+    "place": "Boston",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "680521_IN_BOSTON / segment S07",
+    "canonical_source_reference": "Initiation Lecture, Boston, 21 May 1968, segment S07",
+    "raw_text_ref": "LECTURE_680521_CONV_BOSTON_S07",
+    "verification_status": "unverified",
+    "authority_code": "P0B",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": false,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "unknown",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "680521_IN_BOSTON",
+    "lecture_title": "Initiation Lecture",
+    "date_iso": "1968-05-21",
+    "location": "Boston",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "680521_CONV_BOSTON_S07",
+    "segment_index": 7,
+    "boundary_type": "segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Teaching that buddhi-yoga equals bhakti-yoga, that anyone can become a devotee regardless of birth/caste/nationality (Kṛṣṇa taught Arjuna because he was His devotee; BG 9.32), that one should execute bhakti-yoga in any occupation and guidance is always available — followed by prasādam distribution, program planning, spelling of spiritual names, and plans to open a London branch.",
+    "verse_refs": [],
+    "segment_discussed_refs": [
+      "BG_9_32",
+      "BG_4_3"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "ceremony_blessing",
+    "target_segment_basis_refs": [
+      "BG_9_32",
+      "BG_4_3"
+    ],
+    "basis_ref_confidence_score_percent": 85,
+    "speaker_turns": [
+      {
+        "turn_id": "680521_CONV_BOSTON_S07_T000",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "So buddhi-yogaṁ or bhakti-yogaṁ, the same thing... Kṛṣṇa says to Arjuna 'bhakto 'si'... anyone can become bhakta... [BG 9.32]... So there is no such restriction. Execute this bhakti-yoga, kīrtana and mantra, and chanting... I may be present or not present, the guidance is always there.",
+        "source_text_reference": "S07 teaching monologue (pre-T001)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "680521_CONV_BOSTON_S07_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "other",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Distribute prasādam, and this ṭīkā. So now we have to make program...",
+        "source_text_reference": "S07 turn T001",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "LECTURE_680521_CONV_BOSTON_S07",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_680521_CONV_BOSTON_S07",
+      "node_type": "LectureSegment",
+      "label": "Initiation Lecture Boston 1968 — Segment S07",
+      "work_id": "680521_IN_BOSTON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 7,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_9_32",
+        "BG_4_3"
+      ],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "parent_node_id": "680521_IN_BOSTON",
+      "source_text_reference": "Segment S07",
+      "canonical_source_reference": "Initiation Lecture, Boston, 21 May 1968, S07",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and markers explicit in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_680521_CONV_BOSTON_S07_T000",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn — buddhi-yoga is bhakti-yoga; anyone can become bhakta",
+      "work_id": "680521_IN_BOSTON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 0,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_9_32",
+        "BG_4_3"
+      ],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "parent_node_id": "LECTURE_680521_CONV_BOSTON_S07",
+      "source_text_reference": "S07 teaching monologue",
+      "canonical_source_reference": "Initiation Lecture, Boston, 21 May 1968, S07",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda teaching within target segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_680521_CONV_BOSTON_S07_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So buddhi-yogaṁ or bhakti-yogaṁ, the same thing. Or 'Those who are intelligent, they can take to this yoga system, bhakti-yoga, and by which one can approach Me.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "parent_ref": "LECTURE_680521_CONV_BOSTON_S07_T000",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "So buddhi-yogaṁ or bhakti-yogaṁ, the same thing. Those who are intelligent can take to bhakti-yoga and by which one can approach Me.",
+      "source_text_reference": "S07 teaching monologue",
+      "summary": "Buddhi-yoga and bhakti-yoga are identical; the intelligent take to bhakti-yoga to approach Kṛṣṇa.",
+      "answers_questions": [
+        "What is buddhi-yoga?",
+        "How does one approach Kṛṣṇa?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_REL_001",
+        "LECTURE_680521_CONV_BOSTON_S07_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda in the target segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_680521_CONV_BOSTON_S07_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Now just like Kṛṣṇa says to Arjuna, 'I am speaking to you this system of Bhagavad-gītā, yoga,' bhakto 'si, 'because you are My devotee.' He doesn't say 'Because you are warrior, you are kṣatriya, you are Hindu, you are Indian.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_4_3"
+      ],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "parent_ref": "LECTURE_680521_CONV_BOSTON_S07_T000",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Kṛṣṇa tells Arjuna He is speaking Bhagavad-gītā to him 'because you are My devotee' (bhakto 'si), not because he is warrior, kṣatriya, Hindu or Indian.",
+      "source_text_reference": "S07 teaching monologue",
+      "summary": "Kṛṣṇa imparts the Gītā to Arjuna on the basis of his being a devotee, not any material designation.",
+      "answers_questions": [
+        "Why did Kṛṣṇa speak Bhagavad-gītā to Arjuna?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_REL_002",
+        "LECTURE_680521_CONV_BOSTON_S07_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_ST_001"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; paraphrases BG 4.3 'bhakto 'si'.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_680521_CONV_BOSTON_S07_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So bhakta, anyone can become bhakta. There is no question of becoming Indian, kṣatriya, brāhmaṇa, or this or that. Anyone can become bhakta.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_32"
+      ],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "parent_ref": "LECTURE_680521_CONV_BOSTON_S07_T000",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Anyone can become a bhakta; there is no requirement of being Indian, kṣatriya, or brāhmaṇa.",
+      "source_text_reference": "S07 teaching monologue",
+      "summary": "Devotion is open to all; it does not depend on nationality, caste, or birth.",
+      "answers_questions": [
+        "Who can become a devotee of Kṛṣṇa?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sociology",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_REL_003",
+        "LECTURE_680521_CONV_BOSTON_S07_REL_010"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit, repeated assertion in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_680521_CONV_BOSTON_S07_IC_004",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "sa",
+      "original_text_or_pointer": "māṁ hi pārtha vyapāśritya ye 'pi syuḥ pāpa-yonayaḥ ... te 'pi yānti parāṁ gatim [Bg. 9.32]",
+      "english_rendering_for_retrieval": "Any living creature, born in any sinful family, if he takes My shelter, also attains the highest perfection.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_32"
+      ],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "parent_ref": "LECTURE_680521_CONV_BOSTON_S07_T000",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "BG 9.32 cited: those who take shelter of Kṛṣṇa, though of lower birth, attain the supreme destination.",
+      "source_text_reference": "S07 quoted verse BG 9.32",
+      "summary": "Prabhupāda cites BG 9.32 to prove anyone taking shelter of Kṛṣṇa attains the highest perfection.",
+      "answers_questions": [
+        "Does scripture confirm that anyone can attain perfection?"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_REL_004",
+        "LECTURE_680521_CONV_BOSTON_S07_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly recited with reference in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_680521_CONV_BOSTON_S07_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Execute this bhakti-yoga, this kīrtana and this mantra, and chanting, and never mind in whatever occupation you are engaged; that doesn't matter. Be happy. I may be present or not present, the guidance is always there.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "parent_ref": "LECTURE_680521_CONV_BOSTON_S07_T000",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Execute bhakti-yoga — kīrtana, mantra, chanting — in whatever occupation you are engaged; the guidance is always there whether the spiritual master is present or not.",
+      "source_text_reference": "S07 teaching monologue",
+      "summary": "Practical instruction to the initiates: perform bhakti-yoga (kīrtana, mantra, chanting) in any occupation; guidance remains available in any case.",
+      "answers_questions": [
+        "How should the initiated devotee practice?",
+        "Does practice depend on the physical presence of the spiritual master?"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Preaching and Mission Layer",
+        "Epistemology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_REL_005",
+        "LECTURE_680521_CONV_BOSTON_S07_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct practical instruction in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_680521_CONV_BOSTON_S07_IC_006",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": true,
+      "no_claim_extracted_reason": "Logistical/social dialogue — prasādam distribution, program planning, spelling of spiritual names, plans to open a London branch and travel; no doctrinal claim.",
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Distribute prasādam... make program... printing of Teachings... spelling of names... opening a branch in London... going to Germany...",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "parent_ref": "LECTURE_680521_CONV_BOSTON_S07",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "OTHER",
+      "chunk_text_or_pointer": "Logistical exchange between Prabhupāda and devotees (prasādam, program, name spellings, London/Germany plans).",
+      "source_text_reference": "S07 turns T001–T039",
+      "summary": "Post-teaching logistics and small talk; preaching-mission planning for London.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly logistical; no doctrinal content to extract.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_680521_CONV_BOSTON_S07_ST_buddhiyoga",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "buddhi-yoga",
+      "legacy_transliteration": null,
+      "base_form": "buddhi-yoga",
+      "english_gloss": "yoga of intelligence; here identified with devotional service",
+      "grammar_note": null,
+      "source_text_reference": "S07 teaching monologue",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_BuddhiYoga",
+        "Concept_BhaktiYoga"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_680521_CONV_BOSTON_S07_ST_bhaktiyoga"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken explicitly.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_680521_CONV_BOSTON_S07_ST_bhaktiyoga",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "bhakti-yoga",
+      "legacy_transliteration": null,
+      "base_form": "bhakti-yoga",
+      "english_gloss": "yoga of devotional service",
+      "grammar_note": null,
+      "source_text_reference": "S07 teaching monologue",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_BhaktiYoga"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_680521_CONV_BOSTON_S07_ST_buddhiyoga"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken explicitly.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_680521_CONV_BOSTON_S07_ST_bhakta",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "bhakta",
+      "legacy_transliteration": null,
+      "base_form": "bhakta",
+      "english_gloss": "devotee",
+      "grammar_note": "bhakto 'si = 'you are a devotee'",
+      "source_text_reference": "S07 teaching monologue",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Devotee"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken explicitly.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_680521_CONV_BOSTON_S07_ST_paramgatim",
+      "applies_to_verse_ids": [
+        "BG_9_32"
+      ],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "parāṁ gatim",
+      "legacy_transliteration": null,
+      "base_form": "parā gati",
+      "english_gloss": "the supreme destination / highest perfection",
+      "grammar_note": null,
+      "source_text_reference": "BG 9.32 quoted in S07",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_SupremeDestination"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "From quoted BG 9.32.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_BuddhiYoga",
+      "label": "Buddhi-yoga",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "yoga of intelligence"
+      ],
+      "sanskrit_labels": [
+        "buddhi-yoga"
+      ],
+      "description": "The yoga of intelligence, which Prabhupāda identifies as identical with bhakti-yoga.",
+      "canonical_definition": "Intelligent yoga, i.e. devotional service by which one approaches Kṛṣṇa.",
+      "definition_source_refs": [
+        "LECTURE_680521_CONV_BOSTON_S07_IC_001"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_680521_CONV_BOSTON_S07_IC_001"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_680521_CONV_BOSTON_S07_ST_buddhiyoga"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BuddhiYoga",
+        "Concept_IntelligentYoga"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Defined in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BhaktiYoga",
+      "label": "Bhakti-yoga",
+      "type": "practice",
+      "aliases": [
+        "devotional service"
+      ],
+      "sanskrit_labels": [
+        "bhakti-yoga"
+      ],
+      "description": "The yoga of devotional service by which one can approach Kṛṣṇa; identical with buddhi-yoga.",
+      "canonical_definition": "The process of approaching Kṛṣṇa through devotion, including kīrtana, mantra and chanting.",
+      "definition_source_refs": [
+        "LECTURE_680521_CONV_BOSTON_S07_IC_001"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_680521_CONV_BOSTON_S07_IC_001",
+        "LECTURE_680521_CONV_BOSTON_S07_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_680521_CONV_BOSTON_S07_ST_bhaktiyoga"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_INS_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BhaktiYoga",
+        "Concept_DevotionalService"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central concept of segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Devotee",
+      "label": "Devotee (bhakta)",
+      "type": "theological_entity",
+      "aliases": [
+        "bhakta"
+      ],
+      "sanskrit_labels": [
+        "bhakta"
+      ],
+      "description": "One who is devoted to Kṛṣṇa; a status open to anyone regardless of birth, caste or nationality.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LECTURE_680521_CONV_BOSTON_S07_IC_003"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_680521_CONV_BOSTON_S07_IC_002",
+        "LECTURE_680521_CONV_BOSTON_S07_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_680521_CONV_BOSTON_S07_ST_bhakta"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Devotee",
+        "Concept_Bhakta"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central concept of segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa",
+      "type": "person",
+      "aliases": [
+        "Kṛṣṇa",
+        "Supreme Lord"
+      ],
+      "sanskrit_labels": [
+        "kṛṣṇa"
+      ],
+      "description": "The Supreme Personality of Godhead, speaker of Bhagavad-gītā and object of shelter.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_680521_CONV_BOSTON_S07_IC_002",
+        "LECTURE_680521_CONV_BOSTON_S07_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named entity; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Arjuna",
+      "label": "Arjuna",
+      "type": "person",
+      "aliases": [
+        "Pārtha"
+      ],
+      "sanskrit_labels": [
+        "arjuna",
+        "pārtha"
+      ],
+      "description": "The devotee and disciple to whom Kṛṣṇa spoke the Bhagavad-gītā because he is His devotee.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_680521_CONV_BOSTON_S07_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Arjuna"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named entity in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ShelterOfKrishna",
+      "label": "Taking shelter of Kṛṣṇa",
+      "type": "practice",
+      "aliases": [
+        "surrender",
+        "vyapāśritya"
+      ],
+      "sanskrit_labels": [
+        "vyapāśritya"
+      ],
+      "description": "Taking shelter of Kṛṣṇa, the condition by which even those of lower birth attain the supreme destination.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LECTURE_680521_CONV_BOSTON_S07_IC_004"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_680521_CONV_BOSTON_S07_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ShelterOfKrishna",
+        "Concept_Surrender"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "From BG 9.32 context.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SupremeDestination",
+      "label": "Supreme destination (parā gati)",
+      "type": "state",
+      "aliases": [
+        "highest perfection",
+        "parāṁ gatim"
+      ],
+      "sanskrit_labels": [
+        "parā gati"
+      ],
+      "description": "The highest perfection / supreme goal attained by those who take shelter of Kṛṣṇa.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LECTURE_680521_CONV_BOSTON_S07_IC_004"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_680521_CONV_BOSTON_S07_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_680521_CONV_BOSTON_S07_ST_paramgatim"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SupremeDestination"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Soteriology-sensitive goal concept.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Kirtana",
+      "label": "Kīrtana",
+      "type": "practice",
+      "aliases": [
+        "chanting"
+      ],
+      "sanskrit_labels": [
+        "kīrtana"
+      ],
+      "description": "Chanting of the holy name, one of the devotional practices to be executed in any occupation.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_680521_CONV_BOSTON_S07_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_INS_001"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Kirtana"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Practice named in instruction.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BhagavadGita",
+      "label": "Bhagavad-gītā",
+      "type": "domain_concept",
+      "aliases": [
+        "Gītā"
+      ],
+      "sanskrit_labels": [
+        "bhagavad-gītā"
+      ],
+      "description": "The scripture spoken by Kṛṣṇa to Arjuna, the authoritative basis Prabhupāda cites as the source of this teaching.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_680521_CONV_BOSTON_S07_IC_002",
+        "LECTURE_680521_CONV_BOSTON_S07_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BhagavadGita"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Scripture named in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_680521_CONV_BOSTON_S07_CL_001",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So buddhi-yogaṁ or bhakti-yogaṁ, the same thing.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "claim_text": "Buddhi-yoga and bhakti-yoga are the same; it is the intelligent yoga by which one approaches Kṛṣṇa.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S07 teaching monologue",
+      "basis_chunk_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_680521_CONV_BOSTON_S07_CL_002",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Kṛṣṇa says to Arjuna 'bhakto 'si', 'because you are My devotee.' He doesn't say because you are warrior, kṣatriya, Hindu, Indian.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_4_3"
+      ],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "claim_text": "Kṛṣṇa imparts the Bhagavad-gītā to Arjuna on the basis of his being a devotee, not on any material designation of caste, religion or nationality.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S07 teaching monologue",
+      "basis_chunk_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_EV_005"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement paraphrasing BG 4.3.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_680521_CONV_BOSTON_S07_CL_003",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Anyone can become bhakta. There is no question of becoming Indian, kṣatriya, brāhmaṇa, or this or that.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_32"
+      ],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "claim_text": "Anyone can become a devotee of Kṛṣṇa; devotion does not depend on nationality, caste, or birth.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S07 teaching monologue",
+      "basis_chunk_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sociology",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Repeated explicit statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_680521_CONV_BOSTON_S07_CL_004",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Any living creature, born in any sinful family, if he takes My shelter, te 'pi yānti parāṁ gatim, he also attains the highest perfection.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_32"
+      ],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "claim_text": "Even those born of lower/sinful birth who take shelter of Kṛṣṇa attain the supreme destination (BG 9.32).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "BG 9.32 quoted in S07",
+      "basis_chunk_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_IC_004"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_EV_003"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Scriptural Citation Layer",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted explicitly; soteriology-sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_680521_CONV_BOSTON_S07_CL_005",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Execute this bhakti-yoga, kīrtana and mantra, and chanting, never mind in whatever occupation you are engaged... I may be present or not present, the guidance is always there.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "claim_text": "One should execute bhakti-yoga (kīrtana, mantra, chanting) in whatever occupation one is engaged; the guidance remains available whether the spiritual master is physically present or not.",
+      "claim_type": "practical",
+      "source_text_reference": "S07 teaching monologue",
+      "basis_chunk_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_IC_005"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_EV_004"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Epistemology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "high",
+      "confidence_reason": "Direct instruction to initiates.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_680521_CONV_BOSTON_S07_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "source_node_id": "Concept_BuddhiYoga",
+      "source_node_type": "concept",
+      "relationship_type": "IDENTICAL_WITH",
+      "target_node_id": "Concept_BhaktiYoga",
+      "target_node_type": "concept",
+      "source_text_reference": "So buddhi-yogaṁ or bhakti-yogaṁ, the same thing.",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit equivalence stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_680521_CONV_BOSTON_S07_REL_002",
+      "applies_to_verse_ids": [
+        "BG_4_3"
+      ],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "source_node_id": "Concept_Krishna",
+      "source_node_type": "concept",
+      "relationship_type": "INSTRUCTS",
+      "target_node_id": "Concept_Arjuna",
+      "target_node_type": "concept",
+      "source_text_reference": "Kṛṣṇa says to Arjuna, 'I am speaking to you this Bhagavad-gītā... bhakto 'si.'",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_EV_005"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_680521_CONV_BOSTON_S07_REL_003",
+      "applies_to_verse_ids": [
+        "BG_9_32"
+      ],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "source_node_id": "LECTURE_680521_CONV_BOSTON_S07_CL_003",
+      "source_node_type": "claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_680521_CONV_BOSTON_S07_RV_001",
+      "target_node_type": "refuted_view",
+      "source_text_reference": "He doesn't say because you are warrior, kṣatriya, Hindu, Indian... anyone can become bhakta.",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sociology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda refutes caste/nationality requirement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_680521_CONV_BOSTON_S07_REL_004",
+      "applies_to_verse_ids": [
+        "BG_9_32"
+      ],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "source_node_id": "LECTURE_680521_CONV_BOSTON_S07_CIT_001",
+      "source_node_type": "scriptural_source_node",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_680521_CONV_BOSTON_S07_CL_004",
+      "target_node_type": "claim",
+      "source_text_reference": "BG 9.32 quoted in S07",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Soteriology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse directly cited to support claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_680521_CONV_BOSTON_S07_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "source_node_id": "LECTURE_680521_CONV_BOSTON_S07_INS_001",
+      "source_node_type": "instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_BhaktiYoga",
+      "target_node_type": "concept",
+      "source_text_reference": "Execute this bhakti-yoga, this kīrtana and this mantra, and chanting.",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_EV_004"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "high",
+      "confidence_reason": "Direct prescription.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_680521_CONV_BOSTON_S07_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "source_node_id": "LECTURE_680521_CONV_BOSTON_S07_IC_001",
+      "source_node_type": "semantic_chunk",
+      "relationship_type": "ASSERTS",
+      "target_node_id": "LECTURE_680521_CONV_BOSTON_S07_CL_001",
+      "target_node_type": "claim",
+      "source_text_reference": "S07 IC_001",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Chunk asserts claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_680521_CONV_BOSTON_S07_REL_007",
+      "applies_to_verse_ids": [
+        "BG_9_32"
+      ],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "source_node_id": "LECTURE_680521_CONV_BOSTON_S07_T000",
+      "source_node_type": "source_structure_node",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_680521_CONV_BOSTON_S07_CIT_001",
+      "target_node_type": "scriptural_source_node",
+      "source_text_reference": "māṁ hi pārtha vyapāśritya... [Bg. 9.32]",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited within the teaching turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_680521_CONV_BOSTON_S07_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "source_node_id": "LECTURE_680521_CONV_BOSTON_S07_INS_001",
+      "source_node_type": "instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_Kirtana",
+      "target_node_type": "concept",
+      "source_text_reference": "this kīrtana and this mantra, and chanting",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_EV_004"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Practice prescribed.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_680521_CONV_BOSTON_S07_REL_009",
+      "applies_to_verse_ids": [
+        "BG_4_3"
+      ],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "source_node_id": "LECTURE_680521_CONV_BOSTON_S07_CIT_002",
+      "source_node_type": "scriptural_source_node",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_680521_CONV_BOSTON_S07_CL_002",
+      "target_node_type": "claim",
+      "source_text_reference": "bhakto 'si (BG 4.3) paraphrased in S07",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_EV_005"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Epistemology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Paraphrase of BG 4.3 'bhakto 'si'; reference inferred.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Reference BG 4.3 inferred from the phrase bhakto 'si.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_680521_CONV_BOSTON_S07_REL_010",
+      "applies_to_verse_ids": [
+        "BG_9_32"
+      ],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "source_node_id": "Concept_ShelterOfKrishna",
+      "source_node_type": "concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_SupremeDestination",
+      "target_node_type": "concept",
+      "source_text_reference": "If he takes My shelter... he also attains the highest perfection.",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_EV_003"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Causal relation per BG 9.32.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_680521_CONV_BOSTON_S07_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "So buddhi-yogaṁ or bhakti-yogaṁ, the same thing.",
+      "canonical_source_reference": "Initiation Lecture, Boston, 21 May 1968, S07",
+      "raw_text_pointer": "S07 teaching monologue, sentence 1",
+      "short_evidence_phrase": "buddhi-yogaṁ or bhakti-yogaṁ, the same thing",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quote.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_680521_CONV_BOSTON_S07_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "anyone can become bhakta. There is no question of becoming Indian, kṣatriya, brāhmaṇa.",
+      "canonical_source_reference": "Initiation Lecture, Boston, 21 May 1968, S07",
+      "raw_text_pointer": "S07 teaching monologue, para 2",
+      "short_evidence_phrase": "anyone can become bhakta",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quote.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_680521_CONV_BOSTON_S07_EV_003",
+      "applies_to_verse_ids": [
+        "BG_9_32"
+      ],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "māṁ hi pārtha vyapāśritya ye 'pi syuḥ pāpa-yonayaḥ ... te 'pi yānti parāṁ gatim [Bg. 9.32]",
+      "canonical_source_reference": "Bhagavad-gītā 9.32",
+      "raw_text_pointer": "S07 quoted verse BG 9.32",
+      "short_evidence_phrase": "te 'pi yānti parāṁ gatim",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verse directly recited.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_680521_CONV_BOSTON_S07_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "Execute this bhakti-yoga, this kīrtana and this mantra, and chanting... I may be present or not present, the guidance is always there.",
+      "canonical_source_reference": "Initiation Lecture, Boston, 21 May 1968, S07",
+      "raw_text_pointer": "S07 teaching monologue, closing para",
+      "short_evidence_phrase": "Execute this bhakti-yoga... the guidance is always there",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 89,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quote.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_680521_CONV_BOSTON_S07_EV_005",
+      "applies_to_verse_ids": [
+        "BG_4_3"
+      ],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "Kṛṣṇa says to Arjuna... bhakto 'si, 'because you are My devotee.'",
+      "canonical_source_reference": "Initiation Lecture, Boston, 21 May 1968, S07 (paraphrasing BG 4.3)",
+      "raw_text_pointer": "S07 teaching monologue, para 1",
+      "short_evidence_phrase": "bhakto 'si — because you are My devotee",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda paraphrases BG 4.3.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_680521_CONV_BOSTON_S07_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_9_32"
+      ],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "Bhagavad-gītā 9.32",
+      "citation_text_or_pointer": "māṁ hi pārtha vyapāśritya ye 'pi syuḥ pāpa-yonayaḥ ... te 'pi yānti parāṁ gatim",
+      "quoted_text_as_appears": "māṁ hi pārtha vyapāśritya\nye 'pi syuḥ pāpa-yonayaḥ",
+      "quoted_text_iast": "māṁ hi pārtha vyapāśritya ye 'pi syuḥ pāpa-yonayaḥ striyo śūdrās tathā vaiśyās te 'pi yānti parāṁ gatim",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "O son of Pṛthā, those who take shelter in Me, though they be of lower birth—women, vaiśyas, as well as śūdras—can approach the supreme destination.",
+      "citation_marker_text": "[Bg. 9.32]",
+      "appears_in_paragraph_id": "LECTURE_680521_CONV_BOSTON_S07_T000",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_T000",
+        "LECTURE_680521_CONV_BOSTON_S07_IC_004"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_CL_004",
+        "LECTURE_680521_CONV_BOSTON_S07_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_ShelterOfKrishna",
+        "Concept_SupremeDestination",
+        "Concept_Devotee"
+      ],
+      "normalized_reference_candidate": "BG_9_32",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇa (as recorded by Vyāsa); translated with purport by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "anuṣṭubh śloka",
+      "quoted_source_opening_words": "māṁ hi pārtha vyapāśritya",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_9_32",
+      "linked_prabhupada_translation_node_candidate_id": "BG_9_32_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_9_32_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_9_32"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S07 quoted verse BG 9.32",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited with explicit reference; Sanskrit partially given, translation present.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_680521_CONV_BOSTON_S07_CIT_002",
+      "applies_to_verse_ids": [
+        "BG_4_3"
+      ],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "Bhagavad-gītā 4.3 (paraphrase of 'bhakto 'si me')",
+      "citation_text_or_pointer": "bhakto 'si ('because you are My devotee')",
+      "quoted_text_as_appears": "bhakto 'si",
+      "quoted_text_iast": "bhakto 'si",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "because you are My devotee",
+      "citation_marker_text": null,
+      "appears_in_paragraph_id": "LECTURE_680521_CONV_BOSTON_S07_T000",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "paraphrase",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_T000",
+        "LECTURE_680521_CONV_BOSTON_S07_IC_002"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_Krishna",
+        "Concept_Arjuna",
+        "Concept_Devotee"
+      ],
+      "normalized_reference_candidate": "BG_4_3",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇa (as recorded by Vyāsa); translated with purport by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "bhakto 'si",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_4_3",
+      "linked_prabhupada_translation_node_candidate_id": "BG_4_3_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_4_3_PURPORT",
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [
+        "BG_4_3"
+      ],
+      "normalization_confidence_score_percent": 72,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S07 paraphrase of bhakto 'si",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 74,
+      "confidence_band": "low",
+      "confidence_reason": "Only the phrase 'bhakto 'si' is given; reference BG 4.3 inferred, not explicitly cited.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_680521_CONV_BOSTON_S07_CIT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Praṇāma-mantra to His Divine Grace A.C. Bhaktivedanta Swami Prabhupāda",
+      "source_reference": "Vaiṣṇava guru-praṇāma (nama oṁ viṣṇu-pādāya kṛṣṇa-preṣṭhāya bhū-tale...)",
+      "citation_text_or_pointer": "nama oṁ viṣṇu-pādāya kṛṣṇa-preṣṭhāya bhū-tale śrīmate bhaktivedānta-svāmin iti nāmine",
+      "quoted_text_as_appears": "nama oṁ viṣṇu-pādāya kṛṣṇa-preṣṭhāya bhū-tale\nśrīmate bhaktivedānta-svāmin iti nāmine",
+      "quoted_text_iast": "nama oṁ viṣṇu-pādāya kṛṣṇa-preṣṭhāya bhū-tale śrīmate bhaktivedānta-svāmin iti nāmine",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "I offer my respectful obeisances unto His Divine Grace A.C. Bhaktivedanta Swami Prabhupāda, who is very dear to Lord Kṛṣṇa on this earth, having taken shelter at His lotus feet.",
+      "citation_marker_text": null,
+      "appears_in_paragraph_id": "680521_CONV_BOSTON_S07_T039",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "680521_CONV_BOSTON_S07_T039"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [],
+      "related_concept_ids": [],
+      "normalized_reference_candidate": null,
+      "quoted_source_work_type": "acarya_prayer",
+      "quoted_source_category": "acarya_prayer",
+      "quoted_source_author_name": "Vaiṣṇava tradition (guru-praṇāma)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "praṇāma-mantra",
+      "quoted_source_opening_words": "nama oṁ viṣṇu-pādāya",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": null,
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 70,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S07 closing obeisances chanted by devotees",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S3",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Praṇāma-mantra chanted by devotees (not Prabhupāda) at segment close.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "S3",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_680521_CONV_BOSTON_S07_RV_001",
+      "applies_to_verse_ids": [
+        "BG_9_32"
+      ],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Devotion/spiritual knowledge requires a particular birth, caste, or nationality",
+      "view_summary": "The view that one must be a warrior, kṣatriya, brāhmaṇa, Hindu or Indian to receive Bhagavad-gītā or become a devotee.",
+      "who_or_what_holds_view": "Sectarian/material conception of qualification",
+      "refuted_by_claim_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_CL_002",
+        "LECTURE_680521_CONV_BOSTON_S07_CL_003"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_CL_003"
+      ],
+      "source_text_reference": "He doesn't say 'Because you are warrior, kṣatriya, Hindu, Indian.' Not all these nonsense.",
+      "refutation_reason": "Kṛṣṇa taught Arjuna because he is a devotee; anyone can become a devotee irrespective of birth, as confirmed by BG 9.32.",
+      "domain_tags": [
+        "Bhakti Science",
+        "Sociology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 87,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda explicitly rejects the caste/nationality requirement.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_680521_CONV_BOSTON_S07_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "Execute bhakti-yoga — kīrtana, mantra and chanting — in whatever occupation you are engaged; do not be disturbed by your situation, and know that the guidance is always available whether the spiritual master is physically present or not.",
+      "basis_claim_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_BhaktiYoga",
+        "Concept_Kirtana"
+      ],
+      "source_text_reference": "S07 teaching monologue, closing para",
+      "application_domains": [
+        "devotee_training",
+        "sādhana",
+        "preaching_content"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 89,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct instruction to the newly initiated devotees.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_680521_CONV_BOSTON_S07_ST_001",
+      "applies_to_verse_ids": [
+        "BG_4_3"
+      ],
+      "applies_to_segment_ids": [
+        "680521_CONV_BOSTON_S07"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "instructional_relationship",
+      "title_or_short_label": "Kṛṣṇa teaches Arjuna because he is His devotee",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda recounts that Kṛṣṇa tells Arjuna He is speaking the Bhagavad-gītā to him 'because you are My devotee' (bhakto 'si), establishing that the qualification for receiving the teaching is devotion, not caste, religion, or nationality.",
+      "characters_or_persons": [
+        "Kṛṣṇa",
+        "Arjuna"
+      ],
+      "places": [],
+      "time_context": "Bhagavad-gītā / Kurukṣetra setting (as referenced)",
+      "source_text_reference": "S07 teaching monologue, para 1",
+      "teaching_purpose": "establishes_instructional_relationship",
+      "related_claim_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_Krishna",
+        "Concept_Arjuna",
+        "Concept_Devotee"
+      ],
+      "related_verse_ids": [
+        "BG_4_3"
+      ],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_680521_CONV_BOSTON_S07_IC_002"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "History / Sacred History",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "senior_review_required": false,
+      "confidence_reason": "Prabhupāda narrates the Kṛṣṇa–Arjuna instructional relationship.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": true,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "strong_supporting_authority",
+      "limitations": "Tied to claim CL_002; supports but does not independently define siddhānta.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Bhakti Science",
+    "Epistemology",
+    "Soteriology",
+    "Sociology",
+    "Scriptural Citation Layer",
+    "Sādhana and Practice",
+    "Preaching and Mission Layer",
+    "Theology / Bhagavat-tattva"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_680521_CONV_BOSTON_S07_SVF_001",
+      "topic": "Soteriology / attainment of parā gati via shelter of Kṛṣṇa (BG 9.32)",
+      "reason": "Statements about attaining the supreme destination are doctrinally sensitive; verify against canonical BG 9.32 purport.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "No ordered, causal, or stage-by-stage sequence is present in the target segment teaching.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "analogies",
+      "layer_or_field": "analogies",
+      "description": "No analogy/comparison appears in the target segment (the oil/water analogy was in context segment S05, outside the markers).",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "question_nodes",
+      "layer_or_field": "question_nodes / answer_nodes",
+      "description": "Audience turns in this segment are logistical small talk and name-spelling requests, not doctrinal questions; no Q&A doctrine nodes extracted.",
+      "impact": "low",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "timestamp_start / timestamp_end",
+      "description": "Timestamps not provided; timestamp_status PENDING_ALIGNMENT, char offsets also absent in input.",
+      "impact": "low",
+      "action_required": "align_later"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SMALL_TALK_NO_CLAIM",
+      "detail": "Turns T001–T039 are logistical/social (prasādam distribution, program planning, name spellings, London branch, travel); represented as a single no-claim chunk IC_006.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Soteriology (parā gati) and Kṛṣṇa-tattva present; relevant nodes flagged senior_review_required.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "INFERRED_RELATIONSHIP",
+      "detail": "BG 4.3 reference for 'bhakto 'si' is inferred from the phrase, not explicitly cited; CIT_002 set to NEEDS_SOURCE_VERIFICATION.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "Segment contains [indistinct] markers (e.g. Annapūrṇā's reply, Prabhupāda 'make program for starting [indistinct] policy').",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "Opening teaching ('So buddhi-yogaṁ...') continues the buddhi-yoga discussion from S06; cross-segment link candidate emitted.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 6,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 5,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "PASS",
+    "blocking_issues": [],
+    "warnings": [
+      "BG 4.3 citation inferred; verify. Soteriology/Kṛṣṇa-tattva flagged for senior review."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_680521_CONV_BOSTON_S07_XSL_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_680521_CONV_BOSTON_S07_IC_001",
+      "to_segment_id": "680521_CONV_BOSTON_S06",
+      "to_reference_hint": "S06 discussion of buddhi-yoga as bhakti-yoga (BG 10.10, 'buddhi-yogaṁ dadāmi taṁ')",
+      "evidence_span_or_pointer": "So buddhi-yogaṁ or bhakti-yogaṁ, the same thing.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Opening 'So...' directly continues S06's buddhi-yoga thread.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_680521_CONV_BOSTON_S07_XSL_002",
+      "link_type": "refers_back_to",
+      "from_node_id": "LECTURE_680521_CONV_BOSTON_S07_IC_003",
+      "to_segment_id": "680521_CONV_BOSTON_S04",
+      "to_reference_hint": "S04 BG 9.32 (striyo śūdrā tathā vaiśyās) on lower-born approaching the supreme destination",
+      "evidence_span_or_pointer": "māṁ hi pārtha vyapāśritya ye 'pi syuḥ pāpa-yonayaḥ [Bg. 9.32]",
+      "confidence_score_percent": 78,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Same verse BG 9.32 recited earlier in context S04.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "Nothing beyond the registered schema/domains emerged; the segment is standard bhakti-yoga teaching plus logistical dialogue, fully representable by existing node/edge/chunk types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_680521_CONV_BOSTON_S07",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept IDs use the shared global canonical registry (Concept_*) rather than the segment prefix, per P0.5 global concept registry rule; scriptural normalized candidates use BG_* canonical references."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": null,
+    "notes": "Soteriological attainment (parā gati) and Kṛṣṇa-tattva are context-sensitive; flagged for senior review but no unsafe wording detected."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Verify BG 4.3 as the source of 'bhakto 'si'.",
+      "Senior review of soteriology/Kṛṣṇa-tattva nodes."
+    ],
+    "minor_improvements": [
+      "Align timestamps when available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

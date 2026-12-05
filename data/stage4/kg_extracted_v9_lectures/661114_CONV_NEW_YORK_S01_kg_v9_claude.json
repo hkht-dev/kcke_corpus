@@ -1,0 +1,3406 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_661114_CONV_NEW_YORK_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 90,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "661114_CONV_NEW_YORK_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "661114_CONV_NEW_YORK.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_661114_CONV_NEW_YORK_S01",
+    "lecture_id": "661114_CONV_NEW_YORK",
+    "title": "Govardhana Pūjā Lecture",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "661114_CONV_NEW_YORK_S01",
+    "segment_index": 1,
+    "total_segments": 13,
+    "previous_segment_id": null,
+    "next_segment_id": "661114_CONV_NEW_YORK_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 661114_CONV_NEW_YORK_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 661114_CONV_NEW_YORK_S01>>>",
+    "lecture_topic_refs": [
+      "SB_10_24_1"
+    ],
+    "lecture_category_type": "regular_scripture_class",
+    "lecture_occasion_name": "Govardhana-pūjā",
+    "lecture_basis_type": "verse_based",
+    "lecture_basis_refs": [
+      "SB_10_24_1"
+    ],
+    "lecture_basis_detection_source": "metadata",
+    "lecture_category_confidence_score_percent": 70,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 85,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "festival",
+      "occasion_name": "Govardhana-pūjā",
+      "deity_or_person_honored": "Kṛṣṇa (Govardhana-dhārī / Giridhārī)",
+      "ceremony_stage": "main_talk",
+      "audience_type": "mixed"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English talk with quoted Sanskrit verses (SB 10.24.1, BG 18.44) in IAST.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda",
+    "section_type": "festival_address",
+    "date": "1966-11-14",
+    "place": "New York",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "661114_CONV_NEW_YORK / segment S01",
+    "canonical_source_reference": "Govardhana Pūjā Lecture, New York, 1966-11-14, segment 1",
+    "raw_text_ref": "661114_CONV_NEW_YORK_S01",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "661114_CONV_NEW_YORK",
+    "lecture_title": "Govardhana Pūjā Lecture",
+    "date_iso": "1966-11-14",
+    "location": "New York",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "661114_CONV_NEW_YORK_S01",
+    "segment_index": 1,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Target segment S01 transcript (pointer): opening on Govardhana-pūjā, demigods, Kṛṣṇa unrecognized as God, SB 10.24.1 quotation, Vedic sacrifice to demigods, Nanda Mahārāja's Indra-yajña, vaiśya occupations (BG 18.44).",
+    "verse_refs": [
+      "SB_10_24_1"
+    ],
+    "segment_discussed_refs": [
+      "SB_10_24_1",
+      "BG_18_44"
+    ],
+    "target_segment_basis_type": "verse_quoted",
+    "target_segment_occasion_role": "festival_teaching",
+    "target_segment_basis_refs": [
+      "SB_10_24_1"
+    ],
+    "basis_ref_confidence_score_percent": 85,
+    "speaker_turns": [
+      {
+        "turn_id": "661114_CONV_NEW_YORK_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Full Prabhupāda teaching turn of segment S01 (pointer to target-segment transcript between markers).",
+        "source_text_reference": "661114_CONV_NEW_YORK_S01 turn T001",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "661114_CONV_NEW_YORK_S01",
+    "paragraphs": [
+      {
+        "paragraph_id": "661114_CONV_NEW_YORK_S01_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "Opening: Govardhana-dhārī/Giridhārī; demigods Indra, Chandra; Greek mythology gods are facts; material nature controlled.",
+        "source_text_reference": "S01 para 1",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "661114_CONV_NEW_YORK_S01_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "Kṛṣṇa as cowherd boy; few recognized Him as Supreme Personality of Godhead; Indra and Brahmā speculated; origin of Govardhana-pūjā.",
+        "source_text_reference": "S01 para 2",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "661114_CONV_NEW_YORK_S01_P003",
+        "paragraph_number": 3,
+        "paragraph_text_or_pointer": "SB 10.24.1 quotation; Vedic sacrifices to demigods; sun/moon/Indra supply; Nanda Mahārāja's Indra-yajña; vaiśya occupations (BG 18.44).",
+        "source_text_reference": "S01 para 3",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_661114_CONV_NEW_YORK_S01",
+      "node_type": "LectureSegment",
+      "label": "Govardhana Pūjā Lecture — Segment 1",
+      "work_id": "661114_CONV_NEW_YORK",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_10_24_1"
+      ],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "parent_node_id": "661114_CONV_NEW_YORK",
+      "source_text_reference": "661114_CONV_NEW_YORK_S01",
+      "canonical_source_reference": "Govardhana Pūjā Lecture, New York, 1966-11-14, segment 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity directly given in input.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_661114_CONV_NEW_YORK_S01_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn — S01 T001",
+      "work_id": "661114_CONV_NEW_YORK",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_10_24_1"
+      ],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "parent_node_id": "LECTURE_661114_CONV_NEW_YORK_S01",
+      "source_text_reference": "661114_CONV_NEW_YORK_S01 turn T001",
+      "canonical_source_reference": "Govardhana Pūjā Lecture, New York, 1966-11-14, segment 1, turn 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Single Prabhupāda turn; authority set to manifest P0C per inherited-authority rule (input turn marker P0B conflicts — flagged).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_661114_CONV_NEW_YORK_S01_CIT_001",
+      "node_type": "ScripturalCitation",
+      "label": "SB 10.24.1 citation occurrence",
+      "work_id": "SB",
+      "chapter_id": "SB_10_24",
+      "verse_id": "SB_10_24_1",
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_10_24_1"
+      ],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "parent_node_id": "LECTURE_661114_CONV_NEW_YORK_S01_T001",
+      "source_text_reference": "S01 para 3 (bhagavān api tatraiva...)",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 10.24.1",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly cited with marker 'SB 10.24.1' and translation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_661114_CONV_NEW_YORK_S01_IC_001",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "...according to Vedic literature there are different demigods. Sometimes we will find in Greek mythology the gods of the water, gods of the thunderbolt. These are not imagination. Actually they are facts. But due to our insufficient knowledge we do not know how the material nature is being controlled.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_10_24_1"
+      ],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "parent_ref": "661114_CONV_NEW_YORK_S01_P001",
+      "parent_paragraph_id": "661114_CONV_NEW_YORK_S01_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "According to Vedic literature there are different demigods; the water-gods and thunderbolt-gods of Greek mythology are not imagination but facts; material nature is controlled though we do not know how.",
+      "source_text_reference": "S01 para 1",
+      "summary": "Demigods really exist and control aspects of material nature.",
+      "answers_questions": [
+        "Do demigods really exist?",
+        "Who controls material nature?"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Theology / Bhagavat-tattva",
+        "Epistemology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_CL_001",
+        "LECTURE_661114_CONV_NEW_YORK_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_REL_001"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn T001",
+      "addressed_to": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; authority is conversational (P0C) contextual.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_661114_CONV_NEW_YORK_S01_IC_002",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "...it is not that everybody understood that Kṛṣṇa was the Supreme Personality of Godhead... Only few persons, the five brothers of the Pāṇḍavas and the damsels of Vṛndāvana... knew Him... Otherwise, everyone thought that 'He is an ordinary man just like one of us, but most powerful.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_10_24_1"
+      ],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "parent_ref": "661114_CONV_NEW_YORK_S01_P002",
+      "parent_paragraph_id": "661114_CONV_NEW_YORK_S01_P002",
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "When Kṛṣṇa was present on earth as a cowherd boy only a few persons recognized Him as the Supreme Personality of Godhead; most regarded Him as an ordinary but most powerful man.",
+      "source_text_reference": "S01 para 2",
+      "summary": "Few recognized Kṛṣṇa as God during His presence on earth.",
+      "answers_questions": [
+        "Did everyone recognize Kṛṣṇa as God?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "History / Sacred History"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_CL_003",
+        "LECTURE_661114_CONV_NEW_YORK_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_ST_001"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn T001",
+      "addressed_to": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; Kṛṣṇa-tattva sensitive hence senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_661114_CONV_NEW_YORK_S01_IC_003",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "...especially Indra... 'What god he has come? My God, He cannot come.'... Even Brahmā also speculated. But Kṛṣṇa wanted to show Indra that 'Yes, actually I have come.' So that incidence is today, Govardhana-pūjā.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_10_24_1"
+      ],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "parent_ref": "661114_CONV_NEW_YORK_S01_P002",
+      "parent_paragraph_id": "661114_CONV_NEW_YORK_S01_P002",
+      "chunk_sequence_number": 3,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "Indra, king of heaven, and even Brahmā speculated that Kṛṣṇa could not be God; Kṛṣṇa wished to show Indra He had actually come — the origin of the Govardhana-pūjā incident.",
+      "source_text_reference": "S01 para 2",
+      "summary": "Indra's and Brahmā's doubt; Kṛṣṇa's intention to reveal Himself — basis of Govardhana-pūjā.",
+      "answers_questions": [
+        "Why is Govardhana-pūjā observed?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "History / Sacred History"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "claim_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_ST_002"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn T001",
+      "addressed_to": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "high",
+      "confidence_reason": "Narrative directly stated; avatāra/Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_661114_CONV_NEW_YORK_S01_IC_004",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "According to Vedic system, there are different types of sacrifices to offer respect and obediences to the demigods. Just like the sun is supplying light, the moon is supplying moonshine. Similarly, Indra is supplying the cloud... In the Vedic literature it is prescribed that 'You should satisfy these demigods by sacrifice, deva-yajan.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_10_24_1"
+      ],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "parent_ref": "661114_CONV_NEW_YORK_S01_P003",
+      "parent_paragraph_id": "661114_CONV_NEW_YORK_S01_P003",
+      "chunk_sequence_number": 4,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "The Vedic system prescribes various sacrifices to respect the demigods; different demigods supply different things (sun—light, moon—moonshine, Indra—cloud); Vedic literature enjoins satisfying the demigods by sacrifice (deva-yajana).",
+      "source_text_reference": "S01 para 3",
+      "summary": "Vedic sacrifices (deva-yajana) are prescribed to satisfy the demigods who supply natural necessities.",
+      "answers_questions": [
+        "Why does the Vedic system prescribe sacrifice to demigods?"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Cosmology",
+        "Dharma and Duty"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_CL_006",
+        "LECTURE_661114_CONV_NEW_YORK_S01_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_REL_004",
+        "LECTURE_661114_CONV_NEW_YORK_S01_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn T001",
+      "addressed_to": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "high",
+      "confidence_reason": "Describes Vedic injunction; demigod-worship is contextually qualified/refuted later, so senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_661114_CONV_NEW_YORK_S01_IC_005",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So in the village of that Vṛndāvana, the father of Kṛṣṇa, foster father of Kṛṣṇa, Nanda Mahārāja and his associates, they were yearly performing the Indra-yajña. Because they were agriculturist, they depended on rain... Nanda Mahārāja was a farm man... The mercantile people, the vaiśya community, they are recommended three things: kṛṣi-go-raksya-vāṇijyam.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_44",
+        "SB_10_24_1"
+      ],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "parent_ref": "661114_CONV_NEW_YORK_S01_P003",
+      "parent_paragraph_id": "661114_CONV_NEW_YORK_S01_P003",
+      "chunk_sequence_number": 5,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "Nanda Mahārāja, Kṛṣṇa's foster father in Vṛndāvana, and his associates yearly performed the Indra-yajña because, as agriculturists dependent on rain and keepers of cows, they belonged to the vaiśya community, which is recommended agriculture, cow protection, and trade (kṛṣi-go-rakṣya-vāṇijyam).",
+      "source_text_reference": "S01 para 3",
+      "summary": "Nanda Mahārāja's vaiśya life and his yearly Indra-yajña.",
+      "answers_questions": [
+        "Why did Nanda Mahārāja perform the Indra-yajña?",
+        "What are the vaiśya occupations?"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Sociology",
+        "History / Sacred History",
+        "Dharma and Duty"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_CL_008",
+        "LECTURE_661114_CONV_NEW_YORK_S01_CL_009"
+      ],
+      "relationship_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_REL_006",
+        "LECTURE_661114_CONV_NEW_YORK_S01_REL_007",
+        "LECTURE_661114_CONV_NEW_YORK_S01_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_ST_003"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn T001",
+      "addressed_to": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated, backed by BG 18.44 quotation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_661114_CONV_NEW_YORK_S01_IC_006",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Today Govardhanadhārī, Giridhārī, Lord Kṛṣṇa, today lifted the mountain... So that incidence is today, Govardhana-pūjā.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "parent_ref": "661114_CONV_NEW_YORK_S01_P001",
+      "parent_paragraph_id": "661114_CONV_NEW_YORK_S01_P001",
+      "chunk_sequence_number": 6,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "Today's festival of Govardhana-pūjā commemorates Kṛṣṇa, Govardhana-dhārī / Giridhārī, lifting the Govardhana mountain.",
+      "source_text_reference": "S01 para 1",
+      "summary": "Govardhana-pūjā commemorates Kṛṣṇa lifting the hill.",
+      "answers_questions": [
+        "What does Govardhana-pūjā commemorate?"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Theology / Bhagavat-tattva"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "claim_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_CL_010"
+      ],
+      "relationship_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_ST_001"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn T001",
+      "addressed_to": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; līlā/Kṛṣṇa-tattva sensitive; full narrative completed in S13.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_661114_CONV_NEW_YORK_S01_ST_term_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "Giridhārī",
+      "legacy_transliteration": "Giridhari",
+      "base_form": "giri-dhārī",
+      "english_gloss": "one who holds the hill",
+      "grammar_note": "giri = hill; dhārī = one who holds",
+      "source_text_reference": "S01 para 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "giri",
+        "dhārī"
+      ],
+      "related_concepts": [
+        "Concept_Giridhari",
+        "Concept_KrishnaSupremePersonalityOfGodhead"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Name explained in segment (defined in S13 as 'who held the hill').",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_661114_CONV_NEW_YORK_S01_ST_term_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "Indra-yajña",
+      "legacy_transliteration": "Indra-yajna",
+      "base_form": "indra-yajña",
+      "english_gloss": "sacrifice performed to satisfy the demigod Indra",
+      "grammar_note": "Indra = heavenly king; yajña = sacrifice",
+      "source_text_reference": "S01 para 3",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "indra",
+        "yajña"
+      ],
+      "related_concepts": [
+        "Concept_IndraYajna",
+        "Concept_Indra",
+        "Concept_VedicSacrifice"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Term used and glossed in segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_661114_CONV_NEW_YORK_S01_ST_term_003",
+      "applies_to_verse_ids": [
+        "BG_18_44"
+      ],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "kṛṣi-go-rakṣya-vāṇijyam",
+      "legacy_transliteration": "krsi-go-raksya-vanijyam",
+      "base_form": "kṛṣi-go-rakṣya-vāṇijya",
+      "english_gloss": "farming, cow protection and business/trade",
+      "grammar_note": "kṛṣi = agriculture; go-rakṣya = cow protection; vāṇijya = trade",
+      "source_text_reference": "S01 para 3 (BG 18.44)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "kṛṣi",
+        "go-rakṣya",
+        "vāṇijya"
+      ],
+      "related_concepts": [
+        "Concept_Vaisya",
+        "Concept_CowProtection"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Compound quoted from BG 18.44 and glossed.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_661114_CONV_NEW_YORK_S01_ST_term_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "vaiśya",
+      "legacy_transliteration": "vaisya",
+      "base_form": "vaiśya",
+      "english_gloss": "mercantile/agricultural community (third social order)",
+      "grammar_note": null,
+      "source_text_reference": "S01 para 3",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Vaisya"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Term used in segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_KrishnaSupremePersonalityOfGodhead",
+      "label": "Kṛṣṇa, the Supreme Personality of Godhead",
+      "type": "theological_entity",
+      "aliases": [
+        "Kṛṣṇa",
+        "Lord Kṛṣṇa",
+        "Supreme Personality of Godhead"
+      ],
+      "sanskrit_labels": [
+        "Bhagavān",
+        "Kṛṣṇa"
+      ],
+      "description": "The Supreme Lord who descended as a cowherd boy at Vṛndāvana; recognized by only a few during His presence on earth.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 para 2"
+      ],
+      "source_occurrence_refs": [
+        "S01 para 1",
+        "S01 para 2",
+        "S01 para 3"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_SupremePersonalityOfGodhead",
+        "Concept_Bhagavan"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Central subject of segment; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Giridhari",
+      "label": "Giridhārī / Govardhana-dhārī",
+      "type": "theological_entity",
+      "aliases": [
+        "Govardhanadhārī",
+        "Govardhana-dhārī"
+      ],
+      "sanskrit_labels": [
+        "Giridhārī"
+      ],
+      "description": "Name of Kṛṣṇa meaning 'one who holds the hill', referring to His lifting of Govardhana.",
+      "canonical_definition": "One who holds up the hill.",
+      "definition_source_refs": [
+        "S01 para 1"
+      ],
+      "source_occurrence_refs": [
+        "S01 para 1"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_ST_term_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_CL_010"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Govardhanadhari"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Name introduced; definition fully given in S13.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_GovardhanaPuja",
+      "label": "Govardhana-pūjā",
+      "type": "practice",
+      "aliases": [],
+      "sanskrit_labels": [
+        "Govardhana-pūjā"
+      ],
+      "description": "The festival commemorating Kṛṣṇa's lifting of the Govardhana hill, observed on the day of the lecture.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 para 2"
+      ],
+      "source_occurrence_refs": [
+        "S01 para 1",
+        "S01 para 2"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_CL_010"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_GovardhanaPujaFestival"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Festival named and contextualized.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Demigod",
+      "label": "Demigod (deva)",
+      "type": "theological_entity",
+      "aliases": [
+        "demigods",
+        "deva"
+      ],
+      "sanskrit_labels": [
+        "deva"
+      ],
+      "description": "Empowered controllers of aspects of material nature (e.g., sun—light, moon—moonshine, Indra—cloud); said to be real, not imaginary.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 para 1",
+        "S01 para 3"
+      ],
+      "source_occurrence_refs": [
+        "S01 para 1",
+        "S01 para 3"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Devas"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Directly discussed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Indra",
+      "label": "Indra, king of heaven",
+      "type": "person",
+      "aliases": [
+        "Mahendra"
+      ],
+      "sanskrit_labels": [
+        "Indra"
+      ],
+      "description": "The powerful heavenly king and controller of the clouds/rain, who doubted Kṛṣṇa's divinity.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 para 2",
+        "S01 para 3"
+      ],
+      "source_occurrence_refs": [
+        "S01 para 1",
+        "S01 para 2",
+        "S01 para 3"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KingIndra"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Named entity directly discussed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialNature",
+      "label": "Material nature",
+      "type": "ontological_entity",
+      "aliases": [
+        "prakṛti"
+      ],
+      "sanskrit_labels": [
+        "prakṛti"
+      ],
+      "description": "The material creation whose workings are controlled (through the demigods), though its control is not understood due to insufficient knowledge.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 para 1"
+      ],
+      "source_occurrence_refs": [
+        "S01 para 1"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Prakriti"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "high",
+      "confidence_reason": "Mentioned as controlled; inference of prakṛti linkage.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_VedicSacrifice",
+      "label": "Vedic sacrifice (yajña) to demigods",
+      "type": "practice",
+      "aliases": [
+        "deva-yajana",
+        "deva-yajña"
+      ],
+      "sanskrit_labels": [
+        "yajña",
+        "deva-yajana"
+      ],
+      "description": "Prescribed Vedic sacrifices to offer respect to and satisfy the demigods.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 para 3"
+      ],
+      "source_occurrence_refs": [
+        "S01 para 3"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_ST_term_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Yajna",
+        "Concept_DevaYajana"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 83,
+      "confidence_band": "high",
+      "confidence_reason": "Prescription described; demigod worship qualified later.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_IndraYajna",
+      "label": "Indra-yajña",
+      "type": "practice",
+      "aliases": [],
+      "sanskrit_labels": [
+        "Indra-yajña"
+      ],
+      "description": "The yearly sacrifice to Indra performed by the agriculturist residents of Vṛndāvana for sufficient rain.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 para 3"
+      ],
+      "source_occurrence_refs": [
+        "S01 para 3"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_ST_term_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Economics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Directly described.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_NandaMaharaja",
+      "label": "Nanda Mahārāja",
+      "type": "person",
+      "aliases": [
+        "foster father of Kṛṣṇa"
+      ],
+      "sanskrit_labels": [
+        "Nanda Mahārāja"
+      ],
+      "description": "Kṛṣṇa's foster father in Vṛndāvana, an agriculturist and cowherd of the vaiśya community who yearly performed the Indra-yajña.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 para 3"
+      ],
+      "source_occurrence_refs": [
+        "S01 para 3"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Named person directly described.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Vrndavana",
+      "label": "Vṛndāvana",
+      "type": "place",
+      "aliases": [
+        "Vrindavan"
+      ],
+      "sanskrit_labels": [
+        "Vṛndāvana"
+      ],
+      "description": "The village/holy land where Kṛṣṇa played as a cowherd boy and where Nanda Mahārāja performed the Indra-yajña.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 para 2",
+        "S01 para 3"
+      ],
+      "source_occurrence_refs": [
+        "S01 para 1",
+        "S01 para 2",
+        "S01 para 3"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "high",
+      "confidence_reason": "Named place directly referenced.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Vaisya",
+      "label": "Vaiśya (mercantile/agricultural community)",
+      "type": "domain_concept",
+      "aliases": [
+        "mercantile community"
+      ],
+      "sanskrit_labels": [
+        "vaiśya"
+      ],
+      "description": "The social order recommended agriculture, cow protection, and trade (kṛṣi-go-rakṣya-vāṇijyam).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 para 3 (BG 18.44)"
+      ],
+      "source_occurrence_refs": [
+        "S01 para 3"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_ST_term_004",
+        "LECTURE_661114_CONV_NEW_YORK_S01_ST_term_003"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Economics",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "high",
+      "confidence_reason": "Directly defined via BG 18.44.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_CowProtection",
+      "label": "Cow protection (go-rakṣya)",
+      "type": "practice",
+      "aliases": [],
+      "sanskrit_labels": [
+        "go-rakṣya"
+      ],
+      "description": "One of the three prescribed vaiśya occupations; Nanda Mahārāja protected many cows.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 para 3"
+      ],
+      "source_occurrence_refs": [
+        "S01 para 3"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_ST_term_003"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_CL_009"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Economics",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Directly referenced as vaiśya duty.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Incarnation",
+      "label": "Incarnation of God (avatāra)",
+      "type": "theological_entity",
+      "aliases": [
+        "incarnation"
+      ],
+      "sanskrit_labels": [
+        "avatāra"
+      ],
+      "description": "The descent of God; Kṛṣṇa's advent as a cowherd boy at Vṛndāvana, which some believe and some do not.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 para 2"
+      ],
+      "source_occurrence_refs": [
+        "S01 para 2"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Avatara"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "high",
+      "confidence_reason": "Avatāra-tattva sensitive; directly referenced.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Baladeva",
+      "label": "Baladeva (Balarāma)",
+      "type": "person",
+      "aliases": [
+        "Balarāma",
+        "Baladeva"
+      ],
+      "sanskrit_labels": [
+        "Baladeva"
+      ],
+      "description": "Kṛṣṇa's elder brother, present with Him in the SB 10.24.1 scene.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 para 3"
+      ],
+      "source_occurrence_refs": [
+        "S01 para 3 (SB 10.24.1)"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Balarama"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "high",
+      "confidence_reason": "Named in quoted verse translation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_661114_CONV_NEW_YORK_S01_CL_001",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "According to Vedic literature there are different demigods... due to our insufficient knowledge we do not know how the material nature is being controlled.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_10_24_1"
+      ],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "claim_text": "According to Vedic literature there are different demigods who control aspects of the material nature, though due to insufficient knowledge people do not know how that control operates.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 para 1",
+      "basis_chunk_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Theology / Bhagavat-tattva",
+        "Epistemology"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn T001",
+      "addressed_to": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated conversational teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_661114_CONV_NEW_YORK_S01_CL_002",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Sometimes we will find in Greek mythology the gods of the water, gods of the thunderbolt. These are not imagination. Actually they are facts.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "claim_text": "The water-gods and thunderbolt-gods mentioned in Greek mythology are not imagination but actual facts.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 para 1",
+      "basis_chunk_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Comparative Philosophy"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn T001",
+      "addressed_to": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_661114_CONV_NEW_YORK_S01_CL_003",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "...it is not that everybody understood that Kṛṣṇa was the Supreme Personality of Godhead... Only few persons... knew Him...",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_10_24_1"
+      ],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "claim_text": "When Kṛṣṇa was present on earth as a cowherd boy, only a few persons — such as the five Pāṇḍava brothers and the damsels of Vṛndāvana — recognized Him as the Supreme Personality of Godhead.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 para 2",
+      "basis_chunk_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "History / Sacred History"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn T001",
+      "addressed_to": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_661114_CONV_NEW_YORK_S01_CL_004",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Otherwise, everyone thought that 'He is an ordinary man just like one of us, but most powerful.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_10_24_1"
+      ],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "claim_text": "Most people regarded Kṛṣṇa as an ordinary, though most powerful, man rather than as God.",
+      "claim_type": "historical",
+      "source_text_reference": "S01 para 2",
+      "basis_chunk_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_EV_002"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Theology / Bhagavat-tattva"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn T001",
+      "addressed_to": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; reports the mistaken common view.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_661114_CONV_NEW_YORK_S01_CL_005",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "...especially Indra... 'He cannot come.'... Even Brahmā also speculated. But Kṛṣṇa wanted to show Indra that 'Yes, actually I have come.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_10_24_1"
+      ],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "claim_text": "Indra, the king of heaven, and even Brahmā speculated that Kṛṣṇa could not be God, and Kṛṣṇa wished to show Indra that He had actually descended — which is the occasion commemorated by Govardhana-pūjā.",
+      "claim_type": "historical",
+      "source_text_reference": "S01 para 2",
+      "basis_chunk_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "History / Sacred History"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn T001",
+      "addressed_to": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 83,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated narrative; avatāra-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_661114_CONV_NEW_YORK_S01_CL_006",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "According to Vedic system, there are different types of sacrifices to offer respect and obediences to the demigods... it is prescribed that 'You should satisfy these demigods by sacrifice, deva-yajan.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_10_24_1"
+      ],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "claim_text": "The Vedic system prescribes various sacrifices (deva-yajana) to offer respect to and satisfy the demigods.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 para 3",
+      "basis_chunk_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Dharma and Duty"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn T001",
+      "addressed_to": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "high",
+      "confidence_reason": "Describes Vedic injunction; demigod worship qualified later in lecture.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_661114_CONV_NEW_YORK_S01_CL_007",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Just like the sun is supplying light, the moon is supplying moonshine. Similarly, Indra is supplying the cloud.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_10_24_1"
+      ],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "claim_text": "Different demigods supply different necessities — the sun supplies light, the moon moonshine, and Indra the cloud.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 para 3",
+      "basis_chunk_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_IC_004"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn T001",
+      "addressed_to": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated illustration.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_661114_CONV_NEW_YORK_S01_CL_008",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "...Nanda Mahārāja and his associates, they were yearly performing the Indra-yajña. Because they were agriculturist, they depended on rain...",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_10_24_1"
+      ],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "claim_text": "Nanda Mahārāja, Kṛṣṇa's foster father, and his associates in Vṛndāvana yearly performed the Indra-yajña because, as agriculturists, they depended on sufficient rain.",
+      "claim_type": "historical",
+      "source_text_reference": "S01 para 3",
+      "basis_chunk_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_IC_005"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_EV_003"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Economics"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn T001",
+      "addressed_to": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_661114_CONV_NEW_YORK_S01_CL_009",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The mercantile people, the vaiśya community, they are recommended three things: kṛṣi-go-raksya-vāṇijyam.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_44"
+      ],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "claim_text": "The vaiśya (mercantile) community is recommended three occupations: agriculture, cow protection, and trade (kṛṣi-go-rakṣya-vāṇijyam).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 para 3 (BG 18.44)",
+      "basis_chunk_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_IC_005"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Economics",
+        "Dharma and Duty"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn T001",
+      "addressed_to": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Backed by BG 18.44 quotation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_661114_CONV_NEW_YORK_S01_CL_010",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Today Govardhanadhārī, Giridhārī, Lord Kṛṣṇa, today lifted the mountain... So that incidence is today, Govardhana-pūjā.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "claim_text": "The festival of Govardhana-pūjā, observed on the day of this lecture, commemorates Kṛṣṇa (Govardhana-dhārī / Giridhārī) lifting the Govardhana mountain.",
+      "claim_type": "historical",
+      "source_text_reference": "S01 para 1-2",
+      "basis_chunk_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_IC_006"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_EV_002"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Sādhana and Practice"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn T001",
+      "addressed_to": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; līlā sensitive; full narration in S13.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_661114_CONV_NEW_YORK_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "Concept_Demigod",
+      "source_node_type": "concept",
+      "relationship_type": "CONTROLS",
+      "target_node_id": "Concept_MaterialNature",
+      "target_node_type": "concept",
+      "source_text_reference": "S01 para 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "high",
+      "confidence_reason": "Demigods stated to control aspects of nature.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_661114_CONV_NEW_YORK_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "Concept_KrishnaSupremePersonalityOfGodhead",
+      "source_node_type": "concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_Incarnation",
+      "target_node_type": "concept",
+      "source_text_reference": "S01 para 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "high",
+      "confidence_reason": "Kṛṣṇa described as incarnation of God come to earth.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_661114_CONV_NEW_YORK_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "Concept_Indra",
+      "source_node_type": "concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_KrishnaSupremePersonalityOfGodhead",
+      "target_node_type": "concept",
+      "source_text_reference": "S01 para 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Subordination implied by narrative (Kṛṣṇa shows Indra He has come) but not stated as explicit doctrine in this segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Inferred from narrative context; full subordination established in later segments (S09, S13).",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_661114_CONV_NEW_YORK_S01_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "Concept_Indra",
+      "source_node_type": "concept",
+      "relationship_type": "IS_A",
+      "target_node_id": "Concept_Demigod",
+      "target_node_type": "concept",
+      "source_text_reference": "S01 para 1-3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Indra listed among the demigods who supply natural necessities.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_661114_CONV_NEW_YORK_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "Concept_VedicSacrifice",
+      "source_node_type": "concept",
+      "relationship_type": "IS_PERFORMED_TO_SATISFY",
+      "target_node_id": "Concept_Demigod",
+      "target_node_type": "concept",
+      "source_text_reference": "S01 para 3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 83,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated Vedic prescription.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_661114_CONV_NEW_YORK_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "Concept_NandaMaharaja",
+      "source_node_type": "concept",
+      "relationship_type": "PERFORMS",
+      "target_node_id": "Concept_IndraYajna",
+      "target_node_type": "concept",
+      "source_text_reference": "S01 para 3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_EV_003"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_661114_CONV_NEW_YORK_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "Concept_NandaMaharaja",
+      "source_node_type": "concept",
+      "relationship_type": "IS_A",
+      "target_node_id": "Concept_Vaisya",
+      "target_node_type": "concept",
+      "source_text_reference": "S01 para 3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Nanda Mahārāja described as a farm man of the vaiśya community.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_661114_CONV_NEW_YORK_S01_REL_008",
+      "applies_to_verse_ids": [
+        "BG_18_44"
+      ],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "Concept_Vaisya",
+      "source_node_type": "concept",
+      "relationship_type": "IS_PRESCRIBED",
+      "target_node_id": "Concept_CowProtection",
+      "target_node_type": "concept",
+      "source_text_reference": "S01 para 3 (BG 18.44)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Cow protection listed among vaiśya occupations per BG 18.44.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_661114_CONV_NEW_YORK_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "Concept_GovardhanaPuja",
+      "source_node_type": "concept",
+      "relationship_type": "COMMEMORATES",
+      "target_node_id": "Concept_Giridhari",
+      "target_node_type": "concept",
+      "source_text_reference": "S01 para 1-2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_EV_002"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Govardhana-pūjā described as commemorating Kṛṣṇa's lifting of the hill.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_661114_CONV_NEW_YORK_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "Concept_Giridhari",
+      "source_node_type": "concept",
+      "relationship_type": "IS_NAME_OF",
+      "target_node_id": "Concept_KrishnaSupremePersonalityOfGodhead",
+      "target_node_type": "concept",
+      "source_text_reference": "S01 para 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Giridhārī/Govardhana-dhārī stated as a name of Lord Kṛṣṇa.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_661114_CONV_NEW_YORK_S01_REL_011",
+      "applies_to_verse_ids": [
+        "SB_10_24_1"
+      ],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "LECTURE_661114_CONV_NEW_YORK_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_661114_CONV_NEW_YORK_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 para 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly quoted in the turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_661114_CONV_NEW_YORK_S01_REL_012",
+      "applies_to_verse_ids": [
+        "SB_10_24_1"
+      ],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "LECTURE_661114_CONV_NEW_YORK_S01_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_661114_CONV_NEW_YORK_S01_CL_008",
+      "target_node_type": "claim",
+      "source_text_reference": "S01 para 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Verse describes Kṛṣṇa seeing cowherds arrange Indra sacrifice, supporting the Nanda/Indra-yajña claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_661114_CONV_NEW_YORK_S01_REL_013",
+      "applies_to_verse_ids": [
+        "BG_18_44"
+      ],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "LECTURE_661114_CONV_NEW_YORK_S01_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_661114_CONV_NEW_YORK_S01_CL_009",
+      "target_node_type": "claim",
+      "source_text_reference": "S01 para 3 (BG 18.44)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Economics"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "BG 18.44 directly supports the vaiśya-occupation claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_661114_CONV_NEW_YORK_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "LECTURE_661114_CONV_NEW_YORK_S01_AN_001",
+      "source_node_type": "analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_661114_CONV_NEW_YORK_S01_CL_007",
+      "target_node_type": "claim",
+      "source_text_reference": "S01 para 3",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "high",
+      "confidence_reason": "Sun/moon/Indra comparison illustrates demigods' functional roles.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_661114_CONV_NEW_YORK_S01_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "Concept_Baladeva",
+      "source_node_type": "concept",
+      "relationship_type": "ACCOMPANIES",
+      "target_node_id": "Concept_KrishnaSupremePersonalityOfGodhead",
+      "target_node_type": "concept",
+      "source_text_reference": "S01 para 3 (SB 10.24.1)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "high",
+      "confidence_reason": "SB 10.24.1 states Kṛṣṇa was staying with His brother Baladeva.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_661114_CONV_NEW_YORK_S01_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "Concept_NandaMaharaja",
+      "source_node_type": "concept",
+      "relationship_type": "RESIDES_IN",
+      "target_node_id": "Concept_Vrndavana",
+      "target_node_type": "concept",
+      "source_text_reference": "S01 para 3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_EV_003"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Nanda Mahārāja located in the village of Vṛndāvana.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_661114_CONV_NEW_YORK_S01_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "Concept_IndraYajna",
+      "source_node_type": "concept",
+      "relationship_type": "TYPE_OF",
+      "target_node_id": "Concept_VedicSacrifice",
+      "target_node_type": "concept",
+      "source_text_reference": "S01 para 3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "high",
+      "confidence_reason": "Indra-yajña is one of the Vedic sacrifices to demigods.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_661114_CONV_NEW_YORK_S01_EV_001",
+      "applies_to_verse_ids": [
+        "SB_10_24_1"
+      ],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 para 1 and para 3",
+      "canonical_source_reference": "Govardhana Pūjā Lecture, New York, 1966-11-14, segment 1",
+      "raw_text_pointer": "according to Vedic literature there are different demigods... Indra is supplying the cloud... satisfy these demigods by sacrifice",
+      "short_evidence_phrase": "different demigods control nature and are satisfied by sacrifice",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Directly spoken teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_661114_CONV_NEW_YORK_S01_EV_002",
+      "applies_to_verse_ids": [
+        "SB_10_24_1"
+      ],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 para 2 and para 3",
+      "canonical_source_reference": "Govardhana Pūjā Lecture, New York, 1966-11-14, segment 1",
+      "raw_text_pointer": "it is not that everybody understood that Kṛṣṇa was the Supreme Personality of Godhead... But Kṛṣṇa wanted to show Indra that 'Yes, actually I have come.'",
+      "short_evidence_phrase": "few recognized Kṛṣṇa; Indra doubted; Govardhana-pūjā origin",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Directly spoken; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_661114_CONV_NEW_YORK_S01_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 para 3",
+      "canonical_source_reference": "Govardhana Pūjā Lecture, New York, 1966-11-14, segment 1",
+      "raw_text_pointer": "Nanda Mahārāja and his associates, they were yearly performing the Indra-yajña. Because they were agriculturist, they depended on rain",
+      "short_evidence_phrase": "Nanda Mahārāja's yearly Indra-yajña for rain",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 87,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Directly spoken narrative.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_661114_CONV_NEW_YORK_S01_EV_004",
+      "applies_to_verse_ids": [
+        "BG_18_44"
+      ],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 para 3 (BG 18.44 quotation)",
+      "canonical_source_reference": "Bhagavad-gītā 18.44",
+      "raw_text_pointer": "kṛṣi-go-raksya-vāṇijyam [Bg 18.44] — Farming, cow protection and business are the qualities of work for the vaiśyas",
+      "short_evidence_phrase": "vaiśya occupations: agriculture, cow protection, trade",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Quoted verse with translation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_661114_CONV_NEW_YORK_S01_CIT_001",
+      "applies_to_verse_ids": [
+        "SB_10_24_1"
+      ],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 10.24.1",
+      "citation_text_or_pointer": "bhagavān api tatraiva baladeva-saṁyutaḥ / apaśyan nivasan gopan indra-yāga-kṛtodyamān",
+      "quoted_text_as_appears": "bhagavān api tatraiva\nbaladeva-saṁyutaḥ\napaśyan nivasan gopan\nindra-yāga-kṛtodyamān",
+      "quoted_text_iast": "bhagavān api tatraiva baladeva-saṁyutaḥ apaśyan nivasan gopan indra-yāga-kṛtodyamān",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "[Śukadeva Gosvāmī said: While staying in that very place with His brother Baladeva, Lord Kṛṣṇa happened to see the cowherd men busily arranging for a sacrifice to Indra.]",
+      "citation_marker_text": "SB 10.24.1",
+      "appears_in_paragraph_id": "661114_CONV_NEW_YORK_S01_P003",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_T001"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaSupremePersonalityOfGodhead",
+        "Concept_Baladeva",
+        "Concept_IndraYajna"
+      ],
+      "normalized_reference_candidate": "SB_10_24_1",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport); Śukadeva Gosvāmī (narrator)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "bhagavān api tatraiva",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam Canto 10",
+      "canonical_passage_candidate_id": "SB_10_24_1",
+      "linked_prabhupada_translation_node_candidate_id": "SB_10_24_1_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_10_24_1_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 para 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly cited with marker and translation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_661114_CONV_NEW_YORK_S01_CIT_002",
+      "applies_to_verse_ids": [
+        "BG_18_44"
+      ],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā As It Is",
+      "source_reference": "BG 18.44",
+      "citation_text_or_pointer": "kṛṣi-go-raksya-vāṇijyam [Bg 18.44]",
+      "quoted_text_as_appears": "kṛṣi-go-raksya-vāṇijyam",
+      "quoted_text_iast": "kṛṣi-go-rakṣya-vāṇijyam",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "[Farming, cow protection and business are the qualities of work for the vaiśyas, and for the śūdras there is labor and service to others.]",
+      "citation_marker_text": "[Bg 18.44]",
+      "appears_in_paragraph_id": "661114_CONV_NEW_YORK_S01_P003",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_Vaisya",
+        "Concept_CowProtection"
+      ],
+      "normalized_reference_candidate": "BG_18_44",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "kṛṣi-go-rakṣya-vāṇijyam",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_18_44",
+      "linked_prabhupada_translation_node_candidate_id": "BG_18_44_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_18_44_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 86,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 para 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Partial verse quoted with marker and translation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_661114_CONV_NEW_YORK_S01_CIT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "Bhagavad-gītā (reference, exact verse uncertain; likely BG 9.25 / 7.20 context on worshipping demigods)",
+      "citation_text_or_pointer": "devan ya yajayantī deva-bhavan",
+      "quoted_text_as_appears": "devan ya yajayantī deva-bhavan",
+      "quoted_text_iast": null,
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "in the Bhagavad-gītā",
+      "appears_in_paragraph_id": "661114_CONV_NEW_YORK_S01_P003",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "allusion",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_T001"
+      ],
+      "citation_function": "provides_parallel_reference",
+      "supports_claim_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_VedicSacrifice",
+        "Concept_Demigod"
+      ],
+      "normalized_reference_candidate": null,
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "devan ya yajayantī",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 45,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 para 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 55,
+      "confidence_band": "very_low",
+      "confidence_reason": "Garbled/partial paraphrase of a BG verse on demigod worship; exact reference not determinable from transcript.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_661114_CONV_NEW_YORK_S01_AN_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Sun supplies light, moon moonshine, Indra the cloud",
+      "source_domain": "familiar natural suppliers (sun, moon)",
+      "target_domain": "functional roles of the demigods in supplying natural necessities",
+      "analogy_summary": "Just as the sun supplies light and the moon supplies moonshine, so Indra supplies the cloud — each demigod has a departmental function in controlling material nature.",
+      "illustrates_claim_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_Demigod",
+        "Concept_Indra"
+      ],
+      "source_text_reference": "S01 para 3",
+      "limitations": "The comparison illustrates functional roles only; it does not establish the demigods as independent or supreme, a point qualified and refuted later in the lecture.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated comparison.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_661114_CONV_NEW_YORK_S01_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Kṛṣṇa is only an ordinary powerful man / God cannot have come as a cowherd boy",
+      "view_summary": "The view, held by the general populace and by demigods including Indra (and even speculated by Brahmā), that Kṛṣṇa was merely an ordinary but powerful man and that God could not have actually descended as the cowherd boy of Vṛndāvana.",
+      "who_or_what_holds_view": "General populace; demigods including Indra; speculated by Brahmā",
+      "refuted_by_claim_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_CL_005",
+        "LECTURE_661114_CONV_NEW_YORK_S01_CL_003"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_CL_003"
+      ],
+      "source_text_reference": "S01 para 2",
+      "refutation_reason": "Kṛṣṇa is the Supreme Personality of Godhead; He wanted to show Indra 'Yes, actually I have come,' which the Govardhana-pūjā incident demonstrates.",
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "high",
+      "confidence_reason": "Narrated as a mistaken view that Kṛṣṇa's act corrects; Kṛṣṇa-tattva sensitive.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_661114_CONV_NEW_YORK_S01_INS_001",
+      "applies_to_verse_ids": [
+        "SB_10_24_1"
+      ],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Per the Vedic injunction described here, one is prescribed to satisfy the demigods by sacrifice (deva-yajana) in offering them respect; note this is the described Vedic custom, which Prabhupāda proceeds to qualify and ultimately subordinate later in the lecture.",
+      "basis_claim_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_VedicSacrifice",
+        "Concept_Demigod"
+      ],
+      "source_text_reference": "S01 para 3",
+      "application_domains": [
+        "study_material",
+        "class_material"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 72,
+      "senior_review_required": true,
+      "confidence_band": "low",
+      "confidence_reason": "Described Vedic custom, not Prabhupāda's own prescriptive conclusion; demigod worship is qualified/refuted later.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_661114_CONV_NEW_YORK_S01_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "lila_reference",
+      "title_or_short_label": "Kṛṣṇa lifts the Govardhana hill (referenced)",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda opens by referencing that on this day Kṛṣṇa, Govardhana-dhārī / Giridhārī, lifted the mountain — the līlā commemorated by Govardhana-pūjā. The full narration is given in later segments.",
+      "characters_or_persons": [
+        "Kṛṣṇa"
+      ],
+      "places": [
+        "Vṛndāvana",
+        "Govardhana Hill"
+      ],
+      "time_context": "Kṛṣṇa's manifest pastimes at Vṛndāvana",
+      "source_text_reference": "S01 para 1-2",
+      "teaching_purpose": "gives_history",
+      "related_claim_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_CL_010"
+      ],
+      "related_concept_ids": [
+        "Concept_Giridhari",
+        "Concept_GovardhanaPuja",
+        "Concept_KrishnaSupremePersonalityOfGodhead"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_IC_006"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 84,
+      "confidence_band": "high",
+      "senior_review_required": true,
+      "confidence_reason": "Referenced here; fully narrated in S13.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Only referenced, not fully narrated, in this segment; conversational authority (P0C).",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "LECTURE_661114_CONV_NEW_YORK_S01_ST_002",
+      "applies_to_verse_ids": [
+        "SB_10_24_1"
+      ],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "scriptural_episode",
+      "title_or_short_label": "Indra's and Brahmā's doubt of Kṛṣṇa",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "The demigods on other planets, especially Indra the king of heaven, and even Brahmā, speculated that the cowherd boy could not be God; Kṛṣṇa wished to show Indra that He had actually descended — setting the stage for the Govardhana-pūjā incident.",
+      "characters_or_persons": [
+        "Kṛṣṇa",
+        "Indra",
+        "Brahmā"
+      ],
+      "places": [
+        "Vṛndāvana",
+        "heavenly planets"
+      ],
+      "time_context": "Kṛṣṇa's manifest pastimes",
+      "source_text_reference": "S01 para 2",
+      "teaching_purpose": "establishes_dialogue_context",
+      "related_claim_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_Indra",
+        "Concept_KrishnaSupremePersonalityOfGodhead"
+      ],
+      "related_verse_ids": [
+        "SB_10_24_1"
+      ],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_IC_003"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 82,
+      "confidence_band": "high",
+      "senior_review_required": true,
+      "confidence_reason": "Directly narrated; avatāra/Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Conversational authority (P0C); sets context for the Govardhana līlā.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "LECTURE_661114_CONV_NEW_YORK_S01_ST_003",
+      "applies_to_verse_ids": [
+        "SB_10_24_1"
+      ],
+      "applies_to_segment_ids": [
+        "661114_CONV_NEW_YORK_S01"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "scriptural_episode",
+      "title_or_short_label": "Nanda Mahārāja's yearly Indra-yajña",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "In the village of Vṛndāvana, Kṛṣṇa's foster father Nanda Mahārāja and his associates, being agriculturists dependent on rain, yearly performed the Indra-yajña; Kṛṣṇa and Balarāma observed this preparation (SB 10.24.1).",
+      "characters_or_persons": [
+        "Nanda Mahārāja",
+        "Kṛṣṇa",
+        "Baladeva"
+      ],
+      "places": [
+        "Vṛndāvana"
+      ],
+      "time_context": "Kṛṣṇa's childhood (around seven years old, per later segment)",
+      "source_text_reference": "S01 para 3",
+      "teaching_purpose": "gives_history",
+      "related_claim_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_NandaMaharaja",
+        "Concept_IndraYajna",
+        "Concept_Vrndavana"
+      ],
+      "related_verse_ids": [
+        "SB_10_24_1"
+      ],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_661114_CONV_NEW_YORK_S01_IC_005"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "senior_review_required": false,
+      "confidence_reason": "Directly narrated and backed by SB 10.24.1.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Conversational authority (P0C).",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Theology / Bhagavat-tattva",
+    "Cosmology",
+    "History / Sacred History",
+    "Sādhana and Practice",
+    "Dharma and Duty",
+    "Economics",
+    "Sociology",
+    "Epistemology",
+    "Comparative Philosophy"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_661114_CONV_NEW_YORK_S01_SF_001",
+      "topic": "Kṛṣṇa-tattva / avatāra-tattva",
+      "detail": "Claims about recognition of Kṛṣṇa as the Supreme Personality of Godhead and His descent require senior review.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "LECTURE_661114_CONV_NEW_YORK_S01_SF_002",
+      "topic": "Demigod worship",
+      "detail": "Described Vedic prescription to satisfy demigods by sacrifice is contextual; it is progressively qualified and subordinated to Kṛṣṇa consciousness in later segments. Do not present as endorsed siddhānta.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "No ordered/causal/transformation sequence is present in this introductory narrative segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "question_nodes",
+      "layer_or_field": "question_nodes / answer_nodes",
+      "description": "Segment has_audience_qa is false; this is a monologue teaching turn with no audience Q&A.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end, char_start/end",
+      "description": "Timestamps and char offsets are null in the input; segment-prefixed IDs and segment ids preserve alignment. timestamp_status PENDING_ALIGNMENT, so confidence not penalized.",
+      "impact": "low",
+      "action_required": "align_timestamps_later"
+    },
+    {
+      "gap_type": "authority_conflict",
+      "layer_or_field": "authority_code",
+      "description": "Lecture metadata authority_profile = P0C while input speaker_turn marker = P0B. Followed the inherited manifest P0C per the mandatory authority-inheritance rule; flagged for human confirmation.",
+      "impact": "medium",
+      "action_required": "human_confirm_authority_tier"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment contains Kṛṣṇa-tattva and avatāra-tattva material (recognition/descent of Kṛṣṇa); senior review set on affected nodes.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "Authority conflict: lecture metadata authority_profile is P0C (conversational unit, book_context_code CONV) but the input target-segment speaker_turn declares P0B. Per the mandatory 'Authority is INHERITED, never chosen' rule the manifest P0C was applied to all emitted nodes/claims/concepts/relationships/evidence; the P0B turn marker is treated as a default-fill error. Quoting-context authority on scriptural_source_nodes uses the schema enum value P0B pending reconciliation.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "SCRIPTURAL_CITATION",
+      "detail": "The Bhagavad-gītā allusion 'devan ya yajayantī deva-bhavan' (CIT_003) is a garbled/partial paraphrase; exact BG verse not determinable from transcript. Marked NEEDS_SOURCE_VERIFICATION.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "Segment contains '[bad audio]' and '[taps microphone]' markers; opening on demigods is partially truncated.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NO`TE` note — the final teaching thought ('kṛṣi-go-rakṣya-vāṇijyam') leads directly into S02, which continues the explanation; continuation captured as cross-segment link.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 9,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 9,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [
+      "Authority conflict P0C (manifest) vs P0B (input turn) — resolved to P0C, flagged."
+    ],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "NOT_APPLICABLE",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority tier conflict requires human confirmation.",
+      "One BG allusion unverified (CIT_003)."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_661114_CONV_NEW_YORK_S01_XL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_661114_CONV_NEW_YORK_S01_CIT_001",
+      "to_segment_id": "661114_CONV_NEW_YORK_S02",
+      "to_reference_hint": "SB 10.24.1 is re-quoted and further explained in S02 (bhagavān tatraiva baladevena saṁyutaḥ)",
+      "evidence_span_or_pointer": "S01 para 3 verse quote; closing vaiśya-occupation thought continues into S02's 'Kṛṣi means agriculture...'",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct textual continuation across the segment boundary.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_661114_CONV_NEW_YORK_S01_XL_002",
+      "link_type": "refers_forward_to",
+      "from_node_id": "LECTURE_661114_CONV_NEW_YORK_S01_ST_001",
+      "to_segment_id": "661114_CONV_NEW_YORK_S13",
+      "to_reference_hint": "The Govardhana hill-lifting līlā referenced in S01 is fully narrated in S13 (Indra's anger, Kṛṣṇa lifting the hill for seven days, name Giridhārī).",
+      "evidence_span_or_pointer": "S01 'today lifted the mountain... Govardhana-pūjā'",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Same līlā opened in S01 and completed in S13.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_661114_CONV_NEW_YORK_S01_XL_003",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_661114_CONV_NEW_YORK_S01_RV_001",
+      "to_segment_id": "661114_CONV_NEW_YORK_S09",
+      "to_reference_hint": "The subordination of demigods and non-recommendation of demigod worship is developed/refuted in later segments (S09: 'Kṛṣṇa does not approve the worship of demigods').",
+      "evidence_span_or_pointer": "S01 para 2-3 setup of demigod worship and Indra's doubt",
+      "confidence_score_percent": 80,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Theme introduced in S01 is explicitly resolved in later segments.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "Nothing unrepresentable by the registered schema/domains emerged; all content maps to existing node, relationship, chunk, and domain types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_661114_CONV_NEW_YORK_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept node IDs use canonical global Concept_* IDs per P0.5 registry discipline (not segment-prefixed); all segment-local structural/claim/evidence/citation/chunk IDs use the LECTURE_661114_CONV_NEW_YORK_S01_ prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "REL_003 (Indra SUBORDINATE_TO Kṛṣṇa) — inferred from narrative; confirm against later segments."
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "Described prescription to satisfy demigods by sacrifice (contextual; qualified/refuted later)"
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Present demigod-sacrifice material strictly as the Vedic custom under discussion that Prabhupāda subordinates to Kṛṣṇa consciousness, not as endorsed independent worship.",
+    "notes": "Kṛṣṇa-tattva / avatāra-tattva and demigod-worship topics flagged for senior review."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Confirm authority tier (P0C manifest vs P0B input turn).",
+      "Verify the BG allusion 'devan ya yajayantī deva-bhavan' (CIT_003)."
+    ],
+    "minor_improvements": [
+      "Align timestamps/char offsets when available.",
+      "Confirm Indra SUBORDINATE_TO Kṛṣṇa direction against later segments."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

@@ -1,0 +1,983 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_680818_RC1_MONTREAL_S03",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 97,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "680818_RC1_MONTREAL_S03",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "pronoun_resolution",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "680818_RC1_MONTREAL.json",
+    "prompt_version": "05_LECTURE_AUDIO_COMPLETE_PROMPT_v9_4"
+  },
+  "source_record": {
+    "source_id": "LECTURE_680818_RC1_MONTREAL_S03",
+    "lecture_id": "680818_RC1_MONTREAL",
+    "title": "Room Conversation [First Devotees Going to London on Evening Before Their Departure]",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "680818_RC1_MONTREAL_S03",
+    "segment_index": 3,
+    "total_segments": 9,
+    "previous_segment_id": "680818_RC1_MONTREAL_S02",
+    "next_segment_id": "680818_RC1_MONTREAL_S04",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 680818_RC1_MONTREAL_S03>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 680818_RC1_MONTREAL_S03>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "no_specific_textual_basis",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "metadata",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 90,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 90,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": "Room conversation on eve of first devotees' departure for London",
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "Primarily English; one Bengali folk proverb quoted (pare dhana parke diye nija labha cora).",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); devotees as audience participants",
+    "section_type": "lecture_segment",
+    "date": "1968-08-18",
+    "place": "Montreal",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "680818_RC1_MONTREAL / segment S03",
+    "canonical_source_reference": "Room Conversation, Montreal, August 18, 1968, segment 3",
+    "raw_text_ref": "LECTURE_680818_RC1_MONTREAL_S03 target segment",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": "KCKE pipeline",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "680818_RC1_MONTREAL",
+    "lecture_title": "Room Conversation [First Devotees Going to London on Evening Before Their Departure]",
+    "date_iso": "1968-08-18",
+    "location": "Montreal",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "680818_RC1_MONTREAL_S03",
+    "segment_index": 3,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Prabhupāda and devotees discuss travel logistics (devotees departing for London by taxi, Prabhupāda's own uncertain plan re Vancouver), rental of a building/apartment for twelve months vs one month, and Prabhupāda quotes a Bengali proverb — 'pare dhana parke diye nija labha cora' — warning against taking responsibility for someone where there is no connection.",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "general_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 85,
+    "speaker_turns": [
+      {
+        "turn_id": "680818_RC1_MONTREAL_S03_T001",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Prabhupāda's turns across S03: travel/program discussion, rental discussion, and the Bengali proverb with its warning.",
+        "source_text_reference": "S03 Prabhupāda turns",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "680818_RC1_MONTREAL_S03_T002",
+        "speaker": "Janārdana",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Janārdana's logistical replies about busy season, universities, rental terms (twelve months vs one month).",
+        "source_text_reference": "S03 Janārdana turns",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "680818_RC1_MONTREAL_S03_T003",
+        "speaker": "Yamunā / Mālatī / Gurudāsa / Śāradīyā / Devotee (2)",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Devotees' logistical replies about departure time, taxis, baggage, schooling.",
+        "source_text_reference": "S03 devotee turns",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "LECTURE_680818_RC1_MONTREAL_S03",
+    "paragraphs": [
+      {
+        "paragraph_id": "680818_RC1_MONTREAL_S03_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "Logistical discussion: busy season, departure, taxis, Vancouver uncertainty, universities, rental terms.",
+        "source_text_reference": "S03 opening through rental discussion",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "680818_RC1_MONTREAL_S03_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "'...pare dhana parke diye nija labha cora: \"I borrowed something from you, and I lend him. He does not pay me, and I become thief.\" ... So that means this is warning: One should not do like that. One should not take responsibility for a person where there is no connection.'",
+        "source_text_reference": "S03 closing proverb and warning",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "680818_RC1_MONTREAL_S03_SEG",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation Montreal 1968-08-18, Segment 3",
+      "work_id": "680818_RC1_MONTREAL",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 3,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "680818_RC1_MONTREAL_S03"
+      ],
+      "parent_node_id": "680818_RC1_MONTREAL",
+      "source_text_reference": "S03 full segment",
+      "canonical_source_reference": "Room Conversation, Montreal, August 18, 1968, segment 3",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment boundaries and identity explicit in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true
+    },
+    {
+      "source_structure_node_id": "680818_RC1_MONTREAL_S03_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn (S03)",
+      "work_id": "680818_RC1_MONTREAL",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "680818_RC1_MONTREAL_S03"
+      ],
+      "parent_node_id": "680818_RC1_MONTREAL_S03_SEG",
+      "source_text_reference": "S03 Prabhupāda turns",
+      "canonical_source_reference": "Room Conversation, Montreal, August 18, 1968, segment 3",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda clearly attributed as primary speaker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true
+    },
+    {
+      "source_structure_node_id": "680818_RC1_MONTREAL_S03_CIT_001",
+      "node_type": "ScripturalCitation",
+      "label": "Bengali proverb: pare dhana parke diye nija labha cora",
+      "work_id": "680818_RC1_MONTREAL",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "680818_RC1_MONTREAL_S03"
+      ],
+      "parent_node_id": "680818_RC1_MONTREAL_S03_T001",
+      "source_text_reference": "S03 closing proverb",
+      "canonical_source_reference": "Bengali folk proverb quoted in Room Conversation, Montreal, 1968-08-18",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Proverb source/classification uncertain; transcription has two spellings.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "680818_RC1_MONTREAL_S03_IC_001",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "\"So that means this is warning: One should not do like that. One should not take responsibility for a person where there is no connection.\"",
+      "english_rendering_for_retrieval": "Do not take responsibility for a person where there is no connection; otherwise, like one who lends out borrowed wealth and is not repaid, you become implicated as a thief.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "680818_RC1_MONTREAL_S03"
+      ],
+      "parent_ref": "680818_RC1_MONTREAL_S03_T001",
+      "parent_paragraph_id": "680818_RC1_MONTREAL_S03_P002",
+      "chunk_sequence_number": 1,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "*...pare dhana parke diye nija labha cora:* \"I borrowed something from you, and I lend him. He does not pay me, and I become thief.\" ... So that means this is warning: One should not do like that. One should not take responsibility for a person where there is no connection.",
+      "source_text_reference": "S03 closing proverb and warning",
+      "summary": "Prabhupāda quotes a Bengali proverb and draws the warning not to assume responsibility for someone with whom one has no genuine connection.",
+      "answers_questions": [
+        "Why should one not take responsibility for a person where there is no connection?"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Sociology",
+        "Leadership and Political Science"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "680818_RC1_MONTREAL_S03_CL_001"
+      ],
+      "relationship_ids": [
+        "680818_RC1_MONTREAL_S03_REL_001",
+        "680818_RC1_MONTREAL_S03_REL_002",
+        "680818_RC1_MONTREAL_S03_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "680818_RC1_MONTREAL_S03_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Teaching is explicit in the segment; proverb source and exact wording need verification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_attribution_method": "sole_speaker_in_segment"
+    }
+  ],
+  "sanskrit_terms": [],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_ResponsibilityWithoutConnection",
+      "label": "Taking responsibility without genuine connection",
+      "type": "domain_concept",
+      "aliases": [
+        "undue liability",
+        "responsibility where there is no connection"
+      ],
+      "sanskrit_labels": [],
+      "description": "The imprudent assumption of liability or responsibility on behalf of a person with whom one has no real relationship, illustrated by lending out borrowed wealth and being held as a thief when it is not repaid.",
+      "canonical_definition": "A warning principle: one should not accept responsibility for a person where there is no genuine connection, lest one become implicated through another's default.",
+      "definition_source_refs": [
+        "680818_RC1_MONTREAL_S03_P002"
+      ],
+      "source_occurrence_refs": [
+        "680818_RC1_MONTREAL_S03_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "680818_RC1_MONTREAL_S03_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "680818_RC1_MONTREAL_S03_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "680818_RC1_MONTREAL_S03_INS_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_PrudenceInObligation",
+        "Concept_AvoidUndueLiability"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept directly derived from the segment; per-segment mode, registry resolution deferred.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "680818_RC1_MONTREAL_S03_CL_001",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "\"So that means this is warning: One should not do like that. One should not take responsibility for a person where there is no connection.\"",
+      "english_rendering_for_retrieval": "One should not take responsibility for a person where there is no connection.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "680818_RC1_MONTREAL_S03"
+      ],
+      "claim_text": "One should not take responsibility for a person where there is no genuine connection; doing so risks being implicated, as in lending out borrowed wealth and being held as a thief when not repaid.",
+      "claim_type": "practical",
+      "source_text_reference": "S03 closing proverb and warning",
+      "basis_chunk_ids": [
+        "680818_RC1_MONTREAL_S03_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "680818_RC1_MONTREAL_S03_EV_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the warning explicitly in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_attribution_method": "sole_speaker_in_segment"
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "680818_RC1_MONTREAL_S03_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "680818_RC1_MONTREAL_S03"
+      ],
+      "source_node_id": "680818_RC1_MONTREAL_S03_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "680818_RC1_MONTREAL_S03_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 closing proverb and warning",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "680818_RC1_MONTREAL_S03_EV_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct attribution of the warning to Prabhupāda in this turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "680818_RC1_MONTREAL_S03_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "680818_RC1_MONTREAL_S03"
+      ],
+      "source_node_id": "680818_RC1_MONTREAL_S03_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "680818_RC1_MONTREAL_S03_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S03 closing proverb",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "680818_RC1_MONTREAL_S03_EV_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda clearly quotes the Bengali proverb in this turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted item is a cultural proverb, not scripture; classification needs verification.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "680818_RC1_MONTREAL_S03_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "680818_RC1_MONTREAL_S03"
+      ],
+      "source_node_id": "680818_RC1_MONTREAL_S03_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "680818_RC1_MONTREAL_S03_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 closing proverb and warning",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "680818_RC1_MONTREAL_S03_EV_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "The proverb is used to illustrate the warning claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "680818_RC1_MONTREAL_S03_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "680818_RC1_MONTREAL_S03"
+      ],
+      "source_node_id": "680818_RC1_MONTREAL_S03_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "IS_BASED_ON",
+      "target_node_id": "680818_RC1_MONTREAL_S03_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 closing proverb and warning",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "680818_RC1_MONTREAL_S03_EV_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "The avoidance instruction rests directly on the warning claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "680818_RC1_MONTREAL_S03_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "680818_RC1_MONTREAL_S03"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S03 closing proverb and warning",
+      "canonical_source_reference": "Room Conversation, Montreal, August 18, 1968, segment 3",
+      "raw_text_pointer": "680818_RC1_MONTREAL_S03_P002",
+      "short_evidence_phrase": "One should not take responsibility for a person where there is no connection.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation of Prabhupāda's statement in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_attribution_method": "sole_speaker_in_segment",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "680818_RC1_MONTREAL_S03_CIT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "680818_RC1_MONTREAL_S03"
+      ],
+      "citation_scope": "lecture_segment",
+      "source_name": "Bengali folk proverb",
+      "source_reference": "Bengali proverb (unidentified canonical source)",
+      "citation_text_or_pointer": "pare dhana parke diye nija labha cora",
+      "quoted_text_as_appears": "pare dhana parke diye nija labha cora / pare dhana parke diya nija labha cora",
+      "quoted_text_iast": null,
+      "quoted_text_devanagari": null,
+      "quoted_translation": "I borrowed something from you, and I lend him. He does not pay me, and I become thief.",
+      "citation_marker_text": "pare dhana parke diye nija labha cora",
+      "appears_in_paragraph_id": "680818_RC1_MONTREAL_S03_P002",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "680818_RC1_MONTREAL_S03_T001"
+      ],
+      "citation_function": "illustrates_point",
+      "supports_claim_ids": [
+        "680818_RC1_MONTREAL_S03_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_ResponsibilityWithoutConnection"
+      ],
+      "normalized_reference_candidate": null,
+      "quoted_source_work_type": "other_sastra",
+      "quoted_source_category": "cultural_devotional_song",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "unknown",
+      "quoted_source_original_language": "Bengali",
+      "quoted_text_language_code": "bn",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "folk proverb",
+      "quoted_source_opening_words": "pare dhana parke",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": null,
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 45,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S03 closing proverb",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "CULT1",
+      "authority_family": "CULTURAL_PREACHING_SUPPORT",
+      "confidence_score_percent": 60,
+      "confidence_band": "low",
+      "confidence_reason": "A Bengali folk proverb (not scripture or ācārya work); exact source and classification uncertain; two transcribed spellings.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "CULT1",
+      "quoted_source_authority_family": "CULTURAL_PREACHING_SUPPORT",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "680818_RC1_MONTREAL_S03_ANALOGY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "680818_RC1_MONTREAL_S03"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "cultural_example",
+      "title_or_label": "Lending borrowed wealth and becoming a thief",
+      "source_domain": "Borrowing and lending of money",
+      "target_domain": "Taking undue responsibility for a person without real connection",
+      "analogy_summary": "One borrows wealth from A and lends it to B; when B does not repay, the borrower is held accountable as a thief — illustrating the danger of accepting responsibility where there is no genuine connection.",
+      "illustrates_claim_ids": [
+        "680818_RC1_MONTREAL_S03_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_ResponsibilityWithoutConnection"
+      ],
+      "source_text_reference": "S03 closing proverb and warning",
+      "limitations": "A folk financial proverb; applies to prudence in obligations, not a doctrinal rule.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "The comparison is explicitly drawn by Prabhupāda in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_attribution_method": "sole_speaker_in_segment",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true
+    }
+  ],
+  "refuted_views": [],
+  "process_chains": [],
+  "instructions": [
+    {
+      "instruction_id": "680818_RC1_MONTREAL_S03_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "680818_RC1_MONTREAL_S03"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "avoidance_instruction",
+      "instruction": "Do not take responsibility for a person where there is no genuine connection.",
+      "basis_claim_ids": [
+        "680818_RC1_MONTREAL_S03_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_ResponsibilityWithoutConnection"
+      ],
+      "source_text_reference": "S03 closing proverb and warning",
+      "application_domains": [
+        "devotee_training",
+        "management",
+        "social_conduct"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda explicitly frames it as a warning/instruction, though contextual to the rental discussion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_attribution_method": "sole_speaker_in_segment",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true
+    }
+  ],
+  "stories_or_events": [],
+  "domain_tags": [
+    "Ethics and Character",
+    "Sociology",
+    "Leadership and Political Science",
+    "Preaching and Mission Layer"
+  ],
+  "siddhanta_validation_flags": [],
+  "source_gap_report": [
+    {
+      "gap_type": "UNIDENTIFIED_QUOTED_SOURCE",
+      "detail": "The Bengali proverb 'pare dhana parke diye nija labha cora' has no identified canonical source; it is treated as a cultural proverb pending verification.",
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "gap_type": "TRANSCRIPTION_VARIANT",
+      "detail": "Proverb appears with two spellings ('diye' and 'diya'); exact wording needs verification.",
+      "review_priority": "P2_MEDIUM"
+    },
+    {
+      "gap_type": "AUTHORITY_CODE_DISCREPANCY",
+      "detail": "Lecture metadata assigns P0C (room conversation) while the input speaker_turn carried P0B. Defaulted to P0C per room_conversation category; flagged for review.",
+      "review_priority": "P2_MEDIUM"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "warning_type": "MOSTLY_LOGISTICAL_SEGMENT",
+      "issue": "The majority of this segment is logistical/travel/rental conversation with no extractable doctrine; only the closing proverb yields a teaching claim, concept, analogy and instruction. Empty process_chains, refuted_views, and stories_or_events arrays reflect genuine absence of such material.",
+      "review_priority": "P3_LOW"
+    },
+    {
+      "warning_type": "QUOTED_SOURCE_CLASSIFICATION_UNCERTAIN",
+      "issue": "Proverb classified as cultural (CULT1) with NEEDS_SOURCE_VERIFICATION; it may be a folk saying rather than a devotional song.",
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 2,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 1,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "WARNING",
+    "citation_occurrence_normalization_status": "WARNING",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "NOT_APPLICABLE",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P2_MEDIUM",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "WARNING",
+    "blocking_issues": [],
+    "warnings": [
+      "Segment is predominantly logistical; single teaching extracted from closing proverb.",
+      "Quoted proverb source/classification needs verification."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "680818_RC1_MONTREAL_S03_XLINK_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "680818_RC1_MONTREAL_S03_SEG",
+      "to_segment_id": "680818_RC1_MONTREAL_S02",
+      "to_reference_hint": "Building/press and speaking-engagement logistics continued from S02",
+      "evidence_span_or_pointer": "\"So what is your next program here?\" / university and church engagement discussion.",
+      "confidence_score_percent": 70,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Topic of engagements/building continues across segments; inferred from context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "680818_RC1_MONTREAL_S03_XLINK_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "680818_RC1_MONTREAL_S03_SEG",
+      "to_segment_id": "680818_RC1_MONTREAL_S04",
+      "to_reference_hint": "Building/center search continues into S04",
+      "evidence_span_or_pointer": "\"Maybe I'll find a place on the other side of the mountain for you...\"",
+      "confidence_score_percent": 70,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Building discussion resumes in S04; inferred from context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "Nothing unrepresentable emerged; the segment is logistical conversation plus one cultural proverb that fits existing node/relationship/chunk types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_680818_RC1_MONTREAL_S03",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept IDs use canonical registry naming (Concept_*) per global registry rule; all source-specific IDs use the segment prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "none",
+    "senior_review_required": false,
+    "safe_rewording_suggestion": null,
+    "notes": "No doctrinally sensitive material; teaching is an ethical/prudential maxim."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONV_AUTHORITY_AND_SPEAKER_BACKFILL",
+      "detail": "authority fields reset from manifest (P0C): 0; speaker resolved from transcript turn labels: 5; unresolved: 0.",
+      "repaired_by": "backfill_conv_speaker_authority.py",
+      "repaired_at": "2026-10-15T10:03:31"
+    },
+    {
+      "repair_type": "CONV_AUTHORITY_AND_SPEAKER_BACKFILL",
+      "detail": "authority fields reset from manifest (P0C): 9; speaker resolved from transcript turn labels: 0; unresolved: 0.",
+      "repaired_by": "backfill_conv_speaker_authority.py",
+      "repaired_at": "2026-10-20T08:38:58"
+    },
+    {
+      "repair_type": "CONV_AUTHORITY_AND_SPEAKER_BACKFILL",
+      "detail": "authority fields reset from manifest (P0C): 15; speaker resolved from transcript turn labels: 0; unresolved: 0.",
+      "repaired_by": "backfill_conv_speaker_authority.py",
+      "repaired_at": "2026-10-20T08:41:07"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Verify the canonical source and exact wording of the Bengali proverb.",
+      "Reconcile P0C vs P0B authority discrepancy between metadata and input turn."
+    ],
+    "minor_improvements": [
+      "Add char offsets once available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "excellent",
+    "recommended_action": "approve_for_staging"
+  }
+}

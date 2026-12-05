@@ -1,0 +1,2981 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 99,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "661031_BG_8_15_NEW_YORK_S04",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.266",
+    "source_manifest": "661031_BG_8_15_NEW_YORK.json",
+    "prompt_version": "05_LECTURE_AUDIO_COMPLETE_PROMPT_v9_4"
+  },
+  "source_record": {
+    "source_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04",
+    "lecture_id": "661031_BG_8_15_NEW_YORK",
+    "title": "Bhagavad-gītā 8.15–20",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "661031_BG_8_15_NEW_YORK_S04",
+    "segment_index": 4,
+    "total_segments": 7,
+    "previous_segment_id": "661031_BG_8_15_NEW_YORK_S03",
+    "next_segment_id": "661031_BG_8_15_NEW_YORK_S05",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 661031_BG_8_15_NEW_YORK_S04>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 661031_BG_8_15_NEW_YORK_S04>>>",
+    "lecture_topic_refs": [
+      "BG_8_15",
+      "BG_8_16",
+      "BG_8_17",
+      "BG_8_18",
+      "BG_8_19",
+      "BG_8_20"
+    ],
+    "lecture_category_type": "regular_scripture_class",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "verse_range_based",
+    "lecture_basis_refs": [
+      "BG_8_16",
+      "BG_8_17"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 92,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 98,
+    "occasion_context": {
+      "occasion_type": null,
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "mixed"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English lecture with quoted Sanskrit verses (BG 8.16, BG 8.17, SB 7.5.31 fragment) in IAST transliteration.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "BG",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda",
+    "section_type": "lecture_segment",
+    "date": "1966-10-31",
+    "place": "New York",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "661031_BG_8_15_NEW_YORK_S04",
+    "canonical_source_reference": "Bhagavad-gītā 8.15–20 Lecture, New York, October 31, 1966, Segment 4",
+    "raw_text_ref": "LECTURE_661031_BG_8_15_NEW_YORK_S04_transcript",
+    "verification_status": "unverified",
+    "authority_code": "P0B",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "661031_BG_8_15_NEW_YORK",
+    "lecture_title": "Bhagavad-gītā 8.15–20",
+    "date_iso": "1966-10-31",
+    "location": "New York",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "661031_BG_8_15_NEW_YORK_S04",
+    "segment_index": 4,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "They do not know that their interest, self-interest, is how to get that eternal, blissful life in the spiritual planets... Unless you go into the spiritual planets, there is no escape from death.",
+    "verse_refs": [
+      "BG_8_15"
+    ],
+    "segment_discussed_refs": [
+      "BG_8_16",
+      "BG_8_17",
+      "SB_7_5_31"
+    ],
+    "target_segment_basis_type": "verse_expounding",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [
+      "BG_8_16",
+      "BG_8_17"
+    ],
+    "basis_ref_confidence_score_percent": 92,
+    "speaker_turns": [
+      {
+        "turn_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_T001",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "They do not know that their interest, self-interest, is how to get that eternal, blissful life in the spiritual planets... Unless you go into the spiritual planets, there is no escape from death.",
+        "source_text_reference": "S04 turn 1",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "661031_BG_8_15_NEW_YORK_S04",
+    "paragraphs": [
+      {
+        "paragraph_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "They do not know that their interest, self-interest, is how to get that eternal, blissful life in the spiritual planets... I do not know where I am going.",
+        "source_text_reference": "S04 para 1",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "Therefore the solution is that we should not spoil our energy for having a skyscraper. We should employ our energy to elevate ourselves to Kṛṣṇa consciousness... That is the process.",
+        "source_text_reference": "S04 para 2",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_P003",
+        "paragraph_number": 3,
+        "paragraph_text_or_pointer": "So Kṛṣṇa consciousness is the necessity. It is not a religious formula or some spiritual recreation. No... He's stressing again and again.",
+        "source_text_reference": "S04 para 3",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_P004",
+        "paragraph_number": 4,
+        "paragraph_text_or_pointer": "Then you may ask... Somebody likes that 'We shall go to the heavenly planet or this planet, that planet.'",
+        "source_text_reference": "S04 para 4",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_P005",
+        "paragraph_number": 5,
+        "paragraph_text_or_pointer": "Now, here is a nice description of the highest planet of this universe... after so many years, millions and trillions of years' life, you'll have to die. Death is there... Unless you go into the spiritual planets, there is no escape from death.",
+        "source_text_reference": "S04 para 5",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04",
+      "node_type": "LectureSegment",
+      "label": "BG 8.15 Lecture New York Segment 4",
+      "work_id": "661031_BG_8_15_NEW_YORK",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_8_16",
+        "BG_8_17"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "parent_node_id": "661031_BG_8_15_NEW_YORK",
+      "source_text_reference": "S04",
+      "canonical_source_reference": "BG 8.15–20 Lecture, New York, 1966-10-31, Segment 4",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 97,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries clearly provided by target markers and metadata.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn S04",
+      "work_id": "661031_BG_8_15_NEW_YORK",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_8_16",
+        "BG_8_17"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "parent_node_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04",
+      "source_text_reference": "S04 turn 1",
+      "canonical_source_reference": "BG 8.15–20 Lecture, New York, 1966-10-31, Segment 4, Turn 1",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 96,
+      "confidence_band": "high",
+      "confidence_reason": "Single Prabhupāda monologue turn; speaker unambiguous from context.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_IC_001",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "They do not know that their interest, self-interest, is how to get that eternal, blissful life in the spiritual planets. That is his interest. Why they have forgotten? Durāśayā ye bahir-artha-māninaḥ. The people have been entrapped by this material glimmer, by skyscraper and big factories and political activities...",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "parent_ref": "LECTURE_661031_BG_8_15_NEW_YORK_S04_P001",
+      "parent_paragraph_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "They do not know that their interest, self-interest, is how to get that eternal, blissful life in the spiritual planets... The people have been entrapped by this material glimmer, by skyscraper and big factories and political activities... although he cannot live.",
+      "source_text_reference": "S04 para 1",
+      "summary": "Living beings have forgotten their real self-interest (attaining eternal blissful life in the spiritual planets) because they are entrapped by material attractions, even knowing they cannot permanently remain.",
+      "answers_questions": [
+        "What is the real self-interest of a living being?",
+        "Why have people forgotten it?"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Psychology",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_001",
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_REL_001",
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated in the segment with a supporting scriptural fragment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_IC_002",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Therefore the solution is that we should not spoil our energy for having a skyscraper. We should employ our energy to elevate ourselves to Kṛṣṇa consciousness so that we can, after leaving this material body, we can enter into that spiritual planet. That is the process.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_8_16"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "parent_ref": "LECTURE_661031_BG_8_15_NEW_YORK_S04_P002",
+      "parent_paragraph_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_P002",
+      "chunk_sequence_number": 2,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Therefore the solution is that we should not spoil our energy for having a skyscraper. We should employ our energy to elevate ourselves to Kṛṣṇa consciousness so that we can, after leaving this material body, we can enter into that spiritual planet.",
+      "source_text_reference": "S04 para 2",
+      "summary": "The prescribed solution is to not waste energy on material constructions but to use it to advance in Kṛṣṇa consciousness so as to enter a spiritual planet after death.",
+      "answers_questions": [
+        "What is the solution to material entanglement?"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Soteriology",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit practical conclusion stated by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_IC_003",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So Kṛṣṇa consciousness is the necessity. It is not a religious formula or some spiritual recreation. No. It is the most important thing that we should imbibe in our life. Mām upetya tu kaunteya punar janma na vidyate. He's stressing again and again.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_8_16"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "parent_ref": "LECTURE_661031_BG_8_15_NEW_YORK_S04_P003",
+      "parent_paragraph_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_P003",
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "So Kṛṣṇa consciousness is the necessity. It is not a religious formula or some spiritual recreation. No. It is the most important thing that we should imbibe in our life.",
+      "source_text_reference": "S04 para 3",
+      "summary": "Kṛṣṇa consciousness is a necessity and the most important thing to imbibe — not merely a religious formula or spiritual recreation.",
+      "answers_questions": [
+        "What is the status of Kṛṣṇa consciousness in human life?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_REL_005",
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated, with quoted verse support (BG 8.16).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_IC_004",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Then you may ask, 'Then why people are so much anxious to go to the other planets?'... Because there are many yogīs and many philosophers, they aim at being elevated to the higher planets by their yogic process. Why? Because the facilities of life in the higher planets are more than in this planet.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_8_16",
+        "BG_8_17"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "parent_ref": "LECTURE_661031_BG_8_15_NEW_YORK_S04_P004",
+      "parent_paragraph_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_P004",
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Because there are many yogīs and many philosophers, they aim at being elevated to the higher planets by their yogic process. Why? Because the facilities of life in the higher planets are more than in this planet. The duration of life, the enjoyment and the amenities and everything is better, thousand times better.",
+      "source_text_reference": "S04 para 4",
+      "summary": "Many yogīs and philosophers aim at elevation to higher planets by yogic process because the facilities, duration of life, and enjoyment there are far greater than on earth.",
+      "answers_questions": [
+        "Why are people/yogīs anxious to reach higher planets?"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Comparative Philosophy",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated explanatory claim; refers to Śrīmad-Bhāgavatam as source of descriptions.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_IC_005",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "One yuga means forty-three lakhs of years... That 4,300,000 of years, just multiply it by another one thousand... That is calculated to be twelve hours of Brahmā... Similarly, another twelve hours night, same period. So that becomes one complete twenty-four hours of Brahmā... one hundred years duration of life is there.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_8_17"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "parent_ref": "LECTURE_661031_BG_8_15_NEW_YORK_S04_P005",
+      "parent_paragraph_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_P005",
+      "chunk_sequence_number": 5,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "One yuga means forty-three lakhs (4,300,000) of years; a thousand such yugas is twelve hours (one day) of Brahmā; another twelve hours is his night, making twenty-four hours; such months, years, and one hundred years is Brahmā's lifespan.",
+      "source_text_reference": "S04 para 5",
+      "summary": "Vedic cosmological time calculation: one yuga = 4,300,000 years; 1000 yugas = one day (12 hrs) of Brahmā; day + night = 24 hrs; Brahmā lives 100 such years.",
+      "answers_questions": [
+        "How long is Brahmā's day and lifespan?"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_REL_008"
+      ],
+      "process_chain_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Cosmological calculation explicitly given; verbal arithmetic slightly loose but clearly stated and grounded in BG 8.17.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_IC_006",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "But still, after so many years, millions and trillions of years' life, you'll have to die. Death is there. Death, you cannot... Unless you go into the spiritual planets, there is no escape from death.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_8_16",
+        "BG_8_17"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "parent_ref": "LECTURE_661031_BG_8_15_NEW_YORK_S04_P005",
+      "parent_paragraph_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_P005",
+      "chunk_sequence_number": 6,
+      "chunk_type": "SIDDHANTA_CONCLUSION",
+      "chunk_text_or_pointer": "But still, after so many years, millions and trillions of years' life, you'll have to die. Death is there... Unless you go into the spiritual planets, there is no escape from death.",
+      "source_text_reference": "S04 para 5",
+      "summary": "Even the enormously long life on Brahmaloka ends in death; only by attaining the spiritual planets is there escape from death.",
+      "answers_questions": [
+        "Is even Brahmaloka life free from death?",
+        "How does one escape death entirely?"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Soteriology",
+        "Ontology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Clear doctrinal conclusion stated directly, aligned with BG 8.16.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_ST_001",
+      "applies_to_verse_ids": [
+        "BG_8_17"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "yuga",
+      "legacy_transliteration": null,
+      "base_form": "yuga",
+      "english_gloss": "an age; here glossed by Prabhupāda as 4,300,000 years (a mahā-yuga cycle)",
+      "grammar_note": null,
+      "source_text_reference": "S04 para 5",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Yuga",
+        "Concept_Brahmaloka"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_ST_002"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Term explicitly defined in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_ST_002",
+      "applies_to_verse_ids": [
+        "BG_8_17"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "sahasra",
+      "legacy_transliteration": null,
+      "base_form": "sahasra",
+      "english_gloss": "thousand",
+      "grammar_note": null,
+      "source_text_reference": "S04 para 5",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Yuga"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_ST_001"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly glossed 'sahasra means thousand'.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_ST_003",
+      "applies_to_verse_ids": [
+        "BG_8_17"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "Brahmaloka",
+      "legacy_transliteration": null,
+      "base_form": "brahmaloka",
+      "english_gloss": "the highest planet in the material universe, abode of Brahmā",
+      "grammar_note": null,
+      "source_text_reference": "S04 para 4-5",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Brahmaloka",
+        "Concept_HigherPlanets"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named and described as the highest planet of the universe.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_ST_004",
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "bahir-artha-māninaḥ",
+      "legacy_transliteration": null,
+      "base_form": "bahir-artha-mānin",
+      "english_gloss": "those who consider external (material) things to be the goal/interest",
+      "grammar_note": "compound occurring in the quoted SB 7.5.31 fragment 'durāśayā ye bahir-artha-māninaḥ'",
+      "source_text_reference": "S04 para 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_MaterialEntanglement"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Term appears in a quoted scripture fragment; gloss inferred, not explicitly given in this segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_SpiritualPlanets",
+      "label": "Spiritual Planets",
+      "type": "theological_entity",
+      "aliases": [
+        "spiritual planet",
+        "abode of Kṛṣṇa",
+        "spiritual kingdom"
+      ],
+      "sanskrit_labels": [],
+      "description": "Eternal planets in the spiritual world where life is eternal and blissful; attaining them ends repeated birth and death.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 para 1-2, 5"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_IC_001",
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_001",
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_INS_001"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Cosmology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_VaikunthaPlanets",
+        "Concept_SpiritualWorld",
+        "Concept_AbodeOfKrishna"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Central concept discussed repeatedly in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaConsciousness",
+      "label": "Kṛṣṇa Consciousness",
+      "type": "practice",
+      "aliases": [
+        "Krishna consciousness",
+        "KC"
+      ],
+      "sanskrit_labels": [],
+      "description": "The process of elevating one's consciousness to Kṛṣṇa, presented as a necessity and the most important thing to imbibe, enabling entry into a spiritual planet after death.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 para 2-3"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_IC_002",
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_004",
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_INS_001",
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_INS_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrsnaConsciousness",
+        "Concept_DevotionalService",
+        "Concept_Bhakti"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly named and characterized in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialEntanglement",
+      "label": "Material Entanglement (Bodily/Material Glimmer)",
+      "type": "state",
+      "aliases": [
+        "material glimmer",
+        "entrapment in matter",
+        "bahir-artha-mānin condition"
+      ],
+      "sanskrit_labels": [
+        "bahir-artha-māninaḥ"
+      ],
+      "description": "The conditioned state in which living beings, attracted by material constructions (skyscrapers, factories, politics), forget their real self-interest of returning to the spiritual world.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 para 1"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_IC_001"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_ST_004"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Consciousness Studies",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Maya",
+        "Concept_MaterialAttachment",
+        "Concept_Illusion"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Concept clearly described with modern examples.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Brahmaloka",
+      "label": "Brahmaloka",
+      "type": "place",
+      "aliases": [
+        "highest planet of the universe",
+        "abode of Brahmā"
+      ],
+      "sanskrit_labels": [
+        "Brahmaloka"
+      ],
+      "description": "The topmost material planet, where the duration of life is a hundred years of Brahmā, yet still subject to death.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 para 4-5"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_ST_003"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_007",
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Satyaloka",
+        "Concept_HighestMaterialPlanet"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Named and described with lifespan calculation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Brahma",
+      "label": "Brahmā",
+      "type": "person",
+      "aliases": [
+        "Lord Brahmā",
+        "the supreme person in Brahmaloka"
+      ],
+      "sanskrit_labels": [
+        "Brahmā"
+      ],
+      "description": "The presiding demigod of Brahmaloka whose day and night measure the vast cosmic time cycles referenced in BG 8.17.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 para 5"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_LordBrahma",
+        "Concept_Brahma_Creator"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Named person whose time cycle is described.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa",
+      "type": "theological_entity",
+      "aliases": [
+        "Kṛṣṇa",
+        "the Supreme Lord",
+        "Bhagavān"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa"
+      ],
+      "description": "The Supreme Personality of Godhead; attaining His abode (mām upetya) ends rebirth. Speaker of the Bhagavad-gītā quoted in this segment.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 para 3"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krsna",
+        "Concept_SupremeLord",
+        "Concept_Bhagavan"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Kṛṣṇa-tattva referenced; sensitive topic requires senior review per doctrinal rule.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Yuga",
+      "label": "Yuga (Cosmic Age)",
+      "type": "domain_concept",
+      "aliases": [
+        "age",
+        "mahā-yuga"
+      ],
+      "sanskrit_labels": [
+        "yuga"
+      ],
+      "description": "A cosmic time unit; glossed in the segment as 4,300,000 years, used to compute the day of Brahmā.",
+      "canonical_definition": "One yuga = 4,300,000 years (as stated by Prabhupāda in this segment).",
+      "definition_source_refs": [
+        "S04 para 5"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_ST_001",
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_ST_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MahaYuga",
+        "Concept_CosmicTime"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly defined; numeric figure to be verified against standard scriptural calculation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HigherPlanets",
+      "label": "Higher Planets (Heavenly Planets)",
+      "type": "place",
+      "aliases": [
+        "heavenly planets",
+        "other planets"
+      ],
+      "sanskrit_labels": [],
+      "description": "Superior material planets sought by yogīs and philosophers for greater duration of life and enjoyment, yet still within the cycle of birth and death.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 para 4"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Anthropology of Life Forms"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Svargaloka",
+        "Concept_HeavenlyPlanets"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "high",
+      "confidence_reason": "Described as sought-after material destinations.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_RealSelfInterest",
+      "label": "Real Self-Interest",
+      "type": "domain_concept",
+      "aliases": [
+        "svārtha-gati",
+        "real interest"
+      ],
+      "sanskrit_labels": [],
+      "description": "The living being's true self-interest: attaining eternal blissful life in the spiritual planets, which the materially entrapped have forgotten.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 para 1"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Psychology",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SvarthaGati",
+        "Concept_UltimateGoalOfLife"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly articulated theme opening the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Yogis",
+      "label": "Yogīs and Philosophers (aiming at higher planets)",
+      "type": "person",
+      "aliases": [
+        "yogīs",
+        "philosophers"
+      ],
+      "sanskrit_labels": [
+        "yogī"
+      ],
+      "description": "Practitioners who aim, through yogic process, at elevation to higher material planets for their greater facilities of life.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 para 4"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Yogi",
+        "Concept_Philosophers"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "high",
+      "confidence_reason": "Named group described in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Death",
+      "label": "Death (in the material world)",
+      "type": "state",
+      "aliases": [
+        "death",
+        "mṛtyu"
+      ],
+      "sanskrit_labels": [],
+      "description": "The inevitable end of even the longest material lifespan (Brahmā's), avoidable only by attaining the spiritual planets.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 para 5"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Eschatology",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Mrtyu",
+        "Concept_RepeatedBirthAndDeath"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Central conclusion of the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SrimadBhagavatam_Work",
+      "label": "Śrīmad-Bhāgavatam (as referenced source)",
+      "type": "other",
+      "aliases": [
+        "Śrīmad-Bhāgavatam",
+        "Bhāgavata"
+      ],
+      "sanskrit_labels": [],
+      "description": "Scriptural work cited in the segment as the source of descriptions of other/higher planets.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 para 4"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Work_SrimadBhagavatam"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "high",
+      "confidence_reason": "Named as source of planetary descriptions; general reference (not a specific verse quote here).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_001",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "They do not know that their interest, self-interest, is how to get that eternal, blissful life in the spiritual planets. That is his interest.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "claim_text": "The real self-interest of the living being is to attain eternal, blissful life in the spiritual planets.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 para 1",
+      "basis_chunk_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Epistemology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda; supported by SB 7.5.31 fragment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_002",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The people have been entrapped by this material glimmer, by skyscraper and big factories and political activities... although he cannot live.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "claim_text": "People have forgotten their real self-interest because they are entrapped by material attractions (skyscrapers, factories, politics), even though they know they cannot permanently remain.",
+      "claim_type": "psychological",
+      "source_text_reference": "S04 para 1",
+      "basis_chunk_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with concrete examples.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_004",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "We should employ our energy to elevate ourselves to Kṛṣṇa consciousness so that we can, after leaving this material body, we can enter into that spiritual planet. That is the process.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_8_16"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "claim_text": "By employing one's energy to advance in Kṛṣṇa consciousness, one can, after leaving the material body, enter a spiritual planet.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 para 2",
+      "basis_chunk_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated process; supported by BG 8.16 theme.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_005",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So Kṛṣṇa consciousness is the necessity. It is not a religious formula or some spiritual recreation. No. It is the most important thing that we should imbibe in our life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_8_16"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "claim_text": "Kṛṣṇa consciousness is a necessity and the most important thing to imbibe in life — not merely a religious formula or spiritual recreation.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 para 3",
+      "basis_chunk_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly and emphatically stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_006",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Because there are many yogīs and many philosophers, they aim at being elevated to the higher planets by their yogic process... Because the facilities of life in the higher planets are more than in this planet.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_8_17"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "claim_text": "Many yogīs and philosophers aim, through yogic process, at elevation to higher planets because the duration of life, enjoyment, and amenities there are thousands of times greater than on this planet.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 para 4",
+      "basis_chunk_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; references Śrīmad-Bhāgavatam as descriptive source.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_007",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "One yuga means forty-three lakhs of years... multiply it by another one thousand... That is calculated to be twelve hours of Brahmā... one hundred years duration of life is there.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_8_17"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "claim_text": "One yuga is 4,300,000 years; a thousand yugas equals one day (twelve hours) of Brahmā; with an equal night, one full day of Brahmā is twenty-four hours, and Brahmā lives one hundred such years.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 para 5",
+      "basis_chunk_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_IC_005"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_EV_003"
+      ],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly stated cosmological figures grounded in BG 8.17; verbal arithmetic loose, numeric detail flagged for verification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_008",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "But still, after so many years, millions and trillions of years' life, you'll have to die. Death is there... Unless you go into the spiritual planets, there is no escape from death.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_8_16",
+        "BG_8_17"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "claim_text": "Even the enormously long life on the highest material planet ends in death; there is no escape from death unless one attains the spiritual planets.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 para 5",
+      "basis_chunk_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_IC_006"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Soteriology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Clear doctrinal conclusion directly stated, consistent with BG 8.16.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_REL_001",
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "source_node_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 para 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda's teaching turn directly asserts this claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_REL_002",
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "source_node_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 para 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "high",
+      "confidence_reason": "SB 7.5.31 fragment cited to support the entrapment claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_REL_004",
+      "applies_to_verse_ids": [
+        "BG_8_16"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "source_node_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_SpiritualPlanets",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 para 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Soteriology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Employing energy in KC is stated to lead to entering a spiritual planet.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_REL_005",
+      "applies_to_verse_ids": [
+        "BG_8_16"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "source_node_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 para 3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda directly asserts the necessity of Kṛṣṇa consciousness.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_REL_006",
+      "applies_to_verse_ids": [
+        "BG_8_16"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "source_node_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_005",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S04 para 3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda explicitly denies that KC is a mere religious formula or recreation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_REL_007",
+      "applies_to_verse_ids": [
+        "BG_8_17"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "source_node_id": "Concept_Yogis",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_HigherPlanets",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 para 4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "high",
+      "confidence_reason": "Yogīs aim, by yogic process, at elevation to higher planets.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Directional: yogīs (via yogic process) aim toward higher planets.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_REL_008",
+      "applies_to_verse_ids": [
+        "BG_8_17"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "source_node_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_CIT_003",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 para 5",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_EV_003"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "BG 8.17 is quoted to establish the day/lifespan of Brahmā.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_REL_009",
+      "applies_to_verse_ids": [
+        "BG_8_16"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "source_node_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 para 5",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Soteriology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda directly asserts the inevitability of death in the material world.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_REL_010",
+      "applies_to_verse_ids": [
+        "BG_8_16"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "source_node_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_CIT_002",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S04 para 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Soteriology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda quotes the second line of BG 8.16 in this turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_REL_011",
+      "applies_to_verse_ids": [
+        "BG_8_17"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "source_node_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_CIT_003",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S04 para 5",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Cosmology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda recites BG 8.17 with translation in this turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_REL_012",
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "source_node_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S04 para 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Psychology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda quotes the SB 7.5.31 fragment 'durāśayā ye bahir-artha-māninaḥ'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_REL_013",
+      "applies_to_verse_ids": [
+        "BG_8_17"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "source_node_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 para 5",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_EV_003"
+      ],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "high",
+      "confidence_reason": "Human 12-hour day analogy used to explain Brahmā's day.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_EV_001",
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S04 para 1",
+      "canonical_source_reference": "BG 8.15–20 Lecture, New York, 1966-10-31, Segment 4, para 1",
+      "raw_text_pointer": "They do not know that their interest, self-interest, is how to get that eternal, blissful life in the spiritual planets... Durāśayā ye bahir-artha-māninaḥ.",
+      "short_evidence_phrase": "self-interest is eternal life in spiritual planets; entrapped by material glimmer",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim transcript basis for claims CL_001 and CL_002.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_EV_002",
+      "applies_to_verse_ids": [
+        "BG_8_16"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S04 para 2-3, 5",
+      "canonical_source_reference": "BG 8.15–20 Lecture, New York, 1966-10-31, Segment 4, para 2-3",
+      "raw_text_pointer": "We should employ our energy to elevate ourselves to Kṛṣṇa consciousness... So Kṛṣṇa consciousness is the necessity. It is not a religious formula or some spiritual recreation. No... Mām upetya tu kaunteya punar janma na vidyate.",
+      "short_evidence_phrase": "KC is the necessity, not a religious formula; leads to spiritual planet",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 91,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Transcript basis for claims CL_004, CL_005, CL_008.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_EV_003",
+      "applies_to_verse_ids": [
+        "BG_8_17"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S04 para 5",
+      "canonical_source_reference": "Bhagavad-gītā 8.17 (quoted in lecture)",
+      "raw_text_pointer": "sahasra-yuga-paryantam ahar yad brahmaṇo viduḥ rātriṁ yuga-sahasrāntāṁ te 'ho-rātra-vido janāḥ [Bg 8.17]",
+      "short_evidence_phrase": "a thousand ages is Brahmā's day; equal night",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted with translation; grounds cosmology claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_EV_004",
+      "applies_to_verse_ids": [
+        "BG_8_17"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S04 para 4",
+      "canonical_source_reference": "BG 8.15–20 Lecture, New York, 1966-10-31, Segment 4, para 4",
+      "raw_text_pointer": "there are many yogīs and many philosophers, they aim at being elevated to the higher planets by their yogic process... the facilities of life in the higher planets are more than in this planet.",
+      "short_evidence_phrase": "yogīs aim at higher planets for greater facilities",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Transcript basis for claim CL_006.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_CIT_001",
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 7.5.31 (line fragment)",
+      "citation_text_or_pointer": "Durāśayā ye bahir-artha-māninaḥ",
+      "quoted_text_as_appears": "Durāśayā ye bahir-artha-māninaḥ.",
+      "quoted_text_iast": "durāśayā ye bahir-artha-māninaḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Durāśayā ye bahir-artha-māninaḥ",
+      "appears_in_paragraph_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_001",
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_MaterialEntanglement",
+        "Concept_RealSelfInterest"
+      ],
+      "normalized_reference_candidate": "SB_7_5_31",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇa-Dvaipāyana Vyāsa (with Prabhupāda's translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "durāśayā ye bahir-artha-māninaḥ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_7_5_31",
+      "linked_prabhupada_translation_node_candidate_id": "SB_7_5_31_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_7_5_31_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_7_5_31"
+      ],
+      "normalization_confidence_score_percent": 75,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S04 para 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Fragment of a well-known SB verse; reference inferred from the phrase (also fully recited in context segment S03) but only the partial line appears in this target segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_CIT_002",
+      "applies_to_verse_ids": [
+        "BG_8_16"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 8.16 (line fragment)",
+      "citation_text_or_pointer": "Mām upetya tu kaunteya punar janma na vidyate",
+      "quoted_text_as_appears": "Mām upetya. Mām upetya tu kaunteya punar janma na vidyate.",
+      "quoted_text_iast": "mām upetya tu kaunteya punar janma na vidyate",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Mām upetya tu kaunteya punar janma na vidyate",
+      "appears_in_paragraph_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_P003",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_005",
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaConsciousness",
+        "Concept_SpiritualPlanets",
+        "Concept_Krishna"
+      ],
+      "normalized_reference_candidate": "BG_8_16",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇa (spoken); Prabhupāda translation/purport",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "mām upetya tu kaunteya",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_8_16",
+      "linked_prabhupada_translation_node_candidate_id": "BG_8_16_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_8_16_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_8_16"
+      ],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S04 para 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Recognizable second line of BG 8.16, quoted by Prabhupāda ('stressing again and again').",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_CIT_003",
+      "applies_to_verse_ids": [
+        "BG_8_17"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 8.17",
+      "citation_text_or_pointer": "sahasra-yuga-paryantam ahar yad brahmaṇo viduḥ / rātriṁ yuga-sahasrāntāṁ te 'ho-rātra-vido janāḥ",
+      "quoted_text_as_appears": "sahasra-yuga-paryantam\nahar yad brahmaṇo viduḥ\nrātriṁ yuga-sahasrāntāṁ\nte 'ho-rātra-vido janāḥ\n[Bg 8.17]",
+      "quoted_text_iast": "sahasra-yuga-paryantam ahar yad brahmaṇo viduḥ rātriṁ yuga-sahasrāntāṁ te 'ho-rātra-vido janāḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "By human calculation, a thousand ages taken together is the duration of Brahmā's one day. And such also is the duration of his night.",
+      "citation_marker_text": "[Bg 8.17]",
+      "appears_in_paragraph_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_P005",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_Brahmaloka",
+        "Concept_Brahma",
+        "Concept_Yuga"
+      ],
+      "normalized_reference_candidate": "BG_8_17",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇa (spoken); Prabhupāda translation/purport",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "sahasra-yuga-paryantam",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_8_17",
+      "linked_prabhupada_translation_node_candidate_id": "BG_8_17_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_8_17_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_8_17"
+      ],
+      "normalization_confidence_score_percent": 95,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S04 para 5",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Full verse quoted with explicit [Bg 8.17] marker and translation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_ANALOGY_001",
+      "applies_to_verse_ids": [
+        "BG_8_17"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "lecture_analogy",
+      "title_or_label": "Human 12-hour day as measure of Brahmā's day",
+      "source_domain": "human daily time (morning six to evening six)",
+      "target_domain": "Brahmā's cosmic day (a thousand yugas)",
+      "analogy_summary": "Just as a human has twelve hours from morning six to evening six, the vast span of a thousand yugas constitutes twelve hours (one day) of Brahmā, with an equal night.",
+      "illustrates_claim_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_Brahma",
+        "Concept_Brahmaloka",
+        "Concept_Yuga"
+      ],
+      "source_text_reference": "S04 para 5",
+      "limitations": "The comparison equates only the structural day/night division, not the vastly different scale of duration; it is a scaling aid, not an identity of magnitude.",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit comparison drawn by Prabhupāda to make the cosmic figure comprehensible.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_RV_001",
+      "applies_to_verse_ids": [
+        "BG_8_16"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Kṛṣṇa consciousness is merely a religious formula or spiritual recreation",
+      "view_summary": "The view that Kṛṣṇa consciousness is just one more religious formula or a form of spiritual recreation/pastime rather than a vital necessity.",
+      "who_or_what_holds_view": "General/modern misconception (implied audience assumption)",
+      "refuted_by_claim_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_005"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_005"
+      ],
+      "source_text_reference": "S04 para 3",
+      "refutation_reason": "Prabhupāda explicitly denies it ('It is not a religious formula or some spiritual recreation. No.') and affirms it is the most important necessity of life.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit negation in the text.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_RV_002",
+      "applies_to_verse_ids": [
+        "BG_8_17"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Elevation to higher/heavenly planets is the ultimate perfection and escape from death",
+      "view_summary": "The aim of yogīs and philosophers that reaching the higher planets (with greater duration of life and enjoyment) is the highest goal and provides escape from death.",
+      "who_or_what_holds_view": "Many yogīs and philosophers",
+      "refuted_by_claim_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_008"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_008",
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_004"
+      ],
+      "source_text_reference": "S04 para 4-5",
+      "refutation_reason": "Prabhupāda shows that even after Brahmā's immense lifespan one must die; only attaining the spiritual planets ends death.",
+      "domain_tags": [
+        "Cosmology",
+        "Eschatology",
+        "Soteriology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "confidence_band": "high",
+      "confidence_reason": "The aim is described and then shown insufficient within the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_PC_001",
+      "applies_to_verse_ids": [
+        "BG_8_17"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Calculation of Brahmā's day and lifespan",
+      "process_type": "ontological_temporal_sequence",
+      "source_text_reference": "S04 para 5",
+      "central_claim_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_007",
+      "related_concept_ids": [
+        "Concept_Yuga",
+        "Concept_Brahma",
+        "Concept_Brahmaloka"
+      ],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_PC_001_STEP_001",
+          "step_label": "one yuga",
+          "step_description": "One yuga equals 4,300,000 (forty-three lakhs) years.",
+          "source_text_reference": "S04 para 5",
+          "related_concept_ids": [
+            "Concept_Yuga"
+          ],
+          "leads_to_step_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_PC_001_STEP_002",
+          "step_label": "one thousand yugas",
+          "step_description": "Multiply one yuga by one thousand (sahasra-yuga).",
+          "source_text_reference": "S04 para 5",
+          "related_concept_ids": [
+            "Concept_Yuga"
+          ],
+          "leads_to_step_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_PC_001_STEP_003",
+          "step_label": "twelve hours (Brahmā's day)",
+          "step_description": "That duration equals twelve hours (one daytime) of Brahmā.",
+          "source_text_reference": "S04 para 5",
+          "related_concept_ids": [
+            "Concept_Brahma"
+          ],
+          "leads_to_step_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_PC_001_STEP_004",
+          "step_label": "twenty-four hours (full day)",
+          "step_description": "An equal twelve-hour night makes one complete twenty-four-hour day of Brahmā.",
+          "source_text_reference": "S04 para 5",
+          "related_concept_ids": [
+            "Concept_Brahma"
+          ],
+          "leads_to_step_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_PC_001_STEP_005"
+        },
+        {
+          "step_number": 5,
+          "step_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_PC_001_STEP_005",
+          "step_label": "hundred years lifespan",
+          "step_description": "Such days form months and years, and Brahmā lives one hundred such years — yet still must die.",
+          "source_text_reference": "S04 para 5",
+          "related_concept_ids": [
+            "Concept_Brahma",
+            "Concept_Death"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Sequence explicitly narrated; numeric figures flagged for verification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_INS_001",
+      "applies_to_verse_ids": [
+        "BG_8_16"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Do not spoil your energy on material constructions (e.g. skyscrapers); employ your energy to elevate yourself to Kṛṣṇa consciousness so that after leaving the body you can enter a spiritual planet.",
+      "basis_claim_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaConsciousness",
+        "Concept_SpiritualPlanets",
+        "Concept_MaterialEntanglement"
+      ],
+      "source_text_reference": "S04 para 2",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 89,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit practical prescription ('the solution is...').",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_INS_002",
+      "applies_to_verse_ids": [
+        "BG_8_16"
+      ],
+      "applies_to_segment_ids": [
+        "661031_BG_8_15_NEW_YORK_S04"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Understand that Kṛṣṇa consciousness is a necessity — the most important thing to imbibe in life — and not merely a religious formula or spiritual recreation.",
+      "basis_claim_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaConsciousness"
+      ],
+      "source_text_reference": "S04 para 3",
+      "application_domains": [
+        "devotee_training",
+        "class_material",
+        "preaching_content"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 87,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated as the most important necessity of life.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [],
+  "domain_tags": [
+    "Soteriology",
+    "Cosmology",
+    "Eschatology",
+    "Psychology",
+    "Bhakti Science",
+    "Consciousness Studies",
+    "Comparative Philosophy",
+    "Sādhana and Practice",
+    "Scriptural Citation Layer",
+    "Modern Commentary Layer",
+    "Epistemology"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_SVF_001",
+      "topic": "Kṛṣṇa-tattva / attaining Kṛṣṇa's abode (mām upetya)",
+      "related_node_ids": [
+        "Concept_Krishna",
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_CIT_002",
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_008"
+      ],
+      "reason": "References Kṛṣṇa-tattva and the soteriological claim of ending rebirth by reaching Kṛṣṇa's abode; sensitive per doctrinal rule.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_SVF_002",
+      "topic": "Cosmological time figures (yuga = 4,300,000 years)",
+      "related_node_ids": [
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_CL_007",
+        "Concept_Yuga",
+        "LECTURE_661031_BG_8_15_NEW_YORK_S04_PC_001"
+      ],
+      "reason": "Verbal arithmetic is loose; exact figures should be verified against standard scriptural calculation before canonical import.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "TIMESTAMP_MISSING",
+      "description": "timestamp_start and timestamp_end are null; timestamp_status is PENDING_ALIGNMENT. Char offsets not supplied in input, only segment/paragraph references available.",
+      "impact": "Low — segment-prefixed stable IDs and paragraph references preserve alignment for later timestamp attachment.",
+      "review_priority": "P3_LOW"
+    },
+    {
+      "gap_type": "SCRIPTURE_REFERENCE_INFERRED",
+      "description": "The 'Durāśayā ye bahir-artha-māninaḥ' fragment's canonical reference (SB 7.5.31) is inferred from the phrase (fully recited in context S03); needs source verification.",
+      "impact": "Medium — flagged NEEDS_SOURCE_VERIFICATION on CIT_001.",
+      "review_priority": "P2_MEDIUM"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "warning_type": "STORY_EVENT_EMPTY",
+      "issue": "stories_or_events is empty; the target segment contains philosophical teaching, a cosmological calculation, and an analogy, but no narrative/incident/līlā/anecdote. Correctly empty.",
+      "review_priority": "P3_LOW"
+    },
+    {
+      "warning_type": "NUMERIC_FIGURE_VERIFICATION",
+      "issue": "Prabhupāda's spoken yuga arithmetic (43 lakhs × 1000 → 12 hours of Brahmā) is stated loosely; numeric detail flagged for verification, not treated as precise canonical figure.",
+      "review_priority": "P2_MEDIUM"
+    },
+    {
+      "warning_type": "QUOTED_SCRIPTURE_REFERENCE_INFERRED",
+      "issue": "CIT_001 (SB 7.5.31) reference inferred; do_not_auto_merge true, NEEDS_SOURCE_VERIFICATION.",
+      "review_priority": "P2_MEDIUM"
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 3,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 1,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "NOT_APPLICABLE",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P2_MEDIUM",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "stories_or_events empty (correctly; no narrative present).",
+      "Cosmological numeric figures flagged NEEDS_SOURCE_VERIFICATION.",
+      "SB 7.5.31 reference inferred for CIT_001."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_XSL_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_CIT_002",
+      "to_segment_id": "661031_BG_8_15_NEW_YORK_S03",
+      "to_reference_hint": "BG 8.16 'mām upetya tu kaunteya punar janma na vidyate' introduced/confirmed in S03",
+      "evidence_span_or_pointer": "S04 para 3: 'Mām upetya tu kaunteya punar janma na vidyate. He's stressing again and again.'",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "The segment explicitly notes Kṛṣṇa 'stressing again and again', referring back to the same verse quoted in prior segments.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_XSL_002",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_CIT_001",
+      "to_segment_id": "661031_BG_8_15_NEW_YORK_S03",
+      "to_reference_hint": "SB 7.5.31 fully recited in S03 ('Na te viduḥ svārtha-gatiṁ hi viṣṇum'); S04 quotes its next line 'durāśayā ye bahir-artha-māninaḥ'",
+      "evidence_span_or_pointer": "S04 para 1: 'Why they have forgotten? Durāśayā ye bahir-artha-māninaḥ.'",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "The fragment continues the SB 7.5.31 verse recited in the preceding context segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_XSL_003",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04_CIT_003",
+      "to_segment_id": "661031_BG_8_15_NEW_YORK_S05",
+      "to_reference_hint": "BG 8.17 recited again at start of S05 and continued into BG 8.18–8.20 (devastation/annihilation cycle)",
+      "evidence_span_or_pointer": "S04 para 5 recites BG 8.17; S05 re-recites BG 8.17 and continues with BG 8.18.",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "The cosmology theme of Brahmā's day/night continues directly into the next segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No unrepresentable domain, node type, relationship type, or chunk/claim type emerged; cosmological time-calculation, teaching, quotation, instruction, analogy, and refuted-view content all map to existing schema categories.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_661031_BG_8_15_NEW_YORK_S04",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Canonical concept IDs (e.g. Concept_SpiritualPlanets) intentionally use the global concept registry namespace rather than the segment prefix, per P0.5; all segment-specific object IDs use the required LECTURE_661031_BG_8_15_NEW_YORK_S04 prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "Kṛṣṇa consciousness ... enter into that spiritual planet",
+        "risk_note": "Soteriological claim tied to Kṛṣṇa-tattva; safe as stated and grounded in BG 8.16, but flagged for senior review.",
+        "risk_level": "low"
+      }
+    ],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": null,
+    "notes": "Kṛṣṇa-tattva reference triggers senior_review per doctrinal rule; content faithfully represents Prabhupāda's teaching and the quoted verses."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Verify yuga numeric figures (4,300,000 years) and the derived day/lifespan arithmetic against standard scriptural calculation.",
+      "Confirm SB 7.5.31 canonical reference for the 'durāśayā ye bahir-artha-māninaḥ' fragment."
+    ],
+    "minor_improvements": [
+      "Attach timestamps once alignment is available.",
+      "Populate input_file_trace details (file name, offsets) when the source file metadata is supplied."
+    ],
+    "chunking_quality": "excellent",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

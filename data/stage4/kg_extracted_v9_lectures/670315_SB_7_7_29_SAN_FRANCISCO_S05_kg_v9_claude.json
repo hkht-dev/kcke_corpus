@@ -1,0 +1,3509 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 99,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "670315_SB_7_7_29_SAN_FRANCISCO_S05",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_model_claimed": "claude-opus-4-8_KCKE_Extraction_Agent",
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "670315_SB_7_7_29_SAN_FRANCISCO.json",
+    "prompt_version": "05_LECTURE_AUDIO_COMPLETE_PROMPT_v9_4"
+  },
+  "source_record": {
+    "source_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05",
+    "lecture_id": "670315_SB_7_7_29_SAN_FRANCISCO",
+    "title": "Śrīmad-Bhāgavatam 7.7.29-31",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "670315_SB_7_7_29_SAN_FRANCISCO_S05",
+    "segment_index": 5,
+    "total_segments": 9,
+    "previous_segment_id": "670315_SB_7_7_29_SAN_FRANCISCO_S04",
+    "next_segment_id": "670315_SB_7_7_29_SAN_FRANCISCO_S06",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 670315_SB_7_7_29_SAN_FRANCISCO_S05>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 670315_SB_7_7_29_SAN_FRANCISCO_S05>>>",
+    "lecture_topic_refs": [
+      "SB_7_7_29",
+      "SB_7_7_30",
+      "SB_7_7_31"
+    ],
+    "lecture_category_type": "regular_scripture_class",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "verse_based",
+    "lecture_basis_refs": [
+      "SB_7_7_29",
+      "SB_7_7_30"
+    ],
+    "lecture_basis_detection_source": "metadata",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 90,
+    "occasion_context_confidence_score_percent": 80,
+    "language_detection_confidence_score_percent": 98,
+    "occasion_context": {
+      "occasion_type": null,
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English talk with quoted Sanskrit/IAST verses (Cc, BG, SB) interspersed.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "SB",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (A.C. Bhaktivedanta Swami)",
+    "section_type": "lecture_segment",
+    "date": "1967-03-15",
+    "place": "San Francisco",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "670315_SB_7_7_29_SAN_FRANCISCO / segment S05",
+    "canonical_source_reference": "Śrīmad-Bhāgavatam 7.7.29 Lecture, San Francisco, 1967-03-15, Segment 5",
+    "raw_text_ref": "670315_SB_7_7_29_SAN_FRANCISCO_S05",
+    "verification_status": "unverified",
+    "authority_code": "P0B",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": true,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": "670315_SB_7_7_29_SAN_FRANCISCO",
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": "KCKE_pipeline",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "670315_SB_7_7_29_SAN_FRANCISCO",
+    "lecture_title": "Śrīmad-Bhāgavatam 7.7.29-31",
+    "date_iso": "1967-03-15",
+    "location": "San Francisco",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "670315_SB_7_7_29_SAN_FRANCISCO_S05",
+    "segment_index": 5,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "He accepted that \"You are Supreme Personality of Godhead...\" [full target segment text as delimited] ... The self-realized soul can impart knowledge unto you because he has seen the truth.",
+    "verse_refs": [
+      "SB_7_7_29"
+    ],
+    "segment_discussed_refs": [
+      "SB_7_7_29",
+      "SB_7_7_30"
+    ],
+    "target_segment_basis_type": "verse_expounding",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [
+      "SB_7_7_30"
+    ],
+    "basis_ref_confidence_score_percent": 85,
+    "speaker_turns": [
+      {
+        "turn_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_T001",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Full target-segment monologue by Śrīla Prabhupāda on following the mahājanas, selecting a bona fide spiritual master in disciplic succession, testing him by conformity with Kṛṣṇa's instruction, and beginning with guru-śuśrūṣā.",
+        "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 turn T001",
+        "input_file_trace": {
+          "input_file_name": "670315_SB_7_7_29_SAN_FRANCISCO",
+          "input_file_source_type": "txt",
+          "paragraph_id": null
+        }
+      }
+    ],
+    "transcript_ref": "670315_SB_7_7_29_SAN_FRANCISCO_S05",
+    "paragraphs": [
+      {
+        "paragraph_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "He accepted that \"You are Supreme Personality of Godhead. Nobody knows about Your personality.\" ... So you haven't got to labor very hard. If you simply follow mahājano yena gataḥ sa panthāḥ.",
+        "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 1",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "If you follow the footprints of great personalities like Arjuna, like Nārada, like Brahmā, like Śaṅkarācārya, like Rāmānujācārya ... you have to select a person, a bona fide spiritual master ... a bona fide spiritual master will instruct you the same thing as Kṛṣṇa instructed.",
+        "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 2",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_P003",
+        "paragraph_number": 3,
+        "paragraph_text_or_pointer": "sarva-dharmān parityajya mām ekaṁ śaraṇaṁ vraja ... The spiritual master will say the same thing, that 'You surrender to Kṛṣṇa.' ... This is paramparā system. There will be no difference between the instruction of Kṛṣṇa and the spiritual master.",
+        "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 3",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_P004",
+        "paragraph_number": 4,
+        "paragraph_text_or_pointer": "So Prahlāda Mahārāja said, guru-śuśrūṣayā ... begin your Kṛṣṇa consciousness by accepting a bona fide spiritual master in the disciplic succession ... first business will be guru-śuśrūṣā ... to please the Supreme—this is spiritual master—by service, sevayā. tad viddhi praṇipātena paripraśnena sevayā.",
+        "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 4",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_NODE_SEGMENT",
+      "node_type": "LectureSegment",
+      "__authority_note": "Prabhupāda teaching segment; authoritative.",
+      "label": "SB 7.7.29 Lecture, San Francisco 1967-03-15, Segment 5",
+      "work_id": "670315_SB_7_7_29_SAN_FRANCISCO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 5,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_7_7_29",
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "parent_node_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_NODE_LECTURE",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05",
+      "canonical_source_reference": "SB 7.7.29 Lecture, San Francisco, Segment 5",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries explicitly marked in input.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_NODE_TURN_T001",
+      "node_type": "SpeakerTurn",
+      "__authority_note": "Prabhupāda authoritative teaching turn.",
+      "label": "Prabhupāda teaching turn T001",
+      "work_id": "670315_SB_7_7_29_SAN_FRANCISCO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_7_7_29",
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "parent_node_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_NODE_SEGMENT",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 turn T001",
+      "canonical_source_reference": "SB 7.7.29 Lecture, Segment 5, Turn T001",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Single Prabhupāda monologue turn; no explicit speaker marker but unambiguous in context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_IC_001",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So you haven't got to labor very hard. If you simply follow mahājano yena gataḥ sa panthāḥ.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "parent_ref": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_P001",
+      "parent_paragraph_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "One does not have to labor very hard; one should simply follow the path of the mahājanas (great authorities), citing 'mahājano yena gataḥ sa panthāḥ' (Cc. Madhya 17.186).",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 1",
+      "summary": "Follow the path trodden by great authorities rather than laboring through dry argument.",
+      "answers_questions": [
+        "How does one know the right spiritual path without hard labor?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science",
+        "Sadhana and Practice"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_001",
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with quoted scriptural support in the segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_IC_002",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "If you follow the footprints of great personalities like Arjuna, like Nārada, like Brahmā, like Śaṅkarācārya, like Rāmānujācārya ... But you have to select a person, a bona fide spiritual master.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "parent_ref": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_P002",
+      "parent_paragraph_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_P002",
+      "chunk_sequence_number": 2,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Follow the footprints of great personalities (Arjuna, Nārada, Brahmā, Śaṅkarācārya, Rāmānujācārya) whose precepts exist; but one must select a bona fide spiritual master who is genuinely in the disciplic succession.",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 2",
+      "summary": "Follow the mahājanas' example and select a bona fide guru in disciplic succession.",
+      "answers_questions": [
+        "Whose example should one follow?",
+        "How does one begin Kṛṣṇa consciousness?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science",
+        "Sadhana and Practice"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_002",
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_003"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_INS_001",
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated teaching on guru selection; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_IC_003",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "And how you can test it? You'll test it that a bona fide spiritual master will instruct you the same thing as Kṛṣṇa instructed. ... sarva-dharmān parityajya mām ekaṁ śaraṇaṁ vraja ... The spiritual master will say the same thing, that 'You surrender to Kṛṣṇa.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "parent_ref": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_P003",
+      "parent_paragraph_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_P003",
+      "chunk_sequence_number": 3,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "The test of a bona fide spiritual master: he instructs the same thing as Kṛṣṇa — namely surrender unto Kṛṣṇa (per Bg 18.66) — never redirecting surrender to himself. This is the paramparā system.",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 3",
+      "summary": "A bona fide guru is identified by instructing surrender to Kṛṣṇa, identical with Kṛṣṇa's own instruction.",
+      "answers_questions": [
+        "How does one test whether a spiritual master is bona fide?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science",
+        "Hermeneutics and Interpretation"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_004",
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_REL_004",
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated criterion with quoted Bg 18.66 support; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_IC_004",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "There will be no difference between the instruction of Kṛṣṇa and the spiritual master. ... Therefore a bona fide spiritual master means there is no difference of instruction from the original instructor and down to this point.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "parent_ref": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_P003",
+      "parent_paragraph_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_P003",
+      "chunk_sequence_number": 4,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "A bona fide spiritual master is one through whom the instruction from the original instructor (Kṛṣṇa) down to the present is transmitted without alteration — the paramparā (disciplic succession) system.",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 3",
+      "summary": "Definition of paramparā: unbroken, unaltered transmission of instruction from Kṛṣṇa to the present guru.",
+      "answers_questions": [
+        "What is the paramparā system?",
+        "What defines a bona fide spiritual master?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation",
+        "Bhakti Science"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit definition of paramparā; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_IC_005",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So therefore you have to select. If you actually want to make progress in Kṛṣṇa consciousness, then you have to select. It requires some labor, or it requires some intelligence. ... there are still in this world direct disciplic succession.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "parent_ref": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_P003",
+      "parent_paragraph_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_P003",
+      "chunk_sequence_number": 5,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "To make progress in Kṛṣṇa consciousness one must select a bona fide spiritual master; this requires some intelligence but is not difficult, and direct disciplic succession still exists in this world.",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 3",
+      "summary": "Selecting a genuine guru is a prerequisite for progress and remains possible today.",
+      "answers_questions": [
+        "Is a genuine disciplic succession still available?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sadhana and Practice",
+        "Epistemology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_007"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; practical exhortation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_IC_006",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So Prahlāda Mahārāja said, tatra, uh, guru-śuśrūṣayā. ... your first business will be guru-śuśrūṣā. Śuśrūṣā means to please the Supreme—this is spiritual master—by service, sevayā. ... tad viddhi praṇipātena paripraśnena sevayā.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "parent_ref": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_P004",
+      "parent_paragraph_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_P004",
+      "chunk_sequence_number": 6,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Per Prahlāda Mahārāja (guru-śuśrūṣayā, SB 7.7.30), one begins Kṛṣṇa consciousness by accepting a bona fide spiritual master in disciplic succession, whose first business is guru-śuśrūṣā — pleasing the spiritual master by service (sevā) — as also taught in Bg 4.34 (praṇipāta, paripraśna, sevā).",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 4",
+      "summary": "Begin Kṛṣṇa consciousness with guru-śuśrūṣā — approach, submissive inquiry, and service to the guru.",
+      "answers_questions": [
+        "What is the first business of a disciple?",
+        "What is guru-śuśrūṣā?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sadhana and Practice",
+        "Epistemology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_008",
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_009"
+      ],
+      "relationship_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_REL_005",
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_REL_006"
+      ],
+      "process_chain_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_PC_001"
+      ],
+      "instruction_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_INS_004",
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_INS_005"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with quoted Bg 4.34 support; references SB 7.7.30 recommendation of Prahlāda; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_ST_001",
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "mahājana",
+      "legacy_transliteration": "mahajana",
+      "base_form": "mahājana",
+      "english_gloss": "great authority / great self-realized personality whose example should be followed",
+      "grammar_note": null,
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 1-2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Mahajana"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_ST_002"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken and glossed by Prabhupāda within the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_ST_002",
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "paramparā",
+      "legacy_transliteration": "parampara",
+      "base_form": "paramparā",
+      "english_gloss": "disciplic succession; unbroken chain of transmission of instruction",
+      "grammar_note": null,
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 3",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_DisciplicSuccession"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken and explained by Prabhupāda within the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_ST_003",
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "guru-śuśrūṣā",
+      "legacy_transliteration": "guru-susrusa",
+      "base_form": "śuśrūṣā",
+      "english_gloss": "service rendered to please the spiritual master",
+      "grammar_note": "Prabhupāda quotes the instrumental form 'guru-śuśrūṣayā' from SB 7.7.30.",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 4",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_GuruSeva"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_ST_004"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken and glossed by Prabhupāda within the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_ST_004",
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "sevā",
+      "legacy_transliteration": "seva",
+      "base_form": "sevā",
+      "english_gloss": "service",
+      "grammar_note": "Prabhupāda uses the instrumental 'sevayā'.",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 4",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_GuruSeva"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken and glossed by Prabhupāda within the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_ST_005",
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "praṇipāta",
+      "legacy_transliteration": "pranipata",
+      "base_form": "praṇipāta",
+      "english_gloss": "submissive approach / surrender before the spiritual master",
+      "grammar_note": "From Bg 4.34 quoted term 'praṇipātena' (instrumental).",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 4 (Bg 4.34 quote)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Pranipata"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_ST_006"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted from Bg 4.34; not glossed individually in this segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_ST_006",
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "paripraśna",
+      "legacy_transliteration": "pariprasna",
+      "base_form": "paripraśna",
+      "english_gloss": "submissive inquiry",
+      "grammar_note": "From Bg 4.34 quoted term 'paripraśnena' (instrumental).",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 4 (Bg 4.34 quote)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Pariprasna"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted from Bg 4.34; not glossed individually in this segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_ST_007",
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "śaraṇaṁ vraja",
+      "legacy_transliteration": "saranam vraja",
+      "base_form": "śaraṇa",
+      "english_gloss": "take shelter / surrender",
+      "grammar_note": "From Bg 18.66 'mām ekaṁ śaraṇaṁ vraja' — surrender unto Kṛṣṇa alone.",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 3 (Bg 18.66 quote)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Surrender"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted from Bg 18.66; central concept of surrender.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Mahajana",
+      "label": "Mahājana (great authority)",
+      "type": "theological_entity",
+      "aliases": [
+        "great personality",
+        "great sage",
+        "great authority"
+      ],
+      "sanskrit_labels": [
+        "mahājana"
+      ],
+      "description": "A great self-realized personality whose example and precepts define the correct spiritual path; one should follow the footprints of mahājanas.",
+      "canonical_definition": "A great authority in whose heart the solid truth of religious principles is hidden and whose progressive path one should accept.",
+      "definition_source_refs": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05 (Cc. Madhya 17.186 quoted)"
+      ],
+      "source_occurrence_refs": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 1-2"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_ST_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_001",
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_INS_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Mahajana",
+        "Concept_Authority"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept clearly present and glossed; canonical ID is merge candidate pending registry.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BonaFideSpiritualMaster",
+      "label": "Bona fide spiritual master (guru)",
+      "type": "theological_entity",
+      "aliases": [
+        "bona fide guru",
+        "spiritual master",
+        "sad-guru"
+      ],
+      "sanskrit_labels": [
+        "guru"
+      ],
+      "description": "A genuine spiritual master in the disciplic succession who instructs identically with Kṛṣṇa — directing surrender to Kṛṣṇa, never to himself.",
+      "canonical_definition": "One through whom instruction from the original instructor Kṛṣṇa is transmitted without deviation down to the present.",
+      "definition_source_refs": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 2-3"
+      ],
+      "source_occurrence_refs": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 2-4"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_ST_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_004",
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_INS_002",
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_INS_003"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science",
+        "Hermeneutics and Interpretation"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BonaFideSpiritualMaster",
+        "Concept_GuruTattva",
+        "Concept_Guru"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Central defined concept; guru-tattva sensitive; canonical ID is merge candidate.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DisciplicSuccession",
+      "label": "Disciplic succession (paramparā)",
+      "type": "theological_entity",
+      "aliases": [
+        "paramparā",
+        "parampara system",
+        "disciplic chain"
+      ],
+      "sanskrit_labels": [
+        "paramparā"
+      ],
+      "description": "The unbroken chain of hearing and instruction from Kṛṣṇa through successive spiritual masters, preserving the instruction unchanged.",
+      "canonical_definition": "System of transmission wherein there is no difference of instruction from the original instructor down to the present spiritual master.",
+      "definition_source_refs": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 3"
+      ],
+      "source_occurrence_refs": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 3-4"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_ST_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_INS_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DisciplicSuccession",
+        "Concept_Parampara"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly defined; merge candidate pending registry.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Surrender",
+      "label": "Surrender unto Kṛṣṇa (śaraṇāgati)",
+      "type": "theological_entity",
+      "aliases": [
+        "surrender",
+        "śaraṇāgati",
+        "taking shelter of Kṛṣṇa"
+      ],
+      "sanskrit_labels": [
+        "śaraṇaṁ vraja"
+      ],
+      "description": "The instruction — identical from Kṛṣṇa and the bona fide guru — to abandon all varieties of religion and surrender unto Kṛṣṇa alone.",
+      "canonical_definition": "Abandoning all varieties of religion and surrendering exclusively unto Kṛṣṇa (Bg 18.66).",
+      "definition_source_refs": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 3 (Bg 18.66)"
+      ],
+      "source_occurrence_refs": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 3"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_ST_007"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Surrender",
+        "Concept_Saranagati"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Central concept quoted from Bg 18.66; siddhanta-sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_GuruSeva",
+      "label": "Guru-śuśrūṣā (service to the spiritual master)",
+      "type": "practice",
+      "aliases": [
+        "guru-śuśrūṣā",
+        "service to guru",
+        "sevā"
+      ],
+      "sanskrit_labels": [
+        "guru-śuśrūṣā",
+        "sevā"
+      ],
+      "description": "The disciple's first business: pleasing the spiritual master by rendering service, as recommended by Prahlāda Mahārāja (SB 7.7.30) and Bg 4.34.",
+      "canonical_definition": "Rendering service to please the spiritual master as the first practical step in Kṛṣṇa consciousness.",
+      "definition_source_refs": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 4"
+      ],
+      "source_occurrence_refs": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 4"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_ST_003",
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_ST_004"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_008",
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_INS_004",
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_INS_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sadhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_GuruSeva",
+        "Concept_GuruSusrusa"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Practice defined and quoted; merge candidate pending registry.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Pranipata",
+      "label": "Praṇipāta (submissive approach)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "submissive approach",
+        "surrender to guru"
+      ],
+      "sanskrit_labels": [
+        "praṇipāta"
+      ],
+      "description": "Approaching the spiritual master with submission, one of the three items of Bg 4.34.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 4 (Bg 4.34)"
+      ],
+      "source_occurrence_refs": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 4"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_ST_005"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_INS_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Pranipata"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term quoted from Bg 4.34; concept present but not individually glossed in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Pariprasna",
+      "label": "Paripraśna (submissive inquiry)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "submissive inquiry"
+      ],
+      "sanskrit_labels": [
+        "paripraśna"
+      ],
+      "description": "Inquiring submissively from the spiritual master, one of the three items of Bg 4.34.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 4 (Bg 4.34)"
+      ],
+      "source_occurrence_refs": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 4"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_ST_006"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_INS_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Pariprasna"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term quoted from Bg 4.34; concept present but not individually glossed in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaConsciousness",
+      "label": "Kṛṣṇa consciousness",
+      "type": "state",
+      "aliases": [
+        "Krishna consciousness"
+      ],
+      "sanskrit_labels": [],
+      "description": "The transcendental state and process of engaging in devotional service, progress in which requires accepting a bona fide spiritual master.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 3-4"
+      ],
+      "source_occurrence_refs": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 3-4"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_007",
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_008"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_INS_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaConsciousness"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept present throughout the segment; merge candidate pending registry.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa (Supreme Personality of Godhead)",
+      "type": "person",
+      "aliases": [
+        "Krishna",
+        "Supreme Personality of Godhead",
+        "original instructor"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa"
+      ],
+      "description": "The Supreme Personality of Godhead, the original instructor whose instruction (surrender unto Him) the bona fide guru repeats.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 1,3"
+      ],
+      "source_occurrence_refs": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 1-4"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Kṛṣṇa named as Supreme Personality of Godhead and original instructor; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Arjuna",
+      "label": "Arjuna",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "Exemplary mahājana / disciple who accepted Kṛṣṇa as the Supreme Personality of Godhead; his footprints one should follow.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 1-2"
+      ],
+      "source_occurrence_refs": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 1-2"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_002"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_INS_001"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Arjuna"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named person cited as mahājana example.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Narada",
+      "label": "Nārada Muni",
+      "type": "person",
+      "aliases": [
+        "Nārada"
+      ],
+      "sanskrit_labels": [],
+      "description": "One of the great personalities (mahājanas) whose footprints one should follow.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 2"
+      ],
+      "source_occurrence_refs": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 2"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_002"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_INS_001"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Narada"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named as mahājana example.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Brahma",
+      "label": "Brahmā",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "One of the great personalities (mahājanas) whose footprints one should follow.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 2"
+      ],
+      "source_occurrence_refs": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 2"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_002"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_INS_001"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Brahma"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named as mahājana example.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Sankaracarya",
+      "label": "Śaṅkarācārya",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "Cited by Prabhupāda among great personalities (ācāryas) whose precepts and injunctions are available to follow.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 2"
+      ],
+      "source_occurrence_refs": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 2"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_002"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_INS_001"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Sankaracarya"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named among ācāryas; Śaṅkarācārya's inclusion as authority is context-sensitive (Māyāvāda association) and warrants review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Ramanujacarya",
+      "label": "Rāmānujācārya",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "Cited by Prabhupāda among great personalities (ācāryas) whose precepts one may follow.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 2"
+      ],
+      "source_occurrence_refs": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 2"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_002"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_INS_001"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Ramanujacarya"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named among ācārya authorities.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Prahlada",
+      "label": "Prahlāda Mahārāja",
+      "type": "person",
+      "aliases": [
+        "Prahlāda"
+      ],
+      "sanskrit_labels": [],
+      "description": "The speaker in Śrīmad-Bhāgavatam whose recommendation (guru-śuśrūṣayā, SB 7.7.30) Prabhupāda is expounding.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 4"
+      ],
+      "source_occurrence_refs": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 4"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_008"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Prahlada"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named as source of the SB 7.7.30 recommendation under discussion.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_001",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So you haven't got to labor very hard. If you simply follow mahājano yena gataḥ sa panthāḥ.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "claim_text": "One does not have to labor very hard for spiritual realization if one simply follows the path trodden by the mahājanas (great authorities).",
+      "claim_type": "practical",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 1",
+      "basis_chunk_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_EV_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with quoted scriptural support.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_002",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "If you follow the footprints of great personalities like Arjuna, like Nārada, like Brahmā, like Śaṅkarācārya, like Rāmānujācārya ... Their precepts and their injunction is there.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "claim_text": "One should follow the footprints of great personalities such as Arjuna, Nārada, Brahmā, Śaṅkarācārya, and Rāmānujācārya, whose precepts and injunctions are available.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 2",
+      "basis_chunk_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_EV_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; inclusion of Śaṅkarācārya as authority is context-sensitive and flagged for review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_003",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "But you have to select a person, a bona fide spiritual master. You have to see that whether he's actually in that disciplic succession.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "claim_text": "One must select a bona fide spiritual master and verify that he is actually situated in the disciplic succession.",
+      "claim_type": "practical",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 2",
+      "basis_chunk_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_004",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "You'll test it that a bona fide spiritual master will instruct you the same thing as Kṛṣṇa instructed.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "claim_text": "A bona fide spiritual master can be tested by whether he instructs the same thing that Kṛṣṇa instructed.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 2-3",
+      "basis_chunk_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_EV_002",
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_EV_003"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated test criterion; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_005",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Kṛṣṇa said that 'You surrender unto Me,' and spiritual master will say, 'You surrender unto Kṛṣṇa.' Not that 'Not to Kṛṣṇa, but to me.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "claim_text": "The bona fide spiritual master repeats Kṛṣṇa's instruction to surrender unto Kṛṣṇa, and never redirects the disciple's surrender to himself.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 3",
+      "basis_chunk_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology",
+        "Soteriology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with Bg 18.66 support; guru-tattva/Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_006",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Therefore a bona fide spiritual master means there is no difference of instruction from the original instructor and down to this point.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "claim_text": "A bona fide spiritual master is one through whom there is no difference of instruction from the original instructor (Kṛṣṇa) down to the present — this is the paramparā system.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 3",
+      "basis_chunk_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit definition of paramparā; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_007",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "If you actually want to make progress in Kṛṣṇa consciousness, then you have to select. ... there are still in this world direct disciplic succession.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "claim_text": "Progress in Kṛṣṇa consciousness requires selecting a bona fide spiritual master; this requires some intelligence but is not difficult, and direct disciplic succession still exists in the world.",
+      "claim_type": "practical",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 3",
+      "basis_chunk_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_IC_005"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated practical exhortation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_008",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So you have to begin your Kṛṣṇa consciousness by accepting a bona fide spiritual master in the disciplic succession. And your first business will be guru-śuśrūṣā.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "claim_text": "As Prahlāda Mahārāja recommends (guru-śuśrūṣayā), one begins Kṛṣṇa consciousness by accepting a bona fide spiritual master in the disciplic succession, and one's first business is guru-śuśrūṣā (service to the guru).",
+      "claim_type": "instruction",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 4",
+      "basis_chunk_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_IC_006"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated, based on SB 7.7.30 recommendation of Prahlāda.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_009",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Śuśrūṣā means to please the Supreme—this is spiritual master—by service, sevayā. ... tad viddhi praṇipātena paripraśnena sevayā.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "claim_text": "Guru-śuśrūṣā means pleasing the spiritual master by service (sevā); one should learn the truth by approaching the spiritual master with submission (praṇipāta), submissive inquiry (paripraśna), and service (sevā), as taught in Bg 4.34.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 4",
+      "basis_chunk_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_IC_006"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology",
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with quoted Bg 4.34 support.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_REL_001",
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "source_node_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_NODE_SEGMENT",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_NODE_TURN_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 98,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment is explicit.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_REL_002",
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "source_node_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_NODE_TURN_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda explicitly states this in his teaching turn.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_REL_003",
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "source_node_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 1 (Cc. Madhya 17.186)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_EV_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Cc. Madhya 17.186 quoted directly to support following the mahājanas.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_REL_004",
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "source_node_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 3 (Bg 18.66)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Bg 18.66 quoted directly to establish that both Kṛṣṇa and guru instruct surrender to Kṛṣṇa.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_REL_005",
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "source_node_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CIT_003",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 4 (Bg 4.34)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Bg 4.34 quoted directly to define approach, inquiry, and service to the guru.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_REL_006",
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "source_node_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CIT_004",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 4 (SB 7.7.30, guru-śuśrūṣayā)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Partial quote of SB 7.7.30 (word guru-śuśrūṣayā) referenced to support the recommendation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_REL_007",
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "source_node_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_005",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_REFUTEDVIEW_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_EV_003"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda explicitly rejects the false guru who redirects surrender to himself.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_REL_008",
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "source_node_id": "Concept_BonaFideSpiritualMaster",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_DisciplicSuccession",
+      "target_node_type": "Concept",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 2-3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "A bona fide guru is defined by being in the disciplic succession, per the segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_REL_009",
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "source_node_id": "Concept_BonaFideSpiritualMaster",
+      "source_node_type": "Concept",
+      "relationship_type": "INSTRUCTS",
+      "target_node_id": "Concept_Surrender",
+      "target_node_type": "Concept",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "The bona fide guru instructs the disciple to surrender to Kṛṣṇa, identical with Kṛṣṇa's instruction.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_REL_010",
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "source_node_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_NODE_TURN_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_EV_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda directly recites Cc. Madhya 17.186 in this turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_REL_011",
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "source_node_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_NODE_TURN_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CIT_002",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda directly recites Bg 18.66 in this turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_REL_012",
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "source_node_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_NODE_TURN_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CIT_003",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda directly recites Bg 4.34 in this turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_REL_013",
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "source_node_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_INS_005",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_GuruSeva",
+      "target_node_type": "Concept",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 4",
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "The Bg 4.34 instruction prescribes the practice of service (guru-śuśrūṣā).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_EV_001",
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 1",
+      "canonical_source_reference": "SB 7.7.29 Lecture, San Francisco, Segment 5; Cc. Madhya 17.186 quoted",
+      "raw_text_pointer": "So you haven't got to labor very hard. If you simply follow mahājano yena gataḥ sa panthāḥ ... follow the footprints of great personalities like Arjuna, like Nārada, like Brahmā...",
+      "short_evidence_phrase": "mahājano yena gataḥ sa panthāḥ — follow the mahājanas",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim teaching with quoted verse.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_EV_002",
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 2-3",
+      "canonical_source_reference": "SB 7.7.29 Lecture, San Francisco, Segment 5",
+      "raw_text_pointer": "you have to select a person, a bona fide spiritual master ... a bona fide spiritual master will instruct you the same thing as Kṛṣṇa instructed ... there is no difference of instruction from the original instructor and down to this point.",
+      "short_evidence_phrase": "bona fide guru = no difference from Kṛṣṇa's instruction",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim teaching defining bona fide guru and paramparā.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_EV_003",
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 3 (Bg 18.66)",
+      "canonical_source_reference": "Bhagavad-gītā 18.66 (quoted in lecture)",
+      "raw_text_pointer": "sarva-dharmān parityajya mām ekaṁ śaraṇaṁ vraja ... The spiritual master will say the same thing, that 'You surrender to Kṛṣṇa.'",
+      "short_evidence_phrase": "sarva-dharmān parityajya — surrender unto Kṛṣṇa",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Bg 18.66 quoted verbatim with translation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_EV_004",
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 4 (Bg 4.34; SB 7.7.30 guru-śuśrūṣayā)",
+      "canonical_source_reference": "Bhagavad-gītā 4.34 (quoted in lecture); SB 7.7.30 partial",
+      "raw_text_pointer": "your first business will be guru-śuśrūṣā ... by service, sevayā ... tad viddhi praṇipātena paripraśnena sevayā.",
+      "short_evidence_phrase": "guru-śuśrūṣā; tad viddhi praṇipātena paripraśnena sevayā",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Bg 4.34 quoted verbatim; SB 7.7.30 term referenced.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CIT_001",
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Caitanya-caritāmṛta",
+      "source_reference": "Cc. Madhya 17.186",
+      "citation_text_or_pointer": "mahājano yena gataḥ sa panthāḥ",
+      "quoted_text_as_appears": "mahājano yena gataḥ sa panthāḥ",
+      "quoted_text_iast": "mahājano yena gataḥ sa panthāḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Dry arguments are inconclusive. ... one should accept whatever progressive path the mahājanas advocate.",
+      "citation_marker_text": "[Cc. Madhya 17.186]",
+      "appears_in_paragraph_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_NODE_TURN_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_001",
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_Mahajana"
+      ],
+      "normalized_reference_candidate": "CC_MADHYA_17_186",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇadāsa Kavirāja Gosvāmī (verse quoting Bṛhad-āraṇyaka-related / Mahābhārata); Śrī Caitanya Mahāprabhu speaking",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "mahājano yena gataḥ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Caitanya-caritāmṛta",
+      "canonical_passage_candidate_id": "CC_MADHYA_17_186",
+      "linked_prabhupada_translation_node_candidate_id": "CC_MADHYA_17_186_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "CC_MADHYA_17_186_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse line and its translation quoted verbatim in the segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CIT_002",
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "Bg. 18.66",
+      "citation_text_or_pointer": "sarva-dharmān parityajya mām ekaṁ śaraṇaṁ vraja",
+      "quoted_text_as_appears": "sarva-dharmān parityajya mām ekaṁ śaraṇaṁ vraja",
+      "quoted_text_iast": "sarva-dharmān parityajya mām ekaṁ śaraṇaṁ vraja",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Abandon all varieties of religion and just surrender unto Me. I shall deliver you from all sinful reaction. Do not fear.",
+      "citation_marker_text": "Bg. 18.66:",
+      "appears_in_paragraph_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_P003",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_NODE_TURN_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_Surrender",
+        "Concept_Krishna"
+      ],
+      "normalized_reference_candidate": "BG_18_66",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇa (spoken); translation by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "sarva-dharmān parityajya",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_18_66",
+      "linked_prabhupada_translation_node_candidate_id": "BG_18_66_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_18_66_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 92,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verse and its translation quoted verbatim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CIT_003",
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "Bg. 4.34",
+      "citation_text_or_pointer": "tad viddhi praṇipātena paripraśnena sevayā",
+      "quoted_text_as_appears": "tad viddhi praṇipātena paripraśnena sevayā",
+      "quoted_text_iast": "tad viddhi praṇipātena paripraśnena sevayā",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Just try to learn the truth by approaching a spiritual master. Inquire from him submissively and render service unto him. The self-realized soul can impart knowledge unto you because he has seen the truth.",
+      "citation_marker_text": "Bg. 4.34.",
+      "appears_in_paragraph_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_P004",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_NODE_TURN_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_GuruSeva",
+        "Concept_Pranipata",
+        "Concept_Pariprasna"
+      ],
+      "normalized_reference_candidate": "BG_4_34",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇa (spoken); translation by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "tad viddhi praṇipātena",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_4_34",
+      "linked_prabhupada_translation_node_candidate_id": "BG_4_34_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_4_34_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 92,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verse and translation quoted verbatim; quoted twice in this segment (opening and closing).",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CIT_004",
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 7.7.30",
+      "citation_text_or_pointer": "guru-śuśrūṣayā",
+      "quoted_text_as_appears": "guru-śuśrūṣayā",
+      "quoted_text_iast": "guru-śuśrūṣayā",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "So Prahlāda Mahārāja said, tatra, uh, guru-śuśrūṣayā.",
+      "appears_in_paragraph_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_P004",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "reference_only",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_NODE_TURN_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_GuruSeva"
+      ],
+      "normalized_reference_candidate": "SB_7_7_30",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Prahlāda Mahārāja (spoken); translation by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "guru-śuśrūṣayā bhaktyā",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_7_7_30",
+      "linked_prabhupada_translation_node_candidate_id": "SB_7_7_30_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_7_7_30_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 82,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Only the word 'guru-śuśrūṣayā' from SB 7.7.30 is quoted here as a reference; the full verse is recited in other segments (S03/S07), not this one.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_REFUTEDVIEW_001",
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "A guru who directs surrender to himself instead of to Kṛṣṇa",
+      "view_summary": "The view that a spiritual master may instruct the disciple to surrender to himself (or to something other than Kṛṣṇa) rather than to Kṛṣṇa.",
+      "who_or_what_holds_view": "A so-called / non-bona-fide spiritual master",
+      "refuted_by_claim_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_005"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_004",
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_006"
+      ],
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 3",
+      "refutation_reason": "A bona fide spiritual master gives the same instruction as Kṛṣṇa — to surrender unto Kṛṣṇa; one who redirects surrender to himself is not a spiritual master.",
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda explicitly rejects this within the segment; guru-tattva sensitive.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_PC_001",
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Approaching the spiritual master and receiving transcendental knowledge (Bg 4.34)",
+      "process_type": "epistemic_spiritual_qualification_sequence",
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 4 (Bg 4.34)",
+      "central_claim_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_009",
+      "related_concept_ids": [
+        "Concept_Pranipata",
+        "Concept_Pariprasna",
+        "Concept_GuruSeva",
+        "Concept_BonaFideSpiritualMaster"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_PC_001_STEP_001",
+          "step_label": "approach with submission (praṇipāta)",
+          "step_description": "Approach a bona fide spiritual master with submission, becoming a blank slate.",
+          "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 4 (Bg 4.34 'praṇipātena')",
+          "related_concept_ids": [
+            "Concept_Pranipata"
+          ],
+          "leads_to_step_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_PC_001_STEP_002",
+          "step_label": "submissive inquiry (paripraśna)",
+          "step_description": "Inquire submissively from the spiritual master about the transcendental science.",
+          "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 4 (Bg 4.34 'paripraśnena')",
+          "related_concept_ids": [
+            "Concept_Pariprasna"
+          ],
+          "leads_to_step_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_PC_001_STEP_003",
+          "step_label": "render service (sevā / guru-śuśrūṣā)",
+          "step_description": "Render service to please the spiritual master — the disciple's first business.",
+          "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 4 (Bg 4.34 'sevayā'; SB 7.7.30 'guru-śuśrūṣayā')",
+          "related_concept_ids": [
+            "Concept_GuruSeva"
+          ],
+          "leads_to_step_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_PC_001_STEP_004",
+          "step_label": "receive transcendental knowledge",
+          "step_description": "The self-realized spiritual master, having seen the truth, imparts transcendental knowledge to the qualified disciple.",
+          "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 4 (Bg 4.34 translation)",
+          "related_concept_ids": [
+            "Concept_KrishnaConsciousness"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence explicitly grounded in the quoted Bg 4.34 and Prabhupāda's exposition.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_INS_001",
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "authority_instruction",
+      "instruction": "Follow the footprints of the mahājanas (great authorities such as Arjuna, Nārada, Brahmā, Rāmānujācārya), whose precepts and injunctions are available.",
+      "basis_claim_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_001",
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_Mahajana"
+      ],
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 1-2",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "study_material"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated instruction with scriptural support.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_INS_002",
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Select a bona fide spiritual master and verify that he is actually in the disciplic succession; this is required to make progress in Kṛṣṇa consciousness.",
+      "basis_claim_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_003",
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_BonaFideSpiritualMaster",
+        "Concept_DisciplicSuccession"
+      ],
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 2-3",
+      "application_domains": [
+        "devotee_training",
+        "guru_tattva",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated instruction; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_INS_003",
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Test a spiritual master by whether he instructs the same thing as Kṛṣṇa — namely surrender unto Kṛṣṇa — and never accept one who redirects surrender to himself.",
+      "basis_claim_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_004",
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_BonaFideSpiritualMaster",
+        "Concept_Surrender"
+      ],
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 2-3",
+      "application_domains": [
+        "guru_tattva",
+        "devotee_training",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated test criterion; guru-tattva/Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_INS_004",
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Begin Kṛṣṇa consciousness by accepting a bona fide spiritual master in the disciplic succession; the first business is guru-śuśrūṣā (service to the guru).",
+      "basis_claim_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_GuruSeva",
+        "Concept_BonaFideSpiritualMaster"
+      ],
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 4",
+      "application_domains": [
+        "devotee_training",
+        "sadhana"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated, based on SB 7.7.30.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_INS_005",
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Learn the transcendental truth by approaching the spiritual master with submission (praṇipāta), submissive inquiry (paripraśna), and service (sevā), as taught in Bg 4.34.",
+      "basis_claim_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_Pranipata",
+        "Concept_Pariprasna",
+        "Concept_GuruSeva"
+      ],
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 4",
+      "application_domains": [
+        "devotee_training",
+        "study_material",
+        "sadhana"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with quoted Bg 4.34.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_STORY_001",
+      "applies_to_verse_ids": [
+        "SB_7_7_30"
+      ],
+      "applies_to_segment_ids": [
+        "670315_SB_7_7_29_SAN_FRANCISCO_S05"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "instructional_relationship",
+      "title_or_short_label": "Arjuna accepts Kṛṣṇa as the Supreme Personality of Godhead",
+      "narrator_or_speaker": "Śrīla Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda recalls that Arjuna accepted Kṛṣṇa as the Supreme Personality of Godhead, saying nobody knows His personality — an example of the disciple receiving instruction from the supreme authority and used to illustrate following the mahājanas.",
+      "characters_or_persons": [
+        "Arjuna",
+        "Kṛṣṇa"
+      ],
+      "places": [],
+      "time_context": null,
+      "source_text_reference": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 1",
+      "teaching_purpose": "establishes_instructional_relationship",
+      "related_claim_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_Arjuna",
+        "Concept_Krishna",
+        "Concept_Mahajana"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_IC_001"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Epistemology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "The 'He accepted' opening refers to Arjuna's recognition of Kṛṣṇa, elaborated in the prior segment (S04); within this segment it appears as a brief recap, so cross-segment continuity applies.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_sidd`hanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "The narrative reference depends on the prior segment (S04) for full context; treat as contextual illustration, not independent siddhanta.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Epistemology",
+    "Bhakti Science",
+    "Sadhana and Practice",
+    "Hermeneutics and Interpretation",
+    "Theology / Bhagavat-tattva",
+    "History / Sacred History",
+    "Soteriology"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_SVF_001",
+      "topic": "guru-tattva",
+      "issue": "Definition and testing of the bona fide spiritual master, and rejection of a self-aggrandizing guru, are guru-tattva sensitive.",
+      "related_node_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_004",
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_005",
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_006",
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_REFUTEDVIEW_001"
+      ],
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_SVF_002",
+      "topic": "Kṛṣṇa-tattva / surrender",
+      "issue": "Surrender unto Kṛṣṇa (Bg 18.66) as the identical instruction of Kṛṣṇa and guru is siddhanta-sensitive.",
+      "related_node_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_005",
+        "Concept_Surrender",
+        "Concept_Krishna"
+      ],
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_SVF_003",
+      "topic": "mahājana authority list",
+      "issue": "Śaṅkarācārya is named among great personalities/ācāryas to follow; his inclusion as authority is context-sensitive (Māyāvāda association) and should be reviewed in light of Prabhupāda's broader teaching.",
+      "related_node_ids": [
+        "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_002",
+        "Concept_Sankaracarya"
+      ],
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_GAP_001",
+      "gap_type": "timestamp_missing",
+      "description": "timestamp_start and timestamp_end are null; timestamp_status is PENDING_ALIGNMENT. Char offsets also not supplied in input.",
+      "impact": "Low — segment id and paragraph ids preserve alignment; confidence not penalized.",
+      "review_priority": "P3_LOW"
+    },
+    {
+      "gap_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_GAP_002",
+      "gap_type": "cross_segment_dependency",
+      "description": "The opening 'He accepted that You are Supreme Personality of Godhead' refers back to Arjuna's recognition described in segment S04; full context lies outside the target markers.",
+      "impact": "Handled via cross_segment_link_candidate; no context-only claim emitted.",
+      "review_priority": "P2_MEDIUM"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "warning_type": "SENSITIVE_TOPIC_GURU_TATTVA",
+      "issue": "Multiple claims/concepts define and test the bona fide spiritual master; all carry senior_review_required=true.",
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "warning_type": "EMPTY_ARRAY_WITH_REASON",
+      "issue": "analogies is empty: the target segment contains no comparison-based analogy (only doctrinal exposition, quoted verses, and one instructional-relationship reference modeled as a story/event).",
+      "review_priority": "P3_LOW"
+    },
+    {
+      "warning_type": "PARTIAL_CITATION",
+      "issue": "SB 7.7.30 is only referenced by the single word 'guru-śuśrūṣayā' in this segment; the full verse is recited in other segments. CIT_004 marked NEEDS_SOURCE_VERIFICATION.",
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 18,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 24,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Multiple guru-tattva and Kṛṣṇa-tattva items require senior review before canonical import.",
+      "SB 7.7.30 citation in this segment is a single-word reference only (NEEDS_SOURCE_VERIFICATION)."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_XSL_001",
+      "link_type": "refers_back_to",
+      "from_node_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_STORY_001",
+      "to_segment_id": "670315_SB_7_7_29_SAN_FRANCISCO_S04",
+      "to_reference_hint": "Arjuna's recognition of Kṛṣṇa as Supreme (paraṁ brahma paraṁ dhāma, Bg 10.12) and naṣṭo mohaḥ / kariṣye tad vacanam discussed in S04.",
+      "evidence_span_or_pointer": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 1: 'He accepted that \"You are Supreme Personality of Godhead. Nobody knows about Your personality.\" These things are described there.'",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Anaphoric 'He accepted' clearly continues Arjuna's realization elaborated in S04.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_XSL_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CL_009",
+      "to_segment_id": "670315_SB_7_7_29_SAN_FRANCISCO_S06",
+      "to_reference_hint": "The three-item process (praṇipāta, paripraśna, sevā) and full explanation of guru selection/surrender continue in S06.",
+      "evidence_span_or_pointer": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 4: 'tad viddhi praṇipātena paripraśnena sevayā' — expanded in S06 ('three process in the beginning').",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "S06 explicitly develops the same Bg 4.34 triad introduced here.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_XSL_003",
+      "link_type": "refers_back_to",
+      "from_node_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_CIT_004",
+      "to_segment_id": "670315_SB_7_7_29_SAN_FRANCISCO_S03",
+      "to_reference_hint": "The full verse SB 7.7.30 (guru-śuśrūṣayā bhaktyā sarva-labdhārpaṇena ca...) is recited in S03 and again S07; here only the word is referenced.",
+      "evidence_span_or_pointer": "670315_SB_7_7_29_SAN_FRANCISCO_S05 para 4: 'So Prahlāda Mahārāja said, tatra, uh, guru-śuśrūṣayā.'",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Single-word reference to a verse fully recited in adjacent segments.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No unrepresentable material found; segment content (guru selection, paramparā, surrender, guru-śuśrūṣā) maps cleanly onto existing domains, node types, relationship types, and chunk/claim types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Segment-scoped node IDs use the LECTURE_670315_SB_7_7_29_SAN_FRANCISCO_S05_ prefix. Global concept IDs (Concept_*) intentionally use canonical registry naming as merge candidates, not the segment prefix, per the global concept registry rule."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "Inclusion of Śaṅkarācārya among great personalities to follow",
+        "why_risky": "Śaṅkarācārya is associated with Māyāvāda; his listing as a mahājana authority needs qualified reading.",
+        "handling": "flagged senior_review; not treated as endorsement of Māyāvāda doctrine."
+      },
+      {
+        "phrase": "Guru who says 'surrender to me, not to Kṛṣṇa'",
+        "why_risky": "Guru-tattva sensitive; correctly modeled as a RefutedView, not accepted doctrine.",
+        "handling": "modeled as refuted_view REFUTEDVIEW_001 with corrective claims."
+      }
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Present the mahājana list and guru-test strictly as Prabhupāda states them, with the false-guru view retained explicitly as refuted.",
+    "notes": "No siddhanta violation introduced; sensitive items flagged and routed to senior review."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Senior review required for guru-tattva and Kṛṣṇa-tattva claims before canonical import.",
+      "Verify SB 7.7.30 single-word citation against full-verse occurrences in adjacent segments."
+    ],
+    "minor_improvements": [
+      "Add char offsets and timestamps when alignment pass runs.",
+      "Confirm canonical concept IDs against the global registry to resolve merge candidates."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}
