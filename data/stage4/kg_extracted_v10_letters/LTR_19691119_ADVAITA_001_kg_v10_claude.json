@@ -1,0 +1,3529 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LTR_19691119_ADVAITA_001",
+    "source_type": "letter",
+    "source_type_confidence_score_percent": 99,
+    "extraction_version": "KCKE_Letters_Complete_Prompt_v1_0",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "whole_letter_is_the_unit": true,
+      "target_letter_id": "LTR_19691119_ADVAITA_001",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "whole_letter_is_the_unit_no_external_context_used"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_model_claimed": "claude-opus-4-8",
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "C:\\Users\\User\\AppData\\Roaming\\npm\\claude.CMD",
+    "extraction_corpus": "letters",
+    "source_manifest": "letter_extraction_ready_manifest",
+    "unit_id": "LTR_19691119_ADVAITA_001",
+    "extracted_at": "2026-11-17T15:43:56"
+  },
+  "source_record": {
+    "source_id": "LTR_19691119_ADVAITA_001",
+    "letter_id": "LTR_19691119_ADVAITA_001",
+    "title": "Letter to Advaita, 19 November 1969",
+    "extraction_unit_type": "letter",
+    "recipient_name": "Advaita",
+    "recipient_role_as_stated_in_letter": "temple_president",
+    "recipient_address": null,
+    "date_written": "1969-11-19",
+    "place_written": "London",
+    "salutation": "My Dear Advaita,",
+    "closing_signature": "Your ever well-wisher, A.C. Bhaktivedanta Swami",
+    "has_postscript": false,
+    "is_reply_to_previous_correspondence": true,
+    "letter_purpose_type": "publishing_or_bbt",
+    "letter_purpose_confidence_score_percent": 95,
+    "topics_addressed": [
+      "paper specifications for the KRSNA book printing",
+      "approval of printing cost estimate (~$8,000)",
+      "physical book specifications (size, picture count, page count, binding)",
+      "the press lying idle",
+      "centralization of composition and layout work in the press",
+      "personnel assignments for layout, composition, editing and typing",
+      "purchase of another composing machine",
+      "printing priority: paperback TLC then reprint of Srimad-Bhagavatam vol. 1",
+      "management concerns",
+      "request for the cost of reprinting TLC"
+    ],
+    "sequence_in_source_file": null,
+    "multiple_letters_in_input_detected": false,
+    "author_attribution": "A.C. Bhaktivedanta Swami Prabhupada",
+    "section_type": "letter_body",
+    "language": "en",
+    "edition_or_collection": null,
+    "source_path_or_reference": "LTR_19691119_ADVAITA_001",
+    "canonical_source_reference": "Letter to Advaita, London, 19 November 1969",
+    "raw_text_ref": "LTR_19691119_ADVAITA_001_body",
+    "verification_status": "needs_review",
+    "authority_code": "P0D",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_personal_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "very_high",
+    "requires_context_check": true,
+    "requires_source_backing": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "letter",
+    "letter_id": "LTR_19691119_ADVAITA_001",
+    "recipient_name": "Advaita",
+    "date_iso": "1969-11-19",
+    "place_written": "London",
+    "author_attribution": "A.C. Bhaktivedanta Swami Prabhupada",
+    "sequence_index": null,
+    "boundary_type": "whole_letter",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "NOT_AVAILABLE",
+    "char_start": null,
+    "char_end": null,
+    "letter_text": null,
+    "verse_refs": [],
+    "letter_discussed_refs": [],
+    "letter_basis_type": "general_teaching",
+    "letter_occasion_role": "none",
+    "letter_basis_refs": [],
+    "basis_ref_confidence_score_percent": 0,
+    "speaker_turns": [],
+    "letter_text_ref": "LTR_19691119_ADVAITA_001_body",
+    "paragraphs": [
+      {
+        "paragraph_id": "LTR_19691119_ADVAITA_001_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "Body paragraph covering paper samples, cost/spec approval, press idleness, personnel assignments, machine purchase, printing priorities, and management.",
+        "source_text_reference": "Please accept my blessings. I thank you very much for your ketter dated November 17, 1969 with two enclosures of paper samples.",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LTR_19691119_ADVAITA_001_SALUTATION",
+      "node_type": "Other",
+      "label": "Salutation: My Dear Advaita",
+      "work_id": "LTR_19691119_ADVAITA_001",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 0,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "parent_node_id": null,
+      "source_text_reference": "My Dear Advaita,",
+      "canonical_source_reference": "Letter to Advaita, 19 November 1969 — salutation",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 100,
+      "confidence_band": "high",
+      "confidence_reason": "Salutation quoted verbatim from the letter.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "source_structure_node_id": "LTR_19691119_ADVAITA_001_BODY",
+      "node_type": "Other",
+      "label": "Letter body",
+      "work_id": "LTR_19691119_ADVAITA_001",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "parent_node_id": null,
+      "source_text_reference": "Please accept my blessings.",
+      "canonical_source_reference": "Letter to Advaita, 19 November 1969 — body",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 100,
+      "confidence_band": "high",
+      "confidence_reason": "Body is the extraction target, quoted verbatim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "source_structure_node_id": "LTR_19691119_ADVAITA_001_CLOSING",
+      "node_type": "Other",
+      "label": "Closing signature",
+      "work_id": "LTR_19691119_ADVAITA_001",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "parent_node_id": null,
+      "source_text_reference": "Your ever well-wisher,",
+      "canonical_source_reference": "Letter to Advaita, 19 November 1969 — closing",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 100,
+      "confidence_band": "high",
+      "confidence_reason": "Closing quoted verbatim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LTR_19691119_ADVAITA_001_IC_001",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "I thank you very much for your ketter dated November 17, 1969 with two enclosures of paper samples.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "parent_ref": "LTR_19691119_ADVAITA_001_BODY",
+      "parent_paragraph_id": "LTR_19691119_ADVAITA_001_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "OTHER",
+      "chunk_text_or_pointer": "I thank you very much for your ketter dated November 17, 1969 with two enclosures of paper samples.",
+      "source_text_reference": "I thank you very much for your ketter dated November 17, 1969 with two enclosures of paper samples.",
+      "summary": "Prabhupada acknowledges Advaita's letter of 17 November 1969 and its two enclosed paper samples.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Media and Communication"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 97,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated acknowledgment, verbatim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LTR_19691119_ADVAITA_001_IC_002",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So far as the paper for colored pictures... the paper must be white just like TLC.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "parent_ref": "LTR_19691119_ADVAITA_001_BODY",
+      "parent_paragraph_id": "LTR_19691119_ADVAITA_001_P001",
+      "chunk_sequence_number": 2,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "So far as the paper for colored pictures, 80 lbs., and dust jacket, 100 lbs., I think it is quite suitable. But so far as the papers for the inside of the book, the paper which you have indicated, 50 lbs., is not suitable. It must be either 60 or 70 lbs. If 70 lbs. is too costly, then 60 lbs. is tolerable. But the paper must be white just like TLC. The samples you have sent are not so nice a white color.",
+      "source_text_reference": "But so far as the papers for the inside of the book, the paper which you have indicated, 50 lbs., is not suitable. It must be either 60 or 70 lbs. If 70 lbs. is too costly, then 60 lbs. is tolerable. But the paper must be white just like TLC.",
+      "summary": "Approves 80 lb paper for colored pictures and 100 lb for the dust jacket; rejects 50 lb interior paper and directs 60 or 70 lb white paper (60 tolerable if 70 is too costly), matching the white of TLC.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Media and Communication",
+        "Economics",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [
+        "LTR_19691119_ADVAITA_001_CL_001",
+        "LTR_19691119_ADVAITA_001_CL_002"
+      ],
+      "relationship_ids": [
+        "LTR_19691119_ADVAITA_001_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LTR_19691119_ADVAITA_001_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 96,
+      "confidence_band": "high",
+      "confidence_reason": "Specific directives stated verbatim with conditionality preserved.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LTR_19691119_ADVAITA_001_IC_003",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "The total expenditure... so you can arrange for its printing immediately.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "parent_ref": "LTR_19691119_ADVAITA_001_BODY",
+      "parent_paragraph_id": "LTR_19691119_ADVAITA_001_P001",
+      "chunk_sequence_number": 3,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "So far as the other estimates, I think they are all right. The total expenditure submitted by you, $7,939—or say $8,000, is acceptable. The size as you have mentioned, 6 3/4 x 9 1/2, is also all right, and the pictures 48 in number and pages 352 is also all right. The quality of binding, get-up, texture, etc. is like TLC, so you can arrange for its printing immediately.",
+      "source_text_reference": "The total expenditure submitted by you, $7,939—or say $8,000, is acceptable. The size as you have mentioned, 6 3/4 x 9 1/2, is also all right, and the pictures 48 in number and pages 352 is also all right.",
+      "summary": "Accepts the ~$8,000 cost estimate and the physical specifications (size 6¾×9½, 48 pictures, 352 pages, binding like TLC) and authorizes immediate printing.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Economics",
+        "Media and Communication",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [
+        "LTR_19691119_ADVAITA_001_CL_003",
+        "LTR_19691119_ADVAITA_001_CL_004"
+      ],
+      "relationship_ids": [
+        "LTR_19691119_ADVAITA_001_REL_001",
+        "LTR_19691119_ADVAITA_001_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LTR_19691119_ADVAITA_001_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 96,
+      "confidence_band": "high",
+      "confidence_reason": "Approvals and authorization stated verbatim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LTR_19691119_ADVAITA_001_IC_004",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "I am very sorry to learn that our press is lying idle, and your remark... is appropriate.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "parent_ref": "LTR_19691119_ADVAITA_001_BODY",
+      "parent_paragraph_id": "LTR_19691119_ADVAITA_001_P001",
+      "chunk_sequence_number": 4,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "I am very sorry to learn that our press is lying idle, and your remark in this connection that we have purchased the cart before the horse is appropriate.",
+      "source_text_reference": "I am very sorry to learn that our press is lying idle, and your remark in this connection that we have purchased the cart before the horse is appropriate.",
+      "summary": "Expresses regret that the press is idle and endorses Advaita's 'cart before the horse' remark about acquiring the press before the composition/content work was ready.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [
+        "LTR_19691119_ADVAITA_001_CL_005"
+      ],
+      "relationship_ids": [
+        "LTR_19691119_ADVAITA_001_REL_019",
+        "LTR_19691119_ADVAITA_001_REL_020"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LTR_19691119_ADVAITA_001_ST_001"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; includes an endorsed analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LTR_19691119_ADVAITA_001_IC_005",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "I have immediately asked Aravinda... all the composition and layout work must now be centralized in the press. For editing, already Satsvarupa is there...",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "parent_ref": "LTR_19691119_ADVAITA_001_BODY",
+      "parent_paragraph_id": "LTR_19691119_ADVAITA_001_P001",
+      "chunk_sequence_number": 5,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "I have immediately asked Aravinda from Los Angeles, to go there for doing layout work. I have asked also Pradyumna why the composition work is going so slowly. I have received one letter from Satsvarupa also in this connection, so all the composition and layout work must now be centralized in the press. For editing, already Satsvarupa is there, and Hayagriva will send his editorial matters without any delay. The actual difficulty is composing and layout.",
+      "source_text_reference": "all the composition and layout work must now be centralized in the press. For editing, already Satsvarupa is there, and Hayagriva will send his editorial matters without any delay. The actual difficulty is composing and layout.",
+      "summary": "Reports assigning Aravinda to layout and querying Pradyumna on slow composition; directs that all composition and layout be centralized in the press; notes Satsvarupa handles editing and Hayagriva will send editorial matter; identifies composing and layout as the real bottleneck.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Media and Communication",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [
+        "LTR_19691119_ADVAITA_001_CL_006"
+      ],
+      "relationship_ids": [
+        "LTR_19691119_ADVAITA_001_REL_009",
+        "LTR_19691119_ADVAITA_001_REL_010",
+        "LTR_19691119_ADVAITA_001_REL_011",
+        "LTR_19691119_ADVAITA_001_REL_012",
+        "LTR_19691119_ADVAITA_001_REL_013",
+        "LTR_19691119_ADVAITA_001_REL_017",
+        "LTR_19691119_ADVAITA_001_REL_018"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LTR_19691119_ADVAITA_001_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Personnel actions and centralization directive stated verbatim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LTR_19691119_ADVAITA_001_IC_006",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Satsvarupa informs me that there is a girl, Palika Dasi... begin the composing work for Krsna. Jayadvaita is also there and Aravinda will help in layout work.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "parent_ref": "LTR_19691119_ADVAITA_001_BODY",
+      "parent_paragraph_id": "LTR_19691119_ADVAITA_001_P001",
+      "chunk_sequence_number": 6,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Satsvarupa informs me that there is a girl, Palika Dasi, who is a good typist, and Satsvarupa also agrees to purchase another machine. So if possible, immediately purchase this composing machine and begin the composing work for Krsna. Jayadvaita is also there and Aravinda will help in layout work.",
+      "source_text_reference": "So if possible, immediately purchase this composing machine and begin the composing work for Krsna.",
+      "summary": "Relays Satsvarupa's report that Palika Dasi is a good typist and that Satsvarupa agrees to buy another machine; directs that, if possible, another composing machine be purchased immediately and composing work on the KRSNA book begun, with Jayadvaita present and Aravinda assisting layout.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Media and Communication",
+        "Economics",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [],
+      "relationship_ids": [
+        "LTR_19691119_ADVAITA_001_REL_004",
+        "LTR_19691119_ADVAITA_001_REL_005",
+        "LTR_19691119_ADVAITA_001_REL_014",
+        "LTR_19691119_ADVAITA_001_REL_015"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LTR_19691119_ADVAITA_001_INS_004"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Directive stated verbatim with 'if possible' conditionality preserved.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LTR_19691119_ADVAITA_001_IC_007",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So far as the press lying idle, I would advise you to immediately print the paperback edition immediately... After this is done you can reprint the first volume of Srimad-Bhagavatam...",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "parent_ref": "LTR_19691119_ADVAITA_001_BODY",
+      "parent_paragraph_id": "LTR_19691119_ADVAITA_001_P001",
+      "chunk_sequence_number": 7,
+      "chunk_type": "PROCESS_CHAIN",
+      "chunk_text_or_pointer": "So far as the press lying idle, I would advise you to immediately print the paperback edition immediately. Originally you were going to print this, and I do not know why this program was cancelled. After this is done you can reprint the first volume of Srimad-Bhagavatam, because there is a need for more copies of this volume. So I do not know why the press is sitting idly and why the proposal for printing TLC in softcover edition is put aside.",
+      "source_text_reference": "I would advise you to immediately print the paperback edition immediately. Originally you were going to print this, and I do not know why this program was cancelled. After this is done you can reprint the first volume of Srimad-Bhagavatam, because there is a need for more copies of this volume.",
+      "summary": "To keep the press busy, advises immediately printing the paperback (softcover TLC) edition that was originally planned, and afterward reprinting the first volume of Srimad-Bhagavatam, for which more copies are needed.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Media and Communication",
+        "Leadership and Political Science"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [],
+      "relationship_ids": [
+        "LTR_19691119_ADVAITA_001_REL_006",
+        "LTR_19691119_ADVAITA_001_REL_007",
+        "LTR_19691119_ADVAITA_001_REL_008"
+      ],
+      "process_chain_ids": [
+        "LTR_19691119_ADVAITA_001_PC_001"
+      ],
+      "instruction_ids": [
+        "LTR_19691119_ADVAITA_001_INS_005",
+        "LTR_19691119_ADVAITA_001_INS_006"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Ordered printing priority stated verbatim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LTR_19691119_ADVAITA_001_IC_008",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Also, you mention that there is some lack of management... Please inform me of the cost for reprinting TLC.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "parent_ref": "LTR_19691119_ADVAITA_001_BODY",
+      "parent_paragraph_id": "LTR_19691119_ADVAITA_001_P001",
+      "chunk_sequence_number": 8,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Also, you mention that there is some lack of management, but I do not know why this should be since Brahmananda, yourself, and the others are there. Please inform me of the cost for reprinting TLC.",
+      "source_text_reference": "Also, you mention that there is some lack of management, but I do not know why this should be since Brahmananda, yourself, and the others are there. Please inform me of the cost for reprinting TLC.",
+      "summary": "Responds to Advaita's report of a lack of management, expressing that it should not be so given Brahmananda, Advaita, and others are present; requests the cost of reprinting TLC.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Economics",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [
+        "LTR_19691119_ADVAITA_001_CL_007"
+      ],
+      "relationship_ids": [
+        "LTR_19691119_ADVAITA_001_REL_016"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LTR_19691119_ADVAITA_001_INS_007"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; recipient's reported words kept separate.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LTR_19691119_ADVAITA_001_ST_advaita",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "scope": "source_unit",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "Advaita",
+      "legacy_transliteration": "Advaita",
+      "base_form": "Advaita",
+      "english_gloss": null,
+      "grammar_note": "Initiated devotee name; recipient of the letter.",
+      "source_text_reference": "My Dear Advaita,",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "LTR_19691119_ADVAITA_001_CN_advaita"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Name quoted verbatim.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "term_id": "LTR_19691119_ADVAITA_001_ST_satsvarupa",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "scope": "source_unit",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "Satsvarupa",
+      "legacy_transliteration": "Satsvarupa",
+      "base_form": "Satsvarupa",
+      "english_gloss": null,
+      "grammar_note": "Initiated devotee name; handling editing at the press.",
+      "source_text_reference": "For editing, already Satsvarupa is there",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "LTR_19691119_ADVAITA_001_CN_satsvarupa"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Name quoted verbatim.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "term_id": "LTR_19691119_ADVAITA_001_ST_aravinda",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "scope": "source_unit",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "Aravinda",
+      "legacy_transliteration": "Aravinda",
+      "base_form": "Aravinda",
+      "english_gloss": null,
+      "grammar_note": "Initiated devotee name; assigned to layout work.",
+      "source_text_reference": "I have immediately asked Aravinda from Los Angeles, to go there for doing layout work.",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "LTR_19691119_ADVAITA_001_CN_aravinda"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Name quoted verbatim.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "term_id": "LTR_19691119_ADVAITA_001_ST_pradyumna",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "scope": "source_unit",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "Pradyumna",
+      "legacy_transliteration": "Pradyumna",
+      "base_form": "Pradyumna",
+      "english_gloss": null,
+      "grammar_note": "Initiated devotee name; queried about slow composition work.",
+      "source_text_reference": "I have asked also Pradyumna why the composition work is going so slowly.",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "LTR_19691119_ADVAITA_001_CN_pradyumna"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Name quoted verbatim.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "term_id": "LTR_19691119_ADVAITA_001_ST_hayagriva",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "scope": "source_unit",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "Hayagriva",
+      "legacy_transliteration": "Hayagriva",
+      "base_form": "Hayagriva",
+      "english_gloss": null,
+      "grammar_note": "Initiated devotee name; to send editorial matter.",
+      "source_text_reference": "Hayagriva will send his editorial matters without any delay.",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "LTR_19691119_ADVAITA_001_CN_hayagriva"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Name quoted verbatim.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "term_id": "LTR_19691119_ADVAITA_001_ST_palika_dasi",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "scope": "source_unit",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "Palika Dasi",
+      "legacy_transliteration": "Palika Dasi",
+      "base_form": "Palika Dasi",
+      "english_gloss": null,
+      "grammar_note": "Initiated devotee name; noted as a good typist.",
+      "source_text_reference": "there is a girl, Palika Dasi, who is a good typist",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "LTR_19691119_ADVAITA_001_CN_palika_dasi"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Name quoted verbatim.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "term_id": "LTR_19691119_ADVAITA_001_ST_jayadvaita",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "scope": "source_unit",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "Jayadvaita",
+      "legacy_transliteration": "Jayadvaita",
+      "base_form": "Jayadvaita",
+      "english_gloss": null,
+      "grammar_note": "Initiated devotee name; present at the press.",
+      "source_text_reference": "Jayadvaita is also there",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "LTR_19691119_ADVAITA_001_CN_jayadvaita"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Name quoted verbatim.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "term_id": "LTR_19691119_ADVAITA_001_ST_brahmananda",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "scope": "source_unit",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "Brahmananda",
+      "legacy_transliteration": "Brahmananda",
+      "base_form": "Brahmananda",
+      "english_gloss": null,
+      "grammar_note": "Initiated devotee name; cited as a manager who is present.",
+      "source_text_reference": "since Brahmananda, yourself, and the others are there",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "LTR_19691119_ADVAITA_001_CN_brahmananda"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Name quoted verbatim.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "LTR_19691119_ADVAITA_001_CN_advaita",
+      "label": "Advaita",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [
+        "Advaita"
+      ],
+      "description": "Recipient of the letter; temple president associated with managing ISKCON Press and its printing program.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "My Dear Advaita,"
+      ],
+      "source_occurrence_refs": [
+        "My Dear Advaita,"
+      ],
+      "related_sanskrit_terms": [
+        "LTR_19691119_ADVAITA_001_ST_advaita"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LTR_19691119_ADVAITA_001_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LTR_19691119_ADVAITA_001_INS_002",
+        "LTR_19691119_ADVAITA_001_INS_005"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Person_Advaita"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Named recipient.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "LTR_19691119_ADVAITA_001_CN_aravinda",
+      "label": "Aravinda",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [
+        "Aravinda"
+      ],
+      "description": "Devotee from Los Angeles asked to go to the press to do layout work and assist layout.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "I have immediately asked Aravinda from Los Angeles, to go there for doing layout work."
+      ],
+      "source_occurrence_refs": [
+        "I have immediately asked Aravinda from Los Angeles, to go there for doing layout work."
+      ],
+      "related_sanskrit_terms": [
+        "LTR_19691119_ADVAITA_001_ST_aravinda"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Media and Communication"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Person_Aravinda"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Named devotee with stated role.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "LTR_19691119_ADVAITA_001_CN_pradyumna",
+      "label": "Pradyumna",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [
+        "Pradyumna"
+      ],
+      "description": "Devotee queried by Prabhupada about why composition work is going slowly.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "I have asked also Pradyumna why the composition work is going so slowly."
+      ],
+      "source_occurrence_refs": [
+        "I have asked also Pradyumna why the composition work is going so slowly."
+      ],
+      "related_sanskrit_terms": [
+        "LTR_19691119_ADVAITA_001_ST_pradyumna"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Media and Communication"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Person_Pradyumna"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Named devotee with stated role.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "LTR_19691119_ADVAITA_001_CN_satsvarupa",
+      "label": "Satsvarupa",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [
+        "Satsvarupa"
+      ],
+      "description": "Devotee at the press handling editing; reported on staffing (Palika Dasi) and agreed to purchase another machine.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "For editing, already Satsvarupa is there"
+      ],
+      "source_occurrence_refs": [
+        "For editing, already Satsvarupa is there, and Hayagriva will send his editorial matters without any delay."
+      ],
+      "related_sanskrit_terms": [
+        "LTR_19691119_ADVAITA_001_ST_satsvarupa"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Media and Communication"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Person_Satsvarupa"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Named devotee with stated role.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "LTR_19691119_ADVAITA_001_CN_hayagriva",
+      "label": "Hayagriva",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [
+        "Hayagriva"
+      ],
+      "description": "Devotee who will send editorial matter without delay.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "Hayagriva will send his editorial matters without any delay."
+      ],
+      "source_occurrence_refs": [
+        "Hayagriva will send his editorial matters without any delay."
+      ],
+      "related_sanskrit_terms": [
+        "LTR_19691119_ADVAITA_001_ST_hayagriva"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Media and Communication"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Person_Hayagriva"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Named devotee with stated role.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "LTR_19691119_ADVAITA_001_CN_palika_dasi",
+      "label": "Palika Dasi",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [
+        "Palika Dasi"
+      ],
+      "description": "Devotee described (per Satsvarupa's report) as a good typist available for composing work.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "there is a girl, Palika Dasi, who is a good typist"
+      ],
+      "source_occurrence_refs": [
+        "Satsvarupa informs me that there is a girl, Palika Dasi, who is a good typist"
+      ],
+      "related_sanskrit_terms": [
+        "LTR_19691119_ADVAITA_001_ST_palika_dasi"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Media and Communication"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Person_PalikaDasi"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named via Satsvarupa's report, quoted verbatim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "LTR_19691119_ADVAITA_001_CN_jayadvaita",
+      "label": "Jayadvaita",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [
+        "Jayadvaita"
+      ],
+      "description": "Devotee present at the press to support production work.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "Jayadvaita is also there"
+      ],
+      "source_occurrence_refs": [
+        "Jayadvaita is also there and Aravinda will help in layout work."
+      ],
+      "related_sanskrit_terms": [
+        "LTR_19691119_ADVAITA_001_ST_jayadvaita"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Media and Communication"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Person_Jayadvaita"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Named devotee with stated presence.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "LTR_19691119_ADVAITA_001_CN_brahmananda",
+      "label": "Brahmananda",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [
+        "Brahmananda"
+      ],
+      "description": "Devotee named as part of the management present, so that a lack of management should not occur.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "since Brahmananda, yourself, and the others are there"
+      ],
+      "source_occurrence_refs": [
+        "I do not know why this should be since Brahmananda, yourself, and the others are there."
+      ],
+      "related_sanskrit_terms": [
+        "LTR_19691119_ADVAITA_001_ST_brahmananda"
+      ],
+      "defined_by_claim_ids": [
+        "LTR_19691119_ADVAITA_001_CL_007"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Leadership and Political Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Person_Brahmananda"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Named devotee with stated role.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "LTR_19691119_ADVAITA_001_CN_iskcon_press",
+      "label": "The Press (ISKCON printing press)",
+      "type": "place",
+      "aliases": [
+        "our press",
+        "the press"
+      ],
+      "sanskrit_labels": [],
+      "description": "The society's printing press, referred to as lying idle; the intended center for composition and layout work.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "I am very sorry to learn that our press is lying idle"
+      ],
+      "source_occurrence_refs": [
+        "all the composition and layout work must now be centralized in the press."
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LTR_19691119_ADVAITA_001_CL_005"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LTR_19691119_ADVAITA_001_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LTR_19691119_ADVAITA_001_INS_003",
+        "LTR_19691119_ADVAITA_001_INS_004"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Media and Communication"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ISKCON_Press"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "The press is referenced repeatedly; its specific identity inferred but the referent is explicit.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "LTR_19691119_ADVAITA_001_CN_krsna_book",
+      "label": "KRSNA book",
+      "type": "other",
+      "aliases": [
+        "Krsna"
+      ],
+      "sanskrit_labels": [
+        "Krsna"
+      ],
+      "description": "Prabhupada's forthcoming illustrated KRSNA book, the printing project whose paper, cost, and specifications are being approved.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "begin the composing work for Krsna."
+      ],
+      "source_occurrence_refs": [
+        "immediately purchase this composing machine and begin the composing work for Krsna."
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LTR_19691119_ADVAITA_001_INS_001",
+        "LTR_19691119_ADVAITA_001_INS_002",
+        "LTR_19691119_ADVAITA_001_INS_004"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Media and Communication"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Work_KrsnaBook"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "The KRSNA book is the printing project under discussion; explicitly named 'Krsna'.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "LTR_19691119_ADVAITA_001_CN_tlc",
+      "label": "Teachings of Lord Caitanya (TLC)",
+      "type": "other",
+      "aliases": [
+        "TLC"
+      ],
+      "sanskrit_labels": [],
+      "description": "Prabhupada's book Teachings of Lord Caitanya, used as the quality standard for paper/binding and the target of a planned softcover (paperback) reprint.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "the proposal for printing TLC in softcover edition"
+      ],
+      "source_occurrence_refs": [
+        "the proposal for printing TLC in softcover edition is put aside",
+        "Please inform me of the cost for reprinting TLC."
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LTR_19691119_ADVAITA_001_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LTR_19691119_ADVAITA_001_INS_005",
+        "LTR_19691119_ADVAITA_001_INS_007"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Media and Communication"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Work_TeachingsOfLordCaitanya"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "TLC referenced repeatedly; expansion to 'Teachings of Lord Caitanya' is standard but not spelled out in the letter.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "LTR_19691119_ADVAITA_001_CN_sb_vol1",
+      "label": "Srimad-Bhagavatam, first volume",
+      "type": "other",
+      "aliases": [
+        "first volume of Srimad-Bhagavatam"
+      ],
+      "sanskrit_labels": [
+        "Srimad-Bhagavatam"
+      ],
+      "description": "The first volume of Srimad-Bhagavatam, which is to be reprinted after the paperback edition because more copies are needed.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "reprint the first volume of Srimad-Bhagavatam"
+      ],
+      "source_occurrence_refs": [
+        "After this is done you can reprint the first volume of Srimad-Bhagavatam, because there is a need for more copies of this volume."
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LTR_19691119_ADVAITA_001_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LTR_19691119_ADVAITA_001_INS_006"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Media and Communication"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Work_SrimadBhagavatam_Vol1"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly named as the reprint target.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "LTR_19691119_ADVAITA_001_CN_los_angeles",
+      "label": "Los Angeles",
+      "type": "place",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "City from which Aravinda is sent to do layout work at the press.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "Aravinda from Los Angeles"
+      ],
+      "source_occurrence_refs": [
+        "I have immediately asked Aravinda from Los Angeles, to go there for doing layout work."
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Place_LosAngeles"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Place named verbatim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "LTR_19691119_ADVAITA_001_CN_composition_work",
+      "label": "Composition / composing work",
+      "type": "process",
+      "aliases": [
+        "composing work",
+        "composition work"
+      ],
+      "sanskrit_labels": [],
+      "description": "The typesetting/composing stage of book production, identified (with layout) as the real bottleneck, to be centralized in the press.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "The actual difficulty is composing and layout."
+      ],
+      "source_occurrence_refs": [
+        "all the composition and layout work must now be centralized in the press."
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LTR_19691119_ADVAITA_001_CL_006"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LTR_19691119_ADVAITA_001_INS_003",
+        "LTR_19691119_ADVAITA_001_INS_004"
+      ],
+      "domain_tags": [
+        "Media and Communication"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BookComposition"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Process named explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "LTR_19691119_ADVAITA_001_CN_layout_work",
+      "label": "Layout work",
+      "type": "process",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "The layout stage of book production, to be centralized in the press; Aravinda and Jayadvaita support it.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "for doing layout work"
+      ],
+      "source_occurrence_refs": [
+        "Aravinda will help in layout work."
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LTR_19691119_ADVAITA_001_INS_003"
+      ],
+      "domain_tags": [
+        "Media and Communication"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BookLayout"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Process named explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LTR_19691119_ADVAITA_001_CL_001",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So far as the paper for colored pictures, 80 lbs., and dust jacket, 100 lbs., I think it is quite suitable.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "claim_text": "The 80 lb paper for colored pictures and the 100 lb dust-jacket paper are quite suitable.",
+      "claim_type": "practical",
+      "source_text_reference": "So far as the paper for colored pictures, 80 lbs., and dust jacket, 100 lbs., I think it is quite suitable.",
+      "basis_chunk_ids": [
+        "LTR_19691119_ADVAITA_001_IC_002"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691119_ADVAITA_001_EV_002"
+      ],
+      "domain_tags": [
+        "Media and Communication"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": true,
+      "confidence_score_percent": 96,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated approval.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LTR_19691119_ADVAITA_001_CL_002",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "the paper which you have indicated, 50 lbs., is not suitable. It must be either 60 or 70 lbs.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "claim_text": "The 50 lb interior paper is not suitable; the interior paper must be 60 or 70 lb and white like TLC, 60 lb being tolerable if 70 lb is too costly.",
+      "claim_type": "practical",
+      "source_text_reference": "the paper which you have indicated, 50 lbs., is not suitable. It must be either 60 or 70 lbs. If 70 lbs. is too costly, then 60 lbs. is tolerable. But the paper must be white just like TLC.",
+      "basis_chunk_ids": [
+        "LTR_19691119_ADVAITA_001_IC_002"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691119_ADVAITA_001_EV_002"
+      ],
+      "domain_tags": [
+        "Media and Communication",
+        "Economics"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": true,
+      "confidence_score_percent": 96,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with conditionality preserved.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LTR_19691119_ADVAITA_001_CL_003",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The total expenditure submitted by you, $7,939—or say $8,000, is acceptable.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "claim_text": "The submitted total printing expenditure of $7,939 (about $8,000) is acceptable.",
+      "claim_type": "economic",
+      "source_text_reference": "The total expenditure submitted by you, $7,939—or say $8,000, is acceptable.",
+      "basis_chunk_ids": [
+        "LTR_19691119_ADVAITA_001_IC_003"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691119_ADVAITA_001_EV_003"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Media and Communication"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": true,
+      "confidence_score_percent": 97,
+      "confidence_band": "high",
+      "confidence_reason": "Exact figures stated verbatim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LTR_19691119_ADVAITA_001_CL_004",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The size as you have mentioned, 6 3/4 x 9 1/2, is also all right, and the pictures 48 in number and pages 352 is also all right.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "claim_text": "The proposed book specifications — size 6¾ x 9½, 48 pictures, 352 pages, and binding/get-up/texture like TLC — are all acceptable.",
+      "claim_type": "practical",
+      "source_text_reference": "The size as you have mentioned, 6 3/4 x 9 1/2, is also all right, and the pictures 48 in number and pages 352 is also all right. The quality of binding, get-up, texture, etc. is like TLC",
+      "basis_chunk_ids": [
+        "LTR_19691119_ADVAITA_001_IC_003"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691119_ADVAITA_001_EV_003"
+      ],
+      "domain_tags": [
+        "Media and Communication"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": true,
+      "confidence_score_percent": 96,
+      "confidence_band": "high",
+      "confidence_reason": "Specifications approved verbatim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LTR_19691119_ADVAITA_001_CL_005",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "I am very sorry to learn that our press is lying idle, and your remark in this connection that we have purchased the cart before the horse is appropriate.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "claim_text": "It is regrettable that the press is lying idle, and Advaita's remark that 'we have purchased the cart before the horse' is appropriate.",
+      "claim_type": "practical",
+      "source_text_reference": "I am very sorry to learn that our press is lying idle, and your remark in this connection that we have purchased the cart before the horse is appropriate.",
+      "basis_chunk_ids": [
+        "LTR_19691119_ADVAITA_001_IC_004"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691119_ADVAITA_001_EV_004"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; endorses the recipient's own metaphor.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LTR_19691119_ADVAITA_001_CL_006",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The actual difficulty is composing and layout.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "claim_text": "The actual difficulty holding up book production is composing and layout.",
+      "claim_type": "practical",
+      "source_text_reference": "The actual difficulty is composing and layout.",
+      "basis_chunk_ids": [
+        "LTR_19691119_ADVAITA_001_IC_005"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691119_ADVAITA_001_EV_005"
+      ],
+      "domain_tags": [
+        "Media and Communication",
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LTR_19691119_ADVAITA_001_CL_007",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "I do not know why this should be since Brahmananda, yourself, and the others are there.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "claim_text": "There should not be a lack of management, since Brahmananda, Advaita, and the others are present.",
+      "claim_type": "practical",
+      "source_text_reference": "Also, you mention that there is some lack of management, but I do not know why this should be since Brahmananda, yourself, and the others are there.",
+      "basis_chunk_ids": [
+        "LTR_19691119_ADVAITA_001_IC_008"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691119_ADVAITA_001_EV_006"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; the recipient's reported 'lack of management' is kept as context, not as Prabhupada's own claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LTR_19691119_ADVAITA_001_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "source_node_id": "LTR_19691119_ADVAITA_001_INS_002",
+      "source_node_type": "Instruction",
+      "relationship_type": "APPLIES_TO",
+      "target_node_id": "LTR_19691119_ADVAITA_001_CN_advaita",
+      "target_node_type": "Concept_Person",
+      "source_text_reference": "so you can arrange for its printing immediately.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691119_ADVAITA_001_EV_003"
+      ],
+      "domain_tags": [
+        "Media and Communication"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": true,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Instruction addressed to the recipient Advaita.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Instruction scoped to Advaita for this printing project.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19691119_ADVAITA_001_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "source_node_id": "LTR_19691119_ADVAITA_001_INS_002",
+      "source_node_type": "Instruction",
+      "relationship_type": "CONCERNS",
+      "target_node_id": "LTR_19691119_ADVAITA_001_CN_krsna_book",
+      "target_node_type": "Concept_Work",
+      "source_text_reference": "The quality of binding, get-up, texture, etc. is like TLC, so you can arrange for its printing immediately.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691119_ADVAITA_001_EV_003"
+      ],
+      "domain_tags": [
+        "Media and Communication"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "The printing project concerns the KRSNA book.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19691119_ADVAITA_001_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "source_node_id": "LTR_19691119_ADVAITA_001_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "CONCERNS",
+      "target_node_id": "LTR_19691119_ADVAITA_001_CN_krsna_book",
+      "target_node_type": "Concept_Work",
+      "source_text_reference": "But so far as the papers for the inside of the book, the paper which you have indicated, 50 lbs., is not suitable.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691119_ADVAITA_001_EV_002"
+      ],
+      "domain_tags": [
+        "Media and Communication"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Paper directive concerns the book being printed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Paper-weight instruction carries conditionality (60 lb tolerable if 70 lb too costly).",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19691119_ADVAITA_001_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "source_node_id": "LTR_19691119_ADVAITA_001_INS_004",
+      "source_node_type": "Instruction",
+      "relationship_type": "APPLIES_TO",
+      "target_node_id": "LTR_19691119_ADVAITA_001_CN_iskcon_press",
+      "target_node_type": "Concept_Place",
+      "source_text_reference": "immediately purchase this composing machine and begin the composing work for Krsna.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691119_ADVAITA_001_EV_005"
+      ],
+      "domain_tags": [
+        "Media and Communication",
+        "Economics"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Purchase/compose directive applies at the press.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Conditional on 'if possible'.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19691119_ADVAITA_001_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "source_node_id": "LTR_19691119_ADVAITA_001_INS_004",
+      "source_node_type": "Instruction",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "LTR_19691119_ADVAITA_001_CN_composition_work",
+      "target_node_type": "Concept_Process",
+      "source_text_reference": "begin the composing work for Krsna.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691119_ADVAITA_001_EV_005"
+      ],
+      "domain_tags": [
+        "Media and Communication"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Purchasing the machine is to enable composing work.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19691119_ADVAITA_001_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "source_node_id": "LTR_19691119_ADVAITA_001_INS_005",
+      "source_node_type": "Instruction",
+      "relationship_type": "CONCERNS",
+      "target_node_id": "LTR_19691119_ADVAITA_001_CN_tlc",
+      "target_node_type": "Concept_Work",
+      "source_text_reference": "the proposal for printing TLC in softcover edition is put aside.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691119_ADVAITA_001_EV_007"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Media and Communication"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "The paperback edition referenced is the TLC softcover edition.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Paperback edition identified with the softcover TLC proposal.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19691119_ADVAITA_001_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "source_node_id": "LTR_19691119_ADVAITA_001_INS_006",
+      "source_node_type": "Instruction",
+      "relationship_type": "CONCERNS",
+      "target_node_id": "LTR_19691119_ADVAITA_001_CN_sb_vol1",
+      "target_node_type": "Concept_Work",
+      "source_text_reference": "After this is done you can reprint the first volume of Srimad-Bhagavatam, because there is a need for more copies of this volume.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691119_ADVAITA_001_EV_007"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Media and Communication"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Reprint directive concerns SB volume one.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19691119_ADVAITA_001_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "source_node_id": "LTR_19691119_ADVAITA_001_INS_005",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRECEDES",
+      "target_node_id": "LTR_19691119_ADVAITA_001_INS_006",
+      "target_node_type": "Instruction",
+      "source_text_reference": "After this is done you can reprint the first volume of Srimad-Bhagavatam",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691119_ADVAITA_001_EV_007"
+      ],
+      "domain_tags": [
+        "Media and Communication"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit ordering: print paperback first, then reprint SB.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19691119_ADVAITA_001_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "source_node_id": "LTR_19691119_ADVAITA_001_CN_aravinda",
+      "source_node_type": "Concept_Person",
+      "relationship_type": "ASSIGNED_TO",
+      "target_node_id": "LTR_19691119_ADVAITA_001_CN_layout_work",
+      "target_node_type": "Concept_Process",
+      "source_text_reference": "I have immediately asked Aravinda from Los Angeles, to go there for doing layout work.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691119_ADVAITA_001_EV_005"
+      ],
+      "domain_tags": [
+        "Media and Communication"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": true,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Aravinda directly assigned to layout work.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19691119_ADVAITA_001_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "source_node_id": "LTR_19691119_ADVAITA_001_CN_aravinda",
+      "source_node_type": "Concept_Person",
+      "relationship_type": "ASSOCIATED_WITH",
+      "target_node_id": "LTR_19691119_ADVAITA_001_CN_los_angeles",
+      "target_node_type": "Concept_Place",
+      "source_text_reference": "Aravinda from Los Angeles",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691119_ADVAITA_001_EV_005"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Aravinda stated to be from Los Angeles.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19691119_ADVAITA_001_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "source_node_id": "LTR_19691119_ADVAITA_001_CN_pradyumna",
+      "source_node_type": "Concept_Person",
+      "relationship_type": "ASSOCIATED_WITH",
+      "target_node_id": "LTR_19691119_ADVAITA_001_CN_composition_work",
+      "target_node_type": "Concept_Process",
+      "source_text_reference": "I have asked also Pradyumna why the composition work is going so slowly.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691119_ADVAITA_001_EV_005"
+      ],
+      "domain_tags": [
+        "Media and Communication"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Pradyumna queried about slow composition work.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19691119_ADVAITA_001_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "source_node_id": "LTR_19691119_ADVAITA_001_CN_satsvarupa",
+      "source_node_type": "Concept_Person",
+      "relationship_type": "CONTRIBUTES_TO",
+      "target_node_id": "LTR_19691119_ADVAITA_001_CN_krsna_book",
+      "target_node_type": "Concept_Work",
+      "source_text_reference": "For editing, already Satsvarupa is there",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691119_ADVAITA_001_EV_005"
+      ],
+      "domain_tags": [
+        "Media and Communication"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Satsvarupa handles editing for the book.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19691119_ADVAITA_001_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "source_node_id": "LTR_19691119_ADVAITA_001_CN_hayagriva",
+      "source_node_type": "Concept_Person",
+      "relationship_type": "CONTRIBUTES_TO",
+      "target_node_id": "LTR_19691119_ADVAITA_001_CN_krsna_book",
+      "target_node_type": "Concept_Work",
+      "source_text_reference": "Hayagriva will send his editorial matters without any delay.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691119_ADVAITA_001_EV_005"
+      ],
+      "domain_tags": [
+        "Media and Communication"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Hayagriva supplies editorial matter.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19691119_ADVAITA_001_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "source_node_id": "LTR_19691119_ADVAITA_001_CN_palika_dasi",
+      "source_node_type": "Concept_Person",
+      "relationship_type": "ASSOCIATED_WITH",
+      "target_node_id": "LTR_19691119_ADVAITA_001_CN_composition_work",
+      "target_node_type": "Concept_Process",
+      "source_text_reference": "there is a girl, Palika Dasi, who is a good typist",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691119_ADVAITA_001_EV_005"
+      ],
+      "domain_tags": [
+        "Media and Communication"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Palika Dasi is a typist available for composing; relayed from Satsvarupa.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Fact relayed from Satsvarupa's report, not Prabhupada's own observation.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19691119_ADVAITA_001_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "source_node_id": "LTR_19691119_ADVAITA_001_CN_jayadvaita",
+      "source_node_type": "Concept_Person",
+      "relationship_type": "CONTRIBUTES_TO",
+      "target_node_id": "LTR_19691119_ADVAITA_001_CN_iskcon_press",
+      "target_node_type": "Concept_Place",
+      "source_text_reference": "Jayadvaita is also there and Aravinda will help in layout work.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691119_ADVAITA_001_EV_005"
+      ],
+      "domain_tags": [
+        "Media and Communication"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Jayadvaita present at the press to support production.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19691119_ADVAITA_001_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "source_node_id": "LTR_19691119_ADVAITA_001_CN_brahmananda",
+      "source_node_type": "Concept_Person",
+      "relationship_type": "CONTRIBUTES_TO",
+      "target_node_id": "LTR_19691119_ADVAITA_001_CN_iskcon_press",
+      "target_node_type": "Concept_Place",
+      "source_text_reference": "since Brahmananda, yourself, and the others are there",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691119_ADVAITA_001_EV_006"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Brahmananda named among those managing/present.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19691119_ADVAITA_001_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "source_node_id": "LTR_19691119_ADVAITA_001_CN_composition_work",
+      "source_node_type": "Concept_Process",
+      "relationship_type": "PART_OF",
+      "target_node_id": "LTR_19691119_ADVAITA_001_CN_iskcon_press",
+      "target_node_type": "Concept_Place",
+      "source_text_reference": "all the composition and layout work must now be centralized in the press.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691119_ADVAITA_001_EV_005"
+      ],
+      "domain_tags": [
+        "Media and Communication"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Composition work to be centralized in the press.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19691119_ADVAITA_001_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "source_node_id": "LTR_19691119_ADVAITA_001_CN_layout_work",
+      "source_node_type": "Concept_Process",
+      "relationship_type": "PART_OF",
+      "target_node_id": "LTR_19691119_ADVAITA_001_CN_iskcon_press",
+      "target_node_type": "Concept_Place",
+      "source_text_reference": "all the composition and layout work must now be centralized in the press.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691119_ADVAITA_001_EV_005"
+      ],
+      "domain_tags": [
+        "Media and Communication"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Layout work to be centralized in the press.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19691119_ADVAITA_001_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "source_node_id": "LTR_19691119_ADVAITA_001_CL_005",
+      "source_node_type": "Claim",
+      "relationship_type": "CONCERNS",
+      "target_node_id": "LTR_19691119_ADVAITA_001_CN_iskcon_press",
+      "target_node_type": "Concept_Place",
+      "source_text_reference": "I am very sorry to learn that our press is lying idle",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691119_ADVAITA_001_EV_004"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Claim concerns the idle press.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19691119_ADVAITA_001_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "source_node_id": "LTR_19691119_ADVAITA_001_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LTR_19691119_ADVAITA_001_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "your remark in this connection that we have purchased the cart before the horse is appropriate.",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LTR_19691119_ADVAITA_001_EV_004"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "The 'cart before the horse' analogy illustrates the mismanagement of acquiring the press before readiness.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Analogy originates from Advaita and is endorsed by Prabhupada.",
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LTR_19691119_ADVAITA_001_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "My Dear Advaita,",
+      "canonical_source_reference": "Letter to Advaita, 19 November 1969 — salutation",
+      "raw_text_pointer": "LTR_19691119_ADVAITA_001_body",
+      "short_evidence_phrase": "Named recipient Advaita",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 97,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Salutation verbatim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "LTR_19691119_ADVAITA_001_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "It must be either 60 or 70 lbs. If 70 lbs. is too costly, then 60 lbs. is tolerable. But the paper must be white just like TLC.",
+      "canonical_source_reference": "Letter to Advaita, 19 November 1969 — paper specification",
+      "raw_text_pointer": "LTR_19691119_ADVAITA_001_body",
+      "short_evidence_phrase": "Interior paper must be 60/70 lb white like TLC",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 96,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Directive verbatim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "LTR_19691119_ADVAITA_001_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "The total expenditure submitted by you, $7,939—or say $8,000, is acceptable.",
+      "canonical_source_reference": "Letter to Advaita, 19 November 1969 — cost approval",
+      "raw_text_pointer": "LTR_19691119_ADVAITA_001_body",
+      "short_evidence_phrase": "~$8,000 cost acceptable",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 97,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Figures verbatim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "LTR_19691119_ADVAITA_001_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "I am very sorry to learn that our press is lying idle, and your remark in this connection that we have purchased the cart before the horse is appropriate.",
+      "canonical_source_reference": "Letter to Advaita, 19 November 1969 — press idle",
+      "raw_text_pointer": "LTR_19691119_ADVAITA_001_body",
+      "short_evidence_phrase": "Press idle; 'cart before the horse' remark appropriate",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 94,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "LTR_19691119_ADVAITA_001_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "all the composition and layout work must now be centralized in the press. For editing, already Satsvarupa is there, and Hayagriva will send his editorial matters without any delay. The actual difficulty is composing and layout.",
+      "canonical_source_reference": "Letter to Advaita, 19 November 1969 — centralization and staffing",
+      "raw_text_pointer": "LTR_19691119_ADVAITA_001_body",
+      "short_evidence_phrase": "Centralize composition/layout; composing is the bottleneck",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "LTR_19691119_ADVAITA_001_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "Also, you mention that there is some lack of management, but I do not know why this should be since Brahmananda, yourself, and the others are there.",
+      "canonical_source_reference": "Letter to Advaita, 19 November 1969 — management",
+      "raw_text_pointer": "LTR_19691119_ADVAITA_001_body",
+      "short_evidence_phrase": "Lack of management should not be, given present managers",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 93,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim; recipient's report kept as context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "LTR_19691119_ADVAITA_001_EV_007",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "I would advise you to immediately print the paperback edition immediately. Originally you were going to print this, and I do not know why this program was cancelled. After this is done you can reprint the first volume of Srimad-Bhagavatam, because there is a need for more copies of this volume.",
+      "canonical_source_reference": "Letter to Advaita, 19 November 1969 — printing priority",
+      "raw_text_pointer": "LTR_19691119_ADVAITA_001_body",
+      "short_evidence_phrase": "Print paperback first, then reprint SB vol 1",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 94,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim ordered directive.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "scriptural_source_nodes": [],
+  "analogies": [
+    {
+      "analogy_id": "LTR_19691119_ADVAITA_001_ANALOGY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "scope": "source_unit",
+      "analogy_type": "cultural_example",
+      "title_or_label": "Cart before the horse",
+      "source_domain": "Everyday proverb (ordering of cart and horse)",
+      "target_domain": "Book-production management (acquiring the press before readying composition work)",
+      "analogy_summary": "Advaita's remark that 'we have purchased the cart before the horse', endorsed by Prabhupada as appropriate, compares acquiring the press before the composition/content work was ready to harnessing a cart ahead of the horse that must pull it — the resources were put in place out of order, leaving the press idle.",
+      "illustrates_claim_ids": [
+        "LTR_19691119_ADVAITA_001_CL_005"
+      ],
+      "related_concept_ids": [
+        "LTR_19691119_ADVAITA_001_CN_iskcon_press",
+        "LTR_19691119_ADVAITA_001_CN_composition_work"
+      ],
+      "source_text_reference": "your remark in this connection that we have purchased the cart before the horse is appropriate.",
+      "limitations": "An endorsed everyday proverb applied to one management situation; situational, not a doctrinal teaching. The metaphor originates with Advaita, not Prabhupada.",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy quoted verbatim and explicitly endorsed.",
+      "senior_review_required": true,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "refuted_views": [],
+  "process_chains": [
+    {
+      "process_chain_id": "LTR_19691119_ADVAITA_001_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "process_chain_scope": "source_unit",
+      "title": "Printing priority sequence to keep the press busy",
+      "process_type": "instruction_sequence",
+      "source_text_reference": "I would advise you to immediately print the paperback edition immediately... After this is done you can reprint the first volume of Srimad-Bhagavatam, because there is a need for more copies of this volume.",
+      "central_claim_id": null,
+      "related_concept_ids": [
+        "LTR_19691119_ADVAITA_001_CN_iskcon_press",
+        "LTR_19691119_ADVAITA_001_CN_tlc",
+        "LTR_19691119_ADVAITA_001_CN_sb_vol1"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Media and Communication"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LTR_19691119_ADVAITA_001_PC_001_STEP_001",
+          "step_label": "Print the paperback (softcover TLC) edition immediately",
+          "step_description": "To keep the press busy, immediately print the paperback edition that was originally planned (the TLC softcover proposal).",
+          "source_text_reference": "I would advise you to immediately print the paperback edition immediately.",
+          "related_concept_ids": [
+            "LTR_19691119_ADVAITA_001_CN_tlc"
+          ],
+          "leads_to_step_id": "LTR_19691119_ADVAITA_001_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LTR_19691119_ADVAITA_001_PC_001_STEP_002",
+          "step_label": "Reprint the first volume of Srimad-Bhagavatam",
+          "step_description": "After the paperback is printed, reprint the first volume of Srimad-Bhagavatam, as more copies are needed.",
+          "source_text_reference": "After this is done you can reprint the first volume of Srimad-Bhagavatam, because there is a need for more copies of this volume.",
+          "related_concept_ids": [
+            "LTR_19691119_ADVAITA_001_CN_sb_vol1"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 93,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit two-step ordered directive.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LTR_19691119_ADVAITA_001_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "For the interior of the (KRSNA) book, do not use 50 lb paper; use 60 or 70 lb paper, white like TLC — if 70 lb is too costly, 60 lb is tolerable. (80 lb for colored pictures and 100 lb for the dust jacket are approved.)",
+      "basis_claim_ids": [
+        "LTR_19691119_ADVAITA_001_CL_001",
+        "LTR_19691119_ADVAITA_001_CL_002"
+      ],
+      "related_concept_ids": [
+        "LTR_19691119_ADVAITA_001_CN_krsna_book",
+        "LTR_19691119_ADVAITA_001_CN_tlc"
+      ],
+      "source_text_reference": "It must be either 60 or 70 lbs. If 70 lbs. is too costly, then 60 lbs. is tolerable. But the paper must be white just like TLC.",
+      "application_domains": [
+        "book_production",
+        "publishing"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 96,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Specific paper directive with conditionality preserved; scoped to this book.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "instruction_id": "LTR_19691119_ADVAITA_001_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "instruction_scope": "personal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Since the cost (~$8,000), size (6¾ x 9½), 48 pictures, 352 pages and binding/get-up/texture (like TLC) are all approved, arrange for the printing (of the KRSNA book) immediately.",
+      "basis_claim_ids": [
+        "LTR_19691119_ADVAITA_001_CL_003",
+        "LTR_19691119_ADVAITA_001_CL_004"
+      ],
+      "related_concept_ids": [
+        "LTR_19691119_ADVAITA_001_CN_krsna_book",
+        "LTR_19691119_ADVAITA_001_CN_advaita"
+      ],
+      "source_text_reference": "The quality of binding, get-up, texture, etc. is like TLC, so you can arrange for its printing immediately.",
+      "application_domains": [
+        "book_production",
+        "publishing"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 95,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Authorization stated verbatim, scoped to Advaita.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "instruction_id": "LTR_19691119_ADVAITA_001_INS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "Centralize all composition and layout work in the press.",
+      "basis_claim_ids": [
+        "LTR_19691119_ADVAITA_001_CL_006"
+      ],
+      "related_concept_ids": [
+        "LTR_19691119_ADVAITA_001_CN_composition_work",
+        "LTR_19691119_ADVAITA_001_CN_layout_work",
+        "LTR_19691119_ADVAITA_001_CN_iskcon_press"
+      ],
+      "source_text_reference": "all the composition and layout work must now be centralized in the press.",
+      "application_domains": [
+        "book_production",
+        "organisational_management"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 94,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Directive stated verbatim; scoped to this press and situation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "instruction_id": "LTR_19691119_ADVAITA_001_INS_004",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "If possible, immediately purchase another composing machine and begin the composing work for the KRSNA book.",
+      "basis_claim_ids": [],
+      "related_concept_ids": [
+        "LTR_19691119_ADVAITA_001_CN_iskcon_press",
+        "LTR_19691119_ADVAITA_001_CN_krsna_book",
+        "LTR_19691119_ADVAITA_001_CN_composition_work"
+      ],
+      "source_text_reference": "So if possible, immediately purchase this composing machine and begin the composing work for Krsna.",
+      "application_domains": [
+        "book_production",
+        "equipment_procurement"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 94,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Directive with 'if possible' conditionality preserved.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "instruction_id": "LTR_19691119_ADVAITA_001_INS_005",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "To keep the idle press busy, immediately print the paperback (softcover TLC) edition that was originally planned.",
+      "basis_claim_ids": [
+        "LTR_19691119_ADVAITA_001_CL_005"
+      ],
+      "related_concept_ids": [
+        "LTR_19691119_ADVAITA_001_CN_tlc",
+        "LTR_19691119_ADVAITA_001_CN_iskcon_press"
+      ],
+      "source_text_reference": "So far as the press lying idle, I would advise you to immediately print the paperback edition immediately.",
+      "application_domains": [
+        "publishing",
+        "book_distribution"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 93,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Advice stated verbatim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "instruction_id": "LTR_19691119_ADVAITA_001_INS_006",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "After the paperback edition is printed, reprint the first volume of Srimad-Bhagavatam, as more copies are needed.",
+      "basis_claim_ids": [],
+      "related_concept_ids": [
+        "LTR_19691119_ADVAITA_001_CN_sb_vol1",
+        "LTR_19691119_ADVAITA_001_CN_iskcon_press"
+      ],
+      "source_text_reference": "After this is done you can reprint the first volume of Srimad-Bhagavatam, because there is a need for more copies of this volume.",
+      "application_domains": [
+        "publishing",
+        "book_distribution"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 93,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Directive stated verbatim with its ordering ('After this is done').",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "instruction_id": "LTR_19691119_ADVAITA_001_INS_007",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "instruction_scope": "personal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Inform Prabhupada of the cost for reprinting TLC.",
+      "basis_claim_ids": [],
+      "related_concept_ids": [
+        "LTR_19691119_ADVAITA_001_CN_tlc",
+        "LTR_19691119_ADVAITA_001_CN_advaita"
+      ],
+      "source_text_reference": "Please inform me of the cost for reprinting TLC.",
+      "application_domains": [
+        "publishing",
+        "financial_reporting"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 95,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Request stated verbatim, addressed to Advaita.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LTR_19691119_ADVAITA_001_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691119_ADVAITA_001"
+      ],
+      "story_scope": "source_unit",
+      "story_or_event_type": "management_context",
+      "title_or_short_label": "The press lying idle",
+      "narrator_or_speaker": "A.C. Bhaktivedanta Swami Prabhupada",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "The society's printing press is lying idle; a planned softcover TLC printing was cancelled and the KRSNA book composition is held up by slow composing and layout. Prabhupada, responding to Advaita's reports, regrets the situation, endorses the 'cart before the horse' assessment, and directs reassignments and printing to get the press working.",
+      "characters_or_persons": [
+        "Advaita",
+        "Aravinda",
+        "Pradyumna",
+        "Satsvarupa",
+        "Hayagriva",
+        "Palika Dasi",
+        "Jayadvaita",
+        "Brahmananda"
+      ],
+      "places": [
+        "The press",
+        "Los Angeles",
+        "London"
+      ],
+      "time_context": "1969-11-19",
+      "source_text_reference": "I am very sorry to learn that our press is lying idle",
+      "teaching_purpose": "gives_management_context",
+      "related_claim_ids": [
+        "LTR_19691119_ADVAITA_001_CL_005",
+        "LTR_19691119_ADVAITA_001_CL_006",
+        "LTR_19691119_ADVAITA_001_CL_007"
+      ],
+      "related_concept_ids": [
+        "LTR_19691119_ADVAITA_001_CN_iskcon_press",
+        "LTR_19691119_ADVAITA_001_CN_composition_work",
+        "LTR_19691119_ADVAITA_001_CN_layout_work"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LTR_19691119_ADVAITA_001_IC_004",
+        "LTR_19691119_ADVAITA_001_IC_005",
+        "LTR_19691119_ADVAITA_001_IC_007"
+      ],
+      "related_analogy_ids": [
+        "LTR_19691119_ADVAITA_001_ANALOGY_001"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Media and Communication",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "senior_review_required": true,
+      "confidence_reason": "Management situation narrated directly in the letter.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "primary_doctrinal",
+      "limitations": "A specific 1969 book-production management situation; historical/organisational context only, not doctrine.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Preaching and Mission Layer",
+    "Media and Communication",
+    "Economics",
+    "Leadership and Political Science"
+  ],
+  "siddhanta_validation_flags": [],
+  "source_gap_report": [
+    {
+      "gap_type": "unresolved_reference",
+      "layer_or_field": "is_reply_to_previous_correspondence",
+      "description": "The letter replies to Advaita's letter dated 17 November 1969 (with two enclosed paper samples), which is not supplied. Its contents are not reconstructed.",
+      "impact": "low",
+      "action_required": "link_in_cross_letter_pass"
+    },
+    {
+      "gap_type": "unresolved_reference",
+      "layer_or_field": "body_text",
+      "description": "References an incoming letter from Satsvarupa and Hayagriva's forthcoming editorial matter, neither of which is supplied.",
+      "impact": "low",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "recipient_metadata",
+      "layer_or_field": "recipient_location / recipient_address",
+      "description": "Recipient location/address not supplied (None); the letter text does not state the press's location, so it was left null rather than inferred.",
+      "impact": "low",
+      "action_required": "human_verification"
+    },
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "scriptural_source_nodes",
+      "description": "No scripture or acarya work is quoted in this letter; the book titles mentioned (KRSNA, TLC, Srimad-Bhagavatam) are publication targets, not quoted scripture, so they are modelled as concept nodes.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "refuted_views",
+      "layer_or_field": "refuted_views",
+      "description": "The letter corrects no doctrinal misconception; no refuted view is present.",
+      "impact": "none",
+      "action_required": "none"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "PERSONAL_INSTRUCTION_SCOPE",
+      "detail": "All instructions are addressed to Advaita regarding this press and the KRSNA/TLC/SB printing program; they are scoped as personal/contextual and are not general injunctions.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "OTHER"
+    },
+    {
+      "code": "OTHER",
+      "detail": "Input authority_profile supplied siddhanta_weight 'primary_doctrinal' and can_define_siddhanta true. Per the mandatory P0D letter discipline (a letter is personal and situational and may never be the sole basis for siddhanta), these were overridden to siddhanta_weight 'primary_personal_contextual' and can_define_siddhanta false throughout. authority_code P0D and authority_family SRILA_PRABHUPADA_PRIMARY were retained verbatim.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "scriptural_source_nodes and refuted_views are empty: no scripture/acarya work is quoted and no misconception is corrected in this managerial letter. Reasons recorded in source_gap_report.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "INPUT_TYPO_CORRECTED",
+      "detail": "The letter body contains the typo 'ketter' for 'letter' ('I thank you very much for your ketter dated November 17, 1969'). Preserved verbatim in source_text_reference; not corrected in the extracted text.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "SPEAKER_ADDRESSEE_INFERRED",
+      "detail": "The identity of 'the press' (ISKCON Press) and the softcover 'paperback edition' as the TLC softcover were inferred from the letter's own internal references, not stated explicitly.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "question_nodes, answer_nodes and synonym_words are empty by design for letters (single-author correspondence, no Q&A turns, no word-for-word synonym line).",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": true,
+    "warnings": [
+      "Authority override of input authority_profile applied per P0D letter discipline; logged in repair_log and validation_warnings."
+    ]
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 1,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 0,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "NOT_APPLICABLE",
+    "citation_occurrence_normalization_status": "NOT_APPLICABLE",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "NOT_APPLICABLE",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "NOT_AVAILABLE",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P2_MEDIUM",
+    "lecture_category_detection_status": "NOT_APPLICABLE",
+    "lecture_basis_detection_status": "NOT_APPLICABLE",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "NOT_APPLICABLE",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Input authority_profile conflicted with letter discipline; overridden to can_define_siddhanta:false. Senior review recommended to confirm."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_letter_link_candidates": [
+    {
+      "link_id": "LTR_19691119_ADVAITA_001_XL_001",
+      "link_type": "refers_back_to",
+      "from_node_id": "LTR_19691119_ADVAITA_001_IC_001",
+      "to_letter_id": null,
+      "to_reference_hint": "Advaita's letter to Prabhupada dated 17 November 1969, with two enclosed paper samples",
+      "evidence_span_or_pointer": "I thank you very much for your ketter dated November 17, 1969 with two enclosures of paper samples.",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Letter explicitly replies to a dated prior letter; target letter_id unknown (is_reply_to is boolean only).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LTR_19691119_ADVAITA_001_XL_002",
+      "link_type": "refers_back_to",
+      "from_node_id": "LTR_19691119_ADVAITA_001_IC_005",
+      "to_letter_id": null,
+      "to_reference_hint": "A letter from Satsvarupa to Prabhupada concerning the composition/layout and press situation",
+      "evidence_span_or_pointer": "I have received one letter from Satsvarupa also in this connection",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly references an incoming letter from Satsvarupa; no target id available.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "One proposed domain (book production / publishing operations) genuinely exceeds the registered domains; no new node, relationship, or chunk/claim types were needed.",
+    "proposed_domains": [
+      {
+        "proposed_domain_id": "PUBLISHING_AND_BOOK_PRODUCTION",
+        "domain_description": "The operational field of producing and printing books: paper specification and weights, composition/typesetting, layout, binding/get-up, press management, equipment procurement, print runs, reprints, and softcover/hardcover editions.",
+        "trigger_terms": [
+          "paper",
+          "lbs",
+          "dust jacket",
+          "composing",
+          "layout",
+          "binding",
+          "get-up",
+          "press",
+          "paperback",
+          "softcover",
+          "reprint",
+          "composition"
+        ],
+        "typical_nodes": [
+          "Press",
+          "Composing machine",
+          "Book edition",
+          "Paper specification",
+          "Composition work",
+          "Layout work"
+        ],
+        "typical_relationships": [
+          "APPLIES_TO",
+          "PRECEDES",
+          "PART_OF",
+          "CONTRIBUTES_TO",
+          "LEADS_TO"
+        ],
+        "example_source_refs": [
+          "all the composition and layout work must now be centralized in the press.",
+          "immediately purchase this composing machine and begin the composing work for Krsna."
+        ],
+        "reviewer_type_needed": "management",
+        "reason_for_addition": "The registered domains (Economics, Leadership, Media and Communication) partially cover cost, governance, and media, but none captures the specific operational discipline of physical book production and press workflow, which dominates this and many BBT/publishing letters.",
+        "source_text_reference": "all the composition and layout work must now be centralized in the press.",
+        "evidence_span_or_pointer": "The actual difficulty is composing and layout.",
+        "confidence_score_percent": 80,
+        "senior_review_required": false,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": [
+      {
+        "observation_id": "LTR_19691119_ADVAITA_001_OBS_001",
+        "observation": "The instruction_type controlled vocabulary in the schema (understanding/avoidance/authority/practice/application/pastoral/preaching) does not natively express managerial/financial/procurement subtypes, which were mapped to 'practice_instruction'. A managerial instruction subtype dimension is latent here.",
+        "why_not_captured": "The schema's instruction_type enum has no managerial/financial/organisational value, though the prompt preamble references such subtypes.",
+        "suggested_handling": "new_chunk_or_claim_type",
+        "source_text_reference": "Please inform me of the cost for reprinting TLC.",
+        "evidence_span_or_pointer": "immediately purchase this composing machine",
+        "confidence_score_percent": 70,
+        "senior_review_required": false,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ]
+  },
+  "id_validation": {
+    "canonical_source_id": "LTR_19691119_ADVAITA_001",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "All node, chunk, claim, relationship, evidence, instruction, analogy, process-chain, story, and cross-letter IDs are prefixed with LTR_19691119_ADVAITA_001."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "Input authority_profile marking a letter as can_define_siddhanta:true / primary_doctrinal",
+        "risk_type": "context_collapse",
+        "handling": "Overridden to can_define_siddhanta:false per P0D letter discipline; logged in repair_log."
+      }
+    ],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Treat all letter content as personal/situational managerial direction requiring P0A/P0B corroboration before any doctrinal use; none of this letter is doctrinal in any case.",
+    "notes": "Letter content is purely managerial (publishing/press). No doctrinal or sensitive-topic (rasa, guru-tattva, jiva-tattva, etc.) material is present."
+  },
+  "repair_log": [
+    {
+      "issue_type": "risky_phrase",
+      "original_value": "siddhanta_weight: primary_doctrinal; can_define_siddhanta: true (from input authority_profile)",
+      "corrected_value": "siddhanta_weight: primary_personal_contextual; can_define_siddhanta: false",
+      "reason": "Mandatory P0D letter discipline: a letter is personal and situational and may never be the sole basis for defining siddhanta. authority_code P0D and authority_family SRILA_PRABHUPADA_PRIMARY retained verbatim.",
+      "review_required": true
+    },
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: validation_warnings_continued -> validation_warnings (+5); postprocessing taken from continuation; quality_report taken from continuation; question_nodes taken from continuation; answer_nodes taken from continuation; cross_letter_link_candidates taken from continuation; emergent_discoveries taken from continuation; id_validation taken from continuation; relationship_direction_validation taken from continuation; siddhanta_risk_validation taken from continuation; repair_log taken from continuation; postprocessing_status taken from continuation …. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-11-17T15:43:56"
+    },
+    {
+      "repair_type": "AUTHORITY_RESTORED_FROM_MANIFEST",
+      "detail": "183 authority field(s) on LTR_19691119_ADVAITA_001 were replaced with the manifest's authority_profile (P0D). Observed values: {\"semantic_chunks.siddhanta_weight\": [\"primary_personal_contextual\"], \"semantic_chunks.can_define_siddhanta\": [\"False\"], \"claim_nodes.siddhanta_weight\": [\"primary_personal_contextual\"], \"claim_nodes.can_define_siddhanta\": [\"False\"], \"concept_nodes.siddhanta_weight\": [\"primary_personal_contextual\"], \"concept_nodes.can_define_siddhanta\": [\"False\"], \"relationship_records.siddhanta_weight\": [\"primary_personal_contextual\"], \"relationship_records.can_define_siddhanta\": [\"False\"], \"stories_or_events.siddhanta_weight\": [\"contextual_only\"], \"stories_or_events.can_define_siddhanta\": [\"False\"], \"instructions.siddhanta_weight\": [\"primary_personal_contextual\"], \"process_chains.siddhanta_weight\": [\"primary_personal_contextual\"]}",
+      "repaired_by": "extract_prose_letters_session.enforce_authority",
+      "repaired_at": "2026-11-17T15:43:56"
+    }
+  ],
+  "postprocessing_status": "AUTO_REPAIRS_APPLIED_NEEDS_REVIEW",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Confirm the authority override (input marked the letter doctrinal; letter discipline forbids it) with a senior reviewer.",
+      "Resolve the two cross-letter link candidates (Advaita's 17 Nov 1969 letter; Satsvarupa's letter) during the cross-letter linking pass."
+    ],
+    "minor_improvements": [
+      "Verify the inferred identity of 'the press' and the 'paperback edition' = TLC softcover against corpus records.",
+      "Confirm expansion of 'TLC' to 'Teachings of Lord Caitanya' and 'Krsna' to the KRSNA book in the global registry."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "excellent",
+    "recommended_action": "approve_for_staging"
+  }
+}

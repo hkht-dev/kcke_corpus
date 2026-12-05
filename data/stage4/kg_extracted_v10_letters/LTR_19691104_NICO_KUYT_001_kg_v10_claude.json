@@ -1,0 +1,3162 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LTR_19691104_NICO_KUYT_001",
+    "source_type": "letter",
+    "source_type_confidence_score_percent": 100,
+    "extraction_version": "KCKE_Letters_Complete_Prompt_v1_0",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "whole_letter_is_the_unit": true,
+      "target_letter_id": "LTR_19691104_NICO_KUYT_001",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "whole_letter_is_the_unit_no_external_context_used"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_model_claimed": "claude-opus-4-8",
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "C:\\Users\\User\\AppData\\Roaming\\npm\\claude.CMD",
+    "extraction_corpus": "letters",
+    "source_manifest": "letter_extraction_ready_manifest",
+    "unit_id": "LTR_19691104_NICO_KUYT_001",
+    "extracted_at": "2026-11-29T07:34:49"
+  },
+  "source_record": {
+    "source_id": "LTR_19691104_NICO_KUYT_001",
+    "letter_id": "LTR_19691104_NICO_KUYT_001",
+    "title": "Letter to Nico Kuyt, 4 November 1969",
+    "extraction_unit_type": "letter",
+    "recipient_name": "Nico Kuyt",
+    "recipient_role_as_stated_in_letter": "unclear",
+    "recipient_address": null,
+    "date_written": "1969-11-04",
+    "place_written": "London",
+    "salutation": "My Dear Nico Kuyt,",
+    "closing_signature": "Your ever well-wisher, A.C. Bhaktivedanta Swami",
+    "has_postscript": false,
+    "is_reply_to_previous_correspondence": true,
+    "letter_purpose_type": "personal_guidance",
+    "letter_purpose_confidence_score_percent": 90,
+    "topics_addressed": [
+      "sincerity in Krishna consciousness",
+      "Kali-yuga and the need for a simple process of spiritual realization",
+      "Lord Caitanya's appearance and His formula of chanting",
+      "chanting the Hare Krishna Mantra",
+      "association of devotees (Bhagavan das and Jagadisa)",
+      "living at the temple, following regulative principles, chanting 16 rounds",
+      "invitation to meet in Boston in December"
+    ],
+    "sequence_in_source_file": null,
+    "multiple_letters_in_input_detected": false,
+    "author_attribution": "A.C. Bhaktivedanta Swami Prabhupada",
+    "section_type": "letter_body",
+    "language": "en",
+    "edition_or_collection": null,
+    "source_path_or_reference": "LTR_19691104_NICO_KUYT_001",
+    "canonical_source_reference": "Letter to Nico Kuyt, 4 November 1969, London",
+    "raw_text_ref": "LTR_19691104_NICO_KUYT_001_BODY",
+    "verification_status": "needs_review",
+    "authority_code": "P0D",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_personal_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "very_high",
+    "requires_context_check": true,
+    "requires_source_backing": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "unknown",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "letter",
+    "letter_id": "LTR_19691104_NICO_KUYT_001",
+    "recipient_name": "Nico Kuyt",
+    "date_iso": "1969-11-04",
+    "place_written": "London",
+    "author_attribution": "A.C. Bhaktivedanta Swami Prabhupada",
+    "sequence_index": null,
+    "boundary_type": "whole_letter",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "NOT_AVAILABLE",
+    "char_start": null,
+    "char_end": null,
+    "letter_text": null,
+    "verse_refs": [],
+    "letter_discussed_refs": [],
+    "letter_basis_type": "general_teaching",
+    "letter_occasion_role": "none",
+    "letter_basis_refs": [],
+    "basis_ref_confidence_score_percent": 0,
+    "speaker_turns": [],
+    "letter_text_ref": "LTR_19691104_NICO_KUYT_001_BODY",
+    "paragraphs": [
+      {
+        "paragraph_id": "LTR_19691104_NICO_KUYT_001_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "Main body paragraph from salutation through the Boston invitation.",
+        "source_text_reference": "Please accept my blessings. I thank you very much for your letter dated October 17, 1969, sent from the Detroit temple.",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LTR_19691104_NICO_KUYT_001_LETTER",
+      "node_type": "Other",
+      "label": "Letter to Nico Kuyt, 4 November 1969",
+      "work_id": "PRABHUPADA_LETTERS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 0,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "parent_node_id": null,
+      "source_text_reference": "My Dear Nico Kuyt,",
+      "canonical_source_reference": "Letter to Nico Kuyt, 4 November 1969, London",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 100,
+      "confidence_band": "high",
+      "confidence_reason": "Letter identity directly given in input metadata and body.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "source_structure_node_id": "LTR_19691104_NICO_KUYT_001_SALUT",
+      "node_type": "Other",
+      "label": "Salutation",
+      "work_id": "PRABHUPADA_LETTERS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "parent_node_id": "LTR_19691104_NICO_KUYT_001_LETTER",
+      "source_text_reference": "My Dear Nico Kuyt,",
+      "canonical_source_reference": "Letter to Nico Kuyt, 4 November 1969 — salutation",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 100,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "source_structure_node_id": "LTR_19691104_NICO_KUYT_001_BODY",
+      "node_type": "Other",
+      "label": "Letter body",
+      "work_id": "PRABHUPADA_LETTERS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "parent_node_id": "LTR_19691104_NICO_KUYT_001_LETTER",
+      "source_text_reference": "Please accept my blessings.",
+      "canonical_source_reference": "Letter to Nico Kuyt, 4 November 1969 — body",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 100,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "source_structure_node_id": "LTR_19691104_NICO_KUYT_001_CLOSE",
+      "node_type": "Other",
+      "label": "Closing signature",
+      "work_id": "PRABHUPADA_LETTERS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 3,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "parent_node_id": "LTR_19691104_NICO_KUYT_001_LETTER",
+      "source_text_reference": "Your ever well-wisher,",
+      "canonical_source_reference": "Letter to Nico Kuyt, 4 November 1969 — closing",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 100,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LTR_19691104_NICO_KUYT_001_IC_001",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "I am very much pleased to note your sincere attitude towards our Krishna Consciousness Movement, and this sincerity will lead you to the highest spiritual consciousness if you continue in this way. That is the special Grace of Sri Caitanya Mahaprabhu.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "parent_ref": "LTR_19691104_NICO_KUYT_001_BODY",
+      "parent_paragraph_id": "LTR_19691104_NICO_KUYT_001_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "I am very much pleased to note your sincere attitude towards our Krishna Consciousness Movement, and this sincerity will lead you to the highest spiritual consciousness if you continue in this way. That is the special Grace of Sri Caitanya Mahaprabhu.",
+      "source_text_reference": "this sincerity will lead you to the highest spiritual consciousness if you continue in this way. That is the special Grace of Sri Caitanya Mahaprabhu.",
+      "summary": "Prabhupada praises Nico's sincere attitude and says this sincerity, if continued, will lead him to the highest spiritual consciousness by the special grace of Lord Caitanya.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [
+        "LTR_19691104_NICO_KUYT_001_CL_001"
+      ],
+      "relationship_ids": [
+        "LTR_19691104_NICO_KUYT_001_REL_010",
+        "LTR_19691104_NICO_KUYT_001_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; scoped to this recipient's continued sincerity (conditional 'if you continue').",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LTR_19691104_NICO_KUYT_001_IC_002",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "In former ages the processes of spiritual elevation were very difficult and long enduring. But in this age of Kali Yuga our lives are so short and our minds are so restless that the process of spiritual realization must be very simple in order for success to be achieved.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "parent_ref": "LTR_19691104_NICO_KUYT_001_BODY",
+      "parent_paragraph_id": "LTR_19691104_NICO_KUYT_001_P001",
+      "chunk_sequence_number": 2,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "In former ages the processes of spiritual elevation were very difficult and long enduring. But in this age of Kali Yuga our lives are so short and our minds are so restless that the process of spiritual realization must be very simple in order for success to be achieved.",
+      "source_text_reference": "In former ages the processes of spiritual elevation were very difficult and long enduring. But in this age of Kali Yuga our lives are so short and our minds are so restless that the process of spiritual realization must be very simple in order for success to be achieved.",
+      "summary": "Teaching that former ages required difficult, long processes, but Kali-yuga's short lives and restless minds require a very simple process for success.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Cosmology",
+        "Bhakti Science",
+        "Sadhana and Practice"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [
+        "LTR_19691104_NICO_KUYT_001_CL_002",
+        "LTR_19691104_NICO_KUYT_001_CL_003"
+      ],
+      "relationship_ids": [
+        "LTR_19691104_NICO_KUYT_001_REL_008"
+      ],
+      "process_chain_ids": [
+        "LTR_19691104_NICO_KUYT_001_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Doctrinal claim stated directly; as a letter it may support but not define siddhanta, needs P0A/P0B backing.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LTR_19691104_NICO_KUYT_001_IC_003",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Therefore, Lord Krishna appeared on this world as Lord Caitanya to show the fallen living entities the easiest and most sublime method of achieving Krishna Consciousness. His formula is that everyone, in any position of life, should chant the Hare Krishna Mantra.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "parent_ref": "LTR_19691104_NICO_KUYT_001_BODY",
+      "parent_paragraph_id": "LTR_19691104_NICO_KUYT_001_P001",
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Therefore, Lord Krishna appeared on this world as Lord Caitanya to show the fallen living entities the easiest and most sublime method of achieving Krishna Consciousness. His formula is that everyone, in any position of life, should chant the Hare Krishna Mantra.",
+      "source_text_reference": "Therefore, Lord Krishna appeared on this world as Lord Caitanya to show the fallen living entities the easiest and most sublime method of achieving Krishna Consciousness. His formula is that everyone, in any position of life, should chant the Hare Krishna Mantra.",
+      "summary": "Lord Krishna appeared as Lord Caitanya to give fallen living entities the easiest method of Krishna consciousness; His formula is that everyone, in any position of life, should chant the Hare Krishna Mantra.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [
+        "LTR_19691104_NICO_KUYT_001_CL_004",
+        "LTR_19691104_NICO_KUYT_001_CL_005"
+      ],
+      "relationship_ids": [
+        "LTR_19691104_NICO_KUYT_001_REL_004",
+        "LTR_19691104_NICO_KUYT_001_REL_005",
+        "LTR_19691104_NICO_KUYT_001_REL_006",
+        "LTR_19691104_NICO_KUYT_001_REL_007"
+      ],
+      "process_chain_ids": [
+        "LTR_19691104_NICO_KUYT_001_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LTR_19691104_NICO_KUYT_001_ST_001"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Avatara-tattva (Krishna as Caitanya) is doctrinally sensitive; stated directly but requires senior review and higher-authority backing to define siddhanta.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LTR_19691104_NICO_KUYT_001_IC_004",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So this is what we are teaching, and any benefit you are feeling from this procedure is simply the Mercy of Caitanya Mahaprabhu acting.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "parent_ref": "LTR_19691104_NICO_KUYT_001_BODY",
+      "parent_paragraph_id": "LTR_19691104_NICO_KUYT_001_P001",
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "So this is what we are teaching, and any benefit you are feeling from this procedure is simply the Mercy of Caitanya Mahaprabhu acting.",
+      "source_text_reference": "any benefit you are feeling from this procedure is simply the Mercy of Caitanya Mahaprabhu acting.",
+      "summary": "Prabhupada attributes any benefit Nico feels from chanting to the Mercy of Caitanya Mahaprabhu acting.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [
+        "LTR_19691104_NICO_KUYT_001_CL_006"
+      ],
+      "relationship_ids": [
+        "LTR_19691104_NICO_KUYT_001_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; scoped to the benefit this recipient reports feeling.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LTR_19691104_NICO_KUYT_001_IC_005",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "I am glad that you are very much appreciating the association of Bhagavan das and Jagadisa. They are both very nice devotees, so when you have any questions about our philosophy, you consult with them, or else I am also at your service in this connection.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "parent_ref": "LTR_19691104_NICO_KUYT_001_BODY",
+      "parent_paragraph_id": "LTR_19691104_NICO_KUYT_001_P001",
+      "chunk_sequence_number": 5,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "I am glad that you are very much appreciating the association of Bhagavan das and Jagadisa. They are both very nice devotees, so when you have any questions about our philosophy, you consult with them, or else I am also at your service in this connection.",
+      "source_text_reference": "when you have any questions about our philosophy, you consult with them, or else I am also at your service in this connection.",
+      "summary": "Prabhupada approves Nico's association with Bhagavan das and Jagadisa and instructs him to consult them with philosophical questions, or Prabhupada himself.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Epistemology"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [],
+      "relationship_ids": [
+        "LTR_19691104_NICO_KUYT_001_REL_001",
+        "LTR_19691104_NICO_KUYT_001_REL_012",
+        "LTR_19691104_NICO_KUYT_001_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LTR_19691104_NICO_KUYT_001_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Clear personal instruction naming specific devotees; scoped to this recipient.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LTR_19691104_NICO_KUYT_001_IC_006",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Please continue to live at our temple, follow the regulative principles and chant at least 16 rounds daily.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "parent_ref": "LTR_19691104_NICO_KUYT_001_BODY",
+      "parent_paragraph_id": "LTR_19691104_NICO_KUYT_001_P001",
+      "chunk_sequence_number": 6,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Please continue to live at our temple, follow the regulative principles and chant at least 16 rounds daily.",
+      "source_text_reference": "Please continue to live at our temple, follow the regulative principles and chant at least 16 rounds daily.",
+      "summary": "Threefold personal instruction: continue living at the temple, follow the regulative principles, and chant at least 16 rounds daily.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Ethics and Character"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [],
+      "relationship_ids": [
+        "LTR_19691104_NICO_KUYT_001_REL_002",
+        "LTR_19691104_NICO_KUYT_001_REL_003",
+        "LTR_19691104_NICO_KUYT_001_REL_014"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LTR_19691104_NICO_KUYT_001_INS_002",
+        "LTR_19691104_NICO_KUYT_001_INS_003",
+        "LTR_19691104_NICO_KUYT_001_INS_004"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit personal practice instruction to this recipient.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LTR_19691104_NICO_KUYT_001_IC_007",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Most likely this December I shall be staying at our Boston temple for some days, and if it is possible, you may then come there to meet me.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "parent_ref": "LTR_19691104_NICO_KUYT_001_BODY",
+      "parent_paragraph_id": "LTR_19691104_NICO_KUYT_001_P001",
+      "chunk_sequence_number": 7,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Most likely this December I shall be staying at our Boston temple for some days, and if it is possible, you may then come there to meet me.",
+      "source_text_reference": "Most likely this December I shall be staying at our Boston temple for some days, and if it is possible, you may then come there to meet me.",
+      "summary": "Conditional invitation: Prabhupada expects to stay at the Boston temple in December and invites Nico to come meet him there if possible.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [],
+      "relationship_ids": [
+        "LTR_19691104_NICO_KUYT_001_REL_015",
+        "LTR_19691104_NICO_KUYT_001_REL_016"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LTR_19691104_NICO_KUYT_001_INS_005"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit conditional invitation scoped to this recipient and occasion (December, Boston).",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LTR_19691104_NICO_KUYT_001_SKT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "scope": "source_unit",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "Kali-yuga",
+      "legacy_transliteration": "Kali Yuga",
+      "base_form": "Kali-yuga",
+      "english_gloss": "the present age of quarrel and hypocrisy, in which lives are short and minds restless",
+      "grammar_note": null,
+      "source_text_reference": "in this age of Kali Yuga our lives are so short and our minds are so restless",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_KaliYuga"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Term used in context with meaning supplied by the letter.",
+      "senior_review_required": true,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "term_id": "LTR_19691104_NICO_KUYT_001_SKT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "scope": "source_unit",
+      "term_type": "mantra_term",
+      "sanskrit": null,
+      "iast": "Hare Kṛṣṇa Mantra",
+      "legacy_transliteration": "Hare Krishna Mantra",
+      "base_form": "Hare Kṛṣṇa Mantra",
+      "english_gloss": "the mahā-mantra recommended as the formula of chanting for everyone",
+      "grammar_note": null,
+      "source_text_reference": "everyone, in any position of life, should chant the Hare Krishna Mantra",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_HareKrishnaMantra",
+        "Concept_ChantingHareKrishna"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Named directly in the letter.",
+      "senior_review_required": true,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "term_id": "LTR_19691104_NICO_KUYT_001_SKT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "scope": "source_unit",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "Śrī Caitanya Mahāprabhu",
+      "legacy_transliteration": "Sri Caitanya Mahaprabhu",
+      "base_form": "Caitanya Mahāprabhu",
+      "english_gloss": "Lord Caitanya, described in the letter as Lord Krishna appeared in this world",
+      "grammar_note": null,
+      "source_text_reference": "That is the special Grace of Sri Caitanya Mahaprabhu.",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_CaitanyaMahaprabhu"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Name used directly in the letter.",
+      "senior_review_required": true,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_NicoKuyt",
+      "label": "Nico Kuyt",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "The recipient of the letter; an aspiring devotee residing at the temple, appreciating devotee association and chanting. Specific role (initiated or not) not stated in the letter.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LTR_19691104_NICO_KUYT_001_BODY"
+      ],
+      "source_occurrence_refs": [
+        "My Dear Nico Kuyt,"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LTR_19691104_NICO_KUYT_001_INS_001",
+        "LTR_19691104_NICO_KUYT_001_INS_002",
+        "LTR_19691104_NICO_KUYT_001_INS_003",
+        "LTR_19691104_NICO_KUYT_001_INS_004",
+        "LTR_19691104_NICO_KUYT_001_INS_005"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_NicoKuyt",
+        "Person_NicoKuyt"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Recipient named in metadata and salutation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BhagavanDas",
+      "label": "Bhagavan das",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "A devotee whose association Nico appreciates; named by Prabhupada as a nice devotee Nico may consult on philosophy.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "the association of Bhagavan das and Jagadisa"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LTR_19691104_NICO_KUYT_001_INS_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BhagavanDas"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named directly in the letter.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Jagadisa",
+      "label": "Jagadisa",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "A devotee whose association Nico appreciates; named by Prabhupada as a nice devotee Nico may consult on philosophy.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "the association of Bhagavan das and Jagadisa"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LTR_19691104_NICO_KUYT_001_INS_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Jagadisa"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named directly in the letter.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KaliYuga",
+      "label": "Kali-yuga",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "age of Kali",
+        "this age"
+      ],
+      "sanskrit_labels": [
+        "Kali-yuga"
+      ],
+      "description": "The present age, characterized in the letter by short lives and restless minds, requiring a very simple process of spiritual realization.",
+      "canonical_definition": "The present age in which, per the letter, lives are short and minds restless, so the process of spiritual realization must be very simple for success.",
+      "definition_source_refs": [
+        "LTR_19691104_NICO_KUYT_001_IC_002"
+      ],
+      "source_occurrence_refs": [
+        "in this age of Kali Yuga our lives are so short and our minds are so restless"
+      ],
+      "related_sanskrit_terms": [
+        "LTR_19691104_NICO_KUYT_001_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "LTR_19691104_NICO_KUYT_001_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LTR_19691104_NICO_KUYT_001_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "LTR_19691104_NICO_KUYT_001_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KaliYuga"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Defined in context by the letter.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HareKrishnaMantra",
+      "label": "Hare Krishna Mantra",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "maha-mantra"
+      ],
+      "sanskrit_labels": [
+        "Hare Kṛṣṇa Mantra"
+      ],
+      "description": "The mantra given as Lord Caitanya's formula, to be chanted by everyone in any position of life.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LTR_19691104_NICO_KUYT_001_IC_003"
+      ],
+      "source_occurrence_refs": [
+        "should chant the Hare Krishna Mantra"
+      ],
+      "related_sanskrit_terms": [
+        "LTR_19691104_NICO_KUYT_001_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "LTR_19691104_NICO_KUYT_001_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LTR_19691104_NICO_KUYT_001_EV_005"
+      ],
+      "related_process_chain_ids": [
+        "LTR_19691104_NICO_KUYT_001_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LTR_19691104_NICO_KUYT_001_INS_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sadhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HareKrishnaMantra",
+        "Concept_MahaMantra"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Named directly in the letter.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ChantingHareKrishna",
+      "label": "Chanting the Hare Krishna Mantra",
+      "type": "practice",
+      "aliases": [
+        "chanting",
+        "sankirtana"
+      ],
+      "sanskrit_labels": [],
+      "description": "The practice of chanting the Hare Krishna Mantra, presented as the easiest and most sublime method of achieving Krishna Consciousness in Kali-yuga.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LTR_19691104_NICO_KUYT_001_IC_003"
+      ],
+      "source_occurrence_refs": [
+        "the easiest and most sublime method of achieving Krishna Consciousness"
+      ],
+      "related_sanskrit_terms": [
+        "LTR_19691104_NICO_KUYT_001_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "LTR_19691104_NICO_KUYT_001_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LTR_19691104_NICO_KUYT_001_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LTR_19691104_NICO_KUYT_001_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LTR_19691104_NICO_KUYT_001_INS_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sadhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ChantingHareKrishna",
+        "Concept_HariNamaSankirtana"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Practice described directly in the letter.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_CaitanyaMahaprabhu",
+      "label": "Sri Caitanya Mahaprabhu",
+      "type": "theological_entity",
+      "aliases": [
+        "Lord Caitanya"
+      ],
+      "sanskrit_labels": [
+        "Śrī Caitanya Mahāprabhu"
+      ],
+      "description": "Described in the letter as Lord Krishna appeared in this world, who shows fallen living entities the easiest method of Krishna Consciousness and whose mercy acts through chanting.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LTR_19691104_NICO_KUYT_001_IC_003"
+      ],
+      "source_occurrence_refs": [
+        "Lord Krishna appeared on this world as Lord Caitanya"
+      ],
+      "related_sanskrit_terms": [
+        "LTR_19691104_NICO_KUYT_001_SKT_003"
+      ],
+      "defined_by_claim_ids": [
+        "LTR_19691104_NICO_KUYT_001_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LTR_19691104_NICO_KUYT_001_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LTR_19691104_NICO_KUYT_001_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_CaitanyaMahaprabhu"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named directly; avatara-tattva content flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Lord Krishna",
+      "type": "theological_entity",
+      "aliases": [],
+      "sanskrit_labels": [
+        "Kṛṣṇa"
+      ],
+      "description": "The Supreme Lord, described in the letter as having appeared in this world as Lord Caitanya.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LTR_19691104_NICO_KUYT_001_IC_003"
+      ],
+      "source_occurrence_refs": [
+        "Lord Krishna appeared on this world as Lord Caitanya"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LTR_19691104_NICO_KUYT_001_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LTR_19691104_NICO_KUYT_001_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LTR_19691104_NICO_KUYT_001_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_SupremeLordKrishna"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named directly; avatara-tattva relation flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaConsciousness",
+      "label": "Krishna Consciousness",
+      "type": "state",
+      "aliases": [
+        "highest spiritual consciousness"
+      ],
+      "sanskrit_labels": [],
+      "description": "The goal achieved through the easiest method given by Lord Caitanya; the highest spiritual consciousness toward which sincere practice leads.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LTR_19691104_NICO_KUYT_001_IC_003"
+      ],
+      "source_occurrence_refs": [
+        "the easiest and most sublime method of achieving Krishna Consciousness"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LTR_19691104_NICO_KUYT_001_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LTR_19691104_NICO_KUYT_001_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LTR_19691104_NICO_KUYT_001_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaConsciousness"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named directly in the letter.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaConsciousnessMovement",
+      "label": "Krishna Consciousness Movement",
+      "type": "domain_concept",
+      "aliases": [
+        "our Krishna Consciousness Movement"
+      ],
+      "sanskrit_labels": [],
+      "description": "The movement toward which Nico shows a sincere attitude; teaching the chanting of Hare Krishna.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LTR_19691104_NICO_KUYT_001_IC_001"
+      ],
+      "source_occurrence_refs": [
+        "your sincere attitude towards our Krishna Consciousness Movement"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaConsciousnessMovement",
+        "Concept_ISKCON"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named directly in the letter.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_RegulativePrinciples",
+      "label": "Regulative principles",
+      "type": "practice",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "The regulative principles Nico is instructed to follow while living at the temple.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LTR_19691104_NICO_KUYT_001_IC_006"
+      ],
+      "source_occurrence_refs": [
+        "follow the regulative principles"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LTR_19691104_NICO_KUYT_001_INS_003"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_RegulativePrinciples",
+        "Concept_FourRegulativePrinciples"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named directly in the instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SixteenRounds",
+      "label": "Sixteen rounds (of japa) daily",
+      "type": "practice",
+      "aliases": [
+        "16 rounds"
+      ],
+      "sanskrit_labels": [],
+      "description": "The minimum daily chanting of sixteen rounds that Nico is instructed to perform.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LTR_19691104_NICO_KUYT_001_IC_006"
+      ],
+      "source_occurrence_refs": [
+        "chant at least 16 rounds daily"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LTR_19691104_NICO_KUYT_001_INS_004"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SixteenRounds"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Named directly in the instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FallenLivingEntities",
+      "label": "Fallen living entities",
+      "type": "theological_entity",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "The conditioned souls of this age to whom Lord Caitanya shows the easiest method of achieving Krishna Consciousness.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LTR_19691104_NICO_KUYT_001_IC_003"
+      ],
+      "source_occurrence_refs": [
+        "to show the fallen living entities the easiest and most sublime method"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LTR_19691104_NICO_KUYT_001_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LTR_19691104_NICO_KUYT_001_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LTR_19691104_NICO_KUYT_001_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FallenLivingEntities",
+        "Concept_ConditionedSoul"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named directly; jiva-tattva content flagged for review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MercyOfCaitanya",
+      "label": "Mercy / Grace of Caitanya Mahaprabhu",
+      "type": "theological_entity",
+      "aliases": [
+        "special Grace of Sri Caitanya Mahaprabhu"
+      ],
+      "sanskrit_labels": [],
+      "description": "The mercy/grace of Lord Caitanya, described as acting through chanting and producing the benefit the devotee feels.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LTR_19691104_NICO_KUYT_001_IC_004"
+      ],
+      "source_occurrence_refs": [
+        "simply the Mercy of Caitanya Mahaprabhu acting"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LTR_19691104_NICO_KUYT_001_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LTR_19691104_NICO_KUYT_001_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MercyOfCaitanya",
+        "Concept_DivineGrace"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated directly in the letter.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Sincerity",
+      "label": "Sincerity in Krishna consciousness",
+      "type": "state",
+      "aliases": [
+        "sincere attitude"
+      ],
+      "sanskrit_labels": [],
+      "description": "A sincere attitude toward the Krishna Consciousness Movement which, if continued, leads to the highest spiritual consciousness.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LTR_19691104_NICO_KUYT_001_IC_001"
+      ],
+      "source_occurrence_refs": [
+        "your sincere attitude towards our Krishna Consciousness Movement"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LTR_19691104_NICO_KUYT_001_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LTR_19691104_NICO_KUYT_001_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ethics and Character",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Sincerity"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated directly; scoped to this recipient.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HighestSpiritualConsciousness",
+      "label": "Highest spiritual consciousness",
+      "type": "state",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "The highest spiritual consciousness to which sincere continued practice will lead the devotee.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LTR_19691104_NICO_KUYT_001_IC_001"
+      ],
+      "source_occurrence_refs": [
+        "this sincerity will lead you to the highest spiritual consciousness"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LTR_19691104_NICO_KUYT_001_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LTR_19691104_NICO_KUYT_001_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HighestSpiritualConsciousness",
+        "Concept_KrishnaConsciousness"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated directly in the letter.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BostonTemple",
+      "label": "Boston temple",
+      "type": "place",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "The ISKCON Boston temple where Prabhupada expected to stay in December 1969 and invited Nico to meet him.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LTR_19691104_NICO_KUYT_001_IC_007"
+      ],
+      "source_occurrence_refs": [
+        "I shall be staying at our Boston temple for some days"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LTR_19691104_NICO_KUYT_001_INS_005"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BostonTemple",
+        "Place_BostonTemple"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named directly in the letter.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LTR_19691104_NICO_KUYT_001_CL_001",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "this sincerity will lead you to the highest spiritual consciousness if you continue in this way",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "claim_text": "Nico's sincere attitude toward the Krishna Consciousness Movement, if he continues in this way, will lead him to the highest spiritual consciousness — this being the special grace of Sri Caitanya Mahaprabhu.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "this sincerity will lead you to the highest spiritual consciousness if you continue in this way. That is the special Grace of Sri Caitanya Mahaprabhu.",
+      "basis_chunk_ids": [
+        "LTR_19691104_NICO_KUYT_001_IC_001"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691104_NICO_KUYT_001_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated with a conditional ('if you continue'); personal encouragement, requires higher-authority backing to stand as general doctrine.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LTR_19691104_NICO_KUYT_001_CL_002",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "In former ages the processes of spiritual elevation were very difficult and long enduring.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "claim_text": "In former ages the processes of spiritual elevation were very difficult and long enduring.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "In former ages the processes of spiritual elevation were very difficult and long enduring.",
+      "basis_chunk_ids": [
+        "LTR_19691104_NICO_KUYT_001_IC_002"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691104_NICO_KUYT_001_EV_002"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated doctrinal claim; letter may support but not define siddhanta (requires P0A/P0B backing).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LTR_19691104_NICO_KUYT_001_CL_003",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "in this age of Kali Yuga our lives are so short and our minds are so restless that the process of spiritual realization must be very simple in order for success to be achieved",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "claim_text": "In the age of Kali-yuga, because lives are short and minds restless, the process of spiritual realization must be very simple in order for success to be achieved.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "in this age of Kali Yuga our lives are so short and our minds are so restless that the process of spiritual realization must be very simple in order for success to be achieved.",
+      "basis_chunk_ids": [
+        "LTR_19691104_NICO_KUYT_001_IC_002"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691104_NICO_KUYT_001_EV_003"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated doctrinal claim; requires higher-authority backing to define siddhanta.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LTR_19691104_NICO_KUYT_001_CL_004",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Lord Krishna appeared on this world as Lord Caitanya to show the fallen living entities the easiest and most sublime method of achieving Krishna Consciousness",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "claim_text": "Lord Krishna appeared in this world as Lord Caitanya to show the fallen living entities the easiest and most sublime method of achieving Krishna Consciousness.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "Lord Krishna appeared on this world as Lord Caitanya to show the fallen living entities the easiest and most sublime method of achieving Krishna Consciousness.",
+      "basis_chunk_ids": [
+        "LTR_19691104_NICO_KUYT_001_IC_003"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691104_NICO_KUYT_001_EV_004"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Soteriology"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Avatara-tattva claim (Krishna as Caitanya) — doctrinally sensitive; directly stated but requires senior review and higher-authority corroboration.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LTR_19691104_NICO_KUYT_001_CL_005",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "His formula is that everyone, in any position of life, should chant the Hare Krishna Mantra.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "claim_text": "Lord Caitanya's formula is that everyone, in any position of life, should chant the Hare Krishna Mantra.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "His formula is that everyone, in any position of life, should chant the Hare Krishna Mantra.",
+      "basis_chunk_ids": [
+        "LTR_19691104_NICO_KUYT_001_IC_003"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691104_NICO_KUYT_001_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly attributed to Lord Caitanya; supports but does not define siddhanta.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LTR_19691104_NICO_KUYT_001_CL_006",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "any benefit you are feeling from this procedure is simply the Mercy of Caitanya Mahaprabhu acting",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "claim_text": "Any benefit the devotee feels from chanting the Hare Krishna Mantra is simply the Mercy of Caitanya Mahaprabhu acting.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "any benefit you are feeling from this procedure is simply the Mercy of Caitanya Mahaprabhu acting.",
+      "basis_chunk_ids": [
+        "LTR_19691104_NICO_KUYT_001_IC_004"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691104_NICO_KUYT_001_EV_006"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; scoped to the benefit this recipient reported feeling.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LTR_19691104_NICO_KUYT_001_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "source_node_id": "LTR_19691104_NICO_KUYT_001_INS_001",
+      "source_node_type": "instruction",
+      "relationship_type": "APPLIES_TO",
+      "target_node_id": "Concept_NicoKuyt",
+      "target_node_type": "concept",
+      "source_text_reference": "when you have any questions about our philosophy, you consult with them, or else I am also at your service in this connection.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691104_NICO_KUYT_001_EV_007"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Instruction explicitly directed to this recipient.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19691104_NICO_KUYT_001_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "source_node_id": "LTR_19691104_NICO_KUYT_001_INS_002",
+      "source_node_type": "instruction",
+      "relationship_type": "APPLIES_TO",
+      "target_node_id": "Concept_NicoKuyt",
+      "target_node_type": "concept",
+      "source_text_reference": "Please continue to live at our temple,",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691104_NICO_KUYT_001_EV_008"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Instruction explicitly directed to this recipient.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19691104_NICO_KUYT_001_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "source_node_id": "LTR_19691104_NICO_KUYT_001_INS_003",
+      "source_node_type": "instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_RegulativePrinciples",
+      "target_node_type": "concept",
+      "source_text_reference": "follow the regulative principles",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691104_NICO_KUYT_001_EV_008"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Instruction prescribes this practice to the recipient.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19691104_NICO_KUYT_001_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "source_node_id": "LTR_19691104_NICO_KUYT_001_INS_004",
+      "source_node_type": "instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_SixteenRounds",
+      "target_node_type": "concept",
+      "source_text_reference": "chant at least 16 rounds daily",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691104_NICO_KUYT_001_EV_008"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Instruction prescribes the daily chanting minimum to the recipient.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19691104_NICO_KUYT_001_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "source_node_id": "Concept_Krishna",
+      "source_node_type": "concept",
+      "relationship_type": "APPEARS_AS",
+      "target_node_id": "Concept_CaitanyaMahaprabhu",
+      "target_node_type": "concept",
+      "source_text_reference": "Lord Krishna appeared on this world as Lord Caitanya",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691104_NICO_KUYT_001_EV_004"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Avatara-tattva relationship stated directly; flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Sensitive avatara-tattva; a letter may support but not define this as siddhanta.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19691104_NICO_KUYT_001_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "source_node_id": "Concept_CaitanyaMahaprabhu",
+      "source_node_type": "concept",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_HareKrishnaMantra",
+      "target_node_type": "concept",
+      "source_text_reference": "His formula is that everyone, in any position of life, should chant the Hare Krishna Mantra.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691104_NICO_KUYT_001_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Lord Caitanya's formula stated directly.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19691104_NICO_KUYT_001_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "source_node_id": "Concept_ChantingHareKrishna",
+      "source_node_type": "concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_KrishnaConsciousness",
+      "target_node_type": "concept",
+      "source_text_reference": "the easiest and most sublime method of achieving Krishna Consciousness",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691104_NICO_KUYT_001_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Chanting described as the method of achieving Krishna Consciousness.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19691104_NICO_KUYT_001_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "source_node_id": "Concept_CaitanyaMahaprabhu",
+      "source_node_type": "concept",
+      "relationship_type": "DELIVERS",
+      "target_node_id": "Concept_FallenLivingEntities",
+      "target_node_type": "concept",
+      "source_text_reference": "to show the fallen living entities the easiest and most sublime method of achieving Krishna Consciousness",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691104_NICO_KUYT_001_EV_004"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Lord Caitanya shown delivering fallen entities the easiest method.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19691104_NICO_KUYT_001_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "source_node_id": "Concept_ChantingHareKrishna",
+      "source_node_type": "concept",
+      "relationship_type": "PRESCRIBED_FOR",
+      "target_node_id": "Concept_KaliYuga",
+      "target_node_type": "concept",
+      "source_text_reference": "in this age of Kali Yuga our lives are so short and our minds are so restless that the process of spiritual realization must be very simple",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691104_NICO_KUYT_001_EV_003"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Simple process (chanting) is presented as suited to Kali-yuga; relationship inferred from the sequence of the argument.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19691104_NICO_KUYT_001_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "source_node_id": "Concept_CaitanyaMahaprabhu",
+      "source_node_type": "concept",
+      "relationship_type": "BESTOWS",
+      "target_node_id": "Concept_MercyOfCaitanya",
+      "target_node_type": "concept",
+      "source_text_reference": "any benefit you are feeling from this procedure is simply the Mercy of Caitanya Mahaprabhu acting.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691104_NICO_KUYT_001_EV_006"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Benefit attributed to Caitanya's mercy acting.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19691104_NICO_KUYT_001_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "source_node_id": "Concept_Sincerity",
+      "source_node_type": "concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_HighestSpiritualConsciousness",
+      "target_node_type": "concept",
+      "source_text_reference": "this sincerity will lead you to the highest spiritual consciousness if you continue in this way",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691104_NICO_KUYT_001_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated conditionally; sincerity leads to highest consciousness if continued.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Conditional on 'if you continue in this way'; scoped to this recipient.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19691104_NICO_KUYT_001_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "source_node_id": "Concept_NicoKuyt",
+      "source_node_type": "concept",
+      "relationship_type": "HAS_SINCERE_ATTITUDE_TOWARD",
+      "target_node_id": "Concept_KrishnaConsciousnessMovement",
+      "target_node_type": "concept",
+      "source_text_reference": "your sincere attitude towards our Krishna Consciousness Movement",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691104_NICO_KUYT_001_EV_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated directly about this recipient.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19691104_NICO_KUYT_001_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "source_node_id": "Concept_NicoKuyt",
+      "source_node_type": "concept",
+      "relationship_type": "ASSOCIATES_WITH",
+      "target_node_id": "Concept_BhagavanDas",
+      "target_node_type": "concept",
+      "source_text_reference": "you are very much appreciating the association of Bhagavan das and Jagadisa",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691104_NICO_KUYT_001_EV_007"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Stated directly in the letter.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19691104_NICO_KUYT_001_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "source_node_id": "Concept_NicoKuyt",
+      "source_node_type": "concept",
+      "relationship_type": "ASSOCIATES_WITH",
+      "target_node_id": "Concept_Jagadisa",
+      "target_node_type": "concept",
+      "source_text_reference": "you are very much appreciating the association of Bhagavan das and Jagadisa",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691104_NICO_KUYT_001_EV_007"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Stated directly in the letter.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19691104_NICO_KUYT_001_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "source_node_id": "LTR_19691104_NICO_KUYT_001_INS_005",
+      "source_node_type": "instruction",
+      "relationship_type": "APPLIES_TO",
+      "target_node_id": "Concept_NicoKuyt",
+      "target_node_type": "concept",
+      "source_text_reference": "if it is possible, you may then come there to meet me.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691104_NICO_KUYT_001_EV_009"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Conditional invitation directed to this recipient.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Conditional on 'if it is possible'.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19691104_NICO_KUYT_001_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "source_node_id": "LTR_19691104_NICO_KUYT_001_INS_005",
+      "source_node_type": "instruction",
+      "relationship_type": "CONDITIONAL_ON",
+      "target_node_id": "Concept_BostonTemple",
+      "target_node_type": "concept",
+      "source_text_reference": "Most likely this December I shall be staying at our Boston temple for some days",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19691104_NICO_KUYT_001_EV_009"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "The meeting is conditioned on Prabhupada's expected (and tentative) December stay at Boston.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Qualifier 'Most likely' preserved; the stay itself is tentative.",
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LTR_19691104_NICO_KUYT_001_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "this sincerity will lead you to the highest spiritual consciousness if you continue in this way. That is the special Grace of Sri Caitanya Mahaprabhu.",
+      "canonical_source_reference": "Letter to Nico Kuyt, 4 November 1969",
+      "raw_text_pointer": "LTR_19691104_NICO_KUYT_001_BODY",
+      "short_evidence_phrase": "sincerity will lead you to the highest spiritual consciousness",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring of the letter.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "LTR_19691104_NICO_KUYT_001_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "In former ages the processes of spiritual elevation were very difficult and long enduring.",
+      "canonical_source_reference": "Letter to Nico Kuyt, 4 November 1969",
+      "raw_text_pointer": "LTR_19691104_NICO_KUYT_001_BODY",
+      "short_evidence_phrase": "former ages processes difficult and long enduring",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring of the letter.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "LTR_19691104_NICO_KUYT_001_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "in this age of Kali Yuga our lives are so short and our minds are so restless that the process of spiritual realization must be very simple in order for success to be achieved.",
+      "canonical_source_reference": "Letter to Nico Kuyt, 4 November 1969",
+      "raw_text_pointer": "LTR_19691104_NICO_KUYT_001_BODY",
+      "short_evidence_phrase": "Kali Yuga requires a very simple process of spiritual realization",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring of the letter.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "LTR_19691104_NICO_KUYT_001_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "Lord Krishna appeared on this world as Lord Caitanya to show the fallen living entities the easiest and most sublime method of achieving Krishna Consciousness.",
+      "canonical_source_reference": "Letter to Nico Kuyt, 4 November 1969",
+      "raw_text_pointer": "LTR_19691104_NICO_KUYT_001_BODY",
+      "short_evidence_phrase": "Krishna appeared as Caitanya to give the easiest method",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring of the letter; avatara-tattva content.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "LTR_19691104_NICO_KUYT_001_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "His formula is that everyone, in any position of life, should chant the Hare Krishna Mantra.",
+      "canonical_source_reference": "Letter to Nico Kuyt, 4 November 1969",
+      "raw_text_pointer": "LTR_19691104_NICO_KUYT_001_BODY",
+      "short_evidence_phrase": "everyone, in any position of life, should chant the Hare Krishna Mantra",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring of the letter.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "LTR_19691104_NICO_KUYT_001_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "any benefit you are feeling from this procedure is simply the Mercy of Caitanya Mahaprabhu acting.",
+      "canonical_source_reference": "Letter to Nico Kuyt, 4 November 1969",
+      "raw_text_pointer": "LTR_19691104_NICO_KUYT_001_BODY",
+      "short_evidence_phrase": "benefit felt is the Mercy of Caitanya Mahaprabhu acting",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring of the letter.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "LTR_19691104_NICO_KUYT_001_EV_007",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "They are both very nice devotees, so when you have any questions about our philosophy, you consult with them, or else I am also at your service in this connection.",
+      "canonical_source_reference": "Letter to Nico Kuyt, 4 November 1969",
+      "raw_text_pointer": "LTR_19691104_NICO_KUYT_001_BODY",
+      "short_evidence_phrase": "consult Bhagavan das and Jagadisa with philosophical questions",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring of the letter.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "LTR_19691104_NICO_KUYT_001_EV_008",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "Please continue to live at our temple, follow the regulative principles and chant at least 16 rounds daily.",
+      "canonical_source_reference": "Letter to Nico Kuyt, 4 November 1969",
+      "raw_text_pointer": "LTR_19691104_NICO_KUYT_001_BODY",
+      "short_evidence_phrase": "live at the temple, follow regulative principles, chant 16 rounds daily",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring of the letter.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "LTR_19691104_NICO_KUYT_001_EV_009",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "Most likely this December I shall be staying at our Boston temple for some days, and if it is possible, you may then come there to meet me.",
+      "canonical_source_reference": "Letter to Nico Kuyt, 4 November 1969",
+      "raw_text_pointer": "LTR_19691104_NICO_KUYT_001_BODY",
+      "short_evidence_phrase": "come to Boston in December to meet, if possible",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring of the letter.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "scriptural_source_nodes": [],
+  "analogies": [],
+  "refuted_views": [],
+  "process_chains": [
+    {
+      "process_chain_id": "LTR_19691104_NICO_KUYT_001_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "process_chain_scope": "source_unit",
+      "title": "Why the simple process of chanting is given in Kali-yuga",
+      "process_type": "argument_sequence",
+      "source_text_reference": "In former ages the processes of spiritual elevation were very difficult and long enduring. But in this age of Kali Yuga our lives are so short and our minds are so restless that the process of spiritual realization must be very simple in order for success to be achieved. Therefore, Lord Krishna appeared on this world as Lord Caitanya to show the fallen living entities the easiest and most sublime method of achieving Krishna Consciousness.",
+      "central_claim_id": "LTR_19691104_NICO_KUYT_001_CL_004",
+      "related_concept_ids": [
+        "Concept_KaliYuga",
+        "Concept_CaitanyaMahaprabhu",
+        "Concept_ChantingHareKrishna",
+        "Concept_KrishnaConsciousness",
+        "Concept_FallenLivingEntities"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LTR_19691104_NICO_KUYT_001_PC_001_STEP_001",
+          "step_label": "former ages: difficult long processes",
+          "step_description": "In former ages the processes of spiritual elevation were very difficult and long enduring.",
+          "source_text_reference": "In former ages the processes of spiritual elevation were very difficult and long enduring.",
+          "related_concept_ids": [],
+          "leads_to_step_id": "LTR_19691104_NICO_KUYT_001_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LTR_19691104_NICO_KUYT_001_PC_001_STEP_002",
+          "step_label": "Kali-yuga: short lives, restless minds",
+          "step_description": "In Kali-yuga lives are short and minds restless.",
+          "source_text_reference": "in this age of Kali Yuga our lives are so short and our minds are so restless",
+          "related_concept_ids": [
+            "Concept_KaliYuga"
+          ],
+          "leads_to_step_id": "LTR_19691104_NICO_KUYT_001_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LTR_19691104_NICO_KUYT_001_PC_001_STEP_003",
+          "step_label": "a very simple process is required",
+          "step_description": "Therefore the process of spiritual realization must be very simple for success to be achieved.",
+          "source_text_reference": "the process of spiritual realization must be very simple in order for success to be achieved.",
+          "related_concept_ids": [],
+          "leads_to_step_id": "LTR_19691104_NICO_KUYT_001_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LTR_19691104_NICO_KUYT_001_PC_001_STEP_004",
+          "step_label": "Krishna appears as Lord Caitanya",
+          "step_description": "Lord Krishna appeared on this world as Lord Caitanya to deliver the fallen living entities.",
+          "source_text_reference": "Lord Krishna appeared on this world as Lord Caitanya to show the fallen living entities",
+          "related_concept_ids": [
+            "Concept_Krishna",
+            "Concept_CaitanyaMahaprabhu",
+            "Concept_FallenLivingEntities"
+          ],
+          "leads_to_step_id": "LTR_19691104_NICO_KUYT_001_PC_001_STEP_005"
+        },
+        {
+          "step_number": 5,
+          "step_id": "LTR_19691104_NICO_KUYT_001_PC_001_STEP_005",
+          "step_label": "the easiest method: chanting Hare Krishna",
+          "step_description": "He gives the easiest and most sublime method — everyone, in any position of life, should chant the Hare Krishna Mantra — to achieve Krishna Consciousness.",
+          "source_text_reference": "the easiest and most sublime method of achieving Krishna Consciousness. His formula is that everyone, in any position of life, should chant the Hare Krishna Mantra.",
+          "related_concept_ids": [
+            "Concept_ChantingHareKrishna",
+            "Concept_HareKrishnaMantra",
+            "Concept_KrishnaConsciousness"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "The argument sequence is stated directly; avatara-tattva step requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LTR_19691104_NICO_KUYT_001_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "instruction_scope": "personal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "When Nico has any questions about the philosophy, he should consult Bhagavan das and Jagadisa, or else Prabhupada himself.",
+      "basis_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_NicoKuyt",
+        "Concept_BhagavanDas",
+        "Concept_Jagadisa"
+      ],
+      "source_text_reference": "when you have any questions about our philosophy, you consult with them, or else I am also at your service in this connection.",
+      "application_domains": [
+        "devotee_training",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 92,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit personal instruction naming specific devotees.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "instruction_id": "LTR_19691104_NICO_KUYT_001_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "instruction_scope": "personal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Continue to live at our temple.",
+      "basis_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_NicoKuyt"
+      ],
+      "source_text_reference": "Please continue to live at our temple,",
+      "application_domains": [
+        "devotee_training"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 95,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit personal instruction scoped to this recipient.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "instruction_id": "LTR_19691104_NICO_KUYT_001_INS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "instruction_scope": "personal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Follow the regulative principles.",
+      "basis_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_NicoKuyt",
+        "Concept_RegulativePrinciples"
+      ],
+      "source_text_reference": "follow the regulative principles",
+      "application_domains": [
+        "devotee_training",
+        "class_material"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 93,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit personal instruction scoped to this recipient.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "instruction_id": "LTR_19691104_NICO_KUYT_001_INS_004",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "instruction_scope": "personal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Chant at least 16 rounds daily.",
+      "basis_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_NicoKuyt",
+        "Concept_SixteenRounds",
+        "Concept_ChantingHareKrishna"
+      ],
+      "source_text_reference": "chant at least 16 rounds daily",
+      "application_domains": [
+        "devotee_training",
+        "sadhana"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 95,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit personal practice instruction with the stated minimum ('at least').",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "instruction_id": "LTR_19691104_NICO_KUYT_001_INS_005",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "instruction_scope": "personal",
+      "instruction_type": "pastoral_application",
+      "instruction": "If it is possible, come to the Boston temple in December to meet Prabhupada, who most likely will be staying there for some days.",
+      "basis_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_NicoKuyt",
+        "Concept_BostonTemple"
+      ],
+      "source_text_reference": "Most likely this December I shall be staying at our Boston temple for some days, and if it is possible, you may then come there to meet me.",
+      "application_domains": [
+        "pastoral_care"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 92,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit conditional invitation ('Most likely', 'if it is possible') scoped to this recipient and occasion.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LTR_19691104_NICO_KUYT_001_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19691104_NICO_KUYT_001"
+      ],
+      "story_scope": "source_unit",
+      "story_or_event_type": "lila_reference",
+      "title_or_short_label": "Krishna's appearance as Lord Caitanya to deliver the fallen souls",
+      "narrator_or_speaker": "A.C. Bhaktivedanta Swami Prabhupada",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupada references that Lord Krishna appeared in this world as Lord Caitanya to show the fallen living entities the easiest and most sublime method of achieving Krishna Consciousness — chanting the Hare Krishna Mantra.",
+      "characters_or_persons": [
+        "Lord Krishna",
+        "Lord Caitanya"
+      ],
+      "places": [],
+      "time_context": "Kali-yuga (this age)",
+      "source_text_reference": "Lord Krishna appeared on this world as Lord Caitanya to show the fallen living entities the easiest and most sublime method of achieving Krishna Consciousness.",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "LTR_19691104_NICO_KUYT_001_CL_004",
+        "LTR_19691104_NICO_KUYT_001_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_Krishna",
+        "Concept_CaitanyaMahaprabhu",
+        "Concept_FallenLivingEntities",
+        "Concept_ChantingHareKrishna"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LTR_19691104_NICO_KUYT_001_IC_003"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Soteriology"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "senior_review_required": true,
+      "confidence_reason": "Referenced directly; avatara-tattva content requires senior review and higher-authority backing for doctrinal use.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "primary_doctrinal",
+      "limitations": "A brief reference within a personal letter; must be corroborated by P0A/P0B/S-tier sources before doctrinal use.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Theology / Bhagavat-tattva",
+    "Bhakti Science",
+    "Sadhana and Practice",
+    "Cosmology",
+    "Soteriology",
+    "Consciousness Studies",
+    "Ethics and Character",
+    "Epistemology",
+    "Preaching and Mission Layer",
+    "Jiva-tattva"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LTR_19691104_NICO_KUYT_001_SF_001",
+      "topic": "avatara-tattva",
+      "detail": "Krishna appeared as Lord Caitanya — sensitive avatara-tattva; from a personal letter (P0D) it may support but not define siddhanta.",
+      "related_node_ids": [
+        "LTR_19691104_NICO_KUYT_001_CL_004",
+        "LTR_19691104_NICO_KUYT_001_ST_001",
+        "LTR_19691104_NICO_KUYT_001_REL_004"
+      ],
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "LTR_19691104_NICO_KUYT_001_SF_002",
+      "topic": "jiva-tattva",
+      "detail": "Reference to 'fallen living entities' touches jiva-tattva; keep scoped and require senior review.",
+      "related_node_ids": [
+        "Concept_FallenLivingEntities",
+        "LTR_19691104_NICO_KUYT_001_REL_007"
+      ],
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "recipient_metadata",
+      "layer_or_field": "recipient_role_as_stated_in_letter / recipient_address",
+      "description": "Input metadata provides recipient role and location as None; the letter does not clearly state Nico's role (initiated status), so role is set to 'unclear' and address left null. Not inferred.",
+      "impact": "low",
+      "action_required": "human_verification"
+    },
+    {
+      "gap_type": "unresolved_reference",
+      "layer_or_field": "prior_correspondence",
+      "description": "The letter refers to Nico's letter dated October 17, 1969 sent from the Detroit temple, which is not supplied. Modelled as a cross_letter_link_candidate; not reconstructed.",
+      "impact": "low",
+      "action_required": "link_in_cross_letter_pass"
+    },
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "scriptural_source_nodes",
+      "description": "No scripture or acarya work is quoted or cited in this letter; array legitimately empty.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "analogies",
+      "layer_or_field": "analogies",
+      "description": "No analogy/comparison appears in this letter; array legitimately empty.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "refuted_views",
+      "layer_or_field": "refuted_views",
+      "description": "The letter corrects no misconception; array legitimately empty.",
+      "impact": "none",
+      "action_required": "none"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Letter references avatara-tattva (Krishna appeared as Lord Caitanya) and jiva-tattva (fallen living entities); senior review required on related claims, relationships, story and process chain.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "PERSONAL_INSTRUCTION_SCOPE",
+      "detail": "All instructions (consult named devotees, live at temple, follow regulative principles, chant 16 rounds, come to Boston) are addressed to this recipient and are scoped personal/contextual, not universal injunctions.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "RECIPIENT_METADATA_MISSING",
+      "detail": "Input recipient role and location are None; not inferred. recipient_role_as_stated_in_letter set to 'unclear'.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "Input authority_profile set can_define_siddhanta=true and siddhanta_weight=primary_doctrinal, which conflicts with the mandatory P0D letters discipline. Per the Letters prompt's non-negotiable rule, this extraction sets can_define_siddhanta=false and siddhanta_weight=primary_personal_contextual for all letter-derived objects while copying authority_code=P0D and authority_family=SRILA_PRABHUPADA_PRIMARY verbatim.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "CROSS_VERSE_LINK_NOTED",
+      "detail": "Reply to Nico's earlier letter of 17 October 1969 noted as cross_letter_link_candidate; no target letter id fabricated (is_reply_to is a boolean only).",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 2,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 9,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "NOT_APPLICABLE",
+    "citation_occurrence_normalization_status": "NOT_APPLICABLE",
+    "citation_registry_action_assigned": false,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "NOT_APPLICABLE",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "NOT_AVAILABLE",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "NOT_APPLICABLE",
+    "lecture_basis_detection_status": "NOT_APPLICABLE",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "NOT_APPLICABLE",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Avatara-tattva and jiva-tattva references require senior review before any canonical/doctrinal use.",
+      "Input authority_profile conflicts with mandatory P0D letters discipline; resolved in favour of the prompt rule (can_define_siddhanta=false)."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_letter_link_candidates": [
+    {
+      "link_id": "LTR_19691104_NICO_KUYT_001_XL_001",
+      "link_type": "refers_back_to",
+      "from_node_id": "LTR_19691104_NICO_KUYT_001_LETTER",
+      "to_letter_id": null,
+      "to_reference_hint": "Letter from Nico Kuyt dated October 17, 1969, sent from the Detroit temple (replied to by this letter).",
+      "evidence_span_or_pointer": "I thank you very much for your letter dated October 17, 1969, sent from the Detroit temple.",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "This letter explicitly acknowledges and replies to Nico's earlier letter; target id unknown (is_reply_to is a boolean).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No novelty beyond the registered schema/domains; all content maps to existing node, relationship, chunk/claim, and domain types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LTR_19691104_NICO_KUYT_001",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept IDs use stable canonical global-registry form (Concept_*) with global_registry_action=merge_candidate, per the global concept registry rule; all source-unit-specific IDs carry the letter_id prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "LTR_19691104_NICO_KUYT_001_REL_004 (avatara-tattva: Krishna APPEARS_AS Caitanya) — direction validated, flagged for senior doctrinal review."
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "Lord Krishna appeared on this world as Lord Caitanya",
+        "risk_reason": "Avatara-tattva: must be presented with proper Gaudiya qualification and higher-authority backing; a letter can support but not define this siddhanta.",
+        "node_ids": [
+          "LTR_19691104_NICO_KUYT_001_CL_004",
+          "LTR_19691104_NICO_KUYT_001_ST_001"
+        ]
+      }
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Retain the letter's wording verbatim as evidence; present the avatara-tattva point as supported-by, pending corroboration from P0A/P0B/S-tier sources, not as independently established siddhanta.",
+    "notes": "No phrase collapses the Krishna–jiva distinction or asserts Mayavada conclusions; risk is the context-sensitivity of avatara-tattva and the letter's personal/situational authority."
+  },
+  "repair_log": [
+    {
+      "repair_type": "AUTHORITY_RESTORED_FROM_MANIFEST",
+      "detail": "160 authority field(s) on LTR_19691104_NICO_KUYT_001 were replaced with the manifest's authority_profile (P0D). Observed values: {\"semantic_chunks.siddhanta_weight\": [\"primary_personal_contextual\"], \"semantic_chunks.can_define_siddhanta\": [\"False\"], \"claim_nodes.siddhanta_weight\": [\"primary_personal_contextual\"], \"claim_nodes.can_define_siddhanta\": [\"False\"], \"concept_nodes.siddhanta_weight\": [\"primary_personal_contextual\"], \"concept_nodes.can_define_siddhanta\": [\"False\"], \"relationship_records.siddhanta_weight\": [\"primary_personal_contextual\"], \"relationship_records.can_define_siddhanta\": [\"False\"], \"stories_or_events.siddhanta_weight\": [\"contextual_only\"], \"stories_or_events.can_define_siddhanta\": [\"False\"], \"instructions.siddhanta_weight\": [\"primary_personal_contextual\"], \"process_chains.siddhanta_weight\": [\"primary_personal_contextual\"]}",
+      "repaired_by": "extract_prose_letters_session.enforce_authority",
+      "repaired_at": "2026-11-29T07:34:49"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Senior devotee review required for avatara-tattva and jiva-tattva content before canonical/doctrinal use.",
+      "Resolve the input authority_profile vs P0D letters-discipline conflict at governance level (extraction applied the prompt rule)."
+    ],
+    "minor_improvements": [
+      "Recipient role unresolved; confirm Nico Kuyt's status (aspirant/initiated) from corpus records.",
+      "Populate full input_file_trace offsets when the source file is available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}
