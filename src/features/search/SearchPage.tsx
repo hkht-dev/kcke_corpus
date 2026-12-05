@@ -44,7 +44,10 @@ function usePagefindSearch(q: string, selected: Selected, sort: Sort) {
     dealt: boolean;
     /** only the first hits of the chosen kind are known yet (a first visit on a link with ?kind=): the whole list follows */
     partial: boolean;
-  }>({ status: "idle", hits: [], docs: [], filters: {}, totals: {}, searched: "", kindCounts: null, dealt: false, partial: false, total: 0, unfiltered: 0, ms: 0, loadingMore: false, counting: false });
+    /** the search (its key) that `filters` and `totals` were counted for: until it is the one on screen, they are another
+     *  search's numbers, and the page shows a neutral place for them instead */
+    countsFor: string;
+  }>({ status: "idle", hits: [], docs: [], filters: {}, totals: {}, searched: "", kindCounts: null, dealt: false, partial: false, total: 0, unfiltered: 0, ms: 0, loadingMore: false, counting: false, countsFor: "" });
   const run = useRef(0);
   const key = JSON.stringify([q, selected, sort]);
   const active = !!q || FACETS.some((f) => selected[f].length);
@@ -54,7 +57,8 @@ function usePagefindSearch(q: string, selected: Selected, sort: Sort) {
     let cancelled = false;
     (async () => {
       try {
-        setState((s) => ({ ...s, status: s.status === "ready" ? "ready" : "loading", loadingMore: false }));
+        // the previous search's kind counts go at once (its facet counts are marked by countsFor)
+        setState((s) => ({ ...s, status: s.status === "ready" ? "ready" : "loading", loadingMore: false, kindCounts: null }));
         const stale = () => cancelled || id !== run.current;
         const filters: PagefindSearchOptions["filters"] = {};
         for (const f of FACETS) if (selected[f].length) filters[f] = { any: selected[f] };
@@ -70,7 +74,7 @@ function usePagefindSearch(q: string, selected: Selected, sort: Sort) {
           if (stale()) return;
           loadKindIndex().catch(() => {});
           const all = await (await loadPagefind("facets")).filters();
-          if (!stale()) setState({ status: "ready", hits: [], docs: [], filters: all, totals: all, searched: "", kindCounts: null, dealt: false, partial: false, total: 0, unfiltered: 0, ms: 0, loadingMore: false, counting: false });
+          if (!stale()) setState({ status: "ready", hits: [], docs: [], filters: all, totals: all, searched: "", kindCounts: null, dealt: false, partial: false, total: 0, unfiltered: 0, ms: 0, loadingMore: false, counting: false, countsFor: key });
           return;
         }
         setState((s) => ({ ...s, status: "loading" }));
@@ -107,7 +111,7 @@ function usePagefindSearch(q: string, selected: Selected, sort: Sort) {
           const { hits, dealt } = deal(res.results, index, KINDS);
           const first = order(await Promise.all(hits.slice(0, PAGE_SIZE).map((h) => h.data())), used);
           if (stale()) return;
-          setState({ status: "ready", hits, docs: first, filters: res.filters ?? {}, totals: res.totalFilters ?? {}, searched: used, kindCounts: null, dealt, partial: false, total: hits.length, unfiltered: res.unfilteredResultCount, ms: Math.round(performance.now() - t), loadingMore: false, counting: false });
+          setState({ status: "ready", hits, docs: first, filters: res.filters ?? {}, totals: res.totalFilters ?? {}, searched: used, kindCounts: null, dealt, partial: false, total: hits.length, unfiltered: res.unfilteredResultCount, ms: Math.round(performance.now() - t), loadingMore: false, counting: false, countsFor: key });
           if (!index) loadKindIndex().catch(() => {});      // for the next search; this list is on screen
         };
         if (narrowed || !plan.primary.trim()) { await filteredSearch(await kindIndexSoon()); return; }
@@ -128,7 +132,7 @@ function usePagefindSearch(q: string, selected: Selected, sort: Sort) {
         if (early) {
           const shown = early.docs?.slice(0, PAGE_SIZE) ?? await Promise.all(early.hits.slice(0, PAGE_SIZE).map((h) => h.data()));
           if (stale()) return;
-          setState((s) => ({ ...s, status: "ready", hits: early.hits, docs: order(shown, used), searched: used, kindCounts: null, dealt: false, partial: !early.complete, total: early.hits.length, unfiltered: res.unfilteredResultCount, ms: Math.round(performance.now() - t), loadingMore: false, counting: !none, ...(none ? { filters: {}, totals: {} } : {}) }));
+          setState((s) => ({ ...s, status: "ready", hits: early.hits, docs: order(shown, used), searched: used, kindCounts: null, dealt: false, partial: !early.complete, total: early.hits.length, unfiltered: res.unfilteredResultCount, ms: Math.round(performance.now() - t), loadingMore: false, counting: !none, ...(none ? { filters: {}, totals: {}, countsFor: key } : {}) }));
         }
         const index = await (needed ?? kindIndexSoon());
         if (stale()) return;
@@ -143,7 +147,7 @@ function usePagefindSearch(q: string, selected: Selected, sort: Sort) {
         } else {
           const first = order(await Promise.all(hits.slice(0, PAGE_SIZE).map((h) => h.data())), used);
           if (stale()) return;
-          setState((s) => ({ ...s, status: "ready", hits, docs: first, searched: used, kindCounts, dealt, partial: false, total: hits.length, unfiltered: res.unfilteredResultCount, ms: early ? s.ms : Math.round(performance.now() - t), loadingMore: false, counting: !none, ...(none ? { filters: {}, totals: {} } : {}) }));
+          setState((s) => ({ ...s, status: "ready", hits, docs: first, searched: used, kindCounts, dealt, partial: false, total: hits.length, unfiltered: res.unfilteredResultCount, ms: early ? s.ms : Math.round(performance.now() - t), loadingMore: false, counting: !none, ...(none ? { filters: {}, totals: {}, countsFor: key } : {}) }));
         }
         if (!index) {
           // First visit: the index is worked out now that the list is on screen. The kind tabs get their counts when it
@@ -157,7 +161,7 @@ function usePagefindSearch(q: string, selected: Selected, sort: Sort) {
         if (stale()) return;
         const counted = await (await loadPagefind("facets")).search(used, selected.kind.length ? { filters } : undefined);
         if (stale()) return;
-        setState((s) => ({ ...s, filters: counted.filters ?? {}, totals: (selected.kind.length ? counted.totalFilters : counted.filters) ?? {}, counting: false }));
+        setState((s) => ({ ...s, filters: counted.filters ?? {}, totals: (selected.kind.length ? counted.totalFilters : counted.filters) ?? {}, counting: false, countsFor: key }));
       } catch (e) {
         if (cancelled || id !== run.current) return;
         setState((s) => ({ ...s, status: e instanceof SearchIndexMissing ? "missing" : "error", error: e, loadingMore: false, counting: false }));
@@ -188,7 +192,7 @@ function usePagefindSearch(q: string, selected: Selected, sort: Sort) {
       if (pageRun.current === id) pageRun.current = 0;
     }
   }, []);
-  return { ...state, active, loadMore };
+  return { ...state, active, loadMore, countsFresh: state.countsFor === key };
 }
 
 export default function SearchPage() {
@@ -236,11 +240,14 @@ export default function SearchPage() {
   /** prose-book codes and songbook ids → titles, for facet labels */
   const bookTitles = useMemo(() => ({ ...refs.data?.proseBooks, ...refs.data?.songBooks }), [refs.data]);
   const plan = useMemo(() => planQuery(urlQ), [urlQ]);
-  // kind tabs: counts for the query as if no kind were chosen (known unless another facet narrows the list)
+  // kind tabs: counts for the query as if no kind were chosen (known unless another facet narrows the list) — only ever
+  // this search's: never the previous search's, nor the whole archive's while this one's are being worked out
   const onlyKindSelected = nSelected === selected.kind.length;
-  const tabCounts: Record<string, number> | undefined = s.kindCounts ?? (!selected.kind.length ? s.filters.kind : onlyKindSelected ? s.totals.kind : undefined);
-  // the tabs keep a place for their counts while these are worked out, so nothing moves when they arrive
-  const countsComing = onlyKindSelected && s.status !== "missing" && s.status !== "error";
+  const tabCounts: Record<string, number> | undefined = s.kindCounts ?? (!s.countsFresh ? undefined : !selected.kind.length ? s.filters.kind : onlyKindSelected ? s.totals.kind : undefined);
+  // the tabs keep a neutral place for their counts while these are worked out, so nothing moves when they arrive
+  const countsComing = (onlyKindSelected || !selected.kind.length) && !s.kindCounts && !s.countsFresh && s.status !== "missing" && s.status !== "error";
+  /** the facet counts in the filters are not yet this search's */
+  const countsPending = !s.countsFresh && s.status !== "missing" && s.status !== "error";
   const pickKind = (k: Kind | null) => setParam("kind", k);
 
   // the tab says what was searched for (several searches side by side, and the history list)
@@ -289,7 +296,7 @@ export default function SearchPage() {
   };
 
   const facetsPanel = (
-    <Facets counts={s.filters} selected={selected} toggle={toggle} proseBooks={bookTitles} browsing={!s.active} counting={s.counting} />
+    <Facets counts={s.filters} selected={selected} toggle={toggle} proseBooks={bookTitles} browsing={!s.active} counting={s.counting} pending={countsPending} />
   );
 
   return (
@@ -517,27 +524,30 @@ function SkeletonList() {
 
 /* ------------------------------------------------------------------ facets */
 
-function Facets({ counts, selected, toggle, proseBooks, browsing, counting }: { counts: FilterCounts; selected: Selected; toggle: (f: Facet, v: string) => void; proseBooks?: Record<string, string>; browsing: boolean; counting: boolean }) {
+/** `pending`: the counts are another search's (the one before), kept only so the filters stay in place: no number of
+ *  theirs is shown until this search's arrive. */
+function Facets({ counts, selected, toggle, proseBooks, browsing, counting, pending }: { counts: FilterCounts; selected: Selected; toggle: (f: Facet, v: string) => void; proseBooks?: Record<string, string>; browsing: boolean; counting: boolean; pending: boolean }) {
+  const busy = counting || pending;
   const groups = FACETS.map((f) => {
     const c = counts[f] ?? {};
     const values = new Set([...Object.keys(c).filter((v) => c[v] > 0), ...selected[f]]);
     return { facet: f, counts: c, values: [...values] };
   }).filter((g) => g.values.length > 0);
-  if (!groups.length) return counting ? <p className="flex items-center gap-2 text-xs text-faint"><Loader2 className="size-3.5 animate-spin" />Counting matches per type, book and year…</p> : null;
+  if (!groups.length) return busy ? <p className="flex items-center gap-2 text-xs text-faint"><Loader2 className="size-3.5 animate-spin" />Counting matches per type, book and year…</p> : null;
   return (
-    <div className={cn("space-y-6 transition-opacity", counting && "opacity-60")} aria-busy={counting}>
+    <div className={cn("space-y-6 transition-opacity", busy && "opacity-60")} aria-busy={busy}>
       {/* one line, always there: the groups below do not move when the counts are being updated */}
       {browsing
         ? <p className="text-xs text-faint">Pick a filter to browse, or type to search.</p>
-        : <p className="flex h-4 items-center gap-2 text-xs text-faint">{counting && <><Loader2 className="size-3.5 animate-spin" />Updating counts…</>}</p>}
+        : <p className="flex h-4 items-center gap-2 text-xs text-faint">{busy && <><Loader2 className="size-3.5 animate-spin" />Updating counts…</>}</p>}
       {groups.map(({ facet, counts: c, values }) => facet === "year"
-        ? <YearFacet key={facet} counts={c} selected={selected.year} toggle={(v) => toggle("year", v)} />
-        : <FacetList key={facet} facet={facet} counts={c} values={values} selected={selected[facet]} toggle={(v) => toggle(facet, v)} proseBooks={proseBooks} />)}
+        ? <YearFacet key={facet} counts={c} selected={selected.year} toggle={(v) => toggle("year", v)} pending={pending} />
+        : <FacetList key={facet} facet={facet} counts={c} values={values} selected={selected[facet]} toggle={(v) => toggle(facet, v)} proseBooks={proseBooks} pending={pending} />)}
     </div>
   );
 }
 
-function FacetList({ facet, counts, values, selected, toggle, proseBooks }: { facet: Facet; counts: Record<string, number>; values: string[]; selected: string[]; toggle: (v: string) => void; proseBooks?: Record<string, string> }) {
+function FacetList({ facet, counts, values, selected, toggle, proseBooks, pending }: { facet: Facet; counts: Record<string, number>; values: string[]; selected: string[]; toggle: (v: string) => void; proseBooks?: Record<string, string>; pending: boolean }) {
   const [all, setAll] = useState(false);
   const sorted = useMemo(() => {
     const order = facet === "kind" ? (v: string) => KINDS.indexOf(v as Kind) : null;
@@ -556,11 +566,11 @@ function FacetList({ facet, counts, values, selected, toggle, proseBooks }: { fa
             <li key={v}>
               <button role="checkbox" aria-checked={on} onClick={() => toggle(v)}
                 className={cn("relative flex w-full items-center gap-2 overflow-hidden rounded-lg px-2 py-1.5 text-left text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent", on ? "bg-accent-soft text-ink" : "text-muted hover:bg-raised hover:text-ink")}>
-                <span aria-hidden className="absolute inset-y-0 left-0 bg-ink/[0.04]" style={{ width: `${(n / max) * 100}%` }} />
+                <span aria-hidden className="absolute inset-y-0 left-0 bg-ink/[0.04]" style={{ width: pending ? 0 : `${(n / max) * 100}%` }} />
                 <span aria-hidden className={cn("relative grid size-4 shrink-0 place-items-center rounded border text-[10px]", on ? "border-accent bg-accent text-accent-ink" : "border-line bg-surface")}>{on ? "✓" : ""}</span>
                 {kind && <span aria-hidden className={cn("relative size-2 shrink-0 rounded-full", kind.dot)} />}
                 <span className="relative min-w-0 flex-1 truncate">{facetLabel(facet, v, proseBooks)}</span>
-                <span className="relative shrink-0 text-xs tabular-nums text-faint">{nf(n)}</span>
+                {pending ? <span aria-hidden data-count-pending className="skeleton relative h-2 w-6 shrink-0 rounded-full" /> : <span className="relative shrink-0 text-xs tabular-nums text-faint">{nf(n)}</span>}
               </button>
             </li>
           );
@@ -572,7 +582,7 @@ function FacetList({ facet, counts, values, selected, toggle, proseBooks }: { fa
 }
 
 /** Year facet as a small clickable histogram (1947–1977). */
-function YearFacet({ counts, selected, toggle }: { counts: Record<string, number>; selected: string[]; toggle: (v: string) => void }) {
+function YearFacet({ counts, selected, toggle, pending }: { counts: Record<string, number>; selected: string[]; toggle: (v: string) => void; pending: boolean }) {
   const years = useMemo(() => {
     const ys = [...new Set([...Object.keys(counts), ...selected])].filter((y) => /^\d{4}$/.test(y)).map(Number);
     if (!ys.length) return [] as number[];
@@ -588,7 +598,7 @@ function YearFacet({ counts, selected, toggle }: { counts: Record<string, number
     <fieldset className="min-w-0">
       <legend className="label mb-2 flex w-full items-baseline justify-between">
         <span>{FACET_TITLE.year}</span>
-        <span className="font-normal normal-case tracking-normal tabular-nums text-muted">{shown ? `${shown} · ${nf(counts[shown] ?? 0)}` : "talks & letters per year"}</span>
+        <span className="font-normal normal-case tracking-normal tabular-nums text-muted">{shown && !pending ? `${shown} · ${nf(counts[shown] ?? 0)}` : "talks & letters per year"}</span>
       </legend>
       {years.length > 0 && (
         <>
@@ -596,11 +606,11 @@ function YearFacet({ counts, selected, toggle }: { counts: Record<string, number
             {years.map((y) => {
               const k = String(y); const n = counts[k] ?? 0; const on = selected.includes(k);
               return (
-                <button key={y} role="checkbox" aria-checked={on} aria-label={`${y}: ${nf(n)} results`} title={`${y} · ${nf(n)}`} disabled={!n && !on}
+                <button key={y} role="checkbox" aria-checked={on} aria-label={pending ? k : `${y}: ${nf(n)} results`} title={pending ? k : `${y} · ${nf(n)}`} disabled={!pending && !n && !on}
                   onClick={() => toggle(k)} onMouseEnter={() => setHover(k)} onFocus={() => setHover(k)} onBlur={() => setHover(null)}
                   className="group flex h-full min-w-0 flex-1 items-end outline-none">
-                  <span className={cn("block w-full rounded-t-sm transition-colors group-focus-visible:ring-2 group-focus-visible:ring-accent", on ? "bg-accent" : n ? "bg-muted/40 group-hover:bg-accent/70" : "bg-line")}
-                    style={{ height: n ? `${Math.max(6, (n / max) * 100)}%` : "2px" }} />
+                  <span className={cn("block w-full rounded-t-sm transition-colors group-focus-visible:ring-2 group-focus-visible:ring-accent", on ? "bg-accent" : n && !pending ? "bg-muted/40 group-hover:bg-accent/70" : "bg-line")}
+                    style={{ height: n && !pending ? `${Math.max(6, (n / max) * 100)}%` : "2px" }} />
                 </button>
               );
             })}
@@ -610,7 +620,7 @@ function YearFacet({ counts, selected, toggle }: { counts: Record<string, number
       )}
       {(undated > 0 || selected.includes("Undated")) && (
         <button role="checkbox" aria-checked={selected.includes("Undated")} onClick={() => toggle("Undated")} className={cn("mt-2 rounded-full border px-2.5 py-0.5 text-xs", selected.includes("Undated") ? "border-accent bg-accent-soft text-accent" : "border-line text-muted hover:text-ink")}>
-          Undated · <span className="tabular-nums">{nf(undated)}</span>
+          Undated · {pending ? <span aria-hidden data-count-pending className="skeleton inline-block h-2 w-5 rounded-full align-middle" /> : <span className="tabular-nums">{nf(undated)}</span>}
         </button>
       )}
     </fieldset>

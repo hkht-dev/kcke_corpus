@@ -189,6 +189,25 @@ At 21:43–21:47 every builder of the third wave stopped together on a model usa
 | talks-time-me | `src/features/{lectures,letters,network,timeplace,journeys,explore,me}/**` (not the gate files) | Finish My Atlas, globe, constellation; review §E3, §E4, §E6 | 4820 |
 | flows | `scripts/qa/flows.mjs`, `scripts/qa/flows/**`, one `package.json` script, a section of `docs/RELEASING.md` | **Finished 23:31**: 48 flows over 47 tracker rows; desktop 48/48 pass (1 min 16 s), phone 43 pass + 5 skipped (need keyboard or mouse). Since 23:4x a stage of every release (`release.sh`, after smoke). Defects found → perf (time lens jump on phones, search counts lag, lens counts duplicates); arrow keys right after a verse appears (very low) → backlog §7 | — |
 
+**Status at 23:33 (each builder's own report) and the plan:**
+- talks-time-me — transcripts now link their citations (reusing `RichText`'s `Inline`), RelatedVerses and phone
+  targets fixed; final phone smoke running. Hand-back ≈ 23:55–00:00 → release 9.
+- knowledge — stage 4 marker line, coverage pages, review §E5, phone targets, hub tiles "Across the years", the panel
+  reserves its height (CLS 0.053 → 0.000); final checks. Hand-back ≈ 00:00–00:10 → its own release.
+- perf — done: signed-out split (366.5 → 192.9 KiB gzip JS locally), first search (results 0.6–0.9 s, kind links
+  0.7–1.7 s instead of 2.1–6.3 s, CLS 0.28 → 0.0003), ṁ/Ṁ/ṅ font faces (1–2 KB each, none on the sign-in page).
+  Coordinator's decision: hand back in two steps — (a) ≈ 60 min: items 1–2 + fonts + shared CSS (44 px `.btn`,
+  breadcrumbs, authority chip) with Lovable build, lock suites and smoke; (b) ≈ 90 min more: home page deferral,
+  review §E1 leftovers, and the three behaviour-test defects in its folders (time lens jump on phones, search counts
+  lag, lens counts duplicate recordings). If the session ends between (a) and (b), (b) is the next session's task.
+- meaning — data side done: `scripts/sem/build_sem.py` builds the set in ≈ 2.5 min (≈ 15 min with a fresh word2vec
+  train), `validate_sem.py`, `eval_sem.py`, a 60-query paraphrase test. Shipped files vs plain word search (BM25,
+  3,464 questions): R@10 38.6 vs 36.8 (+1.8, 95 % CI [+0.7, +2.9]); paraphrases P@10 21.3 vs 18.5 (+2.8 [+1.0, +4.7]).
+  First query downloads ≈ 3 MB gzip. Remaining: the `/meaning` page, the "Close in meaning" rail, routes, QA,
+  `public/index/sem/` written once by the generator, `docs/SEM_NOTES.md` (written first, so a new session can
+  continue). Hand-back ≈ 01:35–02:05 → release.
+- Owner's instruction (23:30): let the running builders complete; release each result as it lands.
+
 If this session ends before they report: their edits are in the working tree of the machine they ran on and in the
 last savepoint on GitHub; continue from the code (`git log -- <folder>`), the review sections and this table.
 
