@@ -1,0 +1,3438 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_760520_RC2_HONOLULU_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "760520_RC2_HONOLULU_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "760520_RC2_HONOLULU.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_760520_RC2_HONOLULU_S01",
+    "lecture_id": "760520_RC2_HONOLULU",
+    "title": "Room Conversation",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "760520_RC2_HONOLULU_S01",
+    "segment_index": 1,
+    "total_segments": 1,
+    "previous_segment_id": null,
+    "next_segment_id": null,
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 760520_RC2_HONOLULU_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 760520_RC2_HONOLULU_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [
+      "BG_9_12"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 70,
+    "occasion_context_confidence_score_percent": 80,
+    "language_detection_confidence_score_percent": 98,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with a Sanskrit verse (BG 9.12) quoted and read within the discussion.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); Govinda dāsī and an unnamed Devotee as audience",
+    "section_type": "qa_segment",
+    "date": "1976-05-20",
+    "place": "Honolulu",
+    "language": "English",
+    "edition_or_collection": "Prabhupāda Room Conversations",
+    "source_path_or_reference": "760520_RC2_HONOLULU",
+    "canonical_source_reference": "Room Conversation, Honolulu, May 20, 1976 (segment S01)",
+    "raw_text_ref": "LECTURE_760520_RC2_HONOLULU_S01",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "760520_RC2_HONOLULU",
+    "lecture_title": "Room Conversation",
+    "date_iso": "1976-05-20",
+    "location": "Honolulu",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "760520_RC2_HONOLULU_S01",
+    "segment_index": 1,
+    "boundary_type": "full_conversation_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Prabhupāda room conversation with Govinda dāsī and a Devotee discussing a disciple (Gaurasundara) who left his post, the futility of whimsical/speculative activity, with BG 9.12 and its purport quoted; concluding that acceptance of Kṛṣṇa as the Supreme Personality of Godhead makes one's position immediately good.",
+    "verse_refs": [
+      "BG_9_12"
+    ],
+    "segment_discussed_refs": [
+      "BG_9_12"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [
+      "BG_9_12"
+    ],
+    "basis_ref_confidence_score_percent": 90,
+    "speaker_turns": [
+      {
+        "turn_id": "760520_RC2_HONOLULU_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Then what is the use?",
+        "source_text_reference": "S01 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760520_RC2_HONOLULU_S01_T002",
+        "speaker": "Govinda dāsī",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "confirmation",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes.",
+        "source_text_reference": "S01 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760520_RC2_HONOLULU_S01_T003",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "We have to stop the manufacturing of ideas. What you have learnt by manufacturing ideas? You hear... He left everything. He was in charge of the center here, and all of a sudden he left, everything chaotic condition. But I am here to revive that chaotic condition...",
+        "source_text_reference": "S01 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760520_RC2_HONOLULU_S01_T004",
+        "speaker": "Govinda dāsī",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Was there any settlement? When he talked to you today, did he indicate that he wanted to come back? Or does he...",
+        "source_text_reference": "S01 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760520_RC2_HONOLULU_S01_T005",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "He does not speak anything. He simply hears... If he actually sticks to our principles, that is Kṛṣṇa's [blessing]; otherwise, let him do whimsical activities his whole life. But these whimsical activities will not help him... If anyone is being whimsical, they will never be liberated. Moghāśā mogha-karmāṇo. Find out this verse.",
+        "source_text_reference": "S01 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760520_RC2_HONOLULU_S01_T006",
+        "speaker": "Devotee",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "reading",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "reader_context",
+        "turn_language_code": "sa",
+        "turn_script": "Latin",
+        "text_or_pointer": "Moghāśā mogha-karmāṇo.",
+        "source_text_reference": "S01 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760520_RC2_HONOLULU_S01_T007",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "reading",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "sa",
+        "turn_script": "Latin",
+        "text_or_pointer": "Mogha-jñānā vicetasaḥ.",
+        "source_text_reference": "S01 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760520_RC2_HONOLULU_S01_T008",
+        "speaker": "Devotee",
+        "speaker_role": "reader",
+        "is_authoritative_teaching": false,
+        "turn_function": "reading",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "reader_context",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "moghāśā mogha-karmāṇo / mogha-jñānā vicetasaḥ / rākṣasīm āsurīṁ caiva / prakṛtiṁ mohinīṁ śritāḥ — Bg. 9.12 + translation",
+        "source_text_reference": "S01 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760520_RC2_HONOLULU_S01_T009",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "clarification",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Purport.",
+        "source_text_reference": "S01 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760520_RC2_HONOLULU_S01_T010",
+        "speaker": "Devotee",
+        "speaker_role": "reader",
+        "is_authoritative_teaching": false,
+        "turn_function": "reading",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "reader_context",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Reads BG 9.12 purport ('The Most Confidential Knowledge') about devotees who do not at heart accept Kṛṣṇa, Māyāvāda oneness, and the offense of considering Kṛṣṇa an ordinary man.",
+        "source_text_reference": "S01 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760520_RC2_HONOLULU_S01_T011",
+        "speaker": "Govinda dāsī",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Do you consider Gaurasundara's position that bad right now?",
+        "source_text_reference": "S01 turn 11",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760520_RC2_HONOLULU_S01_T012",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Everyone's position is not bad provided he accepts; otherwise he remains perpetually bad... What is the difficulty to accept Kṛṣṇa as the Supreme Personality of Godhead? ... You accept, then immediately good.",
+        "source_text_reference": "S01 turn 12",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760520_RC2_HONOLULU_S01_T013",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "question",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "What is his tendency, you can study. What is his tendency now?",
+        "source_text_reference": "S01 turn 13",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760520_RC2_HONOLULU_S01_T014",
+        "speaker": "Govinda dāsī",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "answer",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "He doesn't speak very much to me.",
+        "source_text_reference": "S01 turn 14",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760520_RC2_HONOLULU_S01_T015",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "clarification",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Huh?",
+        "source_text_reference": "S01 turn 15",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760520_RC2_HONOLULU_S01_T016",
+        "speaker": "Govinda dāsī",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "He doesn't speak very much to me. I thought perhaps he would speak with you. He is coming back, I think.",
+        "source_text_reference": "S01 turn 16",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760520_RC2_HONOLULU_S01_T017",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Really? Gradually he can revive. He is intelligent. If he applies his intelligence, life will be successful. That's all.",
+        "source_text_reference": "S01 turn 17",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760520_RC2_HONOLULU_S01_T018",
+        "speaker": "Govinda dāsī",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Thank you. [devotees offer obeisances] [end]",
+        "source_text_reference": "S01 turn 18",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "LECTURE_760520_RC2_HONOLULU_S01",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_760520_RC2_HONOLULU_S01",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation, Honolulu, May 20 1976 — Segment S01",
+      "work_id": "760520_RC2_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_9_12"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "parent_node_id": null,
+      "source_text_reference": "S01 (whole segment)",
+      "canonical_source_reference": "Room Conversation, Honolulu, May 20, 1976 (S01)",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity is explicit in the manifest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760520_RC2_HONOLULU_S01_T003",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — stop manufacturing ideas / center left chaotic",
+      "work_id": "760520_RC2_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 3,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "parent_node_id": "LECTURE_760520_RC2_HONOLULU_S01",
+      "source_text_reference": "S01 turn 3",
+      "canonical_source_reference": "Room Conversation, Honolulu, May 20, 1976 (S01 turn 3)",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760520_RC2_HONOLULU_S01_T005",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — whimsical activities never liberate; quotes verse",
+      "work_id": "760520_RC2_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 5,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_9_12"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "parent_node_id": "LECTURE_760520_RC2_HONOLULU_S01",
+      "source_text_reference": "S01 turn 5",
+      "canonical_source_reference": "Room Conversation, Honolulu, May 20, 1976 (S01 turn 5)",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn; touches liberation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760520_RC2_HONOLULU_S01_T012",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — acceptance of Kṛṣṇa makes one's position good",
+      "work_id": "760520_RC2_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 12,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "parent_node_id": "LECTURE_760520_RC2_HONOLULU_S01",
+      "source_text_reference": "S01 turn 12",
+      "canonical_source_reference": "Room Conversation, Honolulu, May 20, 1976 (S01 turn 12)",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn; Kṛṣṇa-tattva/acceptance sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760520_RC2_HONOLULU_S01_T017",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — if he applies intelligence, life successful",
+      "work_id": "760520_RC2_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 17,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "parent_node_id": "LECTURE_760520_RC2_HONOLULU_S01",
+      "source_text_reference": "S01 turn 17",
+      "canonical_source_reference": "Room Conversation, Honolulu, May 20, 1976 (S01 turn 17)",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760520_RC2_HONOLULU_S01_T008",
+      "node_type": "ScriptureRecitation",
+      "label": "Devotee reads BG 9.12 verse and translation",
+      "work_id": "760520_RC2_HONOLULU",
+      "chapter_id": null,
+      "verse_id": "BG_9_12",
+      "sequence_number": 8,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_9_12"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "parent_node_id": "LECTURE_760520_RC2_HONOLULU_S01",
+      "source_text_reference": "S01 turn 8",
+      "canonical_source_reference": "Room Conversation, Honolulu, May 20, 1976 (S01 turn 8)",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "reader_context",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit reading turn of the quoted verse.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760520_RC2_HONOLULU_S01_T010",
+      "node_type": "ScriptureRecitation",
+      "label": "Devotee reads BG 9.12 purport",
+      "work_id": "760520_RC2_HONOLULU",
+      "chapter_id": null,
+      "verse_id": "BG_9_12",
+      "sequence_number": 10,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_9_12"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "parent_node_id": "LECTURE_760520_RC2_HONOLULU_S01",
+      "source_text_reference": "S01 turn 10",
+      "canonical_source_reference": "Room Conversation, Honolulu, May 20, 1976 (S01 turn 10)",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "reader_context",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit reading turn of the quoted purport.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_760520_RC2_HONOLULU_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "We have to stop the manufacturing of ideas. What you have learnt by manufacturing ideas? You hear.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "parent_ref": "LECTURE_760520_RC2_HONOLULU_S01_T003",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "We have to stop the manufacturing of ideas. What you have learnt by manufacturing ideas? You hear.",
+      "source_text_reference": "S01 turn 3",
+      "summary": "Prabhupāda instructs that one must stop mental speculation ('manufacturing ideas') because nothing is truly learnt by it; one must instead hear from authority.",
+      "answers_questions": [
+        "What is the value of speculation?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda; clear source reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760520_RC2_HONOLULU_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "But these whimsical activities will not help him. Not only he, anyone who does whimsical activities... If anyone is being whimsical, they will never be liberated.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_12"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "parent_ref": "LECTURE_760520_RC2_HONOLULU_S01_T005",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "If he actually sticks to our principles, that is Kṛṣṇa's [blessing]; otherwise, let him do whimsical activities his whole life. But these whimsical activities will not help him... If anyone is being whimsical, they will never be liberated.",
+      "source_text_reference": "S01 turn 5",
+      "summary": "Whimsical (self-willed, principle-less) activity helps no one and no such person is ever liberated; sticking to the regulative principles is Kṛṣṇa's grace. Prabhupāda calls for BG 9.12 to confirm.",
+      "answers_questions": [
+        "Will whimsical activity lead to liberation?"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_CL_002",
+        "LECTURE_760520_RC2_HONOLULU_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_REL_003",
+        "LECTURE_760520_RC2_HONOLULU_S01_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; touches liberation so flagged for review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760520_RC2_HONOLULU_S01_IC_003",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "BG 9.12 purport — 'There are many devotees who assume themselves to be in Kṛṣṇa consciousness ... but at heart do not accept the Supreme Personality of Godhead ...'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_12"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "parent_ref": "LECTURE_760520_RC2_HONOLULU_S01_T010",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Quoted BG 9.12 purport read aloud: those who do not at heart accept Kṛṣṇa as the Absolute Truth, and the Māyāvāda conclusion that living entity and Kṛṣṇa are one, are baffled; to consider Kṛṣṇa an ordinary man is a great offense.",
+      "source_text_reference": "S01 turn 10",
+      "summary": "Quoted purport establishing that non-acceptance of Kṛṣṇa as the Supreme Person and the Māyāvāda oneness view lead to defeated knowledge and regression. This is quoted scripture, not Prabhupāda's conversational wording.",
+      "answers_questions": [
+        "What happens to those who do not accept Kṛṣṇa as Supreme?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy",
+        "Soteriology"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [],
+      "relationship_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_REL_012"
+      ],
+      "process_chain_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim quoted purport present in segment; represents quoted scripture (P0A quoted-source) in P0C conversational context.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760520_RC2_HONOLULU_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Everyone's position is not bad provided he accepts; otherwise he remains perpetually bad... What is the difficulty to accept Kṛṣṇa as the Supreme Personality of Godhead? ... You accept, then immediately good.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "parent_ref": "LECTURE_760520_RC2_HONOLULU_S01_T012",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Everyone's position is not bad provided he accepts; otherwise he remains perpetually bad. What is the difficulty to accept Kṛṣṇa as the Supreme Personality of Godhead? ... You accept, then immediately good. One who has accepted this, even he is perpetually bad, he is good.",
+      "source_text_reference": "S01 turn 12",
+      "summary": "Acceptance of Kṛṣṇa as the Supreme Personality of Godhead immediately makes one's position good; refusal keeps one perpetually in the bad (bodily) condition.",
+      "answers_questions": [
+        "Is one's position bad, and how does it become good?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda; Kṛṣṇa-tattva/acceptance sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760520_RC2_HONOLULU_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "He is intelligent. If he applies his intelligence, life will be successful.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "parent_ref": "LECTURE_760520_RC2_HONOLULU_S01_T017",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "APPLICATION",
+      "chunk_text_or_pointer": "Gradually he can revive. He is intelligent. If he applies his intelligence, life will be successful.",
+      "source_text_reference": "S01 turn 17",
+      "summary": "If one properly applies his intelligence, life becomes successful — stated with regard to the possibility of the disciple reviving.",
+      "answers_questions": [
+        "Can he recover, and how?"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; mildly contextual to the specific disciple.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_760520_RC2_HONOLULU_S01_ST_moghasa",
+      "applies_to_verse_ids": [
+        "BG_9_12"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "mantra_term",
+      "sanskrit": null,
+      "iast": "moghāśā",
+      "legacy_transliteration": null,
+      "base_form": "moghāśā",
+      "english_gloss": "baffled/frustrated in their hopes (for liberation)",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 8 (BG 9.12 quoted)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Liberation"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760520_RC2_HONOLULU_S01_ST_moghakarmanah"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Quoted verse term; no word-for-word synonym line was read, gloss taken from the quoted translation.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_760520_RC2_HONOLULU_S01_ST_moghakarmanah",
+      "applies_to_verse_ids": [
+        "BG_9_12"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "mantra_term",
+      "sanskrit": null,
+      "iast": "mogha-karmāṇaḥ",
+      "legacy_transliteration": null,
+      "base_form": "mogha-karman",
+      "english_gloss": "baffled/frustrated in their fruitive activities",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 8 (BG 9.12 quoted)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Quoted verse term from BG 9.12.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_760520_RC2_HONOLULU_S01_ST_moghajnana",
+      "applies_to_verse_ids": [
+        "BG_9_12"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "mantra_term",
+      "sanskrit": null,
+      "iast": "mogha-jñānāḥ",
+      "legacy_transliteration": null,
+      "base_form": "mogha-jñāna",
+      "english_gloss": "baffled/frustrated in their culture of knowledge",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 7-8 (BG 9.12 quoted)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Quoted verse term; also spoken by Prabhupāda (T007).",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_760520_RC2_HONOLULU_S01_ST_vicetasah",
+      "applies_to_verse_ids": [
+        "BG_9_12"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "mantra_term",
+      "sanskrit": null,
+      "iast": "vicetasaḥ",
+      "legacy_transliteration": null,
+      "base_form": "vicetas",
+      "english_gloss": "bewildered",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 7-8 (BG 9.12 quoted)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Quoted verse term from BG 9.12.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_MentalSpeculation",
+      "label": "Mental Speculation / Manufacturing of Ideas",
+      "type": "refuted_view",
+      "aliases": [
+        "manufacturing ideas",
+        "whimsical thinking",
+        "mental concoction"
+      ],
+      "sanskrit_labels": [],
+      "description": "The process of inventing one's own ideas instead of receiving knowledge from authority; here declared useless.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 3"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MentalSpeculation",
+        "Concept_Manodharma",
+        "Concept_Speculation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear concept but canonical ID is a merge candidate.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HearingFromAuthority",
+      "label": "Hearing from Authority (śravaṇa)",
+      "type": "practice",
+      "aliases": [
+        "hearing",
+        "receiving knowledge from authority"
+      ],
+      "sanskrit_labels": [
+        "śravaṇam"
+      ],
+      "description": "Receiving knowledge by hearing from a bona fide authority rather than by speculation.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 3"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Sravanam",
+        "Concept_HearingFromAuthority"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied by 'You hear'; canonical ID is a merge candidate.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_WhimsicalActivity",
+      "label": "Whimsical Activity",
+      "type": "domain_concept",
+      "aliases": [
+        "whimsical activities",
+        "self-willed action"
+      ],
+      "sanskrit_labels": [],
+      "description": "Acting on one's own whims outside regulative principles; declared not to help anyone and not to lead to liberation.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 5"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 5"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_WhimsicalActivity"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly named; canonical ID a merge candidate.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_RegulativePrinciples",
+      "label": "Regulative Principles",
+      "type": "practice",
+      "aliases": [
+        "our principles",
+        "sticking to principles"
+      ],
+      "sanskrit_labels": [],
+      "description": "The prescribed principles of devotional life; sticking to them is described as Kṛṣṇa's grace.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 5"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 5"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_INS_003"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_RegulativePrinciples"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Referred to as 'our principles'; canonical ID a merge candidate.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Liberation",
+      "label": "Liberation (mukti)",
+      "type": "state",
+      "aliases": [
+        "liberation",
+        "being liberated"
+      ],
+      "sanskrit_labels": [
+        "mukti",
+        "mokṣa"
+      ],
+      "description": "Freedom from material entanglement; here contingent on acceptance of Kṛṣṇa and not attainable by whimsical activity.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 5"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 5",
+        "S01 turn 10"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760520_RC2_HONOLULU_S01_ST_moghasa"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Liberation",
+        "Concept_Mukti"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly referenced; sensitive soteriological concept.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa, the Supreme Personality of Godhead",
+      "type": "theological_entity",
+      "aliases": [
+        "Kṛṣṇa",
+        "Supreme Personality of Godhead",
+        "Bhagavān"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa",
+        "Bhagavān"
+      ],
+      "description": "The Absolute Truth as the Supreme Person; acceptance of Him as Supreme is the pivot of the segment.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 12"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 5",
+        "S01 turn 10",
+        "S01 turn 12"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_SupremePersonalityOfGodhead"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Central theological entity; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AcceptanceOfKrishnaAsSupreme",
+      "label": "Acceptance of Kṛṣṇa as the Supreme Personality of Godhead",
+      "type": "practice",
+      "aliases": [
+        "accepting Kṛṣṇa as Supreme",
+        "surrender to Kṛṣṇa"
+      ],
+      "sanskrit_labels": [],
+      "description": "Wholeheartedly accepting Kṛṣṇa as the Absolute Truth and Supreme Person, which immediately makes one's position good.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 12"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 12"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Theology / Bhagavat-tattva",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Surrender",
+        "Concept_AcceptanceOfKrishnaAsSupreme"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Core claim concept; sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Intelligence",
+      "label": "Intelligence (properly applied)",
+      "type": "domain_concept",
+      "aliases": [
+        "intelligence"
+      ],
+      "sanskrit_labels": [
+        "buddhi"
+      ],
+      "description": "The faculty which, when applied properly (toward accepting Kṛṣṇa), makes life successful.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 17"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 17"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_INS_003"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Intelligence",
+        "Concept_Buddhi"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 76,
+      "confidence_band": "medium",
+      "confidence_reason": "Mentioned; linkage to acceptance is partly inferred.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Mayavada",
+      "label": "Māyāvāda (oneness of jīva and Kṛṣṇa)",
+      "type": "refuted_view",
+      "aliases": [
+        "impersonalism",
+        "oneness theory",
+        "becoming one with God"
+      ],
+      "sanskrit_labels": [
+        "Māyāvāda"
+      ],
+      "description": "The false conclusion that the ordinary living entity and Kṛṣṇa are one and the same, refuted in the quoted BG 9.12 purport.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 10"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 10"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Mayavada",
+        "Concept_Impersonalism"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Described in the quoted purport; Māyāvāda sensitive, must be kept as refuted view.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_Gaurasundara",
+      "label": "Gaurasundara",
+      "type": "person",
+      "aliases": [
+        "he (the one in charge of the center)"
+      ],
+      "sanskrit_labels": [],
+      "description": "A disciple who had been in charge of the Honolulu center and left his post; discussed throughout the segment.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 11"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 3",
+        "S01 turn 5",
+        "S01 turn 11",
+        "S01 turn 17"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_Gaurasundara"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly by Govinda dāsī (T011).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_Prabhupada",
+      "label": "Śrīla Prabhupāda",
+      "type": "person",
+      "aliases": [
+        "Prabhupāda"
+      ],
+      "sanskrit_labels": [],
+      "description": "The Founder-Ācārya and primary speaker, present reviving the Honolulu center.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 3"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_Prabhupada"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Primary speaker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Place_Honolulu",
+      "label": "Honolulu (the center)",
+      "type": "place",
+      "aliases": [
+        "the center here"
+      ],
+      "sanskrit_labels": [],
+      "description": "The Honolulu ISKCON center, which fell into a chaotic condition after the disciple left and is being revived.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 3"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Place_Honolulu"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Location from manifest; 'the center here' = Honolulu.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_760520_RC2_HONOLULU_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "We have to stop the manufacturing of ideas. What you have learnt by manufacturing ideas? You hear.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "claim_text": "One must stop manufacturing ideas (mental speculation), for nothing is truly learnt by it; one must instead hear from authority.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 3",
+      "basis_chunk_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760520_RC2_HONOLULU_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "these whimsical activities will not help him. Not only he, anyone who does whimsical activities... If anyone is being whimsical, they will never be liberated.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_12"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "claim_text": "Whimsical activity does not help anyone, and anyone acting whimsically will never be liberated.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 5",
+      "basis_chunk_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated and reinforced by the quoted verse; sensitive (liberation).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760520_RC2_HONOLULU_S01_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "If he actually sticks to our principles, that is Kṛṣṇa's [blessing].",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "claim_text": "If one actually sticks to the regulative principles, that is Kṛṣṇa's grace.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 5",
+      "basis_chunk_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated, though partly indistinct in transcript.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760520_RC2_HONOLULU_S01_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Everyone's position is not bad provided he accepts; otherwise he remains perpetually bad... You accept, then immediately good.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "claim_text": "Accepting Kṛṣṇa as the Supreme Personality of Godhead immediately makes one's position good; one who refuses remains perpetually in the bad (bodily) condition.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 12",
+      "basis_chunk_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; Kṛṣṇa-tattva/acceptance sensitive, must stay P0C (conversational, cannot define siddhānta).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760520_RC2_HONOLULU_S01_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "He is intelligent. If he applies his intelligence, life will be successful.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "claim_text": "If one properly applies his intelligence, his life will be successful.",
+      "claim_type": "application",
+      "source_text_reference": "S01 turn 17",
+      "basis_chunk_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; somewhat contextual to the disciple.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_760520_RC2_HONOLULU_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_760520_RC2_HONOLULU_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_760520_RC2_HONOLULU_S01_T003",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760520_RC2_HONOLULU_S01_REL_002",
+      "applies_to_verse_ids": [
+        "BG_9_12"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_760520_RC2_HONOLULU_S01_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_760520_RC2_HONOLULU_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn 5 ('Moghāśā mogha-karmāṇo. Find out this verse.')",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda initiates the quote.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760520_RC2_HONOLULU_S01_REL_003",
+      "applies_to_verse_ids": [
+        "BG_9_12"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_760520_RC2_HONOLULU_S01_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_760520_RC2_HONOLULU_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turns 5-8 (BG 9.12)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda calls the verse to confirm the point that the frustrated/whimsical are not liberated.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority P0A; quoting context is a P0C conversation.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760520_RC2_HONOLULU_S01_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_760520_RC2_HONOLULU_S01_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760520_RC2_HONOLULU_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760520_RC2_HONOLULU_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_760520_RC2_HONOLULU_S01_T003",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760520_RC2_HONOLULU_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda states the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760520_RC2_HONOLULU_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "Concept_HearingFromAuthority",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_MentalSpeculation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 3 ('stop the manufacturing of ideas... You hear.')",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda opposes hearing to manufacturing ideas.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760520_RC2_HONOLULU_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_760520_RC2_HONOLULU_S01_T012",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760520_RC2_HONOLULU_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 12",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda states the acceptance claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760520_RC2_HONOLULU_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_760520_RC2_HONOLULU_S01_T017",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760520_RC2_HONOLULU_S01_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 17",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda states the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760520_RC2_HONOLULU_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "Concept_AcceptanceOfKrishnaAsSupreme",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_Liberation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 5, 12 (acceptance makes good; whimsical never liberated)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Supported in direction by the segment's logic (acceptance good / whimsical not liberated); partly synthesised.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760520_RC2_HONOLULU_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "Concept_WhimsicalActivity",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_RegulativePrinciples",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 5 ('sticks to our principles... otherwise, let him do whimsical activities')",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda opposes sticking to principles against whimsical activity.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760520_RC2_HONOLULU_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "Concept_Intelligence",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_AcceptanceOfKrishnaAsSupreme",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 12, 17 (difficulty to accept Kṛṣṇa; apply intelligence, life successful)",
+      "evidence_type": "INFERRED_FROM_SOURCE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 66,
+      "confidence_band": "low",
+      "confidence_reason": "Direction inferred: applying intelligence leads to accepting Kṛṣṇa; not stated as a single explicit link.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760520_RC2_HONOLULU_S01_REL_012",
+      "applies_to_verse_ids": [
+        "BG_9_12"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_760520_RC2_HONOLULU_S01_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_760520_RC2_HONOLULU_S01_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S01 turn 10 (BG 9.12 purport)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "The quoted purport explicitly refutes the oneness/ordinary-man view.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Refutation sourced from quoted purport (P0A).",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760520_RC2_HONOLULU_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "Concept_Mayavada",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 10 (BG 9.12 purport)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "The purport distinguishes Kṛṣṇa's eternal form from the false oneness conclusion.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760520_RC2_HONOLULU_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_760520_RC2_HONOLULU_S01_CL_002",
+      "source_node_type": "Claim",
+      "relationship_type": "HAS_EVIDENCE",
+      "target_node_id": "LECTURE_760520_RC2_HONOLULU_S01_EV_001",
+      "target_node_type": "Evidence",
+      "source_text_reference": "S01 turns 5-8",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Claim backed by the quoted BG 9.12 occurrence.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760520_RC2_HONOLULU_S01_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_760520_RC2_HONOLULU_S01_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_760520_RC2_HONOLULU_S01_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S01 turns 4-5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda answers Govinda dāsī's settlement question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760520_RC2_HONOLULU_S01_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_760520_RC2_HONOLULU_S01_Q_002",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_760520_RC2_HONOLULU_S01_ANS_002",
+      "target_node_type": "Answer",
+      "source_text_reference": "S01 turns 11-12",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda answers the question about Gaurasundara's position.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760520_RC2_HONOLULU_S01_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_760520_RC2_HONOLULU_S01_STORY_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Person_Gaurasundara",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 3, 11",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Gaurasundara is the subject of the recounted incident.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760520_RC2_HONOLULU_S01_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_760520_RC2_HONOLULU_S01_STORY_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "NARRATED_BY",
+      "target_node_id": "Person_Prabhupada",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda recounts the incident.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760520_RC2_HONOLULU_S01_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_760520_RC2_HONOLULU_S01_STORY_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_PLACE",
+      "target_node_id": "Place_Honolulu",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 3 ('center here')",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "'The center here' = Honolulu per manifest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760520_RC2_HONOLULU_S01_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_760520_RC2_HONOLULU_S01_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_HearingFromAuthority",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction to hear rather than speculate.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_760520_RC2_HONOLULU_S01_EV_001",
+      "applies_to_verse_ids": [
+        "BG_9_12"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 turns 5-8 (Moghāśā mogha-karmāṇo... BG 9.12)",
+      "canonical_source_reference": "Bhagavad-gītā As It Is 9.12 (quoted in Room Conversation, Honolulu, May 20, 1976)",
+      "raw_text_pointer": "LECTURE_760520_RC2_HONOLULU_S01_T008",
+      "short_evidence_phrase": "their hopes for liberation ... are all defeated",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim BG 9.12 quoted in the segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760520_RC2_HONOLULU_S01_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 12",
+      "canonical_source_reference": "Room Conversation, Honolulu, May 20, 1976 (S01 turn 12)",
+      "raw_text_pointer": "LECTURE_760520_RC2_HONOLULU_S01_T012",
+      "short_evidence_phrase": "You accept, then immediately good.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Direct conversational statement by Prabhupāda.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760520_RC2_HONOLULU_S01_EV_003",
+      "applies_to_verse_ids": [
+        "BG_9_12"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 turn 10 (BG 9.12 purport)",
+      "canonical_source_reference": "Bhagavad-gītā As It Is 9.12 purport (quoted)",
+      "raw_text_pointer": "LECTURE_760520_RC2_HONOLULU_S01_T010",
+      "short_evidence_phrase": "false conclusion that the ordinary living entity and Kṛṣṇa are one and the same",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim quoted purport refuting the oneness view.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_760520_RC2_HONOLULU_S01_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_9_12"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā As It Is",
+      "source_reference": "BG 9.12",
+      "citation_text_or_pointer": "moghāśā mogha-karmāṇo / mogha-jñānā vicetasaḥ / rākṣasīm āsurīṁ caiva / prakṛtiṁ mohinīṁ śritāḥ",
+      "quoted_text_as_appears": "moghāśā mogha-karmāṇo\nmogha-jñānā vicetasaḥ\nrākṣasīm āsurīṁ caiva\nprakṛtiṁ mohinīṁ śritāḥ",
+      "quoted_text_iast": "moghāśā mogha-karmāṇo mogha-jñānā vicetasaḥ rākṣasīm āsurīṁ caiva prakṛtiṁ mohinīṁ śritāḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Those who are thus bewildered are attracted by demoniac and atheistic views. In that deluded condition, their hopes for liberation, their fruitive activities and their culture of knowledge are all defeated.",
+      "citation_marker_text": "Bg. 9.12",
+      "appears_in_paragraph_id": "LECTURE_760520_RC2_HONOLULU_S01_T008",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_T005",
+        "LECTURE_760520_RC2_HONOLULU_S01_T007",
+        "LECTURE_760520_RC2_HONOLULU_S01_T008"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_Liberation",
+        "Concept_WhimsicalActivity"
+      ],
+      "normalized_reference_candidate": "BG_9_12",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation & purport); Bhagavad-gītā (Kṛṣṇa)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "moghāśā mogha-karmāṇo",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_9_12",
+      "linked_prabhupada_translation_node_candidate_id": "BG_9_12_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_9_12_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_9_12"
+      ],
+      "normalization_confidence_score_percent": 92,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turns 5-8",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted verbatim with reference Bg. 9.12.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_760520_RC2_HONOLULU_S01_CIT_002",
+      "applies_to_verse_ids": [
+        "BG_9_12"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā As It Is",
+      "source_reference": "BG 9.12 purport",
+      "citation_text_or_pointer": "BG 9.12 purport ('The Most Confidential Knowledge')",
+      "quoted_text_as_appears": "There are many devotees who assume themselves to be in Kṛṣṇa consciousness and devotional service but at heart do not accept the Supreme Personality of Godhead, Kṛṣṇa, as the Absolute Truth... their mental speculations ... bring them to the false conclusion that the ordinary living entity and Kṛṣṇa are one and the same... It is a great offense, therefore, to consider Kṛṣṇa, the Supreme Personality of Godhead, to be an ordinary man...",
+      "quoted_text_iast": null,
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "The Most Confidential Knowledge",
+      "appears_in_paragraph_id": "LECTURE_760520_RC2_HONOLULU_S01_T010",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_T009",
+        "LECTURE_760520_RC2_HONOLULU_S01_T010"
+      ],
+      "citation_function": "refutes_view",
+      "supports_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_Mayavada",
+        "Concept_Krishna"
+      ],
+      "normalized_reference_candidate": "BG_9_12_PURPORT",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "en",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "There are many devotees who assume themselves",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_9_12_PURPORT",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": "BG_9_12_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_9_12_PURPORT"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 10",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Purport read verbatim and attributed ('The Most Confidential Knowledge').",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_760520_RC2_HONOLULU_S01_CIT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bṛhad-viṣṇu-smṛti",
+      "source_reference": "Bṛhad-viṣṇu-smṛti (referenced within BG 9.12 purport)",
+      "citation_text_or_pointer": "In the Bṛhad-viṣṇu-smṛti it is clearly stated that one who considers the body of Kṛṣṇa to be material should be driven out from all rituals and activities of the śruti...",
+      "quoted_text_as_appears": "In the Bṛhad-viṣṇu-smṛti it is clearly stated that one who considers the body of Kṛṣṇa to be material should be driven out from all rituals and activities of the śruti, and if by chance one sees his face, he should at once take bath in the Ganges to rid himself of infection.",
+      "quoted_text_iast": null,
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bṛhad-viṣṇu-smṛti",
+      "appears_in_paragraph_id": "LECTURE_760520_RC2_HONOLULU_S01_T010",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "reference_only",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_T010"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_Krishna"
+      ],
+      "normalized_reference_candidate": null,
+      "quoted_source_work_type": "smriti",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "en",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": null,
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": "Bṛhad-viṣṇu-smṛti",
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 55,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 10 (nested reference inside the BG 9.12 purport)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Reference-only citation nested inside the quoted purport; no specific passage given.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_760520_RC2_HONOLULU_S01_RV_001",
+      "applies_to_verse_ids": [
+        "BG_9_12"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "scope": "quoted_scripture",
+      "view_label": "Oneness of the living entity and Kṛṣṇa / Kṛṣṇa as an ordinary man",
+      "view_summary": "The Māyāvāda / demoniac conclusion that the ordinary living entity and Kṛṣṇa are one and the same, and that upon liberation from the material body there is no difference between God and oneself — equivalently, considering Kṛṣṇa's body to be material and Him an ordinary man.",
+      "who_or_what_holds_view": "Demoniac/atheistic mental speculators and Māyāvāda impersonalists (as described in the quoted BG 9.12 purport)",
+      "refuted_by_claim_ids": [],
+      "corrected_view_claim_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_CL_004"
+      ],
+      "source_text_reference": "S01 turn 10 (BG 9.12 purport)",
+      "refutation_reason": "The quoted purport states that such speculation is baffled by delusion, is a great offense, and leads to repeated demoniac births and regression — Kṛṣṇa has an eternal (non-material) form and is the Supreme Person, distinct from the living entity.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly articulated and refuted in the quoted purport; marked as refuted, never accepted doctrine.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_760520_RC2_HONOLULU_S01_PC_001",
+      "applies_to_verse_ids": [
+        "BG_9_12"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "process_chain_scope": "quoted_scripture",
+      "title": "Regression of those who jeer at / do not accept Kṛṣṇa",
+      "process_type": "fall_down_sequence",
+      "source_text_reference": "S01 turn 10 (BG 9.12 purport)",
+      "central_claim_id": null,
+      "related_concept_ids": [
+        "Concept_Mayavada",
+        "Concept_Krishna"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_760520_RC2_HONOLULU_S01_PC_001_STEP_001",
+          "step_label": "envy / jeering at Kṛṣṇa",
+          "step_description": "People jeer at Kṛṣṇa because they are envious of the Supreme Personality of Godhead.",
+          "source_text_reference": "S01 turn 10",
+          "related_concept_ids": [
+            "Concept_Krishna"
+          ],
+          "leads_to_step_id": "LECTURE_760520_RC2_HONOLULU_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_760520_RC2_HONOLULU_S01_PC_001_STEP_002",
+          "step_label": "repeated demoniac births",
+          "step_description": "Their destiny is to take birth after birth in the species of atheistic and demoniac life.",
+          "source_text_reference": "S01 turn 10",
+          "related_concept_ids": [],
+          "leads_to_step_id": "LECTURE_760520_RC2_HONOLULU_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_760520_RC2_HONOLULU_S01_PC_001_STEP_003",
+          "step_label": "perpetual delusion of knowledge",
+          "step_description": "Perpetually, their real knowledge remains under delusion.",
+          "source_text_reference": "S01 turn 10",
+          "related_concept_ids": [],
+          "leads_to_step_id": "LECTURE_760520_RC2_HONOLULU_S01_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_760520_RC2_HONOLULU_S01_PC_001_STEP_004",
+          "step_label": "regression to darkest region",
+          "step_description": "Gradually they regress to the darkest region of creation.",
+          "source_text_reference": "S01 turn 10",
+          "related_concept_ids": [],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "confidence_score_percent": 84,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence drawn from the verbatim quoted purport; sensitive content.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_760520_RC2_HONOLULU_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Stop manufacturing your own ideas (speculation); instead hear knowledge from authority.",
+      "basis_claim_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_MentalSpeculation",
+        "Concept_HearingFromAuthority"
+      ],
+      "source_text_reference": "S01 turn 3",
+      "application_domains": [
+        "devotee_training",
+        "study_material",
+        "preaching_content"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct imperative from Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_760520_RC2_HONOLULU_S01_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Accept Kṛṣṇa as the Supreme Personality of Godhead; by that acceptance one's position immediately becomes good.",
+      "basis_claim_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_AcceptanceOfKrishnaAsSupreme",
+        "Concept_Krishna"
+      ],
+      "source_text_reference": "S01 turn 12",
+      "application_domains": [
+        "spiritual_counseling",
+        "preaching_content",
+        "devotee_training"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Direct instruction; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_760520_RC2_HONOLULU_S01_INS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "application",
+      "instruction": "Stick to the regulative principles and apply your intelligence; avoid whimsical activity — this is the path to a successful life.",
+      "basis_claim_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_CL_003",
+        "LECTURE_760520_RC2_HONOLULU_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_RegulativePrinciples",
+        "Concept_Intelligence",
+        "Concept_WhimsicalActivity"
+      ],
+      "source_text_reference": "S01 turns 5, 17",
+      "application_domains": [
+        "devotee_training",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 78,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Synthesised from two related statements.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_760520_RC2_HONOLULU_S01_STORY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "management_context",
+      "title_or_short_label": "The disciple (Gaurasundara) left the Honolulu center in a chaotic condition",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda recounts that the disciple who had been in charge of the Honolulu center suddenly left, leaving everything in a chaotic condition; Prabhupāda is present to revive it. This frames the whole discussion about whimsical activity and acceptance of Kṛṣṇa.",
+      "characters_or_persons": [
+        "Gaurasundara",
+        "Śrīla Prabhupāda",
+        "Govinda dāsī"
+      ],
+      "places": [
+        "Honolulu"
+      ],
+      "time_context": "Recent (as of May 20, 1976)",
+      "source_text_reference": "S01 turns 3, 5, 11, 17",
+      "teaching_purpose": "gives_management_context",
+      "related_claim_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_CL_002",
+        "LECTURE_760520_RC2_HONOLULU_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Person_Gaurasundara",
+        "Concept_WhimsicalActivity",
+        "Concept_AcceptanceOfKrishnaAsSupreme"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_IC_002",
+        "LECTURE_760520_RC2_HONOLULU_S01_IC_004"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Preaching and Mission Layer",
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 84,
+      "confidence_band": "high",
+      "confidence_reason": "Recounted directly by Prabhupāda; identity 'Gaurasundara' confirmed by Govinda dāsī.",
+      "senior_review_required": false
+    },
+    {
+      "story_id": "LECTURE_760520_RC2_HONOLULU_S01_STORY_001",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "A specific management/personal incident about one disciple; contextual only, not independently doctrinal.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Epistemology",
+    "Theology / Bhagavat-tattva",
+    "Soteriology",
+    "Bhakti Science",
+    "Sādhana and Practice",
+    "Comparative Philosophy",
+    "Psychology",
+    "History / Sacred History",
+    "Preaching and Mission Layer",
+    "Eschatology",
+    "Hermeneutics and Interpretation"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_760520_RC2_HONOLULU_S01_SVF_001",
+      "topic": "Kṛṣṇa-tattva / acceptance of Kṛṣṇa as Supreme Personality of Godhead",
+      "located_in": [
+        "LECTURE_760520_RC2_HONOLULU_S01_CL_004",
+        "LECTURE_760520_RC2_HONOLULU_S01_INS_002",
+        "Concept_Krishna",
+        "Concept_AcceptanceOfKrishnaAsSupreme"
+      ],
+      "reason": "Sensitive Kṛṣṇa-tattva teaching; conversational (P0C) authority cannot define siddhānta.",
+      "senior_review_required": true
+    },
+    {
+      "flag_id": "LECTURE_760520_RC2_HONOLULU_S01_SVF_002",
+      "topic": "Māyāvāda / oneness view (refuted)",
+      "located_in": [
+        "LECTURE_760520_RC2_HONOLULU_S01_RV_001",
+        "LECTURE_760520_RC2_HONOLULU_S01_CIT_002",
+        "Concept_Mayavada",
+        "LECTURE_760520_RC2_HONOLULU_S01_PC_001"
+      ],
+      "reason": "Māyāvāda refutation from quoted purport; must be kept strictly as a refuted view.",
+      "senior_review_required": true
+    },
+    {
+      "flag_id": "LECTURE_760520_RC2_HONOLULU_S01_SVF_003",
+      "topic": "Liberation (mukti)",
+      "located_in": [
+        "LECTURE_760520_RC2_HONOLULU_S01_CL_002",
+        "Concept_Liberation"
+      ],
+      "reason": "Soteriological claim about who is / is not liberated; sensitive.",
+      "senior_review_required": true
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "analogies",
+      "layer_or_field": "analogies",
+      "description": "No analogy (domain-to-domain comparison) appears in the target segment. The 'body's condition is bad' remark is a literal statement, not a comparison.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "No timestamps supplied; timestamp_status = PENDING_ALIGNMENT. Segment ids and turn references preserve alignment.",
+      "impact": "low",
+      "action_required": "align_timestamps_later_no_reextraction_needed"
+    },
+    {
+      "gap_type": "char_offsets",
+      "layer_or_field": "char_start/char_end",
+      "description": "No character offsets supplied in the manifest for the segment or turns.",
+      "impact": "low",
+      "action_required": "backfill_offsets_in_postprocessing"
+    },
+    {
+      "gap_type": "indistinct_audio",
+      "layer_or_field": "speaker_turns T003/T005/T012/T017",
+      "description": "Several [indistinct] markers appear in Prabhupāda's turns; some phrasing (e.g. 'that is Kṛṣṇa's [blessing]') is reconstructed from context.",
+      "impact": "medium",
+      "action_required": "verify_against_audio"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Input manifest embedded authority_code 'P0B' on Prabhupāda speaker_turns, but this is a Room Conversation (RC2); per the binding authority-inheritance rule RC*/MW/IV units are P0C (SRILA_PRABHUPADA_PRIMARY, can_define_siddhanta=false). All Prabhupāda-sourced nodes were therefore emitted as P0C, not P0B. Quoted BG 9.12 verse/purport keep their own quoted-source authority P0A.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment touches Kṛṣṇa-tattva, acceptance/surrender, liberation, and Māyāvāda (via quoted purport). senior_review_required set on affected nodes.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "Multiple [indistinct] markers in Prabhupāda's turns; confidence reduced on CL_003 and REL_002-related phrasing.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "INFERRED_RELATIONSHIP",
+      "detail": "REL_011 (Concept_Intelligence LEADS_TO Concept_AcceptanceOfKrishnaAsSupreme) and REL_009 direction are partly inferred from the segment's overall logic rather than a single explicit statement.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "SOURCE_LAYER_CONTAMINATION",
+      "detail": "No contamination detected: quoted BG 9.12 verse and purport were emitted as scriptural_source_nodes (CIT_001/CIT_002) and not merged into Prabhupāda's conversational transcript wording.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "analogies[] and cross_segment_link_candidates[] are empty; reasons in source_gap_report and quality_report (total_segments=1, no prior/next segment, no analogy present).",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 9,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 11,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority override: P0B in input turns reset to P0C per RC authority rule.",
+      "Sensitive Kṛṣṇa-tattva / Māyāvāda / liberation content requires senior review before canonical import."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_760520_RC2_HONOLULU_S01_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_760520_RC2_HONOLULU_S01_T004",
+      "question_text_or_pointer": "Was there any settlement? Did he indicate he wanted to come back?",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turn 4",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_760520_RC2_HONOLULU_S01_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_760520_RC2_HONOLULU_S01_T011",
+      "question_text_or_pointer": "Do you consider Gaurasundara's position that bad right now?",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turn 11",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question naming Gaurasundara.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_760520_RC2_HONOLULU_S01_ANS_001",
+      "applies_to_verse_ids": [
+        "BG_9_12"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "answered_by_turn_id": "LECTURE_760520_RC2_HONOLULU_S01_T005",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_CL_002",
+        "LECTURE_760520_RC2_HONOLULU_S01_CL_003"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turn 5",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda's reply to the settlement question, broadening into the whimsical-activity teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_760520_RC2_HONOLULU_S01_ANS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC2_HONOLULU_S01"
+      ],
+      "answered_by_turn_id": "LECTURE_760520_RC2_HONOLULU_S01_T012",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_Q_002"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_760520_RC2_HONOLULU_S01_CL_004"
+      ],
+      "answer_scope": "general_teaching",
+      "source_text_reference": "S01 turn 12",
+      "confidence_score_percent": 87,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda answers by giving the general principle of acceptance of Kṛṣṇa.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [],
+  "cross_segment_link_candidates_empty_handled_in": "source_gap_report / quality_report (total_segments=1; previous_segment_id and next_segment_id are null, so no cross-segment links are possible).",
+  "emergent_discoveries": {
+    "discovery_summary": "No schema-unrepresentable material found; the segment's content (teaching claims, a quoted scripture, a management anecdote, Q&A, and a Māyāvāda refutation) maps cleanly to existing node/edge/chunk types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_760520_RC2_HONOLULU_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Canonical concept/person/place IDs (Concept_*, Person_*, Place_*) intentionally use global-registry naming, not the segment prefix, per the global concept registry rule."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "LECTURE_760520_RC2_HONOLULU_S01_REL_011"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "living entity and Kṛṣṇa are one and the same (quoted as the FALSE conclusion, refuted)",
+      "no difference between God and himself after liberation (quoted as the FALSE conclusion, refuted)"
+    ],
+    "risk_level": "high",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Both phrases are presented in the quoted BG 9.12 purport strictly as refuted Māyāvāda conclusions; they are captured as refuted_view RV_001 and must never be surfaced as accepted doctrine.",
+    "notes": "The oneness statements belong to the refuted view, not to Prabhupāda's accepted siddhānta."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: stories_or_events_continued -> stories_or_events (+1); domain_tags taken from continuation; siddhanta_validation_flags taken from continuation; source_gap_report taken from continuation; validation_warnings taken from continuation; postprocessing taken from continuation; quality_report taken from continuation; question_nodes taken from continuation; answer_nodes taken from continuation; cross_segment_link_candidates taken from continuation; cross_segment_link_candidates_empty_handled_in taken from continuation; emergent_discoveries taken from continuation …. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-11-07T22:10:01"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Human reviewer should verify the P0B→P0C authority override and the [indistinct] reconstructions against audio.",
+      "Senior/siddhānta review required for the Kṛṣṇa-tattva, acceptance, liberation, and Māyāvāda content."
+    ],
+    "minor_improvements": [
+      "Backfill char offsets and timestamps in postprocessing.",
+      "Confirm canonical passage link for BG 9.12 and verify the Bṛhad-viṣṇu-smṛti nested reference."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

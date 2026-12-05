@@ -1,0 +1,3217 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_760422_RC3_MELBOURNE_S04",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 96,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "760422_RC3_MELBOURNE_S04",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "760422_RC3_MELBOURNE.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_760422_RC3_MELBOURNE_S04",
+    "lecture_id": "760422_RC3_MELBOURNE",
+    "title": "Room Conversation with Guests",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "760422_RC3_MELBOURNE_S04",
+    "segment_index": 4,
+    "total_segments": 13,
+    "previous_segment_id": "760422_RC3_MELBOURNE_S03",
+    "next_segment_id": "760422_RC3_MELBOURNE_S05",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 760422_RC3_MELBOURNE_S04>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 760422_RC3_MELBOURNE_S04>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 85,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 98,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": "Room conversation with guests",
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "guests"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English room conversation; no Sanskrit quoted within this target segment",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); Brian Singer (guest/questioner)",
+    "section_type": "qa_segment",
+    "date": "1976-04-22",
+    "place": "Melbourne",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "760422_RC3_MELBOURNE_S04",
+    "canonical_source_reference": "Room Conversation with Guests, Melbourne, April 22, 1976, segment S04",
+    "raw_text_ref": "760422_RC3_MELBOURNE_S04 target segment",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "contextual_only",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "unknown",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "760422_RC3_MELBOURNE",
+    "lecture_title": "Room Conversation with Guests",
+    "date_iso": "1976-04-22",
+    "location": "Melbourne",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "760422_RC3_MELBOURNE_S04",
+    "segment_index": 4,
+    "boundary_type": "speaker_turn_block",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Brian Singer: This is possible to understand... Prabhupāda: Yes. ... [through] ... So this is applicable for Bible or Christian or this or that---everyone.",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 70,
+    "speaker_turns": [
+      {
+        "turn_id": "760422_RC3_MELBOURNE_S04_T001",
+        "speaker": "Brian Singer",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "This is possible to understand...",
+        "source_text_reference": "S04 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760422_RC3_MELBOURNE_S04_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "confirmation",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes.",
+        "source_text_reference": "S04 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760422_RC3_MELBOURNE_S04_T003",
+        "speaker": "Brian Singer",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "...but what is sometimes difficult to understand, where does...",
+        "source_text_reference": "S04 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760422_RC3_MELBOURNE_S04_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "clarification",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Difficult may be.",
+        "source_text_reference": "S04 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760422_RC3_MELBOURNE_S04_T005",
+        "speaker": "Brian Singer",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "...where does originally the soul come from?",
+        "source_text_reference": "S04 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760422_RC3_MELBOURNE_S04_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "In the beginning arithmetic, mathematic, to a child it is difficult... But the subject matter is very easy.",
+        "source_text_reference": "S04 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760422_RC3_MELBOURNE_S04_T007",
+        "speaker": "Brian Singer",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "How does a soul...",
+        "source_text_reference": "S04 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760422_RC3_MELBOURNE_S04_T008",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "The child can understand... Advancement of civilization is there when you know what you are... These are the subject matter dealt in these books.",
+        "source_text_reference": "S04 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760422_RC3_MELBOURNE_S04_T009",
+        "speaker": "Brian Singer",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "How do you treat... In Australia, mostly people are brought up in Christian religion. Do you treat...",
+        "source_text_reference": "S04 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760422_RC3_MELBOURNE_S04_T010",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Well, Christian religion... We are not talking of religion. We are talking of science, fact... So this is applicable for Bible or Christian or this or that---everyone.",
+        "source_text_reference": "S04 turn 10",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "760422_RC3_MELBOURNE_S04",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_760422_RC3_MELBOURNE_S04",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation Melbourne 1976-04-22 segment S04",
+      "work_id": "760422_RC3_MELBOURNE",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "parent_node_id": "760422_RC3_MELBOURNE",
+      "source_text_reference": "S04 full segment",
+      "canonical_source_reference": "Room Conversation with Guests, Melbourne, April 22, 1976, segment S04",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries explicitly provided in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760422_RC3_MELBOURNE_S04_T006",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T006 (arithmetic analogy)",
+      "work_id": "760422_RC3_MELBOURNE",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 6,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "parent_node_id": "LECTURE_760422_RC3_MELBOURNE_S04",
+      "source_text_reference": "S04 turn 6",
+      "canonical_source_reference": "Room Conversation, Melbourne, 1976-04-22, S04 turn 6",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn with speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760422_RC3_MELBOURNE_S04_T008",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T008 (civilization / self-knowledge)",
+      "work_id": "760422_RC3_MELBOURNE",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 8,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "parent_node_id": "LECTURE_760422_RC3_MELBOURNE_S04",
+      "source_text_reference": "S04 turn 8",
+      "canonical_source_reference": "Room Conversation, Melbourne, 1976-04-22, S04 turn 8",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn with speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760422_RC3_MELBOURNE_S04_T010",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T010 (science not religion)",
+      "work_id": "760422_RC3_MELBOURNE",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 10,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "parent_node_id": "LECTURE_760422_RC3_MELBOURNE_S04",
+      "source_text_reference": "S04 turn 10",
+      "canonical_source_reference": "Room Conversation, Melbourne, 1976-04-22, S04 turn 10",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn with speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_760422_RC3_MELBOURNE_S04_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "In the beginning arithmetic, mathematic, to a child it is difficult... But the subject matter is very easy. The child can understand, 'Now, two finger and two finger, it becomes four finger.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "parent_ref": "LECTURE_760422_RC3_MELBOURNE_S04_T006",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "Self-knowledge seems difficult at first like arithmetic to a child, but the subject matter itself is very easy and learnable.",
+      "source_text_reference": "S04 turn 6, turn 8 opening",
+      "summary": "The seeming difficulty of understanding the soul is like a child's initial difficulty with arithmetic; the subject is actually easy.",
+      "answers_questions": [
+        "Where does the soul come from / is it hard to understand?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Jiva-tattva"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_REL_004",
+        "LECTURE_760422_RC3_MELBOURNE_S04_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear conversational statement; P0C conversational tier caps certainty.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760422_RC3_MELBOURNE_S04_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Therefore there are so many books. It is for the human being to learn... The cats and dogs, they cannot do.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "parent_ref": "LECTURE_760422_RC3_MELBOURNE_S04_T008",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Books and learning about the self are meant for human beings; animals (cats and dogs) cannot undertake this understanding.",
+      "source_text_reference": "S04 turn 8",
+      "summary": "Spiritual knowledge through books is for human beings, who alone can learn it; animals cannot.",
+      "answers_questions": [
+        "Who can understand self-knowledge?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Anthropology of Life Forms"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_REL_006",
+        "LECTURE_760422_RC3_MELBOURNE_S04_REL_014"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct conversational statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760422_RC3_MELBOURNE_S04_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "If you sit on this chair, and the others, they are sitting on the floor, sitting purpose is served... If by sitting on the floor you can understand what you are, that is civilization.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "parent_ref": "LECTURE_760422_RC3_MELBOURNE_S04_T008",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "Whether one sits on a chair or the floor, the purpose of sitting is served; insisting chair-sitting is civilized and floor-sitting uncivilized is mental concoction. Real civilization is served when the purpose (self-understanding) is achieved.",
+      "source_text_reference": "S04 turn 8",
+      "summary": "External form (chair vs floor) is not civilization; serving the real purpose, understanding what you are, is civilization.",
+      "answers_questions": [
+        "What is real advancement of civilization?"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Sociology"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_REL_009",
+        "LECTURE_760422_RC3_MELBOURNE_S04_REL_010"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear analogy and statement in conversation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760422_RC3_MELBOURNE_S04_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "They are thinking that constructing big, big skyscraper building and motorcars... that is advancement of civilization. No. Advancement of civilization is there when you know what you are.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "parent_ref": "LECTURE_760422_RC3_MELBOURNE_S04_T008",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "Material constructions (skyscrapers, motorcars, roads) are not the advancement of civilization; real advancement is knowing what you are. Material facilities are not prohibited, but forgetting the self while pursuing them is a waste of the human life.",
+      "source_text_reference": "S04 turn 8",
+      "summary": "Material construction is not civilizational advancement; self-knowledge is. Materialism is permitted but is wasted time if the self is forgotten.",
+      "answers_questions": [
+        "Is material progress true advancement?"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Ontology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_REL_007",
+        "LECTURE_760422_RC3_MELBOURNE_S04_REL_008",
+        "LECTURE_760422_RC3_MELBOURNE_S04_REL_020"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit refutation of materialism as advancement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760422_RC3_MELBOURNE_S04_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "because the human life is specially meant for understanding 'What I am?' The cats and dogs, they cannot do. Therefore this Kṛṣṇa consciousness movement, to enlighten people actually what he is, what is the aim of life and how his life will be successful.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "parent_ref": "LECTURE_760422_RC3_MELBOURNE_S04_T008",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Human life is specially meant for understanding 'What am I?'; the Kṛṣṇa consciousness movement exists to enlighten people about their real identity and the aim of life.",
+      "source_text_reference": "S04 turn 8",
+      "summary": "The special purpose of human life is self-understanding, and the KC movement's mission is to enlighten people about their identity and life's aim.",
+      "answers_questions": [
+        "What is the purpose of human life? What does the KC movement do?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Preaching and Mission Layer",
+        "Soteriology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_REL_011",
+        "LECTURE_760422_RC3_MELBOURNE_S04_REL_012",
+        "LECTURE_760422_RC3_MELBOURNE_S04_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement of human-life purpose; jiva/self-identity sensitivity raises review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760422_RC3_MELBOURNE_S04_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "We are not talking of religion. We are talking of science, fact... So don't bring in 'The Christian believe this' or 'Hindu believe this.' Fact is fact.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "parent_ref": "LECTURE_760422_RC3_MELBOURNE_S04_T010",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "The teaching that one is not the body is science and fact, not sectarian religion; it is not a matter of Christian, Hindu, or Muslim belief but a universally applicable fact.",
+      "source_text_reference": "S04 turn 10",
+      "summary": "Self-realization is presented as science/fact, not sectarian belief; it applies to adherents of all religions equally.",
+      "answers_questions": [
+        "Is this a Christian or Hindu teaching?"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Epistemology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_REL_015",
+        "LECTURE_760422_RC3_MELBOURNE_S04_REL_016"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit statement distinguishing science/fact from sectarian belief.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760422_RC3_MELBOURNE_S04_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "The child becomes a boy, a boy becomes a young man, young man becomes old man, and the old man, when this body becomes rotten, he accepts another body. So this is applicable for Bible or Christian or this or that---everyone.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "parent_ref": "LECTURE_760422_RC3_MELBOURNE_S04_T010",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "PROCESS_STEP",
+      "chunk_text_or_pointer": "The body passes through child, boy, young man, old man, and when the body becomes rotten the soul accepts another body; this sequence is a universal fact accepted by all.",
+      "source_text_reference": "S04 turn 10",
+      "summary": "The successive change of body culminating in accepting another body at death is a universal fact.",
+      "answers_questions": [
+        "How does bodily change lead to transmigration?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Eschatology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_REL_017",
+        "LECTURE_760422_RC3_MELBOURNE_S04_REL_018",
+        "LECTURE_760422_RC3_MELBOURNE_S04_REL_019"
+      ],
+      "process_chain_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear transmigration sequence; jiva-tattva/eschatology sensitivity flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_SpiritSoul",
+      "label": "Spirit soul (ātmā / living entity)",
+      "type": "ontological_entity",
+      "aliases": [
+        "soul",
+        "living entity",
+        "self",
+        "the person"
+      ],
+      "sanskrit_labels": [
+        "ātmā",
+        "jīva"
+      ],
+      "description": "The eternal conscious self, distinct from the material body, which the conversation addresses as the real 'what I am'.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 8",
+        "S04 turn 10"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_E_006"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_IndividualSoul",
+        "Concept_Atma",
+        "Concept_LivingEntity"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Central doctrinal concept; sensitive jiva-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialBody",
+      "label": "Material body",
+      "type": "ontological_entity",
+      "aliases": [
+        "body",
+        "the coat",
+        "shirt-coat"
+      ],
+      "sanskrit_labels": [
+        "deha",
+        "śarīra"
+      ],
+      "description": "The temporary material vehicle that changes through childhood, youth, old age, and is given up at death.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 10"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_E_006"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_PhysicalBody",
+        "Concept_Deha"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly referenced throughout the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SelfRealization",
+      "label": "Self-realization (understanding 'What am I')",
+      "type": "state",
+      "aliases": [
+        "knowing what you are",
+        "understanding the self",
+        "self-knowledge"
+      ],
+      "sanskrit_labels": [
+        "ātma-jñāna"
+      ],
+      "description": "Understanding one's real identity as distinct from the body; presented as the real purpose of human life and as the measure of true civilization.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 8"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_IC_004",
+        "LECTURE_760422_RC3_MELBOURNE_S04_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_E_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_INS_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Epistemology",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AtmaJnana",
+        "Concept_SelfKnowledge"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Central theme of the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HumanLife",
+      "label": "Human form of life",
+      "type": "domain_concept",
+      "aliases": [
+        "human being",
+        "human civilization"
+      ],
+      "sanskrit_labels": [],
+      "description": "The human form of life, uniquely capable of self-understanding, which is its special purpose, unlike animal life.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 8"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_E_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_INS_001"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HumanFormOfLife"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly discussed as distinct from animal life.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AnimalLife",
+      "label": "Animal life (cats and dogs)",
+      "type": "domain_concept",
+      "aliases": [
+        "cats and dogs",
+        "doggish life"
+      ],
+      "sanskrit_labels": [],
+      "description": "Life forms that cannot understand self-knowledge, used as a contrast to the human capacity for self-realization.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 8"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_E_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Anthropology of Life Forms"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AnimalConsciousness"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Used repeatedly as contrast term.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialisticCivilization",
+      "label": "Materialistic civilization",
+      "type": "modern_concept",
+      "aliases": [
+        "skyscraper civilization",
+        "material advancement"
+      ],
+      "sanskrit_labels": [],
+      "description": "The view of advancement centered on material constructions (skyscrapers, motorcars, roads), which Prabhupāda refutes as not being real civilizational advancement.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 8"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_E_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_INS_002"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Materialism"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly discussed and critiqued.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaConsciousnessMovement",
+      "label": "Kṛṣṇa consciousness movement",
+      "type": "domain_concept",
+      "aliases": [
+        "KC movement"
+      ],
+      "sanskrit_labels": [],
+      "description": "The movement whose mission, as stated here, is to enlighten people about their real identity and the aim of life.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 8"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_E_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaConsciousness"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly with its stated mission.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SrilaPrabhupada",
+      "label": "Śrīla Prabhupāda",
+      "type": "person",
+      "aliases": [
+        "Prabhupāda"
+      ],
+      "sanskrit_labels": [],
+      "description": "The primary speaker of the room conversation, answering the guests' questions.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turns 2,4,6,8,10"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_T010"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Person_SrilaPrabhupada"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Named speaker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Person_BrianSinger",
+      "label": "Brian Singer",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "A guest (Australian, Christian background) who asked the majority of the questions in the conversation.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turns 1,3,5,7,9"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_T005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": null,
+      "authority_family": null,
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": false,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Named questioner; non-authoritative audience participant.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_760422_RC3_MELBOURNE_S04_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "But the subject matter is very easy. ... In this way we have to learn it.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "claim_text": "The subject matter of understanding the self, though it may appear difficult at first like arithmetic to a child, is actually very easy and learnable through proper study.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn 6, turn 8 opening",
+      "basis_chunk_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_E_001"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear conversational assertion; conversational tier.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760422_RC3_MELBOURNE_S04_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "It is for the human being to learn. ... The cats and dogs, they cannot do.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "claim_text": "Books and the learning of self-knowledge are meant for human beings, who alone can learn; animals cannot undertake this understanding.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn 8",
+      "basis_chunk_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_E_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct assertion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760422_RC3_MELBOURNE_S04_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Advancement of civilization is there when you know what you are. ... if you forget yourself---you do not know what you are---then it is wasting time.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "claim_text": "Real advancement of civilization consists in knowing what one is (self-knowledge), not in material constructions; material facilities are not prohibited, but pursuing them while forgetting the self wastes the human life.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn 8",
+      "basis_chunk_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_IC_003",
+        "LECTURE_760422_RC3_MELBOURNE_S04_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_E_003"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Sociology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit and emphatic assertion with refutation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760422_RC3_MELBOURNE_S04_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "the human life is specially meant for understanding 'What I am?' ... Therefore this Kṛṣṇa consciousness movement, to enlighten people actually what he is, what is the aim of life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "claim_text": "Human life is specially meant for understanding 'What am I?', and the Kṛṣṇa consciousness movement exists to enlighten people about their real identity and the aim of life.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn 8",
+      "basis_chunk_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_E_004"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Soteriology",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement of human-life purpose; self-identity sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760422_RC3_MELBOURNE_S04_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "We are not talking of religion. We are talking of science, fact. ... Fact is fact.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "claim_text": "The teaching that one is not the body is science and fact, not sectarian religious belief, and is equally applicable to Christian, Hindu, and Muslim alike.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn 10",
+      "basis_chunk_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_E_005"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit science-vs-religion distinction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760422_RC3_MELBOURNE_S04_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The child becomes a boy, a boy becomes a young man, young man becomes old man, and the old man, when this body becomes rotten, he accepts another body.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "claim_text": "The body passes through child, boy, young man, and old man, and when the body becomes rotten the soul accepts another body; this is a universal fact accepted across all religions.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn 10",
+      "basis_chunk_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_E_006"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear transmigration statement; jiva-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_760422_RC3_MELBOURNE_S04_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "source_node_id": "LECTURE_760422_RC3_MELBOURNE_S04",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_760422_RC3_MELBOURNE_S04_T006",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S04 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment explicit.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760422_RC3_MELBOURNE_S04_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "source_node_id": "LECTURE_760422_RC3_MELBOURNE_S04",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_760422_RC3_MELBOURNE_S04_T008",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S04 turn 8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment explicit.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760422_RC3_MELBOURNE_S04_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "source_node_id": "LECTURE_760422_RC3_MELBOURNE_S04",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_760422_RC3_MELBOURNE_S04_T010",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S04 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment explicit.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760422_RC3_MELBOURNE_S04_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "source_node_id": "LECTURE_760422_RC3_MELBOURNE_S04_T006",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760422_RC3_MELBOURNE_S04_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_E_001"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn directly makes the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760422_RC3_MELBOURNE_S04_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "source_node_id": "LECTURE_760422_RC3_MELBOURNE_S04_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_760422_RC3_MELBOURNE_S04_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 6, turn 8",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_E_001"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Arithmetic analogy directly illustrates the ease-of-subject claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760422_RC3_MELBOURNE_S04_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "source_node_id": "LECTURE_760422_RC3_MELBOURNE_S04_T008",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760422_RC3_MELBOURNE_S04_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_E_002"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn directly states the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760422_RC3_MELBOURNE_S04_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "source_node_id": "LECTURE_760422_RC3_MELBOURNE_S04_T008",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760422_RC3_MELBOURNE_S04_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_E_003"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn directly states the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760422_RC3_MELBOURNE_S04_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "source_node_id": "LECTURE_760422_RC3_MELBOURNE_S04_CL_003",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_760422_RC3_MELBOURNE_S04_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S04 turn 8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_E_003"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim explicitly rejects the materialist advancement view.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760422_RC3_MELBOURNE_S04_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "source_node_id": "LECTURE_760422_RC3_MELBOURNE_S04_ANALOGY_002",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_760422_RC3_MELBOURNE_S04_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 8",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_E_003"
+      ],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Chair/floor analogy illustrates purpose-over-form claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760422_RC3_MELBOURNE_S04_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "source_node_id": "LECTURE_760422_RC3_MELBOURNE_S04_CL_003",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_760422_RC3_MELBOURNE_S04_RV_003",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S04 turn 8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_E_003"
+      ],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim rejects 'chair-sitting is civilized' as mental concoction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760422_RC3_MELBOURNE_S04_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "source_node_id": "LECTURE_760422_RC3_MELBOURNE_S04_T008",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760422_RC3_MELBOURNE_S04_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_E_004"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn directly states the purpose-of-human-life claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760422_RC3_MELBOURNE_S04_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "source_node_id": "Concept_HumanLife",
+      "source_node_type": "Concept",
+      "relationship_type": "HAS_PURPOSE",
+      "target_node_id": "Concept_SelfRealization",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_E_004"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Source states human life is specially meant for self-understanding.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760422_RC3_MELBOURNE_S04_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "source_node_id": "Concept_KrishnaConsciousnessMovement",
+      "source_node_type": "Concept",
+      "relationship_type": "TEACHES",
+      "target_node_id": "Concept_SelfRealization",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_E_004"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Source states the KC movement enlightens people about what they are.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760422_RC3_MELBOURNE_S04_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "source_node_id": "Concept_AnimalLife",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_HumanLife",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_E_002"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Source contrasts human capacity for self-knowledge with animals that cannot.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760422_RC3_MELBOURNE_S04_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "source_node_id": "LECTURE_760422_RC3_MELBOURNE_S04_T010",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760422_RC3_MELBOURNE_S04_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_E_005"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn directly states science-not-religion claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760422_RC3_MELBOURNE_S04_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "source_node_id": "LECTURE_760422_RC3_MELBOURNE_S04_CL_005",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_760422_RC3_MELBOURNE_S04_RV_002",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S04 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_E_005"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim rejects treating self-realization as sectarian belief.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760422_RC3_MELBOURNE_S04_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "source_node_id": "LECTURE_760422_RC3_MELBOURNE_S04_T010",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760422_RC3_MELBOURNE_S04_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_E_006"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn directly states the bodily-change/transmigration claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760422_RC3_MELBOURNE_S04_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "source_node_id": "Concept_SpiritSoul",
+      "source_node_type": "Concept",
+      "relationship_type": "TRANSMIGRATES_TO",
+      "target_node_id": "Concept_MaterialBody",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_E_006"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Source states that at the body's end the soul accepts another body.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760422_RC3_MELBOURNE_S04_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "source_node_id": "Concept_SpiritSoul",
+      "source_node_type": "Concept",
+      "relationship_type": "DISTINCT_FROM",
+      "target_node_id": "Concept_MaterialBody",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 8, turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_E_004"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "The whole exchange rests on the soul being distinct from the body.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760422_RC3_MELBOURNE_S04_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "source_node_id": "Concept_MaterialisticCivilization",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_SelfRealization",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_E_003"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Source contrasts material construction with knowing what you are.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760422_RC3_MELBOURNE_S04_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "source_node_id": "LECTURE_760422_RC3_MELBOURNE_S04_Q_002",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_760422_RC3_MELBOURNE_S04_ANS_002",
+      "target_node_type": "Answer",
+      "source_text_reference": "S04 turns 9-10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Question about treating Christians is directly answered in the same segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760422_RC3_MELBOURNE_S04_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "source_node_id": "LECTURE_760422_RC3_MELBOURNE_S04_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_760422_RC3_MELBOURNE_S04_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S04 turns 5-6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "T006 only partially addresses the soul-origin question (reassurance of learnability); the substantive answer that the soul is uncreated/eternal occurs in later segments (S07/S08).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Full answer to soul-origin falls outside this segment; see cross_segment_link_candidates.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760422_RC3_MELBOURNE_S04_REL_023",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "source_node_id": "Concept_Person_BrianSinger",
+      "source_node_type": "Concept",
+      "relationship_type": "ASKS_QUESTION",
+      "target_node_id": "LECTURE_760422_RC3_MELBOURNE_S04_Q_001",
+      "target_node_type": "Question",
+      "source_text_reference": "S04 turn 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": null,
+      "authority_family": null,
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": false,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Brian Singer explicitly asks the soul-origin question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760422_RC3_MELBOURNE_S04_REL_024",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "source_node_id": "Concept_SrilaPrabhupada",
+      "source_node_type": "Concept",
+      "relationship_type": "GIVES_ANSWER",
+      "target_node_id": "LECTURE_760422_RC3_MELBOURNE_S04_ANS_002",
+      "target_node_type": "Answer",
+      "source_text_reference": "S04 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda gives the answer about Christian-background guests.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760422_RC3_MELBOURNE_S04_REL_025",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "source_node_id": "LECTURE_760422_RC3_MELBOURNE_S04_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_SelfRealization",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 8",
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_E_004"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction to use human life for self-understanding prescribes self-realization.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_760422_RC3_MELBOURNE_S04_E_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn 6",
+      "canonical_source_reference": "Room Conversation, Melbourne, 1976-04-22, S04 turn 6",
+      "raw_text_pointer": "In the beginning arithmetic, mathematic, to a child it is difficult... But the subject matter is very easy.",
+      "short_evidence_phrase": "the subject matter is very easy",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim spoken statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760422_RC3_MELBOURNE_S04_E_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn 8",
+      "canonical_source_reference": "Room Conversation, Melbourne, 1976-04-22, S04 turn 8",
+      "raw_text_pointer": "It is for the human being to learn... The cats and dogs, they cannot do.",
+      "short_evidence_phrase": "It is for the human being to learn",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim spoken statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760422_RC3_MELBOURNE_S04_E_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn 8",
+      "canonical_source_reference": "Room Conversation, Melbourne, 1976-04-22, S04 turn 8",
+      "raw_text_pointer": "Advancement of civilization is there when you know what you are... if you forget yourself... then it is wasting time.",
+      "short_evidence_phrase": "Advancement of civilization is there when you know what you are",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim spoken statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760422_RC3_MELBOURNE_S04_E_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn 8",
+      "canonical_source_reference": "Room Conversation, Melbourne, 1976-04-22, S04 turn 8",
+      "raw_text_pointer": "the human life is specially meant for understanding 'What I am?'... Therefore this Kṛṣṇa consciousness movement, to enlighten people actually what he is.",
+      "short_evidence_phrase": "human life is specially meant for understanding 'What I am?'",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim spoken statement; jiva/self-identity sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760422_RC3_MELBOURNE_S04_E_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn 10",
+      "canonical_source_reference": "Room Conversation, Melbourne, 1976-04-22, S04 turn 10",
+      "raw_text_pointer": "We are not talking of religion. We are talking of science, fact... Fact is fact.",
+      "short_evidence_phrase": "We are not talking of religion. We are talking of science, fact.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim spoken statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760422_RC3_MELBOURNE_S04_E_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn 10",
+      "canonical_source_reference": "Room Conversation, Melbourne, 1976-04-22, S04 turn 10",
+      "raw_text_pointer": "the old man, when this body becomes rotten, he accepts another body. So this is applicable for Bible or Christian or this or that---everyone.",
+      "short_evidence_phrase": "when this body becomes rotten, he accepts another body",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim spoken statement; jiva-tattva/eschatology sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_760422_RC3_MELBOURNE_S04_ANALOGY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Arithmetic difficult to a child but an easy subject",
+      "source_domain": "Elementary arithmetic learning (two fingers plus two fingers)",
+      "target_domain": "Understanding the self / the soul",
+      "analogy_summary": "Just as arithmetic seems difficult to a child at first but the subject itself is easy and learnable step by step, understanding the soul seems difficult but is actually an easy subject to be learned through the books.",
+      "illustrates_claim_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_SelfRealization"
+      ],
+      "source_text_reference": "S04 turns 6, 8",
+      "limitations": "The analogy addresses the learnability of the subject, not the actual answer to the soul's origin; self-realization also requires guided training, not only study.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit comparison stated by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "LECTURE_760422_RC3_MELBOURNE_S04_ANALOGY_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "example_comparison",
+      "title_or_label": "Sitting on a chair versus sitting on the floor",
+      "source_domain": "Seating arrangement (chair vs floor)",
+      "target_domain": "What constitutes real civilization",
+      "analogy_summary": "Whether one sits on a chair or on the floor, the purpose of sitting is equally served; to insist chair-sitting is civilized and floor-sitting uncivilized is mental concoction. Likewise, real civilization is served when the purpose, self-understanding, is achieved, regardless of external material trappings.",
+      "illustrates_claim_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_SelfRealization",
+        "Concept_MaterialisticCivilization"
+      ],
+      "source_text_reference": "S04 turn 8",
+      "limitations": "The point is not to condemn material facilities absolutely ('there is no prohibition'); only to deny that external comfort by itself constitutes civilization.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit comparison stated by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_760422_RC3_MELBOURNE_S04_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Material construction is the advancement of civilization",
+      "view_summary": "The view that constructing big skyscrapers, motorcars, high roads and similar material things is itself the advancement of civilization.",
+      "who_or_what_holds_view": "Materialistic society / 'they'",
+      "refuted_by_claim_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_CL_003"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_CL_003"
+      ],
+      "source_text_reference": "S04 turn 8",
+      "refutation_reason": "Real advancement is knowing what one is; material construction while forgetting the self is a waste of the human life.",
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "View explicitly stated and negated ('No.').",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "LECTURE_760422_RC3_MELBOURNE_S04_RV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Self-realization is merely a sectarian religious belief",
+      "view_summary": "The view that whether one is the body or the soul is a matter of Christian / Hindu / Muslim belief rather than universal fact.",
+      "who_or_what_holds_view": "Those who frame the teaching as sectarian belief",
+      "refuted_by_claim_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_CL_005"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_CL_005"
+      ],
+      "source_text_reference": "S04 turn 10",
+      "refutation_reason": "The change of the body is a fact accepted by Christian, Hindu, and Muslim alike; it is science and fact, not belief.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "View raised by questioner and recast by Prabhupāda as fact, not belief.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "LECTURE_760422_RC3_MELBOURNE_S04_RV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Sitting on a chair is civilized and sitting on the floor is uncivilized",
+      "view_summary": "The view that external form such as chair-sitting marks one as civilized and floor-sitting as uncivilized.",
+      "who_or_what_holds_view": "Conventional materialistic opinion",
+      "refuted_by_claim_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_CL_003"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_CL_003"
+      ],
+      "source_text_reference": "S04 turn 8",
+      "refutation_reason": "Prabhupāda calls this 'mental concoction'; both serve the purpose of sitting, and real civilization is serving the purpose of self-understanding.",
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "View explicitly labeled mental concoction.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_760422_RC3_MELBOURNE_S04_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "Bodily change through life stages culminating in accepting another body",
+      "process_type": "ontological_temporal_sequence",
+      "source_text_reference": "S04 turn 10",
+      "central_claim_id": "LECTURE_760422_RC3_MELBOURNE_S04_CL_006",
+      "related_concept_ids": [
+        "Concept_SpiritSoul",
+        "Concept_MaterialBody"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Eschatology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_760422_RC3_MELBOURNE_S04_PC_001_STEP_001",
+          "step_label": "child",
+          "step_description": "The embodied being is a child.",
+          "source_text_reference": "S04 turn 10",
+          "related_concept_ids": [
+            "Concept_MaterialBody"
+          ],
+          "leads_to_step_id": "LECTURE_760422_RC3_MELBOURNE_S04_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_760422_RC3_MELBOURNE_S04_PC_001_STEP_002",
+          "step_label": "boy",
+          "step_description": "The child becomes a boy.",
+          "source_text_reference": "S04 turn 10",
+          "related_concept_ids": [
+            "Concept_MaterialBody"
+          ],
+          "leads_to_step_id": "LECTURE_760422_RC3_MELBOURNE_S04_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_760422_RC3_MELBOURNE_S04_PC_001_STEP_003",
+          "step_label": "young man",
+          "step_description": "The boy becomes a young man.",
+          "source_text_reference": "S04 turn 10",
+          "related_concept_ids": [
+            "Concept_MaterialBody"
+          ],
+          "leads_to_step_id": "LECTURE_760422_RC3_MELBOURNE_S04_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_760422_RC3_MELBOURNE_S04_PC_001_STEP_004",
+          "step_label": "old man",
+          "step_description": "The young man becomes an old man.",
+          "source_text_reference": "S04 turn 10",
+          "related_concept_ids": [
+            "Concept_MaterialBody"
+          ],
+          "leads_to_step_id": "LECTURE_760422_RC3_MELBOURNE_S04_PC_001_STEP_005"
+        },
+        {
+          "step_number": 5,
+          "step_id": "LECTURE_760422_RC3_MELBOURNE_S04_PC_001_STEP_005",
+          "step_label": "body becomes rotten / accepts another body",
+          "step_description": "When the old body becomes rotten, the soul accepts another body.",
+          "source_text_reference": "S04 turn 10",
+          "related_concept_ids": [
+            "Concept_SpiritSoul",
+            "Concept_MaterialBody"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence explicit; jiva-tattva/eschatology sensitivity raises review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_760422_RC3_MELBOURNE_S04_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Utilize the human form of life to understand 'What am I?' rather than wasting it merely on material comforts.",
+      "basis_claim_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_SelfRealization",
+        "Concept_HumanLife"
+      ],
+      "source_text_reference": "S04 turn 8",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "study_material"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear practical conclusion from the human-life-purpose claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_760422_RC3_MELBOURNE_S04_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "avoidance_instruction",
+      "instruction": "Do not mistake material construction and comfort for the advancement of civilization; material facilities are not forbidden, but do not let them cause forgetfulness of the self.",
+      "basis_claim_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_MaterialisticCivilization",
+        "Concept_SelfRealization"
+      ],
+      "source_text_reference": "S04 turn 8",
+      "application_domains": [
+        "preaching_content",
+        "modern_commentary",
+        "class_material"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Practical conclusion with the explicit caveat 'there is no prohibition'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_760422_RC3_MELBOURNE_S04_INS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Approach the teaching that one is not the body as factual science applicable to all, and do not reduce it to a sectarian Christian, Hindu, or Muslim belief.",
+      "basis_claim_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_SelfRealization"
+      ],
+      "source_text_reference": "S04 turn 10",
+      "application_domains": [
+        "preaching_content",
+        "interfaith_outreach",
+        "class_material"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct practical guidance from the science-not-religion claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_760422_RC3_MELBOURNE_S04_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "dialogue_context",
+      "title_or_short_label": "Christian-background Australian guest asks how such people are treated",
+      "narrator_or_speaker": "Śrīla Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "In the dialogue a guest notes that most Australians are brought up in the Christian religion and asks how Prabhupāda treats them; Prabhupāda responds by reframing the subject as universal science and fact rather than sectarian religion. This dialogue context frames why the science-not-religion teaching is given.",
+      "characters_or_persons": [
+        "Śrīla Prabhupāda",
+        "Brian Singer"
+      ],
+      "places": [
+        "Melbourne"
+      ],
+      "time_context": "April 22, 1976 room conversation",
+      "source_text_reference": "S04 turns 9-10",
+      "teaching_purpose": "establishes_dialogue_context",
+      "related_claim_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_SelfRealization"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_IC_006"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Dialogue context is explicit in the transcript, not a narrated incident.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Supplies conversational context only; carries no independent doctrinal authority.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Ontology",
+    "Jiva-tattva",
+    "Epistemology",
+    "Comparative Philosophy",
+    "Modern Commentary Layer",
+    "Preaching and Mission Layer",
+    "Anthropology of Life Forms",
+    "Eschatology",
+    "Soteriology",
+    "Sociology"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_type": "jiva_tattva_sensitive",
+      "related_node_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_CL_004",
+        "LECTURE_760422_RC3_MELBOURNE_S04_CL_006",
+        "LECTURE_760422_RC3_MELBOURNE_S04_PC_001",
+        "Concept_SpiritSoul"
+      ],
+      "reason": "Statements on the soul's identity, purpose of human life, and transmigration touch jīva-tattva and eschatology; conversational tier cannot define siddhānta.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "scriptural_source_nodes",
+      "description": "No scripture, song, or ācārya work is quoted or paraphrased within this target segment; verses such as BG 2.13 and BG 2.20 are recited only in later segments (S07, S08).",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "sanskrit_terms",
+      "layer_or_field": "sanskrit_terms",
+      "description": "No Sanskrit terms, mantras, or word-for-word synonym lines appear in this English conversational segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "Timestamps are null (not yet aligned); stable segment-prefixed IDs are used instead. Confidence not penalized per PENDING_ALIGNMENT rule.",
+      "impact": "low",
+      "action_required": "timestamp_alignment_later"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "Input per-turn metadata marked Prabhupāda turns as P0B, but per the mandatory RC/MW/IV override rule this room-conversation unit is emitted as P0C (can_define_siddhanta=false) on every node. A human may review whether any statement warrants higher tier; the pipeline must not act on this silently.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment addresses jīva-tattva (soul identity, origin, transmigration) and purpose of human life; relevant nodes carry senior_review_required=true.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "CROSS_SEGMENT_ANSWER_PENDING",
+      "detail": "The guest's question 'where does originally the soul come from?' (Q_001) is only partially addressed here (learnability reassurance); the substantive answer that the soul is eternal and uncreated is given in later segments (S07/S08).",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "scriptural_source_nodes and sanskrit_terms are empty; see source_gap_report for reasons (no quotation or Sanskrit present in this segment).",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 6,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 4,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "NOT_APPLICABLE",
+    "citation_occurrence_normalization_status": "NOT_APPLICABLE",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "NOT_APPLICABLE",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority emitted as P0C per RC override despite input turn-level P0B; see validation_warnings."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_760422_RC3_MELBOURNE_S04_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "760422_RC3_MELBOURNE_S04_T005",
+      "question_text_or_pointer": "...where does originally the soul come from?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_XSEG_001"
+      ],
+      "source_text_reference": "S04 turn 5",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_760422_RC3_MELBOURNE_S04_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "760422_RC3_MELBOURNE_S04_T009",
+      "question_text_or_pointer": "In Australia, mostly people are brought up in Christian religion. Do you treat...?",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S04 turn 9",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question answered in-segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_760422_RC3_MELBOURNE_S04_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "answered_by_turn_id": "760422_RC3_MELBOURNE_S04_T006",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_CL_001"
+      ],
+      "answer_scope": "clarification",
+      "source_text_reference": "S04 turn 6",
+      "confidence_score_percent": 72,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "This turn only reassures that the subject is learnable; the substantive answer on the soul's origin is in later segments.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_760422_RC3_MELBOURNE_S04_ANS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760422_RC3_MELBOURNE_S04"
+      ],
+      "answered_by_turn_id": "760422_RC3_MELBOURNE_S04_T010",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_Q_002"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_760422_RC3_MELBOURNE_S04_CL_005",
+        "LECTURE_760422_RC3_MELBOURNE_S04_CL_006"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S04 turn 10",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct in-segment answer reframing the Christian-background question as universal science/fact.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_760422_RC3_MELBOURNE_S04_XSEG_001",
+      "link_type": "question_answered_by",
+      "from_node_id": "LECTURE_760422_RC3_MELBOURNE_S04_Q_001",
+      "to_segment_id": "760422_RC3_MELBOURNE_S08",
+      "to_reference_hint": "Soul is eternal, never created, never annihilated; cites BG 2.20 (na jāyate mriyate vā kadācit) and BG 2.18.",
+      "evidence_span_or_pointer": "S04 turn 5 question 'where does originally the soul come from?'; answered in S07/S08 where Prabhupāda states the soul has no beginning and is eternal.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear topical continuation; the origin-of-soul question is explicitly resolved in later segments.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_760422_RC3_MELBOURNE_S04_XSEG_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_760422_RC3_MELBOURNE_S04_C`L_006",
+      "to_segment_id": "760422_RC3_MELBOURNE_S07",
+      "to_reference_hint": "Bodily change / transmigration expounded with BG 2.13 (dehino 'smin yathā dehe) recited in S07.",
+      "evidence_span_or_pointer": "S04 turn 10 states the child→boy→youth→old→another body sequence; the same point is developed and the BG 2.13 verse recited in S07.",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The transmigration teaching in this segment is continued and scripturally grounded in S07.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No unrepresentable domain, node, relationship, or chunk/claim type emerged; all content mapped to existing schema (ontology, jiva-tattva, modern-commentary critique, Q&A dialogue).",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_760422_RC3_MELBOURNE_S04",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept IDs use canonical registry-style prefixes (Concept_*) per global concept registry rule rather than the segment prefix; all segment-scoped structural, chunk, claim, evidence, relationship, Q/A, and link IDs use the LECTURE_760422_RC3_MELBOURNE_S04 prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": null,
+    "notes": "No risky-registry phrase present. Jīva-tattva content (soul identity, origin, transmigration) is accurately presented (soul distinct from body, eternal, accepts another body) and flagged for senior review; as a P0C conversation it cannot define siddhānta."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Human review of authority tier (P0C applied via RC override despite input turn-level P0B).",
+      "Senior review of jīva-tattva / transmigration nodes before any canonical promotion."
+    ],
+    "minor_improvements": [
+      "Timestamp alignment pending; attach timestamps at a later pass without re-extraction.",
+      "Input-file traceability is partial (no file name/offsets supplied in input)."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

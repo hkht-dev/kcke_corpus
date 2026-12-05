@@ -1,0 +1,2477 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_760604_MW_LOS_ANGELES_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 100,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "760604_MW_LOS_ANGELES_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "760604_MW_LOS_ANGELES.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_760604_MW_LOS_ANGELES_S01",
+    "lecture_id": "760604_MW_LOS_ANGELES",
+    "title": "Morning Walk",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "760604_MW_LOS_ANGELES_S01",
+    "segment_index": 1,
+    "total_segments": 13,
+    "previous_segment_id": null,
+    "next_segment_id": "760604_MW_LOS_ANGELES_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 760604_MW_LOS_ANGELES_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 760604_MW_LOS_ANGELES_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "inferred_from_context",
+    "lecture_category_confidence_score_percent": 98,
+    "lecture_basis_confidence_score_percent": 85,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 98,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": "Morning Walk",
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "Primarily English with a few Sanskrit/Bengali terms (japa, break) in editorial brackets; no verse quoted in this segment.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda",
+    "section_type": "lecture_segment",
+    "date": "1976-06-04",
+    "place": "Los Angeles",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "760604_MW_LOS_ANGELES",
+    "canonical_source_reference": "Morning Walk, Los Angeles, June 4, 1976, Segment S01",
+    "raw_text_ref": "760604_MW_LOS_ANGELES_S01",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "unknown",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "760604_MW_LOS_ANGELES",
+    "lecture_title": "Morning Walk",
+    "date_iso": "1976-06-04",
+    "location": "Los Angeles",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "760604_MW_LOS_ANGELES_S01",
+    "segment_index": 1,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "[in car] Prabhupāda: ...you say everything is created... (through) ...you are coming from your father, not from the atom.",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 85,
+    "speaker_turns": [
+      {
+        "turn_id": "760604_MW_LOS_ANGELES_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "...you say everything is created. He is created, this rascal who is saying there is no creator, he's also created. So where he gets this idea, there is no creator?",
+        "source_text_reference": "S01 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760604_MW_LOS_ANGELES_S01_T002",
+        "speaker": "Tamāla Kṛṣṇa",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "His mentality is that of an animal. So less intelligent.",
+        "source_text_reference": "S01 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760604_MW_LOS_ANGELES_S01_T003",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Animal also knows that he's created by another dog. Otherwise why the little, what is called, cub, puppy, goes up to the mother?",
+        "source_text_reference": "S01 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760604_MW_LOS_ANGELES_S01_T004",
+        "speaker": "Rāmeśvara",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "They don't have..., the reason they don't have an idea is because before you came to America, the understanding of the science of God was presented on a kindergarten level, the Bible. So it did not satisfy their scientific mind. So because before you came to give them the Bhagavad-gītā and Śrīmad-Bhāgavatam, they had no information, and they did not accept the Christian version.",
+        "source_text_reference": "S01 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760604_MW_LOS_ANGELES_S01_T005",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, apart from Christian or Hindu, the general mass of people, how they can say that there is no creator? From common sense.",
+        "source_text_reference": "S01 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760604_MW_LOS_ANGELES_S01_T006",
+        "speaker": "Rāmeśvara",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "They are accepting authority, and so they say...",
+        "source_text_reference": "S01 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760604_MW_LOS_ANGELES_S01_T007",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Apart from authority, from practical experience... how one can...? Eh?",
+        "source_text_reference": "S01 turn 7 & 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760604_MW_LOS_ANGELES_S01_T008",
+        "speaker": "Tamāla Kṛṣṇa",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "They are fools.",
+        "source_text_reference": "S01 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760604_MW_LOS_ANGELES_S01_T009",
+        "speaker": "Ṛṣabhadeva",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "They are trying to avoid their responsibility to that creator. They don't want to accept.",
+        "source_text_reference": "S01 turn 9 (Ṛṣabhadeva)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760604_MW_LOS_ANGELES_S01_T010",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "You can avoid the creator, but you cannot say there is no creator.",
+        "source_text_reference": "S01 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760604_MW_LOS_ANGELES_S01_T012",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "You accept the authority of the creator or not, that is your business. But you cannot say there is no creator. Just like there are many outlaws. They say also, \"We don't care for the government.\"",
+        "source_text_reference": "S01 turn 12",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760604_MW_LOS_ANGELES_S01_T014",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "But there is a government. You don't like or don't care, that is your business, but there is a government. How you can deny it? That we shall see later on, how you can neglect government. But there is a government. You have to accept it.",
+        "source_text_reference": "S01 turn 14",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760604_MW_LOS_ANGELES_S01_T017",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "So we have to challenge all these rascals.",
+        "source_text_reference": "S01 turn 17",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760604_MW_LOS_ANGELES_S01_T021",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "If actually they are after something reality, they must accept. If they are actually after something reality. It is natural. They have been disgusted with this Christianity. Useless, that's all. But if they are actually serious, then they'll accept knowledge.",
+        "source_text_reference": "S01 turn 21",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760604_MW_LOS_ANGELES_S01_T029",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "But you rascal, you are not coming from atom; you are coming from your father. That is my reply. You rascal, you are coming from your father, not from the atom.",
+        "source_text_reference": "S01 turn 29",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "760604_MW_LOS_ANGELES_S01",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "760604_MW_LOS_ANGELES_S01_SEG",
+      "node_type": "LectureSegment",
+      "label": "Morning Walk LA 1976-06-04 Segment S01",
+      "work_id": "760604_MW_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "760604_MW_LOS_ANGELES",
+      "source_text_reference": "Segment S01",
+      "canonical_source_reference": "Morning Walk, Los Angeles, June 4, 1976, Segment S01",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries explicitly marked in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "760604_MW_LOS_ANGELES_S01_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 1",
+      "work_id": "760604_MW_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "760604_MW_LOS_ANGELES_S01_SEG",
+      "source_text_reference": "S01 turn 1",
+      "canonical_source_reference": "Morning Walk, LA, 1976-06-04, S01 turn 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "760604_MW_LOS_ANGELES_S01_T029",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 29",
+      "work_id": "760604_MW_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 29,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "760604_MW_LOS_ANGELES_S01_SEG",
+      "source_text_reference": "S01 turn 29",
+      "canonical_source_reference": "Morning Walk, LA, 1976-06-04, S01 turn 29",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "760604_MW_LOS_ANGELES_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "...you say everything is created. He is created, this rascal who is saying there is no creator, he's also created. So where he gets this idea, there is no creator?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "760604_MW_LOS_ANGELES_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "...you say everything is created. He is created, this rascal who is saying there is no creator, he's also created. So where he gets this idea, there is no creator?",
+      "source_text_reference": "S01 turn 1",
+      "summary": "The very person who denies a creator is himself created; so the idea 'there is no creator' is self-contradictory.",
+      "answers_questions": [
+        "If everything is created, where does the atheist's own idea of no-creator come from?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "760604_MW_LOS_ANGELES_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "760604_MW_LOS_ANGELES_S01_REL_001"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated argument; conversational context (P0C) caps weight.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "760604_MW_LOS_ANGELES_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Animal also knows that he's created by another dog. Otherwise why the little, what is called, cub, puppy, goes up to the mother?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "760604_MW_LOS_ANGELES_S01_T003",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Animal also knows that he's created by another dog. Otherwise why the little, what is called, cub, puppy, goes up to the mother?",
+      "source_text_reference": "S01 turn 3",
+      "summary": "Even an animal knows it was produced by a parent, evidenced by the puppy going to its mother.",
+      "answers_questions": [
+        "Does even an animal recognize that it was created by a parent?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Psychology",
+        "Anthropology of Life Forms"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "760604_MW_LOS_ANGELES_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "760604_MW_LOS_ANGELES_S01_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear statement with example; conversational weight.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "760604_MW_LOS_ANGELES_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "No, apart from Christian or Hindu, the general mass of people, how they can say that there is no creator? From common sense.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "760604_MW_LOS_ANGELES_S01_T005",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "No, apart from Christian or Hindu, the general mass of people, how they can say that there is no creator? From common sense.",
+      "source_text_reference": "S01 turn 5",
+      "summary": "Independent of any religious affiliation, common sense itself shows the existence of a creator cannot be denied.",
+      "answers_questions": [
+        "Is a creator established only by religion or also by common sense?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "760604_MW_LOS_ANGELES_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "760604_MW_LOS_ANGELES_S01_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit claim; conversational weight.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "760604_MW_LOS_ANGELES_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "You can avoid the creator, but you cannot say there is no creator. ... You accept the authority of the creator or not, that is your business. But you cannot say there is no creator.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "760604_MW_LOS_ANGELES_S01_T010",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "You can avoid the creator, but you cannot say there is no creator. ... You accept the authority of the creator or not, that is your business. But you cannot say there is no creator.",
+      "source_text_reference": "S01 turns 10 & 12",
+      "summary": "One may refuse to accept the creator's authority, but denying the creator's existence is not possible.",
+      "answers_questions": [
+        "Can rejecting the creator's authority amount to denying the creator exists?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Epistemology",
+        "Ethics and Character"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "760604_MW_LOS_ANGELES_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "760604_MW_LOS_ANGELES_S01_REL_004",
+        "760604_MW_LOS_ANGELES_S01_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "760604_MW_LOS_ANGELES_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Repeated and clearly stated across two turns; conversational weight.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "760604_MW_LOS_ANGELES_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Just like there are many outlaws. They say also, \"We don't care for the government.\" But there is a government. You don't like or don't care, that is your business, but there is a government. How you can deny it?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "760604_MW_LOS_ANGELES_S01_T012",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "Just like there are many outlaws. They say also, \"We don't care for the government.\" But there is a government. You don't like or don't care, that is your business, but there is a government. How you can deny it?",
+      "source_text_reference": "S01 turns 12 & 14",
+      "summary": "As an outlaw may disregard the government yet cannot deny its existence, so an atheist may disregard the creator but cannot deny He exists.",
+      "answers_questions": [
+        "How does disregarding the creator compare to an outlaw disregarding government?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Leadership and Political Science",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "760604_MW_LOS_ANGELES_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "760604_MW_LOS_ANGELES_S01_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear analogy explicitly stated; conversational weight.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "760604_MW_LOS_ANGELES_S01_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So we have to challenge all these rascals. ... If actually they are after something reality, they must accept. ... But if they are actually serious, then they'll accept knowledge.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "760604_MW_LOS_ANGELES_S01_T017",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "APPLICATION",
+      "chunk_text_or_pointer": "So we have to challenge all these rascals. ... If actually they are after something reality, they must accept. ... But if they are actually serious, then they'll accept knowledge.",
+      "source_text_reference": "S01 turns 17 & 21",
+      "summary": "Devotees must challenge the atheistic materialists; those genuinely seeking reality will accept this transcendental knowledge.",
+      "answers_questions": [
+        "What should devotees do about materialist atheists, and who will accept the knowledge?"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Epistemology",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "760604_MW_LOS_ANGELES_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "760604_MW_LOS_ANGELES_S01_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "760604_MW_LOS_ANGELES_S01_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear preaching application; conversational weight.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "760604_MW_LOS_ANGELES_S01_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "But you rascal, you are not coming from atom; you are coming from your father. That is my reply. You rascal, you are coming from your father, not from the atom.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "760604_MW_LOS_ANGELES_S01_T029",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "But you rascal, you are not coming from atom; you are coming from your father. That is my reply. You rascal, you are coming from your father, not from the atom.",
+      "source_text_reference": "S01 turn 29",
+      "summary": "The claim that the atom is the eternal source of everything is refuted by the practical fact that one comes from one's father, not from an atom.",
+      "answers_questions": [
+        "If the atom is the source of everything, why is a person's actual origin his father?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "760604_MW_LOS_ANGELES_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "760604_MW_LOS_ANGELES_S01_REL_008",
+        "760604_MW_LOS_ANGELES_S01_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit refutation responding to in-segment audience statement; conversational weight.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_SupremeCreator",
+      "label": "Supreme Creator (God)",
+      "type": "theological_entity",
+      "aliases": [
+        "creator",
+        "God"
+      ],
+      "sanskrit_labels": [],
+      "description": "The ultimate creator of everything, whose existence cannot be denied even by those who refuse His authority.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 1, 5, 10, 12"
+      ],
+      "source_occurrence_refs": [
+        "760604_MW_LOS_ANGELES_S01_IC_001",
+        "760604_MW_LOS_ANGELES_S01_IC_003",
+        "760604_MW_LOS_ANGELES_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "760604_MW_LOS_ANGELES_S01_CL_001",
+        "760604_MW_LOS_ANGELES_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "760604_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "760604_MW_LOS_ANGELES_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SupremeLord",
+        "Concept_Bhagavan",
+        "Concept_Creator"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Central concept of segment; merge resolution deferred to registry pass.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AtheistDenialOfCreator",
+      "label": "Atheistic denial of the creator",
+      "type": "refuted_view",
+      "aliases": [
+        "no creator",
+        "there is no God"
+      ],
+      "sanskrit_labels": [],
+      "description": "The view that there is no creator, held by materialists/scientists; refuted as self-contradictory and against common sense.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 1, 5"
+      ],
+      "source_occurrence_refs": [
+        "760604_MW_LOS_ANGELES_S01_IC_001",
+        "760604_MW_LOS_ANGELES_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "760604_MW_LOS_ANGELES_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "760604_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Atheism",
+        "Concept_MaterialistDenialOfGod"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly identified refuted view.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_CommonSense",
+      "label": "Common sense / practical experience",
+      "type": "domain_concept",
+      "aliases": [
+        "practical experience"
+      ],
+      "sanskrit_labels": [],
+      "description": "Ordinary reasoning and practical experience by which even non-religious persons can recognize there is a creator.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 5, 7"
+      ],
+      "source_occurrence_refs": [
+        "760604_MW_LOS_ANGELES_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "760604_MW_LOS_ANGELES_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "760604_MW_LOS_ANGELES_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_PracticalExperience",
+        "Concept_Pratyaksa"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit epistemic basis cited by speaker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_OriginFromFather",
+      "label": "Origin of a person from his father",
+      "type": "domain_concept",
+      "aliases": [
+        "coming from father",
+        "procreation"
+      ],
+      "sanskrit_labels": [],
+      "description": "The directly experienced fact that a person is produced by his father, used to establish that there is always a creator.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 29"
+      ],
+      "source_occurrence_refs": [
+        "760604_MW_LOS_ANGELES_S01_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "760604_MW_LOS_ANGELES_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "760604_MW_LOS_ANGELES_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Anthropology of Life Forms"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Procreation",
+        "Concept_ParentalOrigin"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly used as the refuting fact.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AtomAsSourceOfEverything",
+      "label": "Atom as the eternal source of everything",
+      "type": "refuted_view",
+      "aliases": [
+        "atom original",
+        "atomic origin"
+      ],
+      "sanskrit_labels": [],
+      "description": "The materialist view that the atom (a little particle) is eternal and the original source of everything; refuted by the practical fact of parental origin.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 26, 28"
+      ],
+      "source_occurrence_refs": [
+        "760604_MW_LOS_ANGELES_S01_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "760604_MW_LOS_ANGELES_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "760604_MW_LOS_ANGELES_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Atomism",
+        "Concept_MaterialistOriginTheory"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "View stated by audience and refuted by Prabhupāda within the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Government",
+      "label": "Government (analogical target)",
+      "type": "domain_concept",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "Civil government, used analogically: one may disregard it but cannot deny it exists, paralleling the creator.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 12, 14"
+      ],
+      "source_occurrence_refs": [
+        "760604_MW_LOS_ANGELES_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Leadership and Political Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_State",
+        "Concept_Government"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy target concept clearly present.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_TranscendentalKnowledge",
+      "label": "Transcendental knowledge (books / Bhagavad-gītā, Śrīmad-Bhāgavatam)",
+      "type": "domain_concept",
+      "aliases": [
+        "knowledge",
+        "transcendental knowledge"
+      ],
+      "sanskrit_labels": [],
+      "description": "The knowledge given through Prabhupāda's books, which serious seekers of reality will accept.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 21"
+      ],
+      "source_occurrence_refs": [
+        "760604_MW_LOS_ANGELES_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "760604_MW_LOS_ANGELES_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "760604_MW_LOS_ANGELES_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "760604_MW_LOS_ANGELES_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_TranscendentalKnowledge",
+        "Concept_VedicKnowledge"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept referenced in preaching application.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "760604_MW_LOS_ANGELES_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "He is created, this rascal who is saying there is no creator, he's also created. So where he gets this idea, there is no creator?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "The person who denies that there is a creator is himself created, so his very idea that there is no creator is self-contradictory.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 1",
+      "basis_chunk_ids": [
+        "760604_MW_LOS_ANGELES_S01_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760604_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated; conversational authority limits weight.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "760604_MW_LOS_ANGELES_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Animal also knows that he's created by another dog. Otherwise why the little, what is called, cub, puppy, goes up to the mother?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Even an animal knows it was created by a parent, as shown by a puppy going to its mother; thus recognition of being created is natural even below the human level.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 3",
+      "basis_chunk_ids": [
+        "760604_MW_LOS_ANGELES_S01_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760604_MW_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Psychology",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated with illustrative example.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "760604_MW_LOS_ANGELES_S01_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "apart from Christian or Hindu, the general mass of people, how they can say that there is no creator? From common sense.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Independent of religious affiliation, common sense itself shows that people cannot legitimately say there is no creator.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 5",
+      "basis_chunk_ids": [
+        "760604_MW_LOS_ANGELES_S01_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760604_MW_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit claim; conversational weight.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "760604_MW_LOS_ANGELES_S01_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "You can avoid the creator, but you cannot say there is no creator.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "One may avoid or refuse to accept the creator's authority, but one cannot legitimately say there is no creator.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turns 10 & 12",
+      "basis_chunk_ids": [
+        "760604_MW_LOS_ANGELES_S01_IC_004",
+        "760604_MW_LOS_ANGELES_S01_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760604_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated repeatedly; conversational weight.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "760604_MW_LOS_ANGELES_S01_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "we have to challenge all these rascals. ... if they are actually serious, then they'll accept knowledge.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "The atheistic materialists must be challenged; those who are genuinely serious about reality will accept transcendental knowledge.",
+      "claim_type": "application",
+      "source_text_reference": "S01 turns 17 & 21",
+      "basis_chunk_ids": [
+        "760604_MW_LOS_ANGELES_S01_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760604_MW_LOS_ANGELES_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear preaching-application claim; conversational weight.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "760604_MW_LOS_ANGELES_S01_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "you are not coming from atom; you are coming from your father. ... not from the atom.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "A person does not come from the atom but from his father; therefore the theory that the atom is the original source of everything fails on practical experience.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 29",
+      "basis_chunk_ids": [
+        "760604_MW_LOS_ANGELES_S01_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760604_MW_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit refutation of the in-segment atom claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "760604_MW_LOS_ANGELES_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "760604_MW_LOS_ANGELES_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "760604_MW_LOS_ANGELES_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760604_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct turn-to-claim link.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760604_MW_LOS_ANGELES_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "760604_MW_LOS_ANGELES_S01_T003",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "760604_MW_LOS_ANGELES_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760604_MW_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct turn-to-claim link.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760604_MW_LOS_ANGELES_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "760604_MW_LOS_ANGELES_S01_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "760604_MW_LOS_ANGELES_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760604_MW_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct turn-to-claim link.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760604_MW_LOS_ANGELES_S01_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "760604_MW_LOS_ANGELES_S01_T010",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "760604_MW_LOS_ANGELES_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turns 10 & 12",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760604_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct turn-to-claim link.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760604_MW_LOS_ANGELES_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "760604_MW_LOS_ANGELES_S01_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "760604_MW_LOS_ANGELES_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turns 12 & 14",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "760604_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy explicitly illustrates the undeniability claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760604_MW_LOS_ANGELES_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "760604_MW_LOS_ANGELES_S01_T017",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "760604_MW_LOS_ANGELES_S01_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turns 17 & 21",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760604_MW_LOS_ANGELES_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct turn-to-claim link.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760604_MW_LOS_ANGELES_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "760604_MW_LOS_ANGELES_S01_CL_004",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "Concept_AtheistDenialOfCreator",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 10 & 12",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760604_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim explicitly refutes the no-creator view.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760604_MW_LOS_ANGELES_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "760604_MW_LOS_ANGELES_S01_T029",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "760604_MW_LOS_ANGELES_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 29",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760604_MW_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct turn-to-claim link.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760604_MW_LOS_ANGELES_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "760604_MW_LOS_ANGELES_S01_CL_006",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "Concept_AtomAsSourceOfEverything",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 29",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760604_MW_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim explicitly refutes the atom-as-source view.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760604_MW_LOS_ANGELES_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "760604_MW_LOS_ANGELES_S01_CL_006",
+      "source_node_type": "Claim",
+      "relationship_type": "IS_SUPPORTED_BY",
+      "target_node_id": "Concept_OriginFromFather",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 29",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760604_MW_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "The parental-origin fact grounds the refutation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760604_MW_LOS_ANGELES_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "760604_MW_LOS_ANGELES_S01_CL_003",
+      "source_node_type": "Claim",
+      "relationship_type": "IS_SUPPORTED_BY",
+      "target_node_id": "Concept_CommonSense",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760604_MW_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Common sense cited as the basis for the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760604_MW_LOS_ANGELES_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "760604_MW_LOS_ANGELES_S01_CL_001",
+      "source_node_type": "Claim",
+      "relationship_type": "REFERENCES",
+      "target_node_id": "Concept_SupremeCreator",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760604_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim centers on the existence of the creator.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760604_MW_LOS_ANGELES_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "760604_MW_LOS_ANGELES_S01_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "REPRESENTS",
+      "target_node_id": "Concept_SupremeCreator",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 12 & 14",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "760604_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "The undeniable government maps to the undeniable creator.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Analogy source-domain (government) represents target-domain (creator).",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760604_MW_LOS_ANGELES_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "760604_MW_LOS_ANGELES_S01_INS_002",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_TranscendentalKnowledge",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 17 & 21",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760604_MW_LOS_ANGELES_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction to challenge and distribute knowledge targets transcendental knowledge.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760604_MW_LOS_ANGELES_S01_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "760604_MW_LOS_ANGELES_S01_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "760604_MW_LOS_ANGELES_S01_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S01",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "760604_MW_LOS_ANGELES_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turns 1, 10, 12, 14",
+      "canonical_source_reference": "Morning Walk, LA, 1976-06-04, S01",
+      "raw_text_pointer": "He is created, this rascal who is saying there is no creator... You can avoid the creator, but you cannot say there is no creator.",
+      "short_evidence_phrase": "You cannot say there is no creator",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim statements present in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "760604_MW_LOS_ANGELES_S01_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 5",
+      "canonical_source_reference": "Morning Walk, LA, 1976-06-04, S01",
+      "raw_text_pointer": "how they can say that there is no creator? From common sense.",
+      "short_evidence_phrase": "From common sense",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim statement present.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "760604_MW_LOS_ANGELES_S01_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 29",
+      "canonical_source_reference": "Morning Walk, LA, 1976-06-04, S01",
+      "raw_text_pointer": "you are not coming from atom; you are coming from your father.",
+      "short_evidence_phrase": "coming from your father, not from the atom",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim statement present.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "760604_MW_LOS_ANGELES_S01_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turns 17 & 21",
+      "canonical_source_reference": "Morning Walk, LA, 1976-06-04, S01",
+      "raw_text_pointer": "we have to challenge all these rascals. ... if they are actually serious, then they'll accept knowledge.",
+      "short_evidence_phrase": "challenge all these rascals; serious will accept knowledge",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 83,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim statements present.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "760604_MW_LOS_ANGELES_S01_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 3",
+      "canonical_source_reference": "Morning Walk, LA, 1976-06-04, S01",
+      "raw_text_pointer": "Animal also knows that he's created by another dog. ... why the little ... puppy, goes up to the mother?",
+      "short_evidence_phrase": "Animal also knows that he's created",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim statement present.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [],
+  "analogies": [
+    {
+      "analogy_id": "760604_MW_LOS_ANGELES_S01_ANALOGY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Outlaw disregarding the government",
+      "source_domain": "Government and outlaws",
+      "target_domain": "The creator and atheists",
+      "analogy_summary": "Just as outlaws may say they do not care for the government yet cannot deny that a government exists, so atheists may refuse the creator's authority yet cannot deny that the creator exists.",
+      "illustrates_claim_ids": [
+        "760604_MW_LOS_ANGELES_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_Government",
+        "Concept_SupremeCreator",
+        "Concept_AtheistDenialOfCreator"
+      ],
+      "source_text_reference": "S01 turns 12 & 14",
+      "limitations": "The government is a created, finite institution, whereas the creator is the ultimate, uncreated cause; the analogy illustrates undeniability of existence, not equivalence of nature.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy explicitly stated in segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "760604_MW_LOS_ANGELES_S01_REFUTEDVIEW_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "There is no creator",
+      "view_summary": "The atheistic/materialist position that there is no creator of the world.",
+      "who_or_what_holds_view": "Atheistic scientists / materialists (referred to as 'rascals')",
+      "refuted_by_claim_ids": [
+        "760604_MW_LOS_ANGELES_S01_CL_001",
+        "760604_MW_LOS_ANGELES_S01_CL_004"
+      ],
+      "corrected_view_claim_ids": [
+        "760604_MW_LOS_ANGELES_S01_CL_003"
+      ],
+      "source_text_reference": "S01 turns 1, 5, 10, 12",
+      "refutation_reason": "The denier is himself created, and common sense plus practical experience show everything that exists is created; one may avoid the creator but cannot deny His existence.",
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "View clearly stated and refuted within segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "760604_MW_LOS_ANGELES_S01_REFUTEDVIEW_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "The atom is the eternal, original source of everything",
+      "view_summary": "The materialist theory that the atom (a little particle) is eternal and the origin of everything.",
+      "who_or_what_holds_view": "Materialist scientists (reported by Rāmeśvara in S01 turns 26, 28)",
+      "refuted_by_claim_ids": [
+        "760604_MW_LOS_ANGELES_S01_CL_006"
+      ],
+      "corrected_view_claim_ids": [
+        "760604_MW_LOS_ANGELES_S01_CL_006"
+      ],
+      "source_text_reference": "S01 turns 26, 28, 29",
+      "refutation_reason": "Practical experience shows a person comes from his father, not from an atom; thus the atom cannot be the original source.",
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Ontology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "View reported by audience and refuted by Prabhupāda within segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [],
+  "instructions": [
+    {
+      "instruction_id": "760604_MW_LOS_ANGELES_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Understand that one may refuse to accept the creator's authority, but one cannot legitimately deny that a creator exists.",
+      "basis_claim_ids": [
+        "760604_MW_LOS_ANGELES_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_SupremeCreator",
+        "Concept_AtheistDenialOfCreator"
+      ],
+      "source_text_reference": "S01 turns 10 & 12",
+      "application_domains": [
+        "preaching_content",
+        "spiritual_counseling",
+        "devotee_training"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear understanding instruction implied by repeated statement; conversational weight.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "760604_MW_LOS_ANGELES_S01_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760604_MW_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "Challenge the atheistic materialists by presenting transcendental knowledge, understanding that those genuinely serious about reality will accept it.",
+      "basis_claim_ids": [
+        "760604_MW_LOS_ANGELES_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_TranscendentalKnowledge",
+        "Concept_AtheistDenialOfCreator"
+      ],
+      "source_text_reference": "S01 turns 17 & 21",
+      "application_domains": [
+        "preaching_content",
+        "devotee_training",
+        "book_distribution"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit preaching instruction; conversational weight.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [],
+  "domain_tags": [
+    "Theology / Bhagavat-tattva",
+    "Ontology",
+    "Epistemology",
+    "Comparative Philosophy",
+    "Modern Commentary Layer",
+    "Preaching and Mission Layer",
+    "Psychology",
+    "Anthropology of Life Forms",
+    "Leadership and Political Science"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "760604_MW_LOS_ANGELES_S01_SVF_001",
+      "topic": "God as creator (Bhagavat-tattva)",
+      "detail": "Segment asserts the undeniability of the Supreme Creator. Content is doctrinally consistent and supportive, but authority is conversational (P0C) and cannot define siddhānta.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "scriptural_source_nodes",
+      "description": "No scripture is quoted, paraphrased, or cited in this target segment. Rāmeśvara mentions Bhagavad-gītā and Śrīmad-Bhāgavatam by title only (as books Prabhupāda brought), which is a reference to the works as a preaching context, not a verse quotation; no verse text is present.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "No ordered/causal/transformational sequence is present in this segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "stories_or_events",
+      "layer_or_field": "stories_or_events",
+      "description": "No narrative incident, anecdote, or līlā is told in this segment; only an analogy (outlaw/government) is given, captured under analogies.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "sanskrit_terms",
+      "layer_or_field": "sanskrit_terms",
+      "description": "No substantive Sanskrit term or verse synonym line appears; only editorial brackets (japa, break) which are not extractable terms.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "Timestamps are null in the input; timestamp_status is PENDING_ALIGNMENT. Segment ids preserved for later alignment.",
+      "impact": "low",
+      "action_required": "later_timestamp_alignment"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment discusses God as the Supreme Creator (Bhagavat-tattva). Content is supportive and doctrinally safe; flagged for awareness, not escalation. Authority correctly capped at P0C.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "scriptural_source_nodes, process_chains, stories_or_events, and sanskrit_terms are empty; reasons recorded in source_gap_report. Titles BG/SB are mentioned but not quoted.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "CROSS_SEGMENT_ANSWER_PENDING",
+      "detail": "Prabhupāda's phrase 'That we shall see later on, how you can neglect government' (turn 14) forward-references later discussion; recorded as cross_segment_link_candidate.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "The atom discussion at end of S01 (turns 26-29) continues into S02 (Tamāla Kṛṣṇa: 'How do you say everything comes from the atom?'). Recorded as cross_segment_link_candidate.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "The manifest metadata block lists authority_family SRILA_PRABHUPADA_PRIMARY with code P0C, and the per-turn input marks Prabhupāda turns as P0B. Per the mandatory inherited-authority rule for RC/MW/IV units, all nodes were emitted as P0C / SRILA_PRABHUPADA_CONVERSATIONAL. A human may review whether any statement warrants higher tier; pipeline took no action.",
+      "severity": "medium",
+      "review_required": true
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 1,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 0,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "NOT_APPLICABLE",
+    "citation_occurrence_normalization_status": "NOT_APPLICABLE",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "NOT_APPLICABLE",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P2_MEDIUM",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority inheritance rule applied: input per-turn P0B overridden to P0C per RC/MW/IV manifest rule; escalation suggestion logged for human review.",
+      "input_file_trace fields are empty as the input did not supply file-level offsets."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "760604_MW_LOS_ANGELES_S01_XLINK_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "760604_MW_LOS_ANGELES_S01_IC_007",
+      "to_segment_id": "760604_MW_LOS_ANGELES_S02",
+      "to_reference_hint": "Tamāla Kṛṣṇa: 'How do you say everything comes from the atom?' — the atom-origin discussion continues.",
+      "evidence_span_or_pointer": "S01 turns 26-29 (atom as source) continue into S02 opening turns.",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit topical continuation across the segment boundary.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "760604_MW_LOS_ANGELES_S01_XLINK_002",
+      "link_type": "refers_forward_to",
+      "from_node_id": "760604_MW_LOS_ANGELES_S01_T014",
+      "to_segment_id": "760604_MW_LOS_ANGELES_S02",
+      "to_reference_hint": "Prabhupāda: 'That we shall see later on, how you can neglect government.' — forward reference to later discussion.",
+      "evidence_span_or_pointer": "S01 turn 14: 'That we shall see later on, how you can neglect government.'",
+      "confidence_score_percent": 72,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Explicit forward reference but the exact target segment is not specified.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "Nothing emerged that the registered schema/domains cannot represent; the segment is a standard philosophical refutation dialogue (creator vs. no-creator, atom-origin) fully covered by existing domains, node, relationship, and chunk/claim types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "760604_MW_LOS_ANGELES_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "All segment-scoped IDs use the 760604_MW_LOS_ANGELES_S01 prefix. Concept IDs use canonical global registry naming (Concept_*) per global registry convention, as permitted for shared concept nodes."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "low",
+    "senior_review_required": false,
+    "safe_rewording_suggestion": null,
+    "notes": "Content affirms God as creator and refutes atheism/atomism; doctrinally safe. Authority correctly capped at P0C (conversational), so these statements support but do not define siddhānta."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Human review of authority tier (P0C vs per-turn P0B in input) recommended per logged escalation suggestion."
+    ],
+    "minor_improvements": [
+      "Populate input_file_trace offsets when file-level metadata becomes available.",
+      "Resolve the forward-reference target segment for 'we shall see later on' during the cross-segment linking pass."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "excellent",
+    "recommended_action": "approve_for_staging"
+  }
+}

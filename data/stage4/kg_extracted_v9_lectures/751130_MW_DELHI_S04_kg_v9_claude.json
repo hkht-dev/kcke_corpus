@@ -1,0 +1,2563 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_751130_MW_DELHI_S04",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "751130_MW_DELHI_S04",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "751130_MW_DELHI.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_751130_MW_DELHI_S04",
+    "lecture_id": "751130_MW_DELHI",
+    "title": "Morning Walk",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "751130_MW_DELHI_S04",
+    "segment_index": 4,
+    "total_segments": 4,
+    "previous_segment_id": "751130_MW_DELHI_S03",
+    "next_segment_id": null,
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 751130_MW_DELHI_S04>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 751130_MW_DELHI_S04>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": "Morning Walk",
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with occasional Sanskrit verse quotation and a few Hindi/Indian terms (crore, paisa, kalākendra referenced in earlier segments).",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary); audience devotees (Harikeśa, Ambarīṣa, Gopāla Kṛṣṇa, Tejiyas, Haṁsadūta, Indian man 1)",
+    "section_type": "lecture_segment",
+    "date": "1975-11-30",
+    "place": "Delhi",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "751130_MW_DELHI / segment S04",
+    "canonical_source_reference": "Morning Walk, Delhi, November 30, 1975, segment 4",
+    "raw_text_ref": "751130_MW_DELHI_S04",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": "751130_MW_DELHI_S04",
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "751130_MW_DELHI",
+    "lecture_title": "Morning Walk",
+    "date_iso": "1975-11-30",
+    "location": "Delhi",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "751130_MW_DELHI_S04",
+    "segment_index": 4,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Target segment S04 of the Delhi morning walk, Nov 30 1975: conversation about the fatal yoga-trance death (carried from S03), poorly maintained government buildings and buses, DTC bus-rental corruption, ticketless travel, the Emergency, Dalmia's houses and atheist children, frequent ministerial changes and impending government collapse, movie stars entering politics, incompetent government exploiting citizens (with a quoted SB verse), and tax-clerk bribery.",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 75,
+    "speaker_turns": [
+      {
+        "turn_id": "751130_MW_DELHI_S04_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "The result is he's died.",
+        "source_text_reference": "S04 turn 2",
+        "input_file_trace": {
+          "paragraph_id_if_available": "751130_MW_DELHI_S04_T002"
+        }
+      },
+      {
+        "turn_id": "751130_MW_DELHI_S04_T016",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "How by Emergency you can make people honest?",
+        "source_text_reference": "S04 turn 16",
+        "input_file_trace": {
+          "paragraph_id_if_available": "751130_MW_DELHI_S04_T016"
+        }
+      },
+      {
+        "turn_id": "751130_MW_DELHI_S04_T030",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Means children are born by others. He feeds them, that's all. This is going on. [break] It is easily calculated that government will collapse very soon. They have made changes because they cannot manage.",
+        "source_text_reference": "S04 turn 30",
+        "input_file_trace": {
+          "paragraph_id_if_available": "751130_MW_DELHI_S04_T030"
+        }
+      },
+      {
+        "turn_id": "751130_MW_DELHI_S04_T034",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That means mismanagement. [break]",
+        "source_text_reference": "S04 turn 34",
+        "input_file_trace": {
+          "paragraph_id_if_available": "751130_MW_DELHI_S04_T034"
+        }
+      },
+      {
+        "turn_id": "751130_MW_DELHI_S04_T044",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "...the government will be incompetent, the more the citizens will be exploited. Ultimately the citizens will suffer. Because they will want money and plunder the citizens, they will be disgusted. Āchinna-dāra-draviṇ gacchanti giri-kānanam. [break]",
+        "source_text_reference": "S04 turn 44",
+        "input_file_trace": {
+          "paragraph_id_if_available": "751130_MW_DELHI_S04_T044"
+        }
+      }
+    ],
+    "transcript_ref": "751130_MW_DELHI_S04",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_751130_MW_DELHI_S04_SEG",
+      "node_type": "LectureSegment",
+      "label": "Delhi Morning Walk 1975-11-30 Segment 4",
+      "work_id": "751130_MW_DELHI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "parent_node_id": "751130_MW_DELHI",
+      "source_text_reference": "751130_MW_DELHI_S04",
+      "canonical_source_reference": "Morning Walk, Delhi, November 30, 1975, segment 4",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and markers explicitly supplied.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04"
+      }
+    },
+    {
+      "source_structure_node_id": "LECTURE_751130_MW_DELHI_S04_T016",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 16",
+      "work_id": "751130_MW_DELHI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 16,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "parent_node_id": "LECTURE_751130_MW_DELHI_S04_SEG",
+      "source_text_reference": "S04 turn 16",
+      "canonical_source_reference": "Morning Walk, Delhi, Nov 30 1975, turn 16",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T016"
+      }
+    },
+    {
+      "source_structure_node_id": "LECTURE_751130_MW_DELHI_S04_T030",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 30",
+      "work_id": "751130_MW_DELHI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 30,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "parent_node_id": "LECTURE_751130_MW_DELHI_S04_SEG",
+      "source_text_reference": "S04 turn 30",
+      "canonical_source_reference": "Morning Walk, Delhi, Nov 30 1975, turn 30",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T030"
+      }
+    },
+    {
+      "source_structure_node_id": "LECTURE_751130_MW_DELHI_S04_T044",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 44 (quotes SB verse)",
+      "work_id": "751130_MW_DELHI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 44,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "parent_node_id": "LECTURE_751130_MW_DELHI_S04_SEG",
+      "source_text_reference": "S04 turn 44",
+      "canonical_source_reference": "Morning Walk, Delhi, Nov 30 1975, turn 44",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; turn opens mid-sentence after a break.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T044"
+      }
+    },
+    {
+      "source_structure_node_id": "LECTURE_751130_MW_DELHI_S04_T002",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 2 (yoga-death comment, cross-segment)",
+      "work_id": "751130_MW_DELHI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "parent_node_id": "LECTURE_751130_MW_DELHI_S04_SEG",
+      "source_text_reference": "S04 turn 2",
+      "canonical_source_reference": "Morning Walk, Delhi, Nov 30 1975, turn 2",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; referent (yogi who died in trance) lies in S03 context.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T002"
+      }
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_751130_MW_DELHI_S04_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "How by Emergency you can make people honest?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "parent_ref": "LECTURE_751130_MW_DELHI_S04_T016",
+      "parent_paragraph_id": "751130_MW_DELHI_S04_T016",
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "How by Emergency you can make people honest?",
+      "source_text_reference": "S04 turn 16",
+      "summary": "Prabhupāda's rhetorical challenge that external state coercion (the Emergency) cannot produce genuine honesty.",
+      "answers_questions": [
+        "Can imposed fear/legislation make people honest?"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Ethics and Character",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_751130_MW_DELHI_S04_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_751130_MW_DELHI_S04_REL_001",
+        "LECTURE_751130_MW_DELHI_S04_REL_012"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S04 turn 16",
+      "addressed_to": "Gopāla Kṛṣṇa",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Teaching point is clearly intended but stated as a rhetorical question, so the affirmative claim is lightly inferred.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T016"
+      }
+    },
+    {
+      "chunk_id": "LECTURE_751130_MW_DELHI_S04_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "...the government will be incompetent, the more the citizens will be exploited. Ultimately the citizens will suffer. Because they will want money and plunder the citizens, they will be disgusted. Āchinna-dāra-draviṇ gacchanti giri-kānanam.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "parent_ref": "LECTURE_751130_MW_DELHI_S04_T044",
+      "parent_paragraph_id": "751130_MW_DELHI_S04_T044",
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "...the government will be incompetent, the more the citizens will be exploited. Ultimately the citizens will suffer. Because they will want money and plunder the citizens, they will be disgusted. Āchinna-dāra-draviṇ gacchanti giri-kānanam.",
+      "source_text_reference": "S04 turn 44",
+      "summary": "An incompetent, money-hungry government exploits and plunders citizens, who ultimately suffer and become disgusted; supported by a Śrīmad-Bhāgavatam verse on citizens abandoning home for the forest.",
+      "answers_questions": [
+        "What happens to citizens under an incompetent, greedy government?"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Sociology",
+        "Economics",
+        "Eschatology",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_751130_MW_DELHI_S04_CL_002",
+        "LECTURE_751130_MW_DELHI_S04_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_751130_MW_DELHI_S04_REL_002",
+        "LECTURE_751130_MW_DELHI_S04_REL_003",
+        "LECTURE_751130_MW_DELHI_S04_REL_007",
+        "LECTURE_751130_MW_DELHI_S04_REL_008"
+      ],
+      "process_chain_ids": [
+        "LECTURE_751130_MW_DELHI_S04_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S04 turn 44",
+      "addressed_to": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated by Prabhupāda and reinforced by a quoted verse; verse reference itself needs verification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T044"
+      }
+    },
+    {
+      "chunk_id": "LECTURE_751130_MW_DELHI_S04_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "It is easily calculated that government will collapse very soon. They have made changes because they cannot manage. ... That means mismanagement.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "parent_ref": "LECTURE_751130_MW_DELHI_S04_T030",
+      "parent_paragraph_id": "751130_MW_DELHI_S04_T030",
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "It is easily calculated that government will collapse very soon. They have made changes because they cannot manage. [...] That means mismanagement.",
+      "source_text_reference": "S04 turns 30, 34",
+      "summary": "Prabhupāda judges that a government which cannot manage and keeps changing its ministers is mismanaged and will soon collapse.",
+      "answers_questions": [
+        "What does frequent change of ministers indicate about a government?"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_751130_MW_DELHI_S04_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_751130_MW_DELHI_S04_REL_014",
+        "LECTURE_751130_MW_DELHI_S04_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S04 turns 30, 34",
+      "addressed_to": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim built across two adjacent Prabhupāda turns separated by a short interjection; both turns explicit.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T030"
+      }
+    },
+    {
+      "chunk_id": "LECTURE_751130_MW_DELHI_S04_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": true,
+      "no_claim_extracted_reason": "The referent of 'he' (the yogi who died in a two-day trance) lies in S03 context; extracting a claim here would require context-only support, which is forbidden. Handled via cross_segment_link_candidate.",
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "The result is he's died.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "parent_ref": "LECTURE_751130_MW_DELHI_S04_T002",
+      "parent_paragraph_id": "751130_MW_DELHI_S04_T002",
+      "chunk_sequence_number": 4,
+      "chunk_type": "OTHER",
+      "chunk_text_or_pointer": "The result is he's died.",
+      "source_text_reference": "S04 turn 2",
+      "summary": "Prabhupāda restates that the man (a yogi, per S03) died as the result of his practice; subject supplied only by prior-segment context.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S04 turn 2",
+      "addressed_to": "Harikeśa",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "In-segment wording is clear but its subject depends on the read-only prior segment; no claim emitted by rule.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T002"
+      }
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_751130_MW_DELHI_S04_SKT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "dāra",
+      "legacy_transliteration": "dara",
+      "base_form": "dāra",
+      "english_gloss": "wife",
+      "grammar_note": "Part of the compound ācchinna-dāra-draviṇa (whose wife and wealth are taken away).",
+      "source_text_reference": "S04 turn 44 (quoted verse)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_StatePlunderOfCitizens"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_751130_MW_DELHI_S04_SKT_002"
+      ],
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Gloss standard, but the quoted line is partial/possibly garbled in transcription.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T044"
+      }
+    },
+    {
+      "term_id": "LECTURE_751130_MW_DELHI_S04_SKT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "draviṇa",
+      "legacy_transliteration": "dravina",
+      "base_form": "draviṇa",
+      "english_gloss": "wealth, property",
+      "grammar_note": "Part of the compound ācchinna-dāra-draviṇa.",
+      "source_text_reference": "S04 turn 44 (quoted verse)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_StatePlunderOfCitizens"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_751130_MW_DELHI_S04_SKT_001"
+      ],
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Gloss standard, but the quoted line is partial/possibly garbled in transcription.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T044"
+      }
+    },
+    {
+      "term_id": "LECTURE_751130_MW_DELHI_S04_SKT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "giri-kānanam",
+      "legacy_transliteration": "giri-kananam",
+      "base_form": "giri-kānana",
+      "english_gloss": "the mountains and forests",
+      "grammar_note": "giri (mountain) + kānana (forest); destination of citizens who abandon home.",
+      "source_text_reference": "S04 turn 44 (quoted verse)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_StatePlunderOfCitizens",
+        "Concept_CitizenSuffering"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Gloss standard, but the quoted line is partial/possibly garbled in transcription.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T044"
+      }
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_IncompetentGovernment",
+      "label": "Incompetent government",
+      "type": "modern_concept",
+      "aliases": [
+        "bad governance",
+        "incompetent administration"
+      ],
+      "sanskrit_labels": [],
+      "description": "A government lacking the competence to manage its affairs, which Prabhupāda links to greater exploitation of citizens.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 44"
+      ],
+      "source_occurrence_refs": [
+        "S04 turn 44",
+        "S04 turn 30"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751130_MW_DELHI_S04_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_751130_MW_DELHI_S04_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_751130_MW_DELHI_S04_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BadGovernance",
+        "Concept_IncompetentLeadership"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly named and used by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T044"
+      }
+    },
+    {
+      "concept_id": "Concept_CitizenExploitation",
+      "label": "Exploitation of citizens",
+      "type": "domain_concept",
+      "aliases": [
+        "exploitation of the public"
+      ],
+      "sanskrit_labels": [],
+      "description": "The exploitation of citizens that increases as a government becomes more incompetent.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 44"
+      ],
+      "source_occurrence_refs": [
+        "S04 turn 44"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751130_MW_DELHI_S04_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_751130_MW_DELHI_S04_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_751130_MW_DELHI_S04_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Sociology",
+        "Economics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Exploitation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T044"
+      }
+    },
+    {
+      "concept_id": "Concept_CitizenSuffering",
+      "label": "Suffering of citizens",
+      "type": "state",
+      "aliases": [
+        "public suffering"
+      ],
+      "sanskrit_labels": [],
+      "description": "The ultimate suffering of citizens resulting from exploitation and plunder by an incompetent government.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 44"
+      ],
+      "source_occurrence_refs": [
+        "S04 turn 44"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_751130_MW_DELHI_S04_SKT_003"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_751130_MW_DELHI_S04_CL_002",
+        "LECTURE_751130_MW_DELHI_S04_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_751130_MW_DELHI_S04_EV_002",
+        "LECTURE_751130_MW_DELHI_S04_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_751130_MW_DELHI_S04_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Leadership and Political Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Suffering"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated ('Ultimately the citizens will suffer').",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T044"
+      }
+    },
+    {
+      "concept_id": "Concept_StatePlunderOfCitizens",
+      "label": "Plunder of citizens by the state",
+      "type": "domain_concept",
+      "aliases": [
+        "state plunder",
+        "government plunder"
+      ],
+      "sanskrit_labels": [],
+      "description": "A money-hungry government plundering its citizens, after which (per the quoted verse) the people abandon home and wealth for the forests.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 44"
+      ],
+      "source_occurrence_refs": [
+        "S04 turn 44"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_751130_MW_DELHI_S04_SKT_001",
+        "LECTURE_751130_MW_DELHI_S04_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_751130_MW_DELHI_S04_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_751130_MW_DELHI_S04_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_751130_MW_DELHI_S04_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Economics",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Exploitation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated by Prabhupāda and tied to a quoted verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T044"
+      }
+    },
+    {
+      "concept_id": "Concept_PoliticalMismanagement",
+      "label": "Political mismanagement",
+      "type": "modern_concept",
+      "aliases": [
+        "mismanagement",
+        "government mismanagement"
+      ],
+      "sanskrit_labels": [],
+      "description": "Government mismanagement evidenced by frequently changing ministers, which Prabhupāda identifies as a cause of impending collapse.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turns 30, 34"
+      ],
+      "source_occurrence_refs": [
+        "S04 turns 30, 34"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751130_MW_DELHI_S04_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_751130_MW_DELHI_S04_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Mismanagement"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named ('That means mismanagement').",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T034"
+      }
+    },
+    {
+      "concept_id": "Concept_GovernmentCollapse",
+      "label": "Government collapse",
+      "type": "modern_concept",
+      "aliases": [
+        "fall of government"
+      ],
+      "sanskrit_labels": [],
+      "description": "The imminent collapse of a government that cannot manage its affairs.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 30"
+      ],
+      "source_occurrence_refs": [
+        "S04 turn 30"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751130_MW_DELHI_S04_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_751130_MW_DELHI_S04_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly predicted by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T030"
+      }
+    },
+    {
+      "concept_id": "Concept_IndianEmergency1975",
+      "label": "The Emergency (India, 1975)",
+      "type": "modern_concept",
+      "aliases": [
+        "Emergency",
+        "state of emergency"
+      ],
+      "sanskrit_labels": [],
+      "description": "The 1975 Indian Emergency, cited in conversation as having made people outwardly behave through fear; Prabhupāda challenges that it can make people genuinely honest.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 16"
+      ],
+      "source_occurrence_refs": [
+        "S04 turns 15, 16"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751130_MW_DELHI_S04_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_751130_MW_DELHI_S04_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Modern Commentary Layer",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named in the conversation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T016"
+      }
+    },
+    {
+      "concept_id": "Concept_MoralHonesty",
+      "label": "Honesty",
+      "type": "domain_concept",
+      "aliases": [
+        "moral honesty",
+        "genuine honesty"
+      ],
+      "sanskrit_labels": [],
+      "description": "Genuine inner honesty, which Prabhupāda argues cannot be produced by external coercion such as the Emergency.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 16"
+      ],
+      "source_occurrence_refs": [
+        "S04 turn 16"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751130_MW_DELHI_S04_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_751130_MW_DELHI_S04_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ethics and Character",
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Honesty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Honesty is the explicit subject of Prabhupāda's rhetorical challenge.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T016"
+      }
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_751130_MW_DELHI_S04_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "How by Emergency you can make people honest?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "claim_text": "External state coercion such as the Emergency cannot make people genuinely honest.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S04 turn 16",
+      "basis_chunk_ids": [
+        "LECTURE_751130_MW_DELHI_S04_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751130_MW_DELHI_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Leadership and Political Science",
+        "Modern Commentary Layer"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S04 turn 16",
+      "addressed_to": "Gopāla Kṛṣṇa",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 76,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated as a rhetorical question; the affirmative claim is lightly inferred but the intent is clear in context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T016"
+      }
+    },
+    {
+      "claim_id": "LECTURE_751130_MW_DELHI_S04_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "...the government will be incompetent, the more the citizens will be exploited. Ultimately the citizens will suffer.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "claim_text": "The more incompetent a government is, the more its citizens are exploited, and ultimately the citizens suffer.",
+      "claim_type": "sociological",
+      "source_text_reference": "S04 turn 44",
+      "basis_chunk_ids": [
+        "LECTURE_751130_MW_DELHI_S04_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751130_MW_DELHI_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Sociology",
+        "Economics"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S04 turn 44",
+      "addressed_to": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly and explicitly stated by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T044"
+      }
+    },
+    {
+      "claim_id": "LECTURE_751130_MW_DELHI_S04_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "Because they will want money and plunder the citizens, they will be disgusted. Āchinna-dāra-draviṇ gacchanti giri-kānanam.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "claim_text": "Because an incompetent government wants money and plunders the citizens, the citizens become disgusted; as the Bhāgavatam states, with their wives and wealth taken away they go off to the mountains and forests.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn 44",
+      "basis_chunk_ids": [
+        "LECTURE_751130_MW_DELHI_S04_IC_002"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_751130_MW_DELHI_S04_EV_003"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Economics",
+        "Eschatology"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S04 turn 44",
+      "addressed_to": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated by Prabhupāda and backed by a quoted verse whose exact reference still needs verification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T044"
+      }
+    },
+    {
+      "claim_id": "LECTURE_751130_MW_DELHI_S04_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "It is easily calculated that government will collapse very soon. They have made changes because they cannot manage. ... That means mismanagement.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "claim_text": "A government that cannot manage its affairs — shown by frequently changing its ministers — is mismanaged and will soon collapse.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S04 turns 30, 34",
+      "basis_chunk_ids": [
+        "LECTURE_751130_MW_DELHI_S04_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751130_MW_DELHI_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Modern Commentary Layer"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S04 turns 30, 34",
+      "addressed_to": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim reassembled across two Prabhupāda turns (30 and 34) separated by a short interjection; both explicit.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T030"
+      }
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_751130_MW_DELHI_S04_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "source_node_id": "LECTURE_751130_MW_DELHI_S04_T016",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_751130_MW_DELHI_S04_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 16",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751130_MW_DELHI_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn directly carries this teaching point.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T016"
+      }
+    },
+    {
+      "relationship_id": "LECTURE_751130_MW_DELHI_S04_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "source_node_id": "LECTURE_751130_MW_DELHI_S04_T044",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_751130_MW_DELHI_S04_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 44",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751130_MW_DELHI_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn directly asserts this claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T044"
+      }
+    },
+    {
+      "relationship_id": "LECTURE_751130_MW_DELHI_S04_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "source_node_id": "LECTURE_751130_MW_DELHI_S04_T044",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_751130_MW_DELHI_S04_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 44",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751130_MW_DELHI_S04_EV_003"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn asserts this and cites a verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T044"
+      }
+    },
+    {
+      "relationship_id": "LECTURE_751130_MW_DELHI_S04_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "source_node_id": "LECTURE_751130_MW_DELHI_S04_T030",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_751130_MW_DELHI_S04_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turns 30, 34",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751130_MW_DELHI_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turns 30 and 34 carry this claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T030"
+      }
+    },
+    {
+      "relationship_id": "LECTURE_751130_MW_DELHI_S04_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "source_node_id": "Concept_IncompetentGovernment",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_CitizenExploitation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 44",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751130_MW_DELHI_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states incompetent government leads to more exploitation of citizens.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T044"
+      }
+    },
+    {
+      "relationship_id": "LECTURE_751130_MW_DELHI_S04_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "source_node_id": "Concept_CitizenExploitation",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_CitizenSuffering",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 44",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751130_MW_DELHI_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "'Ultimately the citizens will suffer' follows the exploitation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T044"
+      }
+    },
+    {
+      "relationship_id": "LECTURE_751130_MW_DELHI_S04_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "source_node_id": "Concept_IncompetentGovernment",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_StatePlunderOfCitizens",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 44",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751130_MW_DELHI_S04_EV_003"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "'Because they will want money and plunder the citizens' ties the greedy government to plunder.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T044"
+      }
+    },
+    {
+      "relationship_id": "LECTURE_751130_MW_DELHI_S04_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "source_node_id": "Concept_StatePlunderOfCitizens",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_CitizenSuffering",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 44",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_751130_MW_DELHI_S04_EV_003"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Eschatology",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Plunder leads to citizens being disgusted and abandoning home, per the quoted verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T044"
+      }
+    },
+    {
+      "relationship_id": "LECTURE_751130_MW_DELHI_S04_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "source_node_id": "Concept_PoliticalMismanagement",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_GovernmentCollapse",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turns 30, 34",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751130_MW_DELHI_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda links inability to manage (mismanagement) with imminent collapse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T030"
+      }
+    },
+    {
+      "relationship_id": "LECTURE_751130_MW_DELHI_S04_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "source_node_id": "Concept_IndianEmergency1975",
+      "source_node_type": "Concept",
+      "relationship_type": "CANNOT_PRODUCE",
+      "target_node_id": "Concept_MoralHonesty",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 16",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751130_MW_DELHI_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Represents Prabhupāda's rhetorical point; relationship verb CANNOT_PRODUCE is non-standard and flagged for review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard relationship verb; proposed for the registry. See validation_warnings.",
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T016"
+      }
+    },
+    {
+      "relationship_id": "LECTURE_751130_MW_DELHI_S04_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "source_node_id": "LECTURE_751130_MW_DELHI_S04_T044",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_751130_MW_DELHI_S04_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S04 turn 44",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_751130_MW_DELHI_S04_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda recites the verse within the turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T044"
+      }
+    },
+    {
+      "relationship_id": "LECTURE_751130_MW_DELHI_S04_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "source_node_id": "LECTURE_751130_MW_DELHI_S04_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_751130_MW_DELHI_S04_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 44",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_751130_MW_DELHI_S04_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Eschatology"
+      ],
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 75,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse is cited to support the claim; exact reference needs verification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T044"
+      }
+    },
+    {
+      "relationship_id": "LECTURE_751130_MW_DELHI_S04_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "source_node_id": "LECTURE_751130_MW_DELHI_S04_CL_001",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_751130_MW_DELHI_S04_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S04 turns 15, 16",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751130_MW_DELHI_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 76,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's rhetorical challenge refutes the audience view that the Emergency makes people honest.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T016"
+      }
+    },
+    {
+      "relationship_id": "LECTURE_751130_MW_DELHI_S04_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "source_node_id": "LECTURE_751130_MW_DELHI_S04_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_751130_MW_DELHI_S04_T044",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S04 turn 44",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment of the turn within the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T044"
+      }
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_751130_MW_DELHI_S04_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn 16",
+      "canonical_source_reference": "Morning Walk, Delhi, Nov 30 1975, turn 16",
+      "raw_text_pointer": "751130_MW_DELHI_S04_T016",
+      "short_evidence_phrase": "How by Emergency you can make people honest?",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 78,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation of Prabhupāda's words.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T016"
+      }
+    },
+    {
+      "evidence_id": "LECTURE_751130_MW_DELHI_S04_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn 44",
+      "canonical_source_reference": "Morning Walk, Delhi, Nov 30 1975, turn 44",
+      "raw_text_pointer": "751130_MW_DELHI_S04_T044",
+      "short_evidence_phrase": "the government will be incompetent, the more the citizens will be exploited. Ultimately the citizens will suffer.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation of Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T044"
+      }
+    },
+    {
+      "evidence_id": "LECTURE_751130_MW_DELHI_S04_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S04 turn 44 (quoted verse)",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam (reference needs verification)",
+      "raw_text_pointer": "751130_MW_DELHI_S04_T044",
+      "short_evidence_phrase": "Āchinna-dāra-draviṇ gacchanti giri-kānanam",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 72,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Verse recited by Prabhupāda but partial/possibly garbled; exact SB reference not confirmed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T044"
+      }
+    },
+    {
+      "evidence_id": "LECTURE_751130_MW_DELHI_S04_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turns 30, 34",
+      "canonical_source_reference": "Morning Walk, Delhi, Nov 30 1975, turns 30 and 34",
+      "raw_text_pointer": "751130_MW_DELHI_S04_T030;751130_MW_DELHI_S04_T034",
+      "short_evidence_phrase": "government will collapse very soon ... they cannot manage ... That means mismanagement.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation across two Prabhupāda turns.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T030"
+      }
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_751130_MW_DELHI_S04_CIT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "reference uncertain (candidate SB 12.2.9, needs verification)",
+      "citation_text_or_pointer": "751130_MW_DELHI_S04_T044",
+      "quoted_text_as_appears": "Āchinna-dāra-draviṇ gacchanti giri-kānanam",
+      "quoted_text_iast": "ācchinna-dāra-draviṇā ... gacchanti giri-kānanam",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "With their wives and wealth taken away, (the citizens) will go off to the mountains and forests.",
+      "citation_marker_text": null,
+      "appears_in_paragraph_id": "751130_MW_DELHI_S04_T044",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_751130_MW_DELHI_S04_T044"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_751130_MW_DELHI_S04_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_StatePlunderOfCitizens",
+        "Concept_CitizenSuffering"
+      ],
+      "normalized_reference_candidate": "SB_12_2_9",
+      "quoted_source_work_type": "purana",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": "Vyāsadeva / Śukadeva Gosvāmī",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "ācchinna-dāra-draviṇā",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Srimad-Bhagavatam (Prabhupada translation/purport)",
+      "canonical_passage_candidate_id": "SB_12_2_9",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 55,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S04 turn 44",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Verse clearly recited but partial/garbled in transcription; candidate reference SB 12.2.9 (Kali-yuga symptoms) plausible but unverified.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T044"
+      }
+    }
+  ],
+  "analogies": [],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_751130_MW_DELHI_S04_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Emergency enforcement makes people honest",
+      "view_summary": "The view, raised in conversation, that because of the Emergency people are behaving well (out of fear), the Emergency has made people honest.",
+      "who_or_what_holds_view": "Gopāla Kṛṣṇa (audience, reporting popular impression)",
+      "refuted_by_claim_ids": [
+        "LECTURE_751130_MW_DELHI_S04_CL_001"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_751130_MW_DELHI_S04_CL_001"
+      ],
+      "source_text_reference": "S04 turns 15, 16",
+      "refutation_reason": "Prabhupāda challenges that genuine honesty is internal and cannot be produced by externally imposed fear ('How by Emergency you can make people honest?'); fear produces only outward compliance, not honesty.",
+      "domain_tags": [
+        "Ethics and Character",
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 76,
+      "confidence_band": "medium",
+      "confidence_reason": "View is stated by an audience member and challenged by Prabhupāda's rhetorical question.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T015"
+      }
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_751130_MW_DELHI_S04_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "Incompetent government exploits citizens until they abandon home",
+      "process_type": "causal_sequence",
+      "source_text_reference": "S04 turn 44",
+      "central_claim_id": "LECTURE_751130_MW_DELHI_S04_CL_003",
+      "related_concept_ids": [
+        "Concept_IncompetentGovernment",
+        "Concept_CitizenExploitation",
+        "Concept_StatePlunderOfCitizens",
+        "Concept_CitizenSuffering"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Economics",
+        "Eschatology",
+        "Sociology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_751130_MW_DELHI_S04_PC_001_STEP_001",
+          "step_label": "incompetent government",
+          "step_description": "The government becomes more and more incompetent.",
+          "source_text_reference": "S04 turn 44",
+          "related_concept_ids": [
+            "Concept_IncompetentGovernment"
+          ],
+          "leads_to_step_id": "LECTURE_751130_MW_DELHI_S04_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_751130_MW_DELHI_S04_PC_001_STEP_002",
+          "step_label": "citizens exploited / plundered",
+          "step_description": "Wanting money, the government exploits and plunders the citizens.",
+          "source_text_reference": "S04 turn 44",
+          "related_concept_ids": [
+            "Concept_CitizenExploitation",
+            "Concept_StatePlunderOfCitizens"
+          ],
+          "leads_to_step_id": "LECTURE_751130_MW_DELHI_S04_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_751130_MW_DELHI_S04_PC_001_STEP_003",
+          "step_label": "citizens disgusted and suffer",
+          "step_description": "The citizens become disgusted and ultimately suffer.",
+          "source_text_reference": "S04 turn 44",
+          "related_concept_ids": [
+            "Concept_CitizenSuffering"
+          ],
+          "leads_to_step_id": "LECTURE_751130_MW_DELHI_S04_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_751130_MW_DELHI_S04_PC_001_STEP_004",
+          "step_label": "abandon home for the forest",
+          "step_description": "Having lost wives and wealth, the people abandon home and go to the mountains and forests (per the quoted Bhāgavatam verse).",
+          "source_text_reference": "S04 turn 44 (quoted verse)",
+          "related_concept_ids": [
+            "Concept_CitizenSuffering"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 76,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence is stated by Prabhupāda and reinforced by the quoted verse; verse reference needs verification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T044"
+      }
+    }
+  ],
+  "instructions": [],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_751130_MW_DELHI_S04_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "management_context",
+      "title_or_short_label": "DTC bus-rental corruption",
+      "narrator_or_speaker": "Tejiyas",
+      "speaker_status": "disciple",
+      "story_summary": "A man who rents buses to the Delhi Transportation Corporation at a rupee a kilometer still makes about forty paisa profit while the DTC loses money, because the corrupt workers sell off the spare parts; about forty percent of the buses are disabled from missing parts.",
+      "characters_or_persons": [
+        "an unnamed bus-rental businessman",
+        "DTC workers"
+      ],
+      "places": [
+        "Delhi",
+        "Delhi Transportation Corporation"
+      ],
+      "time_context": "1975",
+      "source_text_reference": "S04 turns 7, 9",
+      "teaching_purpose": "gives_management_context",
+      "related_claim_ids": [
+        "LECTURE_751130_MW_DELHI_S04_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_PoliticalMismanagement"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_751130_MW_DELHI_S04_IC_003"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Economics",
+        "Leadership and Political Science",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Clearly narrated by a disciple as context; non-authoritative anecdote.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Narrated by an audience member (disciple), not Śrīla Prabhupāda; serves only as illustrative modern context.",
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T007"
+      }
+    },
+    {
+      "story_id": "LECTURE_751130_MW_DELHI_S04_ST_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "practical_case",
+      "title_or_short_label": "Tax clerk solicits a bribe from businessmen",
+      "narrator_or_speaker": "Tejiyas",
+      "speaker_status": "disciple",
+      "story_summary": "In the tax division, clerks approach businessmen after their first application; the businessman gives a large sum (e.g. 500,000 rupees) and the clerk, thanking him, advises how to phrase matters to save tax, asking him not to reveal that the clerk told him.",
+      "characters_or_persons": [
+        "tax-division clerks",
+        "businessmen"
+      ],
+      "places": [
+        "Delhi"
+      ],
+      "time_context": "1975",
+      "source_text_reference": "S04 turn 45",
+      "teaching_purpose": "gives_management_context",
+      "related_claim_ids": [
+        "LECTURE_751130_MW_DELHI_S04_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_CitizenExploitation",
+        "Concept_StatePlunderOfCitizens"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_751130_MW_DELHI_S04_IC_002"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Economics",
+        "Leadership and Political Science",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 75,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Narrated by a disciple as context; the turn is partly cut off at segment end.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Audience-narrated anecdote; illustrative only.",
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T045"
+      }
+    },
+    {
+      "story_id": "LECTURE_751130_MW_DELHI_S04_ST_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751130_MW_DELHI_S04"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "dialogue_context",
+      "title_or_short_label": "R.K. Dalmia's houses, seven wives, and atheist children",
+      "narrator_or_speaker": "Tejiyas and Prabhupāda",
+      "speaker_status": "disciple",
+      "story_summary": "Passing a house belonging to R.K. Dalmia, the devotees note he kept three or four separate houses (spending a couple of hours in each) and had seven wives, a house for each; his children are avowed atheists. Prabhupāda remarks that such children are 'born by others' and he merely feeds them.",
+      "characters_or_persons": [
+        "R.K. Dalmia",
+        "his wives",
+        "his children"
+      ],
+      "places": [
+        "Delhi"
+      ],
+      "time_context": "1975",
+      "source_text_reference": "S04 turns 18-30",
+      "teaching_purpose": "establishes_dialogue_context",
+      "related_claim_ids": [],
+      "related_concept_ids": [],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Ethics and Character",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "senior_review_required": false,
+      "confidence_reason": "Observational dialogue context; Prabhupāda's closing remark is brief and context-bound.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Primarily observational conversation about a named individual; no doctrinal conclusion established.",
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T018"
+      }
+    }
+  ],
+  "domain_tags": [
+    "Leadership and Political Science",
+    "Sociology",
+    "Economics",
+    "Ethics and Character",
+    "Eschatology",
+    "Modern Commentary Layer",
+    "Comparative Philosophy",
+    "Scriptural Citation Layer"
+  ],
+  "siddhanta_validation_flags": [],
+  "source_gap_report": [
+    {
+      "gap_type": "analogies",
+      "layer_or_field": "analogies",
+      "description": "No analogy (comparison used to explain a principle) appears in this segment; the narratives present are stories/events, not analogies.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "instructions",
+      "layer_or_field": "instructions",
+      "description": "No explicit practical instruction, prescription, or application for conduct is given by Śrīla Prabhupāda in this segment; the teaching is diagnostic/critical rather than prescriptive.",
+      "impact": "low",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "question_nodes",
+      "layer_or_field": "question_nodes / answer_nodes",
+      "description": "No substantive audience question seeking teaching is directed to Śrīla Prabhupāda; audience turns are conversational remarks and narratives. Prabhupāda's rhetorical questions are modeled as claims, not Q&A pairs.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "OTHER",
+      "layer_or_field": "scriptural_source_nodes.source_reference",
+      "description": "The exact scriptural reference for the quoted verse 'ācchinna-dāra-draviṇā ... gacchanti giri-kānanam' could not be confirmed from the transcript alone; candidate SB 12.2.9 recorded with NEEDS_SOURCE_VERIFICATION.",
+      "impact": "medium",
+      "action_required": "verify_scriptural_reference"
+    },
+    {
+      "gap_type": "OTHER",
+      "layer_or_field": "timestamps",
+      "description": "No timestamps supplied (timestamp_status PENDING_ALIGNMENT); stable segment/turn IDs used instead. Confidence not penalized.",
+      "impact": "low",
+      "action_required": "align_timestamps_later"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "The target-segment input labeled Prabhupāda turns as authority_code P0B, but the lecture metadata and the mandatory inherited-authority rule classify this Morning Walk (MW) unit as P0C (SRILA_PRABHUPADA_PRIMARY, conversational, can_define_siddhanta=false). Per the override, P0C was applied to all Prabhupāda nodes; no P0B was emitted for lecture claims.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Relationship REL_012 uses verb CANNOT_PRODUCE (Concept_IndianEmergency1975 -> Concept_MoralHonesty) to represent Prabhupāda's negative rhetorical point. Proposed for registry review; closest existing verbs (LEADS_TO negated) do not capture the negation cleanly.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "INFERRED_RELATIONSHIP",
+      "detail": "Claim CL_001 and relationship REL_010/REL_012 are inferred from Prabhupāda's rhetorical question 'How by Emergency you can make people honest?' rather than an affirmative statement.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "Turn 2 ('The result is he's died.') refers to the yogi who died in a two-day trance, a story narrated in the prior segment S03. No claim emitted from context; a cross_segment_link_candidate was recorded instead.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "Segment contains non-speech markers [break], [heavy traffic noise], [loud noise of car horn], [pause], [end], and turn 44 opens mid-sentence after a break.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "analogies, instructions, question_nodes, and answer_nodes are empty; reasons recorded in source_gap_report.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "EMPTY_WITH_REASON",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 4,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 1,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "WARNING",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P2_MEDIUM",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Quoted verse reference unverified (candidate SB 12.2.9).",
+      "Non-standard relationship verb CANNOT_PRODUCE used and flagged.",
+      "Input turn authority labels (P0B) overridden to P0C per inherited-authority rule for MW units."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_751130_MW_DELHI_S04_XL_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_751130_MW_DELHI_S04_T002",
+      "to_segment_id": "751130_MW_DELHI_S03",
+      "to_reference_hint": "Yogi who locked himself in his room, went into a yogic trance, and was found dead two days later (Awake magazine story narrated by Harikeśa in S03).",
+      "evidence_span_or_pointer": "S04 turn 2: 'The result is he's died.' refers back to the yoga-trance death narrated in S03.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The pronoun 'he' and the topic are clearly continued from the immediately prior segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {
+        "paragraph_id_if_available": "751130_MW_DELHI_S04_T002"
+      }
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "One candidate relationship verb (negated causation) is proposed; otherwise the segment's mundane socio-political critique maps onto existing domains, node types, and chunk/claim types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [
+      {
+        "proposed_relationship_type": "CANNOT_PRODUCE",
+        "description": "Asserts that a source cause is incapable of producing a target effect/state (negated causation).",
+        "direction_rule": "incapable_cause -> effect_that_cannot_be_produced",
+        "closest_existing_relationship_type": "CAUSES / LEADS_TO",
+        "reason_for_addition": "Existing causal verbs are affirmative; Prabhupāda's point ('How by Emergency you can make people honest?') is explicitly a denial of causation, which no current verb captures without awkward negation.",
+        "example_edges_in_this_target_segment": [
+          "Concept_IndianEmergency1975 CANNOT_PRODUCE Concept_MoralHonesty"
+        ],
+        "source_text_reference": "S04 turn 16",
+        "evidence_span_or_pointer": "How by Emergency you can make people honest?",
+        "confidence_score_percent": 60,
+        "senior_review_required": false,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_751130_MW_DELHI_S04",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Node IDs are prefixed with LECTURE_751130_MW_DELHI_S04. Concept IDs use canonical registry naming (Concept_*) per global-concept-registry rule and are merge_candidates. Quoted-verse Sanskrit term and citation IDs carry the segment prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "REL_012 (CANNOT_PRODUCE verb pending vocabulary review)"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "low",
+    "senior_review_required": false,
+    "safe_rewording_suggestion": null,
+    "notes": "Content is socio-political critique plus one supporting SB verse; no sensitive tattva (rasa, guru-, jīva-, Kṛṣṇa-, avatāra-tattva, Māyāvāda, intimate līlā) is involved. The only caution is that these conversational statements are context-bound and must not be universalized; authority kept at P0C (can_define_siddhanta=false)."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Verify the exact scriptural reference for 'ācchinna-dāra-draviṇā ... gacchanti giri-kānanam' (candidate SB 12.2.9).",
+      "Review the proposed CANNOT_PRODUCE relationship verb for registry inclusion or replacement."
+    ],
+    "minor_improvements": [
+      "Align timestamps when available.",
+      "Confirm authority inheritance (P0C over input-labeled P0B) with a human reviewer."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

@@ -1,0 +1,4809 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_760501_RC1_FIJI_S02",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 97,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "760501_RC1_FIJI_S02",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "760501_RC1_FIJI.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_760501_RC1_FIJI_S02",
+    "lecture_id": "760501_RC1_FIJI",
+    "title": "Room Conversation",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "760501_RC1_FIJI_S02",
+    "segment_index": 2,
+    "total_segments": 4,
+    "previous_segment_id": "760501_RC1_FIJI_S01",
+    "next_segment_id": "760501_RC1_FIJI_S03",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 760501_RC1_FIJI_S02>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 760501_RC1_FIJI_S02>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [
+      "BG_2_7",
+      "BG_2_11",
+      "BG_14_18",
+      "BG_13_12",
+      "BG_13_8"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 85,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 97,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with quoted Sanskrit (IAST) verses from Bhagavad-gita.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); Gurukṛpā and Puṣṭa Kṛṣṇa (audience)",
+    "section_type": "qa_segment",
+    "date": "1976-05-01",
+    "place": "Fiji",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "760501_RC1_FIJI",
+    "canonical_source_reference": "Room Conversation, Fiji, May 1, 1976 — Segment S02",
+    "raw_text_ref": "LECTURE_760501_RC1_FIJI_S02 target markers",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": "760501_RC1_FIJI_S02",
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "760501_RC1_FIJI",
+    "lecture_title": "Room Conversation",
+    "date_iso": "1976-05-01",
+    "location": "Fiji",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "760501_RC1_FIJI_S02",
+    "segment_index": 2,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Target segment S02: dialogue between Gurukṛpā, Puṣṭa Kṛṣṇa (audience) and Śrīla Prabhupāda on Arjuna's lamentation (kārpaṇya-doṣa, BG 2.7), the learned not lamenting for the body (BG 2.11), destinations by the modes (BG 14.18), real knowledge beyond the body, and critique of Darwin and Freud as ignorance taken for knowledge (BG 13.12, 13.8).",
+    "verse_refs": [
+      "BG_2_7",
+      "BG_2_11",
+      "BG_14_18",
+      "BG_13_12",
+      "BG_13_8"
+    ],
+    "segment_discussed_refs": [
+      "BG_2_7",
+      "BG_2_11",
+      "BG_14_18",
+      "BG_13_12",
+      "BG_13_8"
+    ],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [
+      "BG_2_7",
+      "BG_2_11",
+      "BG_14_18",
+      "BG_13_12",
+      "BG_13_8"
+    ],
+    "basis_ref_confidence_score_percent": 90,
+    "speaker_turns": [
+      {
+        "turn_id": "760501_RC1_FIJI_S02_T001",
+        "speaker": "Gurukṛpā",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Arjuna asks also many questions.",
+        "source_text_reference": "S02 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760501_RC1_FIJI_S02_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Oh, yes. Kārpaṇya-doṣopahata... Bg. 2.7 ... Gatāsūn agatāsūṁś ca nānuśocanti paṇḍitāḥ Bg. 2.11 ... adho gacchanti tāmasāḥ, ūrdhvaṁ gacchanti sattva-sthāḥ Bg. 14.18 ... There are three status = up, down and the same.",
+        "source_text_reference": "S02 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760501_RC1_FIJI_S02_T003",
+        "speaker": "Puṣṭa Kṛṣṇa",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "General mass of people think that life is finished with this body. They're unaware of up or down...",
+        "source_text_reference": "S02 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760501_RC1_FIJI_S02_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Therefore... they're rascals. And for the rascals, the Bhagavad-gītā teaching is there. Learn! ... real knowledge begins, 'No, you are beyond this body.' ... They are accepting ignorance as knowledge.",
+        "source_text_reference": "S02 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760501_RC1_FIJI_S02_T005",
+        "speaker": "Puṣṭa Kṛṣṇa",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "confirmation",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes.",
+        "source_text_reference": "S02 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760501_RC1_FIJI_S02_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That is the defect. Therefore Kṛṣṇa consciousness movement is so essential. ... Darwin's theory, it is simply speculation on ignorance ... Freud's philosophy is the business of the hogs and dogs ... Tattva-jñānārtha-darśanam. Find out. The Thirteenth Chapter.",
+        "source_text_reference": "S02 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760501_RC1_FIJI_S02_T007",
+        "speaker": "Puṣṭa Kṛṣṇa",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Another line?",
+        "source_text_reference": "S02 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760501_RC1_FIJI_S02_T008",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "reading",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Find out amānitvam adambhitvam ahiṁsā kṣāntiḥ [Bg. 13.8], Thirteenth Chapter.",
+        "source_text_reference": "S02 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760501_RC1_FIJI_S02_T009",
+        "speaker": "Gurukṛpā",
+        "speaker_role": "reader",
+        "is_authoritative_teaching": false,
+        "turn_function": "reading",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "reader_context",
+        "turn_language_code": "sa",
+        "turn_script": "Latin",
+        "text_or_pointer": "adhyātma-jñāna-nityatvaṁ / tattva-jñānārtha-darśanam / etaj jñānam iti proktam / ajñānaṁ yad ato 'nyathā [Bg. 13.12]",
+        "source_text_reference": "S02 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760501_RC1_FIJI_S02_T010",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Anyathā. These rascals, they're in ajñānam, dealing with sex life, dealing with the body as their philosophy, science. ... So how much Kṛṣṇa consciousness is important, just imagine.",
+        "source_text_reference": "S02 turn 10",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "760501_RC1_FIJI_S02",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_760501_RC1_FIJI_S02",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation Fiji — Segment S02",
+      "work_id": "760501_RC1_FIJI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_2_7",
+        "BG_2_11",
+        "BG_14_18",
+        "BG_13_12",
+        "BG_13_8"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "parent_node_id": "760501_RC1_FIJI",
+      "source_text_reference": "S02 full segment",
+      "canonical_source_reference": "Room Conversation, Fiji, 1976-05-01, S02",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment boundary and identity explicitly delimited in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760501_RC1_FIJI_S02_T002",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn (kārpaṇya-doṣa / lamentation / destinations)",
+      "work_id": "760501_RC1_FIJI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_2_7",
+        "BG_2_11",
+        "BG_14_18"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "parent_node_id": "LECTURE_760501_RC1_FIJI_S02",
+      "source_text_reference": "S02 turn 2",
+      "canonical_source_reference": "Room Conversation, Fiji, 1976-05-01, S02 T002",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn with verse citations; touches jīva-tattva/eschatology (senior review).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760501_RC1_FIJI_S02_T004",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn (real knowledge beyond body)",
+      "work_id": "760501_RC1_FIJI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "parent_node_id": "LECTURE_760501_RC1_FIJI_S02",
+      "source_text_reference": "S02 turn 4",
+      "canonical_source_reference": "Room Conversation, Fiji, 1976-05-01, S02 T004",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn; soul/body distinction is jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760501_RC1_FIJI_S02_T006",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn (KC movement; Darwin/Freud critique)",
+      "work_id": "760501_RC1_FIJI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 6,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_13_12",
+        "BG_13_8"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "parent_node_id": "LECTURE_760501_RC1_FIJI_S02",
+      "source_text_reference": "S02 turn 6",
+      "canonical_source_reference": "Room Conversation, Fiji, 1976-05-01, S02 T006",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn with clear modern critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760501_RC1_FIJI_S02_T010",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn (ajñāna / animal business)",
+      "work_id": "760501_RC1_FIJI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 10,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_13_12"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "parent_node_id": "LECTURE_760501_RC1_FIJI_S02",
+      "source_text_reference": "S02 turn 10",
+      "canonical_source_reference": "Room Conversation, Fiji, 1976-05-01, S02 T010",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn; clear claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_760501_RC1_FIJI_S02_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Kārpaṇya-doṣopahata... Bg. 2.7. 'It was my duty to understand myself, and I am thinking of my these nonsense relatives---my grandfather, my son... I cannot cause their death or birth or existence. It is beyond my jurisdiction...'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_2_7"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "parent_ref": "LECTURE_760501_RC1_FIJI_S02_T002",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Prabhupāda explains Arjuna's perplexity as kārpaṇya-doṣa: Arjuna laments for relatives (grandfather, son) though their death, birth, and existence are beyond his jurisdiction.",
+      "source_text_reference": "S02 turn 2",
+      "summary": "Arjuna's lamentation is a miserly weakness (kārpaṇya-doṣa) over matters beyond his control.",
+      "answers_questions": [
+        "LECTURE_760501_RC1_FIJI_S02_Q_001"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Jiva-tattva",
+        "Hermeneutics and Interpretation"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_REL_001",
+        "LECTURE_760501_RC1_FIJI_S02_REL_002",
+        "LECTURE_760501_RC1_FIJI_S02_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear paraphrase of BG 2.7 context by Prabhupāda; some interpretive expansion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760501_RC1_FIJI_S02_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Gatāsūn agatāsūṁś ca nānuśocanti paṇḍitāḥ Bg. 2.11. A learned man knows that the body will be finished... So what is to lament after this body?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "parent_ref": "LECTURE_760501_RC1_FIJI_S02_T002",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "A learned person (paṇḍita) does not lament for the body—living or dead—because the body will certainly be finished today or tomorrow.",
+      "source_text_reference": "S02 turn 2",
+      "summary": "The learned do not lament for the perishable body.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology",
+        "Epistemology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_REL_004",
+        "LECTURE_760501_RC1_FIJI_S02_REL_005",
+        "LECTURE_760501_RC1_FIJI_S02_REL_006"
+      ],
+      "process_chain_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_PC_001"
+      ],
+      "instruction_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly supported by quoted BG 2.11; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760501_RC1_FIJI_S02_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "But one should be interested with the owner of the body, where he is going... adho gacchanti tāmasāḥ, ūrdhvaṁ gacchanti sattva-sthāḥ Bg. 14.18. There are three status = up, down and the same.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_14_18"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "parent_ref": "LECTURE_760501_RC1_FIJI_S02_T002",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Real concern should be the destination of the person within the body; by the modes the soul goes up (goodness), stays in the middle (passion), or goes down (ignorance)—three statuses.",
+      "source_text_reference": "S02 turn 2",
+      "summary": "One should be concerned with the soul's next destination: up, down, or the same, according to the modes.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Eschatology",
+        "Jiva-tattva",
+        "Cosmology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_003",
+        "LECTURE_760501_RC1_FIJI_S02_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_REL_007",
+        "LECTURE_760501_RC1_FIJI_S02_REL_008",
+        "LECTURE_760501_RC1_FIJI_S02_REL_009",
+        "LECTURE_760501_RC1_FIJI_S02_REL_010"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Supported by quoted BG 14.18; eschatology/jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760501_RC1_FIJI_S02_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "the real knowledge begins, 'No, you are beyond this body.' That is real knowledge... Any other knowledge except this, that is ignorance... They are accepting ignorance as knowledge.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "parent_ref": "LECTURE_760501_RC1_FIJI_S02_T004",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Real knowledge begins with understanding one is beyond the body; materialists who stress the body and think everything finishes at death are accepting ignorance as knowledge.",
+      "source_text_reference": "S02 turn 4",
+      "summary": "Real knowledge = 'you are beyond this body'; the opposite is ignorance mistaken for knowledge.",
+      "answers_questions": [
+        "LECTURE_760501_RC1_FIJI_S02_Q_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Ontology",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_005",
+        "LECTURE_760501_RC1_FIJI_S02_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_REL_011",
+        "LECTURE_760501_RC1_FIJI_S02_REL_012",
+        "LECTURE_760501_RC1_FIJI_S02_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Clear direct statement; soul-body distinction (jīva-tattva) sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760501_RC1_FIJI_S02_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Darwin's theory, it is simply speculation on ignorance... Freud's philosophy is the business of the hogs and dogs... on account of sex life, they have written a philosophy. Is that philosophy?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "parent_ref": "LECTURE_760501_RC1_FIJI_S02_T006",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "MODERN_CRITIQUE",
+      "chunk_text_or_pointer": "Kṛṣṇa consciousness is essential because people accept ignorance as knowledge; Darwin's theory is speculation on ignorance and Freud's philosophy is merely the sex-centered business of animals passed off as philosophy.",
+      "source_text_reference": "S02 turn 6",
+      "summary": "Critique of Darwin and Freud as ignorance taken for knowledge/philosophy; KC movement essential.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_007",
+        "LECTURE_760501_RC1_FIJI_S02_CL_008",
+        "LECTURE_760501_RC1_FIJI_S02_CL_009"
+      ],
+      "relationship_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_REL_014",
+        "LECTURE_760501_RC1_FIJI_S02_REL_015",
+        "LECTURE_760501_RC1_FIJI_S02_REL_016",
+        "LECTURE_760501_RC1_FIJI_S02_REL_017",
+        "LECTURE_760501_RC1_FIJI_S02_REL_018"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_INS_004"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Clear, direct critique statements.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760501_RC1_FIJI_S02_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "These rascals, they're in ajñānam, dealing with sex life, dealing with the body as their philosophy, science... and they are passing on as philosopher, scientist.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_12"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "parent_ref": "LECTURE_760501_RC1_FIJI_S02_T010",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Dealing with the body and sex life as philosophy/science is animal business and ajñāna (ignorance); those who do so while posing as philosophers and scientists are in ignorance, per BG 13.12 (ajñānaṁ yad ato 'nyathā).",
+      "source_text_reference": "S02 turn 10",
+      "summary": "Body/sex-centered 'philosophy' is ajñāna (ignorance), the opposite of real knowledge.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Epistemology",
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_010"
+      ],
+      "relationship_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_REL_019",
+        "LECTURE_760501_RC1_FIJI_S02_REL_020",
+        "LECTURE_760501_RC1_FIJI_S02_REL_021"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear statement grounded in quoted BG 13.12.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_760501_RC1_FIJI_S02_ST_karpanya_dosa",
+      "applies_to_verse_ids": [
+        "BG_2_7"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "kārpaṇya-doṣa",
+      "legacy_transliteration": null,
+      "base_form": "kārpaṇya-doṣa",
+      "english_gloss": "the fault/weakness of miserliness (petty weakness of heart); the defect afflicting Arjuna",
+      "grammar_note": "compound; kārpaṇya (miserliness) + doṣa (fault)",
+      "source_text_reference": "S02 turn 2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "kārpaṇya",
+        "doṣa"
+      ],
+      "related_concepts": [
+        "Concept_KarpanyaDosa",
+        "Concept_Lamentation"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Term spoken and glossed in context; no word-for-word line.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_760501_RC1_FIJI_S02_ST_pandita",
+      "applies_to_verse_ids": [
+        "BG_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "paṇḍitāḥ",
+      "legacy_transliteration": null,
+      "base_form": "paṇḍita",
+      "english_gloss": "the learned/wise; one who does not lament for the living or the dead",
+      "grammar_note": "nominative plural",
+      "source_text_reference": "S02 turn 2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Pandita"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Word quoted from BG 2.11 and glossed.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_760501_RC1_FIJI_S02_ST_ajnanam",
+      "applies_to_verse_ids": [
+        "BG_13_12"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "ajñānam",
+      "legacy_transliteration": null,
+      "base_form": "ajñāna",
+      "english_gloss": "ignorance; that which is other than real knowledge (ajñānaṁ yad ato 'nyathā)",
+      "grammar_note": "neuter nominative",
+      "source_text_reference": "S02 turn 10",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Ignorance"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term quoted from BG 13.12 and applied.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_760501_RC1_FIJI_S02_ST_tattva_jnana",
+      "applies_to_verse_ids": [
+        "BG_13_12"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "tattva-jñānārtha-darśanam",
+      "legacy_transliteration": null,
+      "base_form": "tattva-jñāna-artha-darśana",
+      "english_gloss": "perceiving the goal/object of knowledge of the truth; seeing the aim of knowledge of the Absolute",
+      "grammar_note": "compound from BG 13.12",
+      "source_text_reference": "S02 turns 6, 9",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "tattva",
+        "jñāna",
+        "artha",
+        "darśana"
+      ],
+      "related_concepts": [
+        "Concept_RealKnowledge"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Compound quoted from BG 13.12; gloss inferred from standard rendering.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_KarpanyaDosa",
+      "label": "Kārpaṇya-doṣa (miserly weakness)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "miserly weakness",
+        "petty weakness of heart"
+      ],
+      "sanskrit_labels": [
+        "kārpaṇya-doṣa"
+      ],
+      "description": "The fault of miserliness/weakness of heart that afflicts Arjuna, causing him to lament for relatives over matters beyond his control.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760501_RC1_FIJI_S02_IC_001"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760501_RC1_FIJI_S02_ST_karpanya_dosa"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Jiva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KarpanyaDosa",
+        "Concept_MiserlyWeakness"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear in segment; canonical ID is a merge candidate.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Lamentation",
+      "label": "Lamentation (śoka)",
+      "type": "state",
+      "aliases": [
+        "grief",
+        "śoka"
+      ],
+      "sanskrit_labels": [],
+      "description": "Grief over the body and bodily relations; misdirected when it concerns the perishable body rather than the soul's destination.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760501_RC1_FIJI_S02_IC_001",
+        "LECTURE_760501_RC1_FIJI_S02_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_002"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_INS_001"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Lamentation",
+        "Concept_Soka"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly discussed; canonical ID merge candidate.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Pandita",
+      "label": "Paṇḍita (learned/wise person)",
+      "type": "domain_concept",
+      "aliases": [
+        "the learned",
+        "wise man"
+      ],
+      "sanskrit_labels": [
+        "paṇḍita",
+        "paṇḍitāḥ"
+      ],
+      "description": "A learned person who does not lament for the living or the dead, knowing the body is perishable and the soul eternal.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760501_RC1_FIJI_S02_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760501_RC1_FIJI_S02_ST_pandita"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_002"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Pandita",
+        "Concept_LearnedPerson"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Defined via quoted BG 2.11.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialBody",
+      "label": "Material body (deha)",
+      "type": "ontological_entity",
+      "aliases": [
+        "body",
+        "the body"
+      ],
+      "sanskrit_labels": [],
+      "description": "The perishable material body, distinct from the soul; it will be finished today, tomorrow, or after a hundred years.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 2",
+        "S02 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760501_RC1_FIJI_S02_IC_002",
+        "LECTURE_760501_RC1_FIJI_S02_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_002"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialBody",
+        "Concept_PhysicalBody"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Central concept of the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_IndividualSoul",
+      "label": "Individual soul (owner of the body)",
+      "type": "theological_entity",
+      "aliases": [
+        "the person within the body",
+        "owner of the body",
+        "jīva",
+        "ātmā"
+      ],
+      "sanskrit_labels": [],
+      "description": "The eternal living entity within the body, whose next destination (up/down/same) is the real concern, as distinct from the perishable body.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 2",
+        "S02 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760501_RC1_FIJI_S02_IC_003",
+        "LECTURE_760501_RC1_FIJI_S02_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_003",
+        "LECTURE_760501_RC1_FIJI_S02_CL_005"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_INS_002"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_IndividualSoul",
+        "Concept_Jiva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Central jīva-tattva concept; senior review required.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Transmigration",
+      "label": "Transmigration / next destination of the soul",
+      "type": "process",
+      "aliases": [
+        "next position",
+        "where he is going"
+      ],
+      "sanskrit_labels": [],
+      "description": "The soul's movement after death to a next position—going up, down, or remaining in the same status—according to the modes of nature.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760501_RC1_FIJI_S02_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_004"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Eschatology",
+        "Jiva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Transmigration"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Eschatology/jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ThreeModesDestination",
+      "label": "Destinations by the three modes (up/middle/down)",
+      "type": "domain_concept",
+      "aliases": [
+        "up, down and the same",
+        "three status"
+      ],
+      "sanskrit_labels": [
+        "ūrdhvaṁ gacchanti",
+        "adho gacchanti tāmasāḥ"
+      ],
+      "description": "Per BG 14.18: those in goodness go up, those in passion remain in the middle, those in ignorance go down—three statuses of destination.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760501_RC1_FIJI_S02_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_004"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Eschatology",
+        "Cosmology",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ThreeModesDestination",
+        "Concept_DestinationByGunas"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Supported by quoted BG 14.18; sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_RealKnowledge",
+      "label": "Real knowledge (jñāna)",
+      "type": "domain_concept",
+      "aliases": [
+        "true knowledge",
+        "tattva-jñāna"
+      ],
+      "sanskrit_labels": [
+        "jñāna",
+        "tattva-jñānārtha-darśanam"
+      ],
+      "description": "Knowledge that begins with understanding one is beyond the body; identified in BG 13.12 as self-knowledge and seeing the goal of truth; all else is ignorance.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 4",
+        "S02 turns 6, 9"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760501_RC1_FIJI_S02_IC_004",
+        "LECTURE_760501_RC1_FIJI_S02_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760501_RC1_FIJI_S02_ST_tattva_jnana"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_005"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_INS_003"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_RealKnowledge",
+        "Concept_TattvaJnana"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly discussed and verse-grounded.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Ignorance",
+      "label": "Ignorance (ajñāna)",
+      "type": "domain_concept",
+      "aliases": [
+        "nescience",
+        "ajñāna"
+      ],
+      "sanskrit_labels": [
+        "ajñāna",
+        "ajñānam"
+      ],
+      "description": "That which is other than real knowledge (BG 13.12); materialists' acceptance of bodily/sex-centered speculation as knowledge is ignorance mistaken for knowledge.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 4",
+        "S02 turn 10"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760501_RC1_FIJI_S02_IC_004",
+        "LECTURE_760501_RC1_FIJI_S02_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760501_RC1_FIJI_S02_ST_ajnanam"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_010"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Ignorance",
+        "Concept_Ajnana"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse-grounded (BG 13.12).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaConsciousnessMovement",
+      "label": "Kṛṣṇa consciousness movement",
+      "type": "modern_concept",
+      "aliases": [
+        "KC movement"
+      ],
+      "sanskrit_labels": [],
+      "description": "The movement Prabhupāda identifies as essential for delivering real knowledge to those who accept ignorance as knowledge.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 6",
+        "S02 turn 10"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760501_RC1_FIJI_S02_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_007"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_INS_004"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaConsciousnessMovement"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly named.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DarwinTheory",
+      "label": "Darwin's theory of evolution",
+      "type": "refuted_view",
+      "aliases": [
+        "Darwinism",
+        "theory of evolution"
+      ],
+      "sanskrit_labels": [],
+      "description": "A modern theory which Prabhupāda characterizes as mere speculation on ignorance that has been wrongly taken as knowledge.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 6"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760501_RC1_FIJI_S02_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_008"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DarwinTheory"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named and critiqued directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FreudPhilosophy",
+      "label": "Freud's philosophy",
+      "type": "refuted_view",
+      "aliases": [
+        "Freudianism",
+        "psychoanalysis"
+      ],
+      "sanskrit_labels": [],
+      "description": "A modern philosophy Prabhupāda characterizes as the sex-centered 'business of hogs and dogs' wrongly accepted as philosophy.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 6"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760501_RC1_FIJI_S02_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_009"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FreudPhilosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named and critiqued directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BhagavadGita",
+      "label": "Bhagavad-gītā",
+      "type": "domain_concept",
+      "aliases": [
+        "Gītā",
+        "BG"
+      ],
+      "sanskrit_labels": [
+        "Bhagavad-gītā"
+      ],
+      "description": "The scripture whose teaching Prabhupāda says is present precisely for those ('rascals') who identify with the body and must learn they are beyond it.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760501_RC1_FIJI_S02_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BhagavadGita",
+        "Work_BhagavadGita"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly named.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_Arjuna",
+      "label": "Arjuna",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "The recipient of Kṛṣṇa's instruction in the Bhagavad-gītā; here presented as lamenting for relatives (grandfather, son) out of kārpaṇya-doṣa.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760501_RC1_FIJI_S02_IC_001",
+        "LECTURE_760501_RC1_FIJI_S02_ST_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_Arjuna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_Krishna",
+      "label": "Kṛṣṇa",
+      "type": "person",
+      "aliases": [
+        "the Lord"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa"
+      ],
+      "description": "The speaker of the Bhagavad-gītā; here presented (paraphrased) as telling Arjuna the beings will be killed regardless.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760501_RC1_FIJI_S02_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_Krishna",
+        "Concept_Krishna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied as speaker in paraphrase; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_Darwin",
+      "label": "Charles Darwin",
+      "type": "person",
+      "aliases": [
+        "Darwin"
+      ],
+      "sanskrit_labels": [],
+      "description": "Originator of the theory of evolution, cited by Prabhupāda as an example of speculation on ignorance passed off as knowledge.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 6"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760501_RC1_FIJI_S02_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_Darwin"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_Freud",
+      "label": "Sigmund Freud",
+      "type": "person",
+      "aliases": [
+        "Freud"
+      ],
+      "sanskrit_labels": [],
+      "description": "Founder of psychoanalysis, cited by Prabhupāda as writing a sex-centered 'philosophy' amounting to animal business.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 6"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760501_RC1_FIJI_S02_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_Freud"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_760501_RC1_FIJI_S02_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "S02 turn 2: Arjuna's perplexity is kārpaṇya-doṣa—he laments for relatives though death/birth/existence are beyond his jurisdiction.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_2_7"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "claim_text": "Arjuna's bewildered lamentation for his relatives is a miserly weakness (kārpaṇya-doṣa), since their death, birth, and existence are beyond his jurisdiction.",
+      "claim_type": "psychological",
+      "source_text_reference": "S02 turn 2",
+      "basis_chunk_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear paraphrase of BG 2.7 by Prabhupāda; some interpretive expansion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760501_RC1_FIJI_S02_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "S02 turn 2: A learned man knows the body will be finished today or tomorrow; so what is to lament after this body?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "claim_text": "A learned person (paṇḍita) does not lament for the body, whether living or dead, because the body is bound to be finished today, tomorrow, or after a hundred years.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 turn 2",
+      "basis_chunk_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_EV_001",
+        "LECTURE_760501_RC1_FIJI_S02_CIT_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly supported by quoted BG 2.11; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760501_RC1_FIJI_S02_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "S02 turn 2: But one should be interested with the owner of the body, where he is going, what is his next position.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "claim_text": "The real concern should be the owner of the body (the soul)—where he is going and what his next position will be—not the perishable body itself.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 turn 2",
+      "basis_chunk_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear statement; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760501_RC1_FIJI_S02_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "S02 turn 2: adho gacchanti tāmasāḥ, ūrdhvaṁ gacchanti sattva-sthāḥ Bg. 14.18. There are three status = up, down and the same.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_14_18"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "claim_text": "According to BG 14.18, the soul has three possible statuses of destination: those in goodness go up, those in passion remain in the middle, and those in ignorance go down.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 turn 2",
+      "basis_chunk_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_IC_003"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CIT_003"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Cosmology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly supported by quoted BG 14.18.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760501_RC1_FIJI_S02_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "S02 turn 4: real knowledge begins, 'No, you are beyond this body.' ... Any other knowledge except this, that is ignorance.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "claim_text": "Real knowledge begins with understanding that one is beyond the body; any knowledge that does not begin here is ignorance.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 turn 4",
+      "basis_chunk_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Clear direct statement; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760501_RC1_FIJI_S02_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "S02 turn 4: They are accepting ignorance as knowledge.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "claim_text": "Those who stress the body and believe everything finishes with the body do not know beyond the body and are accepting ignorance as knowledge.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S02 turn 4",
+      "basis_chunk_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear direct statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760501_RC1_FIJI_S02_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "S02 turn 6: Therefore Kṛṣṇa consciousness movement is so essential. They are accepting ignorance as knowledge.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "claim_text": "The Kṛṣṇa consciousness movement is essential precisely because people are accepting ignorance as knowledge.",
+      "claim_type": "application",
+      "source_text_reference": "S02 turn 6",
+      "basis_chunk_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760501_RC1_FIJI_S02_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "S02 turn 6: Darwin's theory, it is simply speculation on ignorance, and it has been taken as knowledge.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "claim_text": "Darwin's theory is merely speculation grounded in ignorance that has wrongly been accepted as knowledge.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S02 turn 6",
+      "basis_chunk_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct critique statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760501_RC1_FIJI_S02_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "S02 turn 6: Freud's philosophy is the business of the hogs and dogs... on account of sex life, they have written a philosophy.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "claim_text": "Freud's philosophy is the sex-centered business of hogs and dogs, wrongly accepted as philosophy, since even animals know how to enjoy sex.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S02 turn 6",
+      "basis_chunk_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct critique statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760501_RC1_FIJI_S02_CL_010",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "S02 turn 10: These rascals, they're in ajñānam, dealing with sex life, dealing with the body as their philosophy, science... passing on as philosopher, scientist.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_12"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "claim_text": "Dealing with the body and sex life as philosophy or science is animal business and is ajñāna (ignorance, per BG 13.12); those who do so while posing as philosophers and scientists remain in ignorance.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 turn 10",
+      "basis_chunk_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_EV_004",
+        "LECTURE_760501_RC1_FIJI_S02_CIT_004"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear statement grounded in quoted BG 13.12.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_001",
+      "applies_to_verse_ids": [
+        "BG_2_7"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "LECTURE_760501_RC1_FIJI_S02_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760501_RC1_FIJI_S02_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct speaker attribution.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_002",
+      "applies_to_verse_ids": [
+        "BG_2_7"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "LECTURE_760501_RC1_FIJI_S02_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_760501_RC1_FIJI_S02_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S02 turn 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly cited (BG 2.7).",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_003",
+      "applies_to_verse_ids": [
+        "BG_2_7"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "LECTURE_760501_RC1_FIJI_S02_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_760501_RC1_FIJI_S02_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 2.7 (kārpaṇya-doṣa) supports the lamentation claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source edge carries the quoted work's authority (P0A).",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_004",
+      "applies_to_verse_ids": [
+        "BG_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "LECTURE_760501_RC1_FIJI_S02_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760501_RC1_FIJI_S02_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct speaker attribution; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_005",
+      "applies_to_verse_ids": [
+        "BG_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "LECTURE_760501_RC1_FIJI_S02_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_760501_RC1_FIJI_S02_CIT_002",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S02 turn 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly cited (BG 2.11).",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_006",
+      "applies_to_verse_ids": [
+        "BG_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "LECTURE_760501_RC1_FIJI_S02_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_760501_RC1_FIJI_S02_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "BG 2.11 directly supports the not-lamenting claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "LECTURE_760501_RC1_FIJI_S02_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760501_RC1_FIJI_S02_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct speaker attribution; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_008",
+      "applies_to_verse_ids": [
+        "BG_14_18"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "LECTURE_760501_RC1_FIJI_S02_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760501_RC1_FIJI_S02_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CIT_003"
+      ],
+      "domain_tags": [
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct speaker attribution.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_009",
+      "applies_to_verse_ids": [
+        "BG_14_18"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "LECTURE_760501_RC1_FIJI_S02_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_760501_RC1_FIJI_S02_CIT_003",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S02 turn 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly cited (BG 14.18).",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_010",
+      "applies_to_verse_ids": [
+        "BG_14_18"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "LECTURE_760501_RC1_FIJI_S02_CIT_003",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_760501_RC1_FIJI_S02_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Eschatology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "BG 14.18 directly supports the three-destinations claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "LECTURE_760501_RC1_FIJI_S02_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760501_RC1_FIJI_S02_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct speaker attribution; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "LECTURE_760501_RC1_FIJI_S02_CL_005",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_760501_RC1_FIJI_S02_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S02 turn 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's claim refutes the 'life finished with body' view.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "LECTURE_760501_RC1_FIJI_S02_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760501_RC1_FIJI_S02_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct speaker attribution.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "LECTURE_760501_RC1_FIJI_S02_T006",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760501_RC1_FIJI_S02_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct speaker attribution.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "LECTURE_760501_RC1_FIJI_S02_T006",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760501_RC1_FIJI_S02_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct speaker attribution.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "LECTURE_760501_RC1_FIJI_S02_CL_008",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_760501_RC1_FIJI_S02_RV_002",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S02 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim rejects Darwin's theory as knowledge.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "LECTURE_760501_RC1_FIJI_S02_T006",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760501_RC1_FIJI_S02_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct speaker attribution.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "LECTURE_760501_RC1_FIJI_S02_CL_009",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_760501_RC1_FIJI_S02_RV_003",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S02 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim rejects Freud's philosophy as philosophy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_019",
+      "applies_to_verse_ids": [
+        "BG_13_12"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "LECTURE_760501_RC1_FIJI_S02_T010",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760501_RC1_FIJI_S02_CL_010",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct speaker attribution.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_020",
+      "applies_to_verse_ids": [
+        "BG_13_12"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "LECTURE_760501_RC1_FIJI_S02_CIT_004",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_760501_RC1_FIJI_S02_CL_010",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turns 6, 9",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 13.12 (ajñānaṁ yad ato 'nyathā) supports the ignorance claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_021",
+      "applies_to_verse_ids": [
+        "BG_13_12"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "LECTURE_760501_RC1_FIJI_S02_T009",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_760501_RC1_FIJI_S02_CIT_004",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S02 turn 9",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Gurukṛpā (reader) recites BG 13.12 at Prabhupāda's direction; reciter turn is non-authoritative.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Reader turn — authority null per audience/reader rule; quoted verse keeps its own authority on the citation node.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "LECTURE_760501_RC1_FIJI_S02_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_760501_RC1_FIJI_S02_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turns 6, 10",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Soul vs body distinction is core teaching; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_024",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "Concept_RealKnowledge",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_Ignorance",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turns 4, 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Real knowledge explicitly contrasted with ignorance.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_025",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "Concept_RealKnowledge",
+      "source_node_type": "Concept",
+      "relationship_type": "REMOVES",
+      "target_node_id": "Concept_Lamentation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn 2",
+      "evidence_type": "INFERRED_FROM_SOURCE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Inferred: knowing one is beyond the body removes lamentation; direction stated implicitly.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Inferred relationship (INFERRED_RELATIONSHIP).",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_026",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "Concept_IndividualSoul",
+      "source_node_type": "Concept",
+      "relationship_type": "UNDERGOES",
+      "target_node_id": "Concept_Transmigration",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Soul going to next position stated; eschatology sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_027",
+      "applies_to_verse_ids": [
+        "BG_14_18"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "Concept_Transmigration",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_ThreeModesDestination",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CIT_003"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Destination takes form of three statuses per BG 14.18.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_028",
+      "applies_to_verse_ids": [
+        "BG_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "LECTURE_760501_RC1_FIJI_S02_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_Pandita",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "paṇḍitāḥ in BG 2.11 defines the learned who do not lament.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_029",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "Concept_Ignorance",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_DarwinTheory",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda calls Darwin's theory speculation on ignorance.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_030",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "Concept_KrishnaConsciousnessMovement",
+      "source_node_type": "Concept",
+      "relationship_type": "REMOVES",
+      "target_node_id": "Concept_Ignorance",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "KC movement presented as the remedy to accepting ignorance as knowledge.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_031",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "Concept_BhagavadGita",
+      "source_node_type": "Concept",
+      "relationship_type": "IMPARTS",
+      "target_node_id": "Concept_RealKnowledge",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "BG teaching is given to correct bodily identification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_032",
+      "applies_to_verse_ids": [
+        "BG_2_7"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "LECTURE_760501_RC1_FIJI_S02_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Person_Arjuna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn 2",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Arjuna is the character of the dialogue context.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_033",
+      "applies_to_verse_ids": [
+        "BG_2_7"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "Person_Krishna",
+      "source_node_type": "Concept",
+      "relationship_type": "INSTRUCTS",
+      "target_node_id": "Person_Arjuna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Paraphrased as Kṛṣṇa telling Arjuna the beings will be killed regardless; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_034",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "Concept_DarwinTheory",
+      "source_node_type": "Concept",
+      "relationship_type": "PROPOUNDED_BY",
+      "target_node_id": "Person_Darwin",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Darwin's theory attributed to Darwin.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_035",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "Concept_FreudPhilosophy",
+      "source_node_type": "Concept",
+      "relationship_type": "PROPOUNDED_BY",
+      "target_node_id": "Person_Freud",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Freud's philosophy attributed to Freud.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_036",
+      "applies_to_verse_ids": [
+        "BG_2_7"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "Concept_KarpanyaDosa",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_Lamentation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Arjuna's miserly weakness (kārpaṇya-doṣa) is the cause of his lamentation; scoped to this context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Scoped to Arjuna's situation, not a universal causal law.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_037",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "LECTURE_760501_RC1_FIJI_S02",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_760501_RC1_FIJI_S02_T002",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S02",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_038",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "LECTURE_760501_RC1_FIJI_S02_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_760501_RC1_FIJI_S02_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S02 turns 1-2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's turn (T002) answers Gurukṛpā's prompt.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760501_RC1_FIJI_S02_REL_039",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "source_node_id": "LECTURE_760501_RC1_FIJI_S02_Q_002",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_760501_RC1_FIJI_S02_ANS_002",
+      "target_node_type": "Answer",
+      "source_text_reference": "S02 turns 3-4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's turn (T004) answers Puṣṭa Kṛṣṇa's observation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_760501_RC1_FIJI_S02_EV_001",
+      "applies_to_verse_ids": [
+        "BG_2_7",
+        "BG_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S02 turn 2",
+      "canonical_source_reference": "Room Conversation, Fiji, 1976-05-01, S02 T002",
+      "raw_text_pointer": "Kārpaṇya-doṣopahata... A learned man knows that the body will be finished...",
+      "short_evidence_phrase": "A learned man knows the body will be finished today or tomorrow.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct transcript of Prabhupāda's teaching turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760501_RC1_FIJI_S02_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S02 turn 4",
+      "canonical_source_reference": "Room Conversation, Fiji, 1976-05-01, S02 T004",
+      "raw_text_pointer": "the real knowledge begins, 'No, you are beyond this body.'",
+      "short_evidence_phrase": "Real knowledge begins: you are beyond this body.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct transcript of Prabhupāda's turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760501_RC1_FIJI_S02_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S02 turn 6",
+      "canonical_source_reference": "Room Conversation, Fiji, 1976-05-01, S02 T006",
+      "raw_text_pointer": "Darwin's theory... speculation on ignorance... Freud's philosophy is the business of the hogs and dogs.",
+      "short_evidence_phrase": "Darwin = speculation on ignorance; Freud = hogs-and-dogs business.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct transcript of Prabhupāda's turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760501_RC1_FIJI_S02_EV_004",
+      "applies_to_verse_ids": [
+        "BG_13_12"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S02 turn 10",
+      "canonical_source_reference": "Room Conversation, Fiji, 1976-05-01, S02 T010",
+      "raw_text_pointer": "These rascals, they're in ajñānam, dealing with sex life, dealing with the body as their philosophy, science.",
+      "short_evidence_phrase": "Body/sex-centered philosophy is ajñāna (ignorance).",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct transcript of Prabhupāda's turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_760501_RC1_FIJI_S02_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_2_7"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 2.7",
+      "citation_text_or_pointer": "S02 turn 2",
+      "quoted_text_as_appears": "Kārpaṇya-doṣopahata... Kārpaṇya-doṣa",
+      "quoted_text_iast": "kārpaṇya-doṣopahata-svabhāvaḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 2.7",
+      "appears_in_paragraph_id": "760501_RC1_FIJI_S02_T002",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_T002"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_KarpanyaDosa"
+      ],
+      "normalized_reference_candidate": "BG_2_7",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇa (as recorded in Bhagavad-gītā)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "kārpaṇya-doṣopahata",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_2_7",
+      "linked_prabhupada_translation_node_candidate_id": "BG_2_7_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_2_7_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S02 turn 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Partial quote of BG 2.7 opening words, verse marker explicit.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_760501_RC1_FIJI_S02_CIT_002",
+      "applies_to_verse_ids": [
+        "BG_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 2.11",
+      "citation_text_or_pointer": "S02 turn 2",
+      "quoted_text_as_appears": "Gatāsūn agatāsūṁś ca nānuśocanti paṇḍitāḥ",
+      "quoted_text_iast": "gatāsūn agatāsūṁś ca nānuśocanti paṇḍitāḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 2.11",
+      "appears_in_paragraph_id": "760501_RC1_FIJI_S02_T002",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_T002"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_Pandita",
+        "Concept_MaterialBody"
+      ],
+      "normalized_reference_candidate": "BG_2_11",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇa (as recorded in Bhagavad-gītā)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "gatāsūn agatāsūṁś ca",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_2_11",
+      "linked_prabhupada_translation_node_candidate_id": "BG_2_11_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_2_11_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S02 turn 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Partial quote of BG 2.11 (second line) with explicit marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_760501_RC1_FIJI_S02_CIT_003",
+      "applies_to_verse_ids": [
+        "BG_14_18"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 14.18",
+      "citation_text_or_pointer": "S02 turn 2",
+      "quoted_text_as_appears": "adho gacchanti tāmasāḥ, ūrdhvaṁ gacchanti sattva-sthāḥ",
+      "quoted_text_iast": "ūrdhvaṁ gacchanti sattva-sthā ... adho gacchanti tāmasāḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 14.18",
+      "appears_in_paragraph_id": "760501_RC1_FIJI_S02_T002",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_T002"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_ThreeModesDestination",
+        "Concept_Transmigration"
+      ],
+      "normalized_reference_candidate": "BG_14_18",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇa (as recorded in Bhagavad-gītā)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "ūrdhvaṁ gacchanti sattva-sthā",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_14_18",
+      "linked_prabhupada_translation_node_candidate_id": "BG_14_18_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_14_18_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S02 turn 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Partial quote of BG 14.18 lines with explicit marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_760501_RC1_FIJI_S02_CIT_004",
+      "applies_to_verse_ids": [
+        "BG_13_12"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 13.12",
+      "citation_text_or_pointer": "S02 turns 6, 9",
+      "quoted_text_as_appears": "adhyātma-jñāna-nityatvaṁ / tattva-jñānārtha-darśanam / etaj jñānam iti proktam / ajñānaṁ yad ato 'nyathā",
+      "quoted_text_iast": "adhyātma-jñāna-nityatvaṁ tattva-jñānārtha-darśanam etaj jñānam iti proktam ajñānaṁ yad ato 'nyathā",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 13.12",
+      "appears_in_paragraph_id": "760501_RC1_FIJI_S02_T009",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_T006",
+        "LECTURE_760501_RC1_FIJI_S02_T009"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_010"
+      ],
+      "related_concept_ids": [
+        "Concept_RealKnowledge",
+        "Concept_Ignorance"
+      ],
+      "normalized_reference_candidate": "BG_13_12",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇa (as recorded in Bhagavad-gītā)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "adhyātma-jñāna-nityatvaṁ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_13_12",
+      "linked_prabhupada_translation_node_candidate_id": "BG_13_12_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_13_12_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S02 turns 6, 9",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Full verse recited (by reader Gurukṛpā) with explicit marker; Prabhupāda earlier cited tattva-jñānārtha-darśanam and separately referenced BG 13.8 opening.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_760501_RC1_FIJI_S02_CIT_005",
+      "applies_to_verse_ids": [
+        "BG_13_8"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 13.8 (verse numbering per edition; cited as Thirteenth Chapter)",
+      "citation_text_or_pointer": "S02 turn 8",
+      "quoted_text_as_appears": "amānitvam adambhitvam ahiṁsā kṣāntiḥ",
+      "quoted_text_iast": "amānitvam adambhitvam ahiṁsā kṣāntiḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 13.8",
+      "appears_in_paragraph_id": "760501_RC1_FIJI_S02_T008",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_T008"
+      ],
+      "citation_function": "provides_parallel_reference",
+      "supports_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_RealKnowledge"
+      ],
+      "normalized_reference_candidate": "BG_13_8",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇa (as recorded in Bhagavad-gītā)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "amānitvam adambhitvam",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_13_8",
+      "linked_prabhupada_translation_node_candidate_id": "BG_13_8_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_13_8_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 80,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S02 turn 8",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda calls for BG 13.8 (amānitvam) opening; in editions where the jñāna list begins at 13.7–13.11. Verse numbering edition-dependent.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_760501_RC1_FIJI_S02_AN_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Materialist philosophers compared to hogs and dogs",
+      "source_domain": "animals (hogs and dogs) that know only how to enjoy sex",
+      "target_domain": "modern philosophers/scientists (e.g. Freud) who theorize about body and sex",
+      "analogy_summary": "Prabhupāda compares those who write 'philosophy' about sex and the body to hogs and dogs, since even animals know how to enjoy sex life—so such theorizing is animal business, not real philosophy.",
+      "illustrates_claim_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_009",
+        "LECTURE_760501_RC1_FIJI_S02_CL_010"
+      ],
+      "related_concept_ids": [
+        "Concept_FreudPhilosophy",
+        "Concept_Ignorance"
+      ],
+      "source_text_reference": "S02 turns 6, 10",
+      "limitations": "A rhetorical comparison to expose the low basis of body/sex-centered philosophy; it characterizes the activity, not a literal zoological claim about the persons.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Comparison explicit in the transcript.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_760501_RC1_FIJI_S02_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Life is finished with the body",
+      "view_summary": "The general mass of people think that life is finished with this body—everything ends at death and there is no up or down (next destination).",
+      "who_or_what_holds_view": "General mass of people / materialists (raised by Puṣṭa Kṛṣṇa, T003)",
+      "refuted_by_claim_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_005"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_003",
+        "LECTURE_760501_RC1_FIJI_S02_CL_005"
+      ],
+      "source_text_reference": "S02 turns 3-4",
+      "refutation_reason": "Real knowledge begins with understanding one is beyond the body; the person within the body continues and has a next position.",
+      "domain_tags": [
+        "Ontology",
+        "Eschatology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "View explicitly raised and explicitly refuted.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "LECTURE_760501_RC1_FIJI_S02_RV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Darwin's theory as knowledge",
+      "view_summary": "Darwin's theory of evolution is accepted as scientific knowledge.",
+      "who_or_what_holds_view": "Modern scientists / materialists; Darwin",
+      "refuted_by_claim_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_008"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_005"
+      ],
+      "source_text_reference": "S02 turn 6",
+      "refutation_reason": "Prabhupāda holds it is merely speculation on ignorance mistaken for knowledge.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named and rejected.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "LECTURE_760501_RC1_FIJI_S02_RV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Freud's sex-based philosophy as philosophy",
+      "view_summary": "Freud's sex-centered theories are accepted as philosophy.",
+      "who_or_what_holds_view": "Modern society; Freud",
+      "refuted_by_claim_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_009"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_010"
+      ],
+      "source_text_reference": "S02 turn 6",
+      "refutation_reason": "Prabhupāda holds it is the business of hogs and dogs—animal activity—not genuine philosophy.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named and rejected.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_760501_RC1_FIJI_S02_PC_001",
+      "applies_to_verse_ids": [
+        "BG_2_11",
+        "BG_14_18"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "From the body's perishing to concern for the soul's destination",
+      "process_type": "argument_sequence",
+      "source_text_reference": "S02 turn 2",
+      "central_claim_id": "LECTURE_760501_RC1_FIJI_S02_CL_003",
+      "related_concept_ids": [
+        "Concept_MaterialBody",
+        "Concept_IndividualSoul",
+        "Concept_Transmigration",
+        "Concept_ThreeModesDestination"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Jiva-tattva",
+        "Epistemology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_760501_RC1_FIJI_S02_PC_001_STEP_001",
+          "step_label": "body will be finished",
+          "step_description": "The body will be finished today, tomorrow, or after a hundred years, and no one can protect it.",
+          "source_text_reference": "S02 turn 2",
+          "related_concept_ids": [
+            "Concept_MaterialBody"
+          ],
+          "leads_to_step_id": "LECTURE_760501_RC1_FIJI_S02_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_760501_RC1_FIJI_S02_PC_001_STEP_002",
+          "step_label": "learned do not lament for the body",
+          "step_description": "Because the body is certain to perish, a learned person (paṇḍita) does not lament for it (BG 2.11).",
+          "source_text_reference": "S02 turn 2",
+          "related_concept_ids": [
+            "Concept_Pandita",
+            "Concept_Lamentation"
+          ],
+          "leads_to_step_id": "LECTURE_760501_RC1_FIJI_S02_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_760501_RC1_FIJI_S02_PC_001_STEP_003",
+          "step_label": "real concern is the owner of the body",
+          "step_description": "The real concern should be the owner of the body (the soul)—where he is going and his next position.",
+          "source_text_reference": "S02 turn 2",
+          "related_concept_ids": [
+            "Concept_IndividualSoul",
+            "Concept_Transmigration"
+          ],
+          "leads_to_step_id": "LECTURE_760501_RC1_FIJI_S02_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_760501_RC1_FIJI_S02_PC_001_STEP_004",
+          "step_label": "three destinations (up/down/same)",
+          "step_description": "Per BG 14.18 the soul goes up (goodness), stays in the middle (passion), or goes down (ignorance).",
+          "source_text_reference": "S02 turn 2",
+          "related_concept_ids": [
+            "Concept_ThreeModesDestination"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Argument sequence clearly traceable in the turn; eschatology sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_760501_RC1_FIJI_S02_INS_001",
+      "applies_to_verse_ids": [
+        "BG_2_11"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "avoidance_instruction",
+      "instruction": "Do not lament over the perishable body; a learned person does not grieve for the living or the dead.",
+      "basis_claim_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_Lamentation",
+        "Concept_Pandita"
+      ],
+      "source_text_reference": "S02 turn 2",
+      "application_domains": [
+        "spiritual_counseling",
+        "class_material"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied instruction from the not-lamenting teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_760501_RC1_FIJI_S02_INS_002",
+      "applies_to_verse_ids": [
+        "BG_14_18"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Be concerned with the owner of the body (the soul)—where he is going and his next position—rather than only with the body.",
+      "basis_claim_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_003",
+        "LECTURE_760501_RC1_FIJI_S02_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_IndividualSoul",
+        "Concept_Transmigration"
+      ],
+      "source_text_reference": "S02 turn 2",
+      "application_domains": [
+        "devotee_training",
+        "spiritual_counseling",
+        "preaching_content"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly implied; jīva-tattva/eschatology sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_760501_RC1_FIJI_S02_INS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Understand that you are beyond this body; this is the beginning of real knowledge, and any other starting point is ignorance.",
+      "basis_claim_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_RealKnowledge",
+        "Concept_IndividualSoul"
+      ],
+      "source_text_reference": "S02 turn 4",
+      "application_domains": [
+        "devotee_training",
+        "study_material",
+        "preaching_content"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated as the beginning of knowledge; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_760501_RC1_FIJI_S02_INS_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "preaching_application",
+      "instruction": "Recognize the essential need of the Kṛṣṇa consciousness movement, since the world is accepting ignorance (body/sex-centered speculation) as knowledge.",
+      "basis_claim_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaConsciousnessMovement",
+        "Concept_Ignorance"
+      ],
+      "source_text_reference": "S02 turns 6, 10",
+      "application_domains": [
+        "preaching_content",
+        "outreach",
+        "devotee_training"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Preaching application directly expressed ('how much KC is important').",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_760501_RC1_FIJI_S02_ST_001",
+      "applies_to_verse_ids": [
+        "BG_2_7"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "dialogue_context",
+      "title_or_short_label": "Arjuna laments for his relatives on the battlefield",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda recounts (paraphrasing BG 2.7) Arjuna's bewilderment: Arjuna laments for his grandfather, son, and relatives though he knows he cannot cause their death, birth, or existence; Kṛṣṇa responds that whether killed or not they will die. This dialogue context frames why knowledge of the soul is taught.",
+      "characters_or_persons": [
+        "Arjuna",
+        "Kṛṣṇa",
+        "grandfather",
+        "son"
+      ],
+      "places": [],
+      "time_context": "Battlefield of Kurukṣetra (scriptural setting, as paraphrased)",
+      "source_text_reference": "S02 turn 2",
+      "teaching_purpose": "establishes_dialogue_context",
+      "related_claim_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_001",
+        "LECTURE_760501_RC1_FIJI_S02_CL_002"
+      ],
+      "related_concept_ids": [
+        "Person_Arjuna",
+        "Person_Krishna",
+        "Concept_KarpanyaDosa",
+        "Concept_Lamentation"
+      ],
+      "related_verse_ids": [
+        "BG_2_7",
+        "BG_2_11"
+      ],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_IC_001"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Psychology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Paraphrased scriptural dialogue context; some interpretive expansion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": true,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "A paraphrased dramatization of Arjuna's lament; the exact wording is Prabhupāda's conversational rendering, not the verse text.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Psychology",
+    "Jiva-tattva",
+    "Ontology",
+    "Eschatology",
+    "Epistemology",
+    "Consciousness Studies",
+    "Comparative Philosophy",
+    "Modern Commentary Layer",
+    "Preaching and Mission Layer",
+    "Scriptural Citation Layer",
+    "History / Sacred History",
+    "Cosmology",
+    "Theology / Bhagavat-tattva"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_760501_RC1_FIJI_S02_FLAG_001",
+      "topic": "jiva-tattva / soul-body distinction",
+      "related_node_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_002",
+        "LECTURE_760501_RC1_FIJI_S02_CL_003",
+        "LECTURE_760501_RC1_FIJI_S02_CL_005",
+        "Concept_IndividualSoul"
+      ],
+      "reason": "Statements on the eternal soul distinct from the perishable body are jīva-tattva sensitive and require senior review.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "LECTURE_760501_RC1_FIJI_S02_FLAG_002",
+      "topic": "eschatology / destination by modes",
+      "related_node_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_004",
+        "Concept_Transmigration",
+        "Concept_ThreeModesDestination"
+      ],
+      "reason": "Claims about the soul's next destination (up/down/same) are eschatology-sensitive.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/timestamp_end",
+      "description": "No timestamps supplied; timestamp_status PENDING_ALIGNMENT. Transcript-first processing with stable segment-prefixed IDs.",
+      "impact": "low",
+      "action_required": "Align timestamps in a later pass; no re-extraction needed."
+    },
+    {
+      "gap_type": "char_offsets",
+      "layer_or_field": "char_start/char_end",
+      "description": "Character offsets not provided in the input for the segment or paragraphs.",
+      "impact": "low",
+      "action_required": "Populate offsets during ingestion if available."
+    },
+    {
+      "gap_type": "input_file_trace",
+      "layer_or_field": "input_file_trace",
+      "description": "Input file name/hash not supplied; traces left minimal.",
+      "impact": "low",
+      "action_required": "Attach file provenance during ingestion."
+    },
+    {
+      "gap_type": "verse_numbering",
+      "layer_or_field": "scriptural_source_nodes (BG 13.8 / BG 13.12)",
+      "description": "Prabhupāda first requested 'tattva-jñānārtha-darśanam' (BG 13.12) but then asked for 'amānitvam adambhitvam' (BG 13.8); verse numbering of the jñāna list is edition-dependent. Both occurrences recorded; marked NEEDS_SOURCE_VERIFICATION.",
+      "impact": "medium",
+      "action_required": "Verify canonical verse numbers against the edition in the citation registry."
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "Input per-turn metadata marked Prabhupāda turns as P0B, but the lecture manifest and the RC (room conversation) authority-inheritance rule classify this unit as P0C (SRILA_PRABHUPADA_CONVERSATIONAL weight). All Prabhupāda-sourced nodes emitted as P0C per the override; if a reviewer judges a statement deserves higher tier, a human decides. Field authority_family uses the schema-valid enum SRILA_PRABHUPADA_PRIMARY (the enum has no CONVERSATIONAL value).",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "quoting_context_authority_code on scriptural_source_nodes left null rather than P0B: this is a P0C room-conversation unit on which the prompt forbids emitting P0B. The quoting context is Prabhupāda's conversation (P0C weight); the field enum only permits P0B|null, so null is used and noted.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment addresses jīva-tattva (soul vs body) and eschatology (destination by modes); affected chunks, claims, relationships, and concepts carry senior_review_required: true.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "INFERRED_RELATIONSHIP",
+      "detail": "REL_025 (RealKnowledge REMOVES Lamentation), REL_029 (Ignorance MANIFESTS_AS DarwinTheory), and REL_030 (KC movement REMOVES Ignorance) are inferred/scoped from the teaching rather than verbatim statements; confidence reduced accordingly.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "BG 14.18 (ūrdhvaṁ gacchanti / adho gacchanti) and the body/machine theme carry over from Segment S01; recorded as cross_segment_link_candidates, not re-extracted from context.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "emergent_discoveries arrays are empty: the segment's content is fully representable by existing domains, node types, relationship types, and chunk/claim types.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 14,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 13,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority tier discrepancy between input turn metadata (P0B) and manifest (P0C); resolved to P0C per override rule.",
+      "BG 13.8/13.12 verse-numbering verification pending."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_760501_RC1_FIJI_S02_Q_001",
+      "applies_to_verse_ids": [
+        "BG_2_7"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "760501_RC1_FIJI_S02_T001",
+      "question_text_or_pointer": "Arjuna asks also many questions. (prompt inviting Prabhupāda to elaborate)",
+      "question_type": "other",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S02 turn 1",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "A remark prompting elaboration rather than a formal question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_760501_RC1_FIJI_S02_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "760501_RC1_FIJI_S02_T003",
+      "question_text_or_pointer": "General mass of people think that life is finished with this body. They're unaware of up or down...",
+      "question_type": "doubt",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S02 turn 3",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Observation about materialist belief; functions as the doubt Prabhupāda answers.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_760501_RC1_FIJI_S02_ANS_001",
+      "applies_to_verse_ids": [
+        "BG_2_7",
+        "BG_2_11",
+        "BG_14_18"
+      ],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "answered_by_turn_id": "760501_RC1_FIJI_S02_T002",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_001",
+        "LECTURE_760501_RC1_FIJI_S02_CL_002",
+        "LECTURE_760501_RC1_FIJI_S02_CL_003",
+        "LECTURE_760501_RC1_FIJI_S02_CL_004"
+      ],
+      "answer_scope": "general_teaching",
+      "source_text_reference": "S02 turn 2",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda elaborates on Arjuna's lament and the soul's destination; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_760501_RC1_FIJI_S02_ANS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760501_RC1_FIJI_S02"
+      ],
+      "answered_by_turn_id": "760501_RC1_FIJI_S02_T004",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_Q_002"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_760501_RC1_FIJI_S02_CL_005",
+        "LECTURE_760501_RC1_FIJI_S02_CL_006"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S02 turn 4",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda directly answers the materialist view with the real-knowledge teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_760501_RC1_FIJI_S02_XL_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_760501_RC1_FIJI_S02_CIT_003",
+      "to_segment_id": "760501_RC1_FIJI_S01",
+      "to_reference_hint": "BG 14.18 (ūrdhvaṁ gacchanti sattva-sthā) was quoted and discussed in S01 via Gurukṛpā's recitation.",
+      "evidence_span_or_pointer": "S02 turn 2: 'adho gacchanti tāmasāḥ, ūrdhvaṁ gacchanti sattva-sthāḥ Bg. 14.18'",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Same verse (BG 14.18) is carried over from S01.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_760501_RC1_FIJI_S02_XL_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_760501_RC1_FIJI_S02_CL_009",
+      "to_segment_id": "760501_RC1_FIJI_S03",
+      "to_reference_hint": "The Freud / animal-sex critique continues in S03 (dogs and the body, Freud writing philosophy).",
+      "evidence_span_or_pointer": "S02 turn 6: 'Freud's philosophy is the business of the hogs and dogs...'",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The Freud critique is explicitly resumed in the following segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No emergent discoveries: all content maps cleanly onto existing domains, node types, relationship verbs, and chunk/claim types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_760501_RC1_FIJI_S02",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Segment-scoped IDs use the LECTURE_760501_RC1_FIJI_S02_ prefix. Shared global concept IDs (Concept_*, Person_*) intentionally use canonical registry IDs per the global concept registry rule and are marked merge_candidate."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": null,
+    "notes": "Content on soul-body distinction and destination by the modes is standard siddhānta but is jīva-tattva/eschatology sensitive; flagged for senior review. No unsafe collapse of soul/Kṛṣṇa identity or liberation-as-loss-of-individuality detected."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: spliced at the re-emitted key. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-11-30T20:34:00"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Resolve the P0B (input turn metadata) vs P0C (manifest/RC rule) authority discrepancy by human confirmation.",
+      "Verify BG 13.8 / 13.12 verse numbering against the citation registry edition."
+    ],
+    "minor_improvements": [
+      "Populate char offsets and input-file provenance during ingestion.",
+      "Align timestamps in a later pass."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

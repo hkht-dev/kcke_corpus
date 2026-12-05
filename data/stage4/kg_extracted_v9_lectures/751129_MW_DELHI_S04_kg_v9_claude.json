@@ -1,0 +1,4038 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_751129_MW_DELHI_S04",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "751129_MW_DELHI_S04",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "751129_MW_DELHI.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_751129_MW_DELHI_S04",
+    "lecture_id": "751129_MW_DELHI",
+    "title": "Morning Walk",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "751129_MW_DELHI_S04",
+    "segment_index": 4,
+    "total_segments": 10,
+    "previous_segment_id": "751129_MW_DELHI_S03",
+    "next_segment_id": "751129_MW_DELHI_S05",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 751129_MW_DELHI_S04>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 751129_MW_DELHI_S04>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 85,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 97,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English morning-walk conversation; a few Sanskrit/Hindi terms occur elsewhere in the lecture but not in this target segment.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker) with disciples/audience",
+    "section_type": "lecture_segment",
+    "date": "1975-11-29",
+    "place": "Delhi",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "751129_MW_DELHI segment S04",
+    "canonical_source_reference": "Morning Walk, Delhi, 29 November 1975, segment S04",
+    "raw_text_ref": "751129_MW_DELHI_S04 transcript",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "751129_MW_DELHI",
+    "lecture_title": "Morning Walk",
+    "date_iso": "1975-11-29",
+    "location": "Delhi",
+    "primary_speaker": "Prabhupāda",
+    "segment_id": "751129_MW_DELHI_S04",
+    "segment_index": 4,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Dialogue between Śrīla Prabhupāda and disciples on the morning walk, critiquing Marxist/Communist philosophy (matter is supreme) and discussing India's economic condition and abandonment of its own culture.",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 85,
+    "speaker_turns": [
+      {
+        "turn_id": "751129_MW_DELHI_S04_T001",
+        "speaker": "Ambarīṣa",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "What is the basic principle?",
+        "source_text_reference": "S04 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751129_MW_DELHI_S04_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes.",
+        "source_text_reference": "S04 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751129_MW_DELHI_S04_T003",
+        "speaker": "Haṁsadūta",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "answer",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Follow the teachings of Marx.",
+        "source_text_reference": "S04 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751129_MW_DELHI_S04_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "question",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, no. What is that teaching?",
+        "source_text_reference": "S04 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751129_MW_DELHI_S04_T005",
+        "speaker": "Gopāla Kṛṣṇa",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "answer",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Everything belongs to the state.",
+        "source_text_reference": "S04 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751129_MW_DELHI_S04_T006",
+        "speaker": "Ambarīṣa",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "answer",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "The worker is supreme.",
+        "source_text_reference": "S04 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751129_MW_DELHI_S04_T007",
+        "speaker": "Haṁsadūta",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "answer",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Everyone should work for the state, and the state will distribute fairly.",
+        "source_text_reference": "S04 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751129_MW_DELHI_S04_T008",
+        "speaker": "Kṛṣṇa-caitanya",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "answer",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "The basis of the philosophy is that matter is supreme.",
+        "source_text_reference": "S04 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751129_MW_DELHI_S04_T009",
+        "speaker": "Ambarīṣa",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "answer",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "And all matter is the same.",
+        "source_text_reference": "S04 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751129_MW_DELHI_S04_T010",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Matter is supreme. Then why the matter does not move independently?",
+        "source_text_reference": "S04 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751129_MW_DELHI_S04_T011",
+        "speaker": "Kṛṣṇa-caitanya",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "answer",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That they have no answer.",
+        "source_text_reference": "S04 turn 11",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751129_MW_DELHI_S04_T012",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Then? Then another rascal. If matter is supreme, why don't you combine matter and let it move. So what is that supreme which is moving this matter? If they do not know, then again a rascal, in spite of so much philosophy and so much Communism. Why, when Stalin and Lenin died, they simply remained matter? Why it was not moving? Where is that matter?",
+        "source_text_reference": "S04 turn 12",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751129_MW_DELHI_S04_T013",
+        "speaker": "Gopāla Kṛṣṇa",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "answer",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That they are working on.",
+        "source_text_reference": "S04 turn 13",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751129_MW_DELHI_S04_T014",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Again the same rascal. Again another rascal. They are working; therefore we must be satisfied. Postdated check. How you say all these things?",
+        "source_text_reference": "S04 turn 14",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751129_MW_DELHI_S04_T015",
+        "speaker": "Harikeśa",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Well, their philosophy is just a social philosophy.",
+        "source_text_reference": "S04 turn 15",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751129_MW_DELHI_S04_T016",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Whatever it may be, it is not perfect.",
+        "source_text_reference": "S04 turn 16",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751129_MW_DELHI_S04_T017",
+        "speaker": "Harikeśa",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "They say, \"From everybody according to their means, and to everybody according to their needs.\" As you work...",
+        "source_text_reference": "S04 turn 17",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751129_MW_DELHI_S04_T018",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Then why there are so many enemies? Why the Americans do not like them, Chinese do not like them?",
+        "source_text_reference": "S04 turn 18",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751129_MW_DELHI_S04_T019",
+        "speaker": "Devotee (3)",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Now they write in the mod... I see in the modern textbook in the Delhi schools. They make counterproposal...",
+        "source_text_reference": "S04 turn 19",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751129_MW_DELHI_S04_T020",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "question",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "What economical backwards?",
+        "source_text_reference": "S04 turn 20",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751129_MW_DELHI_S04_T021",
+        "speaker": "Devotee (3)",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "They say India is very poor country.",
+        "source_text_reference": "S04 turn 21",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751129_MW_DELHI_S04_T022",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No. Indians economical backwards because they have given up their own culture...",
+        "source_text_reference": "S04 turn 22",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751129_MW_DELHI_S04_T023",
+        "speaker": "Haṁsadūta",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "hi",
+        "turn_script": "Latin",
+        "text_or_pointer": "Khādi.",
+        "source_text_reference": "S04 turn 23",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751129_MW_DELHI_S04_T024",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Khādi, yes. No mill-made cloth can be used. That was Indian culture. They would not touch even foreign medicine. Dr. Bose, Kartik Chandra Bose, he told me that \"You do not know how much we had to flatter to accept this British medicine.\" They would not touch quinine, anything foreign-made. This was Indian culture.",
+        "source_text_reference": "S04 turn 24",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751129_MW_DELHI_S04_T025",
+        "speaker": "Harikeśa",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Well, the basic flaw with Indian culture is that some people are very rich and some people are very poor.",
+        "source_text_reference": "S04 turn 25",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751129_MW_DELHI_S04_T026",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, no. Then why in your country there are hippies lying on the street? Why? Why they have accepted poverty?",
+        "source_text_reference": "S04 turn 26",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751129_MW_DELHI_S04_T027",
+        "speaker": "Harikeśa",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Well, that's a temporary thing.",
+        "source_text_reference": "S04 turn 27",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751129_MW_DELHI_S04_T028",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "India is poor and rich, and why they are voluntarily poor?",
+        "source_text_reference": "S04 turn 28",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "751129_MW_DELHI_S04",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_751129_MW_DELHI_S04_SEG",
+      "node_type": "LectureSegment",
+      "label": "Morning Walk Delhi 1975-11-29 Segment S04",
+      "work_id": "751129_MW_DELHI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "parent_node_id": "751129_MW_DELHI",
+      "source_text_reference": "segment S04",
+      "canonical_source_reference": "Morning Walk, Delhi, 29 Nov 1975, S04",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment boundary and identity directly supplied in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_751129_MW_DELHI_S04_T010",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: matter does not move independently",
+      "work_id": "751129_MW_DELHI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 10,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "parent_node_id": "LECTURE_751129_MW_DELHI_S04_SEG",
+      "source_text_reference": "S04 turn 10",
+      "canonical_source_reference": "Morning Walk, Delhi, 29 Nov 1975, S04 turn 10",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_751129_MW_DELHI_S04_T012",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: what is the supreme moving matter; Stalin/Lenin dead remained matter",
+      "work_id": "751129_MW_DELHI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 12,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "parent_node_id": "LECTURE_751129_MW_DELHI_S04_SEG",
+      "source_text_reference": "S04 turn 12",
+      "canonical_source_reference": "Morning Walk, Delhi, 29 Nov 1975, S04 turn 12",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_751129_MW_DELHI_S04_T022",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: India backward because it abandoned its culture",
+      "work_id": "751129_MW_DELHI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 22,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "parent_node_id": "LECTURE_751129_MW_DELHI_S04_SEG",
+      "source_text_reference": "S04 turn 22",
+      "canonical_source_reference": "Morning Walk, Delhi, 29 Nov 1975, S04 turn 22",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_751129_MW_DELHI_S04_T024",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: khādi and refusal of foreign medicine; Dr. Bose anecdote",
+      "work_id": "751129_MW_DELHI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 24,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "parent_node_id": "LECTURE_751129_MW_DELHI_S04_SEG",
+      "source_text_reference": "S04 turn 24",
+      "canonical_source_reference": "Morning Walk, Delhi, 29 Nov 1975, S04 turn 24",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_751129_MW_DELHI_S04_T028",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: why are they voluntarily poor",
+      "work_id": "751129_MW_DELHI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 28,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "parent_node_id": "LECTURE_751129_MW_DELHI_S04_SEG",
+      "source_text_reference": "S04 turn 28",
+      "canonical_source_reference": "Morning Walk, Delhi, 29 Nov 1975, S04 turn 28",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_751129_MW_DELHI_S04_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Matter is supreme. Then why the matter does not move independently? ... If matter is supreme, why don't you combine matter and let it move. So what is that supreme which is moving this matter? ... Why, when Stalin and Lenin died, they simply remained matter? Why it was not moving?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "parent_ref": "LECTURE_751129_MW_DELHI_S04_T010",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "Prabhupāda challenges the materialist premise that matter is supreme: matter cannot move independently; something superior must move it. He cites the dead bodies of Stalin and Lenin, which remained as inert matter and did not move.",
+      "source_text_reference": "S04 turns 10, 12",
+      "summary": "Matter is not self-moving; a superior principle moves it, shown by dead bodies remaining inert.",
+      "answers_questions": [
+        "What is the basic principle of Communist philosophy and is it valid?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_751129_MW_DELHI_S04_CL_001",
+        "LECTURE_751129_MW_DELHI_S04_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_751129_MW_DELHI_S04_REL_001",
+        "LECTURE_751129_MW_DELHI_S04_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_751129_MW_DELHI_S04_ST_004"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated in a conversational register; argument clear but authority is conversational (P0C) not book-level.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_751129_MW_DELHI_S04_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Again the same rascal. Again another rascal. They are working; therefore we must be satisfied. Postdated check.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "parent_ref": "LECTURE_751129_MW_DELHI_S04_T014",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "Prabhupāda refutes the deferral 'they are working on it' as a 'postdated check' — an unfulfilled future promise that should not be accepted now.",
+      "source_text_reference": "S04 turn 14",
+      "summary": "Promise of future results ('working on it') is a worthless postdated check.",
+      "answers_questions": [
+        "Should one accept a philosophy on the strength of its unfulfilled future promises?"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer",
+        "Epistemology"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "LECTURE_751129_MW_DELHI_S04_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_751129_MW_DELHI_S04_REL_007",
+        "LECTURE_751129_MW_DELHI_S04_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_751129_MW_DELHI_S04_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy explicitly stated; conversational authority.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_751129_MW_DELHI_S04_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Whatever it may be, it is not perfect. ... Then why there are so many enemies? Why the Americans do not like them, Chinese do not like them?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "parent_ref": "LECTURE_751129_MW_DELHI_S04_T016",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Prabhupāda states the Communist philosophy is not perfect, and argues that if it provided fair distribution it would not have so many enemies (Americans, Chinese).",
+      "source_text_reference": "S04 turns 16, 18",
+      "summary": "Communist philosophy is imperfect; its many enemies disprove its claimed fairness.",
+      "answers_questions": [
+        "Is Communist philosophy perfect/fair?"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer",
+        "Sociology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_751129_MW_DELHI_S04_CL_003",
+        "LECTURE_751129_MW_DELHI_S04_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_751129_MW_DELHI_S04_REL_009",
+        "LECTURE_751129_MW_DELHI_S04_REL_010"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; the 'enemies' argument is rhetorical/conversational.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_751129_MW_DELHI_S04_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Indians economical backwards because they have given up their own culture. When India was actually standing on the old culture, they were never defeated. Even the Muhammadans, they ruled over India for eight hundred years, but they could not defeat the Indian culture. But the British government are clever. They spoiled the Indian culture. Therefore they are poverty-stricken.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "parent_ref": "LECTURE_751129_MW_DELHI_S04_T022",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Prabhupāda explains India is economically backward because it abandoned its own culture; standing on its old culture it was never defeated (even by 800 years of Muslim rule); the clever British spoiled the culture, resulting in poverty. Gandhi's boycott movement made Indian culture reject foreign goods.",
+      "source_text_reference": "S04 turn 22",
+      "summary": "India's poverty stems from abandoning its own culture; the British spoiled it; traditional culture rejected foreign goods.",
+      "answers_questions": [
+        "Why is India economically backward?"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Sociology",
+        "Economics",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_751129_MW_DELHI_S04_CL_006",
+        "LECTURE_751129_MW_DELHI_S04_CL_007",
+        "LECTURE_751129_MW_DELHI_S04_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_751129_MW_DELHI_S04_REL_011",
+        "LECTURE_751129_MW_DELHI_S04_REL_012",
+        "LECTURE_751129_MW_DELHI_S04_REL_013"
+      ],
+      "process_chain_ids": [
+        "LECTURE_751129_MW_DELHI_S04_PC_001"
+      ],
+      "instruction_ids": [
+        "LECTURE_751129_MW_DELHI_S04_INS_002"
+      ],
+      "story_or_event_ids": [
+        "LECTURE_751129_MW_DELHI_S04_ST_002",
+        "LECTURE_751129_MW_DELHI_S04_ST_003"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; historical assertions (e.g. 800 years) are conversational and may need verification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_751129_MW_DELHI_S04_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Khādi, yes. No mill-made cloth can be used. ... They would not touch even foreign medicine. Dr. Bose, Kartik Chandra Bose, he told me that \"You do not know how much we had to flatter to accept this British medicine.\" They would not touch quinine, anything foreign-made. This was Indian culture.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "parent_ref": "LECTURE_751129_MW_DELHI_S04_T024",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Prabhupāda describes authentic Indian culture: only country-made cloth (khādi) was used, no mill-made cloth, and foreign medicine such as quinine was refused — supported by Dr. Kartik Chandra Bose's testimony about the difficulty of getting British medicine accepted.",
+      "source_text_reference": "S04 turn 24",
+      "summary": "Traditional Indian culture rejected foreign-made goods — khādi cloth only, and refusal of foreign medicine.",
+      "answers_questions": [
+        "How did traditional Indian culture relate to foreign-made goods?"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "History / Sacred History",
+        "Economics"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "claim_ids": [
+        "LECTURE_751129_MW_DELHI_S04_CL_009"
+      ],
+      "relationship_ids": [
+        "LECTURE_751129_MW_DELHI_S04_REL_014",
+        "LECTURE_751129_MW_DELHI_S04_REL_015"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_751129_MW_DELHI_S04_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated with a named personal testimony.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_751129_MW_DELHI_S04_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "No, no. Then why in your country there are hippies lying on the street? Why? Why they have accepted poverty? ... India is poor and rich, and why they are voluntarily poor?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "parent_ref": "LECTURE_751129_MW_DELHI_S04_T026",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "Prabhupāda refutes the view that rich/poor inequality is the basic flaw of Indian culture by pointing to voluntary poverty: hippies lying on the street in the West and voluntarily poor persons in India show poverty can be chosen.",
+      "source_text_reference": "S04 turns 26, 28",
+      "summary": "Poverty can be voluntary (hippies; voluntarily poor in India), refuting that inequality is the basic flaw.",
+      "answers_questions": [
+        "Is economic inequality the basic flaw of Indian culture?"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Comparative Philosophy",
+        "Ethics and Character"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_751129_MW_DELHI_S04_CL_010"
+      ],
+      "relationship_ids": [
+        "LECTURE_751129_MW_DELHI_S04_REL_016",
+        "LECTURE_751129_MW_DELHI_S04_REL_017"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Expressed rhetorically as a question but the asserted claim (voluntary poverty exists) is clear.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_751129_MW_DELHI_S04_TERM_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "khādi",
+      "legacy_transliteration": "khadi",
+      "base_form": "khādi",
+      "english_gloss": "hand-spun, country-made (homespun) cloth associated with the Indian swadeshi/boycott movement",
+      "grammar_note": "Hindi term used in the English conversation.",
+      "source_text_reference": "S04 turns 23, 24",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Khadi",
+        "Concept_VedicIndianCulture"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term explicitly spoken and confirmed by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_InertMatter",
+      "label": "Inert Matter",
+      "type": "ontological_entity",
+      "aliases": [
+        "dead matter",
+        "material energy"
+      ],
+      "sanskrit_labels": [
+        "prakṛti",
+        "jaḍa"
+      ],
+      "description": "Material substance that is inert and cannot move or act by itself without the presence of a superior conscious principle.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turns 10, 12"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751129_MW_DELHI_S04_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751129_MW_DELHI_S04_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_751129_MW_DELHI_S04_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialNature",
+        "Concept_Prakriti",
+        "Concept_Matter"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept clearly present; canonical ID subject to registry merge.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SupremeMover",
+      "label": "Supreme Conscious Mover",
+      "type": "theological_entity",
+      "aliases": [
+        "superior principle moving matter",
+        "conscious cause"
+      ],
+      "sanskrit_labels": [],
+      "description": "The superior conscious principle that moves/animates inert matter; raised rhetorically by Prabhupāda as the unexplained 'supreme which is moving this matter'.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 12"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751129_MW_DELHI_S04_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751129_MW_DELHI_S04_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_751129_MW_DELHI_S04_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Soul",
+        "Concept_Consciousness",
+        "Concept_SupremeController"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "The 'supreme mover' is raised rhetorically and not explicitly named; identification left open.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Communism",
+      "label": "Communism",
+      "type": "modern_concept",
+      "aliases": [
+        "communistic philosophy",
+        "communistic system"
+      ],
+      "sanskrit_labels": [],
+      "description": "The political-economic system/philosophy under discussion, characterized by the audience as holding that everything belongs to the state and matter/worker is supreme.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turns 5, 6, 7, 16"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751129_MW_DELHI_S04_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751129_MW_DELHI_S04_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_751129_MW_DELHI_S04_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Marxism",
+        "Concept_Socialism"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named topic of the discussion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Marxism",
+      "label": "Marxism",
+      "type": "modern_concept",
+      "aliases": [
+        "teachings of Marx"
+      ],
+      "sanskrit_labels": [],
+      "description": "The doctrine attributed to Karl Marx named by the audience as the basic principle of the Communist/Russian philosophy.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751129_MW_DELHI_S04_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Communism"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Named by audience; associated with Karl Marx.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PostdatedCheckAnalogy",
+      "label": "Postdated Check (analogy)",
+      "type": "analogy_concept",
+      "aliases": [
+        "postdated cheque"
+      ],
+      "sanskrit_labels": [],
+      "description": "An analogy for an unfulfilled future promise — a check payable only in the future — used to show such promises cannot be accepted as present value.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 14"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751129_MW_DELHI_S04_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751129_MW_DELHI_S04_CL_004"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_751129_MW_DELHI_S04_INS_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_PostdatedCheck"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy explicitly used in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_VedicIndianCulture",
+      "label": "Traditional (Vedic) Indian Culture",
+      "type": "domain_concept",
+      "aliases": [
+        "Indian culture",
+        "old culture"
+      ],
+      "sanskrit_labels": [],
+      "description": "India's own traditional culture, which Prabhupāda says was never defeated while it stood and which rejected foreign-made goods; its abandonment is linked to India's poverty.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turns 22, 24"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751129_MW_DELHI_S04_IC_004",
+        "LECTURE_751129_MW_DELHI_S04_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_751129_MW_DELHI_S04_TERM_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_751129_MW_DELHI_S04_CL_006",
+        "LECTURE_751129_MW_DELHI_S04_CL_007",
+        "LECTURE_751129_MW_DELHI_S04_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_751129_MW_DELHI_S04_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_751129_MW_DELHI_S04_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_751129_MW_DELHI_S04_INS_002"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_VedicCulture",
+        "Concept_VarnashramaCulture"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Central concept of the India discussion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_VoluntaryPoverty",
+      "label": "Voluntary Poverty",
+      "type": "domain_concept",
+      "aliases": [
+        "voluntarily poor"
+      ],
+      "sanskrit_labels": [],
+      "description": "Poverty that is chosen rather than imposed, exemplified by hippies accepting poverty and voluntarily poor persons in India.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turns 26, 28"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751129_MW_DELHI_S04_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751129_MW_DELHI_S04_CL_010"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Renunciation",
+        "Concept_SimpleLiving"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept inferable from rhetorical questions about hippies and voluntary poverty.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_EconomicBackwardness",
+      "label": "Economic Backwardness of India",
+      "type": "modern_concept",
+      "aliases": [
+        "economically backward",
+        "poverty-stricken"
+      ],
+      "sanskrit_labels": [],
+      "description": "India's economic poverty, which Prabhupāda attributes to the abandonment of its own culture rather than to the imperfection of its philosophy.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turns 19, 21, 22"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751129_MW_DELHI_S04_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751129_MW_DELHI_S04_CL_006"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_751129_MW_DELHI_S04_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Economics",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Poverty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear topic; causal attribution is Prabhupāda's conversational claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Khadi",
+      "label": "Khādi (homespun cloth)",
+      "type": "domain_concept",
+      "aliases": [
+        "country-made cloth",
+        "homespun"
+      ],
+      "sanskrit_labels": [
+        "khādi"
+      ],
+      "description": "Hand-spun country-made cloth, cited as an example of the traditional use of only indigenous goods.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turns 23, 24"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751129_MW_DELHI_S04_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_751129_MW_DELHI_S04_TERM_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_751129_MW_DELHI_S04_CL_009"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Economics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named example.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_Stalin",
+      "label": "Stalin",
+      "type": "person",
+      "aliases": [
+        "Joseph Stalin"
+      ],
+      "sanskrit_labels": [],
+      "description": "Soviet leader cited by Prabhupāda as an example: at death he 'simply remained matter' and did not move.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 12"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751129_MW_DELHI_S04_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_Lenin",
+      "label": "Lenin",
+      "type": "person",
+      "aliases": [
+        "Vladimir Lenin"
+      ],
+      "sanskrit_labels": [],
+      "description": "Soviet leader cited alongside Stalin as an example of one who at death remained inert matter.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 12"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751129_MW_DELHI_S04_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_KarlMarx",
+      "label": "Karl Marx",
+      "type": "person",
+      "aliases": [
+        "Marx"
+      ],
+      "sanskrit_labels": [],
+      "description": "The thinker whose teachings the audience identifies as the basic principle of Communist/Russian philosophy.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751129_MW_DELHI_S04_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named by audience (Haṁsadūta).",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_MahatmaGandhi",
+      "label": "Gandhi",
+      "type": "person",
+      "aliases": [
+        "Mahatma Gandhi"
+      ],
+      "sanskrit_labels": [],
+      "description": "Credited by Prabhupāda with starting the boycott (swadeshi) movement by which Indian culture rejected foreign goods.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 22"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751129_MW_DELHI_S04_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_KartikChandraBose",
+      "label": "Dr. Kartik Chandra Bose",
+      "type": "person",
+      "aliases": [
+        "Dr. Bose"
+      ],
+      "sanskrit_labels": [],
+      "description": "A doctor who personally told Prabhupāda how much they had to flatter people to get British medicine accepted, illustrating Indian resistance to foreign goods.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 24"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751129_MW_DELHI_S04_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly as source of the anecdote.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Place_India",
+      "label": "India",
+      "type": "place",
+      "aliases": [
+        "Bhārata"
+      ],
+      "sanskrit_labels": [],
+      "description": "The country whose economic condition and cultural history are discussed in the segment.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turns 21, 22"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751129_MW_DELHI_S04_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Economics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly; also the lecture location.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_751129_MW_DELHI_S04_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "If matter is supreme, why don't you combine matter and let it move. So what is that supreme which is moving this matter?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "claim_text": "Matter is not supreme and cannot move by itself; there must be a superior conscious principle that moves it.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turns 10, 12",
+      "basis_chunk_ids": [
+        "LECTURE_751129_MW_DELHI_S04_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751129_MW_DELHI_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; aligns with doctrine that matter is inert; conversational authority limits weight.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751129_MW_DELHI_S04_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Why, when Stalin and Lenin died, they simply remained matter? Why it was not moving?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "claim_text": "The dead bodies of Stalin and Lenin remained as inert matter and did not move, demonstrating that matter alone is not the moving/animating force.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn 12",
+      "basis_chunk_ids": [
+        "LECTURE_751129_MW_DELHI_S04_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751129_MW_DELHI_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Example stated directly to support the ontological point.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751129_MW_DELHI_S04_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Whatever it may be, it is not perfect.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "claim_text": "Communist philosophy, whatever its form, is not perfect.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S04 turn 16",
+      "basis_chunk_ids": [
+        "LECTURE_751129_MW_DELHI_S04_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751129_MW_DELHI_S04_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751129_MW_DELHI_S04_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "They are working; therefore we must be satisfied. Postdated check.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "claim_text": "An unfulfilled future promise ('they are working on it') is like a postdated check and cannot be accepted as present proof or value.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S04 turn 14",
+      "basis_chunk_ids": [
+        "LECTURE_751129_MW_DELHI_S04_IC_002"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_751129_MW_DELHI_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy and claim explicit.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751129_MW_DELHI_S04_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Then why there are so many enemies? Why the Americans do not like them, Chinese do not like them?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "claim_text": "If the Communist system truly distributed fairly, it would not have so many national enemies (Americans, Chinese); its many enemies indicate it is not as fair/perfect as claimed.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S04 turn 18",
+      "basis_chunk_ids": [
+        "LECTURE_751129_MW_DELHI_S04_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751129_MW_DELHI_S04_EV_003"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Expressed as rhetorical questions; the implied claim is clear but inferential.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751129_MW_DELHI_S04_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Indians economical backwards because they have given up their own culture.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "claim_text": "India is economically backward because it has given up its own culture.",
+      "claim_type": "historical",
+      "source_text_reference": "S04 turn 22",
+      "basis_chunk_ids": [
+        "LECTURE_751129_MW_DELHI_S04_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751129_MW_DELHI_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Sociology",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated causal claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751129_MW_DELHI_S04_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "When India was actually standing on the old culture, they were never defeated. Even the Muhammadans, they ruled over India for eight hundred years, but they could not defeat the Indian culture.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "claim_text": "While India stood on its old culture it was never defeated; even eight hundred years of Muslim rule could not defeat the Indian culture.",
+      "claim_type": "historical",
+      "source_text_reference": "S04 turn 22",
+      "basis_chunk_ids": [
+        "LECTURE_751129_MW_DELHI_S04_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751129_MW_DELHI_S04_EV_004"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; the historical span figure is conversational and may need verification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751129_MW_DELHI_S04_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "But the British government are clever. They spoiled the Indian culture. Therefore they are poverty-stricken.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "claim_text": "The British cleverly spoiled Indian culture, and as a result India became poverty-stricken.",
+      "claim_type": "historical",
+      "source_text_reference": "S04 turn 22",
+      "basis_chunk_ids": [
+        "LECTURE_751129_MW_DELHI_S04_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751129_MW_DELHI_S04_EV_004"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated causal/historical claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751129_MW_DELHI_S04_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "No mill-made cloth can be used. ... They would not touch even foreign medicine. ... They would not touch quinine, anything foreign-made. This was Indian culture.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "claim_text": "Traditional Indian culture rejected foreign-made goods — only country-made (khādi) cloth was used and foreign medicine such as quinine was refused.",
+      "claim_type": "historical",
+      "source_text_reference": "S04 turn 24",
+      "basis_chunk_ids": [
+        "LECTURE_751129_MW_DELHI_S04_IC_005"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_751129_MW_DELHI_S04_EV_005"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "History / Sacred History",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated with a named supporting testimony.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751129_MW_DELHI_S04_CL_010",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Then why in your country there are hippies lying on the street? ... India is poor and rich, and why they are voluntarily poor?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "claim_text": "Poverty is not merely imposed inequality; it can be voluntarily accepted, as shown by hippies lying on the street and by voluntarily poor persons in India — so economic inequality is not the basic flaw of Indian culture.",
+      "claim_type": "sociological",
+      "source_text_reference": "S04 turns 26, 28",
+      "basis_chunk_ids": [
+        "LECTURE_751129_MW_DELHI_S04_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751129_MW_DELHI_S04_EV_006"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Ethics and Character",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Expressed through rhetorical questions; implied claim clear.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_751129_MW_DELHI_S04_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "source_node_id": "LECTURE_751129_MW_DELHI_S04_T010",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_751129_MW_DELHI_S04_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turns 10, 12",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751129_MW_DELHI_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751129_MW_DELHI_S04_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "source_node_id": "LECTURE_751129_MW_DELHI_S04_CL_001",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_751129_MW_DELHI_S04_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S04 turns 10, 12",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751129_MW_DELHI_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim explicitly refutes the 'matter is supreme' premise.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751129_MW_DELHI_S04_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "source_node_id": "Concept_InertMatter",
+      "source_node_type": "Concept",
+      "relationship_type": "DISTINCT_FROM",
+      "target_node_id": "Concept_SupremeMover",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 12",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751129_MW_DELHI_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda distinguishes inert matter from the superior principle that moves it.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751129_MW_DELHI_S04_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "source_node_id": "Concept_SupremeMover",
+      "source_node_type": "Concept",
+      "relationship_type": "MOVES",
+      "target_node_id": "Concept_InertMatter",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 12",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751129_MW_DELHI_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied: a superior principle moves matter; the mover is not explicitly named.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb MOVES proposed; see emergent_discoveries.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751129_MW_DELHI_S04_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "source_node_id": "LECTURE_751129_MW_DELHI_S04_ST_004",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "SUPPORTS_CLAIM",
+      "target_node_id": "LECTURE_751129_MW_DELHI_S04_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 12",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_751129_MW_DELHI_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "The Stalin/Lenin example is used to support the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751129_MW_DELHI_S04_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "source_node_id": "LECTURE_751129_MW_DELHI_S04_ST_004",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Person_Stalin",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 12",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named in the example.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751129_MW_DELHI_S04_REL_006B",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "source_node_id": "LECTURE_751129_MW_DELHI_S04_ST_004",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Person_Lenin",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 12",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named in the example.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751129_MW_DELHI_S04_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "source_node_id": "LECTURE_751129_MW_DELHI_S04_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_751129_MW_DELHI_S04_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 14",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_751129_MW_DELHI_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Postdated-check analogy illustrates the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751129_MW_DELHI_S04_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "source_node_id": "LECTURE_751129_MW_DELHI_S04_T014",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_751129_MW_DELHI_S04_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 14",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751129_MW_DELHI_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751129_MW_DELHI_S04_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "source_node_id": "LECTURE_751129_MW_DELHI_S04_CL_003",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_751129_MW_DELHI_S04_RV_002",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S04 turns 16, 18",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751129_MW_DELHI_S04_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim that communism is imperfect refutes the claim of its perfection/fairness.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751129_MW_DELHI_S04_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "source_node_id": "LECTURE_751129_MW_DELHI_S04_CL_003",
+      "source_node_type": "Claim",
+      "relationship_type": "ASSESSES",
+      "target_node_id": "Concept_Communism",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 16",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751129_MW_DELHI_S04_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "The claim is an evaluation of Communism.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb ASSESSES proposed; see emergent_discoveries.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751129_MW_DELHI_S04_REL_010B",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "source_node_id": "Concept_Marxism",
+      "source_node_type": "Concept",
+      "relationship_type": "PROPOUNDED_BY",
+      "target_node_id": "Person_KarlMarx",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Audience identifies Marxism with Marx; context.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb PROPOUNDED_BY proposed.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751129_MW_DELHI_S04_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "source_node_id": "LECTURE_751129_MW_DELHI_S04_T022",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_751129_MW_DELHI_S04_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 22",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751129_MW_DELHI_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751129_MW_DELHI_S04_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "source_node_id": "LECTURE_751129_MW_DELHI_S04_CL_006",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_751129_MW_DELHI_S04_RV_004",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S04 turns 20, 22",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751129_MW_DELHI_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda refutes the textbook claim that Indian philosophy caused backwardness.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751129_MW_DELHI_S04_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "source_node_id": "Place_India",
+      "source_node_type": "Concept",
+      "relationship_type": "EXPERIENCES",
+      "target_node_id": "Concept_EconomicBackwardness",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turns 21, 22",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751129_MW_DELHI_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "India's poverty is the subject of the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb EXPERIENCES proposed.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751129_MW_DELHI_S04_REL_013B",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "source_node_id": "LECTURE_751129_MW_DELHI_S04_ST_002",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "GIVES_HISTORICAL_CONTEXT",
+      "target_node_id": "Concept_VedicIndianCulture",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 22",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Gandhi's boycott movement given as historical context for the culture's rejection of foreign goods.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751129_MW_DELHI_S04_REL_013C",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "source_node_id": "LECTURE_751129_MW_DELHI_S04_ST_002",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Person_MahatmaGandhi",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 22",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Gandhi named as initiator of the boycott.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751129_MW_DELHI_S04_REL_013D",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "source_node_id": "LECTURE_751129_MW_DELHI_S04_ST_003",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "SUPPORTS_CLAIM",
+      "target_node_id": "LECTURE_751129_MW_DELHI_S04_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 22",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_751129_MW_DELHI_S04_EV_004"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "The 800-years-of-Muslim-rule example supports the 'never defeated' claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751129_MW_DELHI_S04_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "source_node_id": "LECTURE_751129_MW_DELHI_S04_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "SUPPORTS_CLAIM",
+      "target_node_id": "LECTURE_751129_MW_DELHI_S04_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 24",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_751129_MW_DELHI_S04_EV_005"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Dr. Bose's testimony supports the claim about rejection of foreign medicine.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751129_MW_DELHI_S04_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "source_node_id": "Concept_Khadi",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_VedicIndianCulture",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turns 23, 24",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751129_MW_DELHI_S04_EV_005"
+      ],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Khādi cited as an element of traditional Indian culture.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751129_MW_DELHI_S04_REL_015B",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "source_node_id": "LECTURE_751129_MW_DELHI_S04_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Person_KartikChandraBose",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 24",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Dr. Bose named as the teller within the anecdote.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751129_MW_DELHI_S04_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "source_node_id": "LECTURE_751129_MW_DELHI_S04_CL_010",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_751129_MW_DELHI_S04_RV_003",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S04 turns 26, 28",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751129_MW_DELHI_S04_EV_006"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Voluntary-poverty claim refutes the 'inequality is the basic flaw' view.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751129_MW_DELHI_S04_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "source_node_id": "Concept_VoluntaryPoverty",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "LECTURE_751129_MW_DELHI_S04_CL_010",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turns 26, 28",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751129_MW_DELHI_S04_EV_006"
+      ],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "The concept of voluntary poverty is articulated by this claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751129_MW_DELHI_S04_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "source_node_id": "LECTURE_751129_MW_DELHI_S04_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_751129_MW_DELHI_S04_T022",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S04 turn 22",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment of turn within segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751129_MW_DELHI_S04_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "source_node_id": "LECTURE_751129_MW_DELHI_S04_INS_002",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_VedicIndianCulture",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 22",
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "LECTURE_751129_MW_DELHI_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 76,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction to maintain one's own culture is inferred from the causal claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_751129_MW_DELHI_S04_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turns 10, 12",
+      "canonical_source_reference": "Morning Walk, Delhi, 29 Nov 1975, S04 turns 10,12",
+      "raw_text_pointer": "Matter is supreme. Then why the matter does not move independently? ... Why, when Stalin and Lenin died, they simply remained matter?",
+      "short_evidence_phrase": "matter does not move independently; dead leaders remained matter",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim conversational statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_751129_MW_DELHI_S04_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn 14",
+      "canonical_source_reference": "Morning Walk, Delhi, 29 Nov 1975, S04 turn 14",
+      "raw_text_pointer": "They are working; therefore we must be satisfied. Postdated check.",
+      "short_evidence_phrase": "postdated check",
+      "evidence_type": "ANALOGY_BASED",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_751129_MW_DELHI_S04_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turns 16, 18",
+      "canonical_source_reference": "Morning Walk, Delhi, 29 Nov 1975, S04 turns 16,18",
+      "raw_text_pointer": "Whatever it may be, it is not perfect. ... Then why there are so many enemies? Why the Americans do not like them, Chinese do not like them?",
+      "short_evidence_phrase": "it is not perfect; so many enemies",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim conversational statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_751129_MW_DELHI_S04_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn 22",
+      "canonical_source_reference": "Morning Walk, Delhi, 29 Nov 1975, S04 turn 22",
+      "raw_text_pointer": "Indians economical backwards because they have given up their own culture. ... the British government ... spoiled the Indian culture. Therefore they are poverty-stricken.",
+      "short_evidence_phrase": "gave up own culture; British spoiled it; poverty-stricken",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim conversational statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_751129_MW_DELHI_S04_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn 24",
+      "canonical_source_reference": "Morning Walk, Delhi, 29 Nov 1975, S04 turn 24",
+      "raw_text_pointer": "No mill-made cloth can be used. ... Dr. Bose, Kartik Chandra Bose, he told me that \"You do not know how much we had to flatter to accept this British medicine.\" They would not touch quinine, anything foreign-made.",
+      "short_evidence_phrase": "khādi only; refusal of quinine and foreign medicine",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim conversational statement with named testimony.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_751129_MW_DELHI_S04_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turns 26, 28",
+      "canonical_source_reference": "Morning Walk, Delhi, 29 Nov 1975, S04 turns 26,28",
+      "raw_text_pointer": "Then why in your country there are hippies lying on the street? ... India is poor and rich, and why they are voluntarily poor?",
+      "short_evidence_phrase": "hippies accepting poverty; voluntarily poor",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim rhetorical questions carrying the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_751129_MW_DELHI_S04_ANALOGY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "lecture_analogy",
+      "title_or_label": "Postdated check",
+      "source_domain": "banking/finance (a check payable only in the future)",
+      "target_domain": "unfulfilled future promises of Communist/scientific philosophy ('they are working on it')",
+      "analogy_summary": "Accepting a philosophy on the strength of results it only promises to deliver in the future is like accepting a postdated check — it has no present value and should not be accepted now.",
+      "illustrates_claim_ids": [
+        "LECTURE_751129_MW_DELHI_S04_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_PostdatedCheckAnalogy",
+        "Concept_Communism"
+      ],
+      "source_text_reference": "S04 turn 14",
+      "limitations": "A rhetorical device; it addresses the unfulfilled-promise point only and is not a complete economic or epistemological analysis.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy explicitly stated.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_751129_MW_DELHI_S04_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Matter is supreme (materialism)",
+      "view_summary": "The basis of Communist/Marxist philosophy as stated by the audience: matter is supreme, all matter is the same, and matter is the ultimate reality.",
+      "who_or_what_holds_view": "Marxist/Communist philosophy (as described by the audience)",
+      "refuted_by_claim_ids": [
+        "LECTURE_751129_MW_DELHI_S04_CL_001",
+        "LECTURE_751129_MW_DELHI_S04_CL_002"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_751129_MW_DELHI_S04_CL_001"
+      ],
+      "source_text_reference": "S04 turns 8, 9, 10, 12",
+      "refutation_reason": "Matter cannot move or combine and act by itself; a superior conscious principle is required, shown by the dead bodies of Stalin and Lenin remaining inert.",
+      "domain_tags": [
+        "Ontology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "View and its refutation both explicit in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "LECTURE_751129_MW_DELHI_S04_RV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Communism is perfect and distributes fairly",
+      "view_summary": "The Communist system fairly distributes wealth ('from everybody according to their means, to everybody according to their needs') and is a sound social philosophy.",
+      "who_or_what_holds_view": "Harikeśa (relaying Communist claims) / Communist philosophy",
+      "refuted_by_claim_ids": [
+        "LECTURE_751129_MW_DELHI_S04_CL_003",
+        "LECTURE_751129_MW_DELHI_S04_CL_005"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_751129_MW_DELHI_S04_CL_003"
+      ],
+      "source_text_reference": "S04 turns 15, 17",
+      "refutation_reason": "Whatever its form it is not perfect; if it truly distributed fairly it would not have so many national enemies.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "View relayed by audience and refuted by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "LECTURE_751129_MW_DELHI_S04_RV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Economic inequality is the basic flaw of Indian culture",
+      "view_summary": "The basic flaw with Indian culture is that some people are very rich and some very poor.",
+      "who_or_what_holds_view": "Harikeśa",
+      "refuted_by_claim_ids": [
+        "LECTURE_751129_MW_DELHI_S04_CL_010"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_751129_MW_DELHI_S04_CL_010"
+      ],
+      "source_text_reference": "S04 turn 25",
+      "refutation_reason": "Poverty can be voluntarily accepted (hippies, voluntarily poor persons), so inequality per se is not the defining flaw.",
+      "domain_tags": [
+        "Sociology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Audience objection explicitly refuted.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "LECTURE_751129_MW_DELHI_S04_RV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Indian philosophy is imperfect and caused India's economic backwardness",
+      "view_summary": "A counterproposal in modern Delhi school textbooks: because Indian philosophy is not perfect, India became economically backward by following it.",
+      "who_or_what_holds_view": "Modern Delhi school textbooks (relayed by Devotee 3)",
+      "refuted_by_claim_ids": [
+        "LECTURE_751129_MW_DELHI_S04_CL_006",
+        "LECTURE_751129_MW_DELHI_S04_CL_007",
+        "LECTURE_751129_MW_DELHI_S04_CL_008"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_751129_MW_DELHI_S04_CL_006"
+      ],
+      "source_text_reference": "S04 turns 19, 21",
+      "refutation_reason": "India became backward not from its philosophy but from abandoning its own culture (spoiled by the British); while it stood on its culture it was never defeated.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "History / Sacred History",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "View relayed from textbooks and refuted by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_751129_MW_DELHI_S04_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Abandonment of Indian culture leading to poverty",
+      "process_type": "causal_sequence",
+      "source_text_reference": "S04 turn 22",
+      "central_claim_id": "LECTURE_751129_MW_DELHI_S04_CL_006",
+      "related_concept_ids": [
+        "Concept_VedicIndianCulture",
+        "Concept_EconomicBackwardness",
+        "Place_India"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Economics",
+        "Sociology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_751129_MW_DELHI_S04_PC_001_STEP_001",
+          "step_label": "India stands on its own culture",
+          "step_description": "While India stood on its old (Vedic) culture it was never defeated, even by eight hundred years of Muslim rule.",
+          "source_text_reference": "S04 turn 22",
+          "related_concept_ids": [
+            "Concept_VedicIndianCulture"
+          ],
+          "leads_to_step_id": "LECTURE_751129_MW_DELHI_S04_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_751129_MW_DELHI_S04_PC_001_STEP_002",
+          "step_label": "British spoil the culture",
+          "step_description": "The clever British government spoiled the Indian culture.",
+          "source_text_reference": "S04 turn 22",
+          "related_concept_ids": [
+            "Concept_VedicIndianCulture"
+          ],
+          "leads_to_step_id": "LECTURE_751129_MW_DELHI_S04_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_751129_MW_DELHI_S04_PC_001_STEP_003",
+          "step_label": "Culture given up",
+          "step_description": "Indians gave up their own culture.",
+          "source_text_reference": "S04 turn 22",
+          "related_concept_ids": [
+            "Concept_VedicIndianCulture"
+          ],
+          "leads_to_step_id": "LECTURE_751129_MW_DELHI_S04_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_751129_MW_DELHI_S04_PC_001_STEP_004",
+          "step_label": "Poverty-stricken",
+          "step_description": "As a result India became economically backward and poverty-stricken.",
+          "source_text_reference": "S04 turn 22",
+          "related_concept_ids": [
+            "Concept_EconomicBackwardness"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Causal sequence explicitly laid out by Prabhupāda; historical specifics are conversational.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_751129_MW_DELHI_S04_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "avoidance_instruction",
+      "instruction": "Do not accept a philosophy or claim on the strength of its unfulfilled future promises ('they are working on it') — such a 'postdated check' should be rejected; demand present substantiation.",
+      "basis_claim_ids": [
+        "LECTURE_751129_MW_DELHI_S04_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_PostdatedCheckAnalogy"
+      ],
+      "source_text_reference": "S04 turn 14",
+      "application_domains": [
+        "preaching_content",
+        "debate_preparation",
+        "critical_thinking"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 78,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction implied by the postdated-check analogy.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_751129_MW_DELHI_S04_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Understand that a people should stand on and not give up their own (Vedic) culture; abandoning it, as India did under clever British influence, leads to weakness and poverty.",
+      "basis_claim_ids": [
+        "LECTURE_751129_MW_DELHI_S04_CL_006",
+        "LECTURE_751129_MW_DELHI_S04_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_VedicIndianCulture"
+      ],
+      "source_text_reference": "S04 turn 22",
+      "application_domains": [
+        "preaching_content",
+        "cultural_education",
+        "devotee_training"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 76,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction inferred from the causal/historical claim; contextual scope.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_751129_MW_DELHI_S04_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "personal_anecdote",
+      "title_or_short_label": "Dr. Kartik Chandra Bose on resistance to British medicine",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda recalls Dr. Kartik Chandra Bose telling him how much they had to flatter people to get British medicine accepted; Indians would not touch quinine or anything foreign-made — an illustration of traditional Indian culture's rejection of foreign goods.",
+      "characters_or_persons": [
+        "Dr. Kartik Chandra Bose"
+      ],
+      "places": [
+        "India"
+      ],
+      "time_context": "Prabhupāda's earlier life (pre-Independence Indian culture)",
+      "source_text_reference": "S04 turn 24",
+      "teaching_purpose": "illustrates_claim",
+      "related_claim_ids": [
+        "LECTURE_751129_MW_DELHI_S04_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_VedicIndianCulture",
+        "Person_KartikChandraBose"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_751129_MW_DELHI_S04_IC_005"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Personal anecdote with a named source; told by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "A cultural/historical memory; not a doctrinal source.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "LECTURE_751129_MW_DELHI_S04_ST_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "historical_event",
+      "title_or_short_label": "Gandhi's boycott (swadeshi) movement",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda notes that Gandhi started the boycott movement, by which Indian culture automatically boycotted anything foreign; in his childhood nothing foreign-made could be used in ceremonies and cloth had to be country-made.",
+      "characters_or_persons": [
+        "Mahatma Gandhi"
+      ],
+      "places": [
+        "India"
+      ],
+      "time_context": "Indian independence/swadeshi era; Prabhupāda's childhood",
+      "source_text_reference": "S04 turn 22",
+      "teaching_purpose": "gives_history",
+      "related_claim_ids": [
+        "LECTURE_751129_MW_DELHI_S04_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_VedicIndianCulture",
+        "Person_MahatmaGandhi"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_751129_MW_DELHI_S04_IC_004"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Historical reference given by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Historical/cultural context, not doctrine.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "LECTURE_751129_MW_DELHI_S04_ST_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "historical_event",
+      "title_or_short_label": "Eight hundred years of Muslim rule could not defeat Indian culture",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda states that although the Muhammadans ruled India for eight hundred years, they could not defeat the Indian culture, which stood firm as long as India held to it.",
+      "characters_or_persons": [],
+      "places": [
+        "India"
+      ],
+      "time_context": "period of Muslim rule in India",
+      "source_text_reference": "S04 turn 22",
+      "teaching_purpose": "gives_history",
+      "related_claim_ids": [
+        "LECTURE_751129_MW_DELHI_S04_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_VedicIndianCulture",
+        "Place_India"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_751129_MW_DELHI_S04_IC_004"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Historical reference; the span figure is conversational and may need verification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Historical claim subject to verification.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "LECTURE_751129_MW_DELHI_S04_ST_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "argument_context",
+      "title_or_short_label": "Stalin and Lenin dead remained inert matter",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "As an argument-example, Prabhupāda observes that when Stalin and Lenin died, they simply remained matter and did not move — showing that matter alone is not the moving force.",
+      "characters_or_persons": [
+        "Stalin",
+        "Lenin"
+      ],
+      "places": [],
+      "time_context": "deaths of the Soviet leaders",
+      "source_text_reference": "S04 turn 12",
+      "teaching_purpose": "illustrates_claim",
+      "related_claim_ids": [
+        "LECTURE_751129_MW_DELHI_S04_CL_002"
+      ],
+      "related_concept_ids": [
+        "Person_Stalin",
+        "Person_Lenin",
+        "Concept_InertMatter"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_751129_MW_DELHI_S04_IC_001"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Used as an illustrative argument-example.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Illustrative example within an argument; not independent doctrine.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Ontology",
+    "Comparative Philosophy",
+    "Modern Commentary Layer",
+    "Economics",
+    "Sociology",
+    "History / Sacred History",
+    "Epistemology",
+    "Ethics and Character"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_751129_MW_DELHI_S04_SVF_001",
+      "topic": "matter/consciousness ontology",
+      "related_node_ids": [
+        "LECTURE_751129_MW_DELHI_S04_CL_001",
+        "Concept_InertMatter",
+        "Concept_SupremeMover"
+      ],
+      "note": "Statements that matter is inert and requires a superior conscious mover align with the universal doctrinal rule that material nature is inert; the unnamed 'supreme mover' should be reviewed so it is not mis-identified. All from a conversational (P0C) source — supporting, not siddhānta-defining.",
+      "senior_review_required": false,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "scriptural_source_nodes",
+      "description": "No scripture, song, or ācārya work is quoted, paraphrased, or cited within the target segment S04; scriptural citations (e.g. SB 2.1.2, Bg references) appear only in other segments (S01, S02, S05) and were correctly excluded. No synonym line is present, so synonym extraction is NOT_APPLICABLE.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "answer_nodes",
+      "layer_or_field": "answer_nodes",
+      "description": "The exchange is a running dialectical debate rather than a clean question→single-answer structure; Prabhupāda's turns are modeled as claims/refutations. One relational Q→A pair is captured where the audience's opening 'basic principle' question is engaged.",
+      "impact": "low",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "timestamp_start/timestamp_end",
+      "description": "Timestamps are null (PENDING_ALIGNMENT). Segment and turn ids preserve alignment; confidence not penalized.",
+      "impact": "low",
+      "action_required": "later timestamp alignment pass"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "Input speaker_turns carried authority_code P0B for Prabhupāda turns, but the lecture manifest (morning walk / MW, book_context_code CONV) carries P0C. Per the mandatory inheritance rule for conversational units (RC/MW/IV), all Prabhupāda-origin nodes were emitted as P0C (can_define_siddhanta:false, can_support_siddhanta:true). A human may decide whether any statement warrants higher tier; the pipeline must not act on this silently.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Verbs MOVES, ASSESSES, PROPOUNDED_BY, EXPERIENCES, GIVES_HISTORICAL_CONTEXT were used where no exact registered verb fit; proposed for registry review (see emergent_discoveries.proposed_relationship_types). GIVES_HISTORICAL_CONTEXT is from the Story/Event relationship set.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "INFERRED_INSTRUCTION",
+      "detail": "INS_001 and INS_002 are inferred applications of Prabhupāda's conversational statements rather than explicit imperatives; scoped as contextual.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "The matter/consciousness ontology (inert matter requiring a superior conscious mover) touches jīva/Bhagavat-tattva ontology at the edges; flagged for review although authority remains conversational (P0C).",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "scriptural_source_nodes empty — no scripture quoted in S04 (verses appear only in other segments). answer_nodes minimal — debate format, not clean Q&A.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 6,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 4,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "NOT_APPLICABLE",
+    "citation_occurrence_normalization_status": "NOT_APPLICABLE",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Non-standard relationship verbs used (proposed for registry). Authority escalation from input P0B to manifest P0C applied and flagged."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_751129_MW_DELHI_S04_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751129_MW_DELHI_S04"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "751129_MW_DELHI_S04_T001",
+      "question_text_or_pointer": "What is the basic principle? (of the Russian/Communist philosophy)",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [],
+      "cross_segment_answer_candidate_ids": [
+        "LECTURE_751129_MW_DELHI_S04_LINK_001"
+      ],
+      "source_text_reference": "S04 turn 1",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Ambarīṣa echoes the question Prabhupāda posed at the end of S03; refers back to that context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_751129_MW_DELHI_S04_LINK_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_751129_MW_DELHI_S04_Q_001",
+      "to_segment_id": "751129_MW_DELHI_S03",
+      "to_reference_hint": "Prabhupāda's closing question in S03: 'What is the basic principle of Russian philosophy?'",
+      "evidence_span_or_pointer": "S04 turn 1 'What is the basic principle?' directly resumes S03's closing question.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear topical continuation across the segment boundary.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_751129_MW_DELHI_S04_LINK_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_751129_MW_DELHI_S04_CL_010",
+      "to_segment_id": "751129_MW_DELHI_S05",
+      "to_reference_hint": "Voluntary poverty / hippies / 'chance' discussion continues in S05 (Harikeśa: 'That was because they were all intoxicated', and the subsequent poverty and karma/chance exchange).",
+      "evidence_span_or_pointer": "S04 turn 28 'why they are voluntarily poor?' is answered/continued at the start of S05.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The voluntary-poverty thread is picked up directly in S05.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "A few conversational relationship verbs (MOVES, ASSESSES, PROPOUNDED_BY, EXPERIENCES) had no exact registered match and are proposed for registry review; no new domains, node subtypes, or chunk/claim types were genuinely needed.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [
+      {
+        "proposed_relationship_type": "MOVES",
+        "description": "A conscious/superior principle animates or sets inert matter in motion.",
+        "direction_rule": "conscious_mover -> inert_matter",
+        "closest_existing_relationship_type": "CAUSES",
+        "reason_for_addition": "CAUSES is about cause→effect events; here the relation is the ongoing animation of matter by a conscious principle, which is more specific than CAUSES.",
+        "example_edges_in_this_target_segment": [
+          "Concept_SupremeMover MOVES Concept_InertMatter"
+        ],
+        "source_text_reference": "S04 turn 12",
+        "evidence_span_or_pointer": "'So what is that supreme which is moving this matter?'",
+        "confidence_score_percent": 70,
+        "senior_review_required": false,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      },
+      {
+        "proposed_relationship_type": "ASSESSES",
+        "description": "A claim evaluates/judges a concept (e.g. finds a philosophy imperfect).",
+        "direction_rule": "claim -> concept_being_evaluated",
+        "closest_existing_relationship_type": "REFUTES",
+        "reason_for_addition": "REFUTES implies rejecting a specific view; ASSESSES captures a broader evaluative verdict on a concept/system that is not strictly a refuted proposition.",
+        "example_edges_in_this_target_segment": [
+          "Claim_CL_003 ASSESSES Concept_Communism"
+        ],
+        "source_text_reference": "S04 turn 16",
+        "evidence_span_or_pointer": "'Whatever it may be, it is not perfect.'",
+        "confidence_score_percent": 68,
+        "senior_review_required": false,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": [
+      {
+        "observation_id": "LECTURE_751129_MW_DELHI_S04_OBS_001",
+        "observation": "The segment is structured as a sustained adversarial debate in which disciples voice/relay opposing (Marxist, materialist, Western-economist) positions so Prabhupāda can refute them; the disciples function as foils rather than mere questioners.",
+        "why_not_captured": "Current schema models turns as teaching/question/answer/objection but has no explicit 'devil's-advocate foil' or 'relayed opposing position' role that distinguishes a disciple voicing an outside view from the disciple's own view.",
+        "suggested_handling": "new_relationship_type",
+        "source_text_reference": "S04 turns 15, 17, 25, 27 (Harikeśa relaying Communist claims)",
+        "evidence_span_or_pointer": "'They say, \"From everybody according to their means...\"'; 'Well, the basic flaw with Indian culture is...'",
+        "confidence_score_percent": 66,
+        "senior_review_required": false,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ]
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_751129_MW_DELHI_S04",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Segment-scoped nodes use the LECTURE_751129_MW_DELHI_S04_ prefix. Concept/person/place nodes use canonical registry IDs (Concept_*, Person_*, Place_*) per the global concept registry convention rather than the segment prefix, as required for cross-source merging."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "REL_004 (MOVES) and REL_010 (ASSESSES) use proposed non-standard verbs pending registry review."
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "low",
+    "senior_review_required": false,
+    "safe_rewording_suggestion": null,
+    "notes": "The ontological claim that matter requires a superior conscious mover is consistent with the universal doctrinal rule (prakṛti is inert). Authority remains conversational (P0C), supporting rather than defining siddhānta."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Confirm authority tier (input P0B vs manifest P0C) for this MW unit.",
+      "Review proposed non-standard relationship verbs before canonical import.",
+      "Verify the '800 years of Muslim rule' historical figure."
+    ],
+    "minor_improvements": [
+      "Add input_file_trace details once the source file is available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

@@ -1,0 +1,2921 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "751214_RC1_NEW_DELHI_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 97,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "751214_RC1_NEW_DELHI_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "751214_RC1_NEW_DELHI.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_751214_RC1_NEW_DELHI_S01",
+    "lecture_id": "751214_RC1_NEW_DELHI",
+    "title": "Room Conversation",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "751214_RC1_NEW_DELHI_S01",
+    "segment_index": 1,
+    "total_segments": 4,
+    "previous_segment_id": null,
+    "next_segment_id": "751214_RC1_NEW_DELHI_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 751214_RC1_NEW_DELHI_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 751214_RC1_NEW_DELHI_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [
+      "BG_13_1",
+      "BG_13_2"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 97,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "Primarily English room conversation with quoted Sanskrit verse (BG 13.1) and Sanskrit terms in IAST.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (with disciples Bhāgavata and an unnamed Devotee)",
+    "section_type": "qa_segment",
+    "date": "1975-12-14",
+    "place": "New Delhi",
+    "language": "en",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "751214_RC1_NEW_DELHI",
+    "canonical_source_reference": "Room Conversation, New Delhi, December 14, 1975, Segment 1",
+    "raw_text_ref": "751214_RC1_NEW_DELHI_S01",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": "751214_RC1_NEW_DELHI",
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "751214_RC1_NEW_DELHI",
+    "lecture_title": "Room Conversation",
+    "date_iso": "1975-12-14",
+    "location": "New Delhi",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "751214_RC1_NEW_DELHI_S01",
+    "segment_index": 1,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Room Conversation segment 1: discussion on how to make people accept devotional service, the necessity of philosophy over dogma, the living entity as eternal spirit soul falsely engaged in temporary activity, and the body as the field of activity (kṣetra), quoting Bhagavad-gītā 13.1 and 13.2.",
+    "verse_refs": [],
+    "segment_discussed_refs": [
+      "BG_13_1",
+      "BG_13_2"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [
+      "BG_13_1",
+      "BG_13_2"
+    ],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "751214_RC1_NEW_DELHI_S01_T001",
+        "speaker": "Bhāgavata",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "...explaining to them the glories of the Supreme Personality of Godhead and pure devotional service so that they may go back to home, back to Godhead, and become liberated from the realms of birth and death in this material world.",
+        "source_text_reference": "S01 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751214_RC1_NEW_DELHI_S01_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "question",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Is that all right, what he said? So, how to help them?",
+        "source_text_reference": "S01 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751214_RC1_NEW_DELHI_S01_T003",
+        "speaker": "Devotee",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "answer",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "First we give them the chanting, Śrīla Prabhupāda.",
+        "source_text_reference": "S01 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751214_RC1_NEW_DELHI_S01_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "clarification",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Hmm?",
+        "source_text_reference": "S01 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751214_RC1_NEW_DELHI_S01_T005",
+        "speaker": "Devotee",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "answer",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "First we give them the mahā-mantra.",
+        "source_text_reference": "S01 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751214_RC1_NEW_DELHI_S01_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Mahā-mantra, one may not accept.",
+        "source_text_reference": "S01 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751214_RC1_NEW_DELHI_S01_T007",
+        "speaker": "Bhāgavata",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "We have to find the ways and the means by which we can make pure devotional service attractive to each living entity according to his particular...",
+        "source_text_reference": "S01 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751214_RC1_NEW_DELHI_S01_T008",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Unless one feels necessity, why they will accept your proposal, \"Chant Hare Kṛṣṇa\"? How you'll make them feeling, \"Yes, it is necessary\"? That is wanted. Otherwise, anyone will say, some proposition, \"You do this.\" Then why they will accept it?",
+        "source_text_reference": "S01 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751214_RC1_NEW_DELHI_S01_T009",
+        "speaker": "Devotee",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Hmm. We have to make...",
+        "source_text_reference": "S01 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751214_RC1_NEW_DELHI_S01_T010",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Unless he feels that... That requires philosophy. If you say something dogmatic, why they'll accept? You say that \"You chant Hare Kṛṣṇa,\" he'll say, \"I have no interest. I have no interest. Why shall I chant Hare Kṛṣṇa?\"",
+        "source_text_reference": "S01 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751214_RC1_NEW_DELHI_S01_T011",
+        "speaker": "Devotee",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Tell them that they are eternal spirit soul.",
+        "source_text_reference": "S01 turn 11",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751214_RC1_NEW_DELHI_S01_T012",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "clarification",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Hmm?",
+        "source_text_reference": "S01 turn 12",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751214_RC1_NEW_DELHI_S01_T013",
+        "speaker": "Devotee",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "You tell them that you are eternal spirit soul. Tell them about the eternal spiritual world, the eternal spiritual...",
+        "source_text_reference": "S01 turn 13",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751214_RC1_NEW_DELHI_S01_T014",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That you have to convince, that \"You are eternal, but you are falsely engaged in temporary business.\" That you have to tell them.",
+        "source_text_reference": "S01 turn 14",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751214_RC1_NEW_DELHI_S01_T015",
+        "speaker": "Bhāgavata",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "We have to give them knowledge... knowledge means to understand this body, the owner of the body and the supreme owner of the body, Kṛṣṇa. Puruṣa prakṛti caiva kṣetra kṣetrajñam eva ca.",
+        "source_text_reference": "S01 turn 15",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751214_RC1_NEW_DELHI_S01_T016",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "clarification",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Hmm?",
+        "source_text_reference": "S01 turn 16",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751214_RC1_NEW_DELHI_S01_T017",
+        "speaker": "Bhāgavata",
+        "speaker_role": "reader",
+        "is_authoritative_teaching": false,
+        "turn_function": "reading",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "reader_context",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "puruṣa prakṛti caiva / kṣetra kṣetra-jñam eva ca / etad veditum icchāmi / jñāna jñeya ca keśava [Bg. 13.1] — \"What is the field; what is the puruṣa, the enjoyer; what is prakṛti, nature; ... These things I wish to know,\" icchāmi.",
+        "source_text_reference": "S01 turn 17",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751214_RC1_NEW_DELHI_S01_T018",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "confirmation",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Very good.",
+        "source_text_reference": "S01 turn 18",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751214_RC1_NEW_DELHI_S01_T019",
+        "speaker": "Bhāgavata",
+        "speaker_role": "reader",
+        "is_authoritative_teaching": false,
+        "turn_function": "reading",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "reader_context",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "And Kṛṣṇa answers him. He says that ida śarīra kaunteya---\"My dear Kuntī, śarīraṁ, this body, kṣetrajña..., kṣetrajnam...\"",
+        "source_text_reference": "S01 turn 19",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751214_RC1_NEW_DELHI_S01_T020",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "clarification",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Not \"My dear Kuntī.\"",
+        "source_text_reference": "S01 turn 20",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751214_RC1_NEW_DELHI_S01_T021",
+        "speaker": "Bhāgavata",
+        "speaker_role": "reader",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "reader_context",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "\"My dear son of Kuntī.\"",
+        "source_text_reference": "S01 turn 21",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751214_RC1_NEW_DELHI_S01_T022",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "confirmation",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes.",
+        "source_text_reference": "S01 turn 22",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751214_RC1_NEW_DELHI_S01_T023",
+        "speaker": "Bhāgavata",
+        "speaker_role": "reader",
+        "is_authoritative_teaching": false,
+        "turn_function": "reading",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "reader_context",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Kṣetram ity abhidhīyate, that \"This body is known as the field.\" ... Etad yo vetti ta prāhu kṣetrajña iti tad-vidaḥ, that \"...one who knows this field, he is the knower of the field, he is the knower of the body.\"",
+        "source_text_reference": "S01 turn 23",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751214_RC1_NEW_DELHI_S01_T024",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Hmm. So how to explain? Everyone is acting. How he is acting on the field, that is stated next verse. Field of activities. ... So that field of activity is this body. According to the body one begins his... Just like one born in the dog's body, so the dog care... They, from the very beginning, they are searching after a master. You have seen the small?",
+        "source_text_reference": "S01 turn 24",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "751214_RC1_NEW_DELHI_S01",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_751214_RC1_NEW_DELHI",
+      "node_type": "Lecture",
+      "label": "Room Conversation, New Delhi, 1975-12-14",
+      "work_id": "751214_RC1_NEW_DELHI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 0,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "parent_node_id": null,
+      "source_text_reference": "lecture metadata",
+      "canonical_source_reference": "Room Conversation, New Delhi, December 14, 1975",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Lecture identity given explicitly in metadata.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_751214_RC1_NEW_DELHI_S01",
+      "node_type": "LectureSegment",
+      "label": "Segment 1",
+      "work_id": "751214_RC1_NEW_DELHI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_13_1",
+        "BG_13_2"
+      ],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "parent_node_id": "LECTURE_751214_RC1_NEW_DELHI",
+      "source_text_reference": "S01",
+      "canonical_source_reference": "Room Conversation, New Delhi, December 14, 1975, Segment 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment boundary marked explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "751214_RC1_NEW_DELHI_S01_T008",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 8 (necessity/philosophy)",
+      "work_id": "751214_RC1_NEW_DELHI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 8,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "parent_node_id": "LECTURE_751214_RC1_NEW_DELHI_S01",
+      "source_text_reference": "S01 turn 8",
+      "canonical_source_reference": "Room Conversation, New Delhi, 1975-12-14, S01 T008",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "751214_RC1_NEW_DELHI_S01_T010",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 10 (philosophy vs dogma)",
+      "work_id": "751214_RC1_NEW_DELHI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 10,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "parent_node_id": "LECTURE_751214_RC1_NEW_DELHI_S01",
+      "source_text_reference": "S01 turn 10",
+      "canonical_source_reference": "Room Conversation, New Delhi, 1975-12-14, S01 T010",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "751214_RC1_NEW_DELHI_S01_T014",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 14 (eternal but falsely engaged)",
+      "work_id": "751214_RC1_NEW_DELHI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 14,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "parent_node_id": "LECTURE_751214_RC1_NEW_DELHI_S01",
+      "source_text_reference": "S01 turn 14",
+      "canonical_source_reference": "Room Conversation, New Delhi, 1975-12-14, S01 T014",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn; touches jīva-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "751214_RC1_NEW_DELHI_S01_T024",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 24 (body is field of activity)",
+      "work_id": "751214_RC1_NEW_DELHI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 24,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_13_2"
+      ],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "parent_node_id": "LECTURE_751214_RC1_NEW_DELHI_S01",
+      "source_text_reference": "S01 turn 24",
+      "canonical_source_reference": "Room Conversation, New Delhi, 1975-12-14, S01 T024",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn; thought continues into S02.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "751214_RC1_NEW_DELHI_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Unless one feels necessity, why they will accept your proposal, \"Chant Hare Kṛṣṇa\"? How you'll make them feeling, \"Yes, it is necessary\"? That is wanted.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "parent_ref": "751214_RC1_NEW_DELHI_S01_T008",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "APPLICATION",
+      "chunk_text_or_pointer": "Unless one feels necessity, why they will accept your proposal, \"Chant Hare Kṛṣṇa\"? ... That is wanted. Otherwise, anyone will say, some proposition, \"You do this.\" Then why they will accept it?",
+      "source_text_reference": "S01 turn 8",
+      "summary": "People will not accept the proposal to chant Hare Kṛṣṇa unless they first feel its necessity.",
+      "answers_questions": [
+        "How can devotional service be made acceptable to people?"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Psychology",
+        "Bhakti Science"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "751214_RC1_NEW_DELHI_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "751214_RC1_NEW_DELHI_S01_REL_001"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "751214_RC1_NEW_DELHI_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly and clearly stated by Prabhupāda in target segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "751214_RC1_NEW_DELHI_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "That requires philosophy. If you say something dogmatic, why they'll accept?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "parent_ref": "751214_RC1_NEW_DELHI_S01_T010",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "APPLICATION",
+      "chunk_text_or_pointer": "Unless he feels that... That requires philosophy. If you say something dogmatic, why they'll accept? ... he'll say, \"I have no interest. ... Why shall I chant Hare Kṛṣṇa?\"",
+      "source_text_reference": "S01 turn 10",
+      "summary": "Making people feel the necessity of devotional service requires philosophy; dogmatic assertion will not be accepted.",
+      "answers_questions": [
+        "Why must preaching be philosophical rather than dogmatic?"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Epistemology",
+        "Hermeneutics and Interpretation"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "751214_RC1_NEW_DELHI_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "751214_RC1_NEW_DELHI_S01_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "751214_RC1_NEW_DELHI_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda in target segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "751214_RC1_NEW_DELHI_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "That you have to convince, that \"You are eternal, but you are falsely engaged in temporary business.\"",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "parent_ref": "751214_RC1_NEW_DELHI_S01_T014",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "That you have to convince, that \"You are eternal, but you are falsely engaged in temporary business.\" That you have to tell them.",
+      "source_text_reference": "S01 turn 14",
+      "summary": "The living entity is eternal yet is falsely engaged in temporary activity; people must be convinced of this.",
+      "answers_questions": [
+        "What essential truth must a person be convinced of?"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "751214_RC1_NEW_DELHI_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "751214_RC1_NEW_DELHI_S01_REL_003",
+        "751214_RC1_NEW_DELHI_S01_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "751214_RC1_NEW_DELHI_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated by Prabhupāda; touches jīva-tattva so senior review flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "751214_RC1_NEW_DELHI_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So that field of activity is this body. According to the body one begins his...",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_2"
+      ],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "parent_ref": "751214_RC1_NEW_DELHI_S01_T024",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "Everyone is acting. How he is acting on the field, that is stated next verse. Field of activities. ... So that field of activity is this body. According to the body one begins his...",
+      "source_text_reference": "S01 turn 24",
+      "summary": "The body is the field of activity; according to the body one receives, one's activities begin.",
+      "answers_questions": [
+        "What is the field of activity, and how do activities begin?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Psychology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "751214_RC1_NEW_DELHI_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "751214_RC1_NEW_DELHI_S01_REL_004",
+        "751214_RC1_NEW_DELHI_S01_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "751214_RC1_NEW_DELHI_S01_ST_002"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated by Prabhupāda; thought is cut off at segment boundary and continues in S02.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "751214_RC1_NEW_DELHI_S01_SKT_kshetra",
+      "applies_to_verse_ids": [
+        "BG_13_1",
+        "BG_13_2"
+      ],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "kṣetra",
+      "legacy_transliteration": null,
+      "base_form": "kṣetra",
+      "english_gloss": "the field (the body as field of activities)",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 17, 23, 24",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_FieldOfActivity",
+        "Concept_PhysicalBody"
+      ],
+      "related_sanskrit_terms": [
+        "751214_RC1_NEW_DELHI_S01_SKT_kshetrajna"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term quoted from BG 13.1/13.2 and explained in English in segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "751214_RC1_NEW_DELHI_S01_SKT_kshetrajna",
+      "applies_to_verse_ids": [
+        "BG_13_1",
+        "BG_13_2"
+      ],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "kṣetrajña",
+      "legacy_transliteration": null,
+      "base_form": "kṣetrajña",
+      "english_gloss": "the knower of the field (the knower of the body)",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 17, 23",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Kshetrajna"
+      ],
+      "related_sanskrit_terms": [
+        "751214_RC1_NEW_DELHI_S01_SKT_kshetra"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term quoted from BG 13.1/13.2 and glossed in English in segment.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "751214_RC1_NEW_DELHI_S01_SKT_prakrti",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "prakṛti",
+      "legacy_transliteration": null,
+      "base_form": "prakṛti",
+      "english_gloss": "nature (material nature)",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 17",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [],
+      "related_sanskrit_terms": [
+        "751214_RC1_NEW_DELHI_S01_SKT_purusa"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Term quoted from BG 13.1 and glossed.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "751214_RC1_NEW_DELHI_S01_SKT_purusa",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "puruṣa",
+      "legacy_transliteration": null,
+      "base_form": "puruṣa",
+      "english_gloss": "the enjoyer",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 17",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [],
+      "related_sanskrit_terms": [
+        "751214_RC1_NEW_DELHI_S01_SKT_prakrti"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Term quoted from BG 13.1 and glossed as enjoyer.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "751214_RC1_NEW_DELHI_S01_SKT_mahamantra",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "mantra_term",
+      "sanskrit": null,
+      "iast": "mahā-mantra",
+      "legacy_transliteration": null,
+      "base_form": "mahā-mantra",
+      "english_gloss": "the great chant (Hare Kṛṣṇa mahā-mantra)",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 5, 6",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_HareKrishnaMahaMantra"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken in conversation.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_PureDevotionalService",
+      "label": "Pure Devotional Service",
+      "type": "practice",
+      "aliases": [
+        "bhakti",
+        "pure bhakti"
+      ],
+      "sanskrit_labels": [
+        "bhakti"
+      ],
+      "description": "Unalloyed devotional service to the Supreme Personality of Godhead, presented as what people must be led to accept.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 7",
+        "S01 turn 8"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "751214_RC1_NEW_DELHI_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "751214_RC1_NEW_DELHI_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DevotionalService",
+        "Concept_Bhakti"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept named in segment; merge candidate pending registry.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HareKrishnaMahaMantra",
+      "label": "Hare Kṛṣṇa Mahā-mantra",
+      "type": "practice",
+      "aliases": [
+        "chanting",
+        "mahā-mantra"
+      ],
+      "sanskrit_labels": [
+        "mahā-mantra"
+      ],
+      "description": "The great chant of the holy names, proposed as the first thing to give people; Prabhupāda notes one may not accept it without feeling necessity.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 5",
+        "S01 turn 6",
+        "S01 turn 8"
+      ],
+      "related_sanskrit_terms": [
+        "751214_RC1_NEW_DELHI_S01_SKT_mahamantra"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HolyName",
+        "Concept_Chanting"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FeelingNecessity",
+      "label": "Feeling the Necessity (for Kṛṣṇa consciousness)",
+      "type": "state",
+      "aliases": [
+        "sense of necessity"
+      ],
+      "sanskrit_labels": [],
+      "description": "The inner conviction that devotional practice is necessary, which Prabhupāda identifies as the precondition for a person accepting the practice.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 8"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "751214_RC1_NEW_DELHI_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "751214_RC1_NEW_DELHI_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Derived from Prabhupāda's explicit emphasis on necessity.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PhilosophicalPreaching",
+      "label": "Philosophical Preaching",
+      "type": "domain_concept",
+      "aliases": [
+        "preaching with philosophy"
+      ],
+      "sanskrit_labels": [],
+      "description": "The method of convincing people through reasoned philosophy rather than dogmatic assertion, so that they feel the necessity of Kṛṣṇa consciousness.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 10"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "751214_RC1_NEW_DELHI_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "751214_RC1_NEW_DELHI_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Derived from Prabhupāda's statement that preaching 'requires philosophy'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_EternalSpiritSoul",
+      "label": "Eternal Spirit Soul (jīva)",
+      "type": "theological_entity",
+      "aliases": [
+        "spirit soul",
+        "jīva",
+        "ātmā"
+      ],
+      "sanskrit_labels": [
+        "jīva",
+        "ātmā"
+      ],
+      "description": "The living entity as eternal spiritual being, distinct from the temporary material body and its temporary engagements.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 14"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "751214_RC1_NEW_DELHI_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_IndividualSoul",
+        "Concept_Jiva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Jīva-tattva concept stated by Prabhupāda; sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_TemporaryMaterialEngagement",
+      "label": "False Engagement in Temporary Business",
+      "type": "state",
+      "aliases": [
+        "temporary business",
+        "material engagement"
+      ],
+      "sanskrit_labels": [],
+      "description": "The conditioned soul's false absorption in temporary material activities, contrary to its eternal nature.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 14"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "751214_RC1_NEW_DELHI_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated by Prabhupāda as contrast to the soul's eternity.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PhysicalBody",
+      "label": "The Body (as field)",
+      "type": "ontological_entity",
+      "aliases": [
+        "body",
+        "śarīra"
+      ],
+      "sanskrit_labels": [
+        "śarīra",
+        "kṣetra"
+      ],
+      "description": "The material body, which is identified as the field of activities (kṣetra) upon which the living entity acts.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "BG 13.2"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 23",
+        "S01 turn 24"
+      ],
+      "related_sanskrit_terms": [
+        "751214_RC1_NEW_DELHI_S01_SKT_kshetra"
+      ],
+      "defined_by_claim_ids": [
+        "751214_RC1_NEW_DELHI_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "751214_RC1_NEW_DELHI_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialBody"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda explicitly equates the body with the field of activity.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FieldOfActivity",
+      "label": "Field of Activity (kṣetra)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "field of activities",
+        "kṣetra"
+      ],
+      "sanskrit_labels": [
+        "kṣetra"
+      ],
+      "description": "The field of activities, identified with the material body; the arena in which the living entity performs actions according to the body it has received.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "BG 13.2"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 24"
+      ],
+      "related_sanskrit_terms": [
+        "751214_RC1_NEW_DELHI_S01_SKT_kshetra"
+      ],
+      "defined_by_claim_ids": [
+        "751214_RC1_NEW_DELHI_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Kshetra"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda explicitly uses 'field of activity is this body'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Kshetrajna",
+      "label": "Knower of the Field (kṣetrajña)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "knower of the body",
+        "kṣetrajña"
+      ],
+      "sanskrit_labels": [
+        "kṣetrajña"
+      ],
+      "description": "The knower of the field — the living entity who knows the body, as distinguished from the body (field) itself; per BG 13.2 quoted in the segment.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "BG 13.1",
+        "BG 13.2"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 17",
+        "S01 turn 23"
+      ],
+      "related_sanskrit_terms": [
+        "751214_RC1_NEW_DELHI_S01_SKT_kshetrajna"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "751214_RC1_NEW_DELHI_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology",
+        "Scriptural Citation Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Kshetrajna"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Defined by quoted BG 13.2; sensitive jīva-tattva, senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa",
+      "type": "person",
+      "aliases": [
+        "Keśava",
+        "Supreme Personality of Godhead"
+      ],
+      "sanskrit_labels": [
+        "Keśava"
+      ],
+      "description": "Kṛṣṇa, the Supreme Personality of Godhead, addressed as Keśava in the quoted BG 13.1 and spoken of as the supreme owner/super-knower of the body.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 15",
+        "S01 turn 17",
+        "S01 turn 19"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "751214_RC1_NEW_DELHI_S01_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_SupremePersonalityOfGodhead"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṛṣṇa referenced as speaker (Keśava) of the quoted verse; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "751214_RC1_NEW_DELHI_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Unless one feels necessity, why they will accept your proposal, \"Chant Hare Kṛṣṇa\"?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "claim_text": "People will not accept the proposal to chant Hare Kṛṣṇa unless they first feel its necessity.",
+      "claim_type": "practical",
+      "source_text_reference": "S01 turn 8",
+      "basis_chunk_ids": [
+        "751214_RC1_NEW_DELHI_S01_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "751214_RC1_NEW_DELHI_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda in target segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "751214_RC1_NEW_DELHI_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "That requires philosophy. If you say something dogmatic, why they'll accept?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "claim_text": "Making people feel the necessity of devotional service requires philosophy; a merely dogmatic proposal will not be accepted.",
+      "claim_type": "practical",
+      "source_text_reference": "S01 turn 10",
+      "basis_chunk_ids": [
+        "751214_RC1_NEW_DELHI_S01_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "751214_RC1_NEW_DELHI_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda in target segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "751214_RC1_NEW_DELHI_S01_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "You are eternal, but you are falsely engaged in temporary business.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "claim_text": "The living entity is eternal but is falsely engaged in temporary (material) business, and people must be convinced of this.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 14",
+      "basis_chunk_ids": [
+        "751214_RC1_NEW_DELHI_S01_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "751214_RC1_NEW_DELHI_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated by Prabhupāda; jīva-tattva sensitive, and as a conversation it supports but does not define siddhānta.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "751214_RC1_NEW_DELHI_S01_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So that field of activity is this body. According to the body one begins his...",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_2"
+      ],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "claim_text": "The body is the field of activity, and according to the body one receives, one's activities begin.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 24",
+      "basis_chunk_ids": [
+        "751214_RC1_NEW_DELHI_S01_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "751214_RC1_NEW_DELHI_S01_EV_003",
+        "751214_RC1_NEW_DELHI_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated by Prabhupāda and grounded in quoted BG 13.2; sentence cut off at segment boundary.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "751214_RC1_NEW_DELHI_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "source_node_id": "751214_RC1_NEW_DELHI_S01_T008",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "751214_RC1_NEW_DELHI_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "751214_RC1_NEW_DELHI_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Direct turn-to-claim link.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "751214_RC1_NEW_DELHI_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "source_node_id": "751214_RC1_NEW_DELHI_S01_T010",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "751214_RC1_NEW_DELHI_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "751214_RC1_NEW_DELHI_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Direct turn-to-claim link.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "751214_RC1_NEW_DELHI_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "source_node_id": "751214_RC1_NEW_DELHI_S01_T014",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "751214_RC1_NEW_DELHI_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 14",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "751214_RC1_NEW_DELHI_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct turn-to-claim link; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "751214_RC1_NEW_DELHI_S01_REL_004",
+      "applies_to_verse_ids": [
+        "BG_13_2"
+      ],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "source_node_id": "751214_RC1_NEW_DELHI_S01_T024",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "751214_RC1_NEW_DELHI_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 24",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "751214_RC1_NEW_DELHI_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct turn-to-claim link.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "751214_RC1_NEW_DELHI_S01_REL_005",
+      "applies_to_verse_ids": [
+        "BG_13_2"
+      ],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "source_node_id": "Concept_PhysicalBody",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_FieldOfActivity",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 24",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "751214_RC1_NEW_DELHI_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda equates the body with the field of activity.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Body (kṣetra) is defined as the field of activity.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "751214_RC1_NEW_DELHI_S01_REL_006",
+      "applies_to_verse_ids": [
+        "BG_13_2"
+      ],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "source_node_id": "Concept_Kshetrajna",
+      "source_node_type": "Concept",
+      "relationship_type": "DISTINCT_FROM",
+      "target_node_id": "Concept_PhysicalBody",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 23",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "751214_RC1_NEW_DELHI_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 13.2 (quoted) distinguishes the knower of the field from the field (body).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "751214_RC1_NEW_DELHI_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "source_node_id": "Concept_EternalSpiritSoul",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_TemporaryMaterialEngagement",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 14",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "751214_RC1_NEW_DELHI_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda contrasts the soul's eternity with its false temporary engagement.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "751214_RC1_NEW_DELHI_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "source_node_id": "Concept_FeelingNecessity",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_PureDevotionalService",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "751214_RC1_NEW_DELHI_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Feeling the necessity is the precondition for accepting devotional service, per Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "751214_RC1_NEW_DELHI_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "source_node_id": "Concept_HareKrishnaMahaMantra",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_PureDevotionalService",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 5, 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Inferred that chanting the mahā-mantra is a practice within pure devotional service; not explicitly stated as such in this segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Chanting is a limb of devotional service.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "751214_RC1_NEW_DELHI_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "source_node_id": "Concept_PhilosophicalPreaching",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_FeelingNecessity",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "751214_RC1_NEW_DELHI_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Philosophy is what makes a person feel the necessity, per Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "751214_RC1_NEW_DELHI_S01_REL_011",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "source_node_id": "751214_RC1_NEW_DELHI_S01_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "REFERENCES",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 17",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "751214_RC1_NEW_DELHI_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 13.1 addresses Kṛṣṇa as Keśava.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "751214_RC1_NEW_DELHI_S01_REL_012",
+      "applies_to_verse_ids": [
+        "BG_13_2"
+      ],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "source_node_id": "751214_RC1_NEW_DELHI_S01_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "751214_RC1_NEW_DELHI_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 23",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "751214_RC1_NEW_DELHI_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 13.2 ('this body is known as the field') supports the claim that the body is the field of activity.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "751214_RC1_NEW_DELHI_S01_REL_013",
+      "applies_to_verse_ids": [
+        "BG_13_2"
+      ],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "source_node_id": "751214_RC1_NEW_DELHI_S01_ST_002",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "751214_RC1_NEW_DELHI_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 24",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Dog example illustrates that activities begin according to the body; example continues in S02.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "751214_RC1_NEW_DELHI_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turns 8, 10",
+      "canonical_source_reference": "Room Conversation, New Delhi, 1975-12-14, S01 T008/T010",
+      "raw_text_pointer": "S01_T008/T010",
+      "short_evidence_phrase": "Unless one feels necessity... That requires philosophy.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim statements by Prabhupāda in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "751214_RC1_NEW_DELHI_S01_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 14",
+      "canonical_source_reference": "Room Conversation, New Delhi, 1975-12-14, S01 T014",
+      "raw_text_pointer": "S01_T014",
+      "short_evidence_phrase": "You are eternal, but you are falsely engaged in temporary business.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim statement by Prabhupāda; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "751214_RC1_NEW_DELHI_S01_EV_003",
+      "applies_to_verse_ids": [
+        "BG_13_2"
+      ],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 24",
+      "canonical_source_reference": "Room Conversation, New Delhi, 1975-12-14, S01 T024",
+      "raw_text_pointer": "S01_T024",
+      "short_evidence_phrase": "So that field of activity is this body. According to the body one begins his...",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim statement by Prabhupāda; sentence cut off at segment boundary.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "751214_RC1_NEW_DELHI_S01_EV_004",
+      "applies_to_verse_ids": [
+        "BG_13_2"
+      ],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 turn 23",
+      "canonical_source_reference": "Bhagavad-gītā 13.2 (quoted)",
+      "raw_text_pointer": "S01_T023",
+      "short_evidence_phrase": "Kṣetram ity abhidhīyate — this body is known as the field.",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 13.2 quoted/paraphrased in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "751214_RC1_NEW_DELHI_S01_EV_005",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 turn 17",
+      "canonical_source_reference": "Bhagavad-gītā 13.1 (quoted)",
+      "raw_text_pointer": "S01_T017",
+      "short_evidence_phrase": "puruṣa prakṛti caiva kṣetra kṣetra-jñam eva ca... keśava",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 13.1 recited in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "751214_RC1_NEW_DELHI_S01_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 13.1",
+      "citation_text_or_pointer": "S01 turn 17",
+      "quoted_text_as_appears": "puṛuṣa prakṛti caiva\nkṣetra kṣetra-jñam eva ca\netad veditum icchāmi\njñāna jñeya ca keśava\n\n[Bg. 13.1]",
+      "quoted_text_iast": "prakṛtiṁ puruṣaṁ caiva kṣetraṁ kṣetrajñam eva ca / etad veditum icchāmi jñānaṁ jñeyaṁ ca keśava",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "\"What is the field; what is the puruṣa, the enjoyer; what is prakṛti, nature; what is the kṣetra, the field; what is the kṣetrajña, the knower of the field; what is knowledge; and what is the end of knowledge. These things I wish to know.\"",
+      "citation_marker_text": "[Bg. 13.1]",
+      "appears_in_paragraph_id": "751214_RC1_NEW_DELHI_S01_T017",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "751214_RC1_NEW_DELHI_S01_T017",
+        "751214_RC1_NEW_DELHI_S01_T015"
+      ],
+      "citation_function": "defines_concept",
+      "supports_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_Kshetrajna",
+        "Concept_FieldOfActivity",
+        "Concept_Krishna"
+      ],
+      "normalized_reference_candidate": "BG_13_1",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇa (as spoken to Arjuna); edition by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "anuṣṭubh śloka",
+      "quoted_source_opening_words": "prakṛtiṁ puruṣaṁ caiva",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_13_1",
+      "linked_prabhupada_translation_node_candidate_id": "BG_13_1_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_13_1_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 80,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 17",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Recited as BG 13.1 but transcript wording differs slightly from standard edition (word order); numbering may vary by edition.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "751214_RC1_NEW_DELHI_S01_CIT_002",
+      "applies_to_verse_ids": [
+        "BG_13_2"
+      ],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 13.2",
+      "citation_text_or_pointer": "S01 turns 19, 23",
+      "quoted_text_as_appears": "ida śarīra kaunteya ... kṣetram ity abhidhīyate. Etad yo vetti ta prāhu kṣetrajña iti tad-vidaḥ",
+      "quoted_text_iast": "idaṁ śarīraṁ kaunteya kṣetram ity abhidhīyate / etad yo vetti taṁ prāhuḥ kṣetrajña iti tad-vidaḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "\"This body, O son of Kuntī, is known as the field; and one who knows this field is called the knower of the field (the knower of the body).\"",
+      "citation_marker_text": null,
+      "appears_in_paragraph_id": "751214_RC1_NEW_DELHI_S01_T023",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "751214_RC1_NEW_DELHI_S01_T019",
+        "751214_RC1_NEW_DELHI_S01_T023"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "751214_RC1_NEW_DELHI_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_PhysicalBody",
+        "Concept_FieldOfActivity",
+        "Concept_Kshetrajna"
+      ],
+      "normalized_reference_candidate": "BG_13_2",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇa (as spoken to Arjuna); edition by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "anuṣṭubh śloka",
+      "quoted_source_opening_words": "idaṁ śarīraṁ kaunteya",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_13_2",
+      "linked_prabhupada_translation_node_candidate_id": "BG_13_2_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_13_2_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 82,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turns 19, 23",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Paraphrased/partly quoted BG 13.2; transcript wording abbreviated.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [],
+  "refuted_views": [
+    {
+      "refuted_view_id": "751214_RC1_NEW_DELHI_S01_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Simply giving the mahā-mantra dogmatically is enough to make people accept it",
+      "view_summary": "The preaching proposal that one should first just give people the chanting / mahā-mantra, expecting acceptance without first establishing, through philosophy, why it is necessary.",
+      "who_or_what_holds_view": "An unnamed devotee's preaching proposal in the conversation (not a doctrinal position)",
+      "refuted_by_claim_ids": [
+        "751214_RC1_NEW_DELHI_S01_CL_001",
+        "751214_RC1_NEW_DELHI_S01_CL_002"
+      ],
+      "corrected_view_claim_ids": [
+        "751214_RC1_NEW_DELHI_S01_CL_001",
+        "751214_RC1_NEW_DELHI_S01_CL_002"
+      ],
+      "source_text_reference": "S01 turns 3, 5, 6, 8, 10",
+      "refutation_reason": "Prabhupāda explains that people will not accept a dogmatic proposal to chant; they must first be brought, through philosophy, to feel its necessity.",
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "This is a methodological correction, not a doctrinal refutation; clearly expressed by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [],
+  "instructions": [
+    {
+      "instruction_id": "751214_RC1_NEW_DELHI_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "preaching_application",
+      "instruction": "In preaching, do not merely give a dogmatic instruction to chant; use philosophy to convince the person that he is eternal yet falsely engaged in temporary activity, so that he feels the necessity of Kṛṣṇa consciousness.",
+      "basis_claim_ids": [
+        "751214_RC1_NEW_DELHI_S01_CL_001",
+        "751214_RC1_NEW_DELHI_S01_CL_002",
+        "751214_RC1_NEW_DELHI_S01_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_PhilosophicalPreaching",
+        "Concept_FeelingNecessity",
+        "Concept_EternalSpiritSoul"
+      ],
+      "source_text_reference": "S01 turns 8, 10, 14",
+      "application_domains": [
+        "preaching_content",
+        "devotee_training"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly implied by Prabhupāda's repeated emphasis in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "751214_RC1_NEW_DELHI_S01_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "dialogue_context",
+      "title_or_short_label": "How to help conditioned souls — Prabhupāda prompts, devotees propose",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda asks the devotees how to help conditioned souls. Devotees propose giving the chanting/mahā-mantra; Prabhupāda redirects, establishing that people must first be brought by philosophy to feel the necessity, leading into the teaching on body as the field and the knower of the field.",
+      "characters_or_persons": [
+        "Prabhupāda",
+        "Bhāgavata",
+        "Devotee"
+      ],
+      "places": [
+        "New Delhi"
+      ],
+      "time_context": "1975-12-14",
+      "source_text_reference": "S01 turns 2-24",
+      "teaching_purpose": "establishes_dialogue_context",
+      "related_claim_ids": [
+        "751214_RC1_NEW_DELHI_S01_CL_001",
+        "751214_RC1_NEW_DELHI_S01_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_PhilosophicalPreaching",
+        "Concept_PureDevotionalService"
+      ],
+      "related_verse_ids": [
+        "BG_13_1",
+        "BG_13_2"
+      ],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "751214_RC1_NEW_DELHI_S01_IC_001",
+        "751214_RC1_NEW_DELHI_S01_IC_002"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Dialogue context is explicit across the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Context-setting dialogue, not a doctrinal statement in itself.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "751214_RC1_NEW_DELHI_S01_ST_002",
+      "applies_to_verse_ids": [
+        "BG_13_2"
+      ],
+      "applies_to_segment_ids": [
+        "751214_RC1_NEW_DELHI_S01"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "preaching_example",
+      "title_or_short_label": "The pup searching for a master",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda gives the example that one born in a dog's body, from the very beginning, searches after a master — illustrating that according to the body one receives, one's activities begin. The example is begun here ('You have seen the small?') and continued in Segment 2.",
+      "characters_or_persons": [],
+      "places": [],
+      "time_context": "1975-12-14",
+      "source_text_reference": "S01 turn 24",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "751214_RC1_NEW_DELHI_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_FieldOfActivity",
+        "Concept_PhysicalBody"
+      ],
+      "related_verse_ids": [
+        "BG_13_2"
+      ],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "751214_RC1_NEW_DELHI_S01_IC_004"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Psychology",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Example begun in this segment and continues in S02; use cross-segment link.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Illustrative example; incomplete at segment boundary.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Preaching and Mission Layer",
+    "Bhakti Science",
+    "Jiva-tattva",
+    "Ontology",
+    "Psychology",
+    "Epistemology",
+    "Scriptural Citation Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "751214_RC1_NEW_DELHI_S01_SVF_001",
+      "topic": "jiva-tattva",
+      "detail": "Statements on the living entity as eternal spirit soul, and the distinction between the field (body) and the knower of the field (kṣetrajña), are jīva-tattva sensitive.",
+      "senior_review_required": true,
+      "related_node_ids": [
+        "751214_RC1_NEW_DELHI_S01_CL_003",
+        "Concept_EternalSpiritSoul",
+        "Concept_Kshetrajna"
+      ]
+    },
+    {
+      "flag_id": "751214_RC1_NEW_DELHI_S01_SVF_002",
+      "topic": "krishna-tattva",
+      "detail": "Kṛṣṇa referenced as the supreme owner / super-knower of the body (Keśava of BG 13.1).",
+      "senior_review_required": true,
+      "related_node_ids": [
+        "Concept_Krishna"
+      ]
+    },
+    {
+      "flag_id": "751214_RC1_NEW_DELHI_S01_SVF_003",
+      "topic": "authority_tier",
+      "detail": "This is a room conversation (P0C); it can support but not define siddhānta. All Prabhupāda nodes carry can_define_siddhanta=false per the inheritance rule.",
+      "senior_review_required": false,
+      "related_node_ids": []
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "analogies",
+      "layer_or_field": "analogies",
+      "description": "No analogy (comparison between domains to explain a principle) appears in this segment; the dog/pup material is a narrative example, captured as a story/event.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "No ordered multi-step process, causal sequence, or transformation sequence is completed within this target segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "question_nodes",
+      "layer_or_field": "question_nodes/answer_nodes",
+      "description": "The Q&A here is inverted: Prabhupāda prompts the devotees and they propose methods, rather than an audience asking a question that Prabhupāda answers. No audience question requiring a P0B/P0C authoritative answer node was present; the exchange is captured via speaker_turns and a dialogue_context story.",
+      "impact": "low",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "No timestamps provided; timestamp_status=PENDING_ALIGNMENT with turn-level char/segment references preserved.",
+      "impact": "low",
+      "action_required": "later_timestamp_alignment"
+    },
+    {
+      "gap_type": "char_offsets",
+      "layer_or_field": "char_start/char_end",
+      "description": "Character offsets not supplied in input; set null. Turn ids preserve alignment.",
+      "impact": "low",
+      "action_required": "none"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Input per-turn authority labeled Prabhupāda turns as P0B, but the lecture/manifest authority_profile for this RC (room conversation) unit is P0C. Per the mandatory authority-inheritance rule (RC/MW/IV = P0C, can_define_siddhanta=false), all Prabhupāda authoritative nodes were emitted as P0C, not P0B. Human reviewer should confirm the intended tier.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment touches jīva-tattva (eternal soul, kṣetra/kṣetrajña distinction) and Kṛṣṇa-tattva (Keśava as super-knower). Senior review flagged on affected nodes.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "Prabhupāda's turn 24 ('So that field of activity is this body... You have seen the small?') is cut off at the segment boundary and the dog/pup example continues in S02; cross_segment_link_candidate emitted.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "SCRIPTURAL_CITATION",
+      "detail": "BG 13.1 (T017) is recited with non-standard word order vs the standard edition ('prakṛtiṁ puruṣaṁ caiva...'); BG 13.2 (T019/T023) is partially quoted. Both flagged NEEDS_SOURCE_VERIFICATION.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "REL_009 uses SUBORDINATE_TO for mahā-mantra within pure devotional service and is an inference, not explicitly stated in the segment; low confidence, flagged.",
+      "severity": "low",
+      "review_required": true
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 9,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 6,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority tier discrepancy between input per-turn P0B and manifest P0C resolved to P0C; needs human confirmation.",
+      "Quoted BG 13.1/13.2 wording needs source verification."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "751214_RC1_NEW_DELHI_S01_XL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "751214_RC1_NEW_DELHI_S01_ST_002",
+      "to_segment_id": "751214_RC1_NEW_DELHI_S02",
+      "to_reference_hint": "Dog/pup example and 'body as field of activity' teaching continue in S02 ('Pup... they follow some gentleman...').",
+      "evidence_span_or_pointer": "S01 turn 24: 'Just like one born in the dog's body... searching after a master. You have seen the small?'",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda's sentence is explicitly cut off at the segment boundary and resumes in S02.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "751214_RC1_NEW_DELHI_S01_XL_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "751214_RC1_NEW_DELHI_S01_CL_004",
+      "to_segment_id": "751214_RC1_NEW_DELHI_S02",
+      "to_reference_hint": "The principle 'according to the body one begins his activities' is elaborated in S02 ('body is the field of activities... a snake... from the very beginning very envious').",
+      "evidence_span_or_pointer": "S01 turn 24 → S02 opening",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct thematic continuation into S02.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No schema-unrepresentable domain, node type, relationship type, or chunk/claim type emerged; the inverted Q&A dynamic (teacher prompts, disciples propose) is handled adequately via dialogue_context story and speaker_turns.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "751214_RC1_NEW_DELHI_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept node IDs use shared canonical Concept_ registry prefixes (merge_candidate) as required; all segment-specific objects use the 751214_RC1_NEW_DELHI_S01_ prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "751214_RC1_NEW_DELHI_S01_REL_009"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": null,
+    "notes": "No risky-registry phrases detected. Jīva-tattva and Kṛṣṇa-tattva content flagged for senior review as sensitive, but statements are consistent with personalist Vaiṣṇava siddhānta. As a P0C conversation, none of these may define siddhānta."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Confirm authority tier (input P0B vs manifest P0C) with a human reviewer.",
+      "Verify quoted BG 13.1/13.2 wording against standard edition."
+    ],
+    "minor_improvements": [
+      "Registry resolution of merge_candidate concept IDs.",
+      "Char offsets and timestamps to be added in later alignment pass."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

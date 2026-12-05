@@ -1,0 +1,4239 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_760325_RC1_DELHI_S13",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 95,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "760325_RC1_DELHI_S13",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_model_claimed": "claude-opus-4-8-KCKE-extractor",
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "760325_RC1_DELHI.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_760325_RC1_DELHI_S13",
+    "lecture_id": "760325_RC1_DELHI",
+    "title": "Conversation with Newspaper Reporters",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "760325_RC1_DELHI_S13",
+    "segment_index": 13,
+    "total_segments": 15,
+    "previous_segment_id": "760325_RC1_DELHI_S12",
+    "next_segment_id": "760325_RC1_DELHI_S14",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 760325_RC1_DELHI_S13>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 760325_RC1_DELHI_S13>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": "Press conference with newspaper reporters, Delhi",
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [
+      "BG_2_13",
+      "BG_3_14",
+      "BG_14_4"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 90,
+    "lecture_basis_confidence_score_percent": 85,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "public_program",
+      "occasion_name": "Newspaper reporters press conference",
+      "deity_or_person_honored": null,
+      "ceremony_stage": "main_talk",
+      "audience_type": "public"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with Sanskrit Bhagavad-gītā verses (BG 2.13, 3.14, 14.4) quoted within.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); reporters and devotees as audience",
+    "section_type": "qa_segment",
+    "date": "1976-03-25",
+    "place": "Delhi",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES / Conversations",
+    "source_path_or_reference": "760325_RC1_DELHI",
+    "canonical_source_reference": "Conversation with Newspaper Reporters, Delhi, March 25, 1976, segment S13",
+    "raw_text_ref": "760325_RC1_DELHI_S13",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "760325_RC1_DELHI",
+    "lecture_title": "Conversation with Newspaper Reporters",
+    "date_iso": "1976-03-25",
+    "location": "Delhi",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "760325_RC1_DELHI_S13",
+    "segment_index": 13,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Puṣṭa Kṛṣṇa: The Christians don't become old men? Prabhupāda: But such fools there are that Bhagavad-gītā is speaking, tathā dehāntara-prāptir dhīras tatra na muhyati Bg. 2.13---'It is meant for the Hindus.' ... [full target-segment transcript as delimited]",
+    "verse_refs": [],
+    "segment_discussed_refs": [
+      "BG_2_13",
+      "BG_3_14",
+      "BG_14_4"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "public_address_context",
+    "target_segment_basis_refs": [
+      "BG_2_13",
+      "BG_3_14",
+      "BG_14_4"
+    ],
+    "basis_ref_confidence_score_percent": 90,
+    "speaker_turns": [
+      {
+        "turn_id": "760325_RC1_DELHI_S13_T001",
+        "speaker": "Puṣṭa Kṛṣṇa",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "The Christians don't become old men?",
+        "source_text_reference": "S13 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760325_RC1_DELHI_S13_T002",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "But such fools there are that Bhagavad-gītā is speaking, tathā dehāntara-prāptir dhīras tatra na muhyati Bg. 2.13---'It is meant for the Hindus.' ... Kṛṣṇa is not for the Hindus or the Mussulmans or Christians. He is God. He is everyone. He is for everyone. ... sarva-yonīṣu kaunteya mūrtayaḥ sambhavanti yāḥ Bg. 14.4 ... ahaṁ bīja-pradaḥ, I am the seed-giving father of all of them.",
+        "source_text_reference": "S13 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760325_RC1_DELHI_S13_T003",
+        "speaker": "Reporter (5)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Does it ever happen, Swāmījī, that some disciples of yours may disagree with you on spiritual matters?",
+        "source_text_reference": "S13 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760325_RC1_DELHI_S13_T004",
+        "speaker": "Puṣṭa Kṛṣṇa",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No.",
+        "source_text_reference": "S13 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760325_RC1_DELHI_S13_T005",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Unless he is a fool. ... If he's sane and sober, open-hearted, then he will agree. Not only Hindus. We have got so many Muhammadans also. ... Therefore I say the Indians are becoming insane. By the influence of so many rascals they are becoming insane. ... not so much insanity as in India, that they are rejecting their own things. This is the greatest insanity. Why they are rejecting Bhagavad-gītā? What is the reason? Tell me, you.",
+        "source_text_reference": "S13 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760325_RC1_DELHI_S13_T006",
+        "speaker": "Reporter (2)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Because of Hindus suffer from basic economic instability.",
+        "source_text_reference": "S13 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760325_RC1_DELHI_S13_T007",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "clarification",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Eh?",
+        "source_text_reference": "S13 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760325_RC1_DELHI_S13_T008",
+        "speaker": "Hṛdayānanda",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Economic instability.",
+        "source_text_reference": "S13 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760325_RC1_DELHI_S13_T009",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Economic? Then why don't you accept the economic program given by Bhagavad-gītā? Why don't you accept?",
+        "source_text_reference": "S13 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760325_RC1_DELHI_S13_T010",
+        "speaker": "Reporter (2)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "If you would elaborate on that, I would be very much interested.",
+        "source_text_reference": "S13 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760325_RC1_DELHI_S13_T011",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Kṛṣṇa says, annād bhavanti bhūtāni Bg. 3.14. Anna means food grains, eatables. You must produce sufficient food grains. Why you are producing tire tube instead of food grains? ... a big Goodyear factory ... You are neglecting agriculture. Then why you shall not suffer for want of food grain? ... But you are taking to industry without taking care of growing food grains.",
+        "source_text_reference": "S13 turn 11",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "760325_RC1_DELHI_S13",
+    "paragraphs": [
+      {
+        "paragraph_id": "760325_RC1_DELHI_S13_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "Prabhupāda turn T002 — universality of Bhagavad-gītā / Kṛṣṇa as God for all.",
+        "source_text_reference": "S13 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "760325_RC1_DELHI_S13_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "Prabhupāda turn T005 — disciples agree unless foolish; India rejecting its own things is the greatest insanity.",
+        "source_text_reference": "S13 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "760325_RC1_DELHI_S13_P003",
+        "paragraph_number": 3,
+        "paragraph_text_or_pointer": "Prabhupāda turns T009 & T011 — economic program of Bhagavad-gītā; produce food grains, not neglect agriculture for industry.",
+        "source_text_reference": "S13 turns 9, 11",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_760325_RC1_DELHI_S13",
+      "node_type": "LectureSegment",
+      "label": "Conversation with Reporters, Delhi — Segment 13",
+      "work_id": "760325_RC1_DELHI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 13,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_2_13",
+        "BG_3_14",
+        "BG_14_4"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "parent_node_id": "760325_RC1_DELHI",
+      "source_text_reference": "S13 full segment",
+      "canonical_source_reference": "Conversation with Newspaper Reporters, Delhi, 1976-03-25, S13",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries explicitly delimited in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760325_RC1_DELHI_S13_T002",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — Kṛṣṇa is God for everyone",
+      "work_id": "760325_RC1_DELHI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_2_13",
+        "BG_3_14",
+        "BG_14_4"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "parent_node_id": "LECTURE_760325_RC1_DELHI_S13",
+      "source_text_reference": "S13 turn 2",
+      "canonical_source_reference": "Conversation, Delhi, 1976-03-25, S13 T002",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn with verse citations; touches Kṛṣṇa-tattva (sensitive).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760325_RC1_DELHI_S13_T005",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — India rejecting its own things is the greatest insanity",
+      "work_id": "760325_RC1_DELHI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 5,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "parent_node_id": "LECTURE_760325_RC1_DELHI_S13",
+      "source_text_reference": "S13 turn 5",
+      "canonical_source_reference": "Conversation, Delhi, 1976-03-25, S13 T005",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn answering an audience question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760325_RC1_DELHI_S13_T011",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — produce food grains, do not neglect agriculture",
+      "work_id": "760325_RC1_DELHI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 11,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "parent_node_id": "LECTURE_760325_RC1_DELHI_S13",
+      "source_text_reference": "S13 turn 11",
+      "canonical_source_reference": "Conversation, Delhi, 1976-03-25, S13 T011",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn with BG 3.14 citation and economic application.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_760325_RC1_DELHI_S13_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "But such fools there are that Bhagavad-gītā is speaking... 'It is meant for the Hindus.' ... So they are interpreting in their own way.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_2_13",
+        "BG_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "parent_ref": "LECTURE_760325_RC1_DELHI_S13_T002",
+      "parent_paragraph_id": "760325_RC1_DELHI_S13_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "Foolish people wrongly label Bhagavad-gītā as a 'Hindu scripture' meant only for Hindus, interpreting it in their own sectarian way.",
+      "source_text_reference": "S13 turn 2",
+      "summary": "Rejection of the sectarian view that Bhagavad-gītā is a Hindu-only scripture.",
+      "answers_questions": [
+        "Is Bhagavad-gītā only for Hindus?"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_REL_001",
+        "LECTURE_760325_RC1_DELHI_S13_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear conversational statement; refutation of a sectarian view.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760325_RC1_DELHI_S13_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So Kṛṣṇa is not for the Hindus or the Mussulmans or Christians. He is God. He is everyone. He is for everyone. ... sarva-yonīṣu kaunteya... ahaṁ bīja-pradaḥ, I am the seed-giving father of all of them.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_14_4"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "parent_ref": "LECTURE_760325_RC1_DELHI_S13_T002",
+      "parent_paragraph_id": "760325_RC1_DELHI_S13_P001",
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Kṛṣṇa is God for everyone, not a sectarian deity; He is the seed-giving father of all species of life (BG 14.4).",
+      "source_text_reference": "S13 turn 2",
+      "summary": "Kṛṣṇa is the universal God and seed-giving father of all living beings.",
+      "answers_questions": [
+        "Whose God is Kṛṣṇa?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_CL_002",
+        "LECTURE_760325_RC1_DELHI_S13_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_REL_002",
+        "LECTURE_760325_RC1_DELHI_S13_REL_003",
+        "LECTURE_760325_RC1_DELHI_S13_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse-backed Kṛṣṇa-tattva statement; sensitive, requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760325_RC1_DELHI_S13_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "If he's sane and sober, open-hearted, then he will agree. ... Therefore I say the Indians are becoming insane. ... not so much insanity as in India, that they are rejecting their own things. This is the greatest insanity.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "parent_ref": "LECTURE_760325_RC1_DELHI_S13_T005",
+      "parent_paragraph_id": "760325_RC1_DELHI_S13_P002",
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "A sane, sober, open-hearted person agrees with the teaching; India's rejection of its own Bhagavad-gītā is the greatest insanity, caused by the influence of rascals.",
+      "source_text_reference": "S13 turn 5",
+      "summary": "Rejection of one's own scripture (Bhagavad-gītā) is described as the greatest insanity.",
+      "answers_questions": [
+        "Do disciples disagree with you?",
+        "Why do Indians reject Bhagavad-gītā?"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_CL_005",
+        "LECTURE_760325_RC1_DELHI_S13_CL_007",
+        "LECTURE_760325_RC1_DELHI_S13_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_REL_019",
+        "LECTURE_760325_RC1_DELHI_S13_REL_020",
+        "LECTURE_760325_RC1_DELHI_S13_REL_021"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Conversational diagnostic statement about India's cultural rejection.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760325_RC1_DELHI_S13_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Economic? Then why don't you accept the economic program given by Bhagavad-gītā?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "parent_ref": "LECTURE_760325_RC1_DELHI_S13_T009",
+      "parent_paragraph_id": "760325_RC1_DELHI_S13_P003",
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Bhagavad-gītā provides an economic program that India should accept.",
+      "source_text_reference": "S13 turn 9",
+      "summary": "Bhagavad-gītā contains an economic program.",
+      "answers_questions": [
+        "What is the remedy for economic instability?"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Dharma and Duty"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_CL_009"
+      ],
+      "relationship_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_REL_022"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear conversational assertion framed as rhetorical question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760325_RC1_DELHI_S13_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Kṛṣṇa says, annād bhavanti bhūtāni Bg. 3.14. Anna means food grains... You must produce sufficient food grains. Why you are producing tire tube instead of food grains? ... You are neglecting agriculture. Then why you shall not suffer for want of food grain?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "parent_ref": "LECTURE_760325_RC1_DELHI_S13_T011",
+      "parent_paragraph_id": "760325_RC1_DELHI_S13_P003",
+      "chunk_sequence_number": 5,
+      "chunk_type": "MODERN_CRITIQUE",
+      "chunk_text_or_pointer": "Per BG 3.14, food grains (anna) must be produced to sustain all beings; India starves because it produces tire tubes and iron instead of food grains, neglecting agriculture.",
+      "source_text_reference": "S13 turn 11",
+      "summary": "Economic/agricultural critique: neglect of food-grain production causes starvation.",
+      "answers_questions": [
+        "What is Bhagavad-gītā's economic program?",
+        "Why does India starve?"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Modern Commentary Layer",
+        "Dharma and Duty"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_CL_010",
+        "LECTURE_760325_RC1_DELHI_S13_CL_011",
+        "LECTURE_760325_RC1_DELHI_S13_CL_012"
+      ],
+      "relationship_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_REL_014",
+        "LECTURE_760325_RC1_DELHI_S13_REL_015",
+        "LECTURE_760325_RC1_DELHI_S13_REL_016",
+        "LECTURE_760325_RC1_DELHI_S13_REL_017",
+        "LECTURE_760325_RC1_DELHI_S13_REL_018"
+      ],
+      "process_chain_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_PC_001"
+      ],
+      "instruction_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_INS_001"
+      ],
+      "story_or_event_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse-anchored economic critique with a concrete contemporary example.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_760325_RC1_DELHI_S13_SKT_001",
+      "applies_to_verse_ids": [
+        "BG_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "anna",
+      "legacy_transliteration": null,
+      "base_form": "anna",
+      "english_gloss": "food grains; eatables",
+      "grammar_note": "Prabhupāda glosses anna as food grains.",
+      "source_text_reference": "S13 turn 11",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_FoodGrains"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term explicitly glossed by Prabhupāda in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_760325_RC1_DELHI_S13_SKT_002",
+      "applies_to_verse_ids": [
+        "BG_14_4"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "ahaṁ bīja-pradaḥ",
+      "legacy_transliteration": null,
+      "base_form": "bīja-prada",
+      "english_gloss": "I am the seed-giving father",
+      "grammar_note": "Phrase from BG 14.4, glossed by Prabhupāda as seed-giving father of all species.",
+      "source_text_reference": "S13 turn 2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Krishna",
+        "Concept_AllSpeciesOfLife"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted from BG 14.4 translation layer (Prabhupāda-commented scripture).",
+      "senior_review_required": true,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa (the Supreme Lord / God)",
+      "type": "theological_entity",
+      "aliases": [
+        "Kṛṣṇa",
+        "God",
+        "Supreme Lord"
+      ],
+      "sanskrit_labels": [
+        "kṛṣṇa"
+      ],
+      "description": "The Supreme Personality of Godhead; in this segment, affirmed as God for everyone and the seed-giving father of all species of life.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "S13 turn 2"
+      ],
+      "related_sanskrit_terms": [
+        "ahaṁ bīja-pradaḥ"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_CL_002",
+        "LECTURE_760325_RC1_DELHI_S13_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_EV_002",
+        "LECTURE_760325_RC1_DELHI_S13_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_SupremeLordKrishna",
+        "Concept_Godhead"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Core theological entity; sensitive Kṛṣṇa-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AllSpeciesOfLife",
+      "label": "All species of life (sarva-yoni)",
+      "type": "ontological_entity",
+      "aliases": [
+        "all forms of life",
+        "all living entities"
+      ],
+      "sanskrit_labels": [
+        "sarva-yoni"
+      ],
+      "description": "All varieties of life forms, of whom Kṛṣṇa is declared the seed-giving father (BG 14.4).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "S13 turn 2"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Anthropology of Life Forms"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AllSpeciesOfLife",
+        "Concept_SarvaYoni"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly referenced via BG 14.4.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BhagavadGita",
+      "label": "Bhagavad-gītā",
+      "type": "domain_concept",
+      "aliases": [
+        "Gītā",
+        "Bhagavad-gītā"
+      ],
+      "sanskrit_labels": [
+        "bhagavad-gītā"
+      ],
+      "description": "The scripture spoken by Kṛṣṇa; in this segment affirmed as universal, not a sectarian 'Hindu' scripture, and as containing an economic program.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 turn 2",
+        "S13 turn 9"
+      ],
+      "source_occurrence_refs": [
+        "S13 turn 2",
+        "S13 turn 5",
+        "S13 turn 9"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_CL_001",
+        "LECTURE_760325_RC1_DELHI_S13_CL_009"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_INS_002",
+        "LECTURE_760325_RC1_DELHI_S13_INS_003"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Scriptural Citation Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BhagavadGita"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central subject of the discussion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Transmigration",
+      "label": "Transmigration of the soul (dehāntara-prāpti)",
+      "type": "ontological_entity",
+      "aliases": [
+        "change of body",
+        "reincarnation"
+      ],
+      "sanskrit_labels": [
+        "dehāntara-prāpti"
+      ],
+      "description": "The soul's passage from one body to another; referenced via BG 2.13 as a universal truth, not a Hindu-specific one.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "S13 turn 2"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Transmigration",
+        "Concept_DehantaraPrapti"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse quoted (BG 2.13) to argue universality; concept well-grounded.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FoodGrains",
+      "label": "Food grains (anna)",
+      "type": "domain_concept",
+      "aliases": [
+        "anna",
+        "grains"
+      ],
+      "sanskrit_labels": [
+        "anna"
+      ],
+      "description": "Food grains whose sufficient production sustains all living beings (BG 3.14).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 turn 11"
+      ],
+      "source_occurrence_refs": [
+        "S13 turn 11"
+      ],
+      "related_sanskrit_terms": [
+        "anna"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_EV_001"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_INS_001"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FoodGrains",
+        "Concept_Anna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly glossed and central to the economic point.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Agriculture",
+      "label": "Agriculture / food-grain production",
+      "type": "domain_concept",
+      "aliases": [
+        "farming",
+        "growing food grains"
+      ],
+      "sanskrit_labels": [],
+      "description": "The cultivation of food grains, which Prabhupāda says India is neglecting in favor of industry.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 turn 11"
+      ],
+      "source_occurrence_refs": [
+        "S13 turn 11"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_CL_011"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_EV_005"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_INS_001"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Agriculture"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly discussed as neglected activity.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Industrialization",
+      "label": "Industrialization (tire tubes, iron)",
+      "type": "modern_concept",
+      "aliases": [
+        "industry",
+        "factory production"
+      ],
+      "sanskrit_labels": [],
+      "description": "Industrial manufacturing (e.g., tire tubes and iron at the Goodyear factory) which, pursued without growing food, Prabhupāda links to starvation.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 turn 11"
+      ],
+      "source_occurrence_refs": [
+        "S13 turn 11"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_CL_011"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_EV_005"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Economics",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Industrialization"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Concrete modern example given in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Starvation",
+      "label": "Starvation / want of food grain",
+      "type": "domain_concept",
+      "aliases": [
+        "hunger",
+        "food scarcity"
+      ],
+      "sanskrit_labels": [],
+      "description": "Suffering from lack of food, presented as the consequence of neglecting food-grain production.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 turn 11"
+      ],
+      "source_occurrence_refs": [
+        "S13 turn 11"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_CL_011"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_EV_005"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Economics",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Starvation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named consequence.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_EconomicProgramOfBhagavadGita",
+      "label": "Economic program of Bhagavad-gītā",
+      "type": "domain_concept",
+      "aliases": [
+        "Gītā economics"
+      ],
+      "sanskrit_labels": [],
+      "description": "The economic prescription Prabhupāda derives from Bhagavad-gītā, centered on producing sufficient food grains.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 turn 9",
+        "S13 turn 11"
+      ],
+      "source_occurrence_refs": [
+        "S13 turn 9"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_INS_002"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_EconomicProgramOfBhagavadGita"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly; elaborated as food-grain production.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_India",
+      "label": "India",
+      "type": "place",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "The nation discussed as rejecting its own Bhagavad-gītā and neglecting agriculture for industry.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 turn 5",
+        "S13 turn 11"
+      ],
+      "source_occurrence_refs": [
+        "S13 turn 5",
+        "S13 turn 11"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_CL_008",
+        "LECTURE_760325_RC1_DELHI_S13_CL_011"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_India"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named place entity central to the critique.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_America",
+      "label": "America",
+      "type": "place",
+      "aliases": [
+        "United States"
+      ],
+      "sanskrit_labels": [],
+      "description": "Country contrasted with India as having both industry and food grains.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 turn 11"
+      ],
+      "source_occurrence_refs": [
+        "S13 turn 11"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_CL_012"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Economics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_America"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named place used in a contrast.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Delhi",
+      "label": "Delhi",
+      "type": "place",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "City where the Goodyear factory observation was made en route from Vṛndāvana.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 turn 11"
+      ],
+      "source_occurrence_refs": [
+        "S13 turn 11"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Media and Communication"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Delhi"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named place in the anecdote.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Vrndavana",
+      "label": "Vṛndāvana",
+      "type": "place",
+      "aliases": [
+        "Vrindavan"
+      ],
+      "sanskrit_labels": [
+        "vṛndāvana"
+      ],
+      "description": "Place from which Prabhupāda traveled to Delhi, mentioned in the Goodyear factory observation.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 turn 11"
+      ],
+      "source_occurrence_refs": [
+        "S13 turn 11"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Media and Communication"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Vrndavana"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named place in the anecdote.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_760325_RC1_DELHI_S13_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "But such fools there are that Bhagavad-gītā is speaking... 'It is meant for the Hindus.' ... What do you mean by Hindu scripture?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "claim_text": "It is foolish to regard Bhagavad-gītā as merely a 'Hindu scripture' meant only for Hindus; such people interpret it in their own sectarian way.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S13 turn 2",
+      "basis_chunk_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_EV_004"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; conversational authority (P0C).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760325_RC1_DELHI_S13_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So Kṛṣṇa is not for the Hindus or the Mussulmans or Christians. He is God. He is everyone. He is for everyone.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "claim_text": "Kṛṣṇa is not confined to Hindus, Muslims, or Christians; He is God, and He is for everyone.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S13 turn 2",
+      "basis_chunk_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_EV_004"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated Kṛṣṇa-tattva; sensitive, senior review required.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760325_RC1_DELHI_S13_CL_003",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "sarva-yonīṣu kaunteya... ahaṁ bīja-pradaḥ, I am the seed-giving father of all of them.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_14_4"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "claim_text": "Kṛṣṇa is the seed-giving father of all living entities in all species of life (per BG 14.4), hence not a sectarian deity.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S13 turn 2",
+      "basis_chunk_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_IC_002"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Backed by quoted BG 14.4; sensitive Kṛṣṇa-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760325_RC1_DELHI_S13_CL_004",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "tathā dehāntara-prāptir dhīras tatra na muhyati Bg. 2.13 ... Is it meant for the Hindus? The Muhammadans / Christians do not change bodies?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "claim_text": "The truth that the soul passes from one body to another (BG 2.13) applies universally to all people, not only to Hindus.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S13 turn 2",
+      "basis_chunk_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_IC_001"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Comparative Philosophy",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse quoted (BG 2.13) to argue universality of transmigration.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760325_RC1_DELHI_S13_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Unless he is a fool... If he's sane and sober, open-hearted, then he will agree.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "claim_text": "A sane, sober, open-hearted, intelligent person agrees with the teaching; only a fool disagrees.",
+      "claim_type": "psychological",
+      "source_text_reference": "S13 turn 5",
+      "basis_chunk_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated in answer to a question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760325_RC1_DELHI_S13_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Therefore I say the Indians are becoming insane. By the influence of so many rascals they are becoming insane.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "claim_text": "Indians are becoming insane through the influence of many rascals (misleaders).",
+      "claim_type": "sociological",
+      "source_text_reference": "S13 turn 5",
+      "basis_chunk_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated conversational diagnosis.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760325_RC1_DELHI_S13_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "not so much insanity as in India, that they are rejecting their own things. This is the greatest insanity.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "claim_text": "India's rejection of its own heritage (Bhagavad-gītā) is the greatest insanity.",
+      "claim_type": "sociological",
+      "source_text_reference": "S13 turn 5",
+      "basis_chunk_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760325_RC1_DELHI_S13_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Then why don't you accept the economic program given by Bhagavad-gītā?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "claim_text": "Bhagavad-gītā provides an economic program, which India should accept to remedy its economic instability.",
+      "claim_type": "economic",
+      "source_text_reference": "S13 turn 9",
+      "basis_chunk_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_EV_006"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated as a rhetorical question asserting an economic program exists.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760325_RC1_DELHI_S13_CL_010",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Kṛṣṇa says, annād bhavanti bhūtāni Bg. 3.14. Anna means food grains... You must produce sufficient food grains.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "claim_text": "Per BG 3.14 (annād bhavanti bhūtāni), sufficient production of food grains (anna) sustains and satisfies all living entities.",
+      "claim_type": "economic",
+      "source_text_reference": "S13 turn 11",
+      "basis_chunk_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_IC_005"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_EV_001"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse-backed with explicit gloss.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760325_RC1_DELHI_S13_CL_011",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Why you are producing tire tube instead of food grains? ... You are neglecting agriculture. Then why you shall not suffer for want of food grain? It is your fault.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "claim_text": "India starves because it produces tire tubes and iron instead of food grains, neglecting agriculture; the fault is its own.",
+      "claim_type": "economic",
+      "source_text_reference": "S13 turn 11",
+      "basis_chunk_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_EV_005"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Modern Commentary Layer",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated causal-economic critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760325_RC1_DELHI_S13_CL_012",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "They have got industry, at the same time food grains also. But you are taking to industry without taking care of growing food grains.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "claim_text": "America maintains both industry and food-grain production, whereas India pursues industry without maintaining agriculture.",
+      "claim_type": "economic",
+      "source_text_reference": "S13 turn 11",
+      "basis_chunk_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_EV_005"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated comparison.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_760325_RC1_DELHI_S13_REL_001",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "source_node_id": "LECTURE_760325_RC1_DELHI_S13_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760325_RC1_DELHI_S13_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_EV_004"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker-to-claim relation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760325_RC1_DELHI_S13_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "source_node_id": "LECTURE_760325_RC1_DELHI_S13_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760325_RC1_DELHI_S13_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_EV_004"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker-to-claim relation; sensitive Kṛṣṇa-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760325_RC1_DELHI_S13_REL_003",
+      "applies_to_verse_ids": [
+        "BG_14_4"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "source_node_id": "LECTURE_760325_RC1_DELHI_S13_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760325_RC1_DELHI_S13_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 turn 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit; verse-supported Kṛṣṇa-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760325_RC1_DELHI_S13_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "source_node_id": "LECTURE_760325_RC1_DELHI_S13_CL_001",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_760325_RC1_DELHI_S13_REFUTEDVIEW_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S13 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_EV_004"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's claim explicitly refutes the sectarian view.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760325_RC1_DELHI_S13_REL_005",
+      "applies_to_verse_ids": [
+        "BG_14_4"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "source_node_id": "LECTURE_760325_RC1_DELHI_S13_CIT_003",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_760325_RC1_DELHI_S13_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 turn 2 (BG 14.4)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted BG 14.4 supports the universal-fatherhood claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority (P0A) retained on the citation; surrounding conversational claim is P0C.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760325_RC1_DELHI_S13_REL_006",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "source_node_id": "LECTURE_760325_RC1_DELHI_S13_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_760325_RC1_DELHI_S13_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 turn 2 (BG 2.13)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted BG 2.13 supports universality of transmigration.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760325_RC1_DELHI_S13_REL_007",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "source_node_id": "LECTURE_760325_RC1_DELHI_S13_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_760325_RC1_DELHI_S13_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S13 turn 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly recited in the turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760325_RC1_DELHI_S13_REL_008",
+      "applies_to_verse_ids": [
+        "BG_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "source_node_id": "LECTURE_760325_RC1_DELHI_S13_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_760325_RC1_DELHI_S13_CIT_002",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S13 turn 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly recited in the turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760325_RC1_DELHI_S13_REL_009",
+      "applies_to_verse_ids": [
+        "BG_14_4"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "source_node_id": "LECTURE_760325_RC1_DELHI_S13_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_760325_RC1_DELHI_S13_CIT_003",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S13 turn 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly recited in the turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760325_RC1_DELHI_S13_REL_010",
+      "applies_to_verse_ids": [
+        "BG_14_4"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "source_node_id": "LECTURE_760325_RC1_DELHI_S13_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_760325_RC1_DELHI_S13_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 turn 2",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Seed-giving-father analogy illustrates God's universal paternity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760325_RC1_DELHI_S13_REL_011",
+      "applies_to_verse_ids": [
+        "BG_14_4"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "source_node_id": "Concept_Krishna",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_SEED_GIVING_FATHER_OF",
+      "target_node_id": "Concept_AllSpeciesOfLife",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 turn 2 (BG 14.4)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Grounded in BG 14.4 'ahaṁ bīja-pradaḥ'; relationship verb is non-standard (flagged).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb IS_SEED_GIVING_FATHER_OF; proposed for registry review.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760325_RC1_DELHI_S13_REL_012",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "source_node_id": "LECTURE_760325_RC1_DELHI_S13_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_Transmigration",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 turn 2 (BG 2.13)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 2.13 describes the soul's change of body.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760325_RC1_DELHI_S13_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "source_node_id": "LECTURE_760325_RC1_DELHI_S13_REFUTEDVIEW_001",
+      "source_node_type": "RefutedView",
+      "relationship_type": "MISREPRESENTS",
+      "target_node_id": "Concept_BhagavadGita",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 turn 2",
+      "evidence_type": "REFUTED_VIEW",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "The sectarian view misrepresents the universal Bhagavad-gītā; verb non-standard (flagged).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb MISREPRESENTS; proposed for registry review.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760325_RC1_DELHI_S13_REL_014",
+      "applies_to_verse_ids": [
+        "BG_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "source_node_id": "LECTURE_760325_RC1_DELHI_S13_CIT_004",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_760325_RC1_DELHI_S13_CL_010",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 turn 11 (BG 3.14)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_EV_001"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 3.14 supports the food-grain claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760325_RC1_DELHI_S13_REL_015",
+      "applies_to_verse_ids": [
+        "BG_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "source_node_id": "LECTURE_760325_RC1_DELHI_S13_T011",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_760325_RC1_DELHI_S13_CIT_004",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S13 turn 11",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly recited (second occurrence of BG 3.14).",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760325_RC1_DELHI_S13_REL_016",
+      "applies_to_verse_ids": [
+        "BG_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "source_node_id": "LECTURE_760325_RC1_DELHI_S13_T011",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760325_RC1_DELHI_S13_CL_010",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 turn 11",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_EV_001"
+      ],
+      "domain_tags": [
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit speaker-to-claim relation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760325_RC1_DELHI_S13_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "source_node_id": "LECTURE_760325_RC1_DELHI_S13_T011",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760325_RC1_DELHI_S13_CL_011",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 turn 11",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_EV_005"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit speaker-to-claim relation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760325_RC1_DELHI_S13_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "source_node_id": "LECTURE_760325_RC1_DELHI_S13_T011",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760325_RC1_DELHI_S13_CL_012",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 turn 11",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_EV_005"
+      ],
+      "domain_tags": [
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit speaker-to-claim relation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760325_RC1_DELHI_S13_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "source_node_id": "LECTURE_760325_RC1_DELHI_S13_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760325_RC1_DELHI_S13_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 turn 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit speaker-to-claim relation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760325_RC1_DELHI_S13_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "source_node_id": "LECTURE_760325_RC1_DELHI_S13_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760325_RC1_DELHI_S13_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 turn 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit speaker-to-claim relation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760325_RC1_DELHI_S13_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "source_node_id": "Concept_India",
+      "source_node_type": "Concept",
+      "relationship_type": "REJECTS",
+      "target_node_id": "Concept_BhagavadGita",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 turn 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Grounded in 'they are rejecting their own things'; verb non-standard (flagged).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb REJECTS; proposed for registry review.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760325_RC1_DELHI_S13_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "source_node_id": "LECTURE_760325_RC1_DELHI_S13_T009",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760325_RC1_DELHI_S13_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 turn 9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_EV_006"
+      ],
+      "domain_tags": [
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit speaker-to-claim relation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760325_RC1_DELHI_S13_REL_023",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "source_node_id": "LECTURE_760325_RC1_DELHI_S13_Q_002",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_760325_RC1_DELHI_S13_ANS_002",
+      "target_node_type": "Answer",
+      "source_text_reference": "S13 turns 10, 11",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Reporter's request to elaborate is answered by T011.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760325_RC1_DELHI_S13_REL_024",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "source_node_id": "LECTURE_760325_RC1_DELHI_S13_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_760325_RC1_DELHI_S13_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S13 turns 3, 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Reporter (5)'s question answered by T005.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760325_RC1_DELHI_S13_REL_025",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "source_node_id": "LECTURE_760325_RC1_DELHI_S13_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "EXEMPLIFIES",
+      "target_node_id": "LECTURE_760325_RC1_DELHI_S13_CL_011",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 turn 11",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_EV_005"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "The Goodyear factory observation exemplifies the agriculture-neglect critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760325_RC1_DELHI_S13_REL_026",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "source_node_id": "LECTURE_760325_RC1_DELHI_S13_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_PLACE",
+      "target_node_id": "Concept_Delhi",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 turn 11",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Media and Communication"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Delhi named in the anecdote.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760325_RC1_DELHI_S13_REL_027",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "source_node_id": "LECTURE_760325_RC1_DELHI_S13_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_PLACE",
+      "target_node_id": "Concept_Vrndavana",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 turn 11",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Media and Communication"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Vṛndāvana named in the anecdote.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760325_RC1_DELHI_S13_REL_028",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "source_node_id": "LECTURE_760325_RC1_DELHI_S13_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_Agriculture",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 turn 11",
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_EV_005"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction to produce food grains prescribes agriculture.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760325_RC1_DELHI_S13_REL_029",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "source_node_id": "Concept_Industrialization",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_Starvation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 turn 11",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_EV_005"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Scoped to this segment's argument: pursuing industry at the expense of food grains leads to starvation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Contextual causal claim within this segment, not asserted as a universal law.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760325_RC1_DELHI_S13_REL_030",
+      "applies_to_verse_ids": [
+        "BG_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "source_node_id": "Concept_FoodGrains",
+      "source_node_type": "Concept",
+      "relationship_type": "SUSTAINS",
+      "target_node_id": "Concept_AllSpeciesOfLife",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 turn 11 (BG 3.14)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_EV_001"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Per BG 3.14, food grains sustain living entities; verb non-standard (flagged).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb SUSTAINS; proposed for registry review.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760325_RC1_DELHI_S13_REL_031",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "source_node_id": "Concept_EconomicProgramOfBhagavadGita",
+      "source_node_type": "Concept",
+      "relationship_type": "INCLUDES",
+      "target_node_id": "Concept_Agriculture",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 turns 9, 11",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_EV_006"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda elaborates the Gītā economic program as food-grain production/agriculture; verb non-standard (flagged).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb INCLUDES; proposed for registry review.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760325_RC1_DELHI_S13_REL_032",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "source_node_id": "Concept_America",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_India",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 turn 11",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_EV_005"
+      ],
+      "domain_tags": [
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "America (industry + food grains) contrasted with India (industry without food grains).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760325_RC1_DELHI_S13_REL_033",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "source_node_id": "Concept_India",
+      "source_node_type": "Concept",
+      "relationship_type": "NEGLECTS",
+      "target_node_id": "Concept_Agriculture",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 turn 11",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_EV_005"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Grounded in 'You are neglecting agriculture'; verb non-standard (flagged).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb NEGLECTS; proposed for registry review.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760325_RC1_DELHI_S13_REL_034",
+      "applies_to_verse_ids": [
+        "BG_2_13",
+        "BG_3_14",
+        "BG_14_4"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "source_node_id": "LECTURE_760325_RC1_DELHI_S13",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_760325_RC1_DELHI_S13_T002",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S13 segment",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Media and Communication"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment of turn within segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_760325_RC1_DELHI_S13_EV_001",
+      "applies_to_verse_ids": [
+        "BG_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S13 turn 11",
+      "canonical_source_reference": "Bhagavad-gītā 3.14 (quoted in conversation)",
+      "raw_text_pointer": "Kṛṣṇa says, annād bhavanti bhūtāni Bg. 3.14. Anna means food grains",
+      "short_evidence_phrase": "annād bhavanti bhūtāni",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse quoted verbatim with gloss.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760325_RC1_DELHI_S13_EV_002",
+      "applies_to_verse_ids": [
+        "BG_14_4"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S13 turn 2",
+      "canonical_source_reference": "Bhagavad-gītā 14.4 (quoted in conversation)",
+      "raw_text_pointer": "sarva-yonīṣu kaunteya mūrtayaḥ sambhavanti yāḥ ... ahaṁ bīja-pradaḥ, I am the seed-giving father of all of them",
+      "short_evidence_phrase": "ahaṁ bīja-pradaḥ — seed-giving father of all species",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse quoted with translation; sensitive Kṛṣṇa-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760325_RC1_DELHI_S13_EV_003",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S13 turn 2",
+      "canonical_source_reference": "Bhagavad-gītā 2.13 (quoted in conversation)",
+      "raw_text_pointer": "tathā dehāntara-prāptir dhīras tatra na muhyati Bg. 2.13",
+      "short_evidence_phrase": "tathā dehāntara-prāptir dhīras tatra na muhyati",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Partial verse quoted to argue universality.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760325_RC1_DELHI_S13_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S13 turn 2",
+      "canonical_source_reference": "Conversation, Delhi, 1976-03-25, S13 T002",
+      "raw_text_pointer": "Kṛṣṇa is not for the Hindus or the Mussulmans or Christians. He is God. He is everyone. He is for everyone.",
+      "short_evidence_phrase": "Kṛṣṇa is God for everyone",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct conversational statement on Kṛṣṇa-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760325_RC1_DELHI_S13_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S13 turn 11",
+      "canonical_source_reference": "Conversation, Delhi, 1976-03-25, S13 T011",
+      "raw_text_pointer": "Why you are producing tire tube instead of food grains? ... You are neglecting agriculture. Then why you shall not suffer for want of food grain?",
+      "short_evidence_phrase": "producing tire tube instead of food grains; neglecting agriculture",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct conversational economic critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760325_RC1_DELHI_S13_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S13 turn 9",
+      "canonical_source_reference": "Conversation, Delhi, 1976-03-25, S13 T009",
+      "raw_text_pointer": "Then why don't you accept the economic program given by Bhagavad-gītā?",
+      "short_evidence_phrase": "economic program given by Bhagavad-gītā",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct conversational assertion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_760325_RC1_DELHI_S13_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 2.13",
+      "citation_text_or_pointer": "tathā dehāntara-prāptir dhīras tatra na muhyati",
+      "quoted_text_as_appears": "tathā dehāntara-prāptir dhīras tatra na muhyati Bg. 2.13",
+      "quoted_text_iast": "tathā dehāntara-prāptir dhīras tatra na muhyati",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 2.13",
+      "appears_in_paragraph_id": "760325_RC1_DELHI_S13_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_T002"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_Transmigration"
+      ],
+      "normalized_reference_candidate": "BG_2_13",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (Kṛṣṇa's words); translated/commented by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "tathā dehāntara-prāptir",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_2_13",
+      "linked_prabhupada_translation_node_candidate_id": "BG_2_13_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_2_13_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_2_13"
+      ],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S13 turn 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly cited BG 2.13 with marker; partial quote.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_760325_RC1_DELHI_S13_CIT_002",
+      "applies_to_verse_ids": [
+        "BG_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 3.14",
+      "citation_text_or_pointer": "annād bhavanti bhūtāni",
+      "quoted_text_as_appears": "annād bhavanti bhūtāni Bg. 3.14 = \"If you have got enough food grains, then all the living entities are satisfied.\"",
+      "quoted_text_iast": "annād bhavanti bhūtāni",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "If you have got enough food grains, then all the living entities are satisfied. (Prabhupāda's paraphrase)",
+      "citation_marker_text": "Bg. 3.14",
+      "appears_in_paragraph_id": "760325_RC1_DELHI_S13_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_T002"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_FoodGrains",
+        "Concept_AllSpeciesOfLife"
+      ],
+      "normalized_reference_candidate": "BG_3_14",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (Kṛṣṇa's words); translated/commented by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "annād bhavanti bhūtāni",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_3_14",
+      "linked_prabhupada_translation_node_candidate_id": "BG_3_14_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_3_14_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_3_14"
+      ],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S13 turn 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "First occurrence of BG 3.14 in the segment (paraphrased translation given).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_760325_RC1_DELHI_S13_CIT_003",
+      "applies_to_verse_ids": [
+        "BG_14_4"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 14.4",
+      "citation_text_or_pointer": "sarva-yonīṣu kaunteya mūrtayaḥ sambhavanti yāḥ ... ahaṁ bīja-pradaḥ",
+      "quoted_text_as_appears": "sarva-yonīṣu kaunteya mūrtayaḥ sambhavanti yāḥ Bg. 14.4 = \"In all species of life, as many forms of life are there, ahaṁ bīja-pradaḥ, I am the seed-giving father of all of them.\"",
+      "quoted_text_iast": "sarva-yonīṣu kaunteya mūrtayaḥ sambhavanti yāḥ ... ahaṁ bīja-pradaḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "In all species of life, as many forms of life are there, I am the seed-giving father of all of them. (Prabhupāda's rendering)",
+      "citation_marker_text": "Bg. 14.4",
+      "appears_in_paragraph_id": "760325_RC1_DELHI_S13_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_T002"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_Krishna",
+        "Concept_AllSpeciesOfLife"
+      ],
+      "normalized_reference_candidate": "BG_14_4",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (Kṛṣṇa's words); translated/commented by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "sarva-yonīṣu kaunteya",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_14_4",
+      "linked_prabhupada_translation_node_candidate_id": "BG_14_4_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_14_4_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_14_4"
+      ],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S13 turn 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 14.4 quoted with translation; sensitive Kṛṣṇa-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_760325_RC1_DELHI_S13_CIT_004",
+      "applies_to_verse_ids": [
+        "BG_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 3.14",
+      "citation_text_or_pointer": "annād bhavanti bhūtāni",
+      "quoted_text_as_appears": "Kṛṣṇa says, annād bhavanti bhūtāni Bg. 3.14. Anna means food grains, eatables.",
+      "quoted_text_iast": "annād bhavanti bhūtāni",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 3.14",
+      "appears_in_paragraph_id": "760325_RC1_DELHI_S13_P003",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_T011"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_CL_010"
+      ],
+      "related_concept_ids": [
+        "Concept_FoodGrains"
+      ],
+      "normalized_reference_candidate": "BG_3_14",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (Kṛṣṇa's words); translated/commented by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "annād bhavanti bhūtāni",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_3_14",
+      "linked_prabhupada_translation_node_candidate_id": "BG_3_14_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_3_14_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_3_14"
+      ],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S13 turn 11",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Second, distinct occurrence of BG 3.14 (kept separate per occurrence rule).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_760325_RC1_DELHI_S13_ANALOGY_001",
+      "applies_to_verse_ids": [
+        "BG_14_4"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Seed-giving father of all species",
+      "source_domain": "Fatherhood / seed-giving generation",
+      "target_domain": "God's relationship to all living beings",
+      "analogy_summary": "Just as a father gives the seed from which offspring come, Kṛṣṇa is the seed-giving father of all forms of life (BG 14.4), hence universal and not sectarian.",
+      "illustrates_claim_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_Krishna",
+        "Concept_AllSpeciesOfLife"
+      ],
+      "source_text_reference": "S13 turn 2",
+      "limitations": "The analogy conveys origination/paternity but must not be taken to make God a material biological father or to equate created beings with God in all respects.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy drawn directly from BG 14.4 'bīja-pradaḥ'; sensitive Kṛṣṇa-tattva.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_760325_RC1_DELHI_S13_REFUTEDVIEW_001",
+      "applies_to_verse_ids": [
+        "BG_2_13",
+        "BG_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Bhagavad-gītā is a Hindu-only scripture",
+      "view_summary": "The view that Bhagavad-gītā (and its teachings on transmigration and food production) is meant only for Hindus, i.e., a sectarian 'Hindu scripture.'",
+      "who_or_what_holds_view": "Sectarian interpreters / general people who call the Gītā a 'Hindu faith'",
+      "refuted_by_claim_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_CL_001",
+        "LECTURE_760325_RC1_DELHI_S13_CL_002",
+        "LECTURE_760325_RC1_DELHI_S13_CL_004"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_CL_002",
+        "LECTURE_760325_RC1_DELHI_S13_CL_003"
+      ],
+      "source_text_reference": "S13 turn 2",
+      "refutation_reason": "Truths like transmigration (BG 2.13) and the need for food grains (BG 3.14) apply to all people regardless of religion; Kṛṣṇa is God for everyone.",
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly identified and refuted by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_760325_RC1_DELHI_S13_PC_001",
+      "applies_to_verse_ids": [
+        "BG_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "Neglect of agriculture leading to starvation",
+      "process_type": "karmic_causal_sequence",
+      "source_text_reference": "S13 turn 11",
+      "central_claim_id": "LECTURE_760325_RC1_DELHI_S13_CL_011",
+      "related_concept_ids": [
+        "Concept_Industrialization",
+        "Concept_Agriculture",
+        "Concept_FoodGrains",
+        "Concept_Starvation"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Modern Commentary Layer"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_760325_RC1_DELHI_S13_PC_001_STEP_001",
+          "step_label": "pursue industry",
+          "step_description": "Society produces tire tubes and iron (industry) as a priority.",
+          "source_text_reference": "S13 turn 11",
+          "related_concept_ids": [
+            "Concept_Industrialization"
+          ],
+          "leads_to_step_id": "LECTURE_760325_RC1_DELHI_S13_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_760325_RC1_DELHI_S13_PC_001_STEP_002",
+          "step_label": "neglect agriculture",
+          "step_description": "Agriculture is neglected; the fields are left vacant and nobody grows food grains.",
+          "source_text_reference": "S13 turn 11",
+          "related_concept_ids": [
+            "Concept_Agriculture"
+          ],
+          "leads_to_step_id": "LECTURE_760325_RC1_DELHI_S13_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_760325_RC1_DELHI_S13_PC_001_STEP_003",
+          "step_label": "shortage of food grains",
+          "step_description": "There is a want of food grains because production has been displaced.",
+          "source_text_reference": "S13 turn 11",
+          "related_concept_ids": [
+            "Concept_FoodGrains"
+          ],
+          "leads_to_step_id": "LECTURE_760325_RC1_DELHI_S13_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_760325_RC1_DELHI_S13_PC_001_STEP_004",
+          "step_label": "starvation / suffering",
+          "step_description": "The people suffer and starve for want of food grain.",
+          "source_text_reference": "S13 turn 11",
+          "related_concept_ids": [
+            "Concept_Starvation"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Causal sequence explicitly laid out by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_760325_RC1_DELHI_S13_INS_001",
+      "applies_to_verse_ids": [
+        "BG_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "Produce sufficient food grains and do not neglect agriculture in favor of industry.",
+      "basis_claim_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_CL_010",
+        "LECTURE_760325_RC1_DELHI_S13_CL_011"
+      ],
+      "related_concept_ids": [
+        "Concept_Agriculture",
+        "Concept_FoodGrains"
+      ],
+      "source_text_reference": "S13 turn 11",
+      "application_domains": [
+        "economics",
+        "rural_development",
+        "preaching_content"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear practical instruction derived from the economic critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_760325_RC1_DELHI_S13_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "authority_instruction",
+      "instruction": "Accept the economic program given by Bhagavad-gītā instead of blaming economic instability.",
+      "basis_claim_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_EconomicProgramOfBhagavadGita",
+        "Concept_BhagavadGita"
+      ],
+      "source_text_reference": "S13 turn 9",
+      "application_domains": [
+        "economics",
+        "preaching_content",
+        "policy_discussion"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directive implicit in the rhetorical question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_760325_RC1_DELHI_S13_INS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Do not interpret Bhagavad-gītā sectarianly; understand Kṛṣṇa as God for everyone, not merely for Hindus.",
+      "basis_claim_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_CL_001",
+        "LECTURE_760325_RC1_DELHI_S13_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_BhagavadGita",
+        "Concept_Krishna"
+      ],
+      "source_text_reference": "S13 turn 2",
+      "application_domains": [
+        "hermeneutics",
+        "preaching_content",
+        "interfaith_dialogue"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Understanding instruction on universality; touches Kṛṣṇa-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_760325_RC1_DELHI_S13_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "personal_anecdote",
+      "title_or_short_label": "The Goodyear factory on the road from Vṛndāvana to Delhi",
+      "narrator_or_speaker": "Śrīla Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda recounts seeing a big Goodyear factory producing tire tubes and iron while entering Delhi from Vṛndāvana, with the fields on both sides left vacant — used to illustrate India's neglect of food-grain production.",
+      "characters_or_persons": [],
+      "places": [
+        "Delhi",
+        "Vṛndāvana"
+      ],
+      "time_context": "On the journey into Delhi (contemporaneous with the 1976 conversation)",
+      "source_text_reference": "S13 turn 11",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_CL_011"
+      ],
+      "related_concept_ids": [
+        "Concept_Industrialization",
+        "Concept_Agriculture",
+        "Concept_Starvation"
+      ],
+      "related_verse_ids": [
+        "BG_3_14"
+      ],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_IC_005"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Economics",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Personal observation explicitly narrated to support the critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "A contemporary observation used illustratively; not a doctrinal source.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Theology / Bhagavat-tattva",
+    "Comparative Philosophy",
+    "Hermeneutics and Interpretation",
+    "Economics",
+    "Sociology",
+    "Ontology",
+    "Eschatology",
+    "Epistemology",
+    "Dharma and Duty",
+    "Modern Commentary Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_760325_RC1_DELHI_S13_SF_001",
+      "topic": "Kṛṣṇa-tattva",
+      "detail": "Statements that Kṛṣṇa is God for everyone and the seed-giving father of all species (BG 14.4) are Kṛṣṇa-tattva-sensitive and carry senior_review_required.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "LECTURE_760325_RC1_DELHI_S13_SF_002",
+      "topic": "authority_downgrade_RC_unit",
+      "detail": "Input per-turn data labeled Prabhupāda turns P0B; per the mandatory 'Authority is INHERITED' rule for RC* conversational units, all extracted nodes are emitted as P0C (can_define_siddhanta false). Quoted BG verses retain their own P0A quoted-source authority.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/timestamp_end",
+      "description": "No timestamps provided; timestamp_status set to PENDING_ALIGNMENT. Stable segment-prefixed IDs used.",
+      "impact": "none",
+      "action_required": "align_timestamps_later"
+    },
+    {
+      "gap_type": "char_offsets",
+      "layer_or_field": "char_start/char_end",
+      "description": "No character offsets supplied in the input for this segment.",
+      "impact": "low",
+      "action_required": "populate_offsets_in_postprocessing"
+    },
+    {
+      "gap_type": "input_file_trace",
+      "layer_or_field": "input_file_trace",
+      "description": "No source file name/hash supplied; transcript text provided inline.",
+      "impact": "low",
+      "action_required": "attach_file_trace_if_available"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Relationship verbs IS_SEED_GIVING_FATHER_OF (REL_011), MISREPRESENTS (REL_013), REJECTS (REL_021), SUSTAINS (REL_030), INCLUDES (REL_031), NEGLECTS (REL_033) are outside the registered controlled vocabulary and are proposed for registry review.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Kṛṣṇa-tattva content (Kṛṣṇa as God for all / seed-giving father of all species, BG 14.4) is present; senior review advised on related nodes.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "Authority downgrade: input speaker_turns carried authority_code P0B, but this is an RC (room-conversation) unit; per the mandatory inheritance rule all extracted KG nodes are emitted as P0C (can_define_siddhanta false). Quoted BG verses retain P0A as quoted-source authority; quoting_context_authority_code left null because P0B is disallowed for this unit and the schema enum restricts that field to P0B|null.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "Turn T001 (Puṣṭa Kṛṣṇa, 'The Christians don't become old men?') continues the BG 2.13 bodily-change / 'Hindu faith' discussion begun in S12; a cross_segment_link_candidate was emitted.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "No new emergent domains/node-types/relationship-types/chunk-or-claim-types required for this segment; see discovery_summary.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": [
+      "Non-standard relationship verbs present; concept IDs are global/canonical and intentionally not segment-prefixed."
+    ]
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 6,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 7,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Relationship vocabulary contains non-standard verbs pending registry review.",
+      "Authority emitted as P0C for an RC unit despite input turns labeling P0B; flagged for review."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_760325_RC1_DELHI_S13_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "760325_RC1_DELHI_S13_T003",
+      "question_text_or_pointer": "Does it ever happen that some disciples disagree with you on spiritual matters?",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S13 turn 3",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_760325_RC1_DELHI_S13_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "760325_RC1_DELHI_S13_T010",
+      "question_text_or_pointer": "If you would elaborate on that [Bhagavad-gītā's economic program], I would be very much interested.",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S13 turn 10",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit request to elaborate.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_760325_RC1_DELHI_S13_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "answered_by_turn_id": "760325_RC1_DELHI_S13_T005",
+      "speaker": "Śrīla Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_CL_005",
+        "LECTURE_760325_RC1_DELHI_S13_CL_007",
+        "LECTURE_760325_RC1_DELHI_S13_CL_008"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S13 turn 5",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's direct answer to the disagreement question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_760325_RC1_DELHI_S13_ANS_002",
+      "applies_to_verse_ids": [
+        "BG_3_14"
+      ],
+      "applies_to_segment_ids": [
+        "760325_RC1_DELHI_S13"
+      ],
+      "answered_by_turn_id": "760325_RC1_DELHI_S13_T011",
+      "speaker": "Śrīla Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_Q_002"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_760325_RC1_DELHI_S13_CL_010",
+        "LECTURE_760325_RC1_DELHI_S13_CL_011",
+        "LECTURE_760325_RC1_DELHI_S13_CL_012"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S13 turn 11",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's elaboration of the Gītā economic program.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_760325_RC1_DELHI_S13_XLINK_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_760325_RC1_DELHI_S13_T002",
+      "to_segment_id": "760325_RC1_DELHI_S12",
+      "to_reference_hint": "S12 discussion of BG 2.13 bodily change and whether the Gītā is a 'Hindu faith'",
+      "evidence_span_or_pointer": "Puṣṭa Kṛṣṇa (T001): 'The Christians don't become old men?' continues the S12 'Is it Hindu faith?' / dehāntara-prāpti exchange.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear thematic continuation across the segment boundary.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No schema-unrepresentable material found; all content mapped to existing domains, node types, chunk/claim types, and (with flagged non-standard verbs) relationship types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_760325_RC1_DELHI_S13",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "All segment-scoped node/edge IDs use the LECTURE_760325_RC1_DELHI_S13_ prefix. Concept IDs (Concept_*) are global/canonical registry IDs and are intentionally not segment-prefixed."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "Non-standard verbs (IS_SEED_GIVING_FATHER_OF, MISREPRESENTS, REJECTS, SUSTAINS, INCLUDES, NEGLECTS) should be normalized or added to the controlled vocabulary."
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "'He is everyone' (potential impersonalist misreading if decontextualized)"
+    ],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Read 'He is for everyone / He is everyone's God' — Kṛṣṇa as the universal Supreme Person and seed-giving father (BG 14.4), not an impersonal all-is-one identity. Jīva remains distinct from and dependent on Kṛṣṇa.",
+    "notes": "Statement is clearly personalist in context (seed-giving father, God for all); flagged only against decontextualized impersonalist misreading."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: spliced at the re-emitted key. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-11-22T11:47:27"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Normalize non-standard relationship verbs into the controlled vocabulary or formally propose them.",
+      "Resolve the P0B-vs-P0C authority discrepancy between input turn metadata and the RC inheritance rule via senior review."
+    ],
+    "minor_improvements": [
+      "Attach input-file traceability (file name/hash, char offsets) when available.",
+      "Align timestamps when audio alignment is performed."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

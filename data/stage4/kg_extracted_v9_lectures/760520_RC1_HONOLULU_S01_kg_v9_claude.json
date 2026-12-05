@@ -1,0 +1,3650 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_760520_RC1_HONOLULU_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 96,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "760520_RC1_HONOLULU_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "760520_RC1_HONOLULU.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_760520_RC1_HONOLULU_S01",
+    "lecture_id": "760520_RC1_HONOLULU",
+    "title": "Room Conversation",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "760520_RC1_HONOLULU_S01",
+    "segment_index": 1,
+    "total_segments": 4,
+    "previous_segment_id": null,
+    "next_segment_id": "760520_RC1_HONOLULU_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 760520_RC1_HONOLULU_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 760520_RC1_HONOLULU_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [
+      "BG_9_31"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 70,
+    "occasion_context_confidence_score_percent": 60,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with quoted Sanskrit verse (BG 9.31) and a transliterated Bengali ācārya song by Bhaktivinoda Ṭhākura.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (conversational)",
+    "section_type": "qa_segment",
+    "date": "1976-05-20",
+    "place": "Honolulu",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "760520_RC1_HONOLULU",
+    "canonical_source_reference": "Room Conversation, Honolulu, May 20, 1976 — segment S01",
+    "raw_text_ref": "760520_RC1_HONOLULU_S01",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "760520_RC1_HONOLULU",
+    "lecture_title": "Room Conversation",
+    "date_iso": "1976-05-20",
+    "location": "Honolulu",
+    "primary_speaker": "Prabhupāda",
+    "segment_id": "760520_RC1_HONOLULU_S01",
+    "segment_index": 1,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Room Conversation target segment S01 (Honolulu, 1976-05-20): Prabhupāda on Kṛṣṇa consciousness as one's only insurance, quoting BG 9.31; Q&A with devotees; Bhaktivinoda Ṭhākura song; discussion of Christ's crucifixion and the misuse of 'Christ suffers for our sins'.",
+    "verse_refs": [
+      "BG_9_31"
+    ],
+    "segment_discussed_refs": [
+      "BG_9_31"
+    ],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [
+      "BG_9_31"
+    ],
+    "basis_ref_confidence_score_percent": 85,
+    "speaker_turns": [
+      {
+        "turn_id": "760520_RC1_HONOLULU_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "...at any moment [indistinct]. And what is the program to get out of it? ... Why you are proud of your so-called rascaldom? ... What is your insurance to save yourself from the [indistinct]?",
+        "source_text_reference": "S01 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760520_RC1_HONOLULU_S01_T002",
+        "speaker": "Woman devotee (1)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "My insurance?",
+        "source_text_reference": "S01 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760520_RC1_HONOLULU_S01_T003",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. Only insurance is Kṛṣṇa consciousness. Kaunteya pratijānīhi na me bhaktaḥ praṇaśyati [Bg. 9.31]. That is your only insurance. Simply by chanting. ... insurance to save you.",
+        "source_text_reference": "S01 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760520_RC1_HONOLULU_S01_T004",
+        "speaker": "Devotee (2)",
+        "speaker_role": "reader",
+        "is_authoritative_teaching": false,
+        "turn_function": "reading",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "reader_context",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "kṣipraṁ bhavati dharmātmā / śaśvac-chāntiṁ nigacchati / kaunteya pratijānīhi / na me bhaktaḥ praṇaśyati [Bg. 9.31] — 'He quickly becomes righteous and attains lasting peace. O son of Kuntī, declare it boldly that My devotee never perishes.'",
+        "source_text_reference": "S01 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760520_RC1_HONOLULU_S01_T005",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "other",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "[indistinct]",
+        "source_text_reference": "S01 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760520_RC1_HONOLULU_S01_T006",
+        "speaker": "Devotee (2)",
+        "speaker_role": "reader",
+        "is_authoritative_teaching": false,
+        "turn_function": "reading",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "reader_context",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Purport reading of BG 9.31 (Prabhupāda's purport): on how a devotee engaged in the nine kinds of devotional service cleanses contamination, and the chanting of Hare Kṛṣṇa should continue without stoppage to protect from accidental falldowns.",
+        "source_text_reference": "S01 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760520_RC1_HONOLULU_S01_T007",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "It is the only process to save yourself.",
+        "source_text_reference": "S01 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760520_RC1_HONOLULU_S01_T008",
+        "speaker": "Devotee (3)",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "You told a story once about a devotee of Lord Caitanya who had never met Him, had water sprinkled on him by a Muslim, and the astrologer told him to drink hot lead...",
+        "source_text_reference": "S01 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760520_RC1_HONOLULU_S01_T009",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "clarification",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Buddhimanta Khān.",
+        "source_text_reference": "S01 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760520_RC1_HONOLULU_S01_T010",
+        "speaker": "Devotee (3)",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "confirmation",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yeah, Buddhimanta Khān.",
+        "source_text_reference": "S01 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760520_RC1_HONOLULU_S01_T011",
+        "speaker": "Devotee (3)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "You've also said in the past that there is no reality of this material world save Hare Kṛṣṇa mantra, save...",
+        "source_text_reference": "S01 turn 11",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760520_RC1_HONOLULU_S01_T012",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes, Bhaktivinoda Ṭhākura, nāma vinā kichu nāhika āra, cauddha-bhuvana-majhe.",
+        "source_text_reference": "S01 turn 12",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760520_RC1_HONOLULU_S01_T013",
+        "speaker": "Devotee (3)",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Kṛṣṇa is our only insurance, and you are the insurance representative.",
+        "source_text_reference": "S01 turn 13",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760520_RC1_HONOLULU_S01_T014",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "When the representative of Kṛṣṇa speaks, people become enemies, and sometimes they crucify, kill. Why was Christ killed? He advised 'Don't kill' and was crucified. I may be representative, but he is directly son of God; people did not believe even the son of God. And they have been given the idea that for their sinful reaction Christ has taken a contract, so let him suffer — cow-killing is very great sin, 'That's all right; Christ will suffer.' How easy understanding they have.",
+        "source_text_reference": "S01 turn 14",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "760520_RC1_HONOLULU_S01",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "760520_RC1_HONOLULU_S01",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation Honolulu 1976-05-20 — Segment S01",
+      "work_id": "760520_RC1_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_9_31"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "parent_node_id": "760520_RC1_HONOLULU",
+      "source_text_reference": "S01",
+      "canonical_source_reference": "Room Conversation, Honolulu, May 20, 1976 — S01",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity explicit from markers and manifest.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "760520_RC1_HONOLULU_S01_T003",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T003 (insurance = Kṛṣṇa consciousness)",
+      "work_id": "760520_RC1_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 3,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_9_31"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "parent_node_id": "760520_RC1_HONOLULU_S01",
+      "source_text_reference": "S01 turn 3",
+      "canonical_source_reference": "Room Conversation Honolulu 1976-05-20, turn 3",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "760520_RC1_HONOLULU_S01_T007",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T007 (only process to save yourself)",
+      "work_id": "760520_RC1_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 7,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_9_31"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "parent_node_id": "760520_RC1_HONOLULU_S01",
+      "source_text_reference": "S01 turn 7",
+      "canonical_source_reference": "Room Conversation Honolulu 1976-05-20, turn 7",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "760520_RC1_HONOLULU_S01_T012",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T012 (Bhaktivinoda song)",
+      "work_id": "760520_RC1_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 12,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "parent_node_id": "760520_RC1_HONOLULU_S01",
+      "source_text_reference": "S01 turn 12",
+      "canonical_source_reference": "Room Conversation Honolulu 1976-05-20, turn 12",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn quoting ācārya song.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "760520_RC1_HONOLULU_S01_T014",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T014 (representative / Christ crucifixion)",
+      "work_id": "760520_RC1_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 14,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "parent_node_id": "760520_RC1_HONOLULU_S01",
+      "source_text_reference": "S01 turn 14",
+      "canonical_source_reference": "Room Conversation Honolulu 1976-05-20, turn 14",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit Prabhupāda turn; sensitive interfaith/guru-tattva content.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "760520_RC1_HONOLULU_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Only insurance is Kṛṣṇa consciousness. ... That is your only insurance. ... Simply by chanting.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_31"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "parent_ref": "760520_RC1_HONOLULU_S01_T003",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Yes. Only insurance is Kṛṣṇa consciousness. Kaunteya pratijānīhi na me bhaktaḥ praṇaśyati. That is your only insurance. Simply by chanting.",
+      "source_text_reference": "S01 turn 3",
+      "summary": "Kṛṣṇa consciousness, attained simply by chanting, is one's only insurance/protection; supported by BG 9.31.",
+      "answers_questions": [
+        "760520_RC1_HONOLULU_S01_Q_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sadhana and Practice",
+        "Soteriology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "760520_RC1_HONOLULU_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "760520_RC1_HONOLULU_S01_REL_001"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "760520_RC1_HONOLULU_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn 3",
+      "addressed_to": "Woman devotee (1)",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear Prabhupāda statement; some words indistinct but core claim unambiguous.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "760520_RC1_HONOLULU_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "It is the only process to save yourself.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_31"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "parent_ref": "760520_RC1_HONOLULU_S01_T007",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "It is the only process to save yourself.",
+      "source_text_reference": "S01 turn 7",
+      "summary": "Chanting / Kṛṣṇa consciousness (as described in the BG 9.31 purport just read) is the only process to save oneself.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "760520_RC1_HONOLULU_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "760520_RC1_HONOLULU_S01_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "760520_RC1_HONOLULU_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn 7",
+      "addressed_to": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear short Prabhupāda statement; 'it' resolved from preceding purport reading.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "760520_RC1_HONOLULU_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Yes, Bhaktivinoda Ṭhākura, nāma vinā kichu nāhika āra, cauddha-bhuvana-majhe.",
+      "english_rendering_for_retrieval": "There is nothing other than the holy name within the fourteen worlds.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "parent_ref": "760520_RC1_HONOLULU_S01_T012",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Yes, Bhaktivinoda Ṭhākura, nāma vinā kichu nāhika āra, cauddha-bhuvana-majhe.",
+      "source_text_reference": "S01 turn 12",
+      "summary": "Prabhupāda confirms, citing Bhaktivinoda Ṭhākura, that within the fourteen worlds there is nothing other than the holy name.",
+      "answers_questions": [
+        "760520_RC1_HONOLULU_S01_Q_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Philology and Sanskrit Semantics"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "760520_RC1_HONOLULU_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "760520_RC1_HONOLULU_S01_REL_008",
+        "760520_RC1_HONOLULU_S01_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn 12",
+      "addressed_to": "Devotee (3)",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear attribution to Bhaktivinoda Ṭhākura; exact song source not stated in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "760520_RC1_HONOLULU_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "When the representative of Kṛṣṇa speaks, they become enemies ... Why Christ was killed? He advised 'Don't kill' and was crucified ... he is directly son of God.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "parent_ref": "760520_RC1_HONOLULU_S01_T014",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "People are so intelligent that when the representative of Kṛṣṇa speaks, they become enemies, and sometimes they crucify, kill. ... Why Jesus Christ was killed? He advised, 'Don't kill,' and he was crucified. ... he is directly son of God. People are so rascal that they did not believe even the son of God.",
+      "source_text_reference": "S01 turn 14",
+      "summary": "When Kṛṣṇa's representative speaks the truth, worldly people turn into enemies and may kill him; Jesus Christ, though faultless and the son of God who taught 'Don't kill', was himself crucified.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Epistemology",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "760520_RC1_HONOLULU_S01_CL_004",
+        "760520_RC1_HONOLULU_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "760520_RC1_HONOLULU_S01_REL_010",
+        "760520_RC1_HONOLULU_S01_REL_011",
+        "760520_RC1_HONOLULU_S01_REL_017"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "760520_RC1_HONOLULU_S01_ST_002"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn 14",
+      "addressed_to": "Devotee (3)",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear Prabhupāda statements; sensitive interfaith/guru-tattva framing requires review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "760520_RC1_HONOLULU_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "they have been given this idea that 'For our sinful reaction Christ has taken contract, so let him suffer' ... Cow-killing is very, very sin. 'That's all right; don't mind. Christ will suffer.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "parent_ref": "760520_RC1_HONOLULU_S01_T014",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "And not only that, they have been given this idea that 'For our sinful reaction Christ has taken contract, so let him suffer being killed.' Cow-killing is very, very sin. 'That's all right; don't mind. Christ will suffer.' How easy understanding they have.",
+      "source_text_reference": "S01 turn 14",
+      "summary": "Cow-killing is a very great sin; Prabhupāda refutes the popular idea that Christ contractually suffers for others' sins so that people may continue sinning (e.g. cow-killing) without consequence.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Ethics and Character",
+        "Comparative Philosophy",
+        "Hermeneutics and Interpretation"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "760520_RC1_HONOLULU_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "760520_RC1_HONOLULU_S01_REL_012",
+        "760520_RC1_HONOLULU_S01_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn 14",
+      "addressed_to": "Devotee (3)",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear refutation; sensitive interfaith content requires review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "760520_RC1_HONOLULU_S01_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": true,
+      "no_claim_extracted_reason": "Rhetorical opening question on 'what is your insurance to save yourself'; serves to set up the teaching but asserts no standalone doctrine.",
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "And what is the program to get out of it? ... What is your insurance to save yourself?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "parent_ref": "760520_RC1_HONOLULU_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "OTHER",
+      "chunk_text_or_pointer": "...at any moment. And what is the program to get out of it? Why you are proud of your so-called rascaldom? What is your insurance to save yourself?",
+      "source_text_reference": "S01 turn 1",
+      "summary": "Rhetorical challenge: what is one's program/insurance to be saved from material danger.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn 1",
+      "addressed_to": "Woman devotee (1)",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Opening is mid-sentence with indistinct audio; rhetorical setup only.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "760520_RC1_HONOLULU_S01_SKT_001",
+      "applies_to_verse_ids": [
+        "BG_9_31"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "bhakta",
+      "legacy_transliteration": null,
+      "base_form": "bhakta",
+      "english_gloss": "devotee",
+      "grammar_note": "From BG 9.31 'na me bhaktaḥ praṇaśyati'.",
+      "source_text_reference": "S01 turn 3 / turn 4",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_KrishnaConsciousness"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Term appears in quoted BG 9.31.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "760520_RC1_HONOLULU_S01_SKT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "nāma",
+      "legacy_transliteration": null,
+      "base_form": "nāma",
+      "english_gloss": "the (holy) name",
+      "grammar_note": "From Bhaktivinoda Ṭhākura song 'nāma vinā kichu nāhika āra'.",
+      "source_text_reference": "S01 turn 12",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_HolyName"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "S3",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Term appears in quoted ācārya song.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_KrishnaConsciousness",
+      "label": "Kṛṣṇa consciousness",
+      "type": "theological_entity",
+      "aliases": [
+        "KC",
+        "Kṛṣṇa consciousness"
+      ],
+      "sanskrit_labels": [
+        "kṛṣṇa-bhāvanāmṛta"
+      ],
+      "description": "Consciousness absorbed in Kṛṣṇa through devotional service; presented here as one's only spiritual insurance/protection.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 3"
+      ],
+      "related_sanskrit_terms": [
+        "760520_RC1_HONOLULU_S01_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "760520_RC1_HONOLULU_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "760520_RC1_HONOLULU_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "760520_RC1_HONOLULU_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaConsciousness"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Central, explicitly named concept.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ChantingHolyName",
+      "label": "Chanting of the holy name (Hare Kṛṣṇa)",
+      "type": "practice",
+      "aliases": [
+        "chanting",
+        "japa",
+        "saṅkīrtana"
+      ],
+      "sanskrit_labels": [
+        "nāma-saṅkīrtana"
+      ],
+      "description": "The practice of chanting Hare Kṛṣṇa, named here as the simple means of Kṛṣṇa consciousness and protection.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 3"
+      ],
+      "related_sanskrit_terms": [
+        "760520_RC1_HONOLULU_S01_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "760520_RC1_HONOLULU_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "760520_RC1_HONOLULU_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ChantingHolyName"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "'Simply by chanting' explicit.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualProtection",
+      "label": "Spiritual protection / salvation ('insurance')",
+      "type": "state",
+      "aliases": [
+        "insurance",
+        "protection",
+        "being saved"
+      ],
+      "sanskrit_labels": [],
+      "description": "The state of being protected and never perishing, promised to the devotee (BG 9.31); Prabhupāda frames it metaphorically as one's only 'insurance'.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 1",
+        "S01 turn 3"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "760520_RC1_HONOLULU_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Derived from the 'insurance to save you' framing.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HolyName",
+      "label": "The holy name of Kṛṣṇa",
+      "type": "theological_entity",
+      "aliases": [
+        "nāma",
+        "Hare Kṛṣṇa mantra"
+      ],
+      "sanskrit_labels": [
+        "nāma"
+      ],
+      "description": "The holy name of the Lord; per Bhaktivinoda Ṭhākura's song, within the fourteen worlds there is nothing other than the holy name.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 12"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 12"
+      ],
+      "related_sanskrit_terms": [
+        "760520_RC1_HONOLULU_S01_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "760520_RC1_HONOLULU_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HolyName"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Grounded in quoted ācārya song.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FourteenWorlds",
+      "label": "The fourteen worlds (cauddha-bhuvana)",
+      "type": "place",
+      "aliases": [
+        "cauddha-bhuvana",
+        "fourteen planetary systems"
+      ],
+      "sanskrit_labels": [
+        "cauddha-bhuvana"
+      ],
+      "description": "The fourteen planetary systems comprising the material universe, referenced in Bhaktivinoda Ṭhākura's song.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 12"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 12"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced in quoted song.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa (Supreme Personality of Godhead)",
+      "type": "theological_entity",
+      "aliases": [
+        "Kṛṣṇa",
+        "God",
+        "Supreme Lord"
+      ],
+      "sanskrit_labels": [
+        "kṛṣṇa"
+      ],
+      "description": "The Supreme Personality of Godhead, whose representative speaks on His behalf and whose son (per Prabhupāda's reference) Christ is called.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 14"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Central theological entity; Kṛṣṇa-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_RepresentativeOfKrishna",
+      "label": "Representative of Kṛṣṇa",
+      "type": "theological_entity",
+      "aliases": [
+        "Kṛṣṇa's representative",
+        "preacher",
+        "ācārya's representative"
+      ],
+      "sanskrit_labels": [],
+      "description": "One who speaks on behalf of Kṛṣṇa; Prabhupāda notes such a representative is often met with enmity by worldly people.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 14"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 13",
+        "S01 turn 14"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "760520_RC1_HONOLULU_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Guru-tattva sensitive concept.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_JesusChrist",
+      "label": "Jesus Christ",
+      "type": "person",
+      "aliases": [
+        "Christ",
+        "son of God"
+      ],
+      "sanskrit_labels": [],
+      "description": "Jesus Christ, referred to by Prabhupāda as directly the son of God who taught 'Don't kill' and was crucified though faultless.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 14"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "760520_RC1_HONOLULU_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_JesusChrist"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Named person; interfaith sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_CowKilling",
+      "label": "Cow-killing",
+      "type": "modern_concept",
+      "aliases": [
+        "cow slaughter",
+        "killing cows"
+      ],
+      "sanskrit_labels": [],
+      "description": "The slaughter of cows, described by Prabhupāda as a very great sin.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 14"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 14"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "760520_RC1_HONOLULU_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ethics and Character",
+        "Economics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "'Cow-killing is very, very sin' explicit.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SinfulReaction",
+      "label": "Sinful reaction (karma)",
+      "type": "ontological_entity",
+      "aliases": [
+        "sinful reaction",
+        "pāpa",
+        "karmic reaction"
+      ],
+      "sanskrit_labels": [
+        "pāpa"
+      ],
+      "description": "The reaction accruing from sinful activity; central to the refuted idea that Christ absorbs others' sinful reactions.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 14"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 14"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Eschatology",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced as 'sinful reaction'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BhaktivinodaThakura",
+      "label": "Bhaktivinoda Ṭhākura",
+      "type": "person",
+      "aliases": [
+        "Bhaktivinoda Ṭhākura"
+      ],
+      "sanskrit_labels": [],
+      "description": "Gauḍīya Vaiṣṇava ācārya cited by Prabhupāda as author of the song 'nāma vinā kichu nāhika āra'.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 12"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Scriptural Citation Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BhaktivinodaThakura"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BuddhimantaKhan",
+      "label": "Buddhimanta Khān",
+      "type": "person",
+      "aliases": [
+        "Buddhimanta Khān"
+      ],
+      "sanskrit_labels": [],
+      "description": "Name supplied by Prabhupāda for the devotee of Lord Caitanya referenced in a story recalled by a devotee.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 9"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 9"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BuddhimantaKhan"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Name confirmed by Prabhupāda; story details narrated by devotee.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LordCaitanya",
+      "label": "Lord Caitanya (Caitanya Mahāprabhu)",
+      "type": "theological_entity",
+      "aliases": [
+        "Lord Caitanya",
+        "Caitanya Mahāprabhu"
+      ],
+      "sanskrit_labels": [],
+      "description": "Caitanya Mahāprabhu, to whose devotee (Buddhimanta Khān) the recalled story refers.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 8"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_LordCaitanya"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Named in devotee's recollection; avatāra-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "760520_RC1_HONOLULU_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Only insurance is Kṛṣṇa consciousness ... Simply by chanting.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_31"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "claim_text": "Kṛṣṇa consciousness, cultivated simply by chanting, is one's only insurance (protection) to be saved.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 3",
+      "basis_chunk_ids": [
+        "760520_RC1_HONOLULU_S01_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760520_RC1_HONOLULU_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology",
+        "Sadhana and Practice"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn 3",
+      "addressed_to": "Woman devotee (1)",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct Prabhupāda statement, supported by cited BG 9.31.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "760520_RC1_HONOLULU_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "It is the only process to save yourself.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_31"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "claim_text": "The chanting / devotional process described in the BG 9.31 purport is the only process to save oneself.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 7",
+      "basis_chunk_ids": [
+        "760520_RC1_HONOLULU_S01_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760520_RC1_HONOLULU_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn 7",
+      "addressed_to": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement; 'it' resolved from preceding purport reading context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "760520_RC1_HONOLULU_S01_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "nāma vinā kichu nāhika āra, cauddha-bhuvana-majhe",
+      "english_rendering_for_retrieval": "Within the fourteen worlds there is nothing other than the holy name.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "claim_text": "Citing Bhaktivinoda Ṭhākura, within the fourteen worlds there is nothing (no real shelter/substance) other than the holy name.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 12",
+      "basis_chunk_ids": [
+        "760520_RC1_HONOLULU_S01_IC_003"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "760520_RC1_HONOLULU_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ontology"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn 12",
+      "addressed_to": "Devotee (3)",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda affirms and cites ācārya; exact song source unverified.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "760520_RC1_HONOLULU_S01_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "when the representative of Kṛṣṇa speaks, they become enemies, and sometimes they crucify, kill.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "claim_text": "When the representative of Kṛṣṇa speaks the truth, worldly people become enemies and may even crucify or kill him.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 14",
+      "basis_chunk_ids": [
+        "760520_RC1_HONOLULU_S01_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760520_RC1_HONOLULU_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Preaching and Mission Layer"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn 14",
+      "addressed_to": "Devotee (3)",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement; guru-tattva sensitivity needs review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "760520_RC1_HONOLULU_S01_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "He advised, 'Don't kill,' and he was crucified. ... he is directly son of God.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "claim_text": "Jesus Christ, the son of God, taught 'Don't kill' yet was crucified though faultless; people did not believe even the son of God.",
+      "claim_type": "historical",
+      "source_text_reference": "S01 turn 14",
+      "basis_chunk_ids": [
+        "760520_RC1_HONOLULU_S01_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760520_RC1_HONOLULU_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "History / Sacred History"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn 14",
+      "addressed_to": "Devotee (3)",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement; interfaith sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "760520_RC1_HONOLULU_S01_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Cow-killing is very, very sin.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "claim_text": "Cow-killing is a very great sin.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 14",
+      "basis_chunk_ids": [
+        "760520_RC1_HONOLULU_S01_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760520_RC1_HONOLULU_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Economics"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn 14",
+      "addressed_to": "Devotee (3)",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "760520_RC1_HONOLULU_S01_REL_001",
+      "applies_to_verse_ids": [
+        "BG_9_31"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "760520_RC1_HONOLULU_S01_T003",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "760520_RC1_HONOLULU_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760520_RC1_HONOLULU_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn explicitly makes the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760520_RC1_HONOLULU_S01_REL_002",
+      "applies_to_verse_ids": [
+        "BG_9_31"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "760520_RC1_HONOLULU_S01_T003",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "760520_RC1_HONOLULU_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda quotes BG 9.31 partial line.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760520_RC1_HONOLULU_S01_REL_003",
+      "applies_to_verse_ids": [
+        "BG_9_31"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "760520_RC1_HONOLULU_S01_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "760520_RC1_HONOLULU_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 9.31 ('My devotee never perishes') supports the insurance claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority P0A; quoting context is the P0C conversation.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760520_RC1_HONOLULU_S01_REL_004",
+      "applies_to_verse_ids": [
+        "BG_9_31"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "760520_RC1_HONOLULU_S01_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "760520_RC1_HONOLULU_S01_CIT_002",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Devotee recites full BG 9.31.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Reader turn (non-authoritative) quoting Prabhupāda's book BG 9.31.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760520_RC1_HONOLULU_S01_REL_005",
+      "applies_to_verse_ids": [
+        "BG_9_31"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "760520_RC1_HONOLULU_S01_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "760520_RC1_HONOLULU_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Full verse supports the insurance/protection claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760520_RC1_HONOLULU_S01_REL_006",
+      "applies_to_verse_ids": [
+        "BG_9_31"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "760520_RC1_HONOLULU_S01_T006",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "760520_RC1_HONOLULU_S01_CIT_003",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn 6",
+      "evidence_type": "EXPLICIT_PURPORT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Devotee reads BG 9.31 purport.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760520_RC1_HONOLULU_S01_REL_007",
+      "applies_to_verse_ids": [
+        "BG_9_31"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "760520_RC1_HONOLULU_S01_T007",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "760520_RC1_HONOLULU_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 7",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760520_RC1_HONOLULU_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn states the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760520_RC1_HONOLULU_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "760520_RC1_HONOLULU_S01_T012",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "760520_RC1_HONOLULU_S01_CIT_004",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn 12",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda quotes Bhaktivinoda Ṭhākura song.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760520_RC1_HONOLULU_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "760520_RC1_HONOLULU_S01_CIT_004",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "760520_RC1_HONOLULU_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 12",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "S3",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Ācārya song supports the holy-name-only-reality claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760520_RC1_HONOLULU_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "760520_RC1_HONOLULU_S01_T014",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "760520_RC1_HONOLULU_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 14",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760520_RC1_HONOLULU_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn states the claim; sensitive content.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760520_RC1_HONOLULU_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "760520_RC1_HONOLULU_S01_T014",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "760520_RC1_HONOLULU_S01_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 14",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760520_RC1_HONOLULU_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn states the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760520_RC1_HONOLULU_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "760520_RC1_HONOLULU_S01_T014",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "760520_RC1_HONOLULU_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 14",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760520_RC1_HONOLULU_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn states the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760520_RC1_HONOLULU_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "760520_RC1_HONOLULU_S01_CL_006",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "760520_RC1_HONOLULU_S01_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S01 turn 14",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760520_RC1_HONOLULU_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's point that cow-killing is sin refutes the 'Christ suffers for our continued sins' notion.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760520_RC1_HONOLULU_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "Concept_ChantingHolyName",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_KrishnaConsciousness",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760520_RC1_HONOLULU_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "'Simply by chanting' presents chanting as the means to KC.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760520_RC1_HONOLULU_S01_REL_015",
+      "applies_to_verse_ids": [
+        "BG_9_31"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "Concept_KrishnaConsciousness",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_SpiritualProtection",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760520_RC1_HONOLULU_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "KC framed as the only insurance/protection.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760520_RC1_HONOLULU_S01_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "Concept_HolyName",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_FourteenWorlds",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 12",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "760520_RC1_HONOLULU_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 76,
+      "confidence_band": "medium",
+      "confidence_reason": "Song: within the fourteen worlds there is nothing but the holy name — holy name set apart from the worlds.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760520_RC1_HONOLULU_S01_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "760520_RC1_HONOLULU_S01_ST_002",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "760520_RC1_HONOLULU_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 14",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Christ's crucifixion used to illustrate enmity toward God's representative.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760520_RC1_HONOLULU_S01_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "Concept_JesusChrist",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 14",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760520_RC1_HONOLULU_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 76,
+      "confidence_band": "medium",
+      "confidence_reason": "'he is directly son of God' — Christ as son positioned under God (Kṛṣṇa); theologically sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Interfaith/tattva sensitive mapping; requires senior review.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760520_RC1_HONOLULU_S01_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "Concept_RepresentativeOfKrishna",
+      "source_node_type": "Concept",
+      "relationship_type": "REPRESENTS",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 14",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760520_RC1_HONOLULU_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "'representative of Kṛṣṇa speaks' on His behalf; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760520_RC1_HONOLULU_S01_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "Concept_CowKilling",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_SinfulReaction",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 14",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760520_RC1_HONOLULU_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Cow-killing named a great sin, i.e. incurs sinful reaction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760520_RC1_HONOLULU_S01_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "760520_RC1_HONOLULU_S01_ST_002",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_JesusChrist",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 14",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Christ is the character of the crucifixion narrative.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760520_RC1_HONOLULU_S01_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "760520_RC1_HONOLULU_S01_CIT_004",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SPOKEN_BY",
+      "target_node_id": "Concept_BhaktivinodaThakura",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 12",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Song attributed to Bhaktivinoda Ṭhākura by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "SPOKEN_BY used for authorship/attribution of the quoted ācārya song.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760520_RC1_HONOLULU_S01_REL_023",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "760520_RC1_HONOLULU_S01_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_BuddhimantaKhan",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 8-9",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Buddhimanta Khān named as the devotee in the recalled story.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760520_RC1_HONOLULU_S01_REL_024",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "Concept_BuddhimantaKhan",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_LordCaitanya",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 8",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Devotee describes him as 'the devotee of Lord Caitanya'; narrated by audience.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Relationship rests on audience recollection; Prabhupāda supplied only the name.",
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "760520_RC1_HONOLULU_S01_EV_001",
+      "applies_to_verse_ids": [
+        "BG_9_31"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 3",
+      "canonical_source_reference": "Room Conversation Honolulu 1976-05-20, turn 3",
+      "raw_text_pointer": "Only insurance is Kṛṣṇa consciousness ... Simply by chanting.",
+      "short_evidence_phrase": "Only insurance is Kṛṣṇa consciousness",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct Prabhupāda utterance.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "760520_RC1_HONOLULU_S01_EV_002",
+      "applies_to_verse_ids": [
+        "BG_9_31"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 7",
+      "canonical_source_reference": "Room Conversation Honolulu 1976-05-20, turn 7",
+      "raw_text_pointer": "It is the only process to save yourself.",
+      "short_evidence_phrase": "the only process to save yourself",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct Prabhupāda utterance.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "760520_RC1_HONOLULU_S01_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 turn 12",
+      "canonical_source_reference": "Bhaktivinoda Ṭhākura song, quoted in Room Conversation Honolulu 1976-05-20",
+      "raw_text_pointer": "nāma vinā kichu nāhika āra, cauddha-bhuvana-majhe",
+      "short_evidence_phrase": "nothing but the holy name within the fourteen worlds",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S3",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Ācārya song quoted by Prabhupāda; exact source unverified.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "760520_RC1_HONOLULU_S01_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 14",
+      "canonical_source_reference": "Room Conversation Honolulu 1976-05-20, turn 14",
+      "raw_text_pointer": "when the representative of Kṛṣṇa speaks, they become enemies ... Why Jesus Christ was killed? ... he is directly son of God.",
+      "short_evidence_phrase": "representative of Kṛṣṇa made enemy; Christ crucified",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct Prabhupāda utterance; sensitive content.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "760520_RC1_HONOLULU_S01_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 14",
+      "canonical_source_reference": "Room Conversation Honolulu 1976-05-20, turn 14",
+      "raw_text_pointer": "Cow-killing is very, very sin. 'That's all right; don't mind. Christ will suffer.'",
+      "short_evidence_phrase": "Cow-killing is very great sin",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct Prabhupāda utterance.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "760520_RC1_HONOLULU_S01_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_9_31"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā As It Is",
+      "source_reference": "BG 9.31",
+      "citation_text_or_pointer": "Kaunteya pratijānīhi na me bhaktaḥ praṇaśyati",
+      "quoted_text_as_appears": "Kaunteya pratijānīhi na me bhaktaḥ praṇaśyati",
+      "quoted_text_iast": "kaunteya pratijānīhi na me bhaktaḥ praṇaśyati",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "O son of Kuntī, declare it boldly that My devotee never perishes.",
+      "citation_marker_text": "Bg. 9.31",
+      "appears_in_paragraph_id": "760520_RC1_HONOLULU_S01_T003",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "760520_RC1_HONOLULU_S01_T003"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "760520_RC1_HONOLULU_S01_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaConsciousness",
+        "Concept_SpiritualProtection"
+      ],
+      "normalized_reference_candidate": "BG_9_31",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "A.C. Bhaktivedanta Swami Prabhupāda (translation)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "kaunteya pratijānīhi",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_9_31",
+      "linked_prabhupada_translation_node_candidate_id": "BG_9_31_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_9_31_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_9_31"
+      ],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda quotes the last line of BG 9.31.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "760520_RC1_HONOLULU_S01_CIT_002",
+      "applies_to_verse_ids": [
+        "BG_9_31"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā As It Is",
+      "source_reference": "BG 9.31",
+      "citation_text_or_pointer": "kṣipraṁ bhavati dharmātmā / śaśvac-chāntiṁ nigacchati / kaunteya pratijānīhi / na me bhaktaḥ praṇaśyati",
+      "quoted_text_as_appears": "kṣipraṁ bhavati dharmātmā\nśaśvac-chāntiṁ nigacchati\nkaunteya pratijānīhi\nna me bhaktaḥ praṇaśyati",
+      "quoted_text_iast": "kṣipraṁ bhavati dharmātmā śaśvac-chāntiṁ nigacchati kaunteya pratijānīhi na me bhaktaḥ praṇaśyati",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "He quickly becomes righteous and attains lasting peace. O son of Kuntī, declare it boldly that My devotee never perishes.",
+      "citation_marker_text": "Bg. 9.31",
+      "appears_in_paragraph_id": "760520_RC1_HONOLULU_S01_T004",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "760520_RC1_HONOLULU_S01_T004"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "760520_RC1_HONOLULU_S01_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaConsciousness",
+        "Concept_SpiritualProtection"
+      ],
+      "normalized_reference_candidate": "BG_9_31",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "A.C. Bhaktivedanta Swami Prabhupāda (translation)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "anuṣṭubh",
+      "quoted_source_opening_words": "kṣipraṁ bhavati dharmātmā",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_9_31",
+      "linked_prabhupada_translation_node_candidate_id": "BG_9_31_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_9_31_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_9_31"
+      ],
+      "normalization_confidence_score_percent": 92,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Full verse and translation recited verbatim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "760520_RC1_HONOLULU_S01_CIT_003",
+      "applies_to_verse_ids": [
+        "BG_9_31"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā As It Is",
+      "source_reference": "BG 9.31 purport",
+      "citation_text_or_pointer": "Purport to BG 9.31 (read aloud): on the nine kinds of devotional service cleansing contamination and continuous chanting protecting from accidental falldowns.",
+      "quoted_text_as_appears": "This should not be misunderstood. ... Therefore, the chanting of Hare Kṛṣṇa ... should be continued without stoppage. This will protect a devotee from all accidental falldowns. He will thus remain perpetually free from all material contaminations.",
+      "quoted_text_iast": null,
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Purport (BG 9.31)",
+      "appears_in_paragraph_id": "760520_RC1_HONOLULU_S01_T006",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "760520_RC1_HONOLULU_S01_T006"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "760520_RC1_HONOLULU_S01_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_ChantingHolyName",
+        "Concept_KrishnaConsciousness"
+      ],
+      "normalized_reference_candidate": "BG_9_31_PURPORT",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "A.C. Bhaktivedanta Swami Prabhupāda (purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "en",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "This should not be misunderstood",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_9_31_PURPORT",
+      "linked_prabhupada_translation_node_candidate_id": "BG_9_31_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_9_31_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_9_31_PURPORT"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 6",
+      "evidence_type": "EXPLICIT_PURPORT",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Devotee reads the BG 9.31 purport verbatim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "760520_RC1_HONOLULU_S01_CIT_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhaktivinoda Ṭhākura (song)",
+      "source_reference": "Unknown song by Bhaktivinoda Ṭhākura",
+      "citation_text_or_pointer": "nāma vinā kichu nāhika āra, cauddha-bhuvana-majhe",
+      "quoted_text_as_appears": "nāma vinā kichu nāhika āra, cauddha-bhuvana-majhe",
+      "quoted_text_iast": "nāma vinā kichu nāhika āra, cauddha-bhuvana-mājhe",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Within the fourteen worlds there is nothing other than the holy name.",
+      "citation_marker_text": "Bhaktivinoda Ṭhākura",
+      "appears_in_paragraph_id": "760520_RC1_HONOLULU_S01_T012",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "760520_RC1_HONOLULU_S01_T012"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "760520_RC1_HONOLULU_S01_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_HolyName",
+        "Concept_FourteenWorlds"
+      ],
+      "normalized_reference_candidate": null,
+      "quoted_source_work_type": "acarya_song",
+      "quoted_source_category": "acarya_song",
+      "quoted_source_author_name": "Bhaktivinoda Ṭhākura",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Bengali",
+      "quoted_text_language_code": "bn",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "Bengali bhajan/song",
+      "quoted_source_opening_words": "nāma vinā kichu nāhika āra",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": null,
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 55,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 12",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S3",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Attribution clear; exact song/line source needs verification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S3",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "760520_RC1_HONOLULU_S01_ANALOGY_001",
+      "applies_to_verse_ids": [
+        "BG_9_31"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Kṛṣṇa consciousness as life insurance",
+      "source_domain": "insurance / financial protection",
+      "target_domain": "spiritual protection and salvation",
+      "analogy_summary": "Prabhupāda compares Kṛṣṇa consciousness to an insurance that alone can save one; the devotee then extends it, calling Kṛṣṇa the only insurance and Prabhupāda the 'insurance representative'.",
+      "illustrates_claim_ids": [
+        "760520_RC1_HONOLULU_S01_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaConsciousness",
+        "Concept_SpiritualProtection"
+      ],
+      "source_text_reference": "S01 turns 3, 13",
+      "limitations": "An insurance pays after loss; Kṛṣṇa consciousness is itself the direct protection and transcendental shelter, not a material compensation scheme. The 'representative' framing is devotee-initiated and guru-tattva sensitive.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Insurance metaphor explicitly used by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "760520_RC1_HONOLULU_S01_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Christ contractually suffers for others' sins, so one may keep sinning",
+      "view_summary": "The popular idea that Jesus Christ has taken a 'contract' to suffer (through being killed) for people's sinful reactions, so that people may freely continue sinful acts such as cow-killing while 'Christ will suffer' the reaction for them.",
+      "who_or_what_holds_view": "Nominal / cheating-religion Christians (as characterized by Prabhupāda)",
+      "refuted_by_claim_ids": [
+        "760520_RC1_HONOLULU_S01_CL_006"
+      ],
+      "corrected_view_claim_ids": [
+        "760520_RC1_HONOLULU_S01_CL_006"
+      ],
+      "source_text_reference": "S01 turn 14",
+      "refutation_reason": "Cow-killing is a very great sin; the notion that one may keep committing such sins because Christ will absorb the reaction is dismissed by Prabhupāda as a cheap, mistaken ('easy') understanding.",
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Ethics and Character",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "View is explicitly presented and dismissed by Prabhupāda; interfaith sensitivity.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [],
+  "instructions": [
+    {
+      "instruction_id": "760520_RC1_HONOLULU_S01_INS_001",
+      "applies_to_verse_ids": [
+        "BG_9_31"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Take to Kṛṣṇa consciousness by chanting Hare Kṛṣṇa continuously — this is the only insurance and the only process to save oneself.",
+      "basis_claim_ids": [
+        "760520_RC1_HONOLULU_S01_CL_001",
+        "760520_RC1_HONOLULU_S01_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_ChantingHolyName",
+        "Concept_KrishnaConsciousness",
+        "Concept_SpiritualProtection"
+      ],
+      "source_text_reference": "S01 turns 3, 7",
+      "application_domains": [
+        "devotee_training",
+        "spiritual_counseling",
+        "preaching_content"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly implied by 'only insurance ... simply by chanting' and 'only process to save yourself'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "760520_RC1_HONOLULU_S01_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "dialogue_context",
+      "title_or_short_label": "Buddhimanta Khān — devotee of Lord Caitanya (recalled)",
+      "narrator_or_speaker": "Devotee (3)",
+      "speaker_status": "disciple",
+      "story_summary": "A devotee recalls a story Prabhupāda once told about a devotee of Lord Caitanya — who had never met Him — upon whom a Muslim sprinkled water, and an astrologer told to drink hot lead. Prabhupāda supplies only the name: Buddhimanta Khān.",
+      "characters_or_persons": [
+        "Buddhimanta Khān",
+        "Lord Caitanya",
+        "a Muslim",
+        "an astrologer"
+      ],
+      "places": [],
+      "time_context": null,
+      "source_text_reference": "S01 turns 8-10",
+      "teaching_purpose": "establishes_dialogue_context",
+      "related_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_BuddhimantaKhan",
+        "Concept_LordCaitanya"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "senior_review_required": false,
+      "confidence_reason": "Narrated by a devotee as a recollection; Prabhupāda only confirms the name. Full story details lie outside the segment (prior telling).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Story content is an audience recollection, not Prabhupāda's in-segment narration; not for doctrinal conclusions.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "760520_RC1_HONOLULU_S01_ST_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "historical_event",
+      "title_or_short_label": "Crucifixion of Jesus Christ",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda recounts that Jesus Christ, the son of God, taught 'Don't kill' and was nevertheless crucified though faultless — used to show how worldly people turn Kṛṣṇa's representative into an enemy and even kill him.",
+      "characters_or_persons": [
+        "Jesus Christ"
+      ],
+      "places": [],
+      "time_context": null,
+      "source_text_reference": "S01 turn 14",
+      "teaching_purpose": "illustrates_claim",
+      "related_claim_ids": [
+        "760520_RC1_HONOLULU_S01_CL_004",
+        "760520_RC1_HONOLULU_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_JesusChrist",
+        "Concept_RepresentativeOfKrishna"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "760520_RC1_HONOLULU_S01_IC_004"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "History / Sacred History",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "senior_review_required": true,
+      "confidence_reason": "Narrated directly by Prabhupāda; interfaith sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Used illustratively in a conversation (P0C); not a siddhāntic ruling on Christology.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Bhakti Science",
+    "Sadhana and Practice",
+    "Soteriology",
+    "Epistemology",
+    "Comparative Philosophy",
+    "Ethics and Character",
+    "Preaching and Mission Layer",
+    "History / Sacred History",
+    "Theology / Bhagavat-tattva",
+    "Scriptural Citation Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "760520_RC1_HONOLULU_S01_SVF_001",
+      "topic": "guru-tattva (representative of Kṛṣṇa)",
+      "related_node_ids": [
+        "Concept_RepresentativeOfKrishna",
+        "760520_RC1_HONOLULU_S01_CL_004",
+        "760520_RC1_HONOLULU_S01_REL_019"
+      ],
+      "reason": "Statements about Kṛṣṇa's representative and the devotee's 'insurance representative' remark touch guru-tattva; must be treated as P0C supporting context, not siddhānta definition.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "760520_RC1_HONOLULU_S01_SVF_002",
+      "topic": "Kṛṣṇa-tattva / avatāra-tattva & interfaith (Christ as son of God)",
+      "related_node_ids": [
+        "Concept_Krishna",
+        "Concept_JesusChrist",
+        "Concept_LordCaitanya",
+        "760520_RC1_HONOLULU_S01_REL_018"
+      ],
+      "reason": "Interfaith and tattva content comparing Christ (son of God) and Kṛṣṇa requires senior review before any doctrinal use.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "No ordered/causal sequence is asserted by Prabhupāda in his own in-segment speech. The step sequence present (devotional service → cleansing → purity) lies inside the quoted BG 9.31 purport, which is preserved as a scriptural_source_node (CIT_003) rather than re-extracted as the segment's own process chain.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "No timestamps supplied; timestamp_status PENDING_ALIGNMENT. Stable segment/turn ids preserved for later alignment.",
+      "impact": "low",
+      "action_required": "align_timestamps_later"
+    },
+    {
+      "gap_type": "audio_quality",
+      "layer_or_field": "speaker_turns",
+      "description": "Multiple [indistinct] markers and 'audio quality very poor throughout'; some wording (esp. T001, T005) is incomplete.",
+      "impact": "medium",
+      "action_required": "human_audio_verification"
+    },
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "CIT_004",
+      "description": "Exact song/line reference for the Bhaktivinoda Ṭhākura quote not identifiable from the segment; flagged NEEDS_SOURCE_VERIFICATION.",
+      "impact": "low",
+      "action_required": "verify_song_source"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "Numerous [indistinct] markers across turns (T001, T003, T005, T014) and a global 'audio quality very poor' note; some claims rest on partially inaudible speech.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "Segment S01 opens mid-sentence ('...at any moment') with no preceding context; T014's topic (Christ/Christianity) continues into S02.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "OTHER",
+      "detail": "Input manifest carried turn-level authority_code P0B for Prabhupāda turns, but this unit is a room conversation (RC) whose canonical authority is P0C (can_define_siddhanta:false). Per the mandatory inherited-authority rule all Prabhupāda nodes were emitted as P0C, not P0B; quoted BG verses/purport retain P0A as quoted-source authority with P0C quoting context.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Guru-tattva (representative of Kṛṣṇa), Kṛṣṇa/avatāra-tattva, and interfaith (Christ) content present; senior_review_required set on affected nodes.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "REL_022 uses SPOKEN_BY to express authorship/attribution of the quoted ācārya song (Bhaktivinoda Ṭhākura); closest available verb, flagged for vocabulary review.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 8,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 9,
+    "shared_translation_purport_duplication_check": "PASS",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "WARNING",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "PASS",
+    "quoted_song_acarya_work_status": "PASS",
+    "blocking_issues": [],
+    "warnings": [
+      "Poor audio / multiple indistinct markers; turn-level P0B normalized to P0C per RC authority rule; SPOKEN_BY used for song attribution pending vocabulary review."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "760520_RC1_HONOLULU_S01_Q_001",
+      "applies_to_verse_ids": [
+        "BG_9_31"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "760520_RC1_HONOLULU_S01_T002",
+      "question_text_or_pointer": "My insurance?",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "760520_RC1_HONOLULU_S01_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turn 2",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear clarification query about Prabhupāda's 'insurance'.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "760520_RC1_HONOLULU_S01_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "760520_RC1_HONOLULU_S01_T011",
+      "question_text_or_pointer": "You've also said... there is no reality of this material world save Hare Kṛṣṇa mantra...",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "760520_RC1_HONOLULU_S01_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turn 11",
+      "confidence_score_percent": 78,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Devotee seeking confirmation of a prior statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "760520_RC1_HONOLULU_S01_ANS_001",
+      "applies_to_verse_ids": [
+        "BG_9_31"
+      ],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "answered_by_turn_id": "760520_RC1_HONOLULU_S01_T003",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "760520_RC1_HONOLULU_S01_Q_001"
+      ],
+      "basis_claim_ids": [
+        "760520_RC1_HONOLULU_S01_CL_001"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turn 3",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct answer naming Kṛṣṇa consciousness as the insurance, citing BG 9.31.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "760520_RC1_HONOLULU_S01_ANS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760520_RC1_HONOLULU_S01"
+      ],
+      "answered_by_turn_id": "760520_RC1_HONOLULU_S01_T012",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "760520_RC1_HONOLULU_S01_Q_002"
+      ],
+      "basis_claim_ids": [
+        "760520_RC1_HONOLULU_S01_CL_003"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turn 12",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda confirms with the Bhaktivinoda Ṭhākura citation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "760520_RC1_HONOLULU_S01_XL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "760520_RC1_HONOLULU_S01_CL_004",
+      "to_segment_id": "760520_RC1_HONOLULU_S02",
+      "to_reference_hint": "Continued discussion of Christ, the cross, cheating religion, and 'Dharmaḥ projjhita kaitavaḥ' (SB 1.1.2) in S02.",
+      "evidence_span_or_pointer": "S01 turn 14 ends on Christians' misunderstanding; S02 opens continuing the Christ/love/killing theme.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear thematic continuation across the boundary.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "760520_RC1_HONOLULU_S01_XL_002",
+      "link_type": "refers_back_to",
+      "from_node_id": "760520_RC1_HONOLULU_S01_ST_001",
+      "to_segment_id": "EXTERNAL_PRIOR_TELLING",
+      "to_reference_hint": "Devotee refers to a Buddhimanta Khān story Prabhupāda 'told once' — a prior telling outside this lecture, not in any segment here.",
+      "evidence_span_or_pointer": "S01 turn 8: 'You told a story once about...'",
+      "confidence_score_percent": 70,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Reference is to an out-of-lecture prior narration; cannot be resolved within this lecture.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "760520_RC1_HONOLULU_S01_XL_003",
+      "link_type": "refers_back_to",
+      "from_node_id": "760520_RC1_HONOLULU_S01_Q_002",
+      "to_segment_id": "EXTERNAL_PRIOR_STATEMENT",
+      "to_reference_hint": "Devotee refers to something Prabhupāda 'said in the past' about the material world and Hare Kṛṣṇa mantra — a prior statement outside this lecture.",
+      "evidence_span_or_pointer": "S01 turn 11: 'You've also said in the past...'",
+      "confidence_score_percent": 68,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Out-of-lecture back-reference; answered in-segment at T012.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No schema-unrepresentable domain, node, relationship, or chunk/claim type emerged; existing types (claims, citations, story/event, refuted view, analogy, Q&A) covered the segment. One minor relationship-vocabulary gap (authorship/attribution of a quoted song) noted in validation_warnings, not a new type.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_760520_RC1_HONOLULU_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Node/edge ids use the 760520_RC1_HONOLULU_S01 prefix; canonical concept ids (Concept_*) and candidate scripture ids (BG_9_31*) are intentionally registry-style, not source-prefixed, per global concept/citation registry convention."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "760520_RC1_HONOLULU_S01_REL_018",
+      "760520_RC1_HONOLULU_S01_REL_022"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "you are the insurance representative / representative of Kṛṣṇa",
+        "risk": "guru-tattva — could be over-generalized about any representative",
+        "handling": "kept as P0C conversational context; senior_review_required set"
+      },
+      {
+        "phrase": "he is directly son of God (Christ) ... son of God under God",
+        "risk": "interfaith / tattva mapping of Christ relative to Kṛṣṇa",
+        "handling": "flagged senior review; SUBORDINATE_TO edge marked NEEDS_SENIOR_REVIEW"
+      }
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Treat the 'representative' and 'son of God' statements as Prabhupāda's conversational preaching points (P0C), not as independently siddhānta-defining formulations of guru-tattva or Christology.",
+    "notes": "No critical/false-doctrine phrasing; sensitivity handled via flags, not rewrites."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: spliced at the re-emitted key. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-12-01T20:21:16"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Verify the exact Bhaktivinoda Ṭhākura song source for CIT_004.",
+      "Senior review of guru-tattva and interfaith (Christ/Kṛṣṇa) mappings.",
+      "Audio re-verification of indistinct portions (esp. T001, T005, T014)."
+    ],
+    "minor_improvements": [
+      "Confirm relationship verb for ācārya-song authorship (SPOKEN_BY vs a dedicated AUTHORED_BY in future vocabulary)."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

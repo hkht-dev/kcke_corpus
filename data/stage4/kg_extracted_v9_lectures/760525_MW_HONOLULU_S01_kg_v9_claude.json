@@ -1,0 +1,4503 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_760525_MW_HONOLULU_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "760525_MW_HONOLULU_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "760525_MW_HONOLULU.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_760525_MW_HONOLULU_S01",
+    "lecture_id": "760525_MW_HONOLULU",
+    "title": "Morning Walk",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "760525_MW_HONOLULU_S01",
+    "segment_index": 1,
+    "total_segments": 3,
+    "previous_segment_id": null,
+    "next_segment_id": "760525_MW_HONOLULU_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 760525_MW_HONOLULU_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 760525_MW_HONOLULU_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "inferred_from_context",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 97,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": "Morning Walk",
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English dialogue with occasional quoted Sanskrit terms (varuvāgni, agni-māṁda, yantra).",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); audience: Puṣṭa Kṛṣṇa, Hari-śauri, Devotees",
+    "section_type": "lecture_segment",
+    "date": "1976-05-25",
+    "place": "Honolulu",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "760525_MW_HONOLULU",
+    "canonical_source_reference": "Morning Walk, May 25, 1976, Honolulu — Segment 1",
+    "raw_text_ref": "760525_MW_HONOLULU_S01",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "760525_MW_HONOLULU",
+    "lecture_title": "Morning Walk",
+    "date_iso": "1976-05-25",
+    "location": "Honolulu",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "760525_MW_HONOLULU_S01",
+    "segment_index": 1,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Morning Walk Honolulu, May 25, 1976 — Segment 1: discussion of the moon, space travel, modern scientists' claims, cosmic distances, varuvāgni (fire in water), fire within the earth and the digestive fire, and the body as a machine (yantra).",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "760525_MW_HONOLULU_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "...of the mind of God. And it is delivered. False mind is delivered.",
+        "source_text_reference": "S01 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760525_MW_HONOLULU_S01_T002",
+        "speaker": "Puṣṭa Kṛṣṇa",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "You made the statement in your purport that the moon is giving life to the vegetation on this planet. So how it can be a desert?",
+        "source_text_reference": "S01 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760525_MW_HONOLULU_S01_T003",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That I have just said. They cannot talk about moon. That means they did not go. That is now clear. [break] ...Sunday first, Monday second, Saturday last? ... Ask your scientist friend why this arrangement... We have concluded that it will take seven months to reach the moon planet at the speed of eighteen thousand miles per hour. But they're going in four days. Just see how bluffing.",
+        "source_text_reference": "S01 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760525_MW_HONOLULU_S01_T005",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That is their foolishness.",
+        "source_text_reference": "S01 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760525_MW_HONOLULU_S01_T015",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Diameter of the universe. Sun is almost in the middle.",
+        "source_text_reference": "S01 turn 15",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760525_MW_HONOLULU_S01_T017",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "One hundred thousand... Moon that is far away from the sun, 1,600,000. [break] ...came from fire in the sea, varuvāgni. You know there is sometimes fire in the sea?",
+        "source_text_reference": "S01 turn 17",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760525_MW_HONOLULU_S01_T018",
+        "speaker": "Puṣṭa Kṛṣṇa",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "In what way? Volcano? Like that?",
+        "source_text_reference": "S01 turn 18",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760525_MW_HONOLULU_S01_T019",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Volcano eruption. Is there any technical term? Varuvāgni. ... In Sanskrit it is called varuvāgni, fire in the water.",
+        "source_text_reference": "S01 turns 19 & 21",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760525_MW_HONOLULU_S01_T023",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "There is fire within the earth, just like fire within the stomach, there is fire. That helps digestion. In the Āyurvedic śāstra, when one does not feel an appetite, it is called agni-māṁda, less temperature of the fire.",
+        "source_text_reference": "S01 turn 23",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760525_MW_HONOLULU_S01_T024",
+        "speaker": "Puṣṭa Kṛṣṇa",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "How can the fire within the stomach be increased?",
+        "source_text_reference": "S01 turn 24",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760525_MW_HONOLULU_S01_T030",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Appetite is increased on account of the fire. The fire creates different secretion, blood. This is a big machine. It is mentioned in Bhagavad-gītā, yantra. So how this yantra is working? Electricity, everything, air.",
+        "source_text_reference": "S01 turn 30",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760525_MW_HONOLULU_S01_T031",
+        "speaker": "Puṣṭa Kṛṣṇa",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Are persons who are trying to cut down appetite, they should eat cool foods?",
+        "source_text_reference": "S01 turn 31",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "760525_MW_HONOLULU_S01",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_760525_MW_HONOLULU_S01_SEG",
+      "node_type": "LectureSegment",
+      "label": "Morning Walk Honolulu 1976-05-25 — Segment 1",
+      "work_id": "760525_MW_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "parent_node_id": "LECTURE_760525_MW_HONOLULU",
+      "source_text_reference": "Segment 1",
+      "canonical_source_reference": "Morning Walk, May 25, 1976, Honolulu — Segment 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment boundaries and id supplied explicitly in the manifest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760525_MW_HONOLULU",
+      "node_type": "Lecture",
+      "label": "Morning Walk, Honolulu, May 25, 1976",
+      "work_id": "760525_MW_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 0,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01",
+        "760525_MW_HONOLULU_S02",
+        "760525_MW_HONOLULU_S03"
+      ],
+      "parent_node_id": null,
+      "source_text_reference": "Lecture metadata",
+      "canonical_source_reference": "Morning Walk, May 25, 1976, Honolulu",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 97,
+      "confidence_band": "high",
+      "confidence_reason": "Lecture identity supplied in metadata.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760525_MW_HONOLULU_S01_T003",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 3",
+      "work_id": "760525_MW_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 3,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "parent_node_id": "LECTURE_760525_MW_HONOLULU_S01_SEG",
+      "source_text_reference": "S01 turn 3",
+      "canonical_source_reference": "Morning Walk 1976-05-25 S01 T003",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760525_MW_HONOLULU_S01_T005",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 5",
+      "work_id": "760525_MW_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 5,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "parent_node_id": "LECTURE_760525_MW_HONOLULU_S01_SEG",
+      "source_text_reference": "S01 turn 5",
+      "canonical_source_reference": "Morning Walk 1976-05-25 S01 T005",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760525_MW_HONOLULU_S01_T015",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 15",
+      "work_id": "760525_MW_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 15,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "parent_node_id": "LECTURE_760525_MW_HONOLULU_S01_SEG",
+      "source_text_reference": "S01 turn 15",
+      "canonical_source_reference": "Morning Walk 1976-05-25 S01 T015",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760525_MW_HONOLULU_S01_T017",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 17",
+      "work_id": "760525_MW_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 17,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "parent_node_id": "LECTURE_760525_MW_HONOLULU_S01_SEG",
+      "source_text_reference": "S01 turn 17",
+      "canonical_source_reference": "Morning Walk 1976-05-25 S01 T017",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760525_MW_HONOLULU_S01_T019",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turns 19 & 21 (varuvāgni)",
+      "work_id": "760525_MW_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 19,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "parent_node_id": "LECTURE_760525_MW_HONOLULU_S01_SEG",
+      "source_text_reference": "S01 turns 19 & 21",
+      "canonical_source_reference": "Morning Walk 1976-05-25 S01 T019",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; two adjacent same-speaker turns merged (interjection between).",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760525_MW_HONOLULU_S01_T023",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 23",
+      "work_id": "760525_MW_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 23,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "parent_node_id": "LECTURE_760525_MW_HONOLULU_S01_SEG",
+      "source_text_reference": "S01 turn 23",
+      "canonical_source_reference": "Morning Walk 1976-05-25 S01 T023",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760525_MW_HONOLULU_S01_T030",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 30",
+      "work_id": "760525_MW_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 30,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "parent_node_id": "LECTURE_760525_MW_HONOLULU_S01_SEG",
+      "source_text_reference": "S01 turn 30",
+      "canonical_source_reference": "Morning Walk 1976-05-25 S01 T030",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760525_MW_HONOLULU_S01_T002",
+      "node_type": "Question",
+      "label": "Puṣṭa Kṛṣṇa question (moon/desert)",
+      "work_id": "760525_MW_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "parent_node_id": "LECTURE_760525_MW_HONOLULU_S01_SEG",
+      "source_text_reference": "S01 turn 2",
+      "canonical_source_reference": "Morning Walk 1976-05-25 S01 T002",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760525_MW_HONOLULU_S01_T018",
+      "node_type": "Question",
+      "label": "Puṣṭa Kṛṣṇa question (volcano?)",
+      "work_id": "760525_MW_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 18,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "parent_node_id": "LECTURE_760525_MW_HONOLULU_S01_SEG",
+      "source_text_reference": "S01 turn 18",
+      "canonical_source_reference": "Morning Walk 1976-05-25 S01 T018",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760525_MW_HONOLULU_S01_T024",
+      "node_type": "Question",
+      "label": "Puṣṭa Kṛṣṇa question (increase stomach fire?)",
+      "work_id": "760525_MW_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 24,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "parent_node_id": "LECTURE_760525_MW_HONOLULU_S01_SEG",
+      "source_text_reference": "S01 turn 24",
+      "canonical_source_reference": "Morning Walk 1976-05-25 S01 T024",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760525_MW_HONOLULU_S01_T031",
+      "node_type": "Question",
+      "label": "Puṣṭa Kṛṣṇa question (cool foods to cut appetite?)",
+      "work_id": "760525_MW_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 31,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "parent_node_id": "LECTURE_760525_MW_HONOLULU_S01_SEG",
+      "source_text_reference": "S01 turn 31",
+      "canonical_source_reference": "Morning Walk 1976-05-25 S01 T031",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_760525_MW_HONOLULU_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "...of the mind of God. And it is delivered. False mind is delivered.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "parent_ref": "LECTURE_760525_MW_HONOLULU_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "OTHER",
+      "chunk_text_or_pointer": "...of the mind of God. And it is delivered. False mind is delivered.",
+      "source_text_reference": "S01 turn 1",
+      "summary": "Fragmentary continuation from a prior (unavailable) exchange referring to the 'mind of God' and the 'false mind' being delivered; incomplete and not fully interpretable within this segment.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Consciousness Studies"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_CL_001"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 45,
+      "confidence_band": "very_low",
+      "confidence_reason": "Sentence fragment at the segment start with no preceding context; meaning is uncertain and incomplete.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760525_MW_HONOLULU_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "That I have just said. They cannot talk about moon. That means they did not go. That is now clear.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "parent_ref": "LECTURE_760525_MW_HONOLULU_S01_T003",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "MODERN_CRITIQUE",
+      "chunk_text_or_pointer": "They cannot talk about moon. That means they did not go.",
+      "source_text_reference": "S01 turn 3",
+      "summary": "Prabhupāda argues that modern scientists' inability to describe the moon shows they never actually went there.",
+      "answers_questions": [
+        "LECTURE_760525_MW_HONOLULU_S01_Q_001"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy",
+        "Cosmology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_REL_001",
+        "LECTURE_760525_MW_HONOLULU_S01_REL_012"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated conversational critique; argument is explicit though it is a rhetorical/polemical statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760525_MW_HONOLULU_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Sunday first, Monday second, Saturday last? ... Ask your scientist friend why this arrangement, Sunday first, Monday second, Saturday last?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "parent_ref": "LECTURE_760525_MW_HONOLULU_S01_T003",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "MODERN_CRITIQUE",
+      "chunk_text_or_pointer": "Ask your scientist friend why this arrangement, Sunday first, Monday second, Saturday last?",
+      "source_text_reference": "S01 turn 3",
+      "summary": "Prabhupāda points to the worldwide fixed ordering of the days of the week as a deliberate arrangement that scientists cannot explain.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Cosmology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit conversational point, but delivered as a rhetorical challenge rather than a developed doctrinal claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760525_MW_HONOLULU_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "We have concluded that it will take seven months to reach the moon planet at the speed of eighteen thousand miles per hour. But they're going in four days. Just see how bluffing.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "parent_ref": "LECTURE_760525_MW_HONOLULU_S01_T003",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "MODERN_CRITIQUE",
+      "chunk_text_or_pointer": "It will take seven months to reach the moon planet at the speed of eighteen thousand miles per hour. But they're going in four days. Just see how bluffing.",
+      "source_text_reference": "S01 turn 3",
+      "summary": "Prabhupāda states that at 18,000 mph reaching the moon would require seven months, so the claim of reaching it in four days is a bluff.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Cosmology",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_REL_003",
+        "LECTURE_760525_MW_HONOLULU_S01_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated with specific figures; the figures are Prabhupāda's conversational calculation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760525_MW_HONOLULU_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "That is their foolishness.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "parent_ref": "LECTURE_760525_MW_HONOLULU_S01_T005",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "MODERN_CRITIQUE",
+      "chunk_text_or_pointer": "That is their foolishness.",
+      "source_text_reference": "S01 turn 5",
+      "summary": "Prabhupāda characterizes scientists' underestimation of the moon's distance as foolishness.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Cosmology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_REL_004",
+        "LECTURE_760525_MW_HONOLULU_S01_REL_014"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Brief statement; its full meaning depends on the audience turn it answers (that moon is 'not so far away').",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760525_MW_HONOLULU_S01_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Diameter of the universe. Sun is almost in the middle.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "parent_ref": "LECTURE_760525_MW_HONOLULU_S01_T015",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "Four billion [miles] is the diameter of the universe. Sun is almost in the middle.",
+      "source_text_reference": "S01 turns 13-15",
+      "summary": "Prabhupāda states that the diameter of the universe is four billion [miles] with the sun located almost in the middle.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_REL_005",
+        "LECTURE_760525_MW_HONOLULU_S01_REL_016"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Figure confirmed via audience prompt ('diameter of the universe'); drawn from Bhāgavatam cosmology discussed conversationally.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760525_MW_HONOLULU_S01_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "One hundred thousand... Moon that is far away from the sun, 1,600,000.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "parent_ref": "LECTURE_760525_MW_HONOLULU_S01_T017",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "Moon that is far away from the sun, 1,600,000 [miles].",
+      "source_text_reference": "S01 turn 17",
+      "summary": "Prabhupāda states (following the Bhāgavatam cosmology) that the moon is 1,600,000 [miles] away from the sun.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_REL_006",
+        "LECTURE_760525_MW_HONOLULU_S01_REL_015"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Figure stated conversationally and partially cut by a [break]; numeric value as transcribed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760525_MW_HONOLULU_S01_IC_008",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "came from fire in the sea, varuvāgni. ... Volcano eruption. ... In Sanskrit it is called varuvāgni, fire in the water.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "parent_ref": "LECTURE_760525_MW_HONOLULU_S01_T017",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 8,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "In Sanskrit it is called varuvāgni, fire in the water — as in a volcano eruption.",
+      "source_text_reference": "S01 turns 17, 19, 21",
+      "summary": "Prabhupāda defines varuvāgni as the Sanskrit term for fire existing within water, exemplified by a volcanic eruption.",
+      "answers_questions": [
+        "LECTURE_760525_MW_HONOLULU_S01_Q_004"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Cosmology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_REL_007",
+        "LECTURE_760525_MW_HONOLULU_S01_REL_017"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term and gloss explicitly stated; spelling 'varuvāgni' is as transcribed and may need Sanskrit verification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760525_MW_HONOLULU_S01_IC_009",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "There is fire within the earth, just like fire within the stomach, there is fire. That helps digestion.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "parent_ref": "LECTURE_760525_MW_HONOLULU_S01_T023",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 9,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "There is fire within the earth, just like fire within the stomach, there is fire. That helps digestion.",
+      "source_text_reference": "S01 turn 23",
+      "summary": "Prabhupāda teaches that there is fire within the earth, comparable to the digestive fire within the stomach that aids digestion.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Cosmology",
+        "Ontology"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_CL_009"
+      ],
+      "relationship_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_REL_008",
+        "LECTURE_760525_MW_HONOLULU_S01_REL_018",
+        "LECTURE_760525_MW_HONOLULU_S01_REL_020"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated comparison and teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760525_MW_HONOLULU_S01_IC_010",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "In the Āyurvedic śāstra, when one does not feel an appetite, it is called agni-māṁda, less temperature of the fire.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "parent_ref": "LECTURE_760525_MW_HONOLULU_S01_T023",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 10,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "In the Āyurvedic śāstra, when one does not feel an appetite, it is called agni-māṁda, less temperature of the fire.",
+      "source_text_reference": "S01 turn 23",
+      "summary": "Prabhupāda cites the Āyurvedic śāstra: loss of appetite is termed agni-māṁda, meaning a reduced temperature of the digestive fire.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_CL_010"
+      ],
+      "relationship_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_REL_009",
+        "LECTURE_760525_MW_HONOLULU_S01_REL_022",
+        "LECTURE_760525_MW_HONOLULU_S01_REL_024"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit citation of Āyurvedic śāstra with a defined term; term spelling as transcribed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760525_MW_HONOLULU_S01_IC_011",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Appetite is increased on account of the fire. The fire creates different secretion, blood.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "parent_ref": "LECTURE_760525_MW_HONOLULU_S01_T030",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 11,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Appetite is increased on account of the fire. The fire creates different secretion, blood.",
+      "source_text_reference": "S01 turn 30",
+      "summary": "Prabhupāda explains that appetite increases because of the digestive fire, which produces secretions and blood.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Ontology",
+        "Psychology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_CL_011"
+      ],
+      "relationship_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_REL_010",
+        "LECTURE_760525_MW_HONOLULU_S01_REL_019"
+      ],
+      "process_chain_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated causal relationship between digestive fire, secretions/blood, and appetite.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760525_MW_HONOLULU_S01_IC_012",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "This is a big machine. It is mentioned in Bhagavad-gītā, yantra. So how this yantra is working? Electricity, everything, air.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "parent_ref": "LECTURE_760525_MW_HONOLULU_S01_T030",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 12,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "This is a big machine. It is mentioned in Bhagavad-gītā, yantra.",
+      "source_text_reference": "S01 turn 30",
+      "summary": "Prabhupāda states that the body is a big machine (yantra), as mentioned in Bhagavad-gītā, and is run by electricity, air, etc.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Ontology",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_CL_012"
+      ],
+      "relationship_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_REL_011",
+        "LECTURE_760525_MW_HONOLULU_S01_REL_021"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit reference to Bhagavad-gītā 'yantra' (cf. BG 18.61) describing the body as a machine.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_760525_MW_HONOLULU_S01_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "varuvāgni",
+      "legacy_transliteration": "varuvāgni",
+      "base_form": "varuvāgni",
+      "english_gloss": "fire in the water / fire within the sea",
+      "grammar_note": "As transcribed; spelling may need Sanskrit verification (possibly vaḍavāgni / vāḍava-agni).",
+      "source_text_reference": "S01 turns 17, 19, 21",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Varuvagni",
+        "Concept_VolcanicEruption"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Term and gloss explicitly given, but transcription of the Sanskrit is uncertain.",
+      "senior_review_required": false,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_760525_MW_HONOLULU_S01_ST_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "agni-māṁda",
+      "legacy_transliteration": "agni-māṁda",
+      "base_form": "agni-māndya",
+      "english_gloss": "reduced/low temperature of the digestive fire (loss of appetite)",
+      "grammar_note": "As transcribed 'agni-māṁda'; standard Āyurvedic term is agni-māndya.",
+      "source_text_reference": "S01 turn 23",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Agnimanda",
+        "Concept_DigestiveFire"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Term and gloss explicitly given and attributed to Āyurvedic śāstra; spelling as transcribed.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_760525_MW_HONOLULU_S01_ST_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "yantra",
+      "legacy_transliteration": "yantra",
+      "base_form": "yantra",
+      "english_gloss": "machine; mechanical contrivance (here, the material body as a machine)",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 30",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_BodyAsMachine"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Term explicitly spoken and glossed as 'machine'; corresponds to BG 18.61 usage.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Moon",
+      "label": "Moon",
+      "type": "place",
+      "aliases": [
+        "moon planet",
+        "Candraloka"
+      ],
+      "sanskrit_labels": [],
+      "description": "The moon planet, discussed as a distant celestial body in the Vedic cosmology and contrasted with modern scientific claims of moon travel.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 3",
+        "S01 turn 17"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Moon",
+        "Concept_MoonPlanet",
+        "Concept_Candraloka"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly referenced subject of the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Sun",
+      "label": "Sun",
+      "type": "place",
+      "aliases": [
+        "sun planet",
+        "Sūrya"
+      ],
+      "sanskrit_labels": [],
+      "description": "The sun, described as located almost in the middle of the universe in the cosmology discussed.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 15",
+        "S01 turn 17"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Sun",
+        "Concept_SunPlanet",
+        "Concept_Surya"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly referenced celestial body.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialUniverse",
+      "label": "Material Universe",
+      "type": "ontological_entity",
+      "aliases": [
+        "universe",
+        "brahmāṇḍa"
+      ],
+      "sanskrit_labels": [
+        "brahmāṇḍa"
+      ],
+      "description": "The material universe, whose diameter is stated as four billion [miles] with the sun near its center.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 13-15"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialUniverse",
+        "Concept_Universe",
+        "Concept_Brahmanda"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Universe diameter explicitly discussed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ModernScientificSpeculation",
+      "label": "Modern Scientific Speculation / Bluffing",
+      "type": "refuted_view",
+      "aliases": [
+        "scientists' claims",
+        "moon landing claim"
+      ],
+      "sanskrit_labels": [],
+      "description": "The position that modern scientists have reliable knowledge of and have reached the moon (e.g. in four days), and that the moon is relatively near — presented in the segment as speculation and bluffing.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 3",
+        "S01 turn 5"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ModernScientificSpeculation",
+        "Concept_ScientificBluffing"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "The refuted position is clearly the target of Prabhupāda's critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Varuvagni",
+      "label": "Varuvāgni (fire in water)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "fire in the sea",
+        "fire in the water"
+      ],
+      "sanskrit_labels": [
+        "varuvāgni"
+      ],
+      "description": "A Sanskrit term for fire existing within water, exemplified by volcanic eruption from within the sea.",
+      "canonical_definition": "Fire within water.",
+      "definition_source_refs": [
+        "S01 turns 17, 19, 21"
+      ],
+      "source_occurrence_refs": [
+        "S01 turns 17, 19, 21"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760525_MW_HONOLULU_S01_ST_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Varuvagni",
+        "Concept_Vadavagni"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 75,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept explicitly defined; Sanskrit spelling uncertain.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_VolcanicEruption",
+      "label": "Volcanic Eruption",
+      "type": "domain_concept",
+      "aliases": [
+        "volcano"
+      ],
+      "sanskrit_labels": [],
+      "description": "A volcanic eruption, given as the observable manifestation of fire within water/earth (varuvāgni).",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 19"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_VolcanicEruption",
+        "Concept_Volcano"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named example.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FireWithinEarth",
+      "label": "Fire Within the Earth",
+      "type": "domain_concept",
+      "aliases": [
+        "subterranean fire"
+      ],
+      "sanskrit_labels": [],
+      "description": "Fire said to exist within the earth, compared to the digestive fire within the stomach.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 23"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_CL_009"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FireWithinEarth"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DigestiveFire",
+      "label": "Digestive Fire (fire within the stomach)",
+      "type": "domain_concept",
+      "aliases": [
+        "jaṭharāgni",
+        "fire within the stomach"
+      ],
+      "sanskrit_labels": [],
+      "description": "The fire within the stomach that aids digestion; its temperature governs appetite in Āyurvedic understanding.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 23",
+        "S01 turn 30"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760525_MW_HONOLULU_S01_ST_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_CL_009",
+        "LECTURE_760525_MW_HONOLULU_S01_CL_011"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DigestiveFire",
+        "Concept_Jatharagni"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly discussed in two turns.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Appetite",
+      "label": "Appetite",
+      "type": "domain_concept",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "The bodily appetite, said to increase on account of the digestive fire.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 23",
+        "S01 turn 30"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_CL_011"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Appetite"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly discussed.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Agnimanda",
+      "label": "Agni-māṁda (diminished digestive fire)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "agni-māndya",
+        "loss of appetite"
+      ],
+      "sanskrit_labels": [
+        "agni-māṁda"
+      ],
+      "description": "The Āyurvedic condition of reduced temperature of the digestive fire, manifesting as lack of appetite.",
+      "canonical_definition": "Less temperature of the digestive fire (loss of appetite).",
+      "definition_source_refs": [
+        "S01 turn 23"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 23"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760525_MW_HONOLULU_S01_ST_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_CL_010"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Agnimanda",
+        "Concept_Agnimandya"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly defined and attributed to Āyurvedic śāstra.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BodyAsMachine",
+      "label": "Body as Machine (yantra)",
+      "type": "ontological_entity",
+      "aliases": [
+        "yantra",
+        "material body as machine"
+      ],
+      "sanskrit_labels": [
+        "yantra"
+      ],
+      "description": "The material body understood as a machine (yantra), as mentioned in Bhagavad-gītā, operated by subtle energies (electricity, air, etc.).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 30"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 30"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760525_MW_HONOLULU_S01_ST_003"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_CL_012"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_EV_012"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Scriptural Citation Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BodyAsMachine",
+        "Concept_Yantra"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated with BG reference to 'yantra'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_760525_MW_HONOLULU_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "...of the mind of God. And it is delivered. False mind is delivered.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "claim_text": "The 'false mind' is delivered (in connection with 'the mind of God') — fragmentary statement whose full sense is unclear.",
+      "claim_type": "other",
+      "source_text_reference": "S01 turn 1",
+      "basis_chunk_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 42,
+      "confidence_band": "very_low",
+      "confidence_reason": "Opening fragment with no prior context; meaning and referent uncertain.",
+      "review_priority": "P0_CRITICAL",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760525_MW_HONOLULU_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "They cannot talk about moon. That means they did not go.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "claim_text": "Modern scientists cannot actually describe the moon, which indicates that they did not go there.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S01 turn 3",
+      "basis_chunk_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated conversational argument.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760525_MW_HONOLULU_S01_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Ask your scientist friend why this arrangement, Sunday first, Monday second, Saturday last?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "claim_text": "The worldwide fixed ordering of the days of the week (Sunday first, Monday second, ... Saturday last) is a deliberate arrangement that scientists cannot explain.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S01 turn 3",
+      "basis_chunk_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 76,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit rhetorical challenge; the implied claim about deliberate arrangement is partly inferred.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760525_MW_HONOLULU_S01_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "It will take seven months to reach the moon planet at the speed of eighteen thousand miles per hour. But they're going in four days. Just see how bluffing.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "claim_text": "At a speed of 18,000 miles per hour, reaching the moon would take seven months; the claim of reaching it in four days is therefore a bluff.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S01 turn 3",
+      "basis_chunk_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Cosmology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated with figures.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760525_MW_HONOLULU_S01_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "That is their foolishness.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "claim_text": "Modern scientists' calculation that the moon is not very far away is foolishness (mistaken).",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S01 turn 5 (answering turn 4)",
+      "basis_chunk_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Short statement; meaning resolved only via the audience turn it answers.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760525_MW_HONOLULU_S01_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Four billion is the... diameter of the universe. Sun is almost in the middle.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "claim_text": "The diameter of the universe is four billion [miles], and the sun is located almost in the middle of it.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turns 13-15",
+      "basis_chunk_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated with audience-confirmed term; cosmological figure from Bhāgavatam tradition.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760525_MW_HONOLULU_S01_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Moon that is far away from the sun, 1,600,000.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "claim_text": "The moon is 1,600,000 [miles] away from the sun (far more distant than modern science supposes), per the Bhāgavatam cosmology.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 17",
+      "basis_chunk_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_EV_007"
+      ],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 75,
+      "confidence_band": "medium",
+      "confidence_reason": "Figure stated conversationally, partly cut by a [break]; attribution to Bhāgavatam inferred from the surrounding discussion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760525_MW_HONOLULU_S01_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "In Sanskrit it is called varuvāgni, fire in the water.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "claim_text": "Varuvāgni is the Sanskrit term for fire existing within water, as seen in a volcanic eruption from the sea.",
+      "claim_type": "lexical",
+      "source_text_reference": "S01 turns 17, 19, 21",
+      "basis_chunk_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_IC_008"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_EV_008"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Definition explicitly stated; Sanskrit spelling uncertain in transcript.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760525_MW_HONOLULU_S01_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "There is fire within the earth, just like fire within the stomach, there is fire. That helps digestion.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "claim_text": "There is fire within the earth, comparable to the fire within the stomach, which aids digestion.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 23",
+      "basis_chunk_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_IC_009"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_EV_009"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated teaching and comparison.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760525_MW_HONOLULU_S01_CL_010",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "In the Āyurvedic śāstra, when one does not feel an appetite, it is called agni-māṁda, less temperature of the fire.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "claim_text": "According to Āyurvedic śāstra, loss of appetite is called agni-māṁda, meaning a reduced temperature of the digestive fire.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 23",
+      "basis_chunk_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_IC_010"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_EV_010"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit attribution to Āyurvedic śāstra with defined term.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760525_MW_HONOLULU_S01_CL_011",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Appetite is increased on account of the fire. The fire creates different secretion, blood.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "claim_text": "Appetite increases on account of the digestive fire, which produces various secretions and blood.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 30",
+      "basis_chunk_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_IC_011"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_EV_011"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated causal description.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760525_MW_HONOLULU_S01_CL_012",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "This is a big machine. It is mentioned in Bhagavad-gītā, yantra.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "claim_text": "The material body is a big machine (yantra), as mentioned in Bhagavad-gītā, operated by subtle energies such as electricity and air.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 30",
+      "basis_chunk_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_IC_012"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_EV_012"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated with scriptural reference to 'yantra' in Bhagavad-gītā (cf. BG 18.61).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_760525_MW_HONOLULU_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_760525_MW_HONOLULU_S01_T003",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760525_MW_HONOLULU_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda turn directly states this claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760525_MW_HONOLULU_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_760525_MW_HONOLULU_S01_T003",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760525_MW_HONOLULU_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn states the weekday-arrangement challenge.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760525_MW_HONOLULU_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_760525_MW_HONOLULU_S01_T003",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760525_MW_HONOLULU_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn states the seven-months/four-days claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760525_MW_HONOLULU_S01_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_760525_MW_HONOLULU_S01_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760525_MW_HONOLULU_S01_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn states the 'foolishness' claim in answer to the audience.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760525_MW_HONOLULU_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_760525_MW_HONOLULU_S01_T015",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760525_MW_HONOLULU_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn states the universe-diameter claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760525_MW_HONOLULU_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_760525_MW_HONOLULU_S01_T017",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760525_MW_HONOLULU_S01_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 17",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_EV_007"
+      ],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn states the moon-sun distance figure.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760525_MW_HONOLULU_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_760525_MW_HONOLULU_S01_T019",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760525_MW_HONOLULU_S01_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turns 17, 19, 21",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_EV_008"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn defines varuvāgni.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760525_MW_HONOLULU_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_760525_MW_HONOLULU_S01_T023",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760525_MW_HONOLULU_S01_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 23",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_EV_009"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn states the fire-within-earth claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760525_MW_HONOLULU_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_760525_MW_HONOLULU_S01_T023",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760525_MW_HONOLULU_S01_CL_010",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 23",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_EV_010"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn states the agni-māṁda definition citing Āyurveda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760525_MW_HONOLULU_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_760525_MW_HONOLULU_S01_T030",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760525_MW_HONOLULU_S01_CL_011",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 30",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_EV_011"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn states the appetite/fire claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760525_MW_HONOLULU_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_760525_MW_HONOLULU_S01_T030",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760525_MW_HONOLULU_S01_CL_012",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 30",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_EV_012"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn states the body-as-machine claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760525_MW_HONOLULU_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_760525_MW_HONOLULU_S01_CL_002",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "Concept_ModernScientificSpeculation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's claim refutes the moon-landing claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Direction: authoritative claim -> refuted view.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760525_MW_HONOLULU_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_760525_MW_HONOLULU_S01_CL_004",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "Concept_ModernScientificSpeculation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Speed calculation refutes the four-day moon-trip claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Direction: authoritative claim -> refuted view.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760525_MW_HONOLULU_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_760525_MW_HONOLULU_S01_CL_005",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "Concept_ModernScientificSpeculation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Refutes the scientists' underestimation of moon distance; brevity lowers confidence.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Direction: authoritative claim -> refuted view.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760525_MW_HONOLULU_S01_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "Concept_Moon",
+      "source_node_type": "Concept",
+      "relationship_type": "DISTANT_FROM",
+      "target_node_id": "Concept_Sun",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 17",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_EV_007"
+      ],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 75,
+      "confidence_band": "medium",
+      "confidence_reason": "Source states moon is far away from the sun (1,600,000). 'DISTANT_FROM' is a non-standard verb.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard relationship verb; proposed for registry review.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760525_MW_HONOLULU_S01_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "Concept_Sun",
+      "source_node_type": "Concept",
+      "relationship_type": "LOCATED_AT_CENTER_OF",
+      "target_node_id": "Concept_MaterialUniverse",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Source: 'Sun is almost in the middle' of the universe. 'LOCATED_AT_CENTER_OF' is a non-standard verb.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard relationship verb; proposed for registry review.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760525_MW_HONOLULU_S01_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "Concept_Varuvagni",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_VolcanicEruption",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 17, 19",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_EV_008"
+      ],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda identifies volcano eruption as an instance of varuvāgni (fire in water).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_`file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760525_MW_HONOLULU_S01_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "Concept_FireWithinEarth",
+      "source_node_type": "Concept",
+      "relationship_type": "ANALOGOUS_TO",
+      "target_node_id": "Concept_DigestiveFire",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 23",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_EV_009"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 76,
+      "confidence_band": "medium",
+      "confidence_reason": "Source compares fire within the earth to fire within the stomach. 'ANALOGOUS_TO' is a non-standard verb.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard relationship verb; the comparison is also modeled in analogies[].",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760525_MW_HONOLULU_S01_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "Concept_DigestiveFire",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_Appetite",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 30",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_EV_011"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Source: 'Appetite is increased on account of the fire.'",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Direction: cause (digestive fire) -> effect (appetite).",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760525_MW_HONOLULU_S01_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_760525_MW_HONOLULU_S01_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_760525_MW_HONOLULU_S01_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 23",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_EV_009"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "The stomach-fire analogy illustrates the claim of fire within the earth.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Direction: analogy -> claim it illustrates.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760525_MW_HONOLULU_S01_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_760525_MW_HONOLULU_S01_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_760525_MW_HONOLULU_S01_CL_012",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 30",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_EV_012"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "The Bhagavad-gītā 'yantra' reference supports the body-as-machine claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Direction: scriptural citation -> claim it supports.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760525_MW_HONOLULU_S01_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_760525_MW_HONOLULU_S01_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_760525_MW_HONOLULU_S01_CL_010",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 23",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_EV_010"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "The Āyurvedic śāstra citation supports the agni-māṁda definition claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Direction: scriptural citation -> claim it supports.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760525_MW_HONOLULU_S01_REL_023",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "Concept_Agnimanda",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_DigestiveFire",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 23",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_EV_010"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 68,
+      "confidence_band": "low",
+      "confidence_reason": "Agni-māṁda is a diminished state/condition of the digestive fire; relationship is a reasonable structural inference.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Agni-māṁda names a reduced state of the digestive-fire concept.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760525_MW_HONOLULU_S01_REL_024",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_760525_MW_HONOLULU_S01_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_760525_MW_HONOLULU_S01_T003",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment of a turn within the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760525_MW_HONOLULU_S01_REL_025",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_760525_MW_HONOLULU_S01_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_760525_MW_HONOLULU_S01_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S01 turns 2-3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Prabhupāda's reply ('That I have just said...') addresses the moon question partly by deflection.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Direction: question -> answer.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760525_MW_HONOLULU_S01_REL_026",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_760525_MW_HONOLULU_S01_Q_004",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_760525_MW_HONOLULU_S01_ANS_002",
+      "target_node_type": "Answer",
+      "source_text_reference": "S01 turns 18-19",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda confirms 'Volcano eruption' in direct answer to the volcano question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Direction: question -> answer.",
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_760525_MW_HONOLULU_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 1",
+      "canonical_source_reference": "Morning Walk 1976-05-25 Honolulu S01 T001",
+      "raw_text_pointer": "...of the mind of God. And it is delivered. False mind is delivered.",
+      "short_evidence_phrase": "False mind is delivered.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 42,
+      "senior_review_required": false,
+      "confidence_band": "very_low",
+      "confidence_reason": "Fragment; referent unclear.",
+      "review_priority": "P0_CRITICAL",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760525_MW_HONOLULU_S01_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 3",
+      "canonical_source_reference": "Morning Walk 1976-05-25 Honolulu S01 T003",
+      "raw_text_pointer": "They cannot talk about moon. That means they did not go.",
+      "short_evidence_phrase": "They cannot talk about moon; they did not go.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim from transcript.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760525_MW_HONOLULU_S01_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 3",
+      "canonical_source_reference": "Morning Walk 1976-05-25 Honolulu S01 T003",
+      "raw_text_pointer": "Ask your scientist friend why this arrangement, Sunday first, Monday second, Saturday last?",
+      "short_evidence_phrase": "Why Sunday first ... Saturday last?",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim from transcript.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760525_MW_HONOLULU_S01_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 3",
+      "canonical_source_reference": "Morning Walk 1976-05-25 Honolulu S01 T003",
+      "raw_text_pointer": "It will take seven months to reach the moon planet at the speed of eighteen thousand miles per hour. But they're going in four days. Just see how bluffing.",
+      "short_evidence_phrase": "Seven months vs four days — bluffing.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim from transcript.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760525_MW_HONOLULU_S01_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 5",
+      "canonical_source_reference": "Morning Walk 1976-05-25 Honolulu S01 T005",
+      "raw_text_pointer": "That is their foolishness.",
+      "short_evidence_phrase": "That is their foolishness.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 70,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Verbatim but depends on the audience turn it answers.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760525_MW_HONOLULU_S01_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turns 13-15",
+      "canonical_source_reference": "Morning Walk 1976-05-25 Honolulu S01 T013-T015",
+      "raw_text_pointer": "Four billion is the... Diameter of the universe. Sun is almost in the middle.",
+      "short_evidence_phrase": "Universe diameter four billion; sun in middle.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim; term confirmed via audience prompt.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760525_MW_HONOLULU_S01_EV_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 17",
+      "canonical_source_reference": "Morning Walk 1976-05-25 Honolulu S01 T017",
+      "raw_text_pointer": "Moon that is far away from the sun, 1,600,000.",
+      "short_evidence_phrase": "Moon 1,600,000 from the sun.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 75,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim but partly cut by a [break].",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760525_MW_HONOLULU_S01_EV_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turns 17, 19, 21",
+      "canonical_source_reference": "Morning Walk 1976-05-25 Honolulu S01 T017-T021",
+      "raw_text_pointer": "In Sanskrit it is called varuvāgni, fire in the water. ... Volcano eruption.",
+      "short_evidence_phrase": "Varuvāgni = fire in the water.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim; Sanskrit spelling uncertain.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760525_MW_HONOLULU_S01_EV_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 23",
+      "canonical_source_reference": "Morning Walk 1976-05-25 Honolulu S01 T023",
+      "raw_text_pointer": "There is fire within the earth, just like fire within the stomach, there is fire. That helps digestion.",
+      "short_evidence_phrase": "Fire within the earth, like fire within the stomach.",
+      "evidence_type": "ANALOGY_BASED",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim from transcript.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760525_MW_HONOLULU_S01_EV_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 23",
+      "canonical_source_reference": "Morning Walk 1976-05-25 Honolulu S01 T023",
+      "raw_text_pointer": "In the Āyurvedic śāstra, when one does not feel an appetite, it is called agni-māṁda, less temperature of the fire.",
+      "short_evidence_phrase": "Āyurveda: agni-māṁda = less fire temperature.",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 83,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim citation of Āyurvedic śāstra.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760525_MW_HONOLULU_S01_EV_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 30",
+      "canonical_source_reference": "Morning Walk 1976-05-25 Honolulu S01 T030",
+      "raw_text_pointer": "Appetite is increased on account of the fire. The fire creates different secretion, blood.",
+      "short_evidence_phrase": "Appetite increased by fire; fire creates secretion, blood.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim from transcript.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760525_MW_HONOLULU_S01_EV_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 30",
+      "canonical_source_reference": "Morning Walk 1976-05-25 Honolulu S01 T030",
+      "raw_text_pointer": "This is a big machine. It is mentioned in Bhagavad-gītā, yantra.",
+      "short_evidence_phrase": "Body is a machine (yantra) — Bhagavad-gītā.",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim reference to Bhagavad-gītā 'yantra'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_760525_MW_HONOLULU_S01_CIT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "Bhagavad-gītā (yantra; cf. BG 18.61)",
+      "citation_text_or_pointer": "It is mentioned in Bhagavad-gītā, yantra.",
+      "quoted_text_as_appears": "It is mentioned in Bhagavad-gītā, yantra.",
+      "quoted_text_iast": "yantra",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "mentioned in Bhagavad-gītā",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "reference_only",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_T030"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_CL_012"
+      ],
+      "related_concept_ids": [
+        "Concept_BodyAsMachine"
+      ],
+      "normalized_reference_candidate": "BG_18_61",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "A.C. Bhaktivedanta Swami Prabhupāda (translation/commentary); Vyāsadeva (original)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": null,
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_18_61",
+      "linked_prabhupada_translation_node_candidate_id": "BG_18_61_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_18_61_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 60,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 30",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 65,
+      "confidence_band": "low",
+      "confidence_reason": "Only the word 'yantra' is cited as from Bhagavad-gītā; exact verse (BG 18.61) is a reasonable candidate but not stated.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_760525_MW_HONOLULU_S01_CIT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Āyurvedic śāstra",
+      "source_reference": "Āyurvedic śāstra (term agni-māṁda / agni-māndya)",
+      "citation_text_or_pointer": "In the Āyurvedic śāstra, when one does not feel an appetite, it is called agni-māṁda, less temperature of the fire.",
+      "quoted_text_as_appears": "In the Āyurvedic śāstra ... it is called agni-māṁda, less temperature of the fire.",
+      "quoted_text_iast": "agni-māṁda",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "less temperature of the (digestive) fire",
+      "citation_marker_text": "In the Āyurvedic śāstra",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "reference_only",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_T023"
+      ],
+      "citation_function": "defines_concept",
+      "supports_claim_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_CL_010"
+      ],
+      "related_concept_ids": [
+        "Concept_Agnimanda",
+        "Concept_DigestiveFire"
+      ],
+      "normalized_reference_candidate": null,
+      "quoted_source_work_type": "other_sastra",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "other",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": null,
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": null,
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 40,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 23",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 60,
+      "confidence_band": "low",
+      "confidence_reason": "General reference to 'Āyurvedic śāstra'; no specific text or passage named.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_760525_MW_HONOLULU_S01_CIT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "citation_scope": "lecture_segment",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "Śrīmad-Bhāgavatam (Fifth Canto cosmology — yojanas / planetary distances)",
+      "citation_text_or_pointer": "It says 100,000 yojanas ... Moon that is far away from the sun, 1,600,000.",
+      "quoted_text_as_appears": "100,000 yojanas ... Moon that is far away from the sun, 1,600,000.",
+      "quoted_text_iast": "yojana",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "given in the Bhāgavatam",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "reference_only",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_T017"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_CL_006",
+        "LECTURE_760525_MW_HONOLULU_S01_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_Moon",
+        "Concept_Sun",
+        "Concept_MaterialUniverse"
+      ],
+      "normalized_reference_candidate": "SB_CANTO_5",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "A.C. Bhaktivedanta Swami Prabhupāda (translation/commentary); Vyāsadeva (original)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": null,
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam (Fifth Canto)",
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 45,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turns 16-17",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 55,
+      "confidence_band": "very_low",
+      "confidence_reason": "Bhāgavatam named by audience (Hari-śauri); Prabhupāda supplies the figure. Exact passage not identified; figures as transcribed.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_760525_MW_HONOLULU_S01_ANALOGY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Fire within the earth like fire within the stomach",
+      "source_domain": "Fire within the stomach (digestive fire aiding digestion)",
+      "target_domain": "Fire within the earth",
+      "analogy_summary": "Just as there is a digestive fire within the stomach that aids digestion, there is fire within the earth; the familiar bodily fire is used to make the earth's internal fire intelligible.",
+      "illustrates_claim_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_FireWithinEarth",
+        "Concept_DigestiveFire"
+      ],
+      "source_text_reference": "S01 turn 23",
+      "limitations": "An illustrative comparison; the scale, composition and mechanism of fire within the earth differ from the digestive fire of the body.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Comparison explicitly stated by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_760525_MW_HONOLULU_S01_REFUTEDVIEW_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Scientists have reached the moon (in four days)",
+      "view_summary": "The claim that modern scientists have actually traveled to and landed on the moon, reaching it in about four days.",
+      "who_or_what_holds_view": "Modern scientists / proponents of the moon-landing claim",
+      "refuted_by_claim_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_CL_002",
+        "LECTURE_760525_MW_HONOLULU_S01_CL_004"
+      ],
+      "corrected_view_claim_ids": [],
+      "source_text_reference": "S01 turn 3",
+      "refutation_reason": "They cannot describe the moon (so did not go there), and at 18,000 mph the trip would take seven months rather than four days.",
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "View clearly identified and refuted by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "LECTURE_760525_MW_HONOLULU_S01_REFUTEDVIEW_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "The moon is relatively close (not very far away)",
+      "view_summary": "The scientific calculation that the moon is not so far away from the earth.",
+      "who_or_what_holds_view": "Modern scientists",
+      "refuted_by_claim_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_CL_005",
+        "LECTURE_760525_MW_HONOLULU_S01_CL_007"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_CL_007"
+      ],
+      "source_text_reference": "S01 turns 4-5, 17",
+      "refutation_reason": "Prabhupāda calls this foolishness and gives far larger distances from the Bhāgavatam cosmology.",
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "View is inferred from the audience turn Prabhupāda answers; refutation is explicit.",
+      "senior_review_required": false,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_760525_MW_HONOLULU_S01_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "Digestive fire producing secretions, blood and appetite",
+      "process_type": "causal_sequence",
+      "source_text_reference": "S01 turn 30",
+      "central_claim_id": "LECTURE_760525_MW_HONOLULU_S01_CL_011",
+      "related_concept_ids": [
+        "Concept_DigestiveFire",
+        "Concept_Appetite"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Psychology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_760525_MW_HONOLULU_S01_PC_001_STEP_001",
+          "step_label": "digestive fire",
+          "step_description": "The digestive fire within the stomach is active.",
+          "source_text_reference": "S01 turn 30",
+          "related_concept_ids": [
+            "Concept_DigestiveFire"
+          ],
+          "leads_to_step_id": "LECTURE_760525_MW_HONOLULU_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_760525_MW_HONOLULU_S01_PC_001_STEP_002",
+          "step_label": "secretions and blood produced",
+          "step_description": "The fire creates different secretions and blood.",
+          "source_text_reference": "S01 turn 30",
+          "related_concept_ids": [],
+          "leads_to_step_id": "LECTURE_760525_MW_HONOLULU_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_760525_MW_HONOLULU_S01_PC_001_STEP_003",
+          "step_label": "appetite increased",
+          "step_description": "Appetite is increased on account of the fire.",
+          "source_text_reference": "S01 turn 30",
+          "related_concept_ids": [
+            "Concept_Appetite"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 72,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Sequence is implied by the causal statement; step ordering is a reasonable reading of a brief conversational remark.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_760525_MW_HONOLULU_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Do not accept the speculative, self-contradictory claims of modern scientists (such as the moon-landing account) as established fact; test their claims (e.g. the arrangement of the days of the week, the speed/distance to the moon) rather than taking them on faith.",
+      "basis_claim_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_CL_002",
+        "LECTURE_760525_MW_HONOLULU_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_ModernScientificSpeculation"
+      ],
+      "source_text_reference": "S01 turn 3",
+      "application_domains": [
+        "preaching_content",
+        "comparative_philosophy",
+        "class_material"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "application_only",
+      "confidence_score_percent": 68,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Instruction is implied by the polemical teaching rather than issued as an explicit directive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [],
+  "domain_tags": [
+    "Cosmology",
+    "Modern Commentary Layer",
+    "Comparative Philosophy",
+    "Ontology",
+    "Philology and Sanskrit Semantics",
+    "Scriptural Citation Layer",
+    "Psychology",
+    "Consciousness Studies",
+    "Preaching and Mission Layer"
+  ],
+  "siddhanta_validation_flags": [],
+  "source_gap_report": [
+    {
+      "gap_type": "stories_or_events",
+      "layer_or_field": "stories_or_events",
+      "description": "No narrative incident, anecdote, scriptural episode, or līlā is recounted in this target segment; it is a scientific/cosmological dialogue.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start / timestamp_end",
+      "description": "No timestamps supplied; timestamp_status set to PENDING_ALIGNMENT. Segment ids and turn references preserve alignment.",
+      "impact": "low",
+      "action_required": "align_timestamps_later"
+    },
+    {
+      "gap_type": "char_offsets",
+      "layer_or_field": "source_hierarchy.char_start / char_end",
+      "description": "Character offsets were not supplied in the manifest; turn/segment references used instead.",
+      "impact": "low",
+      "action_required": "populate_char_offsets_if_available"
+    },
+    {
+      "gap_type": "scriptural_reference_precision",
+      "layer_or_field": "scriptural_source_nodes",
+      "description": "Bhagavad-gītā ('yantra'), Śrīmad-Bhāgavatam (distances) and Āyurvedic śāstra (agni-māṁda) are referenced generally; exact passages are not stated and were not invented.",
+      "impact": "medium",
+      "action_required": "verify_exact_passages_in_review"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Manifest/metadata authority_profile for this morning-walk unit is P0C (SRILA_PRABHUPADA_CONVERSATIONAL weight), but the supplied speaker_turns carried authority_code 'P0B'. Per the 'Authority is INHERITED' rule, all emitted nodes were normalized to P0C (can_define_siddhanta=false). Family kept as SRILA_PRABHUPADA_PRIMARY to remain within the output enum.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "Turn 1 ('...of the mind of God. And it is delivered. False mind is delivered.') is a fragment continuing from before the segment; previous_segment_id is null. Extracted at very low confidence and flagged for verification.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "Multiple [break] markers interrupt turns 3 and 17; some figures (e.g. moon-sun distance) are stated across breaks.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Relationship verbs DISTANT_FROM (REL_015), LOCATED_AT_CENTER_OF (REL_016) and ANALOGOUS_TO (REL_018) are not in the controlled vocabulary; proposed for registry review.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Cosmological distance figures and the moon-landing refutation are context-sensitive preaching/polemical content; recorded as P0C contextual support, not as siddhānta.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "CROSS_SEGMENT_ANSWER_PENDING",
+      "detail": "Questions in turns 24 and 31 (how to increase stomach fire; cool foods to cut appetite) are not answered within this segment; answers fall in S02. Emitted as cross_segment_link_candidates.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "SCRIPT_TYPE_NOTE",
+      "detail": "Sanskrit term transcriptions 'varuvāgni' and 'agni-māṁda' are as-transcribed and likely correspond to vaḍavāgni and agni-māndya; flagged NEEDS_SOURCE_VERIFICATION.",
+      "severity": "low",
+      "review_required": true
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 7,
+    "p0_critical_review_count": 1,
+    "p1_high_review_count": 6,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "NOT_APPLICABLE",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Relationship vocabulary includes non-standard verbs (DISTANT_FROM, LOCATED_AT_CENTER_OF, ANALOGOUS_TO) proposed for registry review.",
+      "Manifest P0C vs speaker_turn P0B authority discrepancy normalized to P0C.",
+      "Several scripture references are general; exact passages flagged NEEDS_SOURCE_VERIFICATION."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_760525_MW_HONOLULU_S01_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "760525_MW_HONOLULU_S01_T002",
+      "question_text_or_pointer": "Moon is said to give life to vegetation, so how can it be a desert?",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turn 2",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_760525_MW_HONOLULU_S01_Q_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "760525_MW_HONOLULU_S01_T018",
+      "question_text_or_pointer": "In what way (fire in the sea)? Volcano? Like that?",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turn 18",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_760525_MW_HONOLULU_S01_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "760525_MW_HONOLULU_S01_T024",
+      "question_text_or_pointer": "How can the fire within the stomach be increased?",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [],
+      "cross_segment_answer_candidate_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_CSL_001"
+      ],
+      "source_text_reference": "S01 turn 24",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question; Prabhupāda deflects within this segment, answer develops in S02.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_760525_MW_HONOLULU_S01_Q_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "760525_MW_HONOLULU_S01_T031",
+      "question_text_or_pointer": "Should persons trying to cut down appetite eat cool foods?",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [],
+      "cross_segment_answer_candidate_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_CSL_002"
+      ],
+      "source_text_reference": "S01 turn 31",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit audience question; answered only with 'Hmm?' here, developed in S02.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_760525_MW_HONOLULU_S01_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "answered_by_turn_id": "760525_MW_HONOLULU_S01_T003",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_CL_002"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turn 3",
+      "confidence_score_percent": 70,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Prabhupāda redirects the moon/desert question to the point that scientists never went to the moon.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_760525_MW_HONOLULU_S01_ANS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760525_MW_HONOLULU_S01"
+      ],
+      "answered_by_turn_id": "760525_MW_HONOLULU_S01_T019",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_Q_004"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_760525_MW_HONOLULU_S01_CL_008"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turns 19, 21",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda confirms volcano eruption and gives the term varuvāgni.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_760525_MW_HONOLULU_S01_CSL_001",
+      "link_type": "question_answered_by",
+      "from_node_id": "LECTURE_760525_MW_HONOLULU_S01_Q_002",
+      "to_segment_id": "760525_MW_HONOLULU_S02",
+      "to_reference_hint": "Prabhupāda: 'No. Less is not spiritual. Whatever you want to eat... Machine is going on by the order of God.' (eating/fire discussion continues in S02)",
+      "evidence_span_or_pointer": "S01 turn 24 question; deflected with 'You know everything?' / 'Then?' and taken up in S02.",
+      "confidence_score_percent": 65,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Topic of increasing/regulating the digestive fire and eating continues into S02; exact answer boundary needs the linking pass.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_760525_MW_HONOLULU_S01_CSL_002",
+      "link_type": "question_answered_by",
+      "from_node_id": "LECTURE_760525_MW_HONOLULU_S01_Q_003",
+      "to_segment_id": "760525_MW_HONOLULU_S02",
+      "to_reference_hint": "Prabhupāda opens S02: 'No. Less is not spiritual. Whatever you want to eat, your food must be...'",
+      "evidence_span_or_pointer": "S01 turn 31 ('cut down appetite... cool foods?') answered only 'Hmm?' here; S02 turn 1 is the direct continuation/answer.",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The segment break falls between the question and its answer; the first S02 turn directly responds.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_760525_MW_HONOLULU_S01_CSL_003",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_760525_MW_HONOLULU_S01_CL_011",
+      "to_segment_id": "760525_MW_HONOLULU_S03",
+      "to_reference_hint": "In S03 the fire/heat theme continues with kāmāgni (lust as fire) and the modes of nature.",
+      "evidence_span_or_pointer": "Digestive/bodily fire discussion (S01) is extended to lust-as-fire and the guṇas in S03.",
+      "confidence_score_percent": 60,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Thematic continuity of 'fire' across segments; not a direct question-answer link.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "One candidate new domain (Vedic physiology / Āyurveda-health) is proposed; the segment's treatment of digestive fire, agni-māṁda, and bodily appetite is not well covered by the registered domains.",
+    "proposed_domains": [
+      {
+        "proposed_domain_id": "VEDIC_PHYSIOLOGY_AND_HEALTH",
+        "domain_description": "Vedic/Āyurvedic physiology and health: the digestive fire, appetite, bodily secretions, and the body as a divinely-run machine.",
+        "trigger_terms": [
+          "digestion",
+          "appetite",
+          "agni-māṁda",
+          "fire within the stomach",
+          "secretion",
+          "blood",
+          "yantra"
+        ],
+        "typical_nodes": [
+          "Concept_DigestiveFire",
+          "Concept_Agnimanda",
+          "Concept_Appetite",
+          "Concept_BodyAsMachine"
+        ],
+        "typical_relationships": [
+          "CAUSES",
+          "SUBORDINATE_TO",
+          "MANIFESTS_AS"
+        ],
+        "example_source_refs": [
+          "S01 turn 23",
+          "S01 turn 30"
+        ],
+        "reviewer_type_needed": "other",
+        "reason_for_addition": "The registered domains (Psychology, Ontology, etc.) do not specifically cover Āyurvedic physiology/health, which is a distinct and recurring field in the corpus.",
+        "source_text_reference": "S01 turns 23, 30",
+        "evidence_span_or_pointer": "'There is fire within the stomach... That helps digestion... agni-māṁda, less temperature of the fire'; 'Appetite is increased on account of the fire. The fire creates different secretion, blood.'",
+        "confidence_score_percent": 60,
+        "senior_review_required": false,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [
+      {
+        "proposed_relationship_type": "DISTANT_FROM",
+        "description": "Expresses a spatial/astronomical distance relationship between two celestial bodies or locations.",
+        "direction_rule": "body_A -> is at stated distance from -> body_B",
+        "closest_existing_relationship_type": "DISTINCT_FROM",
+        "reason_for_addition": "DISTINCT_FROM captures ontological difference, not measured spatial distance, which cosmology statements require.",
+        "example_edges_in_this_target_segment": [
+          "Concept_Moon DISTANT_FROM Concept_Sun"
+        ],
+        "source_text_reference": "S01 turn 17",
+        "evidence_span_or_pointer": "'Moon that is far away from the sun, 1,600,000.'",
+        "confidence_score_percent": 62,
+        "senior_review_required": false,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      },
+      {
+        "proposed_relationship_type": "LOCATED_AT_CENTER_OF",
+        "description": "Places an entity at (or near) the center of a larger spatial whole.",
+        "direction_rule": "entity -> is located at the center of -> containing_space",
+        "closest_existing_relationship_type": "PART_OF",
+        "reason_for_addition": "PART_OF does not express central positioning, which cosmology descriptions assert.",
+        "example_edges_in_this_target_segment": [
+          "Concept_Sun LOCATED_AT_CENTER_OF Concept_MaterialUniverse"
+        ],
+        "source_text_reference": "S01 turn 15",
+        "evidence_span_or_pointer": "'Diameter of the universe. Sun is almost in the middle.'",
+        "confidence_score_percent": 62,
+        "senior_review_required": false,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": [
+      {
+        "observation_id": "LECTURE_760525_MW_HONOLULU_S01_OBS_001",
+        "observation": "The segment repeatedly uses 'fire' as a cross-domain organizing metaphor — fire in the sea (varuvāgni), fire in the earth, fire in the stomach — and the lecture later extends it to lust-as-fire (kāmāgni) in S03.",
+        "why_not_captured": "The schema models individual analogies but not a recurring cross-segment metaphor theme as a first-class object.",
+        "suggested_handling": "cross_verse_link",
+        "source_text_reference": "S01 turns 17-30",
+        "evidence_span_or_pointer": "varuvāgni (fire in water), fire within the earth, fire within the stomach; cf. kāmāgni in S03.",
+        "confidence_score_percent": 58,
+        "senior_review_required": false,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ]
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_760525_MW_HONOLULU_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Segment-scoped nodes use the LECTURE_760525_MW_HONOLULU_S01_ prefix; concept nodes use canonical Concept_ IDs (registry merge_candidates) as permitted by the global concept registry rule."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "REL_015, REL_016, REL_018 use non-standard verbs (DISTANT_FROM, LOCATED_AT_CENTER_OF, ANALOGOUS_TO) — direction is valid but verb vocabulary needs registry review.",
+      "REL_023 (Concept_Agnimanda SUBORDINATE_TO Concept_DigestiveFire) is a structural inference."
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "Cosmological distance figures and the refutation of the moon landing are context-bound polemical statements; treat as P0C conversational support, not as independently definable siddhānta."
+    ],
+    "risk_level": "low",
+    "senior_review_required": false,
+    "safe_rewording_suggestion": "Present these as Śrīla Prabhupāda's conversational critique of modern scientific claims and as Bhāgavatam-based cosmology, not as settled doctrinal measurements.",
+    "notes": "No rasa, guru-tattva, jīva-tattva or intimate-līlā material in this segment."
+  },
+  "repair_log": [
+    {
+      "issue_type": "authority_normalization",
+      "original_value": "speaker_turns authority_code = P0B",
+      "corrected_value": "P0C (all emitted nodes)",
+      "reason": "Manifest/metadata authority_profile for this morning walk is P0C; the 'Authority is INHERITED, never chosen' rule requires P0C for RC/MW/IV units (can_define_siddhanta=false).",
+      "review_required": true
+    }
+  ],
+  "postprocessing_status": "AUTO_REPAIRS_APPLIED_NEEDS_REVIEW",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Verify exact scriptural passages (BG verse for 'yantra'; SB Fifth Canto distances; Āyurvedic source for agni-māṁda).",
+      "Confirm Sanskrit transcriptions varuvāgni (vaḍavāgni?) and agni-māṁda (agni-māndya?).",
+      "Reconcile the P0C vs P0B authority discrepancy between manifest and supplied speaker_turns."
+    ],
+    "minor_improvements": [
+      "Register or map the non-standard relationship verbs DISTANT_FROM, LOCATED_AT_CENTER_OF, ANALOGOUS_TO.",
+      "Populate char offsets / timestamps when available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

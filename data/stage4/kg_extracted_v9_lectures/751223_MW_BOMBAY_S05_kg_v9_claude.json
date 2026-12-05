@@ -1,0 +1,4339 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_751223_MW_BOMBAY_S05",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "751223_MW_BOMBAY_S05",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "751223_MW_BOMBAY.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_751223_MW_BOMBAY_S05",
+    "lecture_id": "751223_MW_BOMBAY",
+    "title": "Morning Walk",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "751223_MW_BOMBAY_S05",
+    "segment_index": 5,
+    "total_segments": 10,
+    "previous_segment_id": "751223_MW_BOMBAY_S04",
+    "next_segment_id": "751223_MW_BOMBAY_S06",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 751223_MW_BOMBAY_S05>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 751223_MW_BOMBAY_S05>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "Primarily English with quoted Sanskrit verses (BG/SB) and bracketed Hindi conversations not transcribed.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda",
+    "section_type": "lecture_segment",
+    "date": "1975-12-23",
+    "place": "Bombay",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "751223_MW_BOMBAY / segment S05",
+    "canonical_source_reference": "Morning Walk, Bombay, December 23, 1975, segment 5",
+    "raw_text_ref": "LECTURE_751223_MW_BOMBAY_S05 target-segment text",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": "KCKE pipeline",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": "751223_MW_BOMBAY_S05",
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "751223_MW_BOMBAY",
+    "lecture_title": "Morning Walk",
+    "date_iso": "1975-12-23",
+    "location": "Bombay",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "751223_MW_BOMBAY_S05",
+    "segment_index": 5,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Target segment S05 of Morning Walk, Bombay, 1975-12-23 (see target markers).",
+    "verse_refs": [
+      "SB_1_1_1",
+      "BG_7_16",
+      "BG_7_15",
+      "BG_15_6",
+      "BG_8_19"
+    ],
+    "segment_discussed_refs": [
+      "BG_7_16",
+      "BG_7_15",
+      "SB_1_1_1",
+      "BG_15_6",
+      "BG_8_19"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [
+      "BG_7_16",
+      "BG_7_15",
+      "SB_1_1_1",
+      "BG_15_6",
+      "BG_8_19"
+    ],
+    "basis_ref_confidence_score_percent": 85,
+    "speaker_turns": [
+      {
+        "turn_id": "751223_MW_BOMBAY_S05_T001",
+        "speaker": "Harikeśa",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No. We made the wrong turn. [break]",
+        "source_text_reference": "S05 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751223_MW_BOMBAY_S05_T002",
+        "speaker": "Devotee",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "I can go first. [break]",
+        "source_text_reference": "S05 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751223_MW_BOMBAY_S05_T003",
+        "speaker": "Lokanātha",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "...window glass.",
+        "source_text_reference": "S05 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751223_MW_BOMBAY_S05_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That is called māyā... teaching on reflection/mirage, Śaṅkara's jagat mithyā, spiritual world as real, SB 1.1.1, BG 15.6, BG 8.19, people rejecting the next world. (full text in target segment)",
+        "source_text_reference": "S05 turn 4 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751223_MW_BOMBAY_S05_T005",
+        "speaker": "Devotee",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "They think it's too imaginary.",
+        "source_text_reference": "S05 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751223_MW_BOMBAY_S05_T006",
+        "speaker": "Harikeśa",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Post-dated check.",
+        "source_text_reference": "S05 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751223_MW_BOMBAY_S05_T007",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "clarification",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "And.. Not post-dated. That is real check, but he does not know. He refuses real check. That is not post-dated check; it is real check.",
+        "source_text_reference": "S05 turn 7 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751223_MW_BOMBAY_S05_T008",
+        "speaker": "Harikeśa",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Well, they might say that we're always...",
+        "source_text_reference": "S05 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751223_MW_BOMBAY_S05_T009",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "clarification",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "They might say, that is another thing.",
+        "source_text_reference": "S05 turn 9 (Prabhupāda)",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "751223_MW_BOMBAY_S05",
+    "paragraphs": [
+      {
+        "paragraph_id": "751223_MW_BOMBAY_S05_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "BG 7.16 verse recitation and explanation of four kinds of pious men approaching Viṣṇu; BG 7.15 on the impious who do not approach.",
+        "source_text_reference": "S05 opening (Prabhupāda, pre-break)",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "751223_MW_BOMBAY_S05_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "Prabhupāda's teaching on māyā, reflection, mirage, Śaṅkara's jagat mithyā, the real spiritual world, SB 1.1.1, BG 15.6, BG 8.19, and people's rejection of the next world.",
+        "source_text_reference": "S05 turn 4 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "751223_MW_BOMBAY_S05_P003",
+        "paragraph_number": 3,
+        "paragraph_text_or_pointer": "Post-dated check correction: Kṛṣṇa consciousness is a real, not deferred, benefit.",
+        "source_text_reference": "S05 turn 7 (Prabhupāda)",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_751223_MW_BOMBAY_S05",
+      "node_type": "LectureSegment",
+      "label": "Morning Walk Bombay 1975-12-23 segment 5",
+      "work_id": "751223_MW_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 5,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_7_16",
+        "BG_7_15",
+        "SB_1_1_1",
+        "BG_15_6",
+        "BG_8_19"
+      ],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "parent_node_id": "751223_MW_BOMBAY",
+      "source_text_reference": "S05 target segment",
+      "canonical_source_reference": "Morning Walk, Bombay, Dec 23 1975, segment 5",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity directly given in input manifest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_751223_MW_BOMBAY_S05_T004",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn (māyā / two worlds)",
+      "work_id": "751223_MW_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_1_1_1",
+        "BG_15_6",
+        "BG_8_19"
+      ],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "parent_node_id": "LECTURE_751223_MW_BOMBAY_S05",
+      "source_text_reference": "S05 turn 4",
+      "canonical_source_reference": "Morning Walk, Bombay, Dec 23 1975, segment 5, Prabhupāda turn",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; content touches Māyāvāda, hence senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_751223_MW_BOMBAY_S05_T007",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda clarification turn (real check)",
+      "work_id": "751223_MW_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 7,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "parent_node_id": "LECTURE_751223_MW_BOMBAY_S05",
+      "source_text_reference": "S05 turn 7",
+      "canonical_source_reference": "Morning Walk, Bombay, Dec 23 1975, segment 5, Prabhupāda turn",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_751223_MW_BOMBAY_S05_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "They are also good, pious... Here, although he goes to Viṣṇu for some material benefit, he is pious.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_16"
+      ],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "parent_ref": "751223_MW_BOMBAY_S05_P001",
+      "parent_paragraph_id": "751223_MW_BOMBAY_S05_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Those who approach Viṣṇu — even the distressed and those desiring material benefit (ārta, arthārthī) — are pious (sukṛtina), as stated in BG 7.16.",
+      "source_text_reference": "S05 opening (BG 7.16 explanation)",
+      "summary": "Four kinds who approach Viṣṇu, even for material gain, are pious.",
+      "answers_questions": [
+        "Who is pious in approaching Viṣṇu?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Theology / Bhagavat-tattva",
+        "Ethics and Character"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with verse support.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_751223_MW_BOMBAY_S05_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "And one who does not go to Viṣṇu for any reason, they are most sinful... Na māṁ duṣkṛtino mūḍhāḥ prapadyante narādhamāḥ... Those who are impious, sinful, they do not go.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_15"
+      ],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "parent_ref": "751223_MW_BOMBAY_S05_P001",
+      "parent_paragraph_id": "751223_MW_BOMBAY_S05_P001",
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Those who never approach Viṣṇu are the most sinful (duṣkṛtina, narādhama), per BG 7.15.",
+      "source_text_reference": "S05 opening (BG 7.15 explanation)",
+      "summary": "The impious do not approach Viṣṇu and are most sinful.",
+      "answers_questions": [
+        "Who does not approach Viṣṇu?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ethics and Character"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with verse support.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_751223_MW_BOMBAY_S05_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "That is called māyā. The light is here, but it appears light is there. This is called māyā.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "parent_ref": "751223_MW_BOMBAY_S05_P002",
+      "parent_paragraph_id": "751223_MW_BOMBAY_S05_P002",
+      "chunk_sequence_number": 3,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Māyā is defined through reflection: the light is actually here, but it appears to be elsewhere — the reflection is mistaken for the real.",
+      "source_text_reference": "S05 turn 4",
+      "summary": "Definition of māyā as misperception via reflection.",
+      "answers_questions": [
+        "What is māyā?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Consciousness Studies",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_REL_012"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated definition-by-example.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_751223_MW_BOMBAY_S05_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "The real world is the spiritual world, and here it is simply a reflection. But we are taking this is real world, and spiritual, there is no spiritual.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "parent_ref": "751223_MW_BOMBAY_S05_P002",
+      "parent_paragraph_id": "751223_MW_BOMBAY_S05_P002",
+      "chunk_sequence_number": 4,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "The spiritual world is the real world; the material world is only its reflection, yet people mistake the material world for real and deny the spiritual.",
+      "source_text_reference": "S05 turn 4",
+      "summary": "Spiritual world is real; material world is reflection.",
+      "answers_questions": [
+        "Which world is real?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Cosmology",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated ontological claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_751223_MW_BOMBAY_S05_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So Śaṅkarācārya said that this world is false, jagat mithyā. So, but brahma satya, he gave the same information. But we are taking this jagat satya, and there is no spiritual world. This is the defect.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "parent_ref": "751223_MW_BOMBAY_S05_P002",
+      "parent_paragraph_id": "751223_MW_BOMBAY_S05_P002",
+      "chunk_sequence_number": 5,
+      "chunk_type": "MODERN_CRITIQUE",
+      "chunk_text_or_pointer": "Śaṅkarācārya stated 'brahma satya jagat mithyā'; Prabhupāda notes he gave correct information that Brahman is real, but the defect is people take the material world as real (jagat satya) and deny the existence of the spiritual world.",
+      "source_text_reference": "S05 turn 4",
+      "summary": "Critique of the Māyāvāda defect: denying the spiritual world.",
+      "answers_questions": [
+        "What is the defect in the Māyāvāda position?"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Hermeneutics and Interpretation",
+        "Ontology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_REL_014"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated but Māyāvāda-sensitive, requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_751223_MW_BOMBAY_S05_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "...the mirage. The foolish animal goes after the water in the desert, but there is no water... But that does not mean there is no water anywhere else... Similarly, this material world is false, but that does not mean there is no spiritual world.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "parent_ref": "751223_MW_BOMBAY_S05_P002",
+      "parent_paragraph_id": "751223_MW_BOMBAY_S05_P002",
+      "chunk_sequence_number": 6,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "Mirage analogy: a foolish animal chases false water in the desert; the water is unreal there but exists elsewhere — so the material world being false does not negate the real spiritual world.",
+      "source_text_reference": "S05 turn 4",
+      "summary": "Mirage analogy for the false material world vs the real spiritual world.",
+      "answers_questions": [
+        "Does the world being false mean nothing is real?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_REL_015"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy clearly stated with its teaching point.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_751223_MW_BOMBAY_S05_IC_007",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "...satyaṁ paraṁ dhīmahi SB 1.1.1. Vyāsadeva offers his respect to the real truth, satyaṁ paraṁ dhīmahi, where there is no mirage, there is no false water; real water.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "parent_ref": "751223_MW_BOMBAY_S05_P002",
+      "parent_paragraph_id": "751223_MW_BOMBAY_S05_P002",
+      "chunk_sequence_number": 7,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "SB 1.1.1: Vyāsadeva offers respect to the Supreme Truth (satyaṁ paraṁ dhīmahi), free from all illusion/mirage — the real reality.",
+      "source_text_reference": "S05 turn 4 (SB 1.1.1)",
+      "summary": "SB 1.1.1 establishes the illusion-free Supreme Truth.",
+      "answers_questions": [
+        "What truth does Vyāsadeva meditate on?"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted and explained in-segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_751223_MW_BOMBAY_S05_IC_008",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "And Kṛṣṇa gives the same information = yad gatvā na nivartante tad dhāma paramaṁ mama Bg. 15.6. 'That is My real abode, where if you go you don't come back.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_15_6"
+      ],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "parent_ref": "751223_MW_BOMBAY_S05_P002",
+      "parent_paragraph_id": "751223_MW_BOMBAY_S05_P002",
+      "chunk_sequence_number": 8,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "BG 15.6: Kṛṣṇa's supreme abode is that from which, having gone, one does not return.",
+      "source_text_reference": "S05 turn 4 (BG 15.6)",
+      "summary": "BG 15.6 — the supreme non-returning abode.",
+      "answers_questions": [
+        "What is Kṛṣṇa's real abode?"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Soteriology",
+        "Cosmology"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted and paraphrased in-segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_751223_MW_BOMBAY_S05_IC_009",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "And so long you are in this material world, bhūtvā bhūtvā pralīyate Bg. 8.19, you accept one body, suffer or enjoy... and again accept another body, tathā dehāntara praptir. This is going on.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_8_19"
+      ],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "parent_ref": "751223_MW_BOMBAY_S05_P002",
+      "parent_paragraph_id": "751223_MW_BOMBAY_S05_P002",
+      "chunk_sequence_number": 9,
+      "chunk_type": "PROCESS_STEP",
+      "chunk_text_or_pointer": "BG 8.19: in the material world the soul repeatedly takes a body, suffers or 'enjoys', gives it up, and accepts another body (transmigration) — there is no real enjoyment.",
+      "source_text_reference": "S05 turn 4 (BG 8.19)",
+      "summary": "Repeated birth-death and transmigration in the material world.",
+      "answers_questions": [
+        "What happens repeatedly in the material world?"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_009"
+      ],
+      "relationship_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_REL_008"
+      ],
+      "process_chain_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted and explained; sequence present.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_751223_MW_BOMBAY_S05_IC_010",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Therefore they do not understand when you speak of the other world... if you speak of this world, 'I'll make you happy in this world,' thousands and millions will follow you. And as soon as you say... 'happy in the next world,' 'These are all nonsense, crazy fellow!'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "parent_ref": "751223_MW_BOMBAY_S05_P002",
+      "parent_paragraph_id": "751223_MW_BOMBAY_S05_P002",
+      "chunk_sequence_number": 10,
+      "chunk_type": "MODERN_CRITIQUE",
+      "chunk_text_or_pointer": "People readily follow promises of happiness in this world but dismiss teaching about happiness in the next world as nonsense.",
+      "source_text_reference": "S05 turn 4",
+      "summary": "People accept this-worldly promises, reject next-world teaching.",
+      "answers_questions": [
+        "Why do people reject spiritual teaching?"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Psychology",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_010"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated observation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_751223_MW_BOMBAY_S05_IC_011",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "And.. Not post-dated. That is real check, but he does not know. He refuses real check. That is not post-dated check; it is real check.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "parent_ref": "751223_MW_BOMBAY_S05_P003",
+      "parent_paragraph_id": "751223_MW_BOMBAY_S05_P003",
+      "chunk_sequence_number": 11,
+      "chunk_type": "APPLICATION",
+      "chunk_text_or_pointer": "Kṛṣṇa consciousness / the spiritual benefit is a real (immediately valid) check, not a deferred post-dated check; people refuse this real benefit out of ignorance.",
+      "source_text_reference": "S05 turn 7",
+      "summary": "Spiritual benefit is a real, not post-dated, check.",
+      "answers_questions": [
+        "Is the spiritual benefit deferred?"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Bhakti Science"
+      ],
+      "evidence_type": "APPLICATION",
+      "claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_011"
+      ],
+      "relationship_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_REL_016"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated correction of an audience metaphor.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_751223_MW_BOMBAY_S05_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "māyā",
+      "legacy_transliteration": "maya",
+      "base_form": "māyā",
+      "english_gloss": "illusion; the illusory energy by which the reflection is mistaken for the real",
+      "grammar_note": null,
+      "source_text_reference": "S05 turn 4",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Maya"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken and defined in-segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_751223_MW_BOMBAY_S05_ST_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "jagat mithyā",
+      "legacy_transliteration": "jagat mithya",
+      "base_form": "jagat-mithyā",
+      "english_gloss": "the world is false (Advaita/Māyāvāda formula)",
+      "grammar_note": null,
+      "source_text_reference": "S05 turn 4",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Mayavada"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_751223_MW_BOMBAY_S05_ST_003"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted formula; Māyāvāda-sensitive.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_751223_MW_BOMBAY_S05_ST_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "brahma satya",
+      "legacy_transliteration": "brahma satya",
+      "base_form": "brahma-satya",
+      "english_gloss": "Brahman is real/truth",
+      "grammar_note": null,
+      "source_text_reference": "S05 turn 4",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Brahman"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_751223_MW_BOMBAY_S05_ST_002"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted formula.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_751223_MW_BOMBAY_S05_ST_004",
+      "applies_to_verse_ids": [
+        "BG_8_19"
+      ],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "dehāntara-prāptiḥ",
+      "legacy_transliteration": "dehantara praptir",
+      "base_form": "dehāntara-prāpti",
+      "english_gloss": "attainment of another body; transmigration",
+      "grammar_note": null,
+      "source_text_reference": "S05 turn 4",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Transmigration"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Spoken term echoing BG 2.13.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Maya",
+      "label": "Māyā (illusion)",
+      "type": "ontological_entity",
+      "aliases": [
+        "illusion",
+        "illusory energy"
+      ],
+      "sanskrit_labels": [
+        "māyā"
+      ],
+      "description": "The illusory energy by which a reflection is mistaken for the real; the material world appears real while the spiritual reality is unseen.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751223_MW_BOMBAY_S05_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_751223_MW_BOMBAY_S05_ST_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Maya",
+        "Concept_IllusoryEnergy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Central concept directly defined in-segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualWorld",
+      "label": "Spiritual world (real world)",
+      "type": "theological_entity",
+      "aliases": [
+        "spiritual realm",
+        "real world"
+      ],
+      "sanskrit_labels": [],
+      "description": "The real, eternal spiritual world of which the material world is only a reflection; the actual reality that materialists deny.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751223_MW_BOMBAY_S05_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_004"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpiritualWorld",
+        "Concept_Vaikuntha"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly affirmed as the real world.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialWorld",
+      "label": "Material world (reflection)",
+      "type": "ontological_entity",
+      "aliases": [
+        "material realm",
+        "false world",
+        "reflection"
+      ],
+      "sanskrit_labels": [
+        "jagat"
+      ],
+      "description": "The temporary material world, described as a false reflection of the spiritual world, mistaken by the conditioned as real.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751223_MW_BOMBAY_S05_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_004"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialWorld"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly described as a reflection.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SupremeAbode",
+      "label": "Supreme abode (dhāma paramaṁ)",
+      "type": "theological_entity",
+      "aliases": [
+        "Kṛṣṇa's abode",
+        "paramaṁ dhāma"
+      ],
+      "sanskrit_labels": [
+        "dhāma paramaṁ mama"
+      ],
+      "description": "Kṛṣṇa's supreme spiritual abode from which, having gone, one does not return (BG 15.6).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 4",
+        "BG_15_6"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751223_MW_BOMBAY_S05_IC_008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SupremeAbode",
+        "Concept_SpiritualWorld"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Supported by quoted BG 15.6.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Transmigration",
+      "label": "Transmigration of the soul",
+      "type": "process",
+      "aliases": [
+        "reincarnation",
+        "change of body"
+      ],
+      "sanskrit_labels": [
+        "dehāntara-prāpti"
+      ],
+      "description": "The repeated taking and giving up of material bodies by the soul in the material world (BG 8.19).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 4",
+        "BG_8_19"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751223_MW_BOMBAY_S05_IC_009"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_751223_MW_BOMBAY_S05_ST_004"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_EV_005"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Eschatology",
+        "Jiva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Transmigration"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Supported by quoted BG 8.19.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Sukrti",
+      "label": "Pious person (sukṛtina)",
+      "type": "domain_concept",
+      "aliases": [
+        "pious",
+        "sukṛtina"
+      ],
+      "sanskrit_labels": [
+        "sukṛtina"
+      ],
+      "description": "A pious person; even one who approaches Viṣṇu for material benefit is counted among the pious (BG 7.16).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 opening",
+        "BG_7_16"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751223_MW_BOMBAY_S05_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ethics and Character",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Sukrti"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Supported by BG 7.16.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Duskrti",
+      "label": "Impious person (duṣkṛtina / narādhama)",
+      "type": "domain_concept",
+      "aliases": [
+        "impious",
+        "duṣkṛtina",
+        "narādhama"
+      ],
+      "sanskrit_labels": [
+        "duṣkṛtina",
+        "narādhama"
+      ],
+      "description": "The most sinful, who never approach Viṣṇu (BG 7.15).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 opening",
+        "BG_7_15"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751223_MW_BOMBAY_S05_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Duskrti"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Supported by BG 7.15.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Vishnu",
+      "label": "Viṣṇu",
+      "type": "theological_entity",
+      "aliases": [
+        "Lord Viṣṇu"
+      ],
+      "sanskrit_labels": [
+        "viṣṇu"
+      ],
+      "description": "The Supreme Lord whom the pious approach; non-approach is the mark of the most sinful.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 opening"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751223_MW_BOMBAY_S05_IC_001",
+        "LECTURE_751223_MW_BOMBAY_S05_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Vishnu",
+        "Concept_Krishna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named theological entity in-segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa",
+      "type": "theological_entity",
+      "aliases": [
+        "Lord Kṛṣṇa",
+        "Supreme Personality of Godhead"
+      ],
+      "sanskrit_labels": [
+        "kṛṣṇa"
+      ],
+      "description": "The Supreme Lord who reveals His non-returning supreme abode (BG 15.6) and the nature of material existence.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751223_MW_BOMBAY_S05_IC_008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named; reveals abode.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AbsoluteTruth",
+      "label": "Supreme/Absolute Truth (satyaṁ param)",
+      "type": "theological_entity",
+      "aliases": [
+        "Supreme Truth",
+        "Absolute Truth"
+      ],
+      "sanskrit_labels": [
+        "satyaṁ paraṁ"
+      ],
+      "description": "The Supreme Truth, free from all illusion, upon which Vyāsadeva meditates (SB 1.1.1).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 4",
+        "SB_1_1_1"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751223_MW_BOMBAY_S05_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AbsoluteTruth"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Supported by SB 1.1.1.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Brahman",
+      "label": "Brahman",
+      "type": "theological_entity",
+      "aliases": [
+        "the Absolute",
+        "spirit"
+      ],
+      "sanskrit_labels": [
+        "brahma"
+      ],
+      "description": "The spiritual reality affirmed as true (brahma satya); the real referent even in Śaṅkara's formula.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751223_MW_BOMBAY_S05_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_751223_MW_BOMBAY_S05_ST_003"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_005"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Brahman"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Māyāvāda-adjacent; senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Mayavada",
+      "label": "Māyāvāda (Śaṅkara's doctrine of jagat mithyā)",
+      "type": "refuted_view",
+      "aliases": [
+        "Advaita",
+        "impersonalism"
+      ],
+      "sanskrit_labels": [
+        "jagat mithyā"
+      ],
+      "description": "The doctrine associated with Śaṅkarācārya that the world is false; Prabhupāda notes its correct element (brahma satya) but criticizes the defect of denying the spiritual world.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751223_MW_BOMBAY_S05_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_751223_MW_BOMBAY_S05_ST_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_005"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Hermeneutics and Interpretation"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Mayavada"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Sensitive Māyāvāda topic; requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Vyasadeva",
+      "label": "Vyāsadeva",
+      "type": "person",
+      "aliases": [
+        "Vyāsa",
+        "Śrīla Vyāsadeva"
+      ],
+      "sanskrit_labels": [
+        "vyāsadeva"
+      ],
+      "description": "The compiler of the Vedic literature who, in SB 1.1.1, offers respect to the illusion-free Supreme Truth.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 4",
+        "SB_1_1_1"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751223_MW_BOMBAY_S05_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Scriptural Citation Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Vyasadeva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named person tied to SB 1.1.1.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Shankaracarya",
+      "label": "Śaṅkarācārya",
+      "type": "person",
+      "aliases": [
+        "Śaṅkara",
+        "Ādi Śaṅkara"
+      ],
+      "sanskrit_labels": [
+        "śaṅkarācārya"
+      ],
+      "description": "The Advaita teacher cited as having said 'brahma satya jagat mithyā'.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751223_MW_BOMBAY_S05_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_751223_MW_BOMBAY_S05_ST_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_005"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Shankaracarya"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named; Māyāvāda context.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_751223_MW_BOMBAY_S05_CL_001",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "They are also good, pious... although he goes to Viṣṇu for some material benefit, he is pious.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_16"
+      ],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "claim_text": "Those who approach Viṣṇu, even the distressed and those seeking material benefit, are counted among the pious (sukṛtina).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 opening (BG 7.16 explanation)",
+      "basis_chunk_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement with BG 7.16 support.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751223_MW_BOMBAY_S05_CL_002",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "one who does not go to Viṣṇu for any reason, they are most sinful... Those who are impious, sinful, they do not go.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_15"
+      ],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "claim_text": "Those who never approach Viṣṇu are the most sinful (duṣkṛtina / narādhama).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 opening (BG 7.15 explanation)",
+      "basis_chunk_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_EV_002"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement with BG 7.15 support.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751223_MW_BOMBAY_S05_CL_003",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "That is called māyā. The light is here, but it appears light is there. This is called māyā.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "claim_text": "Māyā is the condition in which the real (the light) is here, yet it appears to be elsewhere — the reflection mistaken for the real.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 turn 4",
+      "basis_chunk_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Direct definition-by-example.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751223_MW_BOMBAY_S05_CL_004",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The real world is the spiritual world, and here it is simply a reflection.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "claim_text": "The spiritual world is the real world; the material world is merely a reflection of it, though people mistakenly take the material world as real and deny the spiritual.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 turn 4",
+      "basis_chunk_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Direct ontological statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751223_MW_BOMBAY_S05_CL_005",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Śaṅkarācārya said... jagat mithyā... but brahma satya, he gave the same information. But we are taking this jagat satya, and there is no spiritual world. This is the defect.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "claim_text": "Śaṅkarācārya stated 'brahma satya jagat mithyā'; the correct portion is that Brahman is real, but the defect is that people take the material world as real and deny the spiritual world's existence.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 turn 4",
+      "basis_chunk_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_IC_005"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct but Māyāvāda-sensitive; senior review required.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751223_MW_BOMBAY_S05_CL_006",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "this material world is false, but that does not mean there is no spiritual world. The water is somewhere else.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "claim_text": "The material world being false does not imply there is no spiritual world; just as mirage water is false yet real water exists elsewhere, the real spiritual world exists.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 turn 4",
+      "basis_chunk_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_IC_006"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated via analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751223_MW_BOMBAY_S05_CL_007",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Vyāsadeva offers his respect to the real truth, satyaṁ paraṁ dhīmahi, where there is no mirage, there is no false water; real water.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "claim_text": "In SB 1.1.1 Vyāsadeva offers respect to the Supreme Truth (satyaṁ paraṁ dhīmahi), which is free from all illusion and is the real reality.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 turn 4 (SB 1.1.1)",
+      "basis_chunk_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_IC_007"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_EV_006"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Supported by quoted SB 1.1.1.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751223_MW_BOMBAY_S05_CL_008",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "yad gatvā na nivartante tad dhāma paramaṁ mama... 'That is My real abode, where if you go you don't come back.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_15_6"
+      ],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "claim_text": "Kṛṣṇa's supreme abode (BG 15.6) is that place from which, having gone, one never returns to the material world.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 turn 4 (BG 15.6)",
+      "basis_chunk_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_IC_008"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Supported by quoted BG 15.6.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751223_MW_BOMBAY_S05_CL_009",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "bhūtvā bhūtvā pralīyate... you accept one body, suffer or enjoy... and again accept another body, tathā dehāntara praptir.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_8_19"
+      ],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "claim_text": "In the material world (BG 8.19) the soul repeatedly takes a body, suffers or 'enjoys', gives it up, and takes another body — transmigration continues without real enjoyment.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 turn 4 (BG 8.19)",
+      "basis_chunk_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_IC_009"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_EV_005"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Supported by quoted BG 8.19.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751223_MW_BOMBAY_S05_CL_010",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "if you speak of this world... thousands and millions will follow you. And as soon as you say... happy in the next world... 'nonsense, crazy fellow!'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "claim_text": "People readily follow those who promise happiness in this world but dismiss as nonsense any teaching about happiness in the next world.",
+      "claim_type": "psychological",
+      "source_text_reference": "S05 turn 4",
+      "basis_chunk_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_IC_010"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct observational statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751223_MW_BOMBAY_S05_CL_011",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Not post-dated. That is real check, but he does not know. He refuses real check.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "claim_text": "The spiritual benefit offered is a real (immediately valid) check, not a deferred post-dated one; people refuse this real benefit out of ignorance.",
+      "claim_type": "practical",
+      "source_text_reference": "S05 turn 7",
+      "basis_chunk_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_IC_011"
+      ],
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct correction of audience metaphor.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_751223_MW_BOMBAY_S05_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "LECTURE_751223_MW_BOMBAY_S05",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_751223_MW_BOMBAY_S05_T004",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S05 turn 4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751223_MW_BOMBAY_S05_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "LECTURE_751223_MW_BOMBAY_S05_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_751223_MW_BOMBAY_S05_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 turn 4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda states the māyā definition.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751223_MW_BOMBAY_S05_REL_003",
+      "applies_to_verse_ids": [
+        "SB_1_1_1",
+        "BG_15_6",
+        "BG_8_19"
+      ],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "LECTURE_751223_MW_BOMBAY_S05_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_751223_MW_BOMBAY_S05_CIT_003",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S05 turn 4 (SB 1.1.1)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "SB 1.1.1 quoted in the turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751223_MW_BOMBAY_S05_REL_004",
+      "applies_to_verse_ids": [
+        "BG_7_16"
+      ],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "LECTURE_751223_MW_BOMBAY_S05_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_751223_MW_BOMBAY_S05_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 opening (BG 7.16)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "BG 7.16 directly supports the piety claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751223_MW_BOMBAY_S05_REL_005",
+      "applies_to_verse_ids": [
+        "BG_7_15"
+      ],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "LECTURE_751223_MW_BOMBAY_S05_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_751223_MW_BOMBAY_S05_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 opening (BG 7.15)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_EV_002"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "BG 7.15 directly supports the impiety claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751223_MW_BOMBAY_S05_REL_006",
+      "applies_to_verse_ids": [
+        "SB_1_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "LECTURE_751223_MW_BOMBAY_S05_CIT_003",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_751223_MW_BOMBAY_S05_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 turn 4 (SB 1.1.1)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_EV_006"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "SB 1.1.1 supports the Supreme-Truth claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751223_MW_BOMBAY_S05_REL_007",
+      "applies_to_verse_ids": [
+        "BG_15_6"
+      ],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "LECTURE_751223_MW_BOMBAY_S05_CIT_004",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_751223_MW_BOMBAY_S05_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 turn 4 (BG 15.6)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "BG 15.6 supports the supreme-abode claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751223_MW_BOMBAY_S05_REL_008",
+      "applies_to_verse_ids": [
+        "BG_8_19"
+      ],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "LECTURE_751223_MW_BOMBAY_S05_CIT_005",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_751223_MW_BOMBAY_S05_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 turn 4 (BG 8.19)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_EV_005"
+      ],
+      "domain_tags": [
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "BG 8.19 supports transmigration claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751223_MW_BOMBAY_S05_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "LECTURE_751223_MW_BOMBAY_S05_CL_006",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_751223_MW_BOMBAY_S05_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S05 turn 4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's claim corrects the denial of the spiritual world.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751223_MW_BOMBAY_S05_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "LECTURE_751223_MW_BOMBAY_S05_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_751223_MW_BOMBAY_S05_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 turn 4 (mirage)",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Mirage analogy illustrates the false-world/real-world claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751223_MW_BOMBAY_S05_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "LECTURE_751223_MW_BOMBAY_S05_AN_002",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "Concept_Maya",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 turn 4 (reflection of light)",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Reflection analogy illustrates māyā.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751223_MW_BOMBAY_S05_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "Concept_MaterialWorld",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_Maya",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 turn 4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Inferred concept relation from the reflection teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Scoped to the segment's reflection teaching.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751223_MW_BOMBAY_S05_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "Concept_SpiritualWorld",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_MaterialWorld",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 turn 4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Real world vs reflection explicitly contrasted.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751223_MW_BOMBAY_S05_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "Concept_Shankaracarya",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_Mayavada",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 turn 4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Śaṅkara associated with the jagat-mithyā doctrine.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751223_MW_BOMBAY_S05_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "Concept_SupremeAbode",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_MaterialWorld",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 turn 4 (BG 15.6 / BG 8.19)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "No-return abode contrasted with repeated rebirth.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751223_MW_BOMBAY_S05_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "LECTURE_751223_MW_BOMBAY_S05_AN_003",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_751223_MW_BOMBAY_S05_CL_011",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 turn 7 (real check)",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Real-check analogy illustrates the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751223_MW_BOMBAY_S05_REL_017",
+      "applies_to_verse_ids": [
+        "BG_7_16"
+      ],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "Concept_Sukrti",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_Duskrti",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 opening (BG 7.16 / 7.15)",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Pious vs impious explicitly contrasted across BG 7.16/7.15.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751223_MW_BOMBAY_S05_REL_018",
+      "applies_to_verse_ids": [
+        "BG_7_16"
+      ],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "Concept_Sukrti",
+      "source_node_type": "Concept",
+      "relationship_type": "APPROACHES",
+      "target_node_id": "Concept_Vishnu",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 opening",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "The pious are described as those who approach Viṣṇu.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751223_MW_BOMBAY_S05_REL_019",
+      "applies_to_verse_ids": [
+        "SB_1_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "Concept_Vyasadeva",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_AbsoluteTruth",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 turn 4 (SB 1.1.1)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_EV_006"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Vyāsadeva is depicted as meditating on the Supreme Truth; relationship scoped to SB 1.1.1.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Direction: Vyāsadeva offers respect to / meditates on the Absolute Truth.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751223_MW_BOMBAY_S05_REL_020",
+      "applies_to_verse_ids": [
+        "BG_15_6"
+      ],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "Concept_Krishna",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_SupremeAbode",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 turn 4 (BG 15.6)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṛṣṇa declares the supreme abode as His own (BG 15.6).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Kṛṣṇa POSSESSES/reveals the supreme abode.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751223_MW_BOMBAY_S05_REL_021",
+      "applies_to_verse_ids": [
+        "BG_8_19"
+      ],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "Concept_Transmigration",
+      "source_node_type": "Concept",
+      "relationship_type": "OCCURS_IN",
+      "target_node_id": "Concept_MaterialWorld",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 turn 4 (BG 8.19)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_EV_005"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Transmigration described as occurring within the material world.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751223_MW_BOMBAY_S05_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "Concept_Brahman",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_AbsoluteTruth",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 turn 4",
+      "evidence_type": "INFERRED_FROM_SOURCE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Inferred relation between brahma satya and satyaṁ param; needs senior doctrinal review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Inferred; flagged for siddhānta review.",
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_751223_MW_BOMBAY_S05_EV_001",
+      "applies_to_verse_ids": [
+        "BG_7_16"
+      ],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S05 opening (BG 7.16 and gloss 'he is pious')",
+      "canonical_source_reference": "Bhagavad-gītā 7.16 as quoted in Morning Walk, Bombay, Dec 23 1975, segment 5",
+      "raw_text_pointer": "catur-vidhā bhajante māṁ sukṛtino'rjuna...",
+      "short_evidence_phrase": "although he goes to Viṣṇu for some material benefit, he is pious",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation plus gloss.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_751223_MW_BOMBAY_S05_EV_002",
+      "applies_to_verse_ids": [
+        "BG_7_15"
+      ],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S05 opening (BG 7.15)",
+      "canonical_source_reference": "Bhagavad-gītā 7.15 as quoted in Morning Walk, Bombay, Dec 23 1975, segment 5",
+      "raw_text_pointer": "Na māṁ duṣkṛtino mūḍhāḥ prapadyante narādhamāḥ",
+      "short_evidence_phrase": "Those who are impious, sinful, they do not go",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation plus gloss.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_751223_MW_BOMBAY_S05_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S05 turn 4 (māyā / reflection / mirage teaching)",
+      "canonical_source_reference": "Morning Walk, Bombay, Dec 23 1975, segment 5, Prabhupāda turn",
+      "raw_text_pointer": "That is called māyā... the real world is the spiritual world, and here it is simply a reflection...",
+      "short_evidence_phrase": "The real world is the spiritual world, and here it is simply a reflection",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct teaching statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_751223_MW_BOMBAY_S05_EV_004",
+      "applies_to_verse_ids": [
+        "BG_15_6"
+      ],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S05 turn 4 (BG 15.6)",
+      "canonical_source_reference": "Bhagavad-gītā 15.6 as quoted in Morning Walk, Bombay, Dec 23 1975, segment 5",
+      "raw_text_pointer": "yad gatvā na nivartante tad dhāma paramaṁ mama",
+      "short_evidence_phrase": "That is My real abode, where if you go you don't come back",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quote and paraphrase.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_751223_MW_BOMBAY_S05_EV_005",
+      "applies_to_verse_ids": [
+        "BG_8_19"
+      ],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S05 turn 4 (BG 8.19)",
+      "canonical_source_reference": "Bhagavad-gītā 8.19 as quoted in Morning Walk, Bombay, Dec 23 1975, segment 5",
+      "raw_text_pointer": "bhūtvā bhūtvā pralīyate",
+      "short_evidence_phrase": "you accept one body... and again accept another body, tathā dehāntara praptir",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quote and paraphrase.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_751223_MW_BOMBAY_S05_EV_006",
+      "applies_to_verse_ids": [
+        "SB_1_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S05 turn 4 (SB 1.1.1)",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 1.1.1 as quoted in Morning Walk, Bombay, Dec 23 1975, segment 5",
+      "raw_text_pointer": "tejo vāri-mṛdāṁ vinimayo yatra tri-sargo'mṛṣā... satyaṁ paraṁ dhīmahi",
+      "short_evidence_phrase": "Vyāsadeva offers his respect to the real truth, satyaṁ paraṁ dhīmahi",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quote and explanation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_751223_MW_BOMBAY_S05_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_7_16"
+      ],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 7.16",
+      "citation_text_or_pointer": "catur-vidhā bhajante māṁ sukṛtino'rjuna / arto 'rthārthī jijñāsur jñānī ca bharatarṣabhā",
+      "quoted_text_as_appears": "catur-vidhā bhajante māṁ\nsukṛtino'rjuna\narto 'rthārthī jijñāsur\njñānī ca bharatarṣabhā",
+      "quoted_text_iast": "catur-vidhā bhajante māṁ sukṛtino'rjuna arto 'rthārthī jijñāsur jñānī ca bharatarṣabhā",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 7.16",
+      "appears_in_paragraph_id": "751223_MW_BOMBAY_S05_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_IC_001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_Sukrti",
+        "Concept_Vishnu"
+      ],
+      "normalized_reference_candidate": "BG_7_16",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport); spoken by Kṛṣṇa",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "catur-vidhā bhajante māṁ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_7_16",
+      "linked_prabhupada_translation_node_candidate_id": "BG_7_16_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_7_16_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S05 opening",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse clearly quoted with citation marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_751223_MW_BOMBAY_S05_CIT_002",
+      "applies_to_verse_ids": [
+        "BG_7_15"
+      ],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 7.15",
+      "citation_text_or_pointer": "Na māṁ duṣkṛtino mūḍhāḥ prapadyante narādhamāḥ",
+      "quoted_text_as_appears": "Na māṁ duṣkṛtino mūḍhāḥ prapadyante narādhamāḥ",
+      "quoted_text_iast": "na māṁ duṣkṛtino mūḍhāḥ prapadyante narādhamāḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 7.15",
+      "appears_in_paragraph_id": "751223_MW_BOMBAY_S05_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_IC_002"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_Duskrti"
+      ],
+      "normalized_reference_candidate": "BG_7_15",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport); spoken by Kṛṣṇa",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "na māṁ duṣkṛtino mūḍhāḥ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_7_15",
+      "linked_prabhupada_translation_node_candidate_id": "BG_7_15_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_7_15_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S05 opening",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse partial quoted with citation marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_751223_MW_BOMBAY_S05_CIT_003",
+      "applies_to_verse_ids": [
+        "SB_1_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 1.1.1",
+      "citation_text_or_pointer": "tejo vāri-mṛdāṁ vinimayo yatra tri-sargo'mṛṣā / dhāmnā svena sadā nirasta-kuhakaṁ satyaṁ paraṁ dhīmahi",
+      "quoted_text_as_appears": "Yatra tri-sargo'mṛṣā. Tejo vāri-mṛdāṁ vinimayo yatra tri-sargo'mṛṣā. Dhāmnā svena sadā nirasta-kuhakaṁ satyaṁ paraṁ dhīmahi",
+      "quoted_text_iast": "tejo vāri-mṛdāṁ vinimayo yatra tri-sargo 'mṛṣā dhāmnā svena sadā nirasta-kuhakaṁ satyaṁ paraṁ dhīmahi",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "SB 1.1.1",
+      "appears_in_paragraph_id": "751223_MW_BOMBAY_S05_P002",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_IC_007"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_751223_MW_BOMBAY`_S05_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_AbsoluteTruth",
+        "Concept_Vyasadeva"
+      ],
+      "normalized_reference_candidate": "SB_1_1_1",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport); composed by Vyāsadeva",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "tejo vāri-mṛdāṁ vinimayo",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_1_1_1",
+      "linked_prabhupada_translation_node_candidate_id": "SB_1_1_1_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_1_1_1_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S05 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted (partial) with explicit citation marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_751223_MW_BOMBAY_S05_CIT_004",
+      "applies_to_verse_ids": [
+        "BG_15_6"
+      ],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 15.6",
+      "citation_text_or_pointer": "yad gatvā na nivartante tad dhāma paramaṁ mama",
+      "quoted_text_as_appears": "yad gatvā na nivartante tad dhāma paramaṁ mama",
+      "quoted_text_iast": "yad gatvā na nivartante tad dhāma paramaṁ mama",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "That is My real abode, where if you go you don't come back.",
+      "citation_marker_text": "Bg. 15.6",
+      "appears_in_paragraph_id": "751223_MW_BOMBAY_S05_P002",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_IC_008"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_SupremeAbode",
+        "Concept_Krishna"
+      ],
+      "normalized_reference_candidate": "BG_15_6",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport); spoken by Kṛṣṇa",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "yad gatvā na nivartante",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_15_6",
+      "linked_prabhupada_translation_node_candidate_id": "BG_15_6_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_15_6_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S05 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted with translation and citation marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_751223_MW_BOMBAY_S05_CIT_005",
+      "applies_to_verse_ids": [
+        "BG_8_19"
+      ],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 8.19",
+      "citation_text_or_pointer": "bhūtvā bhūtvā pralīyate",
+      "quoted_text_as_appears": "bhūtvā bhūtvā pralīyate",
+      "quoted_text_iast": "bhūtvā bhūtvā pralīyate",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 8.19",
+      "appears_in_paragraph_id": "751223_MW_BOMBAY_S05_P002",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_IC_009"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_Transmigration",
+        "Concept_MaterialWorld"
+      ],
+      "normalized_reference_candidate": "BG_8_19",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport); spoken by Kṛṣṇa",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "bhūtvā bhūtvā pralīyate",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_8_19",
+      "linked_prabhupada_translation_node_candidate_id": "BG_8_19_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_8_19_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S05 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Verse phrase quoted with citation marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_751223_MW_BOMBAY_S05_CIT_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Unidentified Sanskrit aphorism",
+      "source_reference": "unknown",
+      "citation_text_or_pointer": "Yathā bhāsaḥ tathā tamo",
+      "quoted_text_as_appears": "Yathā bhāsaḥ tathā tamo",
+      "quoted_text_iast": "yathā bhāsaḥ tathā tamaḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": null,
+      "appears_in_paragraph_id": "751223_MW_BOMBAY_S05_P002",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "uncertain",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_IC_004"
+      ],
+      "citation_function": "illustrates_point",
+      "supports_claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_Maya"
+      ],
+      "normalized_reference_candidate": null,
+      "quoted_source_work_type": "uncertain",
+      "quoted_source_category": "other",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "unknown",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "yathā bhāsaḥ tathā tamaḥ",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": null,
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 40,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S05 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S5",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 55,
+      "confidence_band": "very_low",
+      "confidence_reason": "Short Sanskrit phrase with no citation marker; source unverified.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S5",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_751223_MW_BOMBAY_S05_CIT_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Advaita/Māyāvāda formula (attributed to Śaṅkarācārya)",
+      "source_reference": "brahma satya jagat mithyā",
+      "citation_text_or_pointer": "jagat mithyā ... brahma satya",
+      "quoted_text_as_appears": "this world is false, jagat mithyā. So, but brahma satya",
+      "quoted_text_iast": "brahma satyaṁ jagat mithyā",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Brahman is real, the world is false.",
+      "citation_marker_text": null,
+      "appears_in_paragraph_id": "751223_MW_BOMBAY_S05_P002",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "paraphrase",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_IC_005"
+      ],
+      "citation_function": "other",
+      "supports_claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_Mayavada",
+        "Concept_Shankaracarya",
+        "Concept_Brahman"
+      ],
+      "normalized_reference_candidate": null,
+      "quoted_source_work_type": "other_sastra",
+      "quoted_source_category": "other",
+      "quoted_source_author_name": "Śaṅkarācārya (attributed)",
+      "quoted_source_tradition": "other",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "brahma satyaṁ jagat mithyā",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": null,
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 55,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S05 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S5",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 60,
+      "confidence_band": "low",
+      "confidence_reason": "Advaita formula paraphrased; non-Vaiṣṇava source, Māyāvāda-sensitive, needs verification and senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "quoted_source_authority_code": "S5",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_751223_MW_BOMBAY_S05_CIT_008",
+      "applies_to_verse_ids": [
+        "BG_2_13"
+      ],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 2.13 (phrase)",
+      "citation_text_or_pointer": "tathā dehāntara-prāptiḥ",
+      "quoted_text_as_appears": "tathā dehāntara praptir",
+      "quoted_text_iast": "tathā dehāntara-prāptiḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": null,
+      "appears_in_paragraph_id": "751223_MW_BOMBAY_S05_P002",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "allusion",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_IC_009"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_Transmigration"
+      ],
+      "normalized_reference_candidate": "BG_2_13",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport); spoken by Kṛṣṇa",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "tathā dehāntara-prāptiḥ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_2_13",
+      "linked_prabhupada_translation_node_candidate_id": "BG_2_13_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_2_13_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 75,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S05 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 75,
+      "confidence_band": "medium",
+      "confidence_reason": "Phrase alludes to BG 2.13 'tathā dehāntara-prāptiḥ' without explicit marker in this segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_751223_MW_BOMBAY_S05_AN_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "lecture_analogy",
+      "title_or_label": "Mirage water in the desert",
+      "source_domain": "desert mirage / false water",
+      "target_domain": "material world vs real spiritual world",
+      "analogy_summary": "A foolish animal chases water in a desert mirage where there is no water; yet that does not mean water does not exist elsewhere. Likewise the material world is false, but the real spiritual world exists elsewhere.",
+      "illustrates_claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_MaterialWorld",
+        "Concept_SpiritualWorld",
+        "Concept_Maya"
+      ],
+      "source_text_reference": "S05 turn 4",
+      "limitations": "The analogy conveys falsity-with-a-real-counterpart; it should not be pressed to imply the material world has no existence at all or that the spiritual world is merely 'water somewhere' physically.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy explicitly stated with its teaching point.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "LECTURE_751223_MW_BOMBAY_S05_AN_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "lecture_analogy",
+      "title_or_label": "Reflection of light",
+      "source_domain": "light that appears to be elsewhere (reflection)",
+      "target_domain": "māyā / misperception of reality",
+      "analogy_summary": "The light is actually here, but it appears to be there — this misperception of a reflection as the real thing is māyā.",
+      "illustrates_claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_Maya"
+      ],
+      "source_text_reference": "S05 turn 4",
+      "limitations": "Illustrates misplacement of reality; does not model every feature of the illusory energy.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy explicitly stated.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "LECTURE_751223_MW_BOMBAY_S05_AN_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Real check vs post-dated check",
+      "source_domain": "banking / a bank check",
+      "target_domain": "the benefit of Kṛṣṇa consciousness / the next world",
+      "analogy_summary": "Responding to the audience metaphor of a 'post-dated check', Prabhupāda says the spiritual benefit is a real (currently valid) check, not a deferred one; people refuse the real check out of ignorance.",
+      "illustrates_claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_011"
+      ],
+      "related_concept_ids": [
+        "Concept_SpiritualWorld"
+      ],
+      "source_text_reference": "S05 turn 6 (audience) and turn 7 (Prabhupāda)",
+      "limitations": "The audience framing ('post-dated') is explicitly rejected; the analogy is used in corrected form only.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Comparison stated and corrected by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_751223_MW_BOMBAY_S05_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "The material world is real and there is no spiritual world",
+      "view_summary": "The (Māyāvāda-derived) position that takes the material world as real (jagat satya) and denies the existence of any spiritual world — the 'defect' Prabhupāda identifies in how Śaṅkara's teaching is received.",
+      "who_or_what_holds_view": "Māyāvādī / impersonalist misunderstanding; general materialists who deny the spiritual world",
+      "refuted_by_claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_006"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_004"
+      ],
+      "source_text_reference": "S05 turn 4",
+      "refutation_reason": "The material world being false does not negate the spiritual world; just as mirage water is false while real water exists elsewhere, the real spiritual world exists.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly framed by Prabhupāda as a defect and corrected; Māyāvāda-sensitive.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "LECTURE_751223_MW_BOMBAY_S05_RV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Teaching about the next world is imaginary / a mere post-dated promise",
+      "view_summary": "The view that happiness in the next world is imaginary or a deferred ('post-dated check') promise not worth pursuing, while only this-worldly happiness is real.",
+      "who_or_what_holds_view": "Materialists / skeptical public (voiced via audience interjections)",
+      "refuted_by_claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_011"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_008"
+      ],
+      "source_text_reference": "S05 turns 5-7",
+      "refutation_reason": "Prabhupāda insists the spiritual benefit is a real (currently valid) check, not post-dated; its rejection is due to ignorance, not unreality.",
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "View voiced by audience and corrected by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_751223_MW_BOMBAY_S05_PC_001",
+      "applies_to_verse_ids": [
+        "BG_8_19"
+      ],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Repeated embodiment in the material world (transmigration)",
+      "process_type": "ontological_temporal_sequence",
+      "source_text_reference": "S05 turn 4 (BG 8.19, tathā dehāntara-prāptiḥ)",
+      "central_claim_id": "LECTURE_751223_MW_BOMBAY_S05_CL_009",
+      "related_concept_ids": [
+        "Concept_Transmigration",
+        "Concept_MaterialWorld"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_751223_MW_BOMBAY_S05_PC_001_STEP_001",
+          "step_label": "accept a body",
+          "step_description": "The soul accepts one material body.",
+          "source_text_reference": "S05 turn 4",
+          "related_concept_ids": [
+            "Concept_MaterialWorld"
+          ],
+          "leads_to_step_id": "LECTURE_751223_MW_BOMBAY_S05_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_751223_MW_BOMBAY_S05_PC_001_STEP_002",
+          "step_label": "suffer or 'enjoy'",
+          "step_description": "In that body one suffers or 'enjoys' — but there is no real enjoyment.",
+          "source_text_reference": "S05 turn 4",
+          "related_concept_ids": [],
+          "leads_to_step_id": "LECTURE_751223_MW_BOMBAY_S05_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_751223_MW_BOMBAY_S05_PC_001_STEP_003",
+          "step_label": "body dissolves",
+          "step_description": "The body is given up / dissolves (bhūtvā bhūtvā pralīyate).",
+          "source_text_reference": "S05 turn 4 (BG 8.19)",
+          "related_concept_ids": [],
+          "leads_to_step_id": "LECTURE_751223_MW_BOMBAY_S05_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_751223_MW_BOMBAY_S05_PC_001_STEP_004",
+          "step_label": "accept another body",
+          "step_description": "The soul accepts another body (tathā dehāntara-prāptiḥ); the cycle repeats.",
+          "source_text_reference": "S05 turn 4",
+          "related_concept_ids": [
+            "Concept_Transmigration"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Sequence explicitly stated with BG 8.19 support.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_751223_MW_BOMBAY_S05_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Understand that this material world is only a reflection and the spiritual world is the real world; do not conclude that because the material world is false there is no spiritual world.",
+      "basis_claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_004",
+        "LECTURE_751223_MW_BOMBAY_S05_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_SpiritualWorld",
+        "Concept_MaterialWorld",
+        "Concept_Maya"
+      ],
+      "source_text_reference": "S05 turn 4",
+      "application_domains": [
+        "study_material",
+        "preaching_content",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied understanding-instruction from the ontological teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_751223_MW_BOMBAY_S05_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751223_MW_BOMBAY_S05"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Accept that the benefit of Kṛṣṇa consciousness is a real, currently-valid benefit (a real check), not a deferred promise to be dismissed.",
+      "basis_claim_ids": [
+        "LECTURE_751223_MW_BOMBAY_S05_CL_011"
+      ],
+      "related_concept_ids": [
+        "Concept_SpiritualWorld"
+      ],
+      "source_text_reference": "S05 turn 7",
+      "application_domains": [
+        "preaching_content",
+        "class_material"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "application_only",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Practical application derived from the real-check correction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [],
+  "domain_tags": [
+    "Ontology",
+    "Epistemology",
+    "Soteriology",
+    "Theology / Bhagavat-tattva",
+    "Comparative Philosophy",
+    "Eschatology",
+    "Jiva-tattva",
+    "Bhakti Science",
+    "Preaching and Mission Layer",
+    "Psychology",
+    "Cosmology",
+    "Scriptural Citation Layer",
+    "Hermeneutics and Interpretation"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_751223_MW_BOMBAY_S05_SF_001",
+      "topic": "Māyāvāda (jagat mithyā / brahma satya) and the status of the spiritual world",
+      "nodes_involved": [
+        "LECTURE_751223_MW_BOMBAY_S05_IC_005",
+        "LECTURE_751223_MW_BOMBAY_S05_CL_005",
+        "LECTURE_751223_MW_BOMBAY_S05_RV_001",
+        "Concept_Mayavada",
+        "Concept_Brahman"
+      ],
+      "reason": "Māyāvāda / impersonalism is a sensitive topic requiring senior review to ensure the refuted view is not presented as accepted doctrine.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "stories_or_events",
+      "layer_or_field": "stories_or_events",
+      "description": "No narrated incident, scriptural episode, līlā reference, or personal anecdote occurs in this target segment; the teaching proceeds by definition, analogy, citation, and argument.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "question_nodes",
+      "layer_or_field": "question_nodes / answer_nodes",
+      "description": "Audience turns in this segment are logistical interjections (wrong turn, 'I can go first', 'window glass') and brief comments ('They think it's too imaginary', 'Post-dated check'), not formal doctrinal questions, so no Question/Answer dyad is emitted. The manifest flag has_audience_qa=true but applies to the wider lecture, not this segment.",
+      "impact": "low",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamp",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "Timestamps not provided; timestamp_status PENDING_ALIGNMENT. Segment-prefixed IDs and segment references preserve alignment for later timestamp attachment.",
+      "impact": "low",
+      "action_required": "align_timestamps_later"
+    },
+    {
+      "gap_type": "char_offsets",
+      "layer_or_field": "char_start/char_end",
+      "description": "Character offsets were not supplied in the input manifest; paragraph ids and segment ids used instead.",
+      "impact": "low",
+      "action_required": "backfill_offsets_if_available"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "The per-segment input marked Prabhupāda speaker turns as P0B, but the lecture manifest/authority inheritance rule classifies this Morning Walk (MW) as P0C (SRILA_PRABHUPADA_CONVERSATIONAL, can_define_siddhanta=false). Per the mandatory authority-inheritance rule, all extracted nodes were emitted as P0C rather than P0B. A human may review whether any statement warrants higher tier; the pipeline will not act on it automatically.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment discusses Māyāvāda (jagat mithyā / brahma satya, Śaṅkarācārya) and the reality of the spiritual world; related chunks, claims, the refuted view, and concepts carry senior_review_required=true.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "RISKY_SIDDHANTA_PHRASE",
+      "detail": "The phrase 'brahma satya' with Prabhupāda's remark that Śaṅkara 'gave the same information' must be reviewed so the Advaita formula is not presented as accepted Vaiṣṇava siddhānta; Prabhupāda qualifies it by identifying the defect.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "Two quoted Sanskrit items lack explicit citation markers: 'Yathā bhāsaḥ tathā tamo' (source unidentified, CIT_006) and the Advaita formula 'brahma satya jagat mithyā' (attributed to Śaṅkarācārya, CIT_007). Both set to NEEDS_SOURCE_VERIFICATION / NEEDS_SENIOR_REVIEW with do_not_auto_merge=true.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "CROSS_SEGMENT_ANSWER_PENDING",
+      "detail": "The BG 7.16 full verse and the catur-vidhā bhajante discussion continue from segment S04 (which ended on 'catur-vidhā bhajante māṁ sukṛtinaḥ, they're pious'); recorded as a cross_segment_link_candidate rather than importing S04 content.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "Bracketed non-transcribed Hindi conversations ('[Hindi conversation with man, about water]', '[Hindi conversation with man about blind leading the blind]') occur within the Prabhupāda turn; their content is unavailable for extraction.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 6,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 7,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [
+      "Māyāvāda-sensitive content present; two unmarked Sanskrit citations need source verification."
+    ],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "NOT_APPLICABLE",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "MW manifest authority is P0C; extracted nodes emitted P0C despite per-segment P0B hints (AUTHORITY_ESCALATION_SUGGESTED)."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_751223_MW_BOMBAY_S05_XL_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_751223_MW_BOMBAY_S05_CIT_001",
+      "to_segment_id": "751223_MW_BOMBAY_S04",
+      "to_reference_hint": "S04 ends on 'catur-vidhā bhajante māṁ sukṛtinaḥ, they're pious'; BG 7.16 full verse opens S05.",
+      "evidence_span_or_pointer": "S05 opening full BG 7.16 recitation continuing the catur-vidhā bhajante discussion from S04",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear topical and verse continuity across the segment boundary.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_751223_MW_BOMBAY_S05_XL_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_751223_MW_BOMBAY_S05_CL_009",
+      "to_segment_id": "751223_MW_BOMBAY_S06",
+      "to_reference_hint": "S06 continues the body/soul and transmigration discussion ('When body is finished...', na hanyate hanyamāne śarīre).",
+      "evidence_span_or_pointer": "S05 'tathā dehāntara praptir' / BG 8.19 feeds the S06 discussion of the soul surviving the body",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Transmigration theme continues into the next segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No schema-unrepresentable domains, node types, relationship types, or chunk/claim types emerged; the segment's content (māyā, two-worlds ontology, quoted scripture, Māyāvāda critique, transmigration, preaching application) maps cleanly onto existing categories.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_751223_MW_BOMBAY_S05",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Canonical concept IDs (Concept_*) and quoted-work candidate IDs (e.g. BG_7_16) intentionally use registry/canonical prefixes rather than the segment prefix, per the global concept registry and citation-normalization rules."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "LECTURE_751223_MW_BOMBAY_S05_REL_022 (inferred Brahman→AbsoluteTruth subordination needs siddhānta review)"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "brahma satya jagat mithyā (Śaṅkara formula)",
+      "he gave the same information"
+    ],
+    "risk_level": "high",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Present Prabhupāda's statement as: Śaṅkara correctly affirmed Brahman's reality but the common reception of 'jagat mithyā' wrongly denies the spiritual world; this is not acceptance of Advaita monism as siddhānta.",
+    "notes": "Refuted view RV_001 is explicitly marked as refuted and must not be ingested as accepted doctrine."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Verify the two unmarked Sanskrit citations (CIT_006 'Yathā bhāsaḥ tathā tamo'; CIT_007 Advaita formula).",
+      "Senior review of Māyāvāda-related chunk/claim/refuted-view and the inferred Brahman→AbsoluteTruth edge.",
+      "Confirm authority tier (P0C vs P0B) per the authority-inheritance escalation note."
+    ],
+    "minor_improvements": [
+      "Backfill char offsets and timestamps when available.",
+      "Resolve concept merge candidates against the global registry in the cross-corpus pass."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

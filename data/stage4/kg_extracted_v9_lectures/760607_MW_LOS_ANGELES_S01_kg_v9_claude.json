@@ -1,0 +1,3565 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_760607_MW_LOS_ANGELES_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "760607_MW_LOS_ANGELES_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "760607_MW_LOS_ANGELES.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_760607_MW_LOS_ANGELES_S01",
+    "lecture_id": "760607_MW_LOS_ANGELES",
+    "title": "Morning Walk",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "760607_MW_LOS_ANGELES_S01",
+    "segment_index": 1,
+    "total_segments": 10,
+    "previous_segment_id": null,
+    "next_segment_id": "760607_MW_LOS_ANGELES_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 760607_MW_LOS_ANGELES_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 760607_MW_LOS_ANGELES_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 85,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 97,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with Sanskrit/Bengali devotional terms (sahajiyā, siddha-praṇālī, bābājī, bhāva) spoken within the English.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Prabhupāda",
+    "author_attribution": "A.C. Bhaktivedanta Swami Prabhupāda (primary speaker); audience: Rāmeśvara, Tamāla Kṛṣṇa, Hari-śauri",
+    "section_type": "qa_segment",
+    "date": "1976-06-07",
+    "place": "Los Angeles",
+    "language": "en",
+    "edition_or_collection": "PRABHUPADA_LECTURES / Morning Walks",
+    "source_path_or_reference": "760607_MW_LOS_ANGELES",
+    "canonical_source_reference": "Morning Walk, Los Angeles, June 7, 1976 — Segment S01",
+    "raw_text_ref": "LECTURE_760607_MW_LOS_ANGELES_S01",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "very_high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "760607_MW_LOS_ANGELES",
+    "lecture_title": "Morning Walk",
+    "date_iso": "1976-06-07",
+    "location": "Los Angeles",
+    "primary_speaker": "Prabhupāda",
+    "segment_id": "760607_MW_LOS_ANGELES_S01",
+    "segment_index": 1,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "[in car] ... Rāmeśvara/Tamāla Kṛṣṇa report a sahajiyā/siddha-praṇālī deviation infiltrating ISKCON; Prabhupāda responds that such a party will finish preaching, that siddha-praṇālī is a concoction learned from Rādhā-kuṇḍa bābājīs, that one must take Caitanya Mahāprabhu's practical teaching of humility rather than imitating Rādhārāṇī's bhāva, and that one must go through stages to reach the highest platform.",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "760607_MW_LOS_ANGELES_S01_T007",
+        "speaker": "Tamāla Kṛṣṇa",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "...widespread... one of the leaders... he has his own Deities on the altar... talking to our pūjārīs... a newsletter they send out all over the world.",
+        "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T007",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760607_MW_LOS_ANGELES_S01_T010",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Then everything will be finished. Preaching will be finished. In this sahajiyā party, then preaching will be finished. Siddha-praṇālī.",
+        "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T010",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760607_MW_LOS_ANGELES_S01_T011",
+        "speaker": "Tamāla Kṛṣṇa",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "What does that mean, Śrīla Prabhupāda, siddha-praṇālī?",
+        "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T011",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760607_MW_LOS_ANGELES_S01_T012",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Siddha-praṇālī is nonsense. They have manufactured a siddha-praṇālī.",
+        "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T012",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760607_MW_LOS_ANGELES_S01_T017",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "They have learned it from these Rādhā-kuṇḍa bābājīs.",
+        "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T017",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760607_MW_LOS_ANGELES_S01_T019",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Bābājīs, yes. After all, they're fool, rascals, so whatever they say.",
+        "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T019",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760607_MW_LOS_ANGELES_S01_T021",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "That's all right. Authority, where? ... Why these rascals do not take the lessons of Caitanya Mahāprabhu that we are all rascals, fools? ... They'll take the Rādhārāṇī's bhāva. What Caitanya Mahāprabhu is teaching by His practical life, that we have to take.",
+        "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T021",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760607_MW_LOS_ANGELES_S01_T026",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Then where is that highest platform?",
+        "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T026",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760607_MW_LOS_ANGELES_S01_T029",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "confirmation",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. [confirming Rāmeśvara: 'One must go through stages.']",
+        "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T028-T029",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "760607_MW_LOS_ANGELES_S01",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_760607_MW_LOS_ANGELES",
+      "node_type": "Lecture",
+      "label": "Morning Walk, Los Angeles, June 7, 1976",
+      "work_id": "760607_MW_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 0,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": null,
+      "source_text_reference": "760607_MW_LOS_ANGELES",
+      "canonical_source_reference": "Morning Walk, Los Angeles, June 7, 1976",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Lecture identity from supplied metadata.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01",
+      "node_type": "LectureSegment",
+      "label": "Segment S01 — sahajiyā / siddha-praṇālī deviation",
+      "work_id": "760607_MW_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_760607_MW_LOS_ANGELES",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01",
+      "canonical_source_reference": "Morning Walk, Los Angeles, June 7, 1976 — S01",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment boundaries supplied by input markers.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01_T010",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — sahajiyā party will finish preaching",
+      "work_id": "760607_MW_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 10,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T010",
+      "canonical_source_reference": "Morning Walk, Los Angeles, June 7, 1976 — S01",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01_T011",
+      "node_type": "Question",
+      "label": "Tamāla Kṛṣṇa — what does siddha-praṇālī mean?",
+      "work_id": "760607_MW_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 11,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T011",
+      "canonical_source_reference": "Morning Walk, Los Angeles, June 7, 1976 — S01",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01_T012",
+      "node_type": "Answer",
+      "label": "Prabhupāda — siddha-praṇālī is a manufactured concoction",
+      "work_id": "760607_MW_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 12,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T012",
+      "canonical_source_reference": "Morning Walk, Los Angeles, June 7, 1976 — S01",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; direct answer to T011.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01_T017",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — learned from Rādhā-kuṇḍa bābājīs",
+      "work_id": "760607_MW_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 17,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T017",
+      "canonical_source_reference": "Morning Walk, Los Angeles, June 7, 1976 — S01",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01_T021",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — take Caitanya's practical teaching of humility",
+      "work_id": "760607_MW_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 21,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T021",
+      "canonical_source_reference": "Morning Walk, Los Angeles, June 7, 1976 — S01",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01_T026",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — where is that highest platform? / must go through stages",
+      "work_id": "760607_MW_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 26,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T026-T029",
+      "canonical_source_reference": "Morning Walk, Los Angeles, June 7, 1976 — S01",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; combined with T029 confirmation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_760607_MW_LOS_ANGELES_S01_IC_001",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": true,
+      "no_claim_extracted_reason": "Logistical small talk (newspaper interview timing, massage) — no doctrinal, practical, or historical claim.",
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Rāmeśvara: The religions editor... can interview you... He's coming at ten o'clock... Prabhupāda: Yes. That's right time.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "LECTURE_760607_MW_LOS_ANGELES_S01",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "OTHER",
+      "chunk_text_or_pointer": "[in car] interview-arrangement small talk, T001-T006.",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turns T001-T006",
+      "summary": "Logistical arrangement of a newspaper interview; no teaching content.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Media and Communication"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly transcribed small talk.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760607_MW_LOS_ANGELES_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": true,
+      "no_claim_extracted_reason": "Audience (Tamāla Kṛṣṇa) report of a sahajiyā leader infiltrating ISKCON; non-authoritative context, captured as a story/event node, not as a Prabhupāda claim.",
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Tamāla Kṛṣṇa: ...one of the leaders... he has his own Deities on the altar... talking to our pūjārīs... a newsletter they send out all over the world... Pradyumna has been investigating... They don't go out on saṅkīrtana.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "LECTURE_760607_MW_LOS_ANGELES_S01_T007",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "Report of sahajiyā infiltration, T007-T009.",
+      "summary": "Disciple reports a sahajiyā group spreading via its own Deities, pūjārī contacts and a worldwide newsletter, and notably not doing saṅkīrtana.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_STORY_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear transcript, but content is a disciple's report, non-authoritative.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760607_MW_LOS_ANGELES_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Then everything will be finished. Preaching will be finished. In this sahajiyā party, then preaching will be finished. Siddha-praṇālī.",
+      "english_rendering_for_retrieval": "If one adopts this sahajiyā party/approach, preaching will be ruined.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "LECTURE_760607_MW_LOS_ANGELES_S01_T010",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "T010 — sahajiyā party finishes preaching.",
+      "summary": "Prabhupāda warns that the sahajiyā/siddha-praṇālī party, which does not preach, will finish preaching altogether.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Bhakti Science"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda statement, clearly transcribed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760607_MW_LOS_ANGELES_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Siddha-praṇālī is nonsense. They have manufactured a siddha-praṇālī.",
+      "english_rendering_for_retrieval": "The siddha-praṇālī they practice is a concoction; it is manufactured, not bona fide.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "LECTURE_760607_MW_LOS_ANGELES_S01_T012",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "T012 — siddha-praṇālī manufactured/nonsense (answer to T011).",
+      "summary": "In answer to what siddha-praṇālī means, Prabhupāda states that the siddha-praṇālī practiced by these people is nonsense, a manufactured (concocted) system.",
+      "answers_questions": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_Q_001"
+      ],
+      "domain_tags": [
+        "Guru-tattva",
+        "Hermeneutics and Interpretation",
+        "Bhakti Science"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_REL_003",
+        "LECTURE_760607_MW_LOS_ANGELES_S01_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda answer; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760607_MW_LOS_ANGELES_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "They have learned it from these Rādhā-kuṇḍa bābājīs. ... Bābājīs, yes. After all, they're fool, rascals, so whatever they say.",
+      "english_rendering_for_retrieval": "They learned this siddha-praṇālī from the Rādhā-kuṇḍa bābājīs, who are fools and rascals, so their statements carry no authority.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "LECTURE_760607_MW_LOS_ANGELES_S01_T017",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "T017 + T019 — source and disqualification of the bābājīs.",
+      "summary": "Prabhupāda identifies the source of the deviation as the Rādhā-kuṇḍa bābājīs and dismisses their authority, as they are fools and rascals.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Epistemology",
+        "Comparative Philosophy",
+        "Hermeneutics and Interpretation"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda statement across two turns.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760607_MW_LOS_ANGELES_S01_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Authority, where? ... Why these rascals do not take the lessons of Caitanya Mahāprabhu that we are all rascals, fools? ... They'll take the Rādhārāṇī's bhāva. What Caitanya Mahāprabhu is teaching by His practical life, that we have to take.",
+      "english_rendering_for_retrieval": "The genuine teaching of Caitanya Mahāprabhu, demonstrated by His practical life, is the humble position (that we are all fools/rascals); this must be accepted rather than an imitation of Rādhārāṇī's bhāva.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "LECTURE_760607_MW_LOS_ANGELES_S01_T021",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "SIDDHANTA_CONCLUSION",
+      "chunk_text_or_pointer": "T021 — follow Caitanya's practical example of humility, not imitation of Rādhārāṇī's bhāva.",
+      "summary": "Responding to the misuse of his books as authority, Prabhupāda teaches that Caitanya Mahāprabhu's practical example of humility is what must be followed, whereas the deviants seize on Rādhārāṇī's bhāva improperly.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Bhakti Science",
+        "Hermeneutics and Interpretation",
+        "Ethics and Character"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda statement; touches rasa/bhāva (very sensitive).",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760607_MW_LOS_ANGELES_S01_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Prabhupāda: Then where is that highest platform? ... Rāmeśvara: One must go through stages. Prabhupāda: Yes.",
+      "english_rendering_for_retrieval": "The neophyte is not already on the highest platform; one must progress through the prescribed stages.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "LECTURE_760607_MW_LOS_ANGELES_S01_T026",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "T026 + T028-T029 — must go through stages; no shortcut to highest platform.",
+      "summary": "Against the claim that reverential service and regulative principles are hindrances at the highest platform, Prabhupāda points out the deviants are not on that platform and affirms one must go through stages.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science",
+        "Epistemology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_REL_006",
+        "LECTURE_760607_MW_LOS_ANGELES_S01_REL_010",
+        "LECTURE_760607_MW_LOS_ANGELES_S01_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's point is a rhetorical question plus 'Yes' confirmation of Rāmeśvara's framing; meaning clear but partly carried by the devotee's wording.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760607_MW_LOS_ANGELES_S01_IC_008",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": true,
+      "no_claim_extracted_reason": "Audience-reported sahajiyā doctrines (reverential service an impediment; regulative principles a hindrance) — captured in refuted_views, not as Prabhupāda claims.",
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Rāmeśvara: ...reverential devotional service is an impediment towards developing pure love. Tamāla Kṛṣṇa: ...regulative principles are a hindrance on the path... a statement that I think Yāmunācārya says.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "LECTURE_760607_MW_LOS_ANGELES_S01",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 8,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "T022-T023 — reported sahajiyā doctrines being quoted against ISKCON standards.",
+      "summary": "Devotees report the sahajiyā quotes: that reverential devotional service impedes pure love and that regulative principles are a hindrance; these are the views Prabhupāda refutes.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Hermeneutics and Interpretation",
+        "Bhakti Science"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly transcribed, but these are reported views, not Prabhupāda's teaching.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_760607_MW_LOS_ANGELES_S01_ST_sahajiya",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "sahajiyā",
+      "legacy_transliteration": null,
+      "base_form": "sahajiyā",
+      "english_gloss": "a deviant 'easy-way' pseudo-devotee who imitates the symptoms of advanced devotion without qualification",
+      "grammar_note": null,
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T010",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Sahajiya"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_ST_siddha_pranali"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken explicitly by Prabhupāda.",
+      "senior_review_required": true,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_760607_MW_LOS_ANGELES_S01_ST_siddha_pranali",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "siddha-praṇālī",
+      "legacy_transliteration": null,
+      "base_form": "siddha-praṇālī",
+      "english_gloss": "a line/process by which one's supposed eternal perfected (siddha) spiritual identity is bestowed; here referred to as a manufactured concoction",
+      "grammar_note": "compound: siddha (perfected) + praṇālī (channel/line/process)",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T010, T012",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "siddha",
+        "praṇālī"
+      ],
+      "related_concepts": [
+        "Concept_SiddhaPranali"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_ST_sahajiya"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken and defined (as nonsense/manufactured) by Prabhupāda.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_760607_MW_LOS_ANGELES_S01_ST_babaji",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "bābājī",
+      "legacy_transliteration": null,
+      "base_form": "bābājī",
+      "english_gloss": "a renounced ascetic; here the Rādhā-kuṇḍa bābājīs who, per Prabhupāda, taught the deviant siddha-praṇālī",
+      "grammar_note": null,
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T017, T019",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Babaji",
+        "Concept_RadhaKunda"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken explicitly by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_760607_MW_LOS_ANGELES_S01_ST_bhava",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "bhāva",
+      "legacy_transliteration": null,
+      "base_form": "bhāva",
+      "english_gloss": "ecstatic devotional emotion/mood; here 'Rādhārāṇī's bhāva', which the deviants improperly seize upon",
+      "grammar_note": null,
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T021",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Radharani"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term spoken by Prabhupāda; rasa-sensitive.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_760607_MW_LOS_ANGELES_S01_ST_sankirtana",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "saṅkīrtana",
+      "legacy_transliteration": null,
+      "base_form": "saṅkīrtana",
+      "english_gloss": "congregational chanting / public preaching of the holy names; the deviants notably do not do it",
+      "grammar_note": null,
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T009",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Sankirtana"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Term spoken by a devotee within the segment; standard term.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Sahajiya",
+      "label": "Sahajiyā (imitation / easy-way pseudo-devotion)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "sahajiyā party",
+        "sahajiyism"
+      ],
+      "sanskrit_labels": [
+        "sahajiyā"
+      ],
+      "description": "A deviant class of pseudo-devotees who imitate the external symptoms of advanced devotion (e.g. aspiring to gopī-bhāva) without the required qualification, typically neglecting preaching and regulative principles.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "760607_MW_LOS_ANGELES_S01 turn T010"
+      ],
+      "source_occurrence_refs": [
+        "760607_MW_LOS_ANGELES_S01 turn T010"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_ST_sahajiya"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Sahajiya",
+        "Concept_PrakritaSahajiya"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Central concept of the segment, explicitly named.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SiddhaPranali",
+      "label": "Siddha-praṇālī (artificial bestowal of siddha identity)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "siddha-pranali"
+      ],
+      "sanskrit_labels": [
+        "siddha-praṇālī"
+      ],
+      "description": "A process, rejected here by Prabhupāda as a manufactured concoction, by which one's supposed eternal perfected (siddha) spiritual identity is prematurely bestowed at initiation.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "760607_MW_LOS_ANGELES_S01 turn T012"
+      ],
+      "source_occurrence_refs": [
+        "760607_MW_LOS_ANGELES_S01 turn T010",
+        "760607_MW_LOS_ANGELES_S01 turn T012"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_ST_siddha_pranali"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Guru-tattva",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SiddhaPranali"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named and characterized; precise definition of the practice is contextual.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_CaitanyaMahaprabhu",
+      "label": "Caitanya Mahāprabhu",
+      "type": "person",
+      "aliases": [
+        "Lord Caitanya",
+        "Śrī Caitanya"
+      ],
+      "sanskrit_labels": [
+        "Caitanya Mahāprabhu"
+      ],
+      "description": "Śrī Caitanya Mahāprabhu, who by His practical life taught the humble position (that one should regard oneself as a fool/rascal before the Lord).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "760607_MW_LOS_ANGELES_S01 turn T021"
+      ],
+      "source_occurrence_refs": [
+        "760607_MW_LOS_ANGELES_S01 turn T021"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_CaitanyaMahaprabhu"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Radharani",
+      "label": "Rādhārāṇī",
+      "type": "person",
+      "aliases": [
+        "Śrī Rādhā",
+        "Rādhā"
+      ],
+      "sanskrit_labels": [
+        "Rādhārāṇī"
+      ],
+      "description": "Śrīmatī Rādhārāṇī, whose exalted devotional mood (bhāva) the deviants improperly try to seize upon without qualification.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "760607_MW_LOS_ANGELES_S01 turn T021"
+      ],
+      "source_occurrence_refs": [
+        "760607_MW_LOS_ANGELES_S01 turn T021"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_ST_bhava"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Radharani"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly ('Rādhārāṇī's bhāva').",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_RadhaKunda",
+      "label": "Rādhā-kuṇḍa",
+      "type": "place",
+      "aliases": [],
+      "sanskrit_labels": [
+        "Rādhā-kuṇḍa"
+      ],
+      "description": "Sacred site near Vṛndāvana; here the residence of the bābājīs from whom the deviant siddha-praṇālī doctrine is said to have been learned.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "760607_MW_LOS_ANGELES_S01 turn T017"
+      ],
+      "source_occurrence_refs": [
+        "760607_MW_LOS_ANGELES_S01 turn T017"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_ST_babaji"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_RadhaKunda"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Babaji",
+      "label": "Bābājī (Rādhā-kuṇḍa bābājīs)",
+      "type": "domain_concept",
+      "aliases": [
+        "bābājīs"
+      ],
+      "sanskrit_labels": [
+        "bābājī"
+      ],
+      "description": "Renounced ascetics; here the Rādhā-kuṇḍa bābājīs characterized by Prabhupāda as fools/rascals and the source of the deviant teaching.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "760607_MW_LOS_ANGELES_S01 turn T019"
+      ],
+      "source_occurrence_refs": [
+        "760607_MW_LOS_ANGELES_S01 turn T017",
+        "760607_MW_LOS_ANGELES_S01 turn T019"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_ST_babaji"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Babaji"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly; evaluative characterization.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Preaching",
+      "label": "Preaching (propagation of Kṛṣṇa consciousness)",
+      "type": "practice",
+      "aliases": [
+        "preaching work"
+      ],
+      "sanskrit_labels": [],
+      "description": "The active propagation of Kṛṣṇa consciousness, which Prabhupāda holds would be 'finished' if the sahajiyā deviation is allowed to spread.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "760607_MW_LOS_ANGELES_S01 turn T010"
+      ],
+      "source_occurrence_refs": [
+        "760607_MW_LOS_ANGELES_S01 turn T010"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_ST_sankirtana"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_INS_003"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Preaching"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Central to Prabhupāda's warning.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Sankirtana",
+      "label": "Saṅkīrtana",
+      "type": "practice",
+      "aliases": [],
+      "sanskrit_labels": [
+        "saṅkīrtana"
+      ],
+      "description": "Congregational chanting and public preaching of the holy names; a marker of genuine practice which the deviant group notably neglects.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "760607_MW_LOS_ANGELES_S01 turn T009"
+      ],
+      "source_occurrence_refs": [
+        "760607_MW_LOS_ANGELES_S01 turn T009"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_ST_sankirtana"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_INS_003"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Sankirtana"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Named by a devotee within the segment as a distinguishing feature.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Humility",
+      "label": "Humble position (regarding oneself as a fool before the Lord)",
+      "type": "state",
+      "aliases": [
+        "humility",
+        "tṛṇād api sunīca mood"
+      ],
+      "sanskrit_labels": [],
+      "description": "The humble disposition demonstrated by Caitanya Mahāprabhu's practical life, i.e. regarding oneself as a fool/rascal — the lesson the deviants avoid.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "760607_MW_LOS_ANGELES_S01 turn T021"
+      ],
+      "source_occurrence_refs": [
+        "760607_MW_LOS_ANGELES_S01 turn T021"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Humility"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly implied by 'we are all rascals, fools' as Caitanya's practical lesson.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HighestPlatform",
+      "label": "Highest platform (of pure devotion)",
+      "type": "state",
+      "aliases": [
+        "highest stage"
+      ],
+      "sanskrit_labels": [],
+      "description": "The topmost stage of devotion on which spontaneous love is attained; Prabhupāda points out the deviants are not actually on it.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "760607_MW_LOS_ANGELES_S01 turn T026"
+      ],
+      "source_occurrence_refs": [
+        "760607_MW_LOS_ANGELES_S01 turn T025",
+        "760607_MW_LOS_ANGELES_S01 turn T026"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HighestPlatform"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced explicitly in the exchange.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_GradualProgression",
+      "label": "Gradual progression through stages",
+      "type": "process",
+      "aliases": [
+        "going through stages",
+        "step-by-step advancement"
+      ],
+      "sanskrit_labels": [],
+      "description": "The principle that advancement in devotion must proceed through prescribed stages rather than jumping prematurely to the highest platform.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "760607_MW_LOS_ANGELES_S01 turn T028",
+        "760607_MW_LOS_ANGELES_S01 turn T029"
+      ],
+      "source_occurrence_refs": [
+        "760607_MW_LOS_ANGELES_S01 turn T026",
+        "760607_MW_LOS_ANGELES_S01 turn T028",
+        "760607_MW_LOS_ANGELES_S01 turn T029"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_GradualProgression"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Affirmed by Prabhupāda's 'Yes' to the stages framing.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ReverentialDevotionalService",
+      "label": "Reverential devotional service",
+      "type": "practice",
+      "aliases": [
+        "devotional service in a reverential mood"
+      ],
+      "sanskrit_labels": [],
+      "description": "Devotional service rendered in awe and reverence; the deviants wrongly quote that it is an impediment to developing pure love.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "760607_MW_LOS_ANGELES_S01 turn T022"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Spiritual Psychology of Love"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ReverentialDevotionalService"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Named within a reported (refuted) view.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_RegulativePrinciples",
+      "label": "Regulative principles (vaidhi-bhakti rules)",
+      "type": "practice",
+      "aliases": [
+        "rules and regulations"
+      ],
+      "sanskrit_labels": [],
+      "description": "The prescribed rules of regulated devotional service; the deviants wrongly quote that they are a hindrance on the path.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "760607_MW_LOS_ANGELES_S01 turn T023"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Dharma and Duty",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_RegulativePrinciples"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Named within a reported (refuted) view.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PureLove",
+      "label": "Pure love of God (prema)",
+      "type": "state",
+      "aliases": [
+        "pure love"
+      ],
+      "sanskrit_labels": [
+        "prema"
+      ],
+      "description": "The goal of spontaneous pure love for Kṛṣṇa; invoked in the reported (refuted) claim that reverential service impedes it.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "760607_MW_LOS_ANGELES_S01 turn T022"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_PureLove",
+        "Concept_Prema"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Named within a reported (refuted) view.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_760607_MW_LOS_ANGELES_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "Then everything will be finished. Preaching will be finished. In this sahajiyā party, then preaching will be finished.",
+      "english_rendering_for_retrieval": "If the sahajiyā party/approach is adopted, preaching will be ruined.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Adopting the sahajiyā (siddha-praṇālī) party/approach — which does not do saṅkīrtana — will finish (ruin) preaching.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T010",
+      "basis_chunk_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Direct Prabhupāda statement, clearly transcribed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760607_MW_LOS_ANGELES_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "Siddha-praṇālī is nonsense. They have manufactured a siddha-praṇālī.",
+      "english_rendering_for_retrieval": "The siddha-praṇālī practiced by these people is nonsense — a manufactured concoction, not bona fide.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "The siddha-praṇālī these people practice is nonsense; it is a manufactured (concocted) system, not an authorized process.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T012",
+      "basis_chunk_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Guru-tattva",
+        "Bhakti Science",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Direct Prabhupāda answer; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760607_MW_LOS_ANGELES_S01_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "They have learned it from these Rādhā-kuṇḍa bābājīs. ... After all, they're fool, rascals, so whatever they say.",
+      "english_rendering_for_retrieval": "This deviation was learned from the Rādhā-kuṇḍa bābājīs, who are fools and rascals, so their statements carry no authority.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "The deviants learned the siddha-praṇālī doctrine from the Rādhā-kuṇḍa bābājīs, who are fools/rascals; therefore whatever such persons say carries no authority.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turns T017, T019",
+      "basis_chunk_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct Prabhupāda statements across two turns.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760607_MW_LOS_ANGELES_S01_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "Why these rascals do not take the lessons of Caitanya Mahāprabhu that we are all rascals, fools? ... They'll take the Rādhārāṇī's bhāva. What Caitanya Mahāprabhu is teaching by His practical life, that we have to take.",
+      "english_rendering_for_retrieval": "Caitanya Mahāprabhu's practical teaching — the humble position that we are all fools/rascals — is what must be accepted; the deviants instead improperly seize on Rādhārāṇī's bhāva.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "The authoritative lesson to be taken is what Caitanya Mahāprabhu taught by His practical life — the humble position that one is a fool/rascal before the Lord — not an unqualified imitation of Rādhārāṇī's bhāva.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T021",
+      "basis_chunk_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Ethics and Character",
+        "Hermeneutics and Interpretation",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Direct Prabhupāda statement; rasa/bhāva-sensitive, flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760607_MW_LOS_ANGELES_S01_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Then where is that highest platform? ... [Rāmeśvara: One must go through stages.] Yes.",
+      "english_rendering_for_retrieval": "The neophyte deviants are not on the highest platform; one must progress through stages.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "The deviants are not actually on the highest platform; advancement must proceed through stages, so the 'highest platform' exemptions they quote do not apply to them.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turns T026, T028-T029",
+      "basis_chunk_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's rhetorical question plus 'Yes' confirmation; meaning clear but partly carried by Rāmeśvara's framing.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_760607_MW_LOS_ANGELES_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01_T010",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T010",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760607_MW_LOS_ANGELES_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01_T010",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T010",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda's turn directly asserts the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760607_MW_LOS_ANGELES_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01_T012",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T012",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Guru-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda's answer directly asserts the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760607_MW_LOS_ANGELES_S01_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01_T017",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turns T017, T019",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's turns directly assert the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760607_MW_LOS_ANGELES_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01_T021",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T021",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda's turn directly asserts the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760607_MW_LOS_ANGELES_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01_T026",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turns T026, T029",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda asserts the point via rhetorical question and confirmation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760607_MW_LOS_ANGELES_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turns T011, T012",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Guru-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "T012 directly answers the T011 question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760607_MW_LOS_ANGELES_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01_CL_002",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01_RV_003",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T012",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Guru-tattva",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's claim directly rejects the bona fides of siddha-praṇālī.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760607_MW_LOS_ANGELES_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01_CL_005",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turns T022, T026",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda refutes the exemption-claim by noting the deviants are not on the highest platform.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760607_MW_LOS_ANGELES_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01_CL_005",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01_RV_002",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turns T023, T026",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda refutes the regulative-principles-as-hindrance claim by affirming staged progression.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760607_MW_LOS_ANGELES_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01_CL_002",
+      "source_node_type": "Claim",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_SiddhaPranali",
+      "target_node_type": "Concept",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T012",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Guru-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim characterizes the concept (as a manufactured concoction).",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760607_MW_LOS_ANGELES_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01_INS_003",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_Preaching",
+      "target_node_type": "Concept",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T010",
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction to keep preaching central is grounded in CL_001.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760607_MW_LOS_ANGELES_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01_STORY_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "GIVES_MANAGEMENT_CONTEXT",
+      "target_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turns T007-T009",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "The infiltration report provides the context prompting Prabhupāda's warning.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760607_MW_LOS_ANGELES_S01_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_Sahajiya",
+      "target_node_type": "Concept",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T010",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Segment explicitly discusses sahajiyā.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760607_MW_LOS_ANGELES_S01_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_CaitanyaMahaprabhu",
+      "target_node_type": "Concept",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T021",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Segment explicitly discusses Caitanya Mahāprabhu.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760607_MW_LOS_ANGELES_S01_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_Radharani",
+      "target_node_type": "Concept",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T021",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Segment explicitly references Rādhārāṇī's bhāva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760607_MW_LOS_ANGELES_S01_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_RadhaKunda",
+      "target_node_type": "Concept",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T017",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Segment explicitly references Rādhā-kuṇḍa.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760607_MW_LOS_ANGELES_S01_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_Babaji",
+      "target_node_type": "Concept",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turns T017, T019",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Segment explicitly references the bābājīs.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760607_MW_LOS_ANGELES_S01_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_Humility",
+      "target_node_type": "Concept",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T021",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Segment discusses Caitanya's humble lesson.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760607_MW_LOS_ANGELES_S01_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_HighestPlatform",
+      "target_node_type": "Concept",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turns T025, T026",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Segment discusses the highest platform.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760607_MW_LOS_ANGELES_S01_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_GradualProgression",
+      "target_node_type": "Concept",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turns T028, T029",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Segment discusses going through stages.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760607_MW_LOS_ANGELES_S01_REL_023",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_Sankirtana",
+      "target_node_type": "Concept",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T009",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Saṅkīrtana named as a distinguishing feature.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760607_MW_LOS_ANGELES_S01_REL_024",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_ReverentialDevotionalService",
+      "target_node_type": "Concept",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T022",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Reverential devotional service raised within a reported view.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760607_MW_LOS_ANGELES_S01_REL_025",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_RegulativePrinciples",
+      "target_node_type": "Concept",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T023",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Regulative principles raised within a reported view.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760607_MW_LOS_ANGELES_S01_REL_026",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_PureLove",
+      "target_node_type": "Concept",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T022",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Pure love raised within a reported view.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_760607_MW_LOS_ANGELES_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T010",
+      "canonical_source_reference": "Morning Walk, Los Angeles, June 7, 1976 — S01, Prabhupāda",
+      "raw_text_pointer": "Then everything will be finished. Preaching will be finished. In this sahajiyā party, then preaching will be finished.",
+      "short_evidence_phrase": "Preaching will be finished",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim Prabhupāda statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760607_MW_LOS_ANGELES_S01_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T012",
+      "canonical_source_reference": "Morning Walk, Los Angeles, June 7, 1976 — S01, Prabhupāda",
+      "raw_text_pointer": "Siddha-praṇālī is nonsense. They have manufactured a siddha-praṇālī.",
+      "short_evidence_phrase": "They have manufactured a siddha-praṇālī",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim Prabhupāda answer.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760607_MW_LOS_ANGELES_S01_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turns T017, T019",
+      "canonical_source_reference": "Morning Walk, Los Angeles, June 7, 1976 — S01, Prabhupāda",
+      "raw_text_pointer": "They have learned it from these Rādhā-kuṇḍa bābājīs. ... After all, they're fool, rascals, so whatever they say.",
+      "short_evidence_phrase": "learned it from these Rādhā-kuṇḍa bābājīs",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim Prabhupāda statements.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760607_MW_LOS_ANGELES_S01_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T021",
+      "canonical_source_reference": "Morning Walk, Los Angeles, June 7, 1976 — S01, Prabhupāda",
+      "raw_text_pointer": "What Caitanya Mahāprabhu is teaching by His practical life, that we have to take.",
+      "short_evidence_phrase": "What Caitanya Mahāprabhu is teaching by His practical life, that we have to take",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim Prabhupāda statement.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760607_MW_LOS_ANGELES_S01_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turns T026, T028-T029",
+      "canonical_source_reference": "Morning Walk, Los Angeles, June 7, 1976 — S01, Prabhupāda",
+      "raw_text_pointer": "Then where is that highest platform? ... [Rāmeśvara: One must go through stages.] Yes.",
+      "short_evidence_phrase": "Then where is that highest platform?",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's rhetorical question plus confirmation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [],
+  "analogies": [],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_760607_MW_LOS_ANGELES_S01_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Reverential devotional service impedes pure love",
+      "view_summary": "The claim (quoted by the sahajiyā group from Prabhupāda's books out of context) that devotional service in a reverential mood is an impediment to developing pure love — used to justify bypassing regulated service.",
+      "who_or_what_holds_view": "The sahajiyā / prākṛta-sahajiyā group (reported by Rāmeśvara)",
+      "refuted_by_claim_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_CL_005"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_CL_005",
+        "LECTURE_760607_MW_LOS_ANGELES_S01_CL_004"
+      ],
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turns T022, T026",
+      "refutation_reason": "The exemption applies only at the actual highest platform, which these neophytes have not attained; one must go through stages.",
+      "domain_tags": [
+        "Bhakti Science",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "View clearly reported; refutation implicit but clear from Prabhupāda's response.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "LECTURE_760607_MW_LOS_ANGELES_S01_RV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Regulative principles are a hindrance on the path",
+      "view_summary": "The claim (quoted by the group, attributed loosely to a statement 'Yāmunācārya says') that regulative principles are a hindrance on the path of pure devotion — used to justify abandoning the rules.",
+      "who_or_what_holds_view": "The sahajiyā group (reported by Tamāla Kṛṣṇa)",
+      "refuted_by_claim_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_CL_005"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_CL_005"
+      ],
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turns T023, T026",
+      "refutation_reason": "Such freedom belongs only to the highest platform; neophytes must progress through stages, so regulative principles remain binding on them.",
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80
+    },
+    {
+      "refuted_view_id": "LECTURE_760607_MW_LOS_ANGELES_S01_RV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Regulative principles are a hindrance on the path",
+      "view_summary": "The claim that regulative principles are a hindrance on the path of pure devotion, used to justify abandoning the rules.",
+      "who_or_what_holds_view": "The sahajiyā group (reported by Tamāla Kṛṣṇa)",
+      "refuted_by_claim_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_CL_005"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_CL_005"
+      ],
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turns T023, T026",
+      "refutation_reason": "Such freedom belongs only to the highest platform; neophytes must progress through stages, so regulative principles remain binding.",
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "View clearly reported; refutation implicit from Prabhupāda's staged-progression response.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "LECTURE_760607_MW_LOS_ANGELES_S01_RV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "The siddha-praṇālī process (premature bestowal of one's eternal siddha identity) is bona fide",
+      "view_summary": "The claim that the siddha-praṇālī given at initiation, revealing one's eternal perfected position, is authoritative — backed by quoting Prabhupāda's books.",
+      "who_or_what_holds_view": "The sahajiyā group / Rādhā-kuṇḍa bābājīs (reported by Rāmeśvara)",
+      "refuted_by_claim_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_CL_002",
+        "LECTURE_760607_MW_LOS_ANGELES_S01_CL_003"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_CL_002"
+      ],
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turns T012, T013, T017",
+      "refutation_reason": "Prabhupāda states the siddha-praṇālī is nonsense, manufactured, and learned from unqualified bābājīs; it is not an authorized process.",
+      "domain_tags": [
+        "Guru-tattva",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "View reported and directly refuted by Prabhupāda.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_760607_MW_LOS_ANGELES_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "authority_instruction",
+      "instruction": "Take and follow what Caitanya Mahāprabhu taught by His practical life — the humble position of regarding oneself as a fool/rascal before the Lord — rather than imitating Rādhārāṇī's bhāva without qualification.",
+      "basis_claim_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_CaitanyaMahaprabhu",
+        "Concept_Humility",
+        "Concept_Radharani"
+      ],
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T021",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly grounded in Prabhupāda's instruction.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_760607_MW_LOS_ANGELES_S01_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Do not presume to be on the highest platform or claim exemption from reverential service and regulative principles; progress through the prescribed stages.",
+      "basis_claim_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_HighestPlatform",
+        "Concept_GradualProgression",
+        "Concept_RegulativePrinciples"
+      ],
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turns T026, T028-T029",
+      "application_domains": [
+        "devotee_training",
+        "class_material",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Grounded in Prabhupāda's affirmation of staged progression.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_760607_MW_LOS_ANGELES_S01_INS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Keep preaching / saṅkīrtana central and do not give indulgence to the sahajiyā deviation, which (by not preaching) would finish the preaching mission.",
+      "basis_claim_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_Preaching",
+        "Concept_Sankirtana",
+        "Concept_Sahajiya"
+      ],
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T010",
+      "application_domains": [
+        "preaching_content",
+        "devotee_training",
+        "management"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Grounded in Prabhupāda's warning that preaching will be finished.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_760607_MW_LOS_ANGELES_S01_STORY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "management_context",
+      "title_or_short_label": "Report of a sahajiyā leader infiltrating ISKCON",
+      "narrator_or_speaker": "Tamāla Kṛṣṇa",
+      "speaker_status": "disciple",
+      "story_summary": "Tamāla Kṛṣṇa reports that a sahajiyā leader has been in New York for about three weeks en route to London, keeps his own Deities on the altar, is influencing ISKCON pūjārīs, and the group circulates a 'poisonous' newsletter worldwide; Pradyumna has photocopied their notes; notably the group does not do saṅkīrtana.",
+      "characters_or_persons": [
+        "Tamāla Kṛṣṇa",
+        "Pradyumna",
+        "sahajiyā leader"
+      ],
+      "places": [
+        "New York",
+        "London"
+      ],
+      "time_context": "around June 1976; leader in New York ~three weeks",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turns T007-T009",
+      "teaching_purpose": "gives_management_context",
+      "related_claim_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_Sahajiya",
+        "Concept_Sankirtana",
+        "Concept_Preaching"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_IC_002"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "senior_review_required": true,
+      "confidence_reason": "Clear transcript, but a disciple's report — non-authoritative, contextual only.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Disciple's situational report, not a scriptural narrative; must not be used to define doctrine.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Bhakti Science",
+    "Sādhana and Practice",
+    "Epistemology",
+    "Comparative Philosophy",
+    "Hermeneutics and Interpretation",
+    "Spiritual Psychology of Love",
+    "Preaching and Mission Layer",
+    "Guru-tattva",
+    "Ethics and Character"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_type": "SENSITIVE_TOPIC",
+      "topic": "rasa / Rādhārāṇī's bhāva",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T021",
+      "detail": "Discussion of improperly seizing Rādhārāṇī's bhāva; rasa-tattva sensitivity requires senior review.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_type": "SENSITIVE_TOPIC",
+      "topic": "guru-tattva / initiation (siddha-praṇālī)",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turns T012, T013",
+      "detail": "Characterization of siddha-praṇālī and its bestowal at initiation; guru-tattva sensitivity requires senior review.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_type": "REFUTED_VIEW_PRESENT",
+      "topic": "sahajiyā doctrines",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turns T022, T023",
+      "detail": "Reported sahajiyā views captured strictly as refuted_views, not as accepted doctrine.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "scriptural_source_nodes",
+      "description": "No scripture, song, or ācārya work is actually quoted or paraphrased with text in this segment. A statement 'I think Yāmunācārya says' (T023) is a vague, un-quoted attribution by a devotee, not a citation occurrence; it is left out and noted here.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "No enumerated ordered/causal sequence is present in this segment; 'must go through stages' is affirmed in principle but the stages are not enumerated here.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "analogies",
+      "layer_or_field": "analogies",
+      "description": "No analogy appears in this segment (the M.A.-degree, high-court-judge, and potter analogies occur in later segments S02/S04).",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamp",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "No timestamps supplied; char offsets not provided. Stable segment/turn IDs used; timestamp_status PENDING_ALIGNMENT.",
+      "impact": "low",
+      "action_required": "later timestamp alignment"
+    },
+    {
+      "gap_type": "input_file_trace",
+      "layer_or_field": "input_file_trace",
+      "description": "No input file name/hash/offsets supplied; traceability resolved only to segment/turn references.",
+      "impact": "low",
+      "action_required": "backfill file trace during ingestion"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "Input speaker_turns carried authority_code P0B for Prabhupāda turns, but the lecture metadata and the MW/conversation authority rule mandate P0C (SRILA_PRABHUPADA_PRIMARY, can_define_siddhanta false). P0C was applied per the overriding authority rule. A human may review whether P0B is intended.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment touches rasa (Rādhārāṇī's bhāva) and guru-tattva (siddha-praṇālī / initiation). Relevant chunks, claims, concepts, and relationships flagged senior_review_required.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "A [break] marker appears after T012, indicating a recording gap within the segment; continuity between T012 and T013 inferred from context.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "RISKY_SIDDHANTA_PHRASE",
+      "detail": "Phrase 'They'll take the Rādhārāṇī's bhāva' concerns confidential rasa topics; handled as refuted/contextual, not generalized as doctrine.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "scriptural_source_nodes, analogies, and process_chains are empty; reasons recorded in source_gap_report.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 9,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 7,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "NOT_APPLICABLE",
+    "citation_occurrence_normalization_status": "NOT_APPLICABLE",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [
+      "Authority P0B in input speaker_turns overridden to P0C per MW authority rule."
+    ],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Sensitive rasa/guru-tattva content; senior review required before canonical import."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_760607_MW_LOS_ANGELES_S01_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "760607_MW_LOS_ANGELES_S01_T011",
+      "question_text_or_pointer": "What does that mean, Śrīla Prabhupāda, siddha-praṇālī?",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T011",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_760607_MW_LOS_ANGELES_S01_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760607_MW_LOS_ANGELES_S01"
+      ],
+      "answered_by_turn_id": "760607_MW_LOS_ANGELES_S01_T012",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_760607_MW_LOS_ANGELES_S01_CL_002"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "760607_MW_LOS_ANGELES_S01 turn T012",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda directly answers the siddha-praṇālī question.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_760607_MW_LOS_ANGELES_S01_XSL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01_CL_005",
+      "to_segment_id": "760607_MW_LOS_ANGELES_S02",
+      "to_reference_hint": "S02 opens: 'You gave the example of trying to get an M.A. degree' — continues the 'must go through stages / highest platform' discussion.",
+      "evidence_span_or_pointer": "760607_MW_LOS_ANGELES_S01 turns T025-T029",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "S02 explicitly resumes the staged-advancement point.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_760607_MW_LOS_ANGELES_S01_XSL_002",
+      "link_type": "refers_back_to",
+      "from_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01_CL_004",
+      "to_segment_id": null,
+      "to_reference_hint": "Prabhupāda: 'That I've already explained' (T021) refers to an earlier explanation outside this segment's/lecture's scope.",
+      "evidence_span_or_pointer": "760607_MW_LOS_ANGELES_S01 turn T021",
+      "confidence_score_percent": 65,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Backward reference is explicit but its target is not within this lecture's supplied segments (S01 is the first).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_760607_MW_LOS_ANGELES_S01_XSL_003",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_760607_MW_LOS_ANGELES_S01_STORY_001",
+      "to_segment_id": "760607_MW_LOS_ANGELES_S02",
+      "to_reference_hint": "The sahajiyā / rāsa-līlā / qualification theme continues through S02-S10.",
+      "evidence_span_or_pointer": "760607_MW_LOS_ANGELES_S01 turns T007-T010",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear thematic continuation into subsequent segments.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No schema-unrepresentable material emerged; sahajiyā deviation, siddha-praṇālī, staged advancement, and infiltration-report all map to existing domains, node types, relationship types, and chunk/claim types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_760607_MW_LOS_ANGELES_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Canonical concept IDs (Concept_*) intentionally use the global registry naming per P0.5 and are not segment-prefixed; all segment-local node IDs use the LECTURE_760607_MW_LOS_ANGELES_S01 prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "They'll take the Rādhārāṇī's bhāva",
+      "Thinking of Rādhā-Kṛṣṇa līlā in the conditioned stage",
+      "siddha-praṇālī bestowed at initiation"
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Present all rasa/bhāva and siddha-praṇālī material strictly as topics Prabhupāda is refuting or qualifying, never as generally applicable practice; retain refuted_view framing.",
+    "notes": "Segment's overall orientation is corrective (refuting sahajiyā); risk arises only if confidential statements are extracted out of their refuting context."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 3 further block(s). Merged: refuted_views (+2); process_chains taken from continuation; instructions taken from continuation; stories_or_events taken from continuation; domain_tags taken from continuation; siddhanta_validation_flags taken from continuation; source_gap_report taken from continuation; validation_warnings taken from continuation; postprocessing taken from continuation; quality_report taken from continuation; question_nodes taken from continuation; answer_nodes taken from continuation …. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-11-15T04:42:54"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Resolve the P0B (input speaker_turns) vs P0C (MW authority rule) authority conflict with a human decision.",
+      "Senior review of rasa/guru-tattva-sensitive claims and refuted views before canonical import."
+    ],
+    "minor_improvements": [
+      "Backfill timestamps and input-file traceability during ingestion."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "human_review_required"
+  }
+}

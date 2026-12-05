@@ -1,0 +1,3596 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_751226_BG_16_7_SANAND_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 100,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "751226_BG_16_7_SANAND_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_model_claimed": "claude-opus-4-8_KCKE_Extraction_Agent",
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "751226_BG_16_7_SANAND.json",
+    "prompt_version": "05_LECTURE_AUDIO_COMPLETE_PROMPT_v9_4"
+  },
+  "source_record": {
+    "source_id": "LECTURE_751226_BG_16_7_SANAND_S01",
+    "lecture_id": "751226_BG_16_7_SANAND",
+    "title": "Bhagavad-gītā 16.7 [with translator]",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "751226_BG_16_7_SANAND_S01",
+    "segment_index": 1,
+    "total_segments": 4,
+    "previous_segment_id": null,
+    "next_segment_id": "751226_BG_16_7_SANAND_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 751226_BG_16_7_SANAND_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 751226_BG_16_7_SANAND_S01>>>",
+    "lecture_topic_refs": [
+      "BG_16_7"
+    ],
+    "lecture_category_type": "regular_scripture_class",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "verse_based",
+    "lecture_basis_refs": [
+      "BG_16_7"
+    ],
+    "lecture_basis_detection_source": "metadata",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 95,
+    "occasion_context_confidence_score_percent": 80,
+    "language_detection_confidence_score_percent": 90,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": "main_talk",
+      "audience_type": "mixed"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English talk with quoted Sanskrit verses (BG/SB/Padma Purāṇa/Bhakti-rasāmṛta-sindhu) and a Bengali Vaiṣṇava couplet in transliteration; header notes '[translated throughout]'.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "BG",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary lecturer); Yaśomatīnandana (audience)",
+    "section_type": "lecture_segment",
+    "date": "1975-12-26",
+    "place": "Sanand",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "751226_BG_16_7_SANAND / segment S01",
+    "canonical_source_reference": "Śrīla Prabhupāda Lecture on Bhagavad-gītā 16.7, Sanand, 1975-12-26, Segment 1",
+    "raw_text_ref": "751226_BG_16_7_SANAND_S01 transcript",
+    "verification_status": "unverified",
+    "authority_code": "P0B",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": true,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": "KCKE_pipeline",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "751226_BG_16_7_SANAND",
+    "lecture_title": "Bhagavad-gītā 16.7 [with translator]",
+    "date_iso": "1975-12-26",
+    "location": "Sanand",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "751226_BG_16_7_SANAND_S01",
+    "segment_index": 1,
+    "boundary_type": "transcript_segment_markers",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Opening verse recitation of BG 16.7 followed by Prabhupāda's exposition on the two classes (deva/asura), the upper planetary devatās, śuddha-bhaktas, the one-fourth material creation, transmigration by karma, the asuras' lack of knowledge of life's aim, and the śuci/muci distinction with a Bengali Vaiṣṇava couplet.",
+    "verse_refs": [
+      "BG_16_7",
+      "SB_3_31_1",
+      "SB_7_5_31"
+    ],
+    "segment_discussed_refs": [
+      "BG_16_7"
+    ],
+    "target_segment_basis_type": "verse_expounding",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [
+      "BG_16_7"
+    ],
+    "basis_ref_confidence_score_percent": 95,
+    "speaker_turns": [
+      {
+        "turn_id": "751226_BG_16_7_SANAND_S01_T001",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "reader",
+        "is_authoritative_teaching": true,
+        "turn_function": "reading",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "sa",
+        "turn_script": "Latin",
+        "text_or_pointer": "pravṛttiṁ ca nivṛttiṁ ca / janā na vidur āsurāḥ / na śaucaṁ nāpi cācāro / na satyaṁ teṣu vidyate (Bg. 16.7)",
+        "source_text_reference": "S01 turn T001 (verse recitation)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751226_BG_16_7_SANAND_S01_T002",
+        "speaker": "Yaśomatīnandana",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "There's something [indistinct].",
+        "source_text_reference": "S01 turn T002",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751226_BG_16_7_SANAND_S01_T003",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "other",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That's all right.",
+        "source_text_reference": "S01 turn T003",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751226_BG_16_7_SANAND_S01_T004",
+        "speaker": "Yaśomatīnandana",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "They're connecting.",
+        "source_text_reference": "S01 turn T004",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751226_BG_16_7_SANAND_S01_T005",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Now here is the description of the asuras as stated by Kṛṣṇa. There are two classes of men, asura and deva... Viṣṇu-bhakto bhaved deva asuras tad-viparyayaḥ... [aside:] Don't talk.",
+        "source_text_reference": "S01 turn T005",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751226_BG_16_7_SANAND_S01_T006",
+        "speaker": "Yaśomatīnandana",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "[indistinct]",
+        "source_text_reference": "S01 turn T006",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751226_BG_16_7_SANAND_S01_T007",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No... why you are interpreting? ... upper planetary system devaloka ... śuddha-bhaktas nitya-siddha do not come to the material world ... one-fourth energy ... karmaṇā daiva-netreṇa (SB 3.31.1) ... two kinds of living entities ... asuras have no knowledge of the aim of life (SB 7.5.31) ... na śaucam nāpi ca ācāraḥ ... brāhmaṇas are śuci; opposite is muci ... a Bengali Vaiṣṇava poet says śuci haya muci haya yadi kṛṣṇa tyaje / muci haya śuci haya yadi kṛṣṇa bhaje.",
+        "source_text_reference": "S01 turn T007",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "751226_BG_16_7_SANAND_S01",
+    "paragraphs": [
+      {
+        "paragraph_id": "751226_BG_16_7_SANAND_S01_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "BG 16.7 verse recitation (T001).",
+        "source_text_reference": "S01 T001",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "751226_BG_16_7_SANAND_S01_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "Two classes deva/asura; Viṣṇu-bhakto bhaved deva quotation (T005).",
+        "source_text_reference": "S01 T005",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "751226_BG_16_7_SANAND_S01_P003",
+        "paragraph_number": 3,
+        "paragraph_text_or_pointer": "Devaloka planetary systems, devatās as devotees, śuddha-bhaktas, one-fourth/three-fourth energy (T007a).",
+        "source_text_reference": "S01 T007",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "751226_BG_16_7_SANAND_S01_P004",
+        "paragraph_number": 4,
+        "paragraph_text_or_pointer": "Coming to material world for enjoyment; transmigration by karma (SB 3.31.1); two kinds of living entities (T007b).",
+        "source_text_reference": "S01 T007",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "751226_BG_16_7_SANAND_S01_P005",
+        "paragraph_number": 5,
+        "paragraph_text_or_pointer": "Asuras ignorant of aim of life (SB 7.5.31); bodily concept; na śaucam; śuci/muci; Bengali Vaiṣṇava couplet (T007c).",
+        "source_text_reference": "S01 T007",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_751226_BG_16_7_SANAND_S01_SEG",
+      "node_type": "LectureSegment",
+      "label": "BG 16.7 Sanand lecture — Segment 1",
+      "work_id": "751226_BG_16_7_SANAND",
+      "chapter_id": null,
+      "verse_id": "BG_16_7",
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "parent_node_id": "751226_BG_16_7_SANAND",
+      "source_text_reference": "S01 segment",
+      "canonical_source_reference": "BG 16.7 Lecture, Sanand, 1975-12-26, Segment 1",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment boundaries and identity explicit in the delimited markers and metadata.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_751226_BG_16_7_SANAND_S01_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda recites BG 16.7",
+      "work_id": "751226_BG_16_7_SANAND",
+      "chapter_id": null,
+      "verse_id": "BG_16_7",
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "parent_node_id": "LECTURE_751226_BG_16_7_SANAND_S01_SEG",
+      "source_text_reference": "S01 T001",
+      "canonical_source_reference": null,
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; verse recitation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_751226_BG_16_7_SANAND_S01_T002",
+      "node_type": "AudienceContext",
+      "label": "Yaśomatīnandana audience interjection",
+      "work_id": "751226_BG_16_7_SANAND",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "parent_node_id": "LECTURE_751226_BG_16_7_SANAND_S01_SEG",
+      "source_text_reference": "S01 T002",
+      "canonical_source_reference": null,
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; non-authoritative audience utterance (indistinct).",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_751226_BG_16_7_SANAND_S01_T005",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: two classes deva/asura",
+      "work_id": "751226_BG_16_7_SANAND",
+      "chapter_id": null,
+      "verse_id": "BG_16_7",
+      "sequence_number": 5,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "parent_node_id": "LECTURE_751226_BG_16_7_SANAND_S01_SEG",
+      "source_text_reference": "S01 T005",
+      "canonical_source_reference": null,
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; teaching turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_751226_BG_16_7_SANAND_S01_T007",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: devatās, śuddha-bhakta, karma, asuras, śuci/muci",
+      "work_id": "751226_BG_16_7_SANAND",
+      "chapter_id": null,
+      "verse_id": "BG_16_7",
+      "sequence_number": 7,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "parent_node_id": "LECTURE_751226_BG_16_7_SANAND_S01_SEG",
+      "source_text_reference": "S01 T007",
+      "canonical_source_reference": null,
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; main teaching turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_751226_BG_16_7_SANAND_S01_IC_001",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Now here is the description of the asuras as stated by Kṛṣṇa. There are two classes of men, asura and deva. Daiva and asura... Viṣṇu-bhakto bhaved deva asuras tad-viparyayaḥ.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "parent_ref": "LECTURE_751226_BG_16_7_SANAND_S01_T005",
+      "parent_paragraph_id": "751226_BG_16_7_SANAND_S01_P002",
+      "chunk_sequence_number": 1,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "There are two classes of men, asura and deva; a Viṣṇu-devotee becomes a deva, the reverse becomes an asura.",
+      "source_text_reference": "S01 T005",
+      "summary": "Prabhupāda introduces BG 16.7 as Kṛṣṇa's description of the asuras and defines two classes: deva (Viṣṇu-devotee) and asura (the opposite).",
+      "answers_questions": [
+        "What are the two classes of men?",
+        "Who is a deva and who is an asura?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated in the target segment with a supporting scriptural aphorism.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_751226_BG_16_7_SANAND_S01_IC_002",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "the upper planetary system, beginning from Sūrya, they are called devaloka. They are all devotees of the Lord; therefore they are called devatā. They are not pure devotees, but they are not disobedient to the orders of the Supreme Lord.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "parent_ref": "LECTURE_751226_BG_16_7_SANAND_S01_T007",
+      "parent_paragraph_id": "751226_BG_16_7_SANAND_S01_P003",
+      "chunk_sequence_number": 2,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Residents of the upper planetary systems (devaloka) are devotees of the Lord — hence devatā — not pure devotees but not disobedient to the Supreme Lord.",
+      "source_text_reference": "S01 T007",
+      "summary": "Devatās of the upper planets are defined as devotees who obey the Supreme Lord, though not pure devotees.",
+      "answers_questions": [
+        "Who are the devatās?",
+        "What distinguishes devatās from pure devotees?"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_CL_002"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated definition in the target segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_751226_BG_16_7_SANAND_S01_IC_003",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Śuddha-bhakta means they do not come to the material world... the śuddha-bhaktas, nitya, nitya-siddha, they do not come to this material world. They are everlastingly liberated soul, engaged in the service of Nārāyaṇa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "parent_ref": "LECTURE_751226_BG_16_7_SANAND_S01_T007",
+      "parent_paragraph_id": "751226_BG_16_7_SANAND_S01_P003",
+      "chunk_sequence_number": 3,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Pure devotees (śuddha-bhakta, nitya-siddha) do not come to the material world; they are eternally liberated souls engaged in Nārāyaṇa's service.",
+      "source_text_reference": "S01 T007",
+      "summary": "Śuddha-bhaktas / nitya-siddhas are eternally liberated, never descending to the material world, ever serving Nārāyaṇa.",
+      "answers_questions": [
+        "What is a śuddha-bhakta?",
+        "Do pure devotees come to the material world?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology",
+        "Jīva-tattva"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated, but touches jīva-tattva/liberation (nitya-siddha) requiring senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_751226_BG_16_7_SANAND_S01_IC_004",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "This material creation is exhibition of one-fourth energy of the Supreme Personality of Godhead. The three-fourth creation is in the spiritual world, Vaikuṇṭhaloka.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "parent_ref": "LECTURE_751226_BG_16_7_SANAND_S01_T007",
+      "parent_paragraph_id": "751226_BG_16_7_SANAND_S01_P003",
+      "chunk_sequence_number": 4,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "The material creation is one-fourth of the Lord's energy; three-fourths is the spiritual world (Vaikuṇṭha).",
+      "source_text_reference": "S01 T007",
+      "summary": "Prabhupāda states the material world is a one-fourth exhibition of the Lord's energy while three-fourths is Vaikuṇṭha.",
+      "answers_questions": [
+        "How much of creation is material vs spiritual?"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_CL_004"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated in the segment; standard śāstric proportion echoed in Puruṣa-sūkta context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_751226_BG_16_7_SANAND_S01_IC_005",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "in this material world, according to different desires and karma, they are getting different types of bodies. Karmaṇā daiva-netreṇa jantur deha upapatti (SB 3.31.1). Karmaṇā, by our work, and by the supervision of the supreme power, we are getting different types of body.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "parent_ref": "LECTURE_751226_BG_16_7_SANAND_S01_T007",
+      "parent_paragraph_id": "751226_BG_16_7_SANAND_S01_P004",
+      "chunk_sequence_number": 5,
+      "chunk_type": "CAUSAL_CLAIM",
+      "chunk_text_or_pointer": "Living entities receive different types of bodies according to their desires and karma, under the supervision of the supreme power.",
+      "source_text_reference": "S01 T007",
+      "summary": "Bodies are allotted by karma and desire under divine supervision (SB 3.31.1).",
+      "answers_questions": [
+        "Why do living entities get different bodies?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology",
+        "Jīva-tattva"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_REL_006"
+      ],
+      "process_chain_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with SB 3.31.1 citation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_751226_BG_16_7_SANAND_S01_IC_006",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So there are two kinds of living entities. One kind of living entities, they are trying to go back to home, back to Godhead. They are called devatās. And the asuras, they are not aware of the spiritual world; neither they are endeavoring to go back to home, back to Godhead.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "parent_ref": "LECTURE_751226_BG_16_7_SANAND_S01_T007",
+      "parent_paragraph_id": "751226_BG_16_7_SANAND_S01_P004",
+      "chunk_sequence_number": 6,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "Two kinds of living entities: devatās who strive to return to Godhead, and asuras who are unaware of the spiritual world and do not endeavor to return.",
+      "source_text_reference": "S01 T007",
+      "summary": "Living entities divide into those striving back to Godhead (devatās) and those who do not (asuras).",
+      "answers_questions": [
+        "What distinguishes devatās from asuras in purpose?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Soteriology",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated distinction in the target segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_751226_BG_16_7_SANAND_S01_IC_007",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "for the asuras there is no knowledge what is the aim of life... they do not know what is the goal of life. Everyone is in the bodily concept of life, and they are trying to improve the condition of bodily comforts. The more we are interested in the bodily comforts of life, the more we are asuras.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "parent_ref": "LECTURE_751226_BG_16_7_SANAND_S01_T007",
+      "parent_paragraph_id": "751226_BG_16_7_SANAND_S01_P005",
+      "chunk_sequence_number": 7,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Asuras have no knowledge of the aim of life; absorbed in the bodily concept, they seek bodily comforts — the more one seeks bodily comfort, the more one is an asura.",
+      "source_text_reference": "S01 T007",
+      "summary": "Asuras are ignorant of life's goal and measure existence by bodily comfort; degree of bodily absorption measures asuric tendency.",
+      "answers_questions": [
+        "Why are asuras ignorant of life's aim?",
+        "What marks the asuric mentality?"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Consciousness Studies",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_CL_008",
+        "LECTURE_751226_BG_16_7_SANAND_S01_CL_009"
+      ],
+      "relationship_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with supporting SB 7.5.31 citation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_751226_BG_16_7_SANAND_S01_IC_008",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "according to varṇāśrama-dharma, the brāhmaṇas are called śuci, means pure. But this śuci... The opposite word is muci. ... śuci haya muci haya yadi kṛṣṇa tyaje / muci haya śuci haya yadi kṛṣṇa bhaje.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "parent_ref": "LECTURE_751226_BG_16_7_SANAND_S01_T007",
+      "parent_paragraph_id": "751226_BG_16_7_SANAND_S01_P005",
+      "chunk_sequence_number": 8,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "In varṇāśrama, brāhmaṇas are called śuci (pure); the opposite is muci (impure) — and a Vaiṣṇava couplet says purity/impurity turn on whether one takes to or rejects Kṛṣṇa.",
+      "source_text_reference": "S01 T007",
+      "summary": "The śuci/muci (pure/impure) distinction in varṇāśrama is introduced, with a Bengali Vaiṣṇava couplet linking purity to Kṛṣṇa-bhajana.",
+      "answers_questions": [
+        "What is śuci vs muci?",
+        "How does devotion affect purity status?"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Ethics and Character",
+        "Philology and Sanskrit Semantics",
+        "Bhakti Science"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_CL_010",
+        "LECTURE_751226_BG_16_7_SANAND_S01_CL_011"
+      ],
+      "relationship_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_REL_009",
+        "LECTURE_751226_BG_16_7_SANAND_S01_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; the couplet's full meaning is completed in the following (context) segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_751226_BG_16_7_SANAND_S01_ST_001",
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "asura",
+      "legacy_transliteration": null,
+      "base_form": "asura",
+      "english_gloss": "demon; one opposed to Viṣṇu, unaware of and not striving toward the spiritual world",
+      "grammar_note": null,
+      "source_text_reference": "S01 T005/T007",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Asura"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_ST_002"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term used and glossed repeatedly in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_751226_BG_16_7_SANAND_S01_ST_002",
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "deva / devatā",
+      "legacy_transliteration": null,
+      "base_form": "deva",
+      "english_gloss": "demigod; a devotee of the Lord in the upper planetary systems who obeys the Supreme Lord",
+      "grammar_note": null,
+      "source_text_reference": "S01 T005/T007",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Deva"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_ST_001"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term used and glossed in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_751226_BG_16_7_SANAND_S01_ST_003",
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "śuddha-bhakta / nitya-siddha",
+      "legacy_transliteration": null,
+      "base_form": "śuddha-bhakta",
+      "english_gloss": "pure devotee; eternally perfected soul who never descends to the material world",
+      "grammar_note": null,
+      "source_text_reference": "S01 T007",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_SuddhaBhakta",
+        "Concept_NityaSiddha"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Term glossed in the segment; sensitive jīva-tattva concept.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_751226_BG_16_7_SANAND_S01_ST_004",
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "śuci",
+      "legacy_transliteration": null,
+      "base_form": "śuci",
+      "english_gloss": "pure; clean (a brāhmaṇa)",
+      "grammar_note": null,
+      "source_text_reference": "S01 T007",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Suci"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_ST_005"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly glossed as 'pure'.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_751226_BG_16_7_SANAND_S01_ST_005",
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "muci",
+      "legacy_transliteration": null,
+      "base_form": "muci",
+      "english_gloss": "cobbler; impure — the opposite of śuci (a low-born, unclean designation)",
+      "grammar_note": null,
+      "source_text_reference": "S01 T007",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Muci"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_ST_004"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Given as the opposite word to śuci in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_751226_BG_16_7_SANAND_S01_ST_006",
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "karma",
+      "legacy_transliteration": null,
+      "base_form": "karma",
+      "english_gloss": "work / fruitive activity that, under divine supervision, determines the next body",
+      "grammar_note": null,
+      "source_text_reference": "S01 T007",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Karma"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Used and explained via SB 3.31.1 in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Asura",
+      "label": "Asura (demon)",
+      "type": "theological_entity",
+      "aliases": [
+        "demon",
+        "asuric class"
+      ],
+      "sanskrit_labels": [
+        "asura"
+      ],
+      "description": "One of the two classes of men; opposed to Viṣṇu, unaware of the spiritual world, not endeavoring to return to Godhead, absorbed in bodily comforts, lacking cleanliness, good behaviour, and truthfulness (per BG 16.7).",
+      "canonical_definition": "The reverse of a Viṣṇu-devotee; a being ignorant of pravṛtti/nivṛtti and of the aim of life.",
+      "definition_source_refs": [
+        "S01 T005",
+        "S01 T007"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_IC_001",
+        "LECTURE_751226_BG_16_7_SANAND_S01_IC_007"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_ST_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_CL_001",
+        "LECTURE_751226_BG_16_7_SANAND_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Asura",
+        "Concept_Demon",
+        "Concept_AsuricNature"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Core concept explicitly defined across the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Deva",
+      "label": "Deva / Devatā (demigod)",
+      "type": "theological_entity",
+      "aliases": [
+        "demigod",
+        "devatā",
+        "godly class"
+      ],
+      "sanskrit_labels": [
+        "deva",
+        "devatā"
+      ],
+      "description": "A devotee of the Lord in the upper planetary systems (devaloka) who obeys the Supreme Lord and strives to return to Godhead; a Viṣṇu-devotee, though not necessarily a pure devotee.",
+      "canonical_definition": "Viṣṇu-bhakto bhaved deva — one who becomes a deva by devotion to Viṣṇu.",
+      "definition_source_refs": [
+        "S01 T005",
+        "S01 T007"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_IC_001",
+        "LECTURE_751226_BG_16_7_SANAND_S01_IC_002",
+        "LECTURE_751226_BG_16_7_SANAND_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_ST_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_CL_001",
+        "LECTURE_751226_BG_16_7_SANAND_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Cosmology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Deva",
+        "Concept_Demigod",
+        "Concept_Devata"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Core concept explicitly defined in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SuddhaBhakta",
+      "label": "Śuddha-bhakta (pure devotee)",
+      "type": "theological_entity",
+      "aliases": [
+        "pure devotee",
+        "unalloyed devotee"
+      ],
+      "sanskrit_labels": [
+        "śuddha-bhakta",
+        "anyābhilāṣitā-śūnya"
+      ],
+      "description": "A pure devotee, free of all desire other than Kṛṣṇa's service, who does not come to the material world.",
+      "canonical_definition": "Anyābhilāṣitā-śūnya — devotion free from material and speculative desire.",
+      "definition_source_refs": [
+        "S01 T007"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_ST_003"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology",
+        "Jīva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SuddhaBhakta",
+        "Concept_PureDevotee"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Sensitive jīva-tattva/bhakti concept; explicitly defined but requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_NityaSiddha",
+      "label": "Nitya-siddha (eternally perfected soul)",
+      "type": "theological_entity",
+      "aliases": [
+        "eternally liberated soul",
+        "everlastingly liberated"
+      ],
+      "sanskrit_labels": [
+        "nitya-siddha",
+        "nitya"
+      ],
+      "description": "An eternally perfected/liberated soul who never descends to the material world, ever engaged in the service of Nārāyaṇa.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 T007"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_ST_003"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_NityaSiddha",
+        "Concept_EternallyLiberatedSoul"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Highly sensitive jīva-tattva; requires senior review before canonical use.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Karma",
+      "label": "Karma (fruitive work determining the body)",
+      "type": "domain_concept",
+      "aliases": [
+        "fruitive work",
+        "activity"
+      ],
+      "sanskrit_labels": [
+        "karma",
+        "karmaṇā"
+      ],
+      "description": "Work by which, under the supervision of the supreme power, the living entity obtains different types of bodies according to its desires.",
+      "canonical_definition": "Karmaṇā daiva-netreṇa — by karma under divine direction the body is obtained (SB 3.31.1).",
+      "definition_source_refs": [
+        "S01 T007"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_ST_006"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology",
+        "Jīva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Karma",
+        "Concept_FruitiveActivity"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Defined with SB 3.31.1 support in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BodilyConceptOfLife",
+      "label": "Bodily concept of life",
+      "type": "domain_concept",
+      "aliases": [
+        "bodily concept",
+        "identification with the body"
+      ],
+      "sanskrit_labels": [],
+      "description": "The condition of measuring existence by bodily comforts; the more one is absorbed in bodily comfort, the more asuric one is.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 T007"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_CL_009"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BodilyConceptOfLife",
+        "Concept_BodilyIdentification"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly described in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Suci",
+      "label": "Śuci (purity)",
+      "type": "domain_concept",
+      "aliases": [
+        "pure",
+        "clean"
+      ],
+      "sanskrit_labels": [
+        "śuci"
+      ],
+      "description": "Purity; the designation of the brāhmaṇa in varṇāśrama-dharma; per the Vaiṣṇava couplet, real purity follows from taking to Kṛṣṇa.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 T007"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_IC_008"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_ST_004"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_CL_011"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Ethics and Character",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Suci",
+        "Concept_Purity"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly glossed and contrasted with muci.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Muci",
+      "label": "Muci (impurity)",
+      "type": "domain_concept",
+      "aliases": [
+        "impure",
+        "cobbler"
+      ],
+      "sanskrit_labels": [
+        "muci"
+      ],
+      "description": "The opposite of śuci; impurity, a low-born unclean designation; per the couplet, one becomes muci by rejecting Kṛṣṇa regardless of birth.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 T007"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_IC_008"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_ST_005"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_CL_011"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Muci",
+        "Concept_Impurity"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Given as opposite of śuci in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_VarnasramaDharma",
+      "label": "Varṇāśrama-dharma",
+      "type": "domain_concept",
+      "aliases": [
+        "varnasrama system"
+      ],
+      "sanskrit_labels": [
+        "varṇāśrama-dharma"
+      ],
+      "description": "The Vedic social-spiritual order under which the brāhmaṇas are designated śuci (pure).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 T007"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_IC_008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_CL_011"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_VarnasramaDharma"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced as the basis for the śuci designation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_GoingBackToGodhead",
+      "label": "Going back to home, back to Godhead",
+      "type": "state",
+      "aliases": [
+        "returning to Godhead",
+        "liberation to the spiritual world"
+      ],
+      "sanskrit_labels": [],
+      "description": "The goal of the devatā class: to return to the spiritual world and the service of the Lord; asuras neither know nor endeavor for this.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 T007"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_GoingBackToGodhead",
+        "Concept_BackToGodhead"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Soteriology/liberation topic; explicitly stated but sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa (Supreme Personality of Godhead)",
+      "type": "person",
+      "aliases": [
+        "Kṛṣṇa",
+        "Supreme Personality of Godhead"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa"
+      ],
+      "description": "The Supreme Personality of Godhead, speaker of the Bhagavad-gītā, who in BG 16.7 describes the asuras and discriminates the devas from the demons.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 T005",
+        "S01 T007"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_SupremePersonalityOfGodhead"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named speaker of the verse; Kṛṣṇa-tattva is sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Narayana",
+      "label": "Nārāyaṇa",
+      "type": "person",
+      "aliases": [
+        "Nārāyaṇa"
+      ],
+      "sanskrit_labels": [
+        "Nārāyaṇa"
+      ],
+      "description": "The Lord in the spiritual world whom the eternally liberated śuddha-bhaktas / nitya-siddhas everlastingly serve.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 T007"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Narayana"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named; Bhagavat-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Brahma",
+      "label": "Brahmā",
+      "type": "person",
+      "aliases": [
+        "Brahmā"
+      ],
+      "sanskrit_labels": [
+        "Brahmā"
+      ],
+      "description": "The topmost created being, cited to bracket the range of living entities ('from Brahmā down to the insignificant ant') who come to the material world for enjoyment.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 T007"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Anthropology of Life Forms"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Brahma"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named in the segment as illustrative bracket of living beings.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Devaloka",
+      "label": "Devaloka (upper planetary systems)",
+      "type": "place",
+      "aliases": [
+        "upper planetary system",
+        "heavenly planets"
+      ],
+      "sanskrit_labels": [
+        "devaloka",
+        "Sūryaloka",
+        "Candraloka"
+      ],
+      "description": "The upper planetary systems beginning from the sun (Sūrya, Candra, Maṅgala, Bṛhaspati, up to Saturn), inhabited by devatās who are devotees of the Lord.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 T007"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Devaloka"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Enumerated in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Vaikuntha",
+      "label": "Vaikuṇṭhaloka (spiritual world)",
+      "type": "place",
+      "aliases": [
+        "spiritual world",
+        "Vaikuṇṭha"
+      ],
+      "sanskrit_labels": [
+        "Vaikuṇṭhaloka"
+      ],
+      "description": "The spiritual world, said to comprise three-fourths of the Lord's creation, where the eternally liberated souls serve Nārāyaṇa.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 T007"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Vaikuntha"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named as spiritual world; sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_751226_BG_16_7_SANAND_S01_CL_001",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "There are two classes of men, asura and deva... Viṣṇu-bhakto bhaved deva asuras tad-viparyayaḥ.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "claim_text": "There are two classes of men — deva and asura; a devotee of Viṣṇu becomes a deva and the opposite becomes an asura.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 T005",
+      "basis_chunk_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda with a supporting aphorism.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751226_BG_16_7_SANAND_S01_CL_002",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "beginning from Sūrya, they are called devaloka. They are all devotees of the Lord; therefore they are called devatā. They are not pure devotees, but they are not disobedient to the orders of the Supreme Lord.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "claim_text": "The residents of the upper planetary systems (devaloka) are devotees of the Lord — hence devatā — not pure devotees, but not disobedient to the Supreme Lord.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 T007",
+      "basis_chunk_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated definition.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751226_BG_16_7_SANAND_S01_CL_003",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "the śuddha-bhaktas, nitya, nitya-siddha, they do not come to this material world. They are everlastingly liberated soul, engaged in the service of Nārāyaṇa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "claim_text": "Pure devotees (śuddha-bhakta, nitya-siddha) do not come to the material world; they are eternally liberated souls engaged in the service of Nārāyaṇa.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 T007",
+      "basis_chunk_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Jīva-tattva",
+        "Soteriology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated but touches jīva-tattva/liberation; senior review required.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751226_BG_16_7_SANAND_S01_CL_004",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "This material creation is exhibition of one-fourth energy of the Supreme Personality of Godhead. The three-fourth creation is in the spiritual world, Vaikuṇṭhaloka.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "claim_text": "The material creation is an exhibition of one-fourth of the Lord's energy; three-fourths of the creation is in the spiritual world (Vaikuṇṭhaloka).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 T007",
+      "basis_chunk_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Ontology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated proportion; standard śāstric teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751226_BG_16_7_SANAND_S01_CL_005",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "according to different desires and karma, they are getting different types of bodies... by our work, and by the supervision of the supreme power, we are getting different types of body.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "claim_text": "Living entities obtain different types of bodies according to their desires and karma, under the supervision of the supreme power.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 T007",
+      "basis_chunk_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_IC_005"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated and supported by SB 3.31.1.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751226_BG_16_7_SANAND_S01_CL_006",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "there are two kinds of living entities... trying to go back to home, back to Godhead. They are called devatās. And the asuras... neither they are endeavoring to go back to home, back to Godhead.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "claim_text": "There are two kinds of living entities: devatās who endeavor to return to Godhead, and asuras who are unaware of the spiritual world and do not endeavor to return.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 T007",
+      "basis_chunk_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_IC_006"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Soteriology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated distinction in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751226_BG_16_7_SANAND_S01_CL_008",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "for the asuras there is no knowledge what is the aim of life... they do not know what is the goal of life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "claim_text": "The asuras have no knowledge of the aim or goal of life.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 T007",
+      "basis_chunk_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_IC_007"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with SB 7.5.31 support.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751226_BG_16_7_SANAND_S01_CL_009",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The more we are interested in the bodily comforts of life, the more we are asuras.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "claim_text": "The more one is interested in bodily comforts, the more one is an asura.",
+      "claim_type": "psychological",
+      "source_text_reference": "S01 T007",
+      "basis_chunk_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_IC_007"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751226_BG_16_7_SANAND_S01_CL_010",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "these asuras, they are not very cleansed, na śaucam. Na śaucaṁ nāpi ca ācāraḥ: 'They have no good behavior, neither they are very clean.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "claim_text": "The asuras are not clean (na śaucam) and have no good behaviour (na ācāraḥ).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 T007",
+      "basis_chunk_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_IC_008"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct paraphrase of the verse under discussion (BG 16.7).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751226_BG_16_7_SANAND_S01_CL_011",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "according to varṇāśrama-dharma, the brāhmaṇas are called śuci, means pure... The opposite word is muci.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "claim_text": "According to varṇāśrama-dharma the brāhmaṇas are called śuci (pure); the opposite term is muci (impure).",
+      "claim_type": "sociological",
+      "source_text_reference": "S01 T007",
+      "basis_chunk_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_IC_008"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Ethics and Character",
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_751226_BG_16_7_SANAND_S01_REL_001",
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "source_node_id": "LECTURE_751226_BG_16_7_SANAND_S01_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_751226_BG_16_7_SANAND_S01_T007",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S01 T007",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment explicit in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751226_BG_16_7_SANAND_S01_REL_002",
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "source_node_id": "LECTURE_751226_BG_16_7_SANAND_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_751226_BG_16_7_SANAND_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 T001",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim as the opening of the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751226_BG_16_7_SANAND_S01_REL_003",
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "source_node_id": "LECTURE_751226_BG_16_7_SANAND_S01_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_751226_BG_16_7_SANAND_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 T005",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda states the claim directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751226_BG_16_7_SANAND_S01_REL_004",
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "source_node_id": "LECTURE_751226_BG_16_7_SANAND_S01_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_751226_BG_16_7_SANAND_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 T005",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "The aphorism 'Viṣṇu-bhakto bhaved deva' is quoted to support the deva/asura classification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751226_BG_16_7_SANAND_S01_REL_005",
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "source_node_id": "LECTURE_751226_BG_16_7_SANAND_S01_CIT_003",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_751226_BG_16_7_SANAND_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 T007",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "S3",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Anyābhilāṣitā-śūnyam (BRS 1.1.11) quoted to characterize the pure devotee; source-tier requires verification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751226_BG_16_7_SANAND_S01_REL_006",
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "source_node_id": "LECTURE_751226_BG_16_7_SANAND_S01_CIT_004",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_751226_BG_16_7_SANAND_S01_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 T007",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 3.31.1 (Prabhupāda-commented) quoted to support that karma under divine supervision allots the body.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751226_BG_16_7_SANAND_S01_REL_007",
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "source_node_id": "Concept_Deva",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_Asura",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 T005/T007",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Deva and asura are explicitly contrasted as the two classes.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751226_BG_16_7_SANAND_S01_REL_008",
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "source_node_id": "LECTURE_751226_BG_16_7_SANAND_S01_CIT_005",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_751226_BG_16_7_SANAND_S01_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 T007",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 7.5.31 quoted to support that asuras do not know the goal (Viṣṇu).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751226_BG_16_7_SANAND_S01_REL_009",
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "source_node_id": "Concept_Suci",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_Muci",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 T007",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Sociology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Muci is explicitly given as the opposite of śuci.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751226_BG_16_7_SANAND_S01_REL_010",
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "source_node_id": "LECTURE_751226_BG_16_7_SANAND_S01_T007",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_751226_BG_16_7_SANAND_S01_CIT_006",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 T007",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Aesthetics and Divine Art",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda quotes the Bengali Vaiṣṇava couplet in this turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Full meaning of the couplet is explained in the following (context) segment S02.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751226_BG_16_7_SANAND_S01_REL_011",
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "source_node_id": "Concept_VarnasramaDharma",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_Suci",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 T007",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Varṇāśrama designates the brāhmaṇa as śuci; relation is contextual and may warrant refinement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_751226_BG_16_7_SANAND_S01_EV_001",
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 T005",
+      "canonical_source_reference": "BG 16.7 Lecture, Sanand, Segment 1, turn T005",
+      "raw_text_pointer": "There are two classes of men, asura and deva... Viṣṇu-bhakto bhaved deva asuras tad-viparyayaḥ.",
+      "short_evidence_phrase": "two classes of men, asura and deva",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation from the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_751226_BG_16_7_SANAND_S01_EV_002",
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 T007",
+      "canonical_source_reference": "BG 16.7 Lecture, Sanand, Segment 1, turn T007",
+      "raw_text_pointer": "the śuddha-bhaktas, nitya, nitya-siddha, they do not come to this material world. They are everlastingly liberated soul, engaged in the service of Nārāyaṇa.",
+      "short_evidence_phrase": "śuddha-bhaktas do not come to the material world",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation; sensitive jīva-tattva topic.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_751226_BG_16_7_SANAND_S01_EV_003",
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 T007",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 3.31.1",
+      "raw_text_pointer": "Karmaṇā daiva-netreṇa jantur deha upapatti",
+      "short_evidence_phrase": "karmaṇā daiva-netreṇa",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda-commented SB verse quoted verbatim to support the karma-body claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_751226_BG_16_7_SANAND_S01_EV_004",
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 T007",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 7.5.31",
+      "raw_text_pointer": "na te viduḥ svārtha-gatiṁ hi viṣṇuṁ durāśayā ye bahir-artha-māninaḥ...",
+      "short_evidence_phrase": "na te viduḥ svārtha-gatiṁ hi viṣṇum",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda-commented SB verse quoted to support the asuras' ignorance of life's goal.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_751226_BG_16_7_SANAND_S01_EV_005",
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 T007",
+      "canonical_source_reference": "BG 16.7 Lecture, Sanand, Segment 1, turn T007 (paraphrase of BG 16.7)",
+      "raw_text_pointer": "Na śaucaṁ nāpi ca ācāraḥ: 'They have no good behavior, neither they are very clean.'",
+      "short_evidence_phrase": "na śaucaṁ nāpi ca ācāraḥ",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda's gloss of the verse phrase under discussion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_751226_BG_16_7_SANAND_S01_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā As It Is",
+      "source_reference": "BG 16.7",
+      "citation_text_or_pointer": "S01 T001 verse recitation",
+      "quoted_text_as_appears": "pravṛttiṁ ca nivṛttiṁ ca / janā na vidur āsurāḥ / na śaucaṁ nāpi cācāro / na satyaṁ teṣu vidyate",
+      "quoted_text_iast": "pravṛttiṁ ca nivṛttiṁ ca janā na vidur āsurāḥ na śaucaṁ nāpi cācāro na satyaṁ teṣu vidyate",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 16.7",
+      "appears_in_paragraph_id": "751226_BG_16_7_SANAND_S01_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_T001"
+      ],
+      "citation_function": "defines_concept",
+      "supports_claim_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_CL_010"
+      ],
+      "related_concept_ids": [
+        "Concept_Asura"
+      ],
+      "normalized_reference_candidate": "BG_16_7",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport); Vyāsadeva (original)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "pravṛttiṁ ca nivṛttiṁ ca",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_16_7",
+      "linked_prabhupada_translation_node_candidate_id": "BG_16_7_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_16_7_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_16_7"
+      ],
+      "normalization_confidence_score_percent": 95,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 T001",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "The verse under discussion, recited verbatim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_751226_BG_16_7_SANAND_S01_CIT_002",
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Padma Purāṇa (aphorism as quoted)",
+      "source_reference": "Viṣṇu-bhakto bhaved deva asuras tad-viparyayaḥ",
+      "citation_text_or_pointer": "S01 T005",
+      "quoted_text_as_appears": "Viṣṇu-bhakto bhaved deva asuras tad-viparyayaḥ.",
+      "quoted_text_iast": "viṣṇu-bhakto bhaved deva asuras tad-viparyayaḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "A devotee of Viṣṇu is a deva; the opposite is an asura.",
+      "citation_marker_text": null,
+      "appears_in_paragraph_id": "751226_BG_16_7_SANAND_S01_P002",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_T005"
+      ],
+      "citation_function": "defines_concept",
+      "supports_claim_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_Deva",
+        "Concept_Asura"
+      ],
+      "normalized_reference_candidate": null,
+      "quoted_source_work_type": "purana",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "viṣṇu-bhakto bhaved deva",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": "Padma Purāṇa",
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 60,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 T005",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 75,
+      "confidence_band": "medium",
+      "confidence_reason": "Common Purāṇic aphorism quoted; exact source reference not stated in the segment, needs verification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_751226_BG_16_7_SANAND_S01_CIT_003",
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhakti-rasāmṛta-sindhu",
+      "source_reference": "Brs. 1.1.11",
+      "citation_text_or_pointer": "S01 T007",
+      "quoted_text_as_appears": "Anyābhilāṣitā-śūnyam",
+      "quoted_text_iast": "anyābhilāṣitā-śūnyam",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "[Brs. 1.1.11]",
+      "appears_in_paragraph_id": "751226_BG_16_7_SANAND_S01_P003",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_T007"
+      ],
+      "citation_function": "defines_concept",
+      "supports_claim_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_SuddhaBhakta"
+      ],
+      "normalized_reference_candidate": "BRS_1_1_11",
+      "quoted_source_work_type": "acarya_work",
+      "quoted_source_category": "acarya_work",
+      "quoted_source_author_name": "Śrīla Rūpa Gosvāmī",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "anyābhilāṣitā-śūnyam",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": "Bhakti-rasāmṛta-sindhu (Nectar of Devotion summary study)",
+      "canonical_passage_candidate_id": "BRS_1_1_11",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [
+        "BRS_1_1_11"
+      ],
+      "normalization_confidence_score_percent": 70,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 T007",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S3",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Gauḍīya ācārya work (Rūpa Gosvāmī); S2 vs S3 classification uncertain without registry, defaulted to S3.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S3",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_751226_BG_16_7_SANAND_S01_CIT_004",
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 3.31.1",
+      "citation_text_or_pointer": "S01 T007",
+      "quoted_text_as_appears": "Karmaṇā daiva-netreṇa jantur deha upapatti",
+      "quoted_text_iast": "karmaṇā daiva-netreṇa jantur deha-upapattiḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "SB 3.31.1",
+      "appears_in_paragraph_id": "751226_BG_16_7_SANAND_S01_P004",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_T007"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_Karma"
+      ],
+      "normalized_reference_candidate": "SB_3_31_1",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport); Vyāsadeva (original)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "karmaṇā daiva-netreṇa",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_3_31_1",
+      "linked_prabhupada_translation_node_candidate_id": "SB_3_31_1_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_3_31_1_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_3_31_1"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 T007",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda-commented SB verse quoted with explicit reference marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_751226_BG_16_7_SANAND_S01_CIT_005",
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 7.5.31",
+      "citation_text_or_pointer": "S01 T007",
+      "quoted_text_as_appears": "na te viduḥ svārtha-gatiṁ hi viṣṇuṁ durāśayā ye bahir-artha-māninaḥ andhā yathāndhair upanīyamānās te 'pīśa-tantryām uru-dāmni baddhāḥ",
+      "quoted_text_iast": "na te viduḥ svārtha-gatiṁ hi viṣṇuṁ durāśayā ye bahir-artha-māninaḥ andhā yathāndhair upanīyamānās te 'pīśa-tantryām uru-dāmni baddhāḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "SB 7.5.31",
+      "appears_in_paragraph_id": "751226_BG_16_7_SANAND_S01_P005",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_T007"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_Asura",
+        "Concept_BodilyConceptOfLife"
+      ],
+      "normalized_reference_candidate": "SB_7_5_31",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport); Vyāsadeva (original)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "na te viduḥ svārtha-gatiṁ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_7_5_31",
+      "linked_prabhupada_translation_node_candidate_id": "SB_7_5_31_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_7_5_31_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_7_5_31"
+      ],
+      "normalization_confidence_score_percent": 92,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 T007",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda-commented SB verse quoted in full with reference marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_751226_BG_16_7_SANAND_S01_CIT_006",
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bengali Vaiṣṇava couplet (poet unnamed in segment)",
+      "source_reference": "śuci haya muci haya yadi kṛṣṇa tyaje / muci haya śuci haya yadi kṛṣṇa bhaje",
+      "citation_text_or_pointer": "S01 T007",
+      "quoted_text_as_appears": "śuci haya muci haya yadi kṛṣṇa tyaje / muci haya śuci haya yadi kṛṣṇa bhaje",
+      "quoted_text_iast": "śuci haya muci haya yadi kṛṣṇa tyaje / muci haya śuci haya yadi kṛṣṇa bhaje",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "a Bengali Vaiṣṇava poet",
+      "appears_in_paragraph_id": "751226_BG_16_7_SANAND_S01_P005",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_T007"
+      ],
+      "citation_function": "illustrates_point",
+      "supports_claim_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_CL_011"
+      ],
+      "related_concept_ids": [
+        "Concept_Suci",
+        "Concept_Muci"
+      ],
+      "normalized_reference_candidate": null,
+      "quoted_source_work_type": "cultural_devotional_song",
+      "quoted_source_category": "cultural_devotional_song",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Bengali",
+      "quoted_text_language_code": "bn",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "Bengali Vaiṣṇava couplet",
+      "quoted_source_opening_words": "śuci haya muci haya",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": null,
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 55,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 T007",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "CULT1",
+      "authority_family": "CULTURAL_PREACHING_SUPPORT",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Bengali Vaiṣṇava couplet quoted verbatim; author unnamed, so classified as cultural devotional support.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "CULT1",
+      "quoted_source_authority_family": "CULTURAL_PREACHING_SUPPORT",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [],
+  "refuted_views": [],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_751226_BG_16_7_SANAND_S01_PC_001",
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Obtaining a body by desire and karma under divine supervision",
+      "process_type": "karmic_causal_sequence",
+      "source_text_reference": "S01 T007",
+      "central_claim_id": "LECTURE_751226_BG_16_7_SANAND_S01_CL_005",
+      "related_concept_ids": [
+        "Concept_Karma"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology",
+        "Jīva-tattva"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_751226_BG_16_7_SANAND_S01_PC_001_STEP_001",
+          "step_label": "coming for enjoyment",
+          "step_description": "The living entities (from Brahmā to the ant) come to the material world for material enjoyment.",
+          "source_text_reference": "S01 T007",
+          "related_concept_ids": [
+            "Concept_Brahma"
+          ],
+          "leads_to_step_id": "LECTURE_751226_BG_16_7_SANAND_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_751226_BG_16_7_SANAND_S01_PC_001_STEP_002",
+          "step_label": "desire and karma",
+          "step_description": "According to their different desires and karma, they perform work.",
+          "source_text_reference": "S01 T007",
+          "related_concept_ids": [
+            "Concept_Karma"
+          ],
+          "leads_to_step_id": "LECTURE_751226_BG_16_7_SANAND_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_751226_BG_16_7_SANAND_S01_PC_001_STEP_003",
+          "step_label": "divine supervision",
+          "step_description": "Under the supervision of the supreme power (daiva-netreṇa), the result of karma is directed.",
+          "source_text_reference": "S01 T007",
+          "related_concept_ids": [],
+          "leads_to_step_id": "LECTURE_751226_BG_16_7_SANAND_S01_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_751226_BG_16_7_SANAND_S01_PC_001_STEP_004",
+          "step_label": "different types of body",
+          "step_description": "The living entity thereby obtains different types of body.",
+          "source_text_reference": "S01 T007",
+          "related_concept_ids": [],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence explicitly stated by Prabhupāda and grounded in SB 3.31.1.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_751226_BG_16_7_SANAND_S01_INS_001",
+      "applies_to_verse_ids": [
+        "BG_16_7"
+      ],
+      "applies_to_segment_ids": [
+        "751226_BG_16_7_SANAND_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "avoidance_instruction",
+      "instruction": "Do not increase absorption in bodily comforts, since the more one is interested in bodily comfort the more one becomes asuric; understand instead the aim of life (Viṣṇu).",
+      "basis_claim_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_CL_008",
+        "LECTURE_751226_BG_16_7_SANAND_S01_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_BodilyConceptOfLife",
+        "Concept_Asura"
+      ],
+      "source_text_reference": "S01 T007",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "class_material"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 78,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction is implied by the stated principle rather than issued as an explicit command.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [],
+  "domain_tags": [
+    "Theology / Bhagavat-tattva",
+    "Jīva-tattva",
+    "Ontology",
+    "Cosmology",
+    "Psychology",
+    "Consciousness Studies",
+    "Soteriology",
+    "Bhakti Science",
+    "Sociology",
+    "Ethics and Character",
+    "Comparative Philosophy",
+    "Philology and Sanskrit Semantics",
+    "Scriptural Citation Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_751226_BG_16_7_SANAND_S01_SVF_001",
+      "topic": "jiva-tattva / liberation (nitya-siddha, śuddha-bhakta do not come to material world)",
+      "related_node_ids": [
+        "LECTURE_751226_BG_16_7_SANAND_S01_CL_003",
+        "Concept_NityaSiddha",
+        "Concept_SuddhaBhakta"
+      ],
+      "reason": "Statement about eternally liberated souls / śuddha-bhaktas not descending to the material world is a sensitive jīva-tattva point requiring senior review.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "LECTURE_751226_BG_16_7_SANAND_S01_SVF_002",
+      "topic": "Krishna-tattva / Bhagavat-tattva (Kṛṣṇa, Nārāyaṇa, Vaikuṇṭha, one-fourth/three-fourth energy)",
+      "related_node_ids": [
+        "Concept_Krishna",
+        "Concept_Narayana",
+        "Concept_Vaikuntha",
+        "LECTURE_751226_BG_16_7_SANAND_S01_CL_004"
+      ],
+      "reason": "References to the Supreme Lord's identity and the proportion of spiritual vs material creation should be reviewed for doctrinal precision.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "TIMESTAMPS_MISSING",
+      "detail": "timestamp_start/end are null; timestamp_status=PENDING_ALIGNMENT. Transcript segment id and turn ids preserve alignment; confidence not penalized.",
+      "review_priority": "P3_LOW"
+    },
+    {
+      "gap_type": "CITATION_SOURCE_REFERENCE_INCOMPLETE",
+      "detail": "The aphorism 'Viṣṇu-bhakto bhaved deva' (CIT_002) and the Bengali Vaiṣṇava couplet (CIT_006) are quoted without explicit chapter/verse or named author; exact source needs verification.",
+      "review_priority": "P2_MEDIUM"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "warning_type": "EMPTY_ARRAY_WITH_REASON",
+      "array": "analogies",
+      "issue": "No teaching comparison/analogy is present in the target segment; the 'blind leading the blind' phrase occurs only inside the quoted SB 7.5.31 verse, not as Prabhupāda's own analogy.",
+      "review_priority": "P3_LOW"
+    },
+    {
+      "warning_type": "EMPTY_ARRAY_WITH_REASON",
+      "array": "refuted_views",
+      "issue": "No view is explicitly refuted in this target segment; the atheistic 'no creator' refutation appears only in later context segments (S03/S04).",
+      "review_priority": "P3_LOW"
+    },
+    {
+      "warning_type": "EMPTY_ARRAY_WITH_REASON",
+      "array": "stories_or_events",
+      "issue": "No narrative/incident/līlā/personal anecdote is present in the target segment; only doctrinal exposition and quoted verses.",
+      "review_priority": "P3_LOW"
+    },
+    {
+      "warning_type": "EMPTY_ARRAY_WITH_REASON",
+      "array": "question_nodes / answer_nodes",
+      "issue": "The audience (Yaśomatīnandana) turns are indistinct technical interruptions, not doctrinal questions; no Q&A pair exists within the target segment.",
+      "review_priority": "P3_LOW"
+    },
+    {
+      "warning_type": "SOURCE_TIER_UNCERTAIN",
+      "issue": "CIT_003 (BRS 1.1.11, Rūpa Gosvāmī) S2-vs-S3 classification uncertain; defaulted to S3 with NEEDS_SOURCE_VERIFICATION.",
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 8,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 6,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "NOT_APPLICABLE",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "PASS",
+    "blocking_issues": [],
+    "warnings": [
+      "Several jīva-tattva/Bhagavat-tattva nodes flagged for senior review; two quoted-source tiers need verification."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_751226_BG_16_7_SANAND_S01_XLINK_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_751226_BG_16_7_SANAND_S01_CIT_006",
+      "to_segment_id": "751226_BG_16_7_SANAND_S02",
+      "to_reference_hint": "The purport/meaning of the couplet 'śuci haya muci haya...' is explained at the start of Segment 2.",
+      "evidence_span_or_pointer": "S01 T007 quotes the couplet; S02 opens 'The purport is that if somebody takes to Kṛṣṇa consciousness...'",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "The couplet quoted at the end of S01 is explicitly`interpreted immediately in S02.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No material emerged that the registered domains, node types, relationship types, or chunk/claim types cannot represent; the segment is standard doctrinal exposition of BG 16.7 with quoted scripture and an ācārya/cultural couplet, all mappable to existing schema.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_751226_BG_16_7_SANAND_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept node IDs use canonical registry prefix (Concept_*) per P0.5 rather than the source prefix; all source-structure, chunk, claim, relationship, evidence, citation, process-chain, instruction, and cross-link IDs use the LECTURE_751226_BG_16_7_SANAND_S01 prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "everlastingly liberated soul ... do not come to this material world (nitya-siddha / śuddha-bhakta)",
+        "node_ids": [
+          "LECTURE_751226_BG_16_7_SANAND_S01_CL_003",
+          "Concept_NityaSiddha"
+        ],
+        "risk_reason": "Jīva-tattva statement on eternal liberation; requires careful qualification to avoid over-generalization.",
+        "handling": "Flagged senior_review_required and NEEDS_SENIOR_REVIEW."
+      }
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Present the nitya-siddha statement strictly within Prabhupāda's wording and reserve doctrinal conclusions for senior review.",
+    "notes": "No phrase collapses the jīva-Kṛṣṇa distinction or presents a refuted view as accepted doctrine."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Verify the source reference/tier for the 'Viṣṇu-bhakto bhaved deva' aphorism and the Bengali Vaiṣṇava couplet.",
+      "Senior review of jīva-tattva/Bhagavat-tattva nodes (nitya-siddha, śuddha-bhakta, Kṛṣṇa, Nārāyaṇa, Vaikuṇṭha, one-fourth/three-fourth energy)."
+    ],
+    "minor_improvements": [
+      "Align timestamps when audio alignment is available.",
+      "Populate input_file_trace offsets when the raw file is available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}
