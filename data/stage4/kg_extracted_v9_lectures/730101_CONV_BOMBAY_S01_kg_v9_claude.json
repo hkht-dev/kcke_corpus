@@ -1,0 +1,4389 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_730101_CONV_BOMBAY_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 90,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "730101_CONV_BOMBAY_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "730101_CONV_BOMBAY.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_730101_CONV_BOMBAY_S01",
+    "lecture_id": "730101_CONV_BOMBAY",
+    "title": "The Nectar of Devotion",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "730101_CONV_BOMBAY_S01",
+    "segment_index": 1,
+    "total_segments": 8,
+    "previous_segment_id": null,
+    "next_segment_id": "730101_CONV_BOMBAY_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 730101_CONV_BOMBAY_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 730101_CONV_BOMBAY_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "regular_scripture_class",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 70,
+    "lecture_basis_confidence_score_percent": 70,
+    "occasion_context_confidence_score_percent": 0,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": null,
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with quoted Sanskrit verses (CC Madhya 17.136, Brahma-saṁhitā 5.38, Vedānta-sūtra/SB 1.1.1 phrase).",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); Pradyumna (reader)",
+    "section_type": "lecture_segment",
+    "date": "1973-01-01",
+    "place": "Bombay",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "730101_CONV_BOMBAY_S01",
+    "canonical_source_reference": "Conversation/Lecture, Bombay, 1 January 1973, segment S01 (The Nectar of Devotion)",
+    "raw_text_ref": "730101_CONV_BOMBAY_S01 target segment",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "730101_CONV_BOMBAY",
+    "lecture_title": "The Nectar of Devotion",
+    "date_iso": "1973-01-01",
+    "location": "Bombay",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "730101_CONV_BOMBAY_S01",
+    "segment_index": 1,
+    "boundary_type": "speaker_turn_sequence",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Pradyumna reads from The Nectar of Devotion; Prabhupāda explains the process of seeing God, the covering of illusion, invoking dormant love of God, and how the eternal loving rasas are pervertedly reflected as lust/love in the material world.",
+    "verse_refs": [
+      "SB_1_1_1"
+    ],
+    "segment_discussed_refs": [
+      "SB_1_1_1",
+      "CC_MADHYA_17_136",
+      "BS_5_38"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 65,
+    "speaker_turns": [
+      {
+        "turn_id": "730101_CONV_BOMBAY_S01_T001",
+        "speaker": "Pradyumna",
+        "speaker_role": "reader",
+        "is_authoritative_teaching": false,
+        "turn_function": "reading",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "reader_context",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Reads The Nectar of Devotion passage on bhakti-rasa, minimizing value of liberation, God not seen by blunt material senses, and gradual elevation to spiritual status.",
+        "source_text_reference": "730101_CONV_BOMBAY_S01 turn 1 (Pradyumna, reading NOD)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730101_CONV_BOMBAY_S01_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Prabhupāda teaches the process of seeing God, the cataract of illusion covering perception, invoking dormant love of God, the universal loving propensity, love in the Absolute reflected (pervertedly as lust) in the material world, and the rasas.",
+        "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2 (Prabhupāda)",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "730101_CONV_BOMBAY_S01",
+    "paragraphs": [
+      {
+        "paragraph_id": "730101_CONV_BOMBAY_S01_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "Pradyumna reading from The Nectar of Devotion.",
+        "source_text_reference": "730101_CONV_BOMBAY_S01 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "730101_CONV_BOMBAY_S01_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "Prabhupāda on the process of seeing God and the cataract of illusion (CC Madhya 17.136, Bs 5.38).",
+        "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "730101_CONV_BOMBAY_S01_P003",
+        "paragraph_number": 3,
+        "paragraph_text_or_pointer": "Prabhupāda on loving propensity, love in the Absolute, perverted reflection as lust/māyā, and the rasas.",
+        "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "730101_CONV_BOMBAY_S01_SEG",
+      "node_type": "LectureSegment",
+      "label": "Conversation segment S01, Bombay 1 Jan 1973",
+      "work_id": "730101_CONV_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_1_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "parent_node_id": "730101_CONV_BOMBAY",
+      "source_text_reference": "730101_CONV_BOMBAY_S01",
+      "canonical_source_reference": "Conversation, Bombay, 1 Jan 1973, S01",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Segment boundaries and id provided explicitly by input manifest.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "730101_CONV_BOMBAY_S01_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Pradyumna (reader) — NOD reading",
+      "work_id": "730101_CONV_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "parent_node_id": "730101_CONV_BOMBAY_S01_SEG",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 1",
+      "canonical_source_reference": "Conversation, Bombay, 1 Jan 1973, S01, Pradyumna turn",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "reader_context",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "730101_CONV_BOMBAY_S01_T002",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — teaching turn",
+      "work_id": "730101_CONV_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_1_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "parent_node_id": "730101_CONV_BOMBAY_S01_SEG",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "canonical_source_reference": "Conversation, Bombay, 1 Jan 1973, S01, Prabhupāda turn",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in transcript.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "730101_CONV_BOMBAY_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "The process of seeing God... Sevonmukhe hi jihvādau... Just like a person suffering from some disease, his eyesight is blocked... the cataract of illusion is covering via media between God and me.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "parent_ref": "730101_CONV_BOMBAY_S01_T002",
+      "parent_paragraph_id": "730101_CONV_BOMBAY_S01_P002",
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "God/Kṛṣṇa cannot be perceived by blunt material senses; the cataract of illusion covers the medium of perception, though the capacity to see is present; Kṛṣṇa reveals Himself to one engaged in devotional service (sevonmukhe).",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2 (CC Madhya 17.136)",
+      "summary": "Perception of God is blocked by illusion and attained only through devotional engagement of the senses.",
+      "answers_questions": [
+        "How can God be seen?",
+        "Why can God not be perceived by the material senses?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "730101_CONV_BOMBAY_S01_CL_001",
+        "730101_CONV_BOMBAY_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "730101_CONV_BOMBAY_S01_REL_001",
+        "730101_CONV_BOMBAY_S01_REL_005",
+        "730101_CONV_BOMBAY_S01_REL_006",
+        "730101_CONV_BOMBAY_S01_REL_007"
+      ],
+      "process_chain_ids": [
+        "730101_CONV_BOMBAY_S01_PC_001"
+      ],
+      "instruction_ids": [
+        "730101_CONV_BOMBAY_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated by Prabhupāda with scriptural citation; conversational authority tier.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "730101_CONV_BOMBAY_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "That treatment is to invoke your dormant love for God... premāñjana-cchurita-bhakti-vilocanena santaḥ sadaiva hṛdayeṣu vilokayanti...",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "parent_ref": "730101_CONV_BOMBAY_S01_T002",
+      "parent_paragraph_id": "730101_CONV_BOMBAY_S01_P002",
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "The treatment is to invoke the dormant love for God; those whose eyes are smeared with the ointment of love of God constantly see Govinda/Śyāmasundara in their hearts (Bs 5.38).",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2 (Brahma-saṁhitā 5.38)",
+      "summary": "The cure for not seeing God is awakening dormant love of God.",
+      "answers_questions": [
+        "What is the remedy for not perceiving God?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Spiritual Psychology of Love",
+        "Theology / Bhagavat-tattva"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "730101_CONV_BOMBAY_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "730101_CONV_BOMBAY_S01_REL_008",
+        "730101_CONV_BOMBAY_S01_REL_009",
+        "730101_CONV_BOMBAY_S01_REL_010"
+      ],
+      "process_chain_ids": [
+        "730101_CONV_BOMBAY_S01_PC_001"
+      ],
+      "instruction_ids": [
+        "730101_CONV_BOMBAY_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated with Brahma-saṁhitā citation; conversational tier.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "730101_CONV_BOMBAY_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "We have got love for God... Every living entity---it doesn't matter whether he is man or animal---the love is there... You'll find between the two dogs, there is love.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "parent_ref": "730101_CONV_BOMBAY_S01_T002",
+      "parent_paragraph_id": "730101_CONV_BOMBAY_S01_P003",
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Every living entity, man or animal, possesses an inherent loving propensity; this love is ultimately meant for God.",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "summary": "The loving propensity is universal among living entities.",
+      "answers_questions": [
+        "Do all living beings have the capacity to love?"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Jīva-tattva",
+        "Spiritual Psychology of Love"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "730101_CONV_BOMBAY_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "730101_CONV_BOMBAY_S01_REL_011",
+        "730101_CONV_BOMBAY_S01_REL_012",
+        "730101_CONV_BOMBAY_S01_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly and clearly stated with the dog example.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "730101_CONV_BOMBAY_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "unless there is love in the Absolute, there cannot be any exhibition of love in the relative world... janmādy asya yataḥ... everything is emanating from the Absolute.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "parent_ref": "730101_CONV_BOMBAY_S01_T002",
+      "parent_paragraph_id": "730101_CONV_BOMBAY_S01_P003",
+      "chunk_sequence_number": 4,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "Because love eternally exists in the Absolute (Kṛṣṇa), it is reflected in the relative material world; without love in the Absolute there could be no exhibition of love here, since everything emanates from the Absolute (janmādy asya yataḥ).",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2 (SB 1.1.1 / Vedānta-sūtra)",
+      "summary": "Love in the material world is a reflection of love existing in the Absolute, the source of everything.",
+      "answers_questions": [
+        "Where does the capacity for love originate?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva",
+        "Spiritual Psychology of Love"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "730101_CONV_BOMBAY_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "730101_CONV_BOMBAY_S01_REL_014",
+        "730101_CONV_BOMBAY_S01_REL_015"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "730101_CONV_BOMBAY_S01_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear ontological claim with SB 1.1.1 reference; touches Absolute/līlā context, senior review advised.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "730101_CONV_BOMBAY_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "This love is pervertedly reflected in this material world which is in the name of love, but it is lust; therefore it is called perverted reflection... Therefore it is called māyā.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "parent_ref": "730101_CONV_BOMBAY_S01_T002",
+      "parent_paragraph_id": "730101_CONV_BOMBAY_S01_P003",
+      "chunk_sequence_number": 5,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Material 'love' between man and woman is actually lust — a perverted reflection of real love — because it breaks on slight disagreement; it is therefore called māyā.",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "summary": "Material affection is lust, a perverted reflection (māyā), not genuine love.",
+      "answers_questions": [
+        "What is the difference between love and lust?"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Spiritual Psychology of Love",
+        "Ontology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "730101_CONV_BOMBAY_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "730101_CONV_BOMBAY_S01_REL_016",
+        "730101_CONV_BOMBAY_S01_REL_017",
+        "730101_CONV_BOMBAY_S01_REL_018",
+        "730101_CONV_BOMBAY_S01_REL_019",
+        "730101_CONV_BOMBAY_S01_REL_020"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "730101_CONV_BOMBAY_S01_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated; touches mādhurya/conjugal theme, senior review advised.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "730101_CONV_BOMBAY_S01_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "The same love between father and mother, er, father and son, vātsalya-rasa, mādhurya-rasa, sakhya-rasa, friendship... Master and servant---dāsya-rasa. A servant is very faithful so long you pay.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "parent_ref": "730101_CONV_BOMBAY_S01_T002",
+      "parent_paragraph_id": "730101_CONV_BOMBAY_S01_P003",
+      "chunk_sequence_number": 6,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "The eternal rasas (vātsalya, mādhurya, sakhya, dāsya) of the living entity's relationship with Kṛṣṇa are pervertedly reflected in material relationships — parental, conjugal, friendship, and master-servant — which are motive-based and break down.",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "summary": "Material relationships are perverted reflections of the eternal rasas with Kṛṣṇa.",
+      "answers_questions": [
+        "How do the spiritual rasas appear in the material world?"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Theology / Bhagavat-tattva",
+        "Sociology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "730101_CONV_BOMBAY_S01_CL_007"
+      ],
+      "relationship_ids": [
+        "730101_CONV_BOMBAY_S01_REL_021",
+        "730101_CONV_BOMBAY_S01_REL_022",
+        "730101_CONV_BOMBAY_S01_REL_023",
+        "730101_CONV_BOMBAY_S01_REL_024",
+        "730101_CONV_BOMBAY_S01_REL_027",
+        "730101_CONV_BOMBAY_S01_REL_030"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly enumerated rasas; rasa-tattva is confidential/sensitive — senior review required.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "730101_CONV_BOMBAY_S01_SKT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "sevonmukhe",
+      "legacy_transliteration": null,
+      "base_form": "sevonmukha",
+      "english_gloss": "one who is favorably engaged in devotional service (to Kṛṣṇa)",
+      "grammar_note": "locative; from CC Madhya 17.136 / Bhakti-rasāmṛta-sindhu",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_DevotionalService",
+        "Concept_SeeingGod"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term spoken within quoted verse; gloss from standard usage.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "730101_CONV_BOMBAY_S01_SKT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "premāñjana",
+      "legacy_transliteration": null,
+      "base_form": "prema-añjana",
+      "english_gloss": "the ointment/salve of love of God (applied to the eyes)",
+      "grammar_note": "from Brahma-saṁhitā 5.38",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_LoveOfGod",
+        "Concept_SeeingGod"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term within quoted verse.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "730101_CONV_BOMBAY_S01_SKT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "māyā",
+      "legacy_transliteration": null,
+      "base_form": "māyā",
+      "english_gloss": "illusion; the perverted/illusory reflection of reality",
+      "grammar_note": null,
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Maya",
+        "Concept_Lust"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Used explicitly by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "730101_CONV_BOMBAY_S01_SKT_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "vātsalya-rasa",
+      "legacy_transliteration": null,
+      "base_form": "vātsalya-rasa",
+      "english_gloss": "the parental mellow/relationship of devotional love",
+      "grammar_note": null,
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_VatsalyaRasa"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "730101_CONV_BOMBAY_S01_SKT_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "mādhurya-rasa",
+      "legacy_transliteration": null,
+      "base_form": "mādhurya-rasa",
+      "english_gloss": "the conjugal mellow/relationship of devotional love",
+      "grammar_note": null,
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_MadhuryaRasa"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named; mādhurya is confidential.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "730101_CONV_BOMBAY_S01_SKT_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "sakhya-rasa",
+      "legacy_transliteration": null,
+      "base_form": "sakhya-rasa",
+      "english_gloss": "the fraternal/friendship mellow of devotional love",
+      "grammar_note": null,
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_SakhyaRasa"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "730101_CONV_BOMBAY_S01_SKT_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "dāsya-rasa",
+      "legacy_transliteration": null,
+      "base_form": "dāsya-rasa",
+      "english_gloss": "the servitorship mellow of devotional love",
+      "grammar_note": null,
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_DasyaRasa"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "730101_CONV_BOMBAY_S01_SKT_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "śyāmasundara",
+      "legacy_transliteration": null,
+      "base_form": "śyāmasundara",
+      "english_gloss": "Kṛṣṇa, the beautiful blackish/dark-complexioned Lord",
+      "grammar_note": "from Brahma-saṁhitā 5.38",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Govinda"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Name within quoted verse.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_SeeingGod",
+      "label": "Seeing/Perceiving God",
+      "type": "process",
+      "aliases": [
+        "perceiving Kṛṣṇa",
+        "process of seeing God"
+      ],
+      "sanskrit_labels": [],
+      "description": "The act of perceiving the Supreme Lord, which is impossible through blunt material senses and attained only through purified, devotion-smeared perception.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730101_CONV_BOMBAY_S01 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "730101_CONV_BOMBAY_S01_IC_001",
+        "730101_CONV_BOMBAY_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "730101_CONV_BOMBAY_S01_SKT_001",
+        "730101_CONV_BOMBAY_S01_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "730101_CONV_BOMBAY_S01_CL_001",
+        "730101_CONV_BOMBAY_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_001",
+        "730101_CONV_BOMBAY_S01_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "730101_CONV_BOMBAY_S01_PC_001"
+      ],
+      "related_instruction_ids": [
+        "730101_CONV_BOMBAY_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SeeingGod",
+        "Concept_PerceptionOfKrishna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Central concept, clearly discussed; per-segment registry uncertain.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DevotionalService",
+      "label": "Devotional Service",
+      "type": "practice",
+      "aliases": [
+        "bhakti",
+        "sevā",
+        "sevonmukha engagement"
+      ],
+      "sanskrit_labels": [
+        "sevā",
+        "bhakti"
+      ],
+      "description": "Favorable service to Kṛṣṇa through which the senses are purified and the Lord reveals Himself.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730101_CONV_BOMBAY_S01 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "730101_CONV_BOMBAY_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [
+        "730101_CONV_BOMBAY_S01_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "730101_CONV_BOMBAY_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_001"
+      ],
+      "related_process_chain_ids": [
+        "730101_CONV_BOMBAY_S01_PC_001"
+      ],
+      "related_instruction_ids": [
+        "730101_CONV_BOMBAY_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DevotionalService",
+        "Concept_Bhakti"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly implied as the means of perceiving God.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialSenses",
+      "label": "Material (Blunt) Senses",
+      "type": "ontological_entity",
+      "aliases": [
+        "blunt material senses"
+      ],
+      "sanskrit_labels": [
+        "indriya"
+      ],
+      "description": "The present materially dulled senses, which cannot perceive or know God.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730101_CONV_BOMBAY_S01 turn 1",
+        "730101_CONV_BOMBAY_S01 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "730101_CONV_BOMBAY_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "730101_CONV_BOMBAY_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Psychology",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialSenses"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly referenced.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Govinda",
+      "label": "Govinda / Kṛṣṇa (Supreme Lord)",
+      "type": "theological_entity",
+      "aliases": [
+        "Kṛṣṇa",
+        "Śyāmasundara",
+        "ādi-puruṣa",
+        "God",
+        "Supreme Personality of Godhead"
+      ],
+      "sanskrit_labels": [
+        "govinda",
+        "śyāmasundara",
+        "ādi-puruṣa"
+      ],
+      "description": "The Supreme Lord, the primeval Personality of Godhead, who is seen by devotees whose eyes are tinged with love of God.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730101_CONV_BOMBAY_S01 turn 2 (Bs 5.38)"
+      ],
+      "source_occurrence_refs": [
+        "730101_CONV_BOMBAY_S01_IC_002",
+        "730101_CONV_BOMBAY_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "730101_CONV_BOMBAY_S01_SKT_008"
+      ],
+      "defined_by_claim_ids": [
+        "730101_CONV_BOMBAY_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_Govinda"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṛṣṇa-tattva concept; senior review required.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Maya",
+      "label": "Māyā (Illusion)",
+      "type": "ontological_entity",
+      "aliases": [
+        "illusion",
+        "cataract of illusion",
+        "perverted reflection"
+      ],
+      "sanskrit_labels": [
+        "māyā"
+      ],
+      "description": "The illusory covering between the living entity and God; also the perverted reflection of real spiritual reality manifested as lust.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730101_CONV_BOMBAY_S01 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "730101_CONV_BOMBAY_S01_IC_001",
+        "730101_CONV_BOMBAY_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "730101_CONV_BOMBAY_S01_SKT_003"
+      ],
+      "defined_by_claim_ids": [
+        "730101_CONV_BOMBAY_S01_CL_002",
+        "730101_CONV_BOMBAY_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_004",
+        "730101_CONV_BOMBAY_S01_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Maya",
+        "Concept_Illusion"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly used.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DormantLoveForGod",
+      "label": "Dormant Love for God",
+      "type": "state",
+      "aliases": [
+        "sleeping love of God"
+      ],
+      "sanskrit_labels": [],
+      "description": "The living entity's natural love for God which is present but dormant and must be invoked/awakened.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730101_CONV_BOMBAY_S01 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "730101_CONV_BOMBAY_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "730101_CONV_BOMBAY_S01_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "730101_CONV_BOMBAY_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "730101_CONV_BOMBAY_S01_PC_001"
+      ],
+      "related_instruction_ids": [
+        "730101_CONV_BOMBAY_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Spiritual Psychology of Love"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DormantLoveForGod",
+        "Concept_LatentPrema"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly described as the treatment to invoke.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LoveOfGod",
+      "label": "Love of God (Prema)",
+      "type": "state",
+      "aliases": [
+        "prema",
+        "real love",
+        "transcendental love"
+      ],
+      "sanskrit_labels": [
+        "prema"
+      ],
+      "description": "Pure, selfless love existing eternally in the Absolute, of which material affection is only a perverted reflection; manifested in the various rasas with Kṛṣṇa.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730101_CONV_BOMBAY_S01 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "730101_CONV_BOMBAY_S01_IC_004",
+        "730101_CONV_BOMBAY_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "730101_CONV_BOMBAY_S01_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "730101_CONV_BOMBAY_S01_CL_005",
+        "730101_CONV_BOMBAY_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_LoveOfGod",
+        "Concept_Prema"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Central concept; rasa/prema-sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LivingEntity",
+      "label": "Living Entity (Jīva)",
+      "type": "ontological_entity",
+      "aliases": [
+        "jīva",
+        "soul",
+        "living being"
+      ],
+      "sanskrit_labels": [
+        "jīva"
+      ],
+      "description": "Every living being — man or animal — which possesses the inherent propensity to love.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730101_CONV_BOMBAY_S01 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "730101_CONV_BOMBAY_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "730101_CONV_BOMBAY_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_IndividualSoul",
+        "Concept_LivingEntity"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Jīva-tattva concept; senior review required.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LovingPropensity",
+      "label": "Loving Propensity",
+      "type": "state",
+      "aliases": [
+        "propensity to love",
+        "loving tendency"
+      ],
+      "sanskrit_labels": [],
+      "description": "The inherent tendency of every living entity to love, originally meant for God.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730101_CONV_BOMBAY_S01 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "730101_CONV_BOMBAY_S01_IC_003",
+        "730101_CONV_BOMBAY_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "730101_CONV_BOMBAY_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Spiritual Psychology of Love"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_LovingPropensity"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly described.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AbsoluteTruth",
+      "label": "The Absolute (Absolute Truth)",
+      "type": "theological_entity",
+      "aliases": [
+        "the Absolute",
+        "Absolute Truth",
+        "source of everything"
+      ],
+      "sanskrit_labels": [],
+      "description": "The ultimate source from which everything emanates (janmādy asya yataḥ); love exists eternally in the Absolute.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730101_CONV_BOMBAY_S01 turn 2 (SB 1.1.1)"
+      ],
+      "source_occurrence_refs": [
+        "730101_CONV_BOMBAY_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "730101_CONV_BOMBAY_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AbsoluteTruth"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Tattva concept backed by SB 1.1.1.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Lust",
+      "label": "Lust (perverted love)",
+      "type": "state",
+      "aliases": [
+        "kāma",
+        "material lust"
+      ],
+      "sanskrit_labels": [],
+      "description": "Motive-based material attraction masquerading as love; the perverted reflection of real love, which breaks on slight disagreement.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730101_CONV_BOMBAY_S01 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "730101_CONV_BOMBAY_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "730101_CONV_BOMBAY_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "730101_CONV_BOMBAY_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Spiritual Psychology of Love"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Lust",
+        "Concept_Kama"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly contrasted with love.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_VatsalyaRasa",
+      "label": "Vātsalya-rasa (parental mellow)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "parental relationship with Kṛṣṇa"
+      ],
+      "sanskrit_labels": [
+        "vātsalya-rasa"
+      ],
+      "description": "The devotional relationship of parental love with Kṛṣṇa, reflected materially in parent-child affection.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730101_CONV_BOMBAY_S01 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "730101_CONV_BOMBAY_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "730101_CONV_BOMBAY_S01_SKT_004"
+      ],
+      "defined_by_claim_ids": [
+        "730101_CONV_BOMBAY_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Spiritual Psychology of Love"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_VatsalyaRasa"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Rasa concept; senior review required.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MadhuryaRasa",
+      "label": "Mādhurya-rasa (conjugal mellow)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "conjugal relationship with Kṛṣṇa"
+      ],
+      "sanskrit_labels": [
+        "mādhurya-rasa"
+      ],
+      "description": "The devotional relationship of conjugal love with Kṛṣṇa (e.g. Rādhā-Kṛṣṇa), reflected materially in male-female affection.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730101_CONV_BOMBAY_S01 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "730101_CONV_BOMBAY_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "730101_CONV_BOMBAY_S01_SKT_005"
+      ],
+      "defined_by_claim_ids": [
+        "730101_CONV_BOMBAY_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Spiritual Psychology of Love"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MadhuryaRasa"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Confidential rasa concept; senior review required.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SakhyaRasa",
+      "label": "Sakhya-rasa (fraternal mellow)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "friendship with Kṛṣṇa"
+      ],
+      "sanskrit_labels": [
+        "sakhya-rasa"
+      ],
+      "description": "The devotional relationship of friendship with Kṛṣṇa, reflected materially in friendship.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730101_CONV_BOMBAY_S01 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "730101_CONV_BOMBAY_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "730101_CONV_BOMBAY_S01_SKT_006"
+      ],
+      "defined_by_claim_ids": [
+        "730101_CONV_BOMBAY_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Spiritual Psychology of Love"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SakhyaRasa"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Rasa concept; senior review required.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DasyaRasa",
+      "label": "Dāsya-rasa (servitorship mellow)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "servitorship relationship with Kṛṣṇa"
+      ],
+      "sanskrit_labels": [
+        "dāsya-rasa"
+      ],
+      "description": "The devotional relationship of servitorship with Kṛṣṇa, reflected materially in the master-servant relationship.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730101_CONV_BOMBAY_S01 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "730101_CONV_BOMBAY_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "730101_CONV_BOMBAY_S01_SKT_007"
+      ],
+      "defined_by_claim_ids": [
+        "730101_CONV_BOMBAY_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Spiritual Psychology of Love"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DasyaRasa"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Rasa concept; senior review required.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MotherYasoda",
+      "label": "Mother Yaśodā",
+      "type": "person",
+      "aliases": [
+        "Yaśodā",
+        "Yaśodāmayī"
+      ],
+      "sanskrit_labels": [],
+      "description": "The foster-mother of Kṛṣṇa in Vṛndāvana, cited as the example of parental (vātsalya) love in the Absolute.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730101_CONV_BOMBAY_S01 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "730101_CONV_BOMBAY_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MotherYasoda"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Named person used as example of vātsalya love.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Radharani",
+      "label": "Śrīmatī Rādhārāṇī",
+      "type": "person",
+      "aliases": [
+        "Rādhā",
+        "Rādhārāṇī",
+        "Kiśorī"
+      ],
+      "sanskrit_labels": [],
+      "description": "The eternal consort of Kṛṣṇa (young Rādhārāṇī), cited with young Kṛṣṇa as the example of conjugal (mādhurya) love in the Absolute.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730101_CONV_BOMBAY_S01 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "730101_CONV_BOMBAY_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Spiritual Psychology of Love"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Radharani"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Rādhā-Kṛṣṇa mādhurya reference; confidential, senior review required.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "730101_CONV_BOMBAY_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "God is there, and I can see Him also. But the cataract of illusion is covering via media between God and me. (preceded by sevonmukhe hi jihvādau...)",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "claim_text": "God/Kṛṣṇa cannot be perceived by the blunt material senses; He reveals Himself only to one who engages the senses favorably in devotional service (sevonmukhe).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2 (CC Madhya 17.136)",
+      "basis_chunk_ids": [
+        "730101_CONV_BOMBAY_S01_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated with CC 17.136 citation; conversational tier.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730101_CONV_BOMBAY_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Just like a person suffering from some disease, his eyesight is blocked... on account of some cataract disease, he cannot see... the cataract of illusion is covering via media.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "claim_text": "The capacity to perceive God exists, but the 'cataract' of illusion covers the medium of perception, obstructing it.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "basis_chunk_ids": [
+        "730101_CONV_BOMBAY_S01_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Ontology",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated via analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730101_CONV_BOMBAY_S01_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "That treatment is to invoke your dormant love for God... premāñjana-cchurita-bhakti-vilocanena santaḥ sadaiva hṛdayeṣu vilokayanti.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "claim_text": "The treatment for not perceiving God is to invoke the dormant love of God; those whose eyes are anointed with love of God always see Govinda/Śyāmasundara within their hearts.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2 (Brahma-saṁhitā 5.38)",
+      "basis_chunk_ids": [
+        "730101_CONV_BOMBAY_S01_IC_002"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Spiritual Psychology of Love",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated with Brahma-saṁhitā 5.38 citation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730101_CONV_BOMBAY_S01_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Every living entity---it doesn't matter whether he is man or animal---the love is there.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "claim_text": "Every living entity, whether man or animal, possesses the propensity to love.",
+      "claim_type": "psychological",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "basis_chunk_ids": [
+        "730101_CONV_BOMBAY_S01_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly and directly stated with dog example.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730101_CONV_BOMBAY_S01_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "unless there is love in the Absolute, there cannot be any exhibition of love in the relative world... janmādy asya yataḥ... everything is emanating from the Absolute.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "claim_text": "Love exists eternally in the Absolute (Kṛṣṇa); because everything emanates from the Absolute (janmādy asya yataḥ), love in the relative world is a reflection of that original love — without love in the Absolute there could be no exhibition of love here.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2 (SB 1.1.1 / Vedānta-sūtra)",
+      "basis_chunk_ids": [
+        "730101_CONV_BOMBAY_S01_IC_004"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear ontological claim with SB 1.1.1; touches the Absolute, senior review advised.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730101_CONV_BOMBAY_S01_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "This love is pervertedly reflected in this material world which is in the name of love, but it is lust... Because that is not love; that is lust... Therefore it is called māyā.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "claim_text": "Material male-female affection is actually lust — a perverted reflection of real love — because it breaks on slight disagreement; this is therefore called māyā.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "basis_chunk_ids": [
+        "730101_CONV_BOMBAY_S01_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Ontology",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated; mādhurya/conjugal theme, senior review advised.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730101_CONV_BOMBAY_S01_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The same love between father and mother, er, father and son, vātsalya-rasa, mādhurya-rasa, sakhya-rasa, friendship... Master and servant---dāsya-rasa. A servant is very faithful so long you pay.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "claim_text": "The eternal devotional rasas (vātsalya, mādhurya, sakhya, dāsya) are pervertedly reflected in material relationships — parental, conjugal, friendly, and master-servant — which are motive-based and break down.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "basis_chunk_ids": [
+        "730101_CONV_BOMBAY_S01_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Theology / Bhagavat-tattva",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Rasa-tattva is confidential/sensitive; senior review required.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "730101_CONV_BOMBAY_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "source_node_id": "730101_CONV_BOMBAY_S01_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "730101_CONV_BOMBAY_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda explicitly makes this statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730101_CONV_BOMBAY_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "source_node_id": "730101_CONV_BOMBAY_S01_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "730101_CONV_BOMBAY_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2 (CC Madhya 17.136)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Citation directly backs the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority P0A (CC); quoting context is conversational P0C.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730101_CONV_BOMBAY_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "source_node_id": "730101_CONV_BOMBAY_S01_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "730101_CONV_BOMBAY_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Cataract analogy explicitly illustrates the covering of perception.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730101_CONV_BOMBAY_S01_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "source_node_id": "730101_CONV_BOMBAY_S01_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "730101_CONV_BOMBAY_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda explicitly states this.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730101_CONV_BOMBAY_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_MaterialSenses",
+      "source_node_type": "Concept",
+      "relationship_type": "CANNOT_PERCEIVE",
+      "target_node_id": "Concept_Govinda",
+      "target_node_type": "Concept",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Material senses stated unable to see/know God.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730101_CONV_BOMBAY_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_DevotionalService",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_SeeingGod",
+      "target_node_type": "Concept",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Devotional engagement (sevonmukhe) stated as the means of seeing God.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730101_CONV_BOMBAY_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_Maya",
+      "source_node_type": "Concept",
+      "relationship_type": "OBSCURES",
+      "target_node_id": "Concept_SeeingGod",
+      "target_node_type": "Concept",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "The cataract of illusion covers perception of God.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730101_CONV_BOMBAY_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "source_node_id": "730101_CONV_BOMBAY_S01_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "730101_CONV_BOMBAY_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2 (Bs 5.38)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Brahma-saṁhitā 5.38 directly supports the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority S1 (Brahma-saṁhitā); quoting context conversational P0C.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730101_CONV_BOMBAY_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_DevotionalService",
+      "source_node_type": "Concept",
+      "relationship_type": "AWAKENS",
+      "target_node_id": "Concept_DormantLoveForGod",
+      "target_node_type": "Concept",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "The 'treatment' (process of devotion) invokes dormant love of God.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730101_CONV_BOMBAY_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_DormantLoveForGod",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_SeeingGod",
+      "target_node_type": "Concept",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2 (Bs 5.38)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Those anointed with love of God see Govinda (Bs 5.38).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730101_CONV_BOMBAY_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "source_node_id": "730101_CONV_BOMBAY_S01_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "730101_CONV_BOMBAY_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730101_CONV_BOMBAY_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_LivingEntity",
+      "source_node_type": "Concept",
+      "relationship_type": "HAS",
+      "target_node_id": "Concept_LovingPropensity",
+      "target_node_type": "Concept",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Every living entity stated to have the loving propensity.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730101_CONV_BOMBAY_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "source_node_id": "730101_CONV_BOMBAY_S01_ANALOGY_002",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "730101_CONV_BOMBAY_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "The two-dogs example illustrates love present in animals.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730101_CONV_BOMBAY_S01_REL_014",
+      "applies_to_verse_ids": [
+        "SB_1_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "source_node_id": "730101_CONV_BOMBAY_S01_CIT_003",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "730101_CONV_BOMBAY_S01_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2 (SB 1.1.1)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "janmādy asya yataḥ (SB 1.1.1) backs the emanation claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority P0A (SB with Prabhupāda purport); quoting context conversational P0C.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730101_CONV_BOMBAY_S01_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_AbsoluteTruth",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_LovingPropensity",
+      "target_node_type": "Concept",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Love in the Absolute is the source reflected as loving propensity in the relative world.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730101_CONV_BOMBAY_S01_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_Lust",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_PERVERTED_REFLECTION_OF",
+      "target_node_id": "Concept_LoveOfGod",
+      "target_node_type": "Concept",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Material lust stated as perverted reflection of real love.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb used to preserve exact meaning; proposed for registry.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730101_CONV_BOMBAY_S01_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_Lust",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DESIGNATED_AS",
+      "target_node_id": "Concept_Maya",
+      "target_node_type": "Concept",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Perverted reflection (lust) is called māyā.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb; proposed for registry.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730101_CONV_BOMBAY_S01_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "source_node_id": "730101_CONV_BOMBAY_S01_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "730101_CONV_BOMBAY_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda explicitly states this.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730101_CONV_BOMBAY_S01_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "source_node_id": "730101_CONV_BOMBAY_S01_CL_006",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "730101_CONV_BOMBAY_S01_REFUTEDVIEW_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's claim refutes the notion that material attraction is love.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730101_CONV_BOMBAY_S01_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "source_node_id": "730101_CONV_BOMBAY_S01_ANALOGY_004",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "730101_CONV_BOMBAY_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Boy-girl separating on disagreement illustrates lust vs love.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730101_CONV_BOMBAY_S01_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_LoveOfGod",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_VatsalyaRasa",
+      "target_node_type": "Concept",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Love of God expressed as vātsalya-rasa.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730101_CONV_BOMBAY_S01_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_LoveOfGod",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_MadhuryaRasa",
+      "target_node_type": "Concept",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Love of God expressed as mādhurya-rasa.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730101_CONV_BOMBAY_S01_REL_023",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_LoveOfGod",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_SakhyaRasa",
+      "target_node_type": "Concept",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Love of God expressed as sakhya-rasa.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730101_CONV_BOMBAY_S01_REL_024",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_LoveOfGod",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_DasyaRasa",
+      "target_node_type": "Concept",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Love of God expressed as dāsya-rasa.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730101_CONV_BOMBAY_S01_REL_025",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_MotherYasoda",
+      "source_node_type": "Concept",
+      "relationship_type": "EXEMPLIFIES",
+      "target_node_id": "Concept_VatsalyaRasa",
+      "target_node_type": "Concept",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṛṣṇa–Mother Yaśodā love cited as the example of parental love in the Absolute.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730101_CONV_BOMBAY_S01_REL_026",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_Radharani",
+      "source_node_type": "Concept",
+      "relationship_type": "EXEMPLIFIES",
+      "target_node_id": "Concept_MadhuryaRasa",
+      "target_node_type": "Concept",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Young Rādhā–Kṛṣṇa love cited as conjugal love in the Absolute.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730101_CONV_BOMBAY_S01_REL_027",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "source_node_id": "730101_CONV_BOMBAY_S01_ANALOGY_003",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "Concept_DasyaRasa",
+      "target_node_type": "Concept",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Servant-faithful-while-paid illustrates the perverted/material reflection of dāsya.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730101_CONV_BOMBAY_S01_REL_028",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_MotherYasoda",
+      "source_node_type": "Concept",
+      "relationship_type": "LOVES",
+      "target_node_id": "Concept_Govinda",
+      "target_node_type": "Concept",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Love between Kṛṣṇa and Mother Yaśodā explicitly cited.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730101_CONV_BOMBAY_S01_REL_029",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "source_node_id": "Concept_Radharani",
+      "source_node_type": "Concept",
+      "relationship_type": "LOVES",
+      "target_node_id": "Concept_Govinda",
+      "target_node_type": "Concept",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Rādhā-Kṛṣṇa love explicitly cited.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730101_CONV_BOMBAY_S01_REL_030",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "source_node_id": "730101_CONV_BOMBAY_S01_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "730101_CONV_BOMBAY_S01_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda explicitly enumerates the rasas reflected materially.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730101_CONV_BOMBAY_S01_REL_031",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "source_node_id": "730101_CONV_BOMBAY_S01_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "730101_CONV_BOMBAY_S01_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 1",
+      "evidence_type": "INFERRED_FROM_SOURCE",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment from transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730101_CONV_BOMBAY_S01_REL_032",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "source_node_id": "730101_CONV_BOMBAY_S01_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "730101_CONV_BOMBAY_S01_T002",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "evidence_type": "INFERRED_FROM_SOURCE",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment from transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730101_CONV_BOMBAY_S01_REL_033",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "source_node_id": "730101_CONV_BOMBAY_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "730101_CONV_BOMBAY_S01_CIT_004",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 1 (reading The Nectar of Devotion)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Pradyumna reads a passage from The Nectar of Devotion.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Reading turn is non-authoritative; quoted source (NOD) authority is P0A.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730101_CONV_BOMBAY_S01_REL_034",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "source_node_id": "730101_CONV_BOMBAY_S01_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "730101_CONV_BOMBAY_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2 (CC Madhya 17.136)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda recites CC Madhya 17.136.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730101_CONV_BOMBAY_S01_REL_035",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "source_node_id": "730101_CONV_BOMBAY_S01_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "730101_CONV_BOMBAY_S01_CIT_002",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2 (Brahma-saṁhitā 5.38)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda recites Brahma-saṁhitā 5.38.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730101_CONV_BOMBAY_S01_REL_036",
+      "applies_to_verse_ids": [
+        "SB_1_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "source_node_id": "730101_CONV_BOMBAY_S01_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "730101_CONV_BOMBAY_S01_CIT_003",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2 (janmādy asya yataḥ, SB 1.1.1)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "730101_CONV_BOMBAY_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda cites janmādy asya yataḥ as the Vedānta-sūtra/SB 1.1.1 aphorism.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Prabhupāda attributes the phrase to SB 1.1.1; it also opens the Vedānta-sūtra commentary context.",
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "730101_CONV_BOMBAY_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "canonical_source_reference": "Cc. Madhya 17.136 (quoted in conversation, Bombay 1 Jan 1973)",
+      "raw_text_pointer": "Sevonmukhe hi jihvādau svayam eva sphuraty adhaḥ. Ataḥ śrī-kṛṣṇa-nāmādi na bhaved grāhyam indriyaiḥ",
+      "short_evidence_phrase": "God not perceivable by blunt senses; revealed to the servitor",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse cited verbatim with CC reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "730101_CONV_BOMBAY_S01_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "canonical_source_reference": "Brahma-saṁhitā 5.38 (quoted in conversation)",
+      "raw_text_pointer": "premāñjana-cchurita-bhakti-vilocanena santaḥ sadaiva hṛdayeṣu vilokayanti yam śyāmasundaram acintya-guṇa-svarūpaṁ govindam ādi-puruṣaṁ tam ahaṁ bhajāmi",
+      "short_evidence_phrase": "Eyes anointed with love of God see Govinda within",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse cited verbatim with Bs reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "730101_CONV_BOMBAY_S01_EV_003",
+      "applies_to_verse_ids": [
+        "SB_1_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 1.1.1 / Vedānta-sūtra 1.1.2 (janmādy asya yataḥ)",
+      "raw_text_pointer": "The Vedānta-sūtra says, janmādy asya yataḥ. Everything is emanating from the Absolute.",
+      "short_evidence_phrase": "janmādy asya yataḥ — everything emanates from the Absolute",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Phrase cited explicitly as SB 1.1.1.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "730101_CONV_BOMBAY_S01_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "canonical_source_reference": "Conversation, Bombay, 1 Jan 1973, S01",
+      "raw_text_pointer": "the cataract of illusion is covering via media between God and me",
+      "short_evidence_phrase": "cataract of illusion covers perception of God",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct conversational statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "730101_CONV_BOMBAY_S01_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "canonical_source_reference": "Conversation, Bombay, 1 Jan 1973, S01",
+      "raw_text_pointer": "Every living entity---it doesn't matter whether he is man or animal---the love is there. ... between the two dogs, there is love.",
+      "short_evidence_phrase": "loving propensity present in all living entities",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct conversational statement with example.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "730101_CONV_BOMBAY_S01_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "canonical_source_reference": "Conversation, Bombay, 1 Jan 1973, S01",
+      "raw_text_pointer": "This love is pervertedly reflected in this material world ... but it is lust ... Therefore it is called māyā. The same love ... vātsalya-rasa, mādhurya-rasa, sakhya-rasa ... Master and servant---dāsya-rasa.",
+      "short_evidence_phrase": "material love is lust; rasas pervertedly reflected",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct conversational statement; rasa-sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "730101_CONV_BOMBAY_S01_CIT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Caitanya-caritāmṛta (Madhya-līlā)",
+      "source_reference": "Cc. Madhya 17.136",
+      "citation_text_or_pointer": "730101_CONV_BOMBAY_S01 turn 2",
+      "quoted_text_as_appears": "Sevonmukhe hi jihvādau svayam eva sphuraty adhaḥ. Ataḥ śrī-kṛṣṇa-nāmādi na bhaved grāhyam indriyaiḥ",
+      "quoted_text_iast": "sevonmukhe hi jihvādau svayam eva sphuraty adhaḥ ataḥ śrī-kṛṣṇa-nāmādi na bhaved grāhyam indriyaiḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Cc. Madhya 17.136",
+      "appears_in_paragraph_id": "730101_CONV_BOMBAY_S01_P002",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "730101_CONV_BOMBAY_S01_T002"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "730101_CONV_BOMBAY_S01_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_SeeingGod",
+        "Concept_DevotionalService",
+        "Concept_MaterialSenses"
+      ],
+      "normalized_reference_candidate": "CC_MADHYA_17_136",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇadāsa Kavirāja Gosvāmī (orig. Padma Purāṇa verse); translated/commented by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "sevonmukhe hi jihvādau",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Caitanya-caritāmṛta",
+      "canonical_passage_candidate_id": "CC_MADHYA_17_136",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse quoted verbatim with explicit reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "730101_CONV_BOMBAY_S01_CIT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Brahma-saṁhitā",
+      "source_reference": "Bs. 5.38",
+      "citation_text_or_pointer": "730101_CONV_BOMBAY_S01 turn 2",
+      "quoted_text_as_appears": "premāñjana-cchurita-bhakti-vilocanena santaḥ sadaiva hṛdayeṣu vilokayanti yam śyāmasundaram acintya-guṇa-svarūpaṁ govindam ādi-puruṣaṁ tam ahaṁ bhajāmi",
+      "quoted_text_iast": "premāñjana-cchurita-bhakti-vilocanena santaḥ sadaiva hṛdayeṣu vilokayanti yaṁ śyāmasundaram acintya-guṇa-svarūpaṁ govindam ādi-puruṣaṁ tam ahaṁ bhajāmi",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "[Bs. 5.38]",
+      "appears_in_paragraph_id": "730101_CONV_BOMBAY_S01_P002",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "730101_CONV_BOMBAY_S01_T002"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "730101_CONV_BOMBAY_S01_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_LoveOfGod",
+        "Concept_DormantLoveForGod",
+        "Concept_Govinda",
+        "Concept_SeeingGod"
+      ],
+      "normalized_reference_candidate": "BS_5_38",
+      "quoted_source_work_type": "samhita",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": "Lord Brahmā (Brahma-saṁhitā); edition by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "premāñjana-cchurita-bhakti-vilocanena",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Brahma-saṁhitā (Fifth Chapter)",
+      "canonical_passage_candidate_id": "BS_5_38",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse quoted verbatim with explicit reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "730101_CONV_BOMBAY_S01_CIT_003",
+      "applies_to_verse_ids": [
+        "SB_1_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Śrīmad-Bhāgavatam / Vedānta-sūtra",
+      "source_reference": "SB 1.1.1 (janmādy asya yataḥ)",
+      "citation_text_or_pointer": "730101_CONV_BOMBAY_S01 turn 2",
+      "quoted_text_as_appears": "janmādy asya yataḥ",
+      "quoted_text_iast": "janmādy asya yataḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "everything is emanating from the Absolute",
+      "citation_marker_text": "SB 1.1.1",
+      "appears_in_paragraph_id": "730101_CONV_BOMBAY_S01_P003",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "730101_CONV_BOMBAY_S01_T002"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "730101_CONV_BOMBAY_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_AbsoluteTruth",
+        "Concept_LoveOfGod"
+      ],
+      "normalized_reference_candidate": "SB_1_1_1",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva; translated/commented by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "janmādy asya yataḥ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_1_1_1",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 80,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Opening phrase of SB 1.1.1 quoted; also opens Vedānta-sūtra commentary context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "730101_CONV_BOMBAY_S01_CIT_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "The Nectar of Devotion",
+      "source_reference": "The Nectar of Devotion (Preface/early text, read aloud)",
+      "citation_text_or_pointer": "730101_CONV_BOMBAY_S01 turn 1",
+      "quoted_text_as_appears": "This eternal engagement in bhakti-rasa can be understood by a serious student upon studying The Nectar of Devotion. Adoption of bhakti-rasa, or Kṛṣṇa consciousness, will immediately bring one to an auspicious life free from anxieties ... wherein the devotee becomes purified of all designations.",
+      "quoted_text_iast": null,
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Nectar of Devotion",
+      "appears_in_paragraph_id": "730101_CONV_BOMBAY_S01_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "730101_CONV_BOMBAY_S01_T001"
+      ],
+      "citation_function": "provides_parallel_reference",
+      "supports_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_DevotionalService",
+        "Concept_SeeingGod",
+        "Concept_MaterialSenses"
+      ],
+      "normalized_reference_candidate": "NOD_PREFACE",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (summary study of Bhakti-rasāmṛta-sindhu)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "English",
+      "quoted_text_language_code": "en",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "This eternal engagement in bhakti-rasa",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "The Nectar of Devotion",
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 65,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Read aloud by Pradyumna from NOD; exact passage locator not given.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "730101_CONV_BOMBAY_S01_ANALOGY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Cataract blocking eyesight",
+      "source_domain": "medical/physical eyesight obstructed by cataract",
+      "target_domain": "perception of God obstructed by illusion",
+      "analogy_summary": "Though a person has the capacity to see, a cataract disease blocks his eyesight; similarly, God is present and can be perceived, but the 'cataract' of illusion covers the medium between the living entity and God.",
+      "illustrates_claim_ids": [
+        "730101_CONV_BOMBAY_S01_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_Maya",
+        "Concept_SeeingGod",
+        "Concept_MaterialSenses"
+      ],
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "limitations": "The analogy concerns obstruction of perception; the spiritual 'cure' is love of God (premāñjana), not a material medical procedure.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy stated explicitly.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "730101_CONV_BOMBAY_S01_ANALOGY_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "example_comparison",
+      "title_or_label": "Two dogs playing / mother dog pretending to bite",
+      "source_domain": "affection observed between dogs",
+      "target_domain": "universal loving propensity of all living entities",
+      "analogy_summary": "The affection visible between two playing dogs — and the mother dog only pretending to bite her cub — shows that the loving propensity is present even in animals, hence in every living entity.",
+      "illustrates_claim_ids": [
+        "730101_CONV_BOMBAY_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_LovingPropensity",
+        "Concept_LivingEntity"
+      ],
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "limitations": "Animal love is also a perverted/limited reflection; it is not pure love of God.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Example stated explicitly.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "730101_CONV_BOMBAY_S01_ANALOGY_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Servant faithful only while paid",
+      "source_domain": "material master-servant relationship",
+      "target_domain": "eternal dāsya-rasa with Kṛṣṇa",
+      "analogy_summary": "A material servant is faithful only so long as he is paid; as soon as payment stops, service ends. This shows the master-servant relationship here is a motive-based, perverted reflection of the eternal dāsya-rasa.",
+      "illustrates_claim_ids": [
+        "730101_CONV_BOMBAY_S01_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_DasyaRasa",
+        "Concept_Lust"
+      ],
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "limitations": "Illustrates the material reflection only; the pure dāsya-rasa with Kṛṣṇa is motiveless and eternal.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Example stated explicitly.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "730101_CONV_BOMBAY_S01_ANALOGY_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Young couple separating on slight disagreement",
+      "source_domain": "material male-female attraction",
+      "target_domain": "distinction between lust and real love",
+      "analogy_summary": "A young boy and girl 'love' together but separate on slight disagreement — proving that what passes for love is actually lust/motive, a perverted reflection of real love.",
+      "illustrates_claim_ids": [
+        "730101_CONV_BOMBAY_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_Lust",
+        "Concept_Maya"
+      ],
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "limitations": "Illustrates lust vs love; does not describe the pure conjugal rasa in the spiritual world.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Example stated explicitly.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "730101_CONV_BOMBAY_S01_REFUTEDVIEW_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Material male-female attraction is genuine love",
+      "view_summary": "The common conception that the attraction/affection experienced between a man and a woman in the material world is real love.",
+      "who_or_what_holds_view": "Conditioned/material conception of love",
+      "refuted_by_claim_ids": [
+        "730101_CONV_BOMBAY_S01_CL_006"
+      ],
+      "corrected_view_claim_ids": [
+        "730101_CONV_BOMBAY_S01_CL_005",
+        "730101_CONV_BOMBAY_S01_CL_006"
+      ],
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "refutation_reason": "It is actually lust, not love — it is motive-based and breaks on slight disagreement; it is a perverted reflection (māyā) of the real love existing in the Absolute.",
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda explicitly distinguishes lust from love.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "730101_CONV_BOMBAY_S01_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "Process of coming to see God",
+      "process_type": "spiritual_progression",
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2 (CC Madhya 17.136, Bs 5.38)",
+      "central_claim_id": "730101_CONV_BOMBAY_S01_CL_003",
+      "related_concept_ids": [
+        "Concept_DevotionalService",
+        "Concept_DormantLoveForGod",
+        "Concept_LoveOfGod",
+        "Concept_SeeingGod"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology",
+        "Spiritual Psychology of Love"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "730101_CONV_BOMBAY_S01_PC_001_STEP_001",
+          "step_label": "engage senses in devotional service",
+          "step_description": "One favorably engages the tongue and senses in devotional service (sevonmukhe).",
+          "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2 (CC Madhya 17.136)",
+          "related_concept_ids": [
+            "Concept_DevotionalService"
+          ],
+          "leads_to_step_id": "730101_CONV_BOMBAY_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "730101_CONV_BOMBAY_S01_PC_001_STEP_002",
+          "step_label": "dormant love of God awakened",
+          "step_description": "The dormant love for God is invoked/awakened as the 'treatment'.",
+          "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+          "related_concept_ids": [
+            "Concept_DormantLoveForGod",
+            "Concept_LoveOfGod"
+          ],
+          "leads_to_step_id": "730101_CONV_BOMBAY_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "730101_CONV_BOMBAY_S01_PC_001_STEP_003",
+          "step_label": "eyes anointed with love of God",
+          "step_description": "The eyes become smeared with the ointment of love of God (premāñjana).",
+          "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2 (Bs 5.38)",
+          "related_concept_ids": [
+            "Concept_LoveOfGod"
+          ],
+          "leads_to_step_id": "730101_CONV_BOMBAY_S01_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "730101_CONV_BOMBAY_S01_PC_001_STEP_004",
+          "step_label": "one constantly sees Govinda",
+          "step_description": "Such a devotee constantly sees Govinda/Śyāmasundara within the heart.",
+          "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2 (Bs 5.38)",
+          "related_concept_ids": [
+            "Concept_SeeingGod",
+            "Concept_Govinda"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 83,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence supported by CC 17.136 and Bs 5.38 within Prabhupāda's teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "730101_CONV_BOMBAY_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Engage the senses favorably in devotional service (sevonmukhe) so as to awaken the dormant love of God, which purifies perception and enables one to see Kṛṣṇa.",
+      "basis_claim_ids": [
+        "730101_CONV_BOMBAY_S01_CL_001",
+        "730101_CONV_BOMBAY_S01_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_DevotionalService",
+        "Concept_DormantLoveForGod",
+        "Concept_SeeingGod"
+      ],
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "application_domains": [
+        "devotee_training",
+        "spiritual_counseling",
+        "preaching_content"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear practical implication of the teaching on seeing God.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "730101_CONV_BOMBAY_S01_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Understand that material affection is actually lust (a perverted reflection / māyā), and that the loving propensity should be reposed in Kṛṣṇa, where real love is reciprocated.",
+      "basis_claim_ids": [
+        "730101_CONV_BOMBAY_S01_CL_006",
+        "730101_CONV_BOMBAY_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_Lust",
+        "Concept_LoveOfGod",
+        "Concept_Maya"
+      ],
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "application_domains": [
+        "spiritual_counseling",
+        "preaching_content",
+        "class_material"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 80,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied understanding; touches mādhurya/conjugal theme, senior review advised.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "730101_CONV_BOMBAY_S01_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730101_CONV_BOMBAY_S01"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "lila_reference",
+      "title_or_short_label": "Love between Kṛṣṇa and Mother Yaśodā (and Rādhā-Kṛṣṇa) as love in the Absolute",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda cites the love between Kṛṣṇa and Mother Yaśodā, and between young Kṛṣṇa and young Rādhārāṇī, as examples that love eternally exists in the Absolute and is only pervertedly reflected as material affection.",
+      "characters_or_persons": [
+        "Kṛṣṇa",
+        "Mother Yaśodā",
+        "Rādhārāṇī"
+      ],
+      "places": [],
+      "time_context": null,
+      "source_text_reference": "730101_CONV_BOMBAY_S01 turn 2",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "730101_CONV_BOMBAY_S01_CL_005",
+        "730101_CONV_BOMBAY_S01_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_MotherYasoda",
+        "Concept_Radharani",
+        "Concept_Govinda",
+        "Concept_LoveOfGod"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "730101_CONV_BOMBAY_S01_IC_004"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "senior_review_required": true,
+      "confidence_reason": "Brief līlā reference used as an example; rasa/intimate-līlā sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Referenced illustratively in a conversation (P0C); not to be used alone to define rasa-tattva.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Bhakti Science",
+    "Theology / Bhagavat-tattva",
+    "Spiritual Psychology of Love",
+    "Ontology",
+    "Epistemology",
+    "Psychology",
+    "Jīva-tattva",
+    "Consciousness Studies"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "730101_CONV_BOMBAY_S01_SVF_001",
+      "topic": "rasa-tattva (vātsalya, mādhurya, sakhya, dāsya; Rādhā-Kṛṣṇa, Yaśodā)",
+      "reason": "Confidential rasa/intimate-līlā topics require senior devotee review before broad use.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "affected_node_ids": [
+        "730101_CONV_BOMBAY_S01_CL_007",
+        "Concept_MadhuryaRasa",
+        "Concept_VatsalyaRasa",
+        "Concept_SakhyaRasa",
+        "Concept_DasyaRasa",
+        "Concept_Radharani",
+        "730101_CONV_BOMBAY_S01_ST_001"
+      ]
+    },
+    {
+      "flag_id": "730101_CONV_BOMBAY_S01_SVF_002",
+      "topic": "authority tier of conversational utterance",
+      "reason": "Input speaker-turn metadata labeled Prabhupāda's turn P0B, but the lecture/source manifest authority_profile is P0C (conversational). Inherited P0C per the authority-inheritance rule; a human may wish to reconcile.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "affected_node_ids": [
+        "730101_CONV_BOMBAY_S01_T002"
+      ]
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/timestamp_end",
+      "description": "No timestamps supplied; timestamp_status is PENDING_ALIGNMENT. Segment-prefixed IDs preserve alignment for later timestamp mapping.",
+      "impact": "none",
+      "action_required": "align_timestamps_later"
+    },
+    {
+      "gap_type": "char_offsets",
+      "layer_or_field": "char_start/char_end",
+      "description": "Character offsets not supplied in the input manifest.",
+      "impact": "low",
+      "action_required": "populate_offsets_in_postprocessing"
+    },
+    {
+      "gap_type": "citation_locator",
+      "layer_or_field": "scriptural_source_nodes (NOD reading)",
+      "description": "The Nectar of Devotion passage read by Pradyumna has no precise page/section locator in the transcript.",
+      "impact": "low",
+      "action_required": "verify_NOD_passage_locator"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment discusses the rasas (vātsalya, mādhurya, sakhya, dāsya), Rādhā-Kṛṣṇa and Yaśodā-Kṛṣṇa love, and lust-vs-love. Marked senior_review_required on all rasa/intimate-līlā nodes.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "Input per-turn metadata assigned Prabhupāda's turn P0B, but the manifest authority_profile for this conversational unit is P0C. All extracted nodes inherit P0C per the authority-inheritance rule; a human may reconcile the discrepancy.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Verbs IS_PERVERTED_REFLECTION_OF, IS_DESIGNATED_AS, CANNOT_PERCEIVE, OBSCURES, AWAKENS, MANIFESTS_AS, EXEMPLIFIES, LOVES used to preserve precise meaning; proposed for registry normalization.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "SCRIPTURAL_CITATION",
+      "detail": "janmādy asya yataḥ is attributed by Prabhupāda to SB 1.1.1 though it is the opening of Vedānta-sūtra commentary context; recorded as SB_1_1_1 per the speaker's attribution, do_not_auto_merge true.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 12,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 11,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Rasa/intimate-līlā content requires senior review.",
+      "Authority tier discrepancy between input turn metadata (P0B) and manifest (P0C) — inherited P0C.",
+      "Non-standard relationship verbs proposed for registry normalization."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "730101_CONV_BOMBAY_S01_XL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "730101_CONV_BOMBAY_S01_CL_007",
+      "to_segment_id": "730101_CONV_BOMBAY_S02",
+      "to_reference_hint": "S02 continues the rasas (mādhurya, vātsalya, sakhya, dāsya, śānta, parakīya) and love in the Absolute reflected in the relative world.",
+      "evidence_span_or_pointer": "730101_CONV_BOMBAY_S01 turn 2 end ('Master and servant---dāsya-rasa...') → S02 opening ('Therefore it is to be understood that the love with Kṛṣṇa in the platform of mādhurya-rasa, vātsalya-rasa...').",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear thematic continuation across the segment boundary.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "730101_CONV_BOMBAY_S01_XL_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "730101_CONV_BOMBAY_S01_CL_005",
+      "to_segment_id": "730101_CONV_BOMBAY_S02",
+      "to_reference_hint": "S02 elaborates that love exists in the Absolute and is reflected (upverted-tree image of Bg 15.1) in the relative world.",
+      "evidence_span_or_pointer": "730101_CONV_BOMBAY_S01 turn 2 ('unless there is love in the Absolute...') → S02 ('because the love affairs are there in the Absolute, that is reflected in this relative world').",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct continuation of the reflection argument.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No unrepresentable domain, node type, relationship type, or chunk/claim type emerged; the segment is fully covered by the registered schema. A few relationship verbs (IS_PERVERTED_REFLECTION_OF) are noted as registry-normalization candidates via validation_warnings rather than as new types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_730101_CONV_BOMBAY_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Segment-scoped IDs use the 730101_CONV_BOMBAY_S01 prefix; canonical concept IDs (Concept_*) intentionally use the global registry naming convention with global_registry_action=merge_candidate."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "730101_CONV_BOMBAY_S01_REL_016",
+      "730101_CONV_BOMBAY_S01_REL_017"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "rasa topics (mādhurya, vātsalya, sakhya, dāsya) discussed in a general/public setting",
+      "Rādhā-Kṛṣṇa and Yaśodā-Kṛṣṇa intimate līlā referenced illustratively"
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Present the rasas as the eternal relationships with Kṛṣṇa of which material relationships are only perverted reflections, keeping intimate-līlā detail for qualified audiences and flagging for senior review.",
+    "notes": "No doctrinal error detected; rasa/intimate-līlā sensitivity drives the medium risk level."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Reconcile the authority-tier discrepancy (input turn P0B vs manifest P0C).",
+      "Senior devotee review of rasa/intimate-līlā nodes before broad use."
+    ],
+    "minor_improvements": [
+      "Normalize non-standard relationship verbs against the registry.",
+      "Add char offsets and verify the NOD passage locator."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

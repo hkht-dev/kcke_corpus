@@ -1,0 +1,4055 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_730723_RC1_LONDON_S05",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "730723_RC1_LONDON_S05",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "730723_RC1_LONDON.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_730723_RC1_LONDON_S05",
+    "lecture_id": "730723_RC1_LONDON",
+    "title": "Room Conversation with Lord Fenner Brockway",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "730723_RC1_LONDON_S05",
+    "segment_index": 5,
+    "total_segments": 18,
+    "previous_segment_id": "730723_RC1_LONDON_S04",
+    "next_segment_id": "730723_RC1_LONDON_S06",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 730723_RC1_LONDON_S05>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 730723_RC1_LONDON_S05>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [
+      "BG_3_27",
+      "BG_7_14"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 85,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 98,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": "Room conversation with a visiting member of the House of Lords",
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "guests"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with quoted Sanskrit verses (BG 3.27, BG 7.14) in IAST.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); Pradyumna (reciter); Lord Fenner Brockway (guest)",
+    "section_type": "lecture_segment",
+    "date": "1973-07-23",
+    "place": "London",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "730723_RC1_LONDON / segment S05",
+    "canonical_source_reference": "Room Conversation with Lord Fenner Brockway, London, July 23, 1973 — segment 5",
+    "raw_text_ref": "730723_RC1_LONDON_S05 target segment text",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "730723_RC1_LONDON",
+    "lecture_title": "Room Conversation with Lord Fenner Brockway",
+    "date_iso": "1973-07-23",
+    "location": "London",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "730723_RC1_LONDON_S05",
+    "segment_index": 5,
+    "boundary_type": "speaker_turn_group",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Prabhupāda teaching on qualification for the next body, the grip of material nature after death (BG 3.27), getting free from the three modes by surrender to Kṛṣṇa (BG 7.14), the human form as the chance for liberation, and the conclusion that not only men but all living entities are sons of God.",
+    "verse_refs": [
+      "BG_3_27",
+      "BG_7_14"
+    ],
+    "segment_discussed_refs": [
+      "BG_3_27",
+      "BG_7_14"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [
+      "BG_3_27",
+      "BG_7_14"
+    ],
+    "basis_ref_confidence_score_percent": 90,
+    "speaker_turns": [
+      {
+        "turn_id": "730723_RC1_LONDON_S05_T000",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "One who is qualified, he is offered this position... we are completely under the grip of material nature. [BG 3.27 quoted] ... Prakṛti, nature, will offer the body... That is intelligence... They should know.",
+        "source_text_reference": "S05 opening Prabhupāda teaching",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730723_RC1_LONDON_S05_T001",
+        "speaker": "Pradyumna",
+        "speaker_role": "reader",
+        "is_authoritative_teaching": false,
+        "turn_function": "reading",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "reader_context",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "prakṛteḥ kriyamāṇāni guṇaiḥ karmāṇi sarvaśaḥ ahaṅkāra-vimūḍhātmā kartāham iti manyate (Bg. 3.27) + translation",
+        "source_text_reference": "S05 turn 1 (Pradyumna recitation BG 3.27)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730723_RC1_LONDON_S05_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. So the whole problem is how to get out of the control of material nature. That is also mentioned in the Bhagavad-gītā. [BG 7.14 quoted] Seventh Chapter.",
+        "source_text_reference": "S05 turn 2 (Prabhupāda, quotes BG 7.14)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730723_RC1_LONDON_S05_T003",
+        "speaker": "Pradyumna",
+        "speaker_role": "reader",
+        "is_authoritative_teaching": false,
+        "turn_function": "reading",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "reader_context",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "daivī hy eṣā guṇamayī mama māyā duratyayā mām eva ye prapadyante māyām etāṁ taranti te (Bg. 7.14) + translation",
+        "source_text_reference": "S05 turn 3 (Pradyumna recitation BG 7.14)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730723_RC1_LONDON_S05_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "So this thing we are teaching, how to get out of the control of the three modes of material nature, to put him into the transcendental platform. That is the success of life. And this chance is obtainable in this human form of life. If he misses this chance, again he becomes, suppose, a tree or a cat or a dog... according to my work and mentality, I'll get another body.",
+        "source_text_reference": "S05 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730723_RC1_LONDON_S05_T005",
+        "speaker": "Lord Brockway",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes, there are... There are many things I'd like to say, many questions...",
+        "source_text_reference": "S05 turn 5 (Lord Brockway)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730723_RC1_LONDON_S05_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "confirmation",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes, yes.",
+        "source_text_reference": "S05 turn 6 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730723_RC1_LONDON_S05_T007",
+        "speaker": "Lord Brockway",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "...I would like to ask. I do not belong to any church. I'm attracted to Eastern religions and the Hindu religion because they are pantheist... service to all... you have said that if the world is to move towards brotherhood it must be by a recognition of the fatherhood of God, and that all men are the sons of God.",
+        "source_text_reference": "S05 turn 7 (Lord Brockway)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730723_RC1_LONDON_S05_T008",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Not only men; all living entities.",
+        "source_text_reference": "S05 turn 8 (Prabhupāda answer)",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "730723_RC1_LONDON_S05",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_730723_RC1_LONDON_S05",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation with Lord Fenner Brockway — Segment 5",
+      "work_id": "730723_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 5,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_3_27",
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "parent_node_id": "730723_RC1_LONDON",
+      "source_text_reference": "S05",
+      "canonical_source_reference": "Room Conversation, London, 1973-07-23, segment 5",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity directly supplied in input manifest.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730723_RC1_LONDON_S05_T000",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda opening teaching turn",
+      "work_id": "730723_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 0,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_3_27"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "parent_node_id": "LECTURE_730723_RC1_LONDON_S05",
+      "source_text_reference": "S05 T000",
+      "canonical_source_reference": "Room Conversation, London, 1973-07-23, S05",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda monologue clearly attributed in transcript.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730723_RC1_LONDON_S05_T004",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — transcendental platform / human form chance",
+      "work_id": "730723_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "parent_node_id": "LECTURE_730723_RC1_LONDON_S05",
+      "source_text_reference": "S05 T004",
+      "canonical_source_reference": "Room Conversation, London, 1973-07-23, S05",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly attributed Prabhupāda teaching turn.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730723_RC1_LONDON_S05_T007",
+      "node_type": "AudienceContext",
+      "label": "Lord Brockway comment/question on Eastern religion and fatherhood of God",
+      "work_id": "730723_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 7,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "parent_node_id": "LECTURE_730723_RC1_LONDON_S05",
+      "source_text_reference": "S05 T007",
+      "canonical_source_reference": "Room Conversation, London, 1973-07-23, S05",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Audience turn clearly attributed to Lord Brockway; non-authoritative.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_730723_RC1_LONDON_S05_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Similarly, we should know how we are becoming qualified for the next life. But that education is lacking... In the university or anywhere, nobody thinks, 'What we are going to become next life?' But we should be prepared.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "parent_ref": "LECTURE_730723_RC1_LONDON_S05_T000",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "APPLICATION",
+      "chunk_text_or_pointer": "One should know how one is becoming qualified for the next life, but such education is lacking in universities; one should be prepared.",
+      "source_text_reference": "S05 T000",
+      "summary": "Modern education neglects preparation for the next life; one should learn how to qualify for the next body.",
+      "answers_questions": [
+        "What is missing from modern/university education regarding the next life?"
+      ],
+      "domain_tags": [
+        "Education",
+        "Eschatology",
+        "Psychology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_REL_010"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S05 T000",
+      "addressed_to": "Lord Brockway",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730723_RC1_LONDON_S05_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "If, after becoming prime minister in this life, or president, like Mr. Nixon, and again, by his activities, he's going to be another animal, oh, that is not very successful proposal. But there is such chance. Because after death, after giving up this body, we are completely under the grip of material nature.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_3_27"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "parent_ref": "LECTURE_730723_RC1_LONDON_S05_T000",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Even a high position such as president (Mr. Nixon) does not guarantee a good next body; after death the living entity is completely under the grip of material nature.",
+      "source_text_reference": "S05 T000",
+      "summary": "A high worldly position is no guarantee for the next life; after death one is fully under material nature's control.",
+      "answers_questions": [
+        "Does a high position in this life guarantee a good next body?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology",
+        "Jiva-tattva"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_REL_011"
+      ],
+      "process_chain_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_ST_001"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S05 T000",
+      "addressed_to": "Lord Brockway",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; touches transmigration (jīva-tattva).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730723_RC1_LONDON_S05_IC_003",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "prakṛteḥ kriyamāṇāni guṇaiḥ karmāṇi sarvaśaḥ ahaṅkāra-vimūḍhātmā kartāham iti manyate (Bg. 3.27) — 'The bewildered spirit soul, under the influence of the three modes of material nature, thinks himself to be the doer of activities, which are in actuality carried out by nature.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_3_27"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "parent_ref": "LECTURE_730723_RC1_LONDON_S05_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "BG 3.27 recited: the bewildered soul under the three modes falsely thinks himself the doer; activities are actually carried out by material nature.",
+      "source_text_reference": "S05 T000/T001",
+      "summary": "BG 3.27 quoted to show the conditioned soul, bewildered by false ego, falsely identifies as the doer while nature acts.",
+      "answers_questions": [
+        "Who actually performs the activities, the soul or material nature?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Psychology",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_CL_010"
+      ],
+      "relationship_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_REL_013",
+        "LECTURE_730723_RC1_LONDON_S05_REL_023"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "narrator_or_speaker": "Pradyumna (reciting), quoting Kṛṣṇa in Bhagavad-gītā",
+      "speaker_status": "narrator",
+      "speaker_turn_ref": "S05 T001",
+      "addressed_to": null,
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Exact verse and translation present in transcript.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730723_RC1_LONDON_S05_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Prakṛti, nature, will offer the body, and there are so many varieties of body. So one should know at least what kind of body I'm going to get next. That is intelligence. And if he remains in the darkness, and if he becomes other than human being, that is not very good proposal.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_3_27"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "parent_ref": "LECTURE_730723_RC1_LONDON_S05_T000",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Material nature offers the body in many varieties; to know what body one will get next is intelligence; to fall into a non-human body is not a good outcome.",
+      "source_text_reference": "S05 T000",
+      "summary": "Prakṛti supplies one of many kinds of body; true intelligence is to know what body one will obtain next.",
+      "answers_questions": [
+        "Who supplies the next body and what is real intelligence regarding it?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology",
+        "Jiva-tattva"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_REL_012"
+      ],
+      "process_chain_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_PC_001"
+      ],
+      "instruction_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S05 T000",
+      "addressed_to": "Lord Brockway",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; touches transmigration.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730723_RC1_LONDON_S05_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "So the whole problem is how to get out of the control of material nature. That is also mentioned in the Bhagavad-gītā. daivī hy eṣā guṇamayī mama māyā duratyayā mām eva ye prapadyante māyām etāṁ taranti te (Bg. 7.14) — 'This divine energy of Mine... is difficult to overcome, but those who have surrendered unto Me can easily cross beyond it.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "parent_ref": "LECTURE_730723_RC1_LONDON_S05_T002",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "The central problem is getting free from material nature; BG 7.14 states those who surrender to Kṛṣṇa cross beyond the insurmountable divine energy (māyā) of the three modes.",
+      "source_text_reference": "S05 T002/T003",
+      "summary": "The whole problem is escaping material nature; by surrender to Kṛṣṇa one crosses the otherwise insurmountable māyā (BG 7.14).",
+      "answers_questions": [
+        "How can one get out of the control of material nature?"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science",
+        "Theology"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_CL_004",
+        "LECTURE_730723_RC1_LONDON_S05_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_REL_015",
+        "LECTURE_730723_RC1_LONDON_S05_REL_016",
+        "LECTURE_730723_RC1_LONDON_S05_REL_017"
+      ],
+      "process_chain_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_PC_002"
+      ],
+      "instruction_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S05 T002",
+      "addressed_to": "Lord Brockway",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with verse; soteriology/Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730723_RC1_LONDON_S05_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So this thing we are teaching, how to get out of the control of the three modes of material nature, to put him into the transcendental platform. That is the success of life. And this chance is obtainable in this human form of life. If he misses this chance, again he becomes, suppose, a tree or a cat or a dog... according to my work and mentality, I'll get another body.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "parent_ref": "LECTURE_730723_RC1_LONDON_S05_T004",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "The Kṛṣṇa consciousness movement teaches getting free of the three modes and reaching the transcendental platform — the success of life; this chance exists in the human form; if missed one may take an animal body; work and mentality determine the next body.",
+      "source_text_reference": "S05 T004",
+      "summary": "KC movement teaches rising to the transcendental platform; the human form is the chance; if lost, one may become a tree, cat or dog; next body follows one's work and mentality.",
+      "answers_questions": [
+        "What is the success of life and why is the human form crucial?"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science",
+        "Preaching and Mission Layer",
+        "Eschatology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_CL_006",
+        "LECTURE_730723_RC1_LONDON_S05_CL_007",
+        "LECTURE_730723_RC1_LONDON_S05_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_REL_018",
+        "LECTURE_730723_RC1_LONDON_S05_REL_019",
+        "LECTURE_730723_RC1_LONDON_S05_REL_020"
+      ],
+      "process_chain_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_PC_002"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S05 T004",
+      "addressed_to": "Lord Brockway",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; mix of doctrine and preaching application.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730723_RC1_LONDON_S05_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Prabhupāda: Not only men; all living entities.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "parent_ref": "LECTURE_730723_RC1_LONDON_S05_T008",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "Not only men, but all living entities are sons of God.",
+      "source_text_reference": "S05 T008",
+      "summary": "Prabhupāda extends Brockway's restatement: the fatherhood of God covers not only men but all living entities.",
+      "answers_questions": [
+        "Are only human beings sons of God?"
+      ],
+      "domain_tags": [
+        "Theology",
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_CL_009"
+      ],
+      "relationship_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_REL_021",
+        "LECTURE_730723_RC1_LONDON_S05_REL_022"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S05 T008",
+      "addressed_to": "Lord Brockway",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct short statement answering the guest; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_730723_RC1_LONDON_S05_ST_prakrti",
+      "applies_to_verse_ids": [
+        "BG_3_27"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "prakṛti",
+      "legacy_transliteration": null,
+      "base_form": "prakṛti",
+      "english_gloss": "material nature",
+      "grammar_note": "feminine noun; here = material nature that supplies the body",
+      "source_text_reference": "S05 T000 ('Prakṛti, nature, will offer the body')",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_MaterialNature"
+      ],
+      "related_sanskrit_terms": [
+        "guṇa",
+        "māyā"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken and glossed by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_730723_RC1_LONDON_S05_ST_guna",
+      "applies_to_verse_ids": [
+        "BG_3_27",
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "guṇa",
+      "legacy_transliteration": null,
+      "base_form": "guṇa",
+      "english_gloss": "mode (of material nature)",
+      "grammar_note": "appears as guṇaiḥ (BG 3.27) and guṇamayī (BG 7.14)",
+      "source_text_reference": "S05 quoted verses BG 3.27, BG 7.14",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_ThreeModesOfMaterialNature"
+      ],
+      "related_sanskrit_terms": [
+        "prakṛti",
+        "māyā"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term present in quoted verses.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_730723_RC1_LONDON_S05_ST_ahankara",
+      "applies_to_verse_ids": [
+        "BG_3_27"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "ahaṅkāra",
+      "legacy_transliteration": null,
+      "base_form": "ahaṅkāra",
+      "english_gloss": "false ego",
+      "grammar_note": "in compound ahaṅkāra-vimūḍhātmā (BG 3.27)",
+      "source_text_reference": "S05 quoted verse BG 3.27",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_FalseEgo"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Term present in quoted verse.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_730723_RC1_LONDON_S05_ST_maya",
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "māyā",
+      "legacy_transliteration": null,
+      "base_form": "māyā",
+      "english_gloss": "the Lord's divine deluding energy (the three modes)",
+      "grammar_note": "mama māyā duratyayā — 'My māyā, difficult to overcome' (BG 7.14)",
+      "source_text_reference": "S05 quoted verse BG 7.14",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Maya"
+      ],
+      "related_sanskrit_terms": [
+        "guṇa",
+        "prakṛti"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term present in quoted verse.",
+      "senior_review_required": true,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_730723_RC1_LONDON_S05_ST_prapadyante",
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "prapadyante",
+      "legacy_transliteration": null,
+      "base_form": "pra-√pad",
+      "english_gloss": "surrender (unto Me)",
+      "grammar_note": "mām eva ye prapadyante — 'those who surrender unto Me' (BG 7.14)",
+      "source_text_reference": "S05 quoted verse BG 7.14",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_SurrenderToKrishna"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Term present in quoted verse.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_MaterialNature",
+      "label": "Material Nature (prakṛti)",
+      "type": "ontological_entity",
+      "aliases": [
+        "prakṛti",
+        "nature"
+      ],
+      "sanskrit_labels": [
+        "prakṛti"
+      ],
+      "description": "The material energy that, after death and according to karma, supplies the living entity with its next body in one of many varieties.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 T000"
+      ],
+      "source_occurrence_refs": [
+        "S05 T000",
+        "S05 T002",
+        "S05 T004"
+      ],
+      "related_sanskrit_terms": [
+        "prakṛti",
+        "guṇa",
+        "māyā"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Prakriti",
+        "Concept_MaterialEnergy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central concept directly discussed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ThreeModesOfMaterialNature",
+      "label": "Three Modes of Material Nature (guṇas)",
+      "type": "ontological_entity",
+      "aliases": [
+        "three modes",
+        "guṇas",
+        "modes of nature"
+      ],
+      "sanskrit_labels": [
+        "guṇa",
+        "guṇamayī"
+      ],
+      "description": "The three qualities (modes) constituting material nature, under whose influence activities are carried out and by which the conditioned soul is controlled.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 T004"
+      ],
+      "source_occurrence_refs": [
+        "S05 T001",
+        "S05 T003",
+        "S05 T004"
+      ],
+      "related_sanskrit_terms": [
+        "guṇa"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_001",
+        "LECTURE_730723_RC1_LONDON_S05_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Gunas",
+        "Concept_ThreeGunas"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly referenced in verses and teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Maya",
+      "label": "Māyā (the Lord's divine deluding energy)",
+      "type": "theological_entity",
+      "aliases": [
+        "divine energy",
+        "māyā",
+        "daivī māyā"
+      ],
+      "sanskrit_labels": [
+        "māyā",
+        "daivī māyā"
+      ],
+      "description": "Kṛṣṇa's divine energy consisting of the three modes, difficult to overcome, crossed only by those who surrender to Him (BG 7.14).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 T003"
+      ],
+      "source_occurrence_refs": [
+        "S05 T002",
+        "S05 T003"
+      ],
+      "related_sanskrit_terms": [
+        "māyā",
+        "guṇa"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_PC_002"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Maya",
+        "Concept_DivineEnergy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Defined by quoted BG 7.14; sensitive (māyā/Kṛṣṇa-tattva).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SurrenderToKrishna",
+      "label": "Surrender unto Kṛṣṇa (prapadyante)",
+      "type": "practice",
+      "aliases": [
+        "surrender",
+        "prapadyante"
+      ],
+      "sanskrit_labels": [
+        "prapadyante"
+      ],
+      "description": "The act of surrendering unto Kṛṣṇa, by which the otherwise insurmountable māyā is easily crossed and one reaches the transcendental platform.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 T003"
+      ],
+      "source_occurrence_refs": [
+        "S05 T003",
+        "S05 T004"
+      ],
+      "related_sanskrit_terms": [
+        "prapadyante"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_PC_002"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_INS_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Surrender",
+        "Concept_Saranagati"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "From BG 7.14 and teaching; Kṛṣṇa-tattva/soteriology sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa (Supreme Lord)",
+      "type": "theological_entity",
+      "aliases": [
+        "Kṛṣṇa",
+        "God",
+        "the Supreme Lord"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa"
+      ],
+      "description": "The Supreme Lord whose divine energy is māyā, unto whom one surrenders, and who is the father of all living entities.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 T003"
+      ],
+      "source_occurrence_refs": [
+        "S05 T002",
+        "S05 T003",
+        "S05 T008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology",
+        "Bhakat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_SupremeLord",
+        "Concept_Bhagavan"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central theological entity; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_TranscendentalPlatform",
+      "label": "Transcendental Platform",
+      "type": "state",
+      "aliases": [
+        "transcendental platform",
+        "liberation from the modes"
+      ],
+      "sanskrit_labels": [],
+      "description": "The liberated condition beyond the control of the three modes of material nature, described as the success of life.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 T004"
+      ],
+      "source_occurrence_refs": [
+        "S05 T004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_PC_002"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_TranscendentalPlatform",
+        "Concept_Liberation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly named as the goal/success of life.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Transmigration",
+      "label": "Transmigration / Receiving Another Body",
+      "type": "process",
+      "aliases": [
+        "next body",
+        "change of body",
+        "dehāntara"
+      ],
+      "sanskrit_labels": [],
+      "description": "The soul's acceptance of another body after death, among many varieties, determined by its work and mentality.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 T004"
+      ],
+      "source_occurrence_refs": [
+        "S05 T000",
+        "S05 T004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_INS_002"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Jiva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Transmigration",
+        "Concept_Reincarnation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly described.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Karma",
+      "label": "Work and Mentality (karma)",
+      "type": "domain_concept",
+      "aliases": [
+        "work",
+        "activities",
+        "mentality",
+        "karma"
+      ],
+      "sanskrit_labels": [
+        "karma"
+      ],
+      "description": "One's work and mentality in this life, which determine the body obtained in the next life.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 T004"
+      ],
+      "source_occurrence_refs": [
+        "S05 T004"
+      ],
+      "related_sanskrit_terms": [
+        "karma"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Karma"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated that work and mentality determine next body.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HumanFormOfLife",
+      "label": "Human Form of Life",
+      "type": "ontological_entity",
+      "aliases": [
+        "human life",
+        "human form"
+      ],
+      "sanskrit_labels": [],
+      "description": "The form of life in which the chance to get free from material nature is obtainable; if missed, one may take an animal body.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 T004"
+      ],
+      "source_occurrence_refs": [
+        "S05 T004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_PC_002"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Anthropology of Life Forms"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HumanFormOfLife"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated as the chance for liberation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FalseEgo",
+      "label": "False Ego (ahaṅkāra)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "ahaṅkāra",
+        "false ego"
+      ],
+      "sanskrit_labels": [
+        "ahaṅkāra"
+      ],
+      "description": "The false ego by which the bewildered spirit soul misidentifies itself as the doer of activities actually carried out by material nature.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 T001"
+      ],
+      "source_occurrence_refs": [
+        "S05 T001"
+      ],
+      "related_sanskrit_terms": [
+        "ahaṅkāra"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FalseEgo",
+        "Concept_Ahankara"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "From quoted BG 3.27.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ConditionedSoul",
+      "label": "Bewildered / Conditioned Spirit Soul",
+      "type": "theological_entity",
+      "aliases": [
+        "bewildered spirit soul",
+        "conditioned soul",
+        "vimūḍhātmā"
+      ],
+      "sanskrit_labels": [
+        "vimūḍhātmā"
+      ],
+      "description": "The living entity bewildered by false ego under the three modes, controlled by material nature and subject to transmigration.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 T001"
+      ],
+      "source_occurrence_refs": [
+        "S05 T000",
+        "S05 T001"
+      ],
+      "related_sanskrit_terms": [
+        "ahaṅkāra"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_001"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ConditionedSoul",
+        "Concept_Jiva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "high",
+      "confidence_reason": "From verse and teaching; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LivingEntity",
+      "label": "Living Entity (all living beings)",
+      "type": "theological_entity",
+      "aliases": [
+        "living entity",
+        "all living entities",
+        "jīva"
+      ],
+      "sanskrit_labels": [],
+      "description": "Every living being; Prabhupāda affirms that not only men but all living entities are sons of God.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 T008"
+      ],
+      "source_occurrence_refs": [
+        "S05 T004",
+        "S05 T008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Theology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_LivingEntity",
+        "Concept_Jiva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly affirmed by Prabhupāda; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Person_Nixon",
+      "label": "Mr. Nixon (then U.S. President)",
+      "type": "person",
+      "aliases": [
+        "Mr. Nixon",
+        "President Nixon"
+      ],
+      "sanskrit_labels": [],
+      "description": "Used by Prabhupāda as a contemporary example that even a president, by his activities, could take a lower (animal) body in the next life.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 T000"
+      ],
+      "source_occurrence_refs": [
+        "S05 T000"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Person_RichardNixon"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly as an example.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_730723_RC1_LONDON_S05_CL_001",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "we should know how we are becoming qualified for the next life. But that education is lacking... nobody thinks, 'What we are going to become next life?'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "claim_text": "One should know how to qualify for the next life, but this education is lacking in modern universities, where no one considers what one will become in the next life.",
+      "claim_type": "practical",
+      "source_text_reference": "S05 T000",
+      "basis_chunk_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_006"
+      ],
+      "domain_tags": [
+        "Education",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730723_RC1_LONDON_S05_CL_002",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "after death, after giving up this body, we are completely under the grip of material nature.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_3_27"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "claim_text": "After death, upon giving up this body, the living entity is completely under the grip of material nature.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 T000",
+      "basis_chunk_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; transmigration doctrine.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730723_RC1_LONDON_S05_CL_003",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Prakṛti, nature, will offer the body, and there are so many varieties of body. So one should know at least what kind of body I'm going to get next. That is intelligence.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_3_27"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "claim_text": "Material nature (prakṛti) supplies one of many varieties of body; to know what kind of body one will receive next is real intelligence.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 T000",
+      "basis_chunk_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730723_RC1_LONDON_S05_CL_004",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So the whole problem is how to get out of the control of material nature.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "claim_text": "The whole problem of life is how to get out of the control of material nature.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 T002",
+      "basis_chunk_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730723_RC1_LONDON_S05_CL_005",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "those who have surrendered unto Me can easily cross beyond it (māyā) — explained by Prabhupāda as 'how to get out of the control of the three modes of material nature'.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "claim_text": "Material nature (the divine energy of the three modes) is difficult to overcome, but those who surrender unto Kṛṣṇa can easily cross beyond it.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 T002-T004 (based on BG 7.14)",
+      "basis_chunk_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_IC_005"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_002"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science",
+        "Theology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Backed by quoted BG 7.14; Kṛṣṇa-tattva/soteriology sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730723_RC1_LONDON_S05_CL_006",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So this thing we are teaching, how to get out of the control of the three modes of material nature, to put him into the transcendental platform. That is the success of life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "claim_text": "The Kṛṣṇa consciousness movement teaches how to get free of the three modes of material nature and reach the transcendental platform, which is the success of life.",
+      "claim_type": "application",
+      "source_text_reference": "S05 T004",
+      "basis_chunk_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730723_RC1_LONDON_S05_CL_007",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "this chance is obtainable in this human form of life. If he misses this chance, again he becomes, suppose, a tree or a cat or a dog...",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "claim_text": "The chance to get free from material nature is obtainable in the human form of life; if one misses it, one may again become a tree, cat, or dog.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 T004",
+      "basis_chunk_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Anthropology of Life Forms",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730723_RC1_LONDON_S05_CL_008",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "according to my work and mentality, I'll get another body.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "claim_text": "According to one's work and mentality, one will obtain another body.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 T004",
+      "basis_chunk_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730723_RC1_LONDON_S05_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Not only men; all living entities.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "claim_text": "Not only men but all living entities are sons of God.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 T008",
+      "basis_chunk_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_005"
+      ],
+      "domain_tags": [
+        "Theology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer; jīva-tattva/Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730723_RC1_LONDON_S05_CL_010",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The bewildered spirit soul, under the influence of the three modes of material nature, thinks himself to be the doer of activities, which are in actuality carried out by nature.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_3_27"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "claim_text": "The bewildered spirit soul, deluded by false ego under the three modes, falsely thinks itself the doer, whereas activities are actually carried out by material nature.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 T001 (quoted BG 3.27)",
+      "basis_chunk_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_IC_003"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Psychology",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Direct translation of quoted BG 3.27 present in transcript.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_730723_RC1_LONDON_S05_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "source_node_id": "LECTURE_730723_RC1_LONDON_S05",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_730723_RC1_LONDON_S05_T000",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S05",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730723_RC1_LONDON_S05_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "source_node_id": "LECTURE_730723_RC1_LONDON_S05",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_730723_RC1_LONDON_S05_T004",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S05",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730723_RC1_LONDON_S05_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "source_node_id": "LECTURE_730723_RC1_LONDON_S05_T000",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730723_RC1_LONDON_S05_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 T000",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_006"
+      ],
+      "domain_tags": [
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda states the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730723_RC1_LONDON_S05_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "source_node_id": "LECTURE_730723_RC1_LONDON_S05_T000",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730723_RC1_LONDON_S05_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 T000",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_003"
+      ],
+      "domain_tags": [
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda states the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730723_RC1_LONDON_S05_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "source_node_id": "LECTURE_730723_RC1_LONDON_S05_T000",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730723_RC1_LONDON_S05_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 T000",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda states the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730723_RC1_LONDON_S05_REL_013",
+      "applies_to_verse_ids": [
+        "BG_3_27"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "source_node_id": "LECTURE_730723_RC1_LONDON_S05_T000",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_730723_RC1_LONDON_S05_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S05 T000/T001 (BG 3.27)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted in the turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730723_RC1_LONDON_S05_REL_014",
+      "applies_to_verse_ids": [
+        "BG_3_27"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "source_node_id": "LECTURE_730723_RC1_LONDON_S05_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_730723_RC1_LONDON_S05_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 T000/T001 (BG 3.27)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "BG 3.27 supports the claim of being under material nature's control.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730723_RC1_LONDON_S05_REL_015",
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "source_node_id": "LECTURE_730723_RC1_LONDON_S05_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730723_RC1_LONDON_S05_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 T002",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda states the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730723_RC1_LONDON_S05_REL_016",
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "source_node_id": "LECTURE_730723_RC1_LONDON_S05_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_730723_RC1_LONDON_S05_CIT_002",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S05 T002/T003 (BG 7.14)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted in the turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730723_RC1_LONDON_S05_REL_017",
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "source_node_id": "LECTURE_730723_RC1_LONDON_S05_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_730723_RC1_LONDON_S05_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 T002/T003 (BG 7.14)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_002"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "BG 7.14 directly supports the surrender-crosses-māyā claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730723_RC1_LONDON_S05_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "source_node_id": "LECTURE_730723_RC1_LONDON_S05_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730723_RC1_LONDON_S05_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 T004",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda states the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730723_RC1_LONDON_S05_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "source_node_id": "LECTURE_730723_RC1_LONDON_S05_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730723_RC1_LONDON_S05_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 T004",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda states the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730723_RC1_LONDON_S05_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "source_node_id": "LECTURE_730723_RC1_LONDON_S05_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730723_RC1_LONDON_S05_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 T004",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda states the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730723_RC1_LONDON_S05_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "source_node_id": "LECTURE_730723_RC1_LONDON_S05_T008",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730723_RC1_LONDON_S05_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 T008",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_005"
+      ],
+      "domain_tags": [
+        "Theology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda states the claim in answer.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730723_RC1_LONDON_S05_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "source_node_id": "LECTURE_730723_RC1_LONDON_S05_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_730723_RC1_LONDON_S05_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S05 T007 -> T008",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Theology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda's 'Not only men; all living entities' directly responds to Brockway's restatement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730723_RC1_LONDON_S05_REL_023",
+      "applies_to_verse_ids": [
+        "BG_3_27"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "source_node_id": "LECTURE_730723_RC1_LONDON_S05_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_730723_RC1_LONDON_S05_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S05 T001 (BG 3.27)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Psychology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "BG 3.27 corrects the false conception of independent doership.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730723_RC1_LONDON_S05_REL_024",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "source_node_id": "Concept_ThreeModesOfMaterialNature",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_MaterialNature",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 T001/T004 (modes of material nature)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Modes are constituents of material nature.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730723_RC1_LONDON_S05_REL_025",
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "source_node_id": "Concept_Maya",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_ThreeModesOfMaterialNature",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 T003 (daivī hy eṣā guṇamayī mama māyā)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_002"
+      ],
+      "domain_tags": [
+        "Theology",
+        "Ontology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "BG 7.14 describes māyā as consisting of the three modes.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730723_RC1_LONDON_S05_REL_026",
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "source_node_id": "Concept_SurrenderToKrishna",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_TranscendentalPlatform",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 T003/T004",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_002"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Surrender to Kṛṣṇa crosses māyā and places one on the transcendental platform.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730723_RC1_LONDON_S05_REL_027",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "source_node_id": "Concept_Karma",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_Transmigration",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 T004 ('according to my work and mentality, I'll get another body')",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Work and mentality condition the next body.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730723_RC1_LONDON_S05_REL_028",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "source_node_id": "Concept_HumanFormOfLife",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_TranscendentalPlatform",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 T004 ('this chance is obtainable in this human form of life')",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Human form provides the opportunity for liberation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Scoped as opportunity (LEADS_TO used to stay within controlled vocabulary).",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730723_RC1_LONDON_S05_REL_029",
+      "applies_to_verse_ids": [
+        "BG_3_27"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "source_node_id": "Concept_ConditionedSoul",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_MaterialNature",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 T000/T001 (completely under the grip of material nature)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_001"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Conditioned soul is controlled by material nature.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "SUBORDINATE_TO used to express 'controlled by'.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730723_RC1_LONDON_S05_REL_030",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "source_node_id": "Concept_LivingEntity",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 T008 ('Not only men; all living entities' — as sons of God)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_005"
+      ],
+      "domain_tags": [
+        "Theology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "All living entities are sons of (subordinate to) God/Kṛṣṇa.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Expresses the father–son (part-and-parcel) relation.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730723_RC1_LONDON_S05_REL_031",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "source_node_id": "LECTURE_730723_RC1_LONDON_S05_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Person_Nixon",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 T000",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_003"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Nixon is the named figure in the example.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730723_RC1_LONDON_S05_REL_032",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "source_node_id": "LECTURE_730723_RC1_LONDON_S05_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_730723_RC1_LONDON_S05_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 T000",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_003"
+      ],
+      "domain_tags": [
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "The Nixon example illustrates that worldly position gives no control over the next body.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730723_RC1_LONDON_S05_REL_033",
+      "applies_to_verse_ids": [
+        "BG_3_27"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "source_node_id": "Concept_FalseEgo",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "LECTURE_730723_RC1_LONDON_S05_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S05 T001 (ahaṅkāra-vimūḍhātmā kartāham iti manyate)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_EV_001"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Ontology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "False ego produces the misconception of independent doership.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_730723_RC1_LONDON_S05_EV_001",
+      "applies_to_verse_ids": [
+        "BG_3_27"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S05 quoted BG 3.27 (T000/T001)",
+      "canonical_source_reference": "Bhagavad-gītā As It Is 3.27",
+      "raw_text_pointer": "prakṛteḥ kriyamāṇāni guṇaiḥ karmāṇi sarvaśaḥ ahaṅkāra-vimūḍhātmā kartāham iti manyate",
+      "short_evidence_phrase": "bewildered soul thinks himself the doer; nature acts",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Exact verse and translation present.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730723_RC1_LONDON_S05_EV_002",
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S05 quoted BG 7.14 (T002/T003)",
+      "canonical_source_reference": "Bhagavad-gītā As It Is 7.14",
+      "raw_text_pointer": "daivī hy eṣā guṇamayī mama māyā duratyayā mām eva ye prapadyante māyām etāṁ taranti te",
+      "short_evidence_phrase": "surrendered souls cross beyond māyā",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Exact verse and translation present.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730723_RC1_LONDON_S05_EV_003",
+      "applies_to_verse_ids": [
+        "BG_3_27"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S05 T000",
+      "canonical_source_reference": "Room Conversation, London, 1973-07-23, S05",
+      "raw_text_pointer": "after death, after giving up this body, we are completely under the grip of material nature... Prakṛti, nature, will offer the body",
+      "short_evidence_phrase": "under grip of material nature after death; prakṛti offers the body",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Directly spoken.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730723_RC1_LONDON_S05_EV_004",
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S05 T004",
+      "canonical_source_reference": "Room Conversation, London, 1973-07-23, S05",
+      "raw_text_pointer": "how to get out of the control of the three modes of material nature, to put him into the transcendental platform. That is the success of life... according to my work and mentality, I'll get another body.",
+      "short_evidence_phrase": "transcendental platform = success of life; next body per work and mentality",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Directly spoken.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730723_RC1_LONDON_S05_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S05 T008",
+      "canonical_source_reference": "Room Conversation, London, 1973-07-23, S05",
+      "raw_text_pointer": "Not only men; all living entities.",
+      "short_evidence_phrase": "all living entities are sons of God",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Directly spoken answer.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730723_RC1_LONDON_S05_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S05 T000",
+      "canonical_source_reference": "Room Conversation, London, 1973-07-23, S05",
+      "raw_text_pointer": "But that education is lacking... In the university or anywhere, nobody thinks, 'What we are going to become next life?'",
+      "short_evidence_phrase": "education on the next life is lacking",
+      "`evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Directly spoken.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_730723_RC1_LONDON_S05_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_3_27"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 3.27",
+      "citation_text_or_pointer": "prakṛteḥ kriyamāṇāni guṇaiḥ karmāṇi sarvaśaḥ ahaṅkāra-vimūḍhātmā kartāham iti manyate",
+      "quoted_text_as_appears": "prakṛteḥ kriyamāṇāni\nguṇaiḥ karmāṇi sarvaśaḥ\nahaṅkāra-vimūḍhātmā\nkartāham iti manyate\n\nBg. 3.27\n\n\"The bewildered spirit soul, under the influence of the three modes of material nature, thinks himself to be the doer of activities, which are in actuality carried out by nature.\"",
+      "quoted_text_iast": "prakṛteḥ kriyamāṇāni guṇaiḥ karmāṇi sarvaśaḥ ahaṅkāra-vimūḍhātmā kartāham iti manyate",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "The bewildered spirit soul, under the influence of the three modes of material nature, thinks himself to be the doer of activities, which are in actuality carried out by nature.",
+      "citation_marker_text": "Bg. 3.27",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_T000",
+        "LECTURE_730723_RC1_LONDON_S05_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_CL_002",
+        "LECTURE_730723_RC1_LONDON_S05_CL_010"
+      ],
+      "related_concept_ids": [
+        "Concept_MaterialNature",
+        "Concept_ThreeModesOfMaterialNature",
+        "Concept_FalseEgo",
+        "Concept_ConditionedSoul"
+      ],
+      "normalized_reference_candidate": "BG_3_27",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation); spoken by Kṛṣṇa",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "prakṛteḥ kriyamāṇāni",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_3_27",
+      "linked_prabhupada_translation_node_candidate_id": "BG_3_27_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_3_27_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_3_27"
+      ],
+      "normalization_confidence_score_percent": 95,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S05 T000/T001",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Verse, citation marker, and translation all present.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_730723_RC1_LONDON_S05_CIT_002",
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 7.14",
+      "citation_text_or_pointer": "daivī hy eṣā guṇamayī mama māyā duratyayā mām eva ye prapadyante māyām etāṁ taranti te",
+      "quoted_text_as_appears": "daivī hy eṣā guṇamayī\nmama māyā duratyayā\nmām eva ye prapadyante\nmāyām etāṁ taranti te\n\nBg. 7.14\n\n\"This divine energy of Mine, consisting of the three modes of material nature, is difficult to overcome, but those who have surrendered unto Me can easily cross beyond it.\"",
+      "quoted_text_iast": "daivī hy eṣā guṇamayī mama māyā duratyayā mām eva ye prapadyante māyām etāṁ taranti te",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "This divine energy of Mine, consisting of the three modes of material nature, is difficult to overcome, but those who have surrendered unto Me can easily cross beyond it.",
+      "citation_marker_text": "Bg. 7.14",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_T002",
+        "LECTURE_730723_RC1_LONDON_S05_T003"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_CL_004",
+        "LECTURE_730723_RC1_LONDON_S05_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_Maya",
+        "Concept_ThreeModesOfMaterialNature",
+        "Concept_SurrenderToKrishna",
+        "Concept_Krishna"
+      ],
+      "normalized_reference_candidate": "BG_7_14",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation); spoken by Kṛṣṇa",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "daivī hy eṣā guṇamayī",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_7_14",
+      "linked_prabhupada_translation_node_candidate_id": "BG_7_14_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_7_14_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_7_14"
+      ],
+      "normalization_confidence_score_percent": 95,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S05 T002/T003",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Verse, citation marker, and translation all present.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_730723_RC1_LONDON_S05_RV_001",
+      "applies_to_verse_ids": [
+        "BG_3_27"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "scope": "quoted_scripture",
+      "view_label": "The conditioned soul is the independent doer of his activities",
+      "view_summary": "Bewildered by false ego under the three modes, the living entity falsely considers himself to be the doer of activities that are in fact carried out by material nature.",
+      "who_or_what_holds_view": "The bewildered spirit soul (ahaṅkāra-vimūḍhātmā)",
+      "refuted_by_claim_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_CL_010"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_CL_010"
+      ],
+      "source_text_reference": "S05 T001 (BG 3.27)",
+      "refutation_reason": "BG 3.27 states activities are actually carried out by material nature, not by the deluded soul who falsely claims doership.",
+      "domain_tags": [
+        "Psychology",
+        "Ontology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Directly described in the quoted verse.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_730723_RC1_LONDON_S05_PC_001",
+      "applies_to_verse_ids": [
+        "BG_3_27"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Death and acquisition of the next body under material nature",
+      "process_type": "karmic_causal_sequence",
+      "source_text_reference": "S05 T000/T004",
+      "central_claim_id": "LECTURE_730723_RC1_LONDON_S05_CL_008",
+      "related_concept_ids": [
+        "Concept_Karma",
+        "Concept_MaterialNature",
+        "Concept_Transmigration"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_730723_RC1_LONDON_S05_PC_001_STEP_001",
+          "step_label": "work and mentality in this life",
+          "step_description": "During this life one acts with a certain work and mentality.",
+          "source_text_reference": "S05 T004",
+          "related_concept_ids": [
+            "Concept_Karma"
+          ],
+          "leads_to_step_id": "LECTURE_730723_RC1_LONDON_S05_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_730723_RC1_LONDON_S05_PC_001_STEP_002",
+          "step_label": "death / giving up the body",
+          "step_description": "At death one gives up the present body.",
+          "source_text_reference": "S05 T000",
+          "related_concept_ids": [
+            "Concept_Transmigration"
+          ],
+          "leads_to_step_id": "LECTURE_730723_RC1_LONDON_S05_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_730723_RC1_LONDON_S05_PC_001_STEP_003",
+          "step_label": "completely under the grip of material nature",
+          "step_description": "After giving up the body one comes completely under the control of material nature.",
+          "source_text_reference": "S05 T000",
+          "related_concept_ids": [
+            "Concept_MaterialNature",
+            "Concept_ConditionedSoul"
+          ],
+          "leads_to_step_id": "LECTURE_730723_RC1_LONDON_S05_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_730723_RC1_LONDON_S05_PC_001_STEP_004",
+          "step_label": "nature offers the next body per work and mentality",
+          "step_description": "Prakṛti offers one of many varieties of body according to one's work and mentality.",
+          "source_text_reference": "S05 T000/T004",
+          "related_concept_ids": [
+            "Concept_MaterialNature",
+            "Concept_Karma"
+          ],
+          "leads_to_step_id": "LECTURE_730723_RC1_LONDON_S05_PC_001_STEP_005"
+        },
+        {
+          "step_number": 5,
+          "step_id": "LECTURE_730723_RC1_LONDON_S05_PC_001_STEP_005",
+          "step_label": "next body may be human or lower (tree/cat/dog)",
+          "step_description": "The next body obtained may be human or, if the chance is missed, a lower form such as a tree, cat, or dog.",
+          "source_text_reference": "S05 T004",
+          "related_concept_ids": [
+            "Concept_Transmigration"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Sequence directly described across the segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "process_chain_id": "LECTURE_730723_RC1_LONDON_S05_PC_002",
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Liberation from material nature through surrender to Kṛṣṇa",
+      "process_type": "spiritual_progression",
+      "source_text_reference": "S05 T002/T003/T004",
+      "central_claim_id": "LECTURE_730723_RC1_LONDON_S05_CL_005",
+      "related_concept_ids": [
+        "Concept_HumanFormOfLife",
+        "Concept_SurrenderToKrishna",
+        "Concept_Maya",
+        "Concept_TranscendentalPlatform"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_730723_RC1_LONDON_S05_PC_002_STEP_001",
+          "step_label": "human form of life (the chance)",
+          "step_description": "In the human form of life the chance to get free from material nature is available.",
+          "source_text_reference": "S05 T004",
+          "related_concept_ids": [
+            "Concept_HumanFormOfLife"
+          ],
+          "leads_to_step_id": "LECTURE_730723_RC1_LONDON_S05_PC_002_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_730723_RC1_LONDON_S05_PC_002_STEP_002",
+          "step_label": "surrender unto Kṛṣṇa",
+          "step_description": "One surrenders unto Kṛṣṇa (mām eva ye prapadyante).",
+          "source_text_reference": "S05 T003",
+          "related_concept_ids": [
+            "Concept_SurrenderToKrishna",
+            "Concept_Krishna"
+          ],
+          "leads_to_step_id": "LECTURE_730723_RC1_LONDON_S05_PC_002_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_730723_RC1_LONDON_S05_PC_002_STEP_003",
+          "step_label": "cross beyond māyā / the three modes",
+          "step_description": "By surrender one easily crosses beyond the otherwise insurmountable māyā of the three modes.",
+          "source_text_reference": "S05 T003/T004",
+          "related_concept_ids": [
+            "Concept_Maya",
+            "Concept_ThreeModesOfMaterialNature"
+          ],
+          "leads_to_step_id": "LECTURE_730723_RC1_LONDON_S05_PC_002_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_730723_RC1_LONDON_S05_PC_002_STEP_004",
+          "step_label": "transcendental platform (success of life)",
+          "step_description": "One is placed on the transcendental platform, which is the success of life.",
+          "source_text_reference": "S05 T004",
+          "related_concept_ids": [
+            "Concept_TranscendentalPlatform"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Sequence directly described with BG 7.14.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_730723_RC1_LONDON_S05_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "understanding_instruction",
+      "instruction": "One should know how one is becoming qualified for the next life and should be prepared, rather than neglect the question of what one will become after death.",
+      "basis_claim_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_Transmigration"
+      ],
+      "source_text_reference": "S05 T000",
+      "application_domains": [
+        "education",
+        "spiritual_counseling",
+        "preaching_content"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Directly implied instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_730723_RC1_LONDON_S05_INS_002",
+      "applies_to_verse_ids": [
+        "BG_3_27"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "understanding_instruction",
+      "instruction": "One should at least know what kind of body one is going to get next — that is real intelligence.",
+      "basis_claim_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_Transmigration",
+        "Concept_MaterialNature"
+      ],
+      "source_text_reference": "S05 T000",
+      "application_domains": [
+        "study_material",
+        "preaching_content"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_730723_RC1_LONDON_S05_INS_003",
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "To get free from the otherwise insurmountable control of material nature, surrender unto Kṛṣṇa and come to the transcendental platform.",
+      "basis_claim_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_CL_005",
+        "LECTURE_730723_RC1_LONDON_S05_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_SurrenderToKrishna",
+        "Concept_TranscendentalPlatform",
+        "Concept_Maya"
+      ],
+      "source_text_reference": "S05 T002/T003/T004",
+      "application_domains": [
+        "bhakti_science",
+        "preaching_content",
+        "devotee_training"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Grounded in BG 7.14 and Prabhupāda's teaching; soteriology-sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_730723_RC1_LONDON_S05_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "practical_case",
+      "title_or_short_label": "A president like Mr. Nixon may take an animal body next",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda uses the contemporary example that even one who becomes prime minister or president (e.g. Mr. Nixon) could, by his activities, take an animal body in the next life — showing that worldly position does not determine a good next body.",
+      "characters_or_persons": [
+        "Mr. Nixon"
+      ],
+      "places": [],
+      "time_context": "contemporary (1973)",
+      "source_text_reference": "S05 T000",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_CL_002",
+        "LECTURE_730723_RC1_LONDON_S05_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_Person_Nixon",
+        "Concept_Transmigration",
+        "Concept_MaterialNature"
+      ],
+      "related_verse_ids": [
+        "BG_3_27"
+      ],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_IC_002"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "senior_review_required": false,
+      "confidence_reason": "Directly spoken example naming Nixon.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "A hypothetical illustrative case about a contemporary figure; not itself a doctrinal source — doctrinal weight rests on the linked claims and BG 3.27.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Ontology",
+    "Eschatology",
+    "Jiva-tattva",
+    "Soteriology",
+    "Bhakti Science",
+    "Theology",
+    "Psychology",
+    "Education",
+    "Anthropology of Life Forms",
+    "Modern Commentary Layer",
+    "Scriptural Citation Layer",
+    "Preaching and Mission Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_730723_RC1_LONDON_S05_SF_001",
+      "topic": "Kṛṣṇa-tattva / surrender crosses māyā (BG 7.14)",
+      "related_node_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_CL_005",
+        "Concept_SurrenderToKrishna",
+        "Concept_Maya"
+      ],
+      "reason": "Soteriology and Kṛṣṇa-tattva are sensitive and require senior review.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "LECTURE_730723_RC1_LONDON_S05_SF_002",
+      "topic": "Jīva-tattva — all living entities are sons of God",
+      "related_node_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_CL_009",
+        "Concept_LivingEntity",
+        "Concept_Krishna"
+      ],
+      "reason": "Statement about the universal fatherhood of God and the status of the jīva is tattva-sensitive.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "analogies",
+      "layer_or_field": "analogies",
+      "description": "No comparison/analogy (source-domain → target-domain mapping) appears in this target segment; the Nixon material is a narrative example and is captured as a story/event, not an analogy.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/timestamp_end",
+      "description": "Timestamps are not provided (timestamp_status PENDING_ALIGNMENT). Stable segment-prefixed IDs are used so later alignment needs no re-extraction.",
+      "impact": "low",
+      "action_required": "Attach timestamps during later alignment pass."
+    },
+    {
+      "gap_type": "sanskrit_terms",
+      "layer_or_field": "sanskrit_terms (word-for-word synonyms)",
+      "description": "Quoted verses (BG 3.27, BG 7.14) were recited with translation only, with no word-for-word synonym line; synonym-word preservation is NOT_APPLICABLE.",
+      "impact": "none",
+      "action_required": "none"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Input manifest speaker_turns assigned Prabhupāda authority_code P0B, but the lecture metadata and the mandatory inherited-authority rule classify this room conversation (RC1) as P0C. Per 'Authority is INHERITED, never chosen', all Prabhupāda-authored nodes were emitted as P0C (family SRILA_PRABHUPADA_PRIMARY, can_define_siddhanta=false). Quoted BG verses keep their own P0A quoted-source authority; the quoting_context_authority field uses the schema's P0B enum value for the lecture context.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment touches jīva-tattva, Kṛṣṇa-tattva, māyā, and liberation; relevant chunks, claims, concepts and relationships carry senior_review_required=true.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "CROSS_SEGMENT_ANSWER_PENDING",
+      "detail": "Lord Brockway's restatement of 'fatherhood of God / all men are sons of God' refers back to Prabhupāda's earlier statements (S01/S02); only a cross-segment link candidate is emitted, not an out-of-segment claim.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "The opening phrase 'One who is qualified, he is offered this position' continues the knighthood/lordship discussion from S04; captured as a cross-segment link candidate.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 20,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 17,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority inherited as P0C despite manifest speaker-turn P0B values; flagged for review.",
+      "Multiple tattva-sensitive nodes require senior review."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_730723_RC1_LONDON_S05_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_730723_RC1_LONDON_S05_T007",
+      "question_text_or_pointer": "Lord Brockway: attracted to Eastern/Hindu religion (service to all over personal salvation); restates that brotherhood requires recognizing the fatherhood of God and that all men are the sons of God.",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S05 T007",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Content is largely comment plus a restatement; the operative point answered by Prabhupāda is the 'sons of God' remark.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_730723_RC1_LONDON_S05_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC1_LONDON_S05"
+      ],
+      "answered_by_turn_id": "LECTURE_730723_RC1_LONDON_S05_T008",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_730723_RC1_LONDON_S05_CL_009"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S05 T008",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Direct correction/extension of the guest's restatement.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_730723_RC1_LONDON_S05_XL_001",
+      "link_type": "refers_back_to",
+      "from_node_id": "LECTURE_730723_RC1_LONDON_S05_T007",
+      "to_segment_id": "730723_RC1_LONDON_S02",
+      "to_reference_hint": "Prabhupāda's earlier statement that God is one and all are sons of God; universal brotherhood requires the central point of God/father (S01/S02).",
+      "evidence_span_or_pointer": "S05 T007: '...you have said that if the world is to move towards brotherhood it must be by a recognition of the fatherhood of God, and that all men are the sons of God.'",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Brockway explicitly restates a prior Prabhupāda statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_730723_RC1_LONDON_S05_XL_002",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_730723_RC1_LONDON_S05_T000",
+      "to_segment_id": "730723_RC1_LONDON_S04",
+      "to_reference_hint": "The knighthood/lordship qualification discussion; 'this position' = the position of lordship discussed in S04.",
+      "evidence_span_or_pointer": "S05 T000: 'One who is qualified, he is offered this position. Similarly, we should know how we are becoming qualified for the next life.'",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "The opening analogy continues the prior segment's lordship discussion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No schema-unrepresentable domain, node, relationship, or chunk/claim type emerged; the segment's content maps cleanly onto existing ontology (transmigration, modes, surrender, jīva-tattva).",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_730723_RC1_LONDON_S05",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept IDs use canonical global-registry form (Concept_*) per P0.5 rather than the segment prefix; segment-local nodes (chunks, claims, relationships, citations, turns, stories, process chains) use the LECTURE_730723_RC1_LONDON_S05_ prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": null,
+    "notes": "Statements on surrender crossing māyā and all living entities being sons of God are standard siddhānta but tattva-sensitive; flagged for senior review rather than reworded. As a P0C conversation, none of these may define siddhānta."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Confirm inherited P0C authority against the manifest's P0B speaker-turn values before canonical import.",
+      "Senior review of tattva-sensitive claims (surrender/māyā, all living entities as sons of God)."
+    ],
+    "minor_improvements": [
+      "Attach timestamps during alignment pass.",
+      "Populate input_file_trace once source-file offsets are available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

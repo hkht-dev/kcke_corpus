@@ -1,0 +1,3240 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_730723_RC2_LONDON_S06",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "730723_RC2_LONDON_S06",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "730723_RC2_LONDON.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_730723_RC2_LONDON_S06",
+    "lecture_id": "730723_RC2_LONDON",
+    "title": "Room Conversation with Mr. & Mrs James Williams",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "730723_RC2_LONDON_S06",
+    "segment_index": 6,
+    "total_segments": 30,
+    "previous_segment_id": "730723_RC2_LONDON_S05",
+    "next_segment_id": "730723_RC2_LONDON_S07",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 730723_RC2_LONDON_S06>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 730723_RC2_LONDON_S06>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 85,
+    "occasion_context_confidence_score_percent": 80,
+    "language_detection_confidence_score_percent": 98,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "guests"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with quoted Sanskrit terms (threefold miseries) and a quoted Sanskrit phrase from Bhagavad-gītā 13.9.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (conversational)",
+    "section_type": "qa_segment",
+    "date": "1973-07-23",
+    "place": "London",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "730723_RC2_LONDON / segment S06",
+    "canonical_source_reference": "Room Conversation with Mr. & Mrs James Williams, London, July 23 1973, segment 6",
+    "raw_text_ref": "730723_RC2_LONDON_S06",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "730723_RC2_LONDON",
+    "lecture_title": "Room Conversation with Mr. & Mrs James Williams",
+    "date_iso": "1973-07-23",
+    "location": "London",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "730723_RC2_LONDON_S06",
+    "segment_index": 6,
+    "boundary_type": "speaker_turn_set",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Prabhupāda: Yes. ... Mr. Williams: And you have got the translations there. ... Prabhupāda: Transliteration also. ... three kinds of sufferings ... ādhyātmika, ādhibhautika, ādhidaivika ... Kṛṣṇa consciousness movement is meant ... to give relief from all sufferings ... actually literature should be presented in which people can get relief from the sufferings of this material existence.",
+    "verse_refs": [
+      "BG_13_9"
+    ],
+    "segment_discussed_refs": [
+      "BG_13_9"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [
+      "BG_13_9"
+    ],
+    "basis_ref_confidence_score_percent": 85,
+    "speaker_turns": [
+      {
+        "turn_id": "730723_RC2_LONDON_S06_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "confirmation",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes.",
+        "source_text_reference": "S06 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730723_RC2_LONDON_S06_T002",
+        "speaker": "Mr. Williams",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "And you have got the translations there.",
+        "source_text_reference": "S06 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730723_RC2_LONDON_S06_T003",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "confirmation",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes.",
+        "source_text_reference": "S06 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730723_RC2_LONDON_S06_T004",
+        "speaker": "Mr. Williams",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "The word-for-word translation.",
+        "source_text_reference": "S06 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730723_RC2_LONDON_S06_T005",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Transliteration also. So you can chant the verse also by roman transliteration. So our proposition is the sufferings of the people ... three kinds of sufferings, material miseries = ādhyātmika, ādhibhautika, ādhidaivika ... This is struggle for existence. What do you think? Is that all right?",
+        "source_text_reference": "S06 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730723_RC2_LONDON_S06_T006",
+        "speaker": "Mr. Williams",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "confirmation",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "It sounds very good to me. I think it is so.",
+        "source_text_reference": "S06 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730723_RC2_LONDON_S06_T007",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. So these sufferings... You can adjust some sufferings by material adjustment, but ... it is not possible to get out of the sufferings completely in material existence ... janma-mṛtyu-jarā-vyādhi-duḥkha-doṣānudarśanam [Bg. 13.9] ... Kṛṣṇa consciousness movement is meant for this purpose = to give relief from all sufferings ... He remains in a spiritual body and enters into the spiritual world and lives eternally, blissfully. This is our proposal. Hmm? What do you think?",
+        "source_text_reference": "S06 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730723_RC2_LONDON_S06_T008",
+        "speaker": "Mr. Williams",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "confirmation",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "I think it is very comforting the way you placed it. I think it is.",
+        "source_text_reference": "S06 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730723_RC2_LONDON_S06_T009",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "This is possible. Every enlightened gentleman, thoughtful man, they should take, they should study this philosophy and science scrutinizingly ... actually literature should be presented in which people can get relief from the sufferings of this material existence.",
+        "source_text_reference": "S06 turn 9",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "730723_RC2_LONDON_S06",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "730723_RC2_LONDON_S06_SEG",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation segment S06",
+      "work_id": "730723_RC2_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 6,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_13_9"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "parent_node_id": "730723_RC2_LONDON",
+      "source_text_reference": "S06",
+      "canonical_source_reference": "Room Conversation, London, 1973-07-23, segment 6",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries explicit in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "730723_RC2_LONDON_S06_T005",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn (threefold misery)",
+      "work_id": "730723_RC2_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 5,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "parent_node_id": "730723_RC2_LONDON_S06_SEG",
+      "source_text_reference": "S06 turn 5",
+      "canonical_source_reference": "Room Conversation, London, 1973-07-23, segment 6, turn 5",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "730723_RC2_LONDON_S06_T007",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn (four principal sufferings, KC movement, spiritual body)",
+      "work_id": "730723_RC2_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 7,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_13_9"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "parent_node_id": "730723_RC2_LONDON_S06_SEG",
+      "source_text_reference": "S06 turn 7",
+      "canonical_source_reference": "Room Conversation, London, 1973-07-23, segment 6, turn 7",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; contains liberation-sensitive teaching.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "730723_RC2_LONDON_S06_T009",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn (literature should relieve suffering)",
+      "work_id": "730723_RC2_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 9,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "parent_node_id": "730723_RC2_LONDON_S06_SEG",
+      "source_text_reference": "S06 turn 9",
+      "canonical_source_reference": "Room Conversation, London, 1973-07-23, segment 6, turn 9",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "730723_RC2_LONDON_S06_CIT_001_NODE",
+      "node_type": "ScripturalCitation",
+      "label": "BG 13.9 phrase quoted in turn 7",
+      "work_id": "BG",
+      "chapter_id": "BG_13",
+      "verse_id": "BG_13_9",
+      "sequence_number": 0,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_13_9"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "parent_node_id": "730723_RC2_LONDON_S06_T007",
+      "source_text_reference": "S06 turn 7",
+      "canonical_source_reference": "Bhagavad-gītā 13.9",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse phrase explicitly quoted with reference marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "730723_RC2_LONDON_S06_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Transliteration also. So you can chant the verse also by roman transliteration.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "parent_ref": "730723_RC2_LONDON_S06_T005",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "APPLICATION",
+      "chunk_text_or_pointer": "Transliteration also. So you can chant the verse also by roman transliteration.",
+      "source_text_reference": "S06 turn 5",
+      "summary": "The book provides word-for-word translation and transliteration, enabling one to chant the verses via roman transliteration.",
+      "answers_questions": [
+        "How can one chant the verses without knowing Devanagari?"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Philology and Sanskrit Semantics"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear practical remark; no claim of doctrinal weight.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "730723_RC2_LONDON_S06_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "three kinds of sufferings, material miseries = ādhyātmika, ādhibhautika, ādhidaivika ... This is struggle for existence.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "parent_ref": "730723_RC2_LONDON_S06_T005",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "So our proposition is the sufferings of the people... There are three kinds of sufferings, material miseries = ādhyātmika, ādhibhautika, ādhidaivika. Ādhyātmika means concerning the body and the mind there are sufferings... and there are sufferings imposed by other living entity. This is called ādibhautika. And suffering imposed by the natural phenomena---just like you say earthquake; the covering by snow---so people have no hand in checking these things. There are three kinds of miserable condition, and we are spirit soul, we are struggling how to be happy without these sufferings. This is struggle for existence.",
+      "source_text_reference": "S06 turn 5",
+      "summary": "Defines the three kinds of material misery (ādhyātmika, ādhibhautika, ādhidaivika) and frames material life as the spirit soul's struggle for existence against them.",
+      "answers_questions": [
+        "What are the three kinds of material suffering?",
+        "What is the struggle for existence?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Psychology",
+        "Jiva-tattva"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "730723_RC2_LONDON_S06_CL_001",
+        "730723_RC2_LONDON_S06_CL_002",
+        "730723_RC2_LONDON_S06_CL_003",
+        "730723_RC2_LONDON_S06_CL_004",
+        "730723_RC2_LONDON_S06_CL_005"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Classic threefold-misery teaching stated directly and clearly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "730723_RC2_LONDON_S06_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "You can adjust some sufferings by material adjustment, but ... it is not possible to get out of the sufferings completely in material existence.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_9"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "parent_ref": "730723_RC2_LONDON_S06_T007",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "You can adjust some sufferings by material adjustment, but ... it is not possible to get out of the sufferings completely in material existence. That is not possible. Therein Bhagavad-gītā says, at least this janma-mṛtyu-jarā-vyādhi-duḥkha-doṣānudarśanam [Bg. 13.9], you can adjust by so-called education, so-called scientific method, adjust these three kinds of miserable condition. But ultimately you have to submit to the four principles of sufferings, namely birth, death, old age and disease.",
+      "source_text_reference": "S06 turn 7",
+      "summary": "Material adjustment can mitigate some suffering but cannot remove suffering entirely; ultimately one must submit to the four principal sufferings — birth, death, old age, disease (BG 13.9).",
+      "answers_questions": [
+        "Can material means remove all suffering?",
+        "What are the four principal sufferings?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "730723_RC2_LONDON_S06_CL_006",
+        "730723_RC2_LONDON_S06_CL_007"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with supporting verse reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "730723_RC2_LONDON_S06_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "modern scientists, modern philosophers ... altruist, philanthropist ... are all trying to mitigate the sufferings. But they have set aside the four principal sufferings ... we can get out of all these sufferings by spiritual emancipation.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "parent_ref": "730723_RC2_LONDON_S06_T007",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "MODERN_CRITIQUE",
+      "chunk_text_or_pointer": "So the modern scientists, modern philosophers, what is called, altruist, philanthropist, politicians, writers, thinkers, they are all trying to mitigate the sufferings. But they have set aside the four principal sufferings = birth, death, old age and disease. Nobody has proposed that \"We can give you relief from birth, death, old age and disease.\" ... That, we can get out of all these sufferings by spiritual emancipation. That is possible.",
+      "source_text_reference": "S06 turn 7",
+      "summary": "Modern scientists, philosophers and philanthropists try to reduce suffering but ignore the four principal sufferings; freedom from all suffering is possible only through spiritual emancipation.",
+      "answers_questions": [
+        "Why do modern efforts fail to remove suffering?",
+        "How can one get out of all suffering?"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer",
+        "Soteriology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "730723_RC2_LONDON_S06_CL_008",
+        "730723_RC2_LONDON_S06_CL_009"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly stated; touches liberation (soteriology) hence senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "730723_RC2_LONDON_S06_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "our Kṛṣṇa consciousness movement is meant for this purpose = to give relief from all sufferings ... possible to get, utilizing this human form of life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "parent_ref": "730723_RC2_LONDON_S06_T007",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "So our this Kṛṣṇa consciousness movement is to give relief to the people from these sufferings ... our Kṛṣṇa consciousness movement is meant for this purpose = to give relief from all sufferings. And that is possible to get, utilizing this human form of life. In other form of life---cats and dogs, animal---there is no possibility. So the human form of life is especially meant for getting out of all these sufferings, provided he takes education, acts accordingly.",
+      "source_text_reference": "S06 turn 7",
+      "summary": "The Kṛṣṇa consciousness movement exists to give relief from all suffering; this is attainable only in the human form of life, not in animal forms, provided one takes to proper education and practice.",
+      "answers_questions": [
+        "What is the purpose of the Kṛṣṇa consciousness movement?",
+        "Why is the human form of life special?"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Soteriology",
+        "Anthropology of Life Forms"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "730723_RC2_LONDON_S06_CL_010",
+        "730723_RC2_LONDON_S06_CL_011"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated purpose and qualification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "730723_RC2_LONDON_S06_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "after giving up this body, he does not accept any more material body ... He remains in a spiritual body and enters into the spiritual world and lives eternally, blissfully.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "parent_ref": "730723_RC2_LONDON_S06_T007",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "SIDDHANTA_CONCLUSION",
+      "chunk_text_or_pointer": "Then, after giving up this body, he does not accept any more material body, which is subjected to all these sufferings. He remains in a spiritual body and enters into the spiritual world and lives eternally, blissfully. This is our proposal.",
+      "source_text_reference": "S06 turn 7",
+      "summary": "One who acts on this knowledge, after leaving the present body, takes no further material body but remains in a spiritual body, enters the spiritual world, and lives eternally and blissfully.",
+      "answers_questions": [
+        "What is the result of spiritual emancipation after death?"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Eschatology",
+        "Ontology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "730723_RC2_LONDON_S06_CL_012"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [
+        "730723_RC2_LONDON_S06_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Liberation/spiritual-world conclusion; sensitive, requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "730723_RC2_LONDON_S06_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Every enlightened gentleman, thoughtful man ... should study this philosophy and science scrutinizingly ... actually literature should be presented in which people can get relief from the sufferings of this material existence.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "parent_ref": "730723_RC2_LONDON_S06_T009",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Every enlightened gentleman, thoughtful man, they should take, they should study this philosophy and science scrutinizingly, understanding it. Just like you are an author = you can contribute to the people such knowledge, and it will be tremendous benefit for them. Otherwise, if we produce some fiction, it may be for some moment some so-called pleasure, but actually literature should be presented in which people can get relief from the sufferings of this material existence.",
+      "source_text_reference": "S06 turn 9",
+      "summary": "Thoughtful people should study this philosophy carefully; authors should contribute such knowledge, because real literature should relieve people from material suffering rather than give only momentary fictional pleasure.",
+      "answers_questions": [
+        "What should an author write?",
+        "How should thoughtful people engage this knowledge?"
+      ],
+      "domain_tags": [
+        "Media and Communication",
+        "Education",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "APPLICATION",
+      "claim_ids": [
+        "730723_RC2_LONDON_S06_CL_013"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "730723_RC2_LONDON_S06_INS_001",
+        "730723_RC2_LONDON_S06_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "application_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear instruction/application addressed to the author guest.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "730723_RC2_LONDON_S06_SKT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "ādhyātmika",
+      "legacy_transliteration": null,
+      "base_form": "ādhyātmika",
+      "english_gloss": "suffering concerning the body and the mind",
+      "grammar_note": null,
+      "source_text_reference": "S06 turn 5",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Adhyatmika",
+        "Concept_ThreefoldMisery"
+      ],
+      "related_sanskrit_terms": [
+        "730723_RC2_LONDON_S06_SKT_002",
+        "730723_RC2_LONDON_S06_SKT_003"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term and gloss stated directly by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "730723_RC2_LONDON_S06_SKT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "ādhibhautika",
+      "legacy_transliteration": "ādibhautika",
+      "base_form": "ādhibhautika",
+      "english_gloss": "suffering imposed by other living entities",
+      "grammar_note": "Transcript renders as 'ādibhautika' in one place.",
+      "source_text_reference": "S06 turn 5",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Adhibhautika",
+        "Concept_ThreefoldMisery"
+      ],
+      "related_sanskrit_terms": [
+        "730723_RC2_LONDON_S06_SKT_001",
+        "730723_RC2_LONDON_S06_SKT_003"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term and gloss stated directly; minor spelling variation in transcript.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "730723_RC2_LONDON_S06_SKT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "ādhidaivika",
+      "legacy_transliteration": null,
+      "base_form": "ādhidaivika",
+      "english_gloss": "suffering imposed by natural phenomena (e.g. earthquake, snow)",
+      "grammar_note": null,
+      "source_text_reference": "S06 turn 5",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Adhidaivika",
+        "Concept_ThreefoldMisery"
+      ],
+      "related_sanskrit_terms": [
+        "730723_RC2_LONDON_S06_SKT_001",
+        "730723_RC2_LONDON_S06_SKT_002"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term and gloss stated directly by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "730723_RC2_LONDON_S06_SKT_004",
+      "applies_to_verse_ids": [
+        "BG_13_9"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "janma-mṛtyu-jarā-vyādhi-duḥkha-doṣānudarśanam",
+      "legacy_transliteration": null,
+      "base_form": "janma-mṛtyu-jarā-vyādhi",
+      "english_gloss": "perception of the evil of birth, death, old age and disease",
+      "grammar_note": "Quoted phrase from Bhagavad-gītā 13.9.",
+      "source_text_reference": "S06 turn 7",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "janma",
+        "mṛtyu",
+        "jarā",
+        "vyādhi"
+      ],
+      "related_concepts": [
+        "Concept_FourfoldSuffering"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted verse phrase with explicit reference marker.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_ThreefoldMisery",
+      "label": "Threefold material misery (traya-tāpa)",
+      "type": "domain_concept",
+      "aliases": [
+        "three kinds of suffering",
+        "material miseries"
+      ],
+      "sanskrit_labels": [
+        "ādhyātmika",
+        "ādhibhautika",
+        "ādhidaivika"
+      ],
+      "description": "The three categories of material suffering: those from one's own body/mind, those from other living beings, and those from nature/providence.",
+      "canonical_definition": "Material existence imposes three kinds of misery: ādhyātmika (body/mind), ādhibhautika (other living entities), and ādhidaivika (natural phenomena).",
+      "definition_source_refs": [
+        "S06 turn 5"
+      ],
+      "source_occurrence_refs": [
+        "730723_RC2_LONDON_S06_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "730723_RC2_LONDON_S06_SKT_001",
+        "730723_RC2_LONDON_S06_SKT_002",
+        "730723_RC2_LONDON_S06_SKT_003"
+      ],
+      "defined_by_claim_ids": [
+        "730723_RC2_LONDON_S06_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "730723_RC2_LONDON_S06_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ThreefoldMisery",
+        "Concept_TrayaTapa",
+        "Concept_MaterialMiseries"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Standard concept clearly defined in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Adhyatmika",
+      "label": "Ādhyātmika suffering",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "suffering of body and mind"
+      ],
+      "sanskrit_labels": [
+        "ādhyātmika"
+      ],
+      "description": "Suffering pertaining to one's own body and mind.",
+      "canonical_definition": "Ādhyātmika = suffering concerning the body and the mind.",
+      "definition_source_refs": [
+        "S06 turn 5"
+      ],
+      "source_occurrence_refs": [
+        "730723_RC2_LONDON_S06_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "730723_RC2_LONDON_S06_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "730723_RC2_LONDON_S06_CL_002"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Adhyatmika"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly defined.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Adhibhautika",
+      "label": "Ādhibhautika suffering",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "suffering from other living entities"
+      ],
+      "sanskrit_labels": [
+        "ādhibhautika",
+        "ādibhautika"
+      ],
+      "description": "Suffering imposed by other living entities.",
+      "canonical_definition": "Ādhibhautika = suffering imposed by other living entity.",
+      "definition_source_refs": [
+        "S06 turn 5"
+      ],
+      "source_occurrence_refs": [
+        "730723_RC2_LONDON_S06_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "730723_RC2_LONDON_S06_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "730723_RC2_LONDON_S06_CL_003"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Adhibhautika"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly defined.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Adhidaivika",
+      "label": "Ādhidaivika suffering",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "suffering from nature/providence"
+      ],
+      "sanskrit_labels": [
+        "ādhidaivika"
+      ],
+      "description": "Suffering imposed by natural phenomena beyond human control, such as earthquake and snow.",
+      "canonical_definition": "Ādhidaivika = suffering imposed by the natural phenomena, which people have no power to check.",
+      "definition_source_refs": [
+        "S06 turn 5"
+      ],
+      "source_occurrence_refs": [
+        "730723_RC2_LONDON_S06_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "730723_RC2_LONDON_S06_SKT_003"
+      ],
+      "defined_by_claim_ids": [
+        "730723_RC2_LONDON_S06_CL_004"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Adhidaivika"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly defined with examples.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritSoul",
+      "label": "Spirit soul (living entity)",
+      "type": "theological_entity",
+      "aliases": [
+        "living entity",
+        "spirit"
+      ],
+      "sanskrit_labels": [
+        "jīva",
+        "ātmā"
+      ],
+      "description": "The living entity is spirit soul, distinct from the material body, struggling in material existence.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 5"
+      ],
+      "source_occurrence_refs": [
+        "730723_RC2_LONDON_S06_IC_002",
+        "730723_RC2_LONDON_S06_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "730723_RC2_LONDON_S06_CL_005"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "730723_RC2_LONDON_S06_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_IndividualSoul",
+        "Concept_Jiva",
+        "Concept_SpiritSoul"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Jīva-tattva concept; sensitive, senior review flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_StruggleForExistence",
+      "label": "Struggle for existence",
+      "type": "domain_concept",
+      "aliases": [
+        "struggle for happiness"
+      ],
+      "sanskrit_labels": [],
+      "description": "The spirit soul's attempt to be happy by escaping the threefold miseries within material existence.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 5"
+      ],
+      "source_occurrence_refs": [
+        "730723_RC2_LONDON_S06_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "730723_RC2_LONDON_S06_CL_005"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_StruggleForExistence"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named directly as struggle for existence.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FourfoldSuffering",
+      "label": "Four principal sufferings (birth, death, old age, disease)",
+      "type": "domain_concept",
+      "aliases": [
+        "janma-mṛtyu-jarā-vyādhi",
+        "four principles of suffering"
+      ],
+      "sanskrit_labels": [
+        "janma-mṛtyu-jarā-vyādhi"
+      ],
+      "description": "The four unavoidable sufferings of material embodiment: birth, death, old age and disease.",
+      "canonical_definition": "The four principal sufferings = birth, death, old age and disease, to which one must ultimately submit in material existence.",
+      "definition_source_refs": [
+        "S06 turn 7"
+      ],
+      "source_occurrence_refs": [
+        "730723_RC2_LONDON_S06_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "730723_RC2_LONDON_S06_SKT_004"
+      ],
+      "defined_by_claim_ids": [
+        "730723_RC2_LONDON_S06_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "730723_RC2_LONDON_S06_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Eschatology",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FourfoldSuffering",
+        "Concept_JanmaMrityuJaraVyadhi"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly enumerated and supported by BG 13.9.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualEmancipation",
+      "label": "Spiritual emancipation (liberation)",
+      "type": "state",
+      "aliases": [
+        "liberation",
+        "freedom from all suffering"
+      ],
+      "sanskrit_labels": [
+        "mokṣa"
+      ],
+      "description": "Complete freedom from all material suffering, including the four principal sufferings, attained spiritually.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 7"
+      ],
+      "source_occurrence_refs": [
+        "730723_RC2_LONDON_S06_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "730723_RC2_LONDON_S06_CL_009"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "730723_RC2_LONDON_S06_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Liberation",
+        "Concept_Moksha",
+        "Concept_SpiritualEmancipation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Liberation concept; sensitive, senior review flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaConsciousnessMovement",
+      "label": "Kṛṣṇa consciousness movement",
+      "type": "modern_concept",
+      "aliases": [
+        "KC movement",
+        "ISKCON mission"
+      ],
+      "sanskrit_labels": [],
+      "description": "The movement whose purpose is to give people relief from all material suffering.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 7"
+      ],
+      "source_occurrence_refs": [
+        "730723_RC2_LONDON_S06_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "730723_RC2_LONDON_S06_CL_010"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaConsciousnessMovement"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Purpose stated directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HumanFormOfLife",
+      "label": "Human form of life",
+      "type": "ontological_entity",
+      "aliases": [
+        "human birth",
+        "human body"
+      ],
+      "sanskrit_labels": [],
+      "description": "The form of life uniquely suited for getting out of all material suffering, unavailable in animal forms.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 7"
+      ],
+      "source_occurrence_refs": [
+        "730723_RC2_LONDON_S06_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "730723_RC2_LONDON_S06_CL_011"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "730723_RC2_LONDON_S06_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HumanFormOfLife"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Stated directly with animal-form contrast.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualBody",
+      "label": "Spiritual body",
+      "type": "theological_entity",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "The non-material body in which a liberated being lives eternally after giving up the material body.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 7"
+      ],
+      "source_occurrence_refs": [
+        "730723_RC2_LONDON_S06_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "730723_RC2_LONDON_S06_CL_012"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "730723_RC2_LONDON_S06_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpiritualBody"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Soteriological entity; sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualWorld",
+      "label": "Spiritual world",
+      "type": "place",
+      "aliases": [
+        "spiritual kingdom"
+      ],
+      "sanskrit_labels": [],
+      "description": "The transcendental realm, free of suffering, where the liberated soul lives eternally and blissfully.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 7"
+      ],
+      "source_occurrence_refs": [
+        "730723_RC2_LONDON_S06_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "730723_RC2_LONDON_S06_CL_012"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "730723_RC2_LONDON_S06_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpiritualWorld",
+        "Concept_Vaikuntha"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Soteriological place; sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialExistence",
+      "label": "Material existence",
+      "type": "ontological_entity",
+      "aliases": [
+        "material life",
+        "material world"
+      ],
+      "sanskrit_labels": [],
+      "description": "The condition of embodied life in which complete freedom from suffering is impossible.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 7"
+      ],
+      "source_occurrence_refs": [
+        "730723_RC2_LONDON_S06_IC_003",
+        "730723_RC2_LONDON_S06_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "730723_RC2_LONDON_S06_CL_006"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialExistence"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly referenced.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "730723_RC2_LONDON_S06_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "There are three kinds of sufferings, material miseries = ādhyātmika, ādhibhautika, ādhidaivika.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "claim_text": "There are three kinds of material misery: ādhyātmika, ādhibhautika, and ādhidaivika.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 turn 5",
+      "basis_chunk_ids": [
+        "730723_RC2_LONDON_S06_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "730723_RC2_LONDON_S06_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly and clearly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730723_RC2_LONDON_S06_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Ādhyātmika means concerning the body and the mind there are sufferings.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "claim_text": "Ādhyātmika suffering is that which concerns one's own body and mind.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 turn 5",
+      "basis_chunk_ids": [
+        "730723_RC2_LONDON_S06_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "730723_RC2_LONDON_S06_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly defined.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730723_RC2_LONDON_S06_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "there are sufferings imposed by other living entity. This is called ādibhautika.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "claim_text": "Ādhibhautika suffering is that which is imposed by other living entities.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 turn 5",
+      "basis_chunk_ids": [
+        "730723_RC2_LONDON_S06_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "730723_RC2_LONDON_S06_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly defined.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730723_RC2_LONDON_S06_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "suffering imposed by the natural phenomena---just like you say earthquake; the covering by snow---so people have no hand in checking these things.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "claim_text": "Ādhidaivika suffering is that imposed by natural phenomena (such as earthquake and snow), which people cannot check.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 turn 5",
+      "basis_chunk_ids": [
+        "730723_RC2_LONDON_S06_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "730723_RC2_LONDON_S06_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly defined with examples.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730723_RC2_LONDON_S06_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "we are spirit soul, we are struggling how to be happy without these sufferings. This is struggle for existence.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "claim_text": "We are spirit soul, struggling to be happy free of these miseries; this is the struggle for existence.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 turn 5",
+      "basis_chunk_ids": [
+        "730723_RC2_LONDON_S06_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Jīva-tattva statement; sensitive topic.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730723_RC2_LONDON_S06_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "You can adjust some sufferings by material adjustment, but ... it is not possible to get out of the sufferings completely in material existence.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "claim_text": "Some sufferings can be adjusted by material means, but it is not possible to be free of suffering completely within material existence.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 turn 7",
+      "basis_chunk_ids": [
+        "730723_RC2_LONDON_S06_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730723_RC2_LONDON_S06_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "ultimately you have to submit to the four principles of sufferings, namely birth, death, old age and disease.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_9"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "claim_text": "Ultimately one must submit to the four principal sufferings — birth, death, old age and disease — as indicated in Bhagavad-gītā 13.9.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 turn 7",
+      "basis_chunk_ids": [
+        "730723_RC2_LONDON_S06_IC_003"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "730723_RC2_LONDON_S06_EV_002"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Stated and supported by quoted verse reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730723_RC2_LONDON_S06_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "the modern scientists ... altruist, philanthropist ... are all trying to mitigate the sufferings. But they have set aside the four principal sufferings.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "claim_text": "Modern scientists, philosophers, altruists and philanthropists try to mitigate suffering but ignore the four principal sufferings and propose no relief from them.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S06 turn 7",
+      "basis_chunk_ids": [
+        "730723_RC2_LONDON_S06_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730723_RC2_LONDON_S06_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "we can get out of all these sufferings by spiritual emancipation. That is possible.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "claim_text": "One can get out of all these sufferings through spiritual emancipation.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 turn 7",
+      "basis_chunk_ids": [
+        "730723_RC2_LONDON_S06_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Liberation claim; sensitive, senior review flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730723_RC2_LONDON_S06_CL_010",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "our Kṛṣṇa consciousness movement is meant for this purpose = to give relief from all sufferings.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "claim_text": "The Kṛṣṇa consciousness movement is meant to give people relief from all sufferings.",
+      "claim_type": "practical",
+      "source_text_reference": "S06 turn 7",
+      "basis_chunk_ids": [
+        "730723_RC2_LONDON_S06_IC_005"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Purpose stated directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730723_RC2_LONDON_S06_CL_011",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "that is possible to get, utilizing this human form of life. In other form of life---cats and dogs, animal---there is no possibility.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "claim_text": "Relief from all suffering is attainable only in the human form of life, not in animal forms, and only if one takes to proper education and acts accordingly.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 turn 7",
+      "basis_chunk_ids": [
+        "730723_RC2_LONDON_S06_IC_005"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Stated directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730723_RC2_LONDON_S06_CL_012",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "after giving up this body, he does not accept any more material body ... He remains in a spiritual body and enters into the spiritual world and lives eternally, blissfully.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "claim_text": "One who takes to this knowledge, after giving up the present body, accepts no further material body but remains in a spiritual body, enters the spiritual world, and lives eternally and blissfully.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 turn 7",
+      "basis_chunk_ids": [
+        "730723_RC2_LONDON_S06_IC_006"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Eschatology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Liberation/spiritual-world conclusion; sensitive, senior review flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730723_RC2_LONDON_S06_CL_013",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "actually literature should be presented in which people can get relief from the sufferings of this material existence.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "claim_text": "Real literature should be presented so that people can get relief from the sufferings of material existence, rather than fiction offering only momentary pleasure.",
+      "claim_type": "application",
+      "source_text_reference": "S06 turn 9",
+      "basis_chunk_ids": [
+        "730723_RC2_LONDON_S06_IC_007"
+      ],
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Media and Communication",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "application_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated application point.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "730723_RC2_LONDON_S06_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "source_node_id": "730723_RC2_LONDON_S06_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "730723_RC2_LONDON_S06_T005",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S06",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment explicit.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730723_RC2_LONDON_S06_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "source_node_id": "730723_RC2_LONDON_S06_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "730723_RC2_LONDON_S06_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 5",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "730723_RC2_LONDON_S06_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda states the threefold misery in this turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730723_RC2_LONDON_S06_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "source_node_id": "Concept_Adhyatmika",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_ThreefoldMisery",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 5",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "730723_RC2_LONDON_S06_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Enumerated as one of the three miseries.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730723_RC2_LONDON_S06_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "source_node_id": "Concept_Adhibhautika",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_ThreefoldMisery",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 5",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "730723_RC2_LONDON_S06_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Enumerated as one of the three miseries.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730723_RC2_LONDON_S06_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "source_node_id": "Concept_Adhidaivika",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_ThreefoldMisery",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 5",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "730723_RC2_LONDON_S06_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Enumerated as one of the three miseries.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730723_RC2_LONDON_S06_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "source_node_id": "Concept_SpiritSoul",
+      "source_node_type": "Concept",
+      "relationship_type": "UNDERGOES",
+      "target_node_id": "Concept_StruggleForExistence",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 5",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda frames the soul's struggle for existence; jīva-sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730723_RC2_LONDON_S06_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "source_node_id": "Concept_MaterialExistence",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "730723_RC2_LONDON_S06_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 7",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Material existence characterized as inescapably full of suffering.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730723_RC2_LONDON_S06_REL_008",
+      "applies_to_verse_ids": [
+        "BG_13_9"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "source_node_id": "730723_RC2_LONDON_S06_T007",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "730723_RC2_LONDON_S06_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S06 turn 7",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "730723_RC2_LONDON_S06_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "BG 13.9 phrase quoted in this turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730723_RC2_LONDON_S06_REL_009",
+      "applies_to_verse_ids": [
+        "BG_13_9"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "source_node_id": "730723_RC2_LONDON_S06_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "730723_RC2_LONDON_S06_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 7",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "730723_RC2_LONDON_S06_EV_002"
+      ],
+      "domain_tags": [
+        "Eschatology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Quoted verse supports the claim of four principal sufferings.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority is P0A (Prabhupāda-commented BG); the surrounding conversational claim remains P0C.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730723_RC2_LONDON_S06_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "source_node_id": "730723_RC2_LONDON_S06_CL_006",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "730723_RC2_LONDON_S06_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S06 turn 7",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim that material means cannot fully remove suffering refutes the view that they can.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730723_RC2_LONDON_S06_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "source_node_id": "Concept_SpiritualEmancipation",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_SpiritualWorld",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 7",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Spiritual emancipation culminates in entry to the spiritual world; sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730723_RC2_LONDON_S06_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "source_node_id": "Concept_KrishnaConsciousnessMovement",
+      "source_node_type": "Concept",
+      "relationship_type": "REMOVES",
+      "target_node_id": "Concept_ThreefoldMisery",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 7",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "KC movement stated to give relief from all sufferings.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730723_RC2_LONDON_S06_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "source_node_id": "Concept_HumanFormOfLife",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_SpiritualEmancipation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 7",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Human form is said to be the opportunity for getting out of all sufferings.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730723_RC2_LONDON_S06_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "source_node_id": "Concept_SpiritSoul",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_SpiritualBody",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 7",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "After liberation the soul remains in a spiritual body; sensitive, inferred phrasing of relation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730723_RC2_LONDON_S06_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "source_node_id": "730723_RC2_LONDON_S06_T009",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "730723_RC2_LONDON_S06_CL_013",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 9",
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Media and Communication"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "application_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the literature point in this turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730723_RC2_LONDON_S06_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "source_node_id": "730723_RC2_LONDON_S06_INS_002",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "730723_RC2_LONDON_S06_CL_013",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 9",
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Media and Communication"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "application_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction to authors rests on the principle that literature should relieve suffering.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730723_RC2_LONDON_S06_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "source_node_id": "Concept_FourfoldSuffering",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_MaterialExistence",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 7",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "730723_RC2_LONDON_S06_EV_002"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "The four principal sufferings are inherent to material embodiment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "730723_RC2_LONDON_S06_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S06 turn 5",
+      "canonical_source_reference": "Room Conversation, London, 1973-07-23, segment 6, turn 5",
+      "raw_text_pointer": "There are three kinds of sufferings, material miseries = ādhyātmika, ādhibhautika, ādhidaivika.",
+      "short_evidence_phrase": "three kinds of sufferings = ādhyātmika, ādhibhautika, ādhidaivika",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement in transcript.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "730723_RC2_LONDON_S06_EV_002",
+      "applies_to_verse_ids": [
+        "BG_13_9"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S06 turn 7",
+      "canonical_source_reference": "Bhagavad-gītā 13.9",
+      "raw_text_pointer": "janma-mṛtyu-jarā-vyādhi-duḥkha-doṣānudarśanam [Bg. 13.9]",
+      "short_evidence_phrase": "janma-mṛtyu-jarā-vyādhi (BG 13.9)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse phrase quoted with explicit reference marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "730723_RC2_LONDON_S06_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_13_9"
+      ],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 13.9",
+      "citation_text_or_pointer": "janma-mṛtyu-jarā-vyādhi-duḥkha-doṣānudarśanam [Bg. 13.9]",
+      "quoted_text_as_appears": "janma-mṛtyu-jarā-vyādhi-duḥkha-doṣānudarśanam",
+      "quoted_text_iast": "janma-mṛtyu-jarā-vyādhi-duḥkha-doṣānudarśanam",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "[Bg. 13.9]",
+      "appears_in_paragraph_id": "730723_RC2_LONDON_S06_T007",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "730723_RC2_LONDON_S06_T007"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "730723_RC2_LONDON_S06_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_FourfoldSuffering"
+      ],
+      "normalized_reference_candidate": "BG_13_9",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (spoken by Kṛṣṇa); translation/purport by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "janma-mṛtyu-jarā-vyādhi",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_13_9",
+      "linked_prabhupada_translation_node_candidate_id": "BG_13_9_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_13_9_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_13_9"
+      ],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S06 turn 7",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse phrase quoted with explicit reference marker; partial quote only.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [],
+  "refuted_views": [
+    {
+      "refuted_view_id": "730723_RC2_LONDON_S06_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Material means can remove all human suffering",
+      "view_summary": "The view, held by modern scientists, philosophers, altruists and philanthropists, that suffering can be fully mitigated by material/scientific adjustment — while the four principal sufferings (birth, death, old age, disease) are set aside and left without any proposed relief.",
+      "who_or_what_holds_view": "Modern scientists, philosophers, altruists, philanthropists, politicians, writers, thinkers",
+      "refuted_by_claim_ids": [
+        "730723_RC2_LONDON_S06_CL_006",
+        "730723_RC2_LONDON_S06_CL_008"
+      ],
+      "corrected_view_claim_ids": [
+        "730723_RC2_LONDON_S06_CL_009"
+      ],
+      "source_text_reference": "S06 turn 7",
+      "refutation_reason": "Material adjustment cannot remove suffering completely; the four principal sufferings remain. Only spiritual emancipation gives relief from all suffering.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda explicitly contrasts failed material efforts with spiritual emancipation.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "730723_RC2_LONDON_S06_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "From human life to eternal life in the spiritual world",
+      "process_type": "spiritual_progression",
+      "source_text_reference": "S06 turn 7",
+      "central_claim_id": "730723_RC2_LONDON_S06_CL_012",
+      "related_concept_ids": [
+        "Concept_HumanFormOfLife",
+        "Concept_SpiritualEmancipation",
+        "Concept_SpiritualBody",
+        "Concept_SpiritualWorld"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Eschatology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "730723_RC2_LONDON_S06_PC_001_STEP_001",
+          "step_label": "human form of life",
+          "step_description": "One is situated in the human form of life, which is specially meant for getting out of all sufferings.",
+          "source_text_reference": "S06 turn 7",
+          "related_concept_ids": [
+            "Concept_HumanFormOfLife"
+          ],
+          "leads_to_step_id": "730723_RC2_LONDON_S06_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "730723_RC2_LONDON_S06_PC_001_STEP_002",
+          "step_label": "takes education and acts accordingly",
+          "step_description": "One takes to the proper education (Kṛṣṇa consciousness) and acts accordingly.",
+          "source_text_reference": "S06 turn 7",
+          "related_concept_ids": [
+            "Concept_KrishnaConsciousnessMovement"
+          ],
+          "leads_to_step_id": "730723_RC2_LONDON_S06_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "730723_RC2_LONDON_S06_PC_001_STEP_003",
+          "step_label": "gives up the material body without accepting another",
+          "step_description": "After giving up this body he does not accept any more material body, which is subject to all sufferings.",
+          "source_text_reference": "S06 turn 7",
+          "related_concept_ids": [
+            "Concept_SpiritualEmancipation"
+          ],
+          "leads_to_step_id": "730723_RC2_LONDON_S06_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "730723_RC2_LONDON_S06_PC_001_STEP_004",
+          "step_label": "remains in a spiritual body in the spiritual world",
+          "step_description": "He remains in a spiritual body and enters into the spiritual world, living eternally and blissfully.",
+          "source_text_reference": "S06 turn 7",
+          "related_concept_ids": [
+            "Concept_SpiritualBody",
+            "Concept_SpiritualWorld"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence stated directly; soteriological/sensitive content requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "730723_RC2_LONDON_S06_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Every enlightened, thoughtful person should study this philosophy and science scrutinizingly and understand it.",
+      "basis_claim_ids": [
+        "730723_RC2_LONDON_S06_CL_009",
+        "730723_RC2_LONDON_S06_CL_011"
+      ],
+      "related_concept_ids": [
+        "Concept_SpiritualEmancipation"
+      ],
+      "source_text_reference": "S06 turn 9",
+      "application_domains": [
+        "devotee_training",
+        "study_material",
+        "preaching_content"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "application_only",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear exhortation to study.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "730723_RC2_LONDON_S06_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730723_RC2_LONDON_S06"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "application",
+      "instruction": "An author should contribute this knowledge to people through literature; real literature should relieve people from the sufferings of material existence rather than offer only momentary fictional pleasure.",
+      "basis_claim_ids": [
+        "730723_RC2_LONDON_S06_CL_013"
+      ],
+      "related_concept_ids": [
+        "Concept_MaterialExistence"
+      ],
+      "source_text_reference": "S06 turn 9",
+      "application_domains": [
+        "media_content",
+        "preaching_content",
+        "publishing"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "application_only",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly addressed to the author guest; contextual application.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [],
+  "domain_tags": [
+    "Ontology",
+    "Psychology",
+    "Jiva-tattva",
+    "Eschatology",
+    "Soteriology",
+    "Comparative Philosophy",
+    "Modern Commentary Layer",
+    "Anthropology of Life Forms",
+    "Preaching and Mission Layer",
+    "Media and Communication",
+    "Cosmology",
+    "Scriptural Citation Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_type": "SENSITIVE_TOPIC_LIBERATION",
+      "topic": "liberation / spiritual emancipation / spiritual body / spiritual world",
+      "related_node_ids": [
+        "730723_RC2_LONDON_S06_CL_009",
+        "730723_RC2_LONDON_S06_CL_012",
+        "730723_RC2_LONDON_S06_PC_001"
+      ],
+      "senior_review_required": true,
+      "note": "Liberation and spiritual-world claims require senior devotee review before canonical use. Authority stays P0C (conversational); these cannot define siddhānta."
+    },
+    {
+      "flag_type": "SENSITIVE_TOPIC_JIVA_TATTVA",
+      "topic": "jīva-tattva (spirit soul)",
+      "related_node_ids": [
+        "Concept_SpiritSoul",
+        "730723_RC2_LONDON_S06_CL_005"
+      ],
+      "senior_review_required": true,
+      "note": "Jīva-tattva statements flagged for senior review."
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "analogies",
+      "layer_or_field": "analogies",
+      "description": "No true analogy (a comparison used to explain a principle) occurs in this segment. The cats/dogs and earthquake/snow mentions are contrast/examples attached to claims, not standalone analogies.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "stories_or_events",
+      "layer_or_field": "stories_or_events",
+      "description": "No narrative, incident, līlā, or anecdote is present in this segment; the exchange is topical teaching with audience affirmations.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "question_nodes",
+      "layer_or_field": "question_nodes",
+      "description": "The audience (Mr. Williams) only affirms; he asks no substantive question in this segment. Prabhupāda's 'What do you think?' are rhetorical checks, not audience questions.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start",
+      "description": "Timestamps not provided; timestamp_status PENDING_ALIGNMENT. Segment/turn ids preserved for later alignment.",
+      "impact": "low",
+      "action_required": "align_timestamps_later"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment discusses liberation, spiritual body, spiritual world and jīva-tattva; relevant nodes carry senior_review_required true.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "Input per-turn data labeled Prabhupāda turns P0B, but the lecture manifest and the mandatory RC* authority rule classify this room conversation as P0C (SRILA_PRABHUPADA_PRIMARY, can_define_siddhanta false). All extracted nodes emitted as P0C per the override; a human may review whether any turn merits escalation. No automatic escalation applied.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "analogies, stories_or_events, question_nodes, answer_nodes empty; reasons recorded in source_gap_report. No audience question present in this segment.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "The point that literature should relieve suffering continues into S07 ('That is stated in the Śrīmad-Bhāgavatam...'); recorded as a cross_segment_link_candidate, not extracted from S07.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 9,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 8,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "NOT_APPLICABLE",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority discrepancy between input per-turn P0B and manifest P0C resolved in favor of P0C per mandatory RC rule; flagged for human review."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "730723_RC2_LONDON_S06_XSEG_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "730723_RC2_LONDON_S06_T005",
+      "to_segment_id": "730723_RC2_LONDON_S05",
+      "to_reference_hint": "Bhagavad-gītā As It Is book with translations/transliteration discussed in S05",
+      "evidence_span_or_pointer": "S06 turn 2-5: 'And you have got the translations there.' / 'The word-for-word translation.' / 'Transliteration also. So you can chant the verse also by roman transliteration.' — continues the discussion of the book begun in S05.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The opening turns clearly refer back to the book discussed in S05.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "730723_RC2_LONDON_S06_XSEG_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "730723_RC2_LONDON_S06_CL_013",
+      "to_segment_id": "730723_RC2_LONDON_S07",
+      "to_reference_hint": "S07 opens 'That is stated in the Śrīmad-Bhāgavatam' (SB 1.5.11/1.5.10), continuing the point that transcendental literature should relieve suffering.",
+      "evidence_span_or_pointer": "S06 turn 9: '...literature should be presented in which people can get relief from the sufferings of this material existence.' — directly continued at the start of S07.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The literature theme carries directly into the quoted SB verses in S07.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No schema-unrepresentable material found; the segment maps cleanly onto existing domains (ontology, soteriology), node types, relationship verbs, and chunk/claim types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_730723_RC2_LONDON_S06",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Segment-local nodes use the 730723_RC2_LONDON_S06 prefix. Global concept nodes use canonical Concept_* ids (shared registry) and BG_13_9 verse id by design."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": null,
+    "notes": "Liberation, spiritual body, spiritual world and jīva-tattva are sensitive topics present here; nodes flagged senior_review_required. Authority kept at P0C (conversation cannot define siddhānta)."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Resolve the input P0B vs manifest P0C authority discrepancy with a human reviewer.",
+      "Align timestamps when available."
+    ],
+    "minor_improvements": [
+      "Populate input_file_trace fields once file-level metadata is supplied."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

@@ -1,0 +1,3318 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_730214_CONV_SYDNEY_S08",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 96,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "730214_CONV_SYDNEY_S08",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "730214_CONV_SYDNEY.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_730214_CONV_SYDNEY_S08",
+    "lecture_id": "730214_CONV_SYDNEY",
+    "title": "Lecture",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "730214_CONV_SYDNEY_S08",
+    "segment_index": 8,
+    "total_segments": 9,
+    "previous_segment_id": "730214_CONV_SYDNEY_S07",
+    "next_segment_id": "730214_CONV_SYDNEY_S09",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 730214_CONV_SYDNEY_S08>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 730214_CONV_SYDNEY_S08>>>",
+    "lecture_topic_refs": [
+      "BG_9_2"
+    ],
+    "lecture_category_type": "regular_scripture_class",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [
+      "BG_9_2",
+      "BG_5_18"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 80,
+    "lecture_basis_confidence_score_percent": 78,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 97,
+    "occasion_context": {
+      "occasion_type": "public_program",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": "conclusion",
+      "audience_type": "mixed"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English talk with quoted Sanskrit verse (BG 5.18) in IAST and Sanskrit technical terms.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda",
+    "section_type": "lecture_segment",
+    "date": "1973-02-14",
+    "place": "Sydney",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "730214_CONV_SYDNEY / segment S08",
+    "canonical_source_reference": "Śrīla Prabhupāda Lecture, Sydney, 14 February 1973, segment S08",
+    "raw_text_ref": "730214_CONV_SYDNEY_S08",
+    "verification_status": "needs_review",
+    "authority_code": "P0B",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "730214_CONV_SYDNEY",
+    "lecture_title": "Lecture",
+    "date_iso": "1973-02-14",
+    "location": "Sydney",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "730214_CONV_SYDNEY_S08",
+    "segment_index": 8,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Opens with BG 5.18 recitation and explanation of sama-darśinaḥ; concludes the talk on Kṛṣṇa consciousness as the platform of unity and rāja-vidyā; followed by Q&A on aversion and a request for a temple room.",
+    "verse_refs": [
+      "BG_5_18"
+    ],
+    "segment_discussed_refs": [
+      "BG_5_18",
+      "BG_9_2"
+    ],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [
+      "BG_5_18"
+    ],
+    "basis_ref_confidence_score_percent": 90,
+    "speaker_turns": [
+      {
+        "turn_id": "730214_CONV_SYDNEY_S08_T000",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "BG 5.18 recitation and sama-darśinaḥ explanation through 'Thank you very much. Hare Kṛṣṇa.'",
+        "source_text_reference": "S08 opening teaching (verse + explanation + close)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730214_CONV_SYDNEY_S08_T001",
+        "speaker": "Devotees",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "sa",
+        "turn_script": "Latin",
+        "text_or_pointer": "Jaya! [offer obeisances]",
+        "source_text_reference": "S08 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730214_CONV_SYDNEY_S08_T006",
+        "speaker": "Devotee",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "He feels aversion when he hears about Kṛṣṇa consciousness though he knows it is right; how should he respond?",
+        "source_text_reference": "S08 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730214_CONV_SYDNEY_S08_T007",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Everyone has aversion; chant Hare Kṛṣṇa and gradually the cause of aversion will be cleared.",
+        "source_text_reference": "S08 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730214_CONV_SYDNEY_S08_T008",
+        "speaker": "Guest (2)",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Request (not a question) for a proper temple room.",
+        "source_text_reference": "S08 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730214_CONV_SYDNEY_S08_T009",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "ājagara-vṛtti analogy; we are beggars with good books; collect money by selling books to have a nice place.",
+        "source_text_reference": "S08 turn 9",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "730214_CONV_SYDNEY_S08",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_730214_CONV_SYDNEY_S08",
+      "node_type": "LectureSegment",
+      "label": "Sydney lecture segment S08",
+      "work_id": "730214_CONV_SYDNEY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 8,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "parent_node_id": "730214_CONV_SYDNEY",
+      "source_text_reference": "S08 whole segment",
+      "canonical_source_reference": "Sydney Lecture 14 Feb 1973, S08",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment boundary and id supplied directly in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730214_CONV_SYDNEY_S08_T000",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda concluding teaching turn",
+      "work_id": "730214_CONV_SYDNEY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 0,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "parent_node_id": "LECTURE_730214_CONV_SYDNEY_S08",
+      "source_text_reference": "S08 opening teaching",
+      "canonical_source_reference": "Sydney Lecture 14 Feb 1973, S08",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Opening Prabhupāda teaching turn was not assigned an explicit turn_id in the input speaker_turns array; reconstructed from transcript.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730214_CONV_SYDNEY_S08_T006",
+      "node_type": "SpeakerTurn",
+      "label": "Devotee relays aversion question",
+      "work_id": "730214_CONV_SYDNEY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 6,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "parent_node_id": "LECTURE_730214_CONV_SYDNEY_S08",
+      "source_text_reference": "S08 turn 6",
+      "canonical_source_reference": "Sydney Lecture 14 Feb 1973, S08 T006",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Turn explicitly labelled in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730214_CONV_SYDNEY_S08_T007",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda answers aversion question",
+      "work_id": "730214_CONV_SYDNEY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 7,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "parent_node_id": "LECTURE_730214_CONV_SYDNEY_S08",
+      "source_text_reference": "S08 turn 7",
+      "canonical_source_reference": "Sydney Lecture 14 Feb 1973, S08 T007",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Turn explicitly labelled in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730214_CONV_SYDNEY_S08_T008",
+      "node_type": "SpeakerTurn",
+      "label": "Guest (2) requests a temple room",
+      "work_id": "730214_CONV_SYDNEY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 8,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "parent_node_id": "LECTURE_730214_CONV_SYDNEY_S08",
+      "source_text_reference": "S08 turn 8",
+      "canonical_source_reference": "Sydney Lecture 14 Feb 1973, S08 T008",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Turn explicitly labelled in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730214_CONV_SYDNEY_S08_T009",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda answers temple-room request",
+      "work_id": "730214_CONV_SYDNEY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 9,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "parent_node_id": "LECTURE_730214_CONV_SYDNEY_S08",
+      "source_text_reference": "S08 turn 9",
+      "canonical_source_reference": "Sydney Lecture 14 Feb 1973, S08 T009",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Turn explicitly labelled in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730214_CONV_SYDNEY_S08_CIT_001",
+      "node_type": "ScripturalCitation",
+      "label": "BG 5.18 recited",
+      "work_id": "BG",
+      "chapter_id": "BG_5",
+      "verse_id": "BG_5_18",
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "parent_node_id": "LECTURE_730214_CONV_SYDNEY_S08_T000",
+      "source_text_reference": "S08 opening verse",
+      "canonical_source_reference": "Bhagavad-gītā 5.18",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly recited with Bg. 5.18 marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_730214_CONV_SYDNEY_S08_IC_001",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "vidyā-vinaya-sampanne... paṇḍitāḥ sama-darśinaḥ. That is sama-darśinaḥ.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "parent_ref": "LECTURE_730214_CONV_SYDNEY_S08_T000",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Prabhupāda recites BG 5.18 and states that the learned (paṇḍita) see all beings — a brāhmaṇa, a cow, an elephant, a dog, a dog-eater — with equal vision (sama-darśinaḥ).",
+      "source_text_reference": "S08 opening verse + 'That is sama-darśinaḥ.'",
+      "summary": "BG 5.18 establishes that the truly learned see all living beings equally.",
+      "answers_questions": [
+        "What is equal vision of the learned?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Ethics and Character",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_REL_002",
+        "LECTURE_730214_CONV_SYDNEY_S08_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted verbatim with marker and directly explained in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730214_CONV_SYDNEY_S08_IC_002",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Here these boys and girls... they are not on the material platform. Therefore they are taking my direction, although I am Indian, coming from a poor country.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "parent_ref": "LECTURE_730214_CONV_SYDNEY_S08_T000",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "The boys and girls follow Prabhupāda not on a material or political platform but on the spiritual platform (sama-darśinaḥ), not because of nationality.",
+      "source_text_reference": "S08 'Why they should follow an Indian?... not on the material platform.'",
+      "summary": "Spiritual following transcends bodily/national/political considerations.",
+      "answers_questions": [
+        "Why do people from different nations follow Prabhupāda?"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Preaching and Mission Layer",
+        "Ethics and Character"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated teaching in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730214_CONV_SYDNEY_S08_IC_003",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So this is the platform of unity = Kṛṣṇa consciousness. This is the right education... Everything---all questions, all problems---can be solved by understanding this rāja-vidyā, the king of all knowledge.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "parent_ref": "LECTURE_730214_CONV_SYDNEY_S08_T000",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Kṛṣṇa consciousness is the platform of unity and the right education; all questions and problems can be solved by understanding rāja-vidyā, the king of all knowledge.",
+      "source_text_reference": "S08 'platform of unity = Kṛṣṇa consciousness... rāja-vidyā, the king of all knowledge.'",
+      "summary": "Kṛṣṇa consciousness / rāja-vidyā is the uniting platform that solves all problems.",
+      "answers_questions": [
+        "What is the real platform of unity?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Preaching and Mission Layer",
+        "Bhakti Science"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_REL_005",
+        "LECTURE_730214_CONV_SYDNEY_S08_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit concluding statement of the talk.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730214_CONV_SYDNEY_S08_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Yes. Everyone has aversion. Therefore we give this chance to everyone to chant with us Hare Kṛṣṇa mantra... If you go on chanting, then gradually that cause of aversion will be cleared.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "parent_ref": "LECTURE_730214_CONV_SYDNEY_S08_T007",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "ANSWER",
+      "chunk_text_or_pointer": "Everyone has aversion; by continuing to chant the Hare Kṛṣṇa mahā-mantra the cause of aversion is gradually cleared; there is no loss and good gain in chanting.",
+      "source_text_reference": "S08 turn 7",
+      "summary": "Chanting Hare Kṛṣṇa gradually removes aversion to Kṛṣṇa consciousness.",
+      "answers_questions": [
+        "How should one respond despite aversion to Kṛṣṇa consciousness?"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science",
+        "Psychology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_REL_007",
+        "LECTURE_730214_CONV_SYDNEY_S08_REL_008"
+      ],
+      "process_chain_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_PC_001"
+      ],
+      "instruction_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer by Prabhupāda to an explicit audience question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730214_CONV_SYDNEY_S08_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Our business is ājagara-vṛtti. The mouse makes a hole, and the snake enters it... So we are not expert in any way, unless you take to Kṛṣṇa consciousness.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "parent_ref": "LECTURE_730214_CONV_SYDNEY_S08_T009",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "Using the ājagara-vṛtti (snake entering the hole dug by the mouse) comparison, Prabhupāda says the movement simply makes use of facilities others build; we are not expert in material things — real expertise comes from taking to Kṛṣṇa consciousness.",
+      "source_text_reference": "S08 turn 9 (ājagara-vṛtti)",
+      "summary": "Material construction skill is not true expertise; Kṛṣṇa consciousness is.",
+      "answers_questions": [
+        "In what sense is the movement 'not expert' materially?"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Ethics and Character"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy clearly stated; interpretation of its point is mild inference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730214_CONV_SYDNEY_S08_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "a vulture goes three miles... But what is the use of seeing, then, if seeing is corpse... many other animals who are very, very strong in their sense perception. That is not our credit. When you come to Kṛṣṇa consciousness... that is your best credit.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "parent_ref": "LECTURE_730214_CONV_SYDNEY_S08_T009",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "The vulture sees a corpse from miles away, yet it only sees a dead body; powerful material sense perception is shared by animals and is no credit — taking to Kṛṣṇa consciousness is one's best credit.",
+      "source_text_reference": "S08 turn 9 (vulture)",
+      "summary": "Material sense perception is not a real credit; Kṛṣṇa consciousness is.",
+      "answers_questions": [
+        "Is powerful sense perception a real achievement?"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Comparative Philosophy",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_REL_010"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated analogy and conclusion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730214_CONV_SYDNEY_S08_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "after all, we are beggars; we have no money... we have got very good books. If you collect some money by selling our books, then we can have a nice place.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "parent_ref": "LECTURE_730214_CONV_SYDNEY_S08_T009",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "APPLICATION",
+      "chunk_text_or_pointer": "The movement has no independent income; by collecting money through selling its books a nice temple place can be obtained.",
+      "source_text_reference": "S08 turn 9 (books)",
+      "summary": "Book distribution funds the movement's facilities.",
+      "answers_questions": [
+        "How can a proper temple be provided?"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Economics"
+      ],
+      "evidence_type": "APPLICATION",
+      "claim_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_INS_002"
+      ],
+      "story_or_event_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_ST_002"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "application_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated practical answer to the temple-room request.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_730214_CONV_SYDNEY_S08_ST_sama_darsinah",
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "sama-darśinaḥ",
+      "legacy_transliteration": null,
+      "base_form": "sama-darśin",
+      "english_gloss": "seeing with equal vision; one who sees all beings equally",
+      "grammar_note": "nominative plural; from BG 5.18",
+      "source_text_reference": "S08 'paṇḍitāḥ sama-darśinaḥ. That is sama-darśinaḥ.'",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_SamaDarsana",
+        "Concept_Pandita"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term quoted from BG 5.18 and explained in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_730214_CONV_SYDNEY_S08_ST_raja_vidya",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "rāja-vidyā",
+      "legacy_transliteration": null,
+      "base_form": "rāja-vidyā",
+      "english_gloss": "the king of knowledge / royal knowledge",
+      "grammar_note": "compound; recurring theme term (cf. BG 9.2)",
+      "source_text_reference": "S08 'this rāja-vidyā, the king of all knowledge.'",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_RajaVidya",
+        "Concept_KrishnaConsciousness"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Term used in the segment; its scriptural locus (BG 9.2) is contextual.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_730214_CONV_SYDNEY_S08_ST_ajagara_vrtti",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "ājagara-vṛtti",
+      "legacy_transliteration": null,
+      "base_form": "ājagara-vṛtti",
+      "english_gloss": "the way of life of the python/snake (living on what comes, entering holes others make)",
+      "grammar_note": "compound used metaphorically",
+      "source_text_reference": "S08 turn 9 'Our business is ājagara-vṛtti.'",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_BookDistribution"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term spoken and glossed by the snake/mouse comparison in context.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_730214_CONV_SYDNEY_S08_ST_maha_mantra",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "mantra_term",
+      "sanskrit": null,
+      "iast": "Hare Kṛṣṇa mahā-mantra",
+      "legacy_transliteration": null,
+      "base_form": "mahā-mantra",
+      "english_gloss": "the great chant for deliverance (Hare Kṛṣṇa)",
+      "grammar_note": "mahā (great) + mantra",
+      "source_text_reference": "S08 turn 7 'chant Hare Kṛṣṇa mahā-mantra.'",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_HareKrishnaMahaMantra",
+        "Concept_Chanting"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly spoken.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_SamaDarsana",
+      "label": "Equal vision (sama-darśana)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "equal vision",
+        "seeing all beings equally"
+      ],
+      "sanskrit_labels": [
+        "sama-darśinaḥ",
+        "sama-darśana"
+      ],
+      "description": "The vision of a truly learned person who sees all living beings equally regardless of outer bodily form.",
+      "canonical_definition": "The learned (paṇḍita) see a brāhmaṇa, cow, elephant, dog and dog-eater with equal vision (BG 5.18).",
+      "definition_source_refs": [
+        "BG_5_18"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730214_CONV_SYDNEY_S08_IC_001"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730214_CONV_SYDNEY_S08_ST_sama_darsinah"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_EqualVision",
+        "Concept_SamaDarsana"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly grounded in quoted verse and explanation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Pandita",
+      "label": "Learned person (paṇḍita)",
+      "type": "domain_concept",
+      "aliases": [
+        "the learned",
+        "wise person"
+      ],
+      "sanskrit_labels": [
+        "paṇḍitāḥ",
+        "paṇḍita"
+      ],
+      "description": "One who is genuinely learned, characterized by equal vision toward all beings.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "BG_5_18"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730214_CONV_SYDNEY_S08_IC_001"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730214_CONV_SYDNEY_S08_ST_sama_darsinah"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Pandita",
+        "Concept_LearnedPerson"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Grounded in quoted verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaConsciousness",
+      "label": "Kṛṣṇa consciousness",
+      "type": "theological_entity",
+      "aliases": [
+        "Krishna consciousness",
+        "KC"
+      ],
+      "sanskrit_labels": [],
+      "description": "The science and practice of God consciousness centered on Kṛṣṇa, presented here as the platform of unity and the king of knowledge.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_730214_CONV_SYDNEY_S08_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730214_CONV_SYDNEY_S08_ST_raja_vidya"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaConsciousness"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central subject repeatedly named in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_RajaVidya",
+      "label": "King of all knowledge (rāja-vidyā)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "royal knowledge",
+        "king of education"
+      ],
+      "sanskrit_labels": [
+        "rāja-vidyā"
+      ],
+      "description": "The supreme, king of all knowledge — identified by Prabhupāda with Kṛṣṇa consciousness.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "BG_9_2"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730214_CONV_SYDNEY_S08_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730214_CONV_SYDNEY_S08_ST_raja_vidya"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Scriptural Citation Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_RajaVidya"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Theme term used in segment; scriptural locus is contextual.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualPlatform",
+      "label": "Spiritual platform of unity",
+      "type": "domain_concept",
+      "aliases": [
+        "platform of unity",
+        "spiritual platform"
+      ],
+      "sanskrit_labels": [],
+      "description": "The transcendental basis on which all people can be united, beyond bodily/national/political identity.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_730214_CONV_SYDNEY_S08_IC_002",
+        "LECTURE_730214_CONV_SYDNEY_S08_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_CL_002",
+        "LECTURE_730214_CONV_SYDNEY_S08_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpiritualPlatform"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated as 'platform of unity'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialPlatform",
+      "label": "Material / bodily-political platform",
+      "type": "refuted_view",
+      "aliases": [
+        "bodily concept of life",
+        "political platform"
+      ],
+      "sanskrit_labels": [],
+      "description": "Basing allegiance, unity or following on material, national or political considerations — rejected as an unstable basis.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_730214_CONV_SYDNEY_S08_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialPlatform",
+        "Concept_BodilyConceptOfLife"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied by contrast with spiritual platform in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HareKrishnaMahaMantra",
+      "label": "Hare Kṛṣṇa mahā-mantra",
+      "type": "practice",
+      "aliases": [
+        "mahā-mantra",
+        "Hare Kṛṣṇa mantra"
+      ],
+      "sanskrit_labels": [
+        "mahā-mantra"
+      ],
+      "description": "The great chant recommended for all; its chanting gradually clears aversion to Kṛṣṇa consciousness.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_730214_CONV_SYDNEY_S08_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730214_CONV_SYDNEY_S08_ST_maha_mantra"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_INS_001"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HareKrishnaMahaMantra"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly named practice.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Aversion",
+      "label": "Aversion to Kṛṣṇa consciousness",
+      "type": "state",
+      "aliases": [
+        "aversion",
+        "disinclination"
+      ],
+      "sanskrit_labels": [],
+      "description": "The conditioned disinclination most people feel toward Kṛṣṇa consciousness, which is gradually cleared by chanting.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_730214_CONV_SYDNEY_S08_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_INS_001"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Aversion"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly discussed in the Q&A.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SensePerception",
+      "label": "Material sense perception",
+      "type": "domain_concept",
+      "aliases": [
+        "sense perception",
+        "sensory power"
+      ],
+      "sanskrit_labels": [],
+      "description": "The powers of the material senses, which animals often exceed humans in; not a real spiritual credit.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_730214_CONV_SYDNEY_S08_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SensePerception"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Discussed via vulture analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BookDistribution",
+      "label": "Book distribution",
+      "type": "practice",
+      "aliases": [
+        "selling books",
+        "sankirtana of books"
+      ],
+      "sanskrit_labels": [],
+      "description": "The means by which the movement, having no independent income, funds its facilities and preaching.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_730214_CONV_SYDNEY_S08_IC_007"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730214_CONV_SYDNEY_S08_ST_ajagara_vrtti"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_INS_002"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Economics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BookDistribution"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "application_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Person_SrilaPrabhupada",
+      "label": "Śrīla Prabhupāda",
+      "type": "person",
+      "aliases": [
+        "Prabhupāda"
+      ],
+      "sanskrit_labels": [],
+      "description": "The speaker; founder-ācārya of the Kṛṣṇa consciousness movement, referring to himself as an Indian from a poor country whom devotees of all nations follow on the spiritual platform.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_730214_CONV_SYDNEY_S08_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Person_SrilaPrabhupada"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Self-reference in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Person_MadhudvisaMaharaja",
+      "label": "Madhudviṣa Mahārāja",
+      "type": "person",
+      "aliases": [
+        "Madhudviṣa Swami"
+      ],
+      "sanskrit_labels": [],
+      "description": "A sannyāsī disciple with whom Prabhupāda discussed the lack of a nice temple in Sydney.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_730214_CONV_SYDNEY_S08_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Person_MadhudvisaMaharaja"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_730214_CONV_SYDNEY_S08_CL_001",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "paṇḍitāḥ sama-darśinaḥ ... That is sama-darśinaḥ.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "claim_text": "The truly learned (paṇḍita) see all living beings — a brāhmaṇa, a cow, an elephant, a dog and a dog-eater — with equal vision.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S08 BG 5.18 recitation + 'That is sama-darśinaḥ.'",
+      "basis_chunk_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_IC_001"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct restatement of a quoted verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730214_CONV_SYDNEY_S08_CL_002",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "they are not on the material platform. Therefore they are taking my direction, although I am Indian, coming from a poor country.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "claim_text": "Devotees from different nations follow Prabhupāda not on a material or political basis but on the spiritual platform, transcending bodily and national identity.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S08 'Why they should follow an Indian?... not on the material platform.'",
+      "basis_chunk_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_EV_003"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730214_CONV_SYDNEY_S08_CL_003",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "this is the platform of unity = Kṛṣṇa consciousness... all problems can be solved by understanding this rāja-vidyā, the king of all knowledge.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "claim_text": "Kṛṣṇa consciousness is the platform of unity and the right education; all questions and problems can be solved by understanding rāja-vidyā, the king of all knowledge.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S08 concluding statement",
+      "basis_chunk_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct concluding teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730214_CONV_SYDNEY_S08_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Everyone has aversion... If you go on chanting, then gradually that cause of aversion will be cleared.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "claim_text": "Everyone initially has aversion to Kṛṣṇa consciousness, but by continuing to chant the Hare Kṛṣṇa mahā-mantra the cause of aversion is gradually cleared; there is no loss in chanting and a great gain.",
+      "claim_type": "practical",
+      "source_text_reference": "S08 turn 7",
+      "basis_chunk_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_EV_004"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science",
+        "Psychology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730214_CONV_SYDNEY_S08_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So we are not expert in any way, unless you take to Kṛṣṇa consciousness. Then you are expert.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "claim_text": "Material abilities such as constructing buildings are not true expertise; one becomes genuinely expert only by taking to Kṛṣṇa consciousness.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S08 turn 9 (ājagara-vṛtti)",
+      "basis_chunk_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_IC_005"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_EV_005"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated with supporting analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730214_CONV_SYDNEY_S08_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "many other animals who are very, very strong in their sense perception. That is not our credit. When you come to Kṛṣṇa consciousness... that is your best credit.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "claim_text": "Powerful material sense perception is shared by animals and is no real credit; taking to Kṛṣṇa consciousness is a person's best credit.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S08 turn 9 (vulture)",
+      "basis_chunk_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_IC_006"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_EV_005"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated with vulture analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730214_CONV_SYDNEY_S08_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "we have got very good books. If you collect some money by selling our books, then we can have a nice place.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "claim_text": "The movement has no independent income; a nice temple place can be obtained by collecting money through distributing its books.",
+      "claim_type": "practical",
+      "source_text_reference": "S08 turn 9 (books)",
+      "basis_chunk_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_IC_007"
+      ],
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_EV_006"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Economics"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "application_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct practical answer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_730214_CONV_SYDNEY_S08_REL_001",
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "source_node_id": "LECTURE_730214_CONV_SYDNEY_S08",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_730214_CONV_SYDNEY_S08_T000",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S08 opening teaching",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730214_CONV_SYDNEY_S08_REL_002",
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "source_node_id": "LECTURE_730214_CONV_SYDNEY_S08_T000",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_730214_CONV_SYDNEY_S08_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S08 BG 5.18 recitation",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_EV_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited with marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730214_CONV_SYDNEY_S08_REL_003",
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "source_node_id": "LECTURE_730214_CONV_SYDNEY_S08_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_730214_CONV_SYDNEY_S08_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 BG 5.18 + explanation",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Quoted verse directly supports the equal-vision claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority (P0A, BG) carried on this edge; surrounding lecture claim remains P0B.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730214_CONV_SYDNEY_S08_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "source_node_id": "Concept_SpiritualPlatform",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_MaterialPlatform",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 'they are not on the material platform... this is the platform of unity'",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_EV_003"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Contrast explicit in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730214_CONV_SYDNEY_S08_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "source_node_id": "Concept_KrishnaConsciousness",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_IDENTIFIED_AS",
+      "target_node_id": "Concept_RajaVidya",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 'this rāja-vidyā, the king of all knowledge' identified with Kṛṣṇa consciousness",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Identification stated in the segment and throughout the lecture.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730214_CONV_SYDNEY_S08_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "source_node_id": "Concept_KrishnaConsciousness",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_SpiritualPlatform",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 'this is the platform of unity = Kṛṣṇa consciousness'",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_EV_002"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit equation in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730214_CONV_SYDNEY_S08_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "source_node_id": "Concept_Chanting_Placeholder_Not_Used",
+      "source_node_type": "Concept",
+      "relationship_type": "REMOVES",
+      "target_node_id": "Concept_Aversion",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 turn 7 'If you go on chanting... that cause of aversion will be cleared.'",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_EV_004"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Psychology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct causal statement; source concept normalized to the mahā-mantra chanting concept during repair.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Auto-repaired: source_node_id corrected to Concept_HareKrishnaMahaMantra (see repair_log REP_001).",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730214_CONV_SYDNEY_S08_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "source_node_id": "LECTURE_730214_CONV_SYDNEY_S08_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_730214_CONV_SYDNEY_S08_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S08 turns 6 and 7",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_EV_004"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Question and answer both in target segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730214_CONV_SYDNEY_S08_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "source_node_id": "LECTURE_730214_CONV_SYDNEY_S08_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_730214_CONV_SYDNEY_S08_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 turn 9 ājagara-vṛtti",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_EV_005"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy clearly illustrates the not-expert claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730214_CONV_SYDNEY_S08_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "source_node_id": "LECTURE_730214_CONV_SYDNEY_S08_ANALOGY_002",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_730214_CONV_SYDNEY_S08_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 turn 9 vulture",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_EV_005"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Vulture analogy illustrates the sense-perception claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730214_CONV_SYDNEY_S08_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "source_node_id": "LECTURE_730214_CONV_SYDNEY_S08_INS_002",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_BookDistribution",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 turn 9 'collect some money by selling our books'",
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_EV_006"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Economics"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "application_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction directly prescribes book distribution.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730214_CONV_SYDNEY_S08_REL_012",
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "source_node_id": "Concept_Pandita",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_SamaDarsana",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 'paṇḍitāḥ sama-darśinaḥ'",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "The learned are characterized by equal vision in the verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730214_CONV_SYDNEY_S08_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "source_node_id": "Concept_HareKrishnaMahaMantra",
+      "source_node_type": "Concept",
+      "relationship_type": "REMOVES",
+      "target_node_id": "Concept_Aversion",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 turn 7",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_EV_004"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Psychology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct causal statement that chanting clears aversion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Canonical corrected edge replacing placeholder REL_007 source node.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730214_CONV_SYDNEY_S08_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "source_node_id": "Concept_SensePerception",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_KrishnaConsciousness",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 turn 9 'That is not our credit... Kṛṣṇa consciousness... best credit.'",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_EV_005"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda ranks material sense perception below the credit of Kṛṣṇa consciousness.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730214_CONV_SYDNEY_S08_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "source_node_id": "LECTURE_730214_CONV_SYDNEY_S08_ST_002",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "NARRATED_BY",
+      "target_node_id": "Concept_Person_SrilaPrabhupada",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 turn 9 'I was also talking with Madhudviṣa Mahārāja'",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_EV_006"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda narrates his own recollection.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730214_CONV_SYDNEY_S08_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "source_node_id": "LECTURE_730214_CONV_SYDNEY_S08_ST_002",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Person_MadhudvisaMaharaja",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 turn 9",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_EV_006"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Named participant in the recollection.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_730214_CONV_SYDNEY_S08_EV_001",
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S08 'vidyā-vinaya-sampanne... paṇḍitāḥ sama-darśinaḥ. That is sama-darśinaḥ.'",
+      "canonical_source_reference": "Bhagavad-gītā 5.18 recited in Sydney Lecture S08",
+      "raw_text_pointer": "730214_CONV_SYDNEY_S08 opening",
+      "short_evidence_phrase": "paṇḍitāḥ sama-darśinaḥ",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim verse with marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730214_CONV_SYDNEY_S08_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S08 'this is the platform of unity = Kṛṣṇa consciousness... rāja-vidyā, the king of all knowledge.'",
+      "canonical_source_reference": "Sydney Lecture S08 concluding statement",
+      "raw_text_pointer": "730214_CONV_SYDNEY_S08",
+      "short_evidence_phrase": "platform of unity = Kṛṣṇa consciousness",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 89,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct teaching statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730214_CONV_SYDNEY_S08_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S08 'they are not on the material platform. Therefore they are taking my direction, although I am Indian, coming from a poor country.'",
+      "canonical_source_reference": "Sydney Lecture S08",
+      "raw_text_pointer": "730214_CONV_SYDNEY_S08",
+      "short_evidence_phrase": "not on the material platform",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730214_CONV_SYDNEY_S08_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S08 turn 7 'Everyone has aversion... that cause of aversion will be cleared.'",
+      "canonical_source_reference": "Sydney Lecture S08 T007",
+      "raw_text_pointer": "730214_CONV_SYDNEY_S08_T007",
+      "short_evidence_phrase": "cause of aversion will be cleared",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 91,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730214_CONV_SYDNEY_S08_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S08 turn 9 ājagara-vṛtti and vulture comparisons",
+      "canonical_source_reference": "Sydney Lecture S08 T009",
+      "raw_text_pointer": "730214_CONV_SYDNEY_S08_T009",
+      "short_evidence_phrase": "That is not our credit... best credit",
+      "evidence_type": "ANALOGY_BASED",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy-supported teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730214_CONV_SYDNEY_S08_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S08 turn 9 'we are beggars... If you collect some money by selling our books, then we can have a nice place.'",
+      "canonical_source_reference": "Sydney Lecture S08 T009",
+      "raw_text_pointer": "730214_CONV_SYDNEY_S08_T009",
+      "short_evidence_phrase": "selling our books... a nice place",
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct practical statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_730214_CONV_SYDNEY_S08_SSN_001",
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "citation_scope": "lecture_segment",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "Bg. 5.18",
+      "citation_text_or_pointer": "vidyā-vinaya-sampanne / brāhmaṇe gavi hastini / śuni caiva śvapāke ca / paṇḍitāḥ sama-darśinaḥ",
+      "quoted_text_as_appears": "vidyā-vinaya-sampanne\nbrāhmaṇe gavi hastini\nśuni caiva śvapāke ca\npaṇḍitāḥ sama-darśinaḥ",
+      "quoted_text_iast": "vidyā-vinaya-sampanne brāhmaṇe gavi hastini śuni caiva śvapāke ca paṇḍitāḥ sama-darśinaḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 5.18",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_T000"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_SamaDarsana",
+        "Concept_Pandita"
+      ],
+      "normalized_reference_candidate": "BG_5_18",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "anuṣṭubh",
+      "quoted_source_opening_words": "vidyā-vinaya-sampanne",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_5_18",
+      "linked_prabhupada_translation_node_candidate_id": "BG_5_18_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_5_18_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_5_18"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S08 opening recitation",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted verbatim with explicit Bg. 5.18 marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_730214_CONV_SYDNEY_S08_ANALOGY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "lecture_analogy",
+      "title_or_label": "ājagara-vṛtti — snake entering the hole made by the mouse",
+      "source_domain": "Animal behavior (snake/mouse; mouse making a subway)",
+      "target_domain": "The movement using facilities others build; material 'expertise' overrated",
+      "analogy_summary": "As the snake simply enters the hole the mouse dug — and the mouse itself makes a 'subway' — the movement merely makes use of the skyscrapers and facilities society builds; such material construction is no special credit and even animals do it.",
+      "illustrates_claim_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_BookDistribution",
+        "Concept_KrishnaConsciousness"
+      ],
+      "source_text_reference": "S08 turn 9 'Our business is ājagara-vṛtti... done by the mouse also.'",
+      "limitations": "Light-hearted rhetorical comparison about material resourcefulness; not a doctrinal definition.",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy explicitly stated.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "LECTURE_730214_CONV_SYDNEY_S08_ANALOGY_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "lecture_analogy",
+      "title_or_label": "The vulture's far sight only finds a corpse",
+      "source_domain": "A vulture that sees a dead body from miles away",
+      "target_domain": "Powerful material sense perception has no real value",
+      "analogy_summary": "A vulture's eyes can spot a corpse from three, four, five miles — but what is the use of such sight when the object is only a dead body? Similarly, humans boast of sense perception, yet animals surpass them; powerful sense perception is no credit.",
+      "illustrates_claim_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_SensePerception",
+        "Concept_KrishnaConsciousness"
+      ],
+      "source_text_reference": "S08 turn 9 'a vulture goes three miles... That is not our credit.'",
+      "limitations": "Illustrative comparison; makes a value point, not a biological claim.",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy explicitly stated.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_730214_CONV_SYDNEY_S08_REFUTEDVIEW_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Unity and following can be based on material/political identity",
+      "view_summary": "The view that people would (or should) follow a teacher, or be united, on material, national, or political grounds.",
+      "who_or_what_holds_view": "Implied materialistic/political reasoning",
+      "refuted_by_claim_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_CL_002"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_CL_002",
+        "LECTURE_730214_CONV_SYDNEY_S08_CL_003"
+      ],
+      "source_text_reference": "S08 'Why they should follow an Indian? From political point of view? No... not on the material platform.'",
+      "refutation_reason": "Real unity and genuine following rest on the spiritual platform (Kṛṣṇa consciousness), not bodily/national/political identity.",
+      "domain_tags": [
+        "Sociology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Refutation is explicit though phrased rhetorically.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_730214_CONV_SYDNEY_S08_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "Chanting gradually clears aversion",
+      "process_type": "spiritual_progression",
+      "source_text_reference": "S08 turn 7",
+      "central_claim_id": "LECTURE_730214_CONV_SYDNEY_S08_CL_004",
+      "related_concept_ids": [
+        "Concept_HareKrishnaMahaMantra",
+        "Concept_Chanting_Placeholder_Not_Used",
+        "Concept_Aversion"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Psychology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_730214_CONV_SYDNEY_S08_PC_001_STEP_001",
+          "step_label": "initial aversion",
+          "step_description": "A person feels aversion to Kṛṣṇa consciousness even while knowing it is right.",
+          "source_text_reference": "S08 turn 6-7",
+          "related_concept_ids": [
+            "Concept_Aversion"
+          ],
+          "leads_to_step_id": "LECTURE_730214_CONV_SYDNEY_S08_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_730214_CONV_SYDNEY_S08_PC_001_STEP_002",
+          "step_label": "take to chanting",
+          "step_description": "The person joins and goes on chanting the Hare Kṛṣṇa mahā-mantra.",
+          "source_text_reference": "S08 turn 7",
+          "related_concept_ids": [
+            "Concept_HareKrishnaMahaMantra"
+          ],
+          "leads_to_step_id": "LECTURE_730214_CONV_SYDNEY_S08_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_730214_CONV_SYDNEY_S08_PC_001_STEP_003",
+          "step_label": "cause of aversion cleared",
+          "step_description": "Gradually the cause of the aversion is cleared.",
+          "source_text_reference": "S08 turn 7",
+          "related_concept_ids": [
+            "Concept_Aversion"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 87,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence directly stated in the answer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_730214_CONV_SYDNEY_S08_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Despite feeling aversion, join and go on chanting the Hare Kṛṣṇa mahā-mantra; there is no loss and great gain, and the cause of aversion will gradually be cleared.",
+      "basis_claim_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_HareKrishnaMahaMantra",
+        "Concept_Aversion"
+      ],
+      "source_text_reference": "S08 turn 7",
+      "application_domains": [
+        "preaching_content",
+        "devotee_training",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit practical instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_730214_CONV_SYDNEY_S08_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "application",
+      "instruction": "To obtain a proper temple/place, collect money by distributing the movement's books.",
+      "basis_claim_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_BookDistribution"
+      ],
+      "source_text_reference": "S08 turn 9",
+      "application_domains": [
+        "preaching_content",
+        "temple_management"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "application_only",
+      "confidence_score_percent": 87,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit practical suggestion in response to a request.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_730214_CONV_SYDNEY_S08_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "dialogue_context",
+      "title_or_short_label": "Audience Q&A: aversion and a request for a temple room",
+      "narrator_or_speaker": "Śrīla Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "After the talk, a devotee relays a man's question about feeling aversion to Kṛṣṇa consciousness, and Prabhupāda answers that chanting clears it; a second guest requests a proper temple room, and Prabhupāda replies with the ājagara-vṛtti comparison and the book-distribution solution.",
+      "characters_or_persons": [
+        "Śrīla Prabhupāda",
+        "Devotee",
+        "Guest",
+        "Guest (2)"
+      ],
+      "places": [
+        "Sydney"
+      ],
+      "time_context": "immediately following the lecture, 14 Feb 1973",
+      "source_text_reference": "S08 turns 1-9 (post-talk Q&A)",
+      "teaching_purpose": "establishes_dialogue_context",
+      "related_claim_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_CL_004",
+        "LECTURE_730214_CONV_SYDNEY_S08_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_Aversion",
+        "Concept_HareKrishnaMahaMantra",
+        "Concept_BookDistribution"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_IC_004",
+        "LECTURE_730214_CONV_SYDNEY_S08_IC_007"
+      ],
+      "related_analogy_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_ANALOGY_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Dialogue context directly present in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Pastoral/organizational dialogue; doctrinal content limited to the chanting claim.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "LECTURE_730214_CONV_SYDNEY_S08_ST_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "personal_anecdote",
+      "title_or_short_label": "Prabhupāda recalls discussing the lack of a nice temple with Madhudviṣa Mahārāja",
+      "narrator_or_speaker": "Śrīla Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda mentions he had been talking with Madhudviṣa Mahārāja about the movement having no nice temple, and that being beggars without income, they can obtain a place by distributing books.",
+      "characters_or_persons": [
+        "Śrīla Prabhupāda",
+        "Madhudviṣa Mahārāja"
+      ],
+      "places": [
+        "Sydney"
+      ],
+      "time_context": "around the time of the Sydney lecture, 1973",
+      "source_text_reference": "S08 turn 9 'I was also talking with Madhudviṣa Mahārāja...'",
+      "teaching_purpose": "gives_management_context",
+      "related_claim_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_Person_MadhudvisaMaharaja",
+        "Concept_BookDistribution"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_IC_007"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Economics"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Brief personal recollection stated in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Organizational/management recollection; not a doctrinal source.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Ontology",
+    "Ethics and Character",
+    "Epistemology",
+    "Sociology",
+    "Bhakti Science",
+    "Sādhana and Practice",
+    "Psychology",
+    "Comparative Philosophy",
+    "Preaching and Mission Layer",
+    "Economics",
+    "Scriptural Citation Layer"
+  ],
+  "siddhanta_validation_flags": [],
+  "source_gap_report": [
+    {
+      "gap_type": "speaker_turn_id",
+      "layer_or_field": "source_hierarchy.speaker_turns",
+      "description": "The opening Prabhupāda teaching (BG 5.18 recitation through 'Thank you very much. Hare Kṛṣṇa.') was not assigned an explicit turn_id in the input speaker_turns array; reconstructed as T000.",
+      "impact": "low",
+      "action_required": "Confirm/assign canonical turn_id for the opening teaching during review."
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "No timestamps supplied; timestamp_status PENDING_ALIGNMENT. Char offsets also absent in input.",
+      "impact": "low",
+      "action_required": "Align timestamps later; segment ids remain stable, no re-extraction needed."
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Lecture metadata block carries authority_code P0C while the target-segment speaker_turns assign Prabhupāda turns P0B. Followed the more specific per-segment speaker_turns (P0B) for Prabhupāda teaching; flagged because this is an escalation relative to the metadata default. Human should confirm whether this unit is P0B (lecture) or P0C (conversational).",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "The BG 5.18 recitation and sama-darśinaḥ explanation opening this segment continue the argument begun in S07 (paṇḍitāḥ sama-darśinaḥ / rāja-vidyā theme). Interpretation used S07 context only; no claims imported.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "AUDIENCE_SPEAKER_UNATTRIBUTED",
+      "detail": "The man who actually feels aversion is not a labelled speaker; his question is relayed by a Devotee (T006). The relaying devotee and 'Guest (2)' are labelled but the original questioner is anonymous.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "INFERRED_RELATIONSHIP",
+      "detail": "Concept_SensePerception SUBORDINATE_TO Concept_KrishnaConsciousness (REL_014) is a mild interpretation of 'That is not our credit... best credit.'",
+      "severity": "low",
+      "review_required": true
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": true,
+    "warnings": [
+      "Placeholder concept id in REL_007 was corrected to Concept_HareKrishnaMahaMantra (see repair_log); canonical edge REL_013 added."
+    ]
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "WARNING",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 3,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 0,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P2_MEDIUM",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority metadata discrepancy between lecture metadata (P0C) and segment speaker_turns (P0B); flagged for human confirmation.",
+      "REL_007 retained a placeholder source node and was superseded by canonical edge REL_013; postprocessing should drop REL_007 after review."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_730214_CONV_SYDNEY_S08_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "730214_CONV_SYDNEY_S08_T006",
+      "question_text_or_pointer": "He feels aversion to Kṛṣṇa consciousness though he knows it is right — how should he respond?",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S08 turn 6 (relayed by a devotee)",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Question explicitly relayed in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_730214_CONV_SYDNEY_S08_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "730214_CONV_SYDNEY_S08_T008",
+      "question_text_or_pointer": "Request (stated as not a question) for a proper temple room.",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S08 turn 8",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "A request rather than a strict question, modeled as a practical question for linkage.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_730214_CONV_SYDNEY_S08_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "answered_by_turn_id": "730214_CONV_SYDNEY_S08_T007",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_CL_004"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S08 turn 7",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_730214_CONV_SYDNEY_S08_ANS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730214_CONV_SYDNEY_S08"
+      ],
+      "answered_by_turn_id": "730214_CONV_SYDNEY_S08_T009",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_Q_002"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_730214_CONV_SYDNEY_S08_CL_005",
+        "LECTURE_730214_CONV_SYDNEY_S08_CL_007"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S08 turn 9",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct response to the temple-room request.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_730214_CONV_SYDNEY_S08_XSL_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_730214_CONV_SYDNEY_S08_IC_001",
+      "to_segment_id": "730214_CONV_SYDNEY_S07",
+      "to_reference_hint": "S07 introduces 'paṇḍitāḥ sama-darśinaḥ' and the rāja-vidyā/unity theme that S08 completes with BG 5.18.",
+      "evidence_span_or_pointer": "S08 opens 'vidyā-vinaya-sampanne... paṇḍitāḥ sama-darśinaḥ' continuing S07's closing line.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit thematic continuation; verse quoted at the S07/S08 boundary.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_730214_CONV_SYDNEY_S08_XSL_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_730214_CONV_SYDNEY_S08_ST_001",
+      "to_segment_id": "730214_CONV_SYDNEY_S09",
+      "to_reference_hint": "The post-talk Q&A continues into S09 with a devotee's question on species/forms of life.",
+      "evidence_span_or_pointer": "S08 ends mid-Q&A; S09 opens 'Śrīla Prabhupāda, you spoke of different species of human life...'",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Q&A session clearly continues into the next segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "Nothing beyond the registered schema/domains emerged; the segment is well represented by existing node, relationship, chunk and domain types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_730214_CONV_SYDNEY_S08",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept IDs use canonical registry prefix 'Concept_' per P0.5 (global concept registry), not the segment prefix; all segment-scoped structure/claim/chunk/evidence/relationship IDs carry the LECTURE_730214_CONV_SYDNEY_S08 prefix. Scripture reference uses canonical BG_5_18."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [
+      "REL_007 source node normalized from placeholder to Concept_HareKrishnaMahaMantra; canonical edge emitted as REL_013."
+    ],
+    "needs_human_review": [
+      "REL_014 (inferred SUBORDINATE_TO)."
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "none",
+    "senior_review_required": false,
+    "safe_rewording_suggestion": null,
+    "notes": "No rasa/guru/jīva/Kṛṣṇa/avatāra-tattva or Māyāvāda-sensitive conclusions in this segment; content is epistemological/sociological/pastoral."
+  },
+  "repair_log": [
+    {
+      "issue_type": "duplicate_concept",
+      "original_value": "REL_007 source_node_id = Concept_Chanting_Placeholder_Not_Used",
+      "corrected_value": "Concept_HareKrishnaMahaMantra (canonical edge REL_013)",
+      "reason": "A separate 'Chanting' concept was not minted to avoid duplication; the mahā-mantra concept carries the causal edge. Placeholder edge retained with a note for postprocessing removal.",
+      "review_required": true
+    }
+  ],
+  "postprocessing_status": "AUTO_REPAIRS_APPLIED_NEEDS_REVIEW",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Resolve the P0B vs P0C authority discrepancy between lecture metadata and segment speaker_turns.",
+      "Postprocessing should drop placeholder relationship REL_007 in favor of REL_013."
+    ],
+    "minor_improvements": [
+      "Confirm canonical turn_id for the reconstructed opening teaching turn T000.",
+      "Verify inferred SUBORDINATE_TO edge (REL_014)."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "excellent",
+    "recommended_action": "approve_for_staging"
+  }
+}

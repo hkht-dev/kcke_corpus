@@ -1,0 +1,2883 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_730503_MW_LOS_ANGELES_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "730503_MW_LOS_ANGELES_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "730503_MW_LOS_ANGELES.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_730503_MW_LOS_ANGELES_S01",
+    "lecture_id": "730503_MW_LOS_ANGELES",
+    "title": "Morning Walk",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "730503_MW_LOS_ANGELES_S01",
+    "segment_index": 1,
+    "total_segments": 6,
+    "previous_segment_id": null,
+    "next_segment_id": "730503_MW_LOS_ANGELES_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 730503_MW_LOS_ANGELES_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 730503_MW_LOS_ANGELES_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 85,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 97,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": "Morning Walk",
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English morning-walk conversation with Sanskrit terms (ṣaḍ-vikāra) and a short Sanskrit citation phrase (sarva-kāraṇa-kāraṇam) spoken within.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary); Svarūpa Dāmodara, Brahmānanda, Devotee (audience)",
+    "section_type": "lecture_segment",
+    "date": "1973-05-03",
+    "place": "Los Angeles",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "730503_MW_LOS_ANGELES",
+    "canonical_source_reference": "Morning Walk, Los Angeles, May 3, 1973 — Segment 1",
+    "raw_text_ref": "730503_MW_LOS_ANGELES_S01",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "730503_MW_LOS_ANGELES",
+    "lecture_title": "Morning Walk",
+    "date_iso": "1973-05-03",
+    "location": "Los Angeles",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "730503_MW_LOS_ANGELES_S01",
+    "segment_index": 1,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Target segment transcript of Morning Walk S01 (life does not come from matter; ṣaḍ-vikāra six changes of matter; original source is life, Kṛṣṇa, sarva-kāraṇa-kāraṇam).",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "730503_MW_LOS_ANGELES_S01_T001",
+        "speaker": "Svarūpa Dāmodara",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "So why [indistinct] oh *jaya*...",
+        "source_text_reference": "S01 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730503_MW_LOS_ANGELES_S01_T002",
+        "speaker": "Devotee",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "[introducing recording] Prabhupāda's morning walk. May 3rd, 1973, Los Angeles.",
+        "source_text_reference": "S01 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730503_MW_LOS_ANGELES_S01_T003",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "...is that the whole world is running on a false theory that life is born out of matter. But that is not a fact. So how to defeat this theory? That is our business...",
+        "source_text_reference": "S01 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730503_MW_LOS_ANGELES_S01_T004",
+        "speaker": "Svarūpa Dāmodara",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "By logic.",
+        "source_text_reference": "S01 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730503_MW_LOS_ANGELES_S01_T005",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "By logic, by science. Anyway, that we have to make program... We cannot allow this nonsense theory to go on... Brahmānanda, how to make this?",
+        "source_text_reference": "S01 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730503_MW_LOS_ANGELES_S01_T006",
+        "speaker": "Brahmānanda",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Some program?",
+        "source_text_reference": "S01 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730503_MW_LOS_ANGELES_S01_T007",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "This is a fact... life comes from life... life is existing. The matter is generating... Ṣaḍ-vikāra. Six kinds of changes, matter... But life has no such change... Matter generates from life, stays for some time, and it is finished.",
+        "source_text_reference": "S01 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730503_MW_LOS_ANGELES_S01_T008",
+        "speaker": "Svarūpa Dāmodara",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "confirmation",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "The original source is life.",
+        "source_text_reference": "S01 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730503_MW_LOS_ANGELES_S01_T009",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Life, yes... That is life, Kṛṣṇa, *sarva-kāraṇa-kāraṇam* [Bs. 5.1], cause of all causes... The rascal Darwin's theory, so many, based on this foolish theory, wrong conception of life.",
+        "source_text_reference": "S01 turn 9",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "730503_MW_LOS_ANGELES_S01",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_SEG",
+      "node_type": "LectureSegment",
+      "label": "Morning Walk LA 1973-05-03 — Segment 1",
+      "work_id": "730503_MW_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_730503_MW_LOS_ANGELES",
+      "source_text_reference": "S01 full segment",
+      "canonical_source_reference": "Morning Walk, Los Angeles, May 3, 1973 — Segment 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries explicit in input manifest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_T003",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn (false theory: life from matter)",
+      "work_id": "730503_MW_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 3,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_SEG",
+      "source_text_reference": "S01 turn 3",
+      "canonical_source_reference": "Morning Walk, LA, 1973-05-03, S01 T003",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_T007",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn (life/matter, ṣaḍ-vikāra)",
+      "work_id": "730503_MW_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 7,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_SEG",
+      "source_text_reference": "S01 turn 7",
+      "canonical_source_reference": "Morning Walk, LA, 1973-05-03, S01 T007",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; central teaching turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_T009",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn (original source is life, Kṛṣṇa)",
+      "work_id": "730503_MW_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 9,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_SEG",
+      "source_text_reference": "S01 turn 9",
+      "canonical_source_reference": "Morning Walk, LA, 1973-05-03, S01 T009",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; contains quoted citation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_CIT_001",
+      "node_type": "ScripturalCitation",
+      "label": "Brahma-saṁhitā 5.1 — sarva-kāraṇa-kāraṇam",
+      "work_id": "BRAHMA_SAMHITA",
+      "chapter_id": "5",
+      "verse_id": "BS_5_1",
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_T009",
+      "source_text_reference": "S01 turn 9",
+      "canonical_source_reference": "Brahma-saṁhitā 5.1",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "utterance_authority_role": "other",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Phrase and reference marker [Bs. 5.1] explicit in transcript.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_730503_MW_LOS_ANGELES_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "the whole world is running on a false theory that life is born out of matter. But that is not a fact.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "LECTURE_730503_MW_LOS_ANGELES_S01_T003",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "The whole world is running on a false theory that life is born out of matter; but that is not a fact.",
+      "source_text_reference": "S01 turn 3",
+      "summary": "Prabhupāda identifies the prevailing theory that life comes from matter as false.",
+      "answers_questions": [
+        "What is the false premise of modern science regarding life?"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer",
+        "Ontology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_REL_001",
+        "LECTURE_730503_MW_LOS_ANGELES_S01_REL_010"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; conversational so context-sensitive.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730503_MW_LOS_ANGELES_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "By logic, by science. Anyway, that we have to make program... go from place to place and invite all big men, all scientists.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "LECTURE_730503_MW_LOS_ANGELES_S01_T005",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "APPLICATION",
+      "chunk_text_or_pointer": "The theory must be defeated by logic and science; a program should be made to travel and invite scientists, because the whole human society is affected by this misleading theory.",
+      "source_text_reference": "S01 turn 5",
+      "summary": "A preaching program by logic and science must be made to counter the misleading life-from-matter theory.",
+      "answers_questions": [
+        "How should the false theory be defeated?"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated preaching application; contextual instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730503_MW_LOS_ANGELES_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "life comes from life. In another sense, life does not come; life is existing... The matter is generating, and it stays for some time, again it is vanished.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "LECTURE_730503_MW_LOS_ANGELES_S01_T007",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "Life comes from life; in another sense life does not come but is eternally existing. Matter is generated, stays for some time, and is vanished.",
+      "source_text_reference": "S01 turn 7",
+      "summary": "Life is eternally existing and does not generate; matter is what is generated and perishes.",
+      "answers_questions": [
+        "Does life originate, or is it eternal?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_CL_003",
+        "LECTURE_730503_MW_LOS_ANGELES_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_REL_003",
+        "LECTURE_730503_MW_LOS_ANGELES_S01_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated ontological distinction in conversation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730503_MW_LOS_ANGELES_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Matter is changing. *Ṣaḍ-vikāra.* Six kinds of changes, matter. Birth, then growing... growth, maintenance for some time, then by-product... dwindling, then finished.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "LECTURE_730503_MW_LOS_ANGELES_S01_T007",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "PROCESS_CHAIN",
+      "chunk_text_or_pointer": "Matter undergoes six changes (ṣaḍ-vikāra): birth, growth, maintenance, by-product, dwindling, annihilation. Matter is not permanent.",
+      "source_text_reference": "S01 turn 7",
+      "summary": "Matter is impermanent and passes through the six transformations (ṣaḍ-vikāra).",
+      "answers_questions": [
+        "What are the stages of change that matter undergoes?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Philology and Sanskrit Semantics"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_REL_004",
+        "LECTURE_730503_MW_LOS_ANGELES_S01_REL_012"
+      ],
+      "process_chain_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Ṣaḍ-vikāra named explicitly with its stages.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730503_MW_LOS_ANGELES_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "But life has no such change... Life is existing. Life has no change. The change is outward, material things... Matter generates from life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "LECTURE_730503_MW_LOS_ANGELES_S01_T007",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "Life has no change; apparent birth and death belong to matter. The change is outward and material. Matter is generated from life.",
+      "source_text_reference": "S01 turn 7",
+      "summary": "Life is changeless; the appearance of birth/death is of matter; matter is generated from life.",
+      "answers_questions": [
+        "Does life undergo change?",
+        "What is the true source of matter?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Eschatology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_CL_006",
+        "LECTURE_730503_MW_LOS_ANGELES_S01_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_REL_005",
+        "LECTURE_730503_MW_LOS_ANGELES_S01_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; doctrinally sensitive ontological claim in conversation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730503_MW_LOS_ANGELES_S01_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "That is life, Kṛṣṇa, *sarva-kāraṇa-kāraṇam* [Bs. 5.1], cause of all causes. So this is not theory; this is fact.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "LECTURE_730503_MW_LOS_ANGELES_S01_T009",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "SIDDHANTA_CONCLUSION",
+      "chunk_text_or_pointer": "The original source they are searching for is life — Kṛṣṇa, sarva-kāraṇa-kāraṇam, the cause of all causes.",
+      "source_text_reference": "S01 turn 9",
+      "summary": "The original source of everything is life, identified as Kṛṣṇa, the cause of all causes (Bs. 5.1).",
+      "answers_questions": [
+        "What is the ultimate original source?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_REL_007",
+        "LECTURE_730503_MW_LOS_ANGELES_S01_REL_008",
+        "LECTURE_730503_MW_LOS_ANGELES_S01_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated with scriptural reference; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730503_MW_LOS_ANGELES_S01_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Because they are standing on a wrong theory, all their calculations are wrong, and people are suffering. The rascal Darwin's theory... based on this foolish theory, wrong conception of life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "LECTURE_730503_MW_LOS_ANGELES_S01_T009",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "MODERN_CRITIQUE",
+      "chunk_text_or_pointer": "Because modern theory (e.g. Darwin's) rests on the wrong conception that life comes from matter, their calculations are wrong and people are suffering.",
+      "source_text_reference": "S01 turn 9",
+      "summary": "Darwin's theory and like theories are founded on the false life-from-matter conception, causing wrong conclusions and suffering.",
+      "answers_questions": [
+        "Why do modern theories lead to suffering?"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_CL_009"
+      ],
+      "relationship_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated critique in conversation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_730503_MW_LOS_ANGELES_S01_SKT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "ṣaḍ-vikāra",
+      "legacy_transliteration": "sad-vikara",
+      "base_form": "ṣaḍ-vikāra",
+      "english_gloss": "the six kinds of transformation/change of matter (birth, growth, maintenance, by-product, dwindling, annihilation)",
+      "grammar_note": "ṣaṭ (six) + vikāra (transformation)",
+      "source_text_reference": "S01 turn 7",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_SadVikara",
+        "Concept_Matter"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken explicitly and enumerated.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_730503_MW_LOS_ANGELES_S01_SKT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "sarva-kāraṇa-kāraṇam",
+      "legacy_transliteration": "sarva-karana-karanam",
+      "base_form": "sarva-kāraṇa-kāraṇa",
+      "english_gloss": "the cause of all causes",
+      "grammar_note": "From Brahma-saṁhitā 5.1; phrase describing Kṛṣṇa (Govinda).",
+      "source_text_reference": "S01 turn 9",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Krishna",
+        "Concept_CauseOfAllCauses"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted phrase from Bs. 5.1 with explicit reference marker.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Life",
+      "label": "Life (eternal living force / spirit)",
+      "type": "ontological_entity",
+      "aliases": [
+        "living force",
+        "life principle"
+      ],
+      "sanskrit_labels": [],
+      "description": "The eternal living principle that does not generate and does not change; distinct from matter and the ultimate source from which matter is generated.",
+      "canonical_definition": "Life is eternally existing, changeless, and the source of matter.",
+      "definition_source_refs": [
+        "S01 turn 7"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 7",
+        "S01 turn 9"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_CL_003",
+        "LECTURE_730503_MW_LOS_ANGELES_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_LivingEntity",
+        "Concept_Spirit",
+        "Concept_Atma"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Central concept of segment; canonical ID is a merge candidate.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Matter",
+      "label": "Matter (prakṛti / material energy)",
+      "type": "ontological_entity",
+      "aliases": [
+        "material energy",
+        "inert matter"
+      ],
+      "sanskrit_labels": [],
+      "description": "The impermanent, changing material substance that is generated from life, is maintained for a time, and is then annihilated; undergoes the six changes (ṣaḍ-vikāra).",
+      "canonical_definition": "Matter is impermanent, always changing, generated from life, and subject to the six transformations.",
+      "definition_source_refs": [
+        "S01 turn 7"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 7"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_CL_004",
+        "LECTURE_730503_MW_LOS_ANGELES_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Prakriti",
+        "Concept_MaterialEnergy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Central concept; merge candidate for canonical matter/prakṛti.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SadVikara",
+      "label": "Ṣaḍ-vikāra (six transformations of matter)",
+      "type": "process",
+      "aliases": [
+        "six changes of matter"
+      ],
+      "sanskrit_labels": [
+        "ṣaḍ-vikāra"
+      ],
+      "description": "The six transformations that all matter undergoes: birth, growth, maintenance, by-product, dwindling, and annihilation.",
+      "canonical_definition": "The sixfold transformation of matter: birth, growth, maintenance, by-products, dwindling, destruction.",
+      "definition_source_refs": [
+        "S01 turn 7"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 7"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Philology and Sanskrit Semantics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SixTransformations"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named and enumerated in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa (Supreme Personality of Godhead)",
+      "type": "theological_entity",
+      "aliases": [
+        "Govinda"
+      ],
+      "sanskrit_labels": [],
+      "description": "The supreme original source of everything, identified as life itself and the cause of all causes (sarva-kāraṇa-kāraṇam).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 9"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 9"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SupremeLord",
+        "Concept_Bhagavan"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṛṣṇa-tattva; identified explicitly as the source and cause of all causes.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_CauseOfAllCauses",
+      "label": "Cause of all causes (sarva-kāraṇa-kāraṇam)",
+      "type": "theological_entity",
+      "aliases": [
+        "ultimate cause",
+        "original source"
+      ],
+      "sanskrit_labels": [
+        "sarva-kāraṇa-kāraṇam"
+      ],
+      "description": "The ultimate original cause of all existence, identified with Kṛṣṇa, per Brahma-saṁhitā 5.1.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 9"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 9"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology",
+        "Scriptural Citation Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SarvaKaranaKaranam"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Scriptural phrase defining Kṛṣṇa as ultimate cause.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LifeFromMatterTheory",
+      "label": "Theory that life comes from matter",
+      "type": "refuted_view",
+      "aliases": [
+        "life born out of matter",
+        "materialistic origin of life"
+      ],
+      "sanskrit_labels": [],
+      "description": "The modern materialistic theory, associated with Darwin's theory, that life originates from matter; refuted by Prabhupāda as false.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 3",
+        "S01 turn 9"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 3",
+        "S01 turn 7",
+        "S01 turn 9"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Materialism",
+        "Concept_DarwinTheory"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Refuted-view concept explicitly identified and rejected.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_730503_MW_LOS_ANGELES_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "the whole world is running on a false theory that life is born out of matter. But that is not a fact.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "The prevailing worldwide theory that life is born out of matter is false and not a fact.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S01 turn 3",
+      "basis_chunk_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; conversational authority.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730503_MW_LOS_ANGELES_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "By logic, by science... we have to make program, go from place to place and invite all big men, all scientists.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "The false theory must be defeated by logic and science through a program of travelling and inviting scientists, because the whole human society is affected by this misleading theory.",
+      "claim_type": "application",
+      "source_text_reference": "S01 turn 5",
+      "basis_chunk_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated preaching application; contextual.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730503_MW_LOS_ANGELES_S01_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "life comes from life. In another sense, life does not come; life is existing.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Life comes from life; more precisely, life does not originate but is eternally existing.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 7",
+      "basis_chunk_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated ontological principle.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730503_MW_LOS_ANGELES_S01_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The matter is generating... it stays for some time, again it is vanished... Matter is not permanent. Matter is changing.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Matter is generated, is maintained for a time, and is then vanished; matter is not permanent but always changing.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 7",
+      "basis_chunk_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; illustrated by body and wood examples.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730503_MW_LOS_ANGELES_S01_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "*Ṣaḍ-vikāra.* Six kinds of changes, matter. Birth... growth, maintenance... by-product... dwindling, then finished.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Matter undergoes six kinds of change (ṣaḍ-vikāra): birth, growth, maintenance, by-product, dwindling, and annihilation.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 7",
+      "basis_chunk_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term named with its six stages.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730503_MW_LOS_ANGELES_S01_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "But life has no such change... Life has no change. The change is outward, material things.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Life itself has no change; apparent birth and death belong to the surrounding matter, not to life, which is changeless.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 7",
+      "basis_chunk_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; jīva-tattva-adjacent, review advised.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730503_MW_LOS_ANGELES_S01_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Matter generates from life, stays for some time, and it is finished.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Matter is generated from life (life is the source of matter), not the reverse.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 7",
+      "basis_chunk_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated inversion of materialist premise.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730503_MW_LOS_ANGELES_S01_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "That is life, Kṛṣṇa, *sarva-kāraṇa-kāraṇam* [Bs. 5.1], cause of all causes.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "The original source being searched for is life, which is Kṛṣṇa, the cause of all causes (sarva-kāraṇa-kāraṇam).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 9",
+      "basis_chunk_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_IC_006"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated with Bs. 5.1 support; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730503_MW_LOS_ANGELES_S01_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Because they are standing on a wrong theory, all their calculations are wrong, and people are suffering. The rascal Darwin's theory... based on this foolish theory, wrong conception of life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Because modern theories such as Darwin's rest on the wrong conception that life comes from matter, their calculations are wrong and people suffer.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S01 turn 9",
+      "basis_chunk_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_730503_MW_LOS_ANGELES_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_T003",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Turn explicitly states claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730503_MW_LOS_ANGELES_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn explicitly states claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730503_MW_LOS_ANGELES_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_T007",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 7",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn explicitly states claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730503_MW_LOS_ANGELES_S01_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_T007",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 7",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn explicitly states claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730503_MW_LOS_ANGELES_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_T007",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 7",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn explicitly states claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730503_MW_LOS_ANGELES_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_T007",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 7",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn explicitly states claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730503_MW_LOS_ANGELES_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_T009",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 9",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn explicitly states claim with scripture.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730503_MW_LOS_ANGELES_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 9",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Bs. 5.1 phrase cited to support the identification of Kṛṣṇa as cause of all causes.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730503_MW_LOS_ANGELES_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_T009",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn explicitly states claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730503_MW_LOS_ANGELES_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_CL_001",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's claim directly refutes the life-from-matter view.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730503_MW_LOS_ANGELES_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_Life",
+      "source_node_type": "Concept",
+      "relationship_type": "DISTINCT_FROM",
+      "target_node_id": "Concept_Matter",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 7",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Segment contrasts changeless life with changing matter.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730503_MW_LOS_ANGELES_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_Matter",
+      "source_node_type": "Concept",
+      "relationship_type": "UNDERGOES",
+      "target_node_id": "Concept_SadVikara",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 7",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Matter stated to undergo the six changes.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730503_MW_LOS_ANGELES_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_Krishna",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_CauseOfAllCauses",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 9",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṛṣṇa identified as sarva-kāraṇa-kāraṇam, cause of all causes.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730503_MW_LOS_ANGELES_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_Matter",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_FROM",
+      "target_node_id": "Concept_Life",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 7",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "\"Matter generates from life\" stated directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "MANIFESTS_FROM reads matter <- life (matter is generated from life).",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730503_MW_LOS_ANGELES_S01_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 7",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Wood analogy illustrates matter's impermanence.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730503_MW_LOS_ANGELES_S01_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_AN_002",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 7",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Dress-change analogy illustrates that only the outer material changes while life does not.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730503_MW_LOS_ANGELES_S01_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_T007",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S01 turn 7",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730503_MW_LOS_ANGELES_S01_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_T009",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn 9",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda quotes Bs. 5.1 phrase in this turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_730503_MW_LOS_ANGELES_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 turns 3, 5, 7, 9 (Prabhupāda teaching)",
+      "canonical_source_reference": "Morning Walk, Los Angeles, May 3, 1973 — Segment 1",
+      "raw_text_pointer": "730503_MW_LOS_ANGELES_S01",
+      "short_evidence_phrase": "life does not come from matter; life is existing; matter generates from life",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct conversational statements by Prabhupāda in the target segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730503_MW_LOS_ANGELES_S01_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 turn 9 — *sarva-kāraṇa-kāraṇam* [Bs. 5.1]",
+      "canonical_source_reference": "Brahma-saṁhitā 5.1",
+      "raw_text_pointer": "730503_MW_LOS_ANGELES_S01 T009",
+      "short_evidence_phrase": "sarva-kāraṇa-kāraṇam — cause of all causes",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit Bs. 5.1 reference marker in transcript.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_CIT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Brahma-saṁhitā",
+      "source_reference": "Bs. 5.1",
+      "citation_text_or_pointer": "sarva-kāraṇa-kāraṇam [Bs. 5.1]",
+      "quoted_text_as_appears": "sarva-kāraṇa-kāraṇam",
+      "quoted_text_iast": "sarva-kāraṇa-kāraṇam",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "the cause of all causes",
+      "citation_marker_text": "[Bs. 5.1]",
+      "appears_in_paragraph_id": "LECTURE_730503_MW_LOS_ANGELES_S01_T009",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_T009"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_Krishna",
+        "Concept_CauseOfAllCauses"
+      ],
+      "normalized_reference_candidate": "BS_5_1",
+      "quoted_source_work_type": "samhita",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "sarva-kāraṇa-kāraṇam",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": "Brahma-saṁhitā",
+      "canonical_passage_candidate_id": "BS_5_1",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BS_5_1"
+      ],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 9",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Phrase and reference marker explicit; partial quote of Bs. 5.1.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_730503_MW_LOS_ANGELES_S01_AN_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "lecture_analogy",
+      "title_or_label": "Wood from a tree (green, then dry, then finished)",
+      "source_domain": "a piece of wood born from a tree",
+      "target_domain": "matter / the material body",
+      "analogy_summary": "As wood is born from a tree, stays green for a time, dries, and is finally finished, so matter takes birth, is maintained, and is annihilated — showing matter's impermanence.",
+      "illustrates_claim_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_Matter",
+        "Concept_SadVikara"
+      ],
+      "source_text_reference": "S01 turn 7",
+      "limitations": "Illustrates impermanence of matter only; does not describe the nature of life, which is changeless.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy stated explicitly.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "LECTURE_730503_MW_LOS_ANGELES_S01_AN_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "lecture_analogy",
+      "title_or_label": "Changing an old dress",
+      "source_domain": "changing a dress when it is too old",
+      "target_domain": "the body being given up when it can no longer be maintained",
+      "analogy_summary": "As one changes a dress when it is too old, the body is given up when it is too old and can no longer be maintained, while life itself continues unchanged.",
+      "illustrates_claim_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_Life",
+        "Concept_Matter"
+      ],
+      "source_text_reference": "S01 turn 7",
+      "limitations": "Points to the body being discarded; does not detail transmigration mechanics, which are outside this segment.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy stated explicitly (\"Just like dress = when it is too old, we change\").",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_730503_MW_LOS_ANGELES_S01_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Life is born out of matter",
+      "view_summary": "The theory that life originates from matter — the materialistic conception, exemplified by Darwin's theory, on which modern science and society run.",
+      "who_or_what_holds_view": "Modern scientists and the prevailing world society; associated with Darwin's theory.",
+      "refuted_by_claim_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_CL_001",
+        "LECTURE_730503_MW_LOS_ANGELES_S01_CL_003",
+        "LECTURE_730503_MW_LOS_ANGELES_S01_CL_007"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_CL_007",
+        "LECTURE_730503_MW_LOS_ANGELES_S01_CL_008"
+      ],
+      "source_text_reference": "S01 turns 3, 7, 9",
+      "refutation_reason": "Life is eternally existing and does not generate; it is matter that is generated (from life) and perishes. The correct original source is life, Kṛṣṇa.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly named as false and refuted in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_730503_MW_LOS_ANGELES_S01_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Ṣaḍ-vikāra — the six transformations of matter",
+      "process_type": "ontological_temporal_sequence",
+      "source_text_reference": "S01 turn 7",
+      "central_claim_id": "LECTURE_730503_MW_LOS_ANGELES_S01_CL_005",
+      "related_concept_ids": [
+        "Concept_Matter",
+        "Concept_SadVikara"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_730503_MW_LOS_ANGELES_S01_PC_001_STEP_001",
+          "step_label": "birth",
+          "step_description": "Matter takes birth (is generated at a certain date).",
+          "source_text_reference": "S01 turn 7",
+          "related_concept_ids": [
+            "Concept_Matter"
+          ],
+          "leads_to_step_id": "LECTURE_730503_MW_LOS_ANGELES_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_730503_MW_LOS_ANGELES_S01_PC_001_STEP_002",
+          "step_label": "growth",
+          "step_description": "Matter grows (as the small body grows).",
+          "source_text_reference": "S01 turn 7",
+          "related_concept_ids": [
+            "Concept_Matter"
+          ],
+          "leads_to_step_id": "LECTURE_730503_MW_LOS_ANGELES_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_730503_MW_LOS_ANGELES_S01_PC_001_STEP_003",
+          "step_label": "maintenance",
+          "step_description": "Matter is maintained for some time.",
+          "source_text_reference": "S01 turn 7",
+          "related_concept_ids": [
+            "Concept_Matter"
+          ],
+          "leads_to_step_id": "LECTURE_730503_MW_LOS_ANGELES_S01_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_730503_MW_LOS_ANGELES_S01_PC_001_STEP_004",
+          "step_label": "by-product",
+          "step_description": "Matter produces by-products.",
+          "source_text_reference": "S01 turn 7",
+          "related_concept_ids": [
+            "Concept_Matter"
+          ],
+          "leads_to_step_id": "LECTURE_730503_MW_LOS_ANGELES_S01_PC_001_STEP_005"
+        },
+        {
+          "step_number": 5,
+          "step_id": "LECTURE_730503_MW_LOS_ANGELES_S01_PC_001_STEP_005",
+          "step_label": "dwindling",
+          "step_description": "Matter dwindles / diminishes.",
+          "source_text_reference": "S01 turn 7",
+          "related_concept_ids": [
+            "Concept_Matter"
+          ],
+          "leads_to_step_id": "LECTURE_730503_MW_LOS_ANGELES_S01_PC_001_STEP_006"
+        },
+        {
+          "step_number": 6,
+          "step_id": "LECTURE_730503_MW_LOS_ANGELES_S01_PC_001_STEP_006",
+          "step_label": "finished (annihilation)",
+          "step_description": "Matter is finished / annihilated.",
+          "source_text_reference": "S01 turn 7",
+          "related_concept_ids": [
+            "Concept_Matter"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Six stages enumerated; standard ṣaḍ-vikāra sequence, with 'by-product' per transcript wording.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_730503_MW_LOS_ANGELES_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "preaching_application",
+      "instruction": "Make a program to go from place to place, invite the big men and scientists, and defeat the misleading theory that life comes from matter using logic and science.",
+      "basis_claim_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_LifeFromMatterTheory"
+      ],
+      "source_text_reference": "S01 turn 5",
+      "application_domains": [
+        "preaching_content",
+        "devotee_training"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "application_only",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct instruction to the devotees present; contextual to the mission.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_730503_MW_LOS_ANGELES_S01_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Understand and be able to prove in all respects that life does not come from matter; rather, matter is generated from life.",
+      "basis_claim_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_CL_003",
+        "LECTURE_730503_MW_LOS_ANGELES_S01_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_Life",
+        "Concept_Matter"
+      ],
+      "source_text_reference": "S01 turn 7",
+      "application_domains": [
+        "study_material",
+        "preaching_content",
+        "science_preaching"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "application_only",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "\"In all respects we have to prove that life does not come from matter\" — an understanding/proving directive.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [],
+  "domain_tags": [
+    "Ontology",
+    "Jiva-tattva",
+    "Theology / Bhagavat-tattva",
+    "Comparative Philosophy",
+    "Modern Commentary Layer",
+    "Preaching and Mission Layer",
+    "Scriptural Citation Layer",
+    "Philology and Sanskrit Semantics",
+    "Consciousness Studies"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_730503_MW_LOS_ANGELES_S01_SV_001",
+      "topic": "Kṛṣṇa-tattva",
+      "detail": "Identification of Kṛṣṇa as the original source / life / cause of all causes (CL_008) is Kṛṣṇa-tattva sensitive and carries senior_review_required.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "LECTURE_730503_MW_LOS_ANGELES_S01_SV_002",
+      "topic": "jīva-tattva / nature of life",
+      "detail": "Claims that life is changeless and matter is generated from life (CL_006, CL_007) touch jīva-tattva; conversational authority (P0C) cannot define siddhānta.",
+      "senior_review_required": false,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "stories_or_events",
+      "layer_or_field": "stories_or_events",
+      "description": "This target segment contains no narrated incident, episode, or anecdote. (The jackal story and other anecdotes occur in later segments S05/S06, which are read-only context and out of scope.)",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "No timestamps supplied in the input; timestamp_status is PENDING_ALIGNMENT. Stable segment-prefixed IDs used so later alignment needs no re-extraction.",
+      "impact": "low",
+      "action_required": "align_timestamps_later"
+    },
+    {
+      "gap_type": "answer_nodes",
+      "layer_or_field": "answer_nodes",
+      "description": "No formal audience Q&A answer pair fully contained in-segment; Brahmānanda's 'Some program?' is a clarification question modeled as a question node, and Prabhupāda's subsequent teaching answers it loosely.",
+      "impact": "low",
+      "action_required": "none"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Kṛṣṇa-tattva and jīva-tattva content present (CL_006, CL_007, CL_008; Concept_Krishna, Concept_CauseOfAllCauses). Senior review advised on flagged nodes.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "Input speaker_turns carried authority_code P0B for Prabhupāda turns, but the lecture is a Morning Walk (MW) whose manifest authority is P0C (can_define_siddhanta:false). Per the governing authority-inheritance rule, Prabhupāda nodes were emitted as P0C, not P0B. Recorded in repair_log.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "SCRIPT_TYPE_NOTE",
+      "detail": "quoting_context_authority_code on the scriptural_source_node left null because the schema enum allows only P0B|null, but the true quoting context for this Morning Walk is P0C. Flagged for registry handling.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "INFERRED_RELATIONSHIP",
+      "detail": "Concept-to-concept edges (DISTINCT_FROM, MANIFESTS_FROM, IS_DEFINED_BY, UNDERGOES) were scoped to what Prabhupāda states in the segment; directions validated.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": true,
+    "warnings": [
+      "Authority demotion P0B->P0C applied for MW segment per inheritance rule."
+    ]
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 5,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 6,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [
+      "Authority inheritance: MW segment forced to P0C despite input turns carrying P0B."
+    ],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "NOT_APPLICABLE",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "quoting_context_authority_code null due to schema enum limitation (P0C not representable)."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_730503_MW_LOS_ANGELES_S01_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "730503_MW_LOS_ANGELES_S01_T006",
+      "question_text_or_pointer": "Some program? (Brahmānanda, clarifying Prabhupāda's 'how to make this?')",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turn 6",
+      "confidence_score_percent": 75,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Short clarifying response; function inferred from context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_730503_MW_LOS_ANGELES_S01_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730503_MW_LOS_ANGELES_S01"
+      ],
+      "answered_by_turn_id": "730503_MW_LOS_ANGELES_S01_T007",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_730503_MW_LOS_ANGELES_S01_CL_003",
+        "LECTURE_730503_MW_LOS_ANGELES_S01_CL_004",
+        "LECTURE_730503_MW_LOS_ANGELES_S01_CL_005"
+      ],
+      "answer_scope": "general_teaching",
+      "source_text_reference": "S01 turn 7",
+      "confidence_score_percent": 78,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's teaching turn develops the substance of the 'program' rather than a crisp direct answer; authority P0C per MW inheritance.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_730503_MW_LOS_ANGELES_S01_XS_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_CL_002",
+      "to_segment_id": "730503_MW_LOS_ANGELES_S02",
+      "to_reference_hint": "S02 continues 'So we have to challenge, protest, defeat... Make program how to do it.'",
+      "evidence_span_or_pointer": "S01 turn 5 'we have to make program' continues into S02 'we have to challenge, protest, defeat'.",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear thematic and verbal continuation into the next segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_730503_MW_LOS_ANGELES_S01_XS_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_730503_MW_LOS_ANGELES_S01_CL_008",
+      "to_segment_id": "730503_MW_LOS_ANGELES_S04",
+      "to_reference_hint": "S04 repeats 'Sarva-kāraṇa-kāraṇam [Bs. 5.1]' when discussing accepting Kṛṣṇa as original source of life.",
+      "evidence_span_or_pointer": "sarva-kāraṇa-kāraṇam recurs in S04 in the read-only context.",
+      "confidence_score_percent": 78,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Same scriptural phrase and life-as-source theme recur later.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "Nothing unrepresentable by the current schema/domains; the 'life from matter vs life as origin' debate maps cleanly onto Ontology + Modern Commentary Layer + refuted_views.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_730503_MW_LOS_ANGELES_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept IDs use canonical global-registry form (Concept_*) per P0.5 and are merge_candidates; all segment-specific objects use the LECTURE_730503_MW_LOS_ANGELES_S01_ prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "REL_014 (MANIFESTS_FROM: matter manifests from life) — confirm direction semantics in registry."
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "life does not come from matter / matter generates from life",
+        "risk_level": "low",
+        "handling": "Consistent with Vaiṣṇava siddhānta; kept as P0C supporting claim, not siddhānta-defining."
+      },
+      {
+        "phrase": "That is life, Kṛṣṇa, sarva-kāraṇa-kāraṇam, cause of all causes",
+        "risk_level": "medium",
+        "handling": "Kṛṣṇa-tattva; flagged senior_review_required and backed by Bs. 5.1 citation."
+      }
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": null,
+    "notes": "No theologically unsafe statement; sensitivity is from Kṛṣṇa-tattva / jīva-tattva content, flagged accordingly."
+  },
+  "repair_log": [
+    {
+      "issue_type": "wrong_id_prefix",
+      "original_value": "input speaker_turn authority_code: P0B (Prabhupāda turns)",
+      "corrected_value": "P0C (SRILA_PRABHUPADA_PRIMARY)",
+      "reason": "Governing authority-inheritance rule: Morning Walk (MW) manifest authority is P0C, can_define_siddhanta false. P0B must not be emitted for MW units. Demoted on all Prabhupāda nodes.",
+      "review_required": true
+    }
+  ],
+  "postprocessing_status": "AUTO_REPAIRS_APPLIED_NEEDS_REVIEW",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Confirm MW authority demotion P0B->P0C is the intended corpus policy (input manifest and the governing rule disagreed with the input speaker_turns).",
+      "Resolve schema limitation: quoting_context_authority_code cannot express P0C (only P0B|null)."
+    ],
+    "minor_improvements": [
+      "Align timestamps when available.",
+      "Normalize Brahma-saṁhitā 5.1 citation against the citation registry."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

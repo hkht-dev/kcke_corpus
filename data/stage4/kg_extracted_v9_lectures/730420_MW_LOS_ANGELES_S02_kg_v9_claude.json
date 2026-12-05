@@ -1,0 +1,3240 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "730420_MW_LOS_ANGELES_S02",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "730420_MW_LOS_ANGELES_S02",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "730420_MW_LOS_ANGELES.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_730420_MW_LOS_ANGELES_S02",
+    "lecture_id": "730420_MW_LOS_ANGELES",
+    "title": "Morning Walk",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "730420_MW_LOS_ANGELES_S02",
+    "segment_index": 2,
+    "total_segments": 6,
+    "previous_segment_id": "730420_MW_LOS_ANGELES_S01",
+    "next_segment_id": "730420_MW_LOS_ANGELES_S03",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 730420_MW_LOS_ANGELES_S02>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 730420_MW_LOS_ANGELES_S02>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "metadata",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 85,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": "Morning Walk",
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with quoted Sanskrit verses (Śrīmad-Bhāgavatam, Śrī Īśopaniṣad) in IAST.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); Karandhara and Svarūpa Dāmodara (devotees/audience)",
+    "section_type": "lecture_segment",
+    "date": "1973-04-20",
+    "place": "Los Angeles",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "730420_MW_LOS_ANGELES / segment S02",
+    "canonical_source_reference": "Morning Walk, Los Angeles, April 20, 1973 — segment 2",
+    "raw_text_ref": "730420_MW_LOS_ANGELES_S02 target segment",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": "730420_MW_LOS_ANGELES.txt",
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": "KCKE pipeline",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "730420_MW_LOS_ANGELES",
+    "lecture_title": "Morning Walk",
+    "date_iso": "1973-04-20",
+    "location": "Los Angeles",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "730420_MW_LOS_ANGELES_S02",
+    "segment_index": 2,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "See target segment markers in source (pointer-only to avoid duplication).",
+    "verse_refs": [
+      "SB_1_2_14",
+      "SB_2_1_4"
+    ],
+    "segment_discussed_refs": [
+      "SB_1_2_14",
+      "SB_2_1_4",
+      "ISO_INVOCATION"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "730420_MW_LOS_ANGELES_S02_T000",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Just like when you, in the aeroplane... Still they're proud = 'Yes, in the future we shall do it.' [SB 1.2.14 and SB 2.1.4 quoted] They have discovered so many... You are less intelligent than the birds.",
+        "source_text_reference": "S02 opening Prabhupāda monologue (continuation from S01)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730420_MW_LOS_ANGELES_S02_T001",
+        "speaker": "Karandhara",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "The ants also can walk.",
+        "source_text_reference": "S02 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730420_MW_LOS_ANGELES_S02_T003",
+        "speaker": "Karandhara",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "The ants, thousands of them, without colliding. But the cars, they're always colliding.",
+        "source_text_reference": "S02 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730420_MW_LOS_ANGELES_S02_T005",
+        "speaker": "Svarūpa Dāmodara",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "The living entities, when the soul is inside a body, they're much more flexible than the aeroplanes or cars that are made by the scientists.",
+        "source_text_reference": "S02 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730420_MW_LOS_ANGELES_S02_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. The aeroplane wings, they're fixed up. But the bird wings, he can do like this... where is the credit? It is already there---many millions and thousands.",
+        "source_text_reference": "S02 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730420_MW_LOS_ANGELES_S02_T007",
+        "speaker": "Svarūpa Dāmodara",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "In physical sciences, there's a branch called thermodynamics... the second law, it is stated that the energy of the universe is constant. Just like in the Śrī Īśopaniṣad, the Invocation, pūrṇa...",
+        "source_text_reference": "S02 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730420_MW_LOS_ANGELES_S02_T008",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. Pūrṇāt pūrṇam udacyate, pūrṇasya pūrṇam ādāya pūrṇam evāvaśiṣyate [Īśo Invocation].",
+        "source_text_reference": "S02 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730420_MW_LOS_ANGELES_S02_T009",
+        "speaker": "Svarūpa Dāmodara",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "On the other hand, the second law says that the entropy, that means the randomness of all natural, spontaneously occurring natural processes, always increase.",
+        "source_text_reference": "S02 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730420_MW_LOS_ANGELES_S02_T010",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "But... Thing is that they are studying the laws very nicely... But they should appreciate at the same time = Who made such subtle laws... We study the law-maker also... as soon as we accept law-maker, we have to accept that He's a person, He has got brain; therefore He can make laws.",
+        "source_text_reference": "S02 turn 10",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "730420_MW_LOS_ANGELES_S02",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02",
+      "node_type": "LectureSegment",
+      "label": "Morning Walk LA 1973-04-20 — Segment 2",
+      "work_id": "730420_MW_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "parent_node_id": "730420_MW_LOS_ANGELES",
+      "source_text_reference": "Full target segment S02",
+      "canonical_source_reference": "Morning Walk, Los Angeles, April 20, 1973 — segment 2",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment boundaries explicit from markers.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02_T000",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda opening monologue (aeroplane / birds / scientists)",
+      "work_id": "730420_MW_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 0,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_1_2_14",
+        "SB_2_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "parent_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02",
+      "source_text_reference": "S02 opening Prabhupāda monologue",
+      "canonical_source_reference": "Morning Walk LA 1973-04-20, seg 2, opening turn",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda is clearly the speaker continuing from S01.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02_T010",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — study the law-maker, not only the laws",
+      "work_id": "730420_MW_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 10,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "parent_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02",
+      "source_text_reference": "S02 turn 10",
+      "canonical_source_reference": "Morning Walk LA 1973-04-20, seg 2, turn 10",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_730420_MW_LOS_ANGELES_S02_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Just like when you, in the aeroplane... when your aeroplane is in danger, nobody can save you. You have to save yourself... Similarly, we have to save ourself individually by Kṛṣṇa consciousness.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "parent_ref": "LECTURE_730420_MW_LOS_ANGELES_S02_T000",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "Aeroplane-in-danger analogy: no one else can save you; one must save oneself individually, through Kṛṣṇa consciousness.",
+      "source_text_reference": "S02 opening monologue",
+      "summary": "Salvation must be achieved individually by Kṛṣṇa consciousness, as when one's aeroplane is in danger no one else can save you.",
+      "answers_questions": [
+        "How is spiritual salvation attained?"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated analogy and conclusion; conversational tier limits doctrinal weight.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730420_MW_LOS_ANGELES_S02_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Will the material advancement of knowledge can save anyone from death?... Real problem, duḥkha-doṣānudarśanam, real problem is birth, death, old age and disease... They'll bluff, 'Yes, in the future we shall do.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "parent_ref": "LECTURE_730420_MW_LOS_ANGELES_S02_T000",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "MODERN_CRITIQUE",
+      "chunk_text_or_pointer": "Material scientific advancement cannot save anyone from death; the real problems are birth, death, old age and disease; scientists merely bluff about future solutions.",
+      "source_text_reference": "S02 opening monologue",
+      "summary": "Material science cannot solve the real problems of birth, death, old age and disease.",
+      "answers_questions": [
+        "Can material science conquer death?"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer",
+        "Eschatology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_CL_001",
+        "LECTURE_730420_MW_LOS_ANGELES_S02_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_REL_010"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly and clearly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730420_MW_LOS_ANGELES_S02_IC_003",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": true,
+      "no_claim_extracted_reason": "Citation chunk; verses quoted, claims are modeled on the surrounding teaching chunks.",
+      "original_text_language_code": "sa",
+      "original_text_or_pointer": "Tasmād ekena manasā bhagavān ... śrotavyaḥ kīrtitavyaś ca smartavyaś ca nityaś ca (SB 1.2.14); dehāpatya-kalatrādiṣv ātma-sainyeṣv asatsv api (SB 2.1.4).",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_14",
+        "SB_2_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "parent_ref": "LECTURE_730420_MW_LOS_ANGELES_S02_T000",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Quotation of SB 1.2.14 and SB 2.1.4 within the opening monologue.",
+      "source_text_reference": "S02 opening monologue",
+      "summary": "Prabhupāda quotes SB 1.2.14 (one should hear, chant and remember the Lord) and SB 2.1.4 (one is mad even seeing the family/soldiers cannot save him).",
+      "answers_questions": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [],
+      "relationship_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_REL_007",
+        "LECTURE_730420_MW_LOS_ANGELES_S02_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Verses quoted partially/colloquially in the walk; references supplied in text.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730420_MW_LOS_ANGELES_S02_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Can they fly like the birds are flying, all together? There is no collision... They haven't got even intelligence like the birds, and they're proud... You are less intelligent than the birds.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "parent_ref": "LECTURE_730420_MW_LOS_ANGELES_S02_T000",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Birds fly together at full force without collision, which scientists cannot arrange; so-called advanced humans are less intelligent than the birds yet proud.",
+      "source_text_reference": "S02 opening monologue",
+      "summary": "Humans proud of scientific intelligence are in fact less intelligent than birds that fly in flocks without collision.",
+      "answers_questions": [
+        "Is modern scientific man truly the most intelligent?"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer",
+        "Anthropology of Life Forms"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_REL_003",
+        "LECTURE_730420_MW_LOS_ANGELES_S02_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated with illustrative example.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730420_MW_LOS_ANGELES_S02_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "The aeroplane wings, they're fixed up. But the bird wings, he can do like this... where is the credit? It is already there---many millions and thousands.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "parent_ref": "LECTURE_730420_MW_LOS_ANGELES_S02_T006",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "Aeroplane wings are fixed while a bird's wings are flexible; this flexibility is already provided by nature in millions of beings, so scientists deserve no credit.",
+      "source_text_reference": "S02 turn 6",
+      "summary": "The flexible design of the bird's wing is already present in nature; scientists copying it deserve no credit.",
+      "answers_questions": [
+        "Who deserves credit for intelligent design in nature?"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Theology / Bhagavat-tattva"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_REL_014"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear comparison stated by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730420_MW_LOS_ANGELES_S02_IC_006",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "sa",
+      "original_text_or_pointer": "Pūrṇāt pūrṇam udacyate, pūrṇasya pūrṇam ādāya pūrṇam evāvaśiṣyate [Īśo Invocation].",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "ISO_INVOCATION"
+      ],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "parent_ref": "LECTURE_730420_MW_LOS_ANGELES_S02_T008",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Prabhupāda affirms the Īśopaniṣad Invocation (the complete whole produces complete wholes yet remains complete) in connection with the scientific conservation-of-energy principle raised by the devotee.",
+      "source_text_reference": "S02 turn 8",
+      "summary": "The Īśopaniṣad invocation on completeness is cited affirming the devotee's parallel with conservation of energy.",
+      "answers_questions": [
+        "Does Vedic knowledge anticipate the conservation principle?"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse cited directly; the scientific parallel is partly the devotee's framing.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730420_MW_LOS_ANGELES_S02_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "They are studying the laws very nicely... But they should appreciate... Who made such subtle laws... We do not only study the laws and appreciate it, but we study the law-maker also... as soon as we accept law-maker, we have to accept that He's a person, He has got brain; therefore He can make laws.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "parent_ref": "LECTURE_730420_MW_LOS_ANGELES_S02_T010",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Scientists study the laws of nature well but fail to recognize the law-maker; our philosophy studies the law-maker too; since there is a law-maker He must be a person with intelligence who can make laws.",
+      "source_text_reference": "S02 turn 10",
+      "summary": "The defect of scientists is studying nature's laws while ignoring the law-maker, who must be a person with a brain.",
+      "answers_questions": [
+        "What is the defect of modern science?",
+        "What follows from accepting a law-maker?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Epistemology",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_CL_005",
+        "LECTURE_730420_MW_LOS_ANGELES_S02_CL_006",
+        "LECTURE_730420_MW_LOS_ANGELES_S02_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_REL_004",
+        "LECTURE_730420_MW_LOS_ANGELES_S02_REL_005",
+        "LECTURE_730420_MW_LOS_ANGELES_S02_REL_011"
+      ],
+      "process_chain_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_PC_001"
+      ],
+      "instruction_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central teaching, clearly stated; touches Kṛṣṇa/Bhagavān-tattva so senior review flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_730420_MW_LOS_ANGELES_S02_ST_duhkhadosanudarsanam",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "duḥkha-doṣānudarśanam",
+      "legacy_transliteration": null,
+      "base_form": "duḥkha-doṣa-anudarśana",
+      "english_gloss": "perceiving the faults/miseries (of birth, death, old age, disease)",
+      "grammar_note": "Compound; used by Prabhupāda to name the real problems of life (cf. BG 13.9).",
+      "source_text_reference": "S02 opening monologue",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_FourfoldMiseries"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Term spoken as a phrase; canonical verse source not explicitly cited.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_730420_MW_LOS_ANGELES_S02_ST_purna",
+      "applies_to_verse_ids": [
+        "ISO_INVOCATION"
+      ],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "pūrṇa",
+      "legacy_transliteration": null,
+      "base_form": "pūrṇa",
+      "english_gloss": "complete, full, whole",
+      "grammar_note": "Key term of the Īśopaniṣad Invocation cited.",
+      "source_text_reference": "S02 turn 8",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_CompleteWholeness"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly cited from Īśopaniṣad invocation.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_KrishnaConsciousness",
+      "label": "Kṛṣṇa consciousness",
+      "type": "practice",
+      "aliases": [
+        "KC"
+      ],
+      "sanskrit_labels": [],
+      "description": "The process of individual God consciousness by which one saves oneself from material danger and the repetition of birth and death.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 opening monologue"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_INS_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaConsciousness",
+        "Concept_DevotionalService"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Central concept, explicitly named.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialScientificAdvancement",
+      "label": "Material/scientific advancement",
+      "type": "modern_concept",
+      "aliases": [
+        "material advancement of knowledge",
+        "advancement of science"
+      ],
+      "sanskrit_labels": [],
+      "description": "Modern material and scientific progress, which Prabhupāda critiques as unable to solve the real problems of life.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 opening monologue"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialScience",
+        "Concept_ModernCivilization"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly discussed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FourfoldMiseries",
+      "label": "Birth, death, old age and disease",
+      "type": "ontological_entity",
+      "aliases": [
+        "real problems of life",
+        "janma-mṛtyu-jarā-vyādhi"
+      ],
+      "sanskrit_labels": [],
+      "description": "The four real miseries of material existence identified by Prabhupāda as the true problems that material science cannot solve.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 opening monologue"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_ST_duhkhadosanudarsanam"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Eschatology",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FourfoldMiseries",
+        "Concept_BirthDeathOldAgeDisease"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly enumerated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LawsOfNature",
+      "label": "Laws of nature",
+      "type": "domain_concept",
+      "aliases": [
+        "subtle laws",
+        "laws of the universe"
+      ],
+      "sanskrit_labels": [],
+      "description": "The subtle, precise regularities governing the material universe, which scientists study but which (per Prabhupāda) presuppose a law-maker.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 10"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_INS_002"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_LawsOfNature",
+        "Concept_Prakriti"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Central subject of the teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SupremeLordAsLawMaker",
+      "label": "Supreme Lord as the law-maker (a person with intelligence)",
+      "type": "theological_entity",
+      "aliases": [
+        "law-maker",
+        "God the person",
+        "Bhagavān"
+      ],
+      "sanskrit_labels": [],
+      "description": "The Supreme Lord understood as the personal intelligent maker of the subtle laws of nature; because laws require a maker, He must be a person with a brain.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 10"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_INS_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SupremeLord",
+        "Concept_Bhagavan",
+        "Concept_Krishna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly taught; Bhagavān/Kṛṣṇa-tattva sensitivity requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PoorFundOfKnowledge",
+      "label": "Poor fund of knowledge",
+      "type": "modern_concept",
+      "aliases": [
+        "defect of the atheistic scientist"
+      ],
+      "sanskrit_labels": [],
+      "description": "The epistemic defect of studying nature's laws while failing to appreciate the law-maker behind them.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 10"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_PoorFundOfKnowledge"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Phrase explicitly used.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_CompleteWholeness",
+      "label": "Completeness (pūrṇa) of the Absolute Whole",
+      "type": "theological_entity",
+      "aliases": [
+        "pūrṇa",
+        "the complete whole"
+      ],
+      "sanskrit_labels": [
+        "pūrṇa"
+      ],
+      "description": "The Vedic principle that the Complete Whole produces complete wholes yet remains complete, cited in connection with conservation of energy.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 8"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_ST_purna"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Scriptural Citation Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_CompleteWhole",
+        "Concept_Purna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Cited verse; scientific parallel partly from devotee.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_GodGivenInnateIntelligence",
+      "label": "God-given innate intelligence of living beings",
+      "type": "domain_concept",
+      "aliases": [
+        "natural intelligence of birds",
+        "inborn ability"
+      ],
+      "sanskrit_labels": [],
+      "description": "The innate, nature-provided intelligence of living beings (e.g. birds flying in formation) that exceeds scientific contrivance and is already present in millions of creatures.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 opening monologue",
+        "S02 turn 6"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_IC_004",
+        "LECTURE_730420_MW_LOS_ANGELES_S02_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_InnateIntelligence"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Illustrated by bird/ant examples.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_730420_MW_LOS_ANGELES_S02_CL_001",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Will the material advancement of knowledge can save anyone from death? Is it possible?... Past, present, future, never they will be able to help.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "claim_text": "Material/scientific advancement cannot save anyone from death and cannot solve the real problems of life.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S02 opening monologue",
+      "basis_chunk_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730420_MW_LOS_ANGELES_S02_CL_002",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "we have to save ourself individually by Kṛṣṇa consciousness.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "claim_text": "One must save oneself individually through Kṛṣṇa consciousness, since no external material arrangement can save a person in danger.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 opening monologue",
+      "basis_chunk_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; conversational-tier source.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730420_MW_LOS_ANGELES_S02_CL_003",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "real problem is birth, death, old age and disease.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "claim_text": "The real problems of life are birth, death, old age and disease.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 opening monologue",
+      "basis_chunk_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly enumerated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730420_MW_LOS_ANGELES_S02_CL_004",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "You are less intelligent than the birds... Can the scientists arrange flying like that? Immediately, they'll be all smashed.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "claim_text": "Human beings proud of scientific intelligence are in fact less intelligent than birds, which fly in flocks at full force without collision — an ability already provided by nature.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S02 opening monologue and turn 6",
+      "basis_chunk_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_IC_004",
+        "LECTURE_730420_MW_LOS_ANGELES_S02_IC_005"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated with examples.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730420_MW_LOS_ANGELES_S02_CL_005",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "they should appreciate that who has made this law. That is their defect... They cannot appreciate that there is a law-maker of these subtle laws.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "claim_text": "Scientists study the laws of nature well but their defect is that they fail to appreciate the law-maker behind those laws.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 turn 10",
+      "basis_chunk_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_IC_007"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly stated central point.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730420_MW_LOS_ANGELES_S02_CL_006",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "as soon as we accept law-maker, we have to accept that He's a person, He has got brain; therefore He can make laws.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "claim_text": "Because there must be a law-maker behind the subtle laws of nature, the law-maker must be a person possessing intelligence (a 'brain'), by which He can make laws.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 turn 10",
+      "basis_chunk_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_IC_007"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly reasoned; Bhagavān personhood sensitivity flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730420_MW_LOS_ANGELES_S02_CL_007",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "They are left, poor fund of knowledge... That is called poor fund of knowledge.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "claim_text": "Failing to appreciate the law-maker is a sign of a 'poor fund of knowledge.'",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 turn 10",
+      "basis_chunk_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_IC_007"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Phrase explicitly used.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730420_MW_LOS_ANGELES_S02_CL_008",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "Yes. Pūrṇāt pūrṇam udacyate, pūrṇasya pūrṇam ādāya pūrṇam evāvaśiṣyate.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "ISO_INVOCATION"
+      ],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "claim_text": "The Īśopaniṣad invocation — the Complete Whole produces complete wholes yet remains complete — is affirmed in connection with the scientific conservation-of-energy principle.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 turn 8",
+      "basis_chunk_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_IC_006"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_EV_004"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse affirmed by Prabhupāda; the scientific parallel is partly the devotee's framing.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_730420_MW_LOS_ANGELES_S02_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02_T000",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S02 opening monologue",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730420_MW_LOS_ANGELES_S02_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02_T010",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S02 turn 10",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730420_MW_LOS_ANGELES_S02_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02_T000",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 opening monologue",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states this claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730420_MW_LOS_ANGELES_S02_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02_T010",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 10",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda states this claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730420_MW_LOS_ANGELES_S02_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02_T010",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 10",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states this claim; Bhagavān-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730420_MW_LOS_ANGELES_S02_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 opening monologue",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy explicitly illustrates the individual-salvation claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730420_MW_LOS_ANGELES_S02_REL_007",
+      "applies_to_verse_ids": [
+        "SB_1_2_14"
+      ],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02_T000",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S02 opening monologue",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse partially quoted with reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730420_MW_LOS_ANGELES_S02_REL_008",
+      "applies_to_verse_ids": [
+        "SB_2_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02_T000",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02_CIT_002",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S02 opening monologue",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse partially quoted with reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730420_MW_LOS_ANGELES_S02_REL_009",
+      "applies_to_verse_ids": [
+        "ISO_INVOCATION"
+      ],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02_CIT_003",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 8",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_EV_004"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse cited affirming the completeness principle.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730420_MW_LOS_ANGELES_S02_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02_CL_001",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S02 opening monologue",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim explicitly refutes scientific optimism about conquering death.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730420_MW_LOS_ANGELES_S02_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02_CL_005",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02_RV_002",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S02 turn 10",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim refutes the view that nature's laws operate without a law-maker.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730420_MW_LOS_ANGELES_S02_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "Concept_LawsOfNature",
+      "source_node_type": "Concept",
+      "relationship_type": "ESTABLISHED_BY",
+      "target_node_id": "Concept_SupremeLordAsLawMaker",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn 10",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the subtle laws are made by the law-maker.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730420_MW_LOS_ANGELES_S02_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02_AN_003",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 opening monologue",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Birds-flying comparison illustrates the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730420_MW_LOS_ANGELES_S02_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02_AN_002",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "Concept_GodGivenInnateIntelligence",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn 6",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Bird-wing analogy illustrates nature-given intelligence.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730420_MW_LOS_ANGELES_S02_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "Concept_MaterialScientificAdvancement",
+      "source_node_type": "Concept",
+      "relationship_type": "CANNOT_REMOVE",
+      "target_node_id": "Concept_FourfoldMiseries",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 opening monologue",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly asserted that science cannot save from death.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730420_MW_LOS_ANGELES_S02_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "Concept_KrishnaConsciousness",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_SupremeLordAsLawMaker",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 opening monologue and turn 10",
+      "evidence_type": "INFERRED_FROM_SOURCE",
+      "evidence_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 65,
+      "confidence_band": "low",
+      "confidence_reason": "Inferred linkage between KC and realizing the personal Lord-law-maker; not explicitly joined in this segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Inferred connective edge; flagged INFERRED_RELATIONSHIP.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730420_MW_LOS_ANGELES_S02_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "Concept_MaterialScientificAdvancement",
+      "source_node_type": "Concept",
+      "relationship_type": "EXHIBITS",
+      "target_node_id": "Concept_PoorFundOfKnowledge",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn 10",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda calls the scientists' defect a poor fund of knowledge.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730420_MW_LOS_ANGELES_S02_REL_018",
+      "applies_to_verse_ids": [
+        "ISO_INVOCATION"
+      ],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02_T008",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02_CIT_003",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S02 turn 8",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Invocation quoted in full.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730420_MW_LOS_ANGELES_S02_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "Concept_CompleteWholeness",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_ATTRIBUTE_OF",
+      "target_node_id": "Concept_SupremeLordAsLawMaker",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn 8",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_EV_004"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 68,
+      "confidence_band": "low",
+      "confidence_reason": "Inferred attribution of completeness to the Lord; the invocation describes the Absolute Whole.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Inferred; flagged INFERRED_RELATIONSHIP.",
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_730420_MW_LOS_ANGELES_S02_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S02 opening monologue",
+      "canonical_source_reference": "Morning Walk LA 1973-04-20, seg 2",
+      "raw_text_pointer": "Will the material advancement of knowledge can save anyone from death?... real problem is birth, death, old age and disease.",
+      "short_evidence_phrase": "material advancement cannot save from death",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Directly spoken.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730420_MW_LOS_ANGELES_S02_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S02 opening monologue",
+      "canonical_source_reference": "Morning Walk LA 1973-04-20, seg 2",
+      "raw_text_pointer": "we have to save ourself individually by Kṛṣṇa consciousness.",
+      "short_evidence_phrase": "save oneself individually by Kṛṣṇa consciousness",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly spoken.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730420_MW_LOS_ANGELES_S02_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S02 turn 10",
+      "canonical_source_reference": "Morning Walk LA 1973-04-20, seg 2, turn 10",
+      "raw_text_pointer": "We do not only study the laws and appreciate it, but we study the law-maker also... He's a person, He has got brain; therefore He can make laws.",
+      "short_evidence_phrase": "study the law-maker; He is a person with a brain",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Directly spoken central teaching; Bhagavān-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730420_MW_LOS_ANGELES_S02_EV_004",
+      "applies_to_verse_ids": [
+        "ISO_INVOCATION"
+      ],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S02 turn 8",
+      "canonical_source_reference": "Śrī Īśopaniṣad, Invocation",
+      "raw_text_pointer": "Pūrṇāt pūrṇam udacyate, pūrṇasya pūrṇam ādāya pūrṇam evāvaśiṣyate.",
+      "short_evidence_phrase": "the complete whole produces complete wholes yet remains complete",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse cited directly by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730420_MW_LOS_ANGELES_S02_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S02 opening monologue and turn 6",
+      "canonical_source_reference": "Morning Walk LA 1973-04-20, seg 2",
+      "raw_text_pointer": "Can they fly like the birds... There is no collision... the bird wings, he can do like this... It is already there---many millions and thousands.",
+      "short_evidence_phrase": "birds fly without collision; nature already provides flexible wings",
+      "evidence_type": "ANALOGY_BASED",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly spoken illustrative example.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02_CIT_001",
+      "applies_to_verse_ids": [
+        "SB_1_2_14"
+      ],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "citation_scope": "lecture_segment",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 1.2.14",
+      "citation_text_or_pointer": "Tasmād ekena manasā bhagavān hari[sa]... śrotavyaḥ kīrtitavyaś ca smartavyaś ca nityaś ca",
+      "quoted_text_as_appears": "Tasmād ekena manasā bhagavān harisa[?] śrotavyaḥ kīrtitavyaś ca smartavyaś ca nityaś ca",
+      "quoted_text_iast": "tasmād ekena manasā bhagavān sātvatāṁ patiḥ / śrotavyaḥ kīrtitavyaś ca dhyeyaḥ pūjyaś ca nityadā",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "SB 1.2.14",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_T000"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaConsciousness"
+      ],
+      "normalized_reference_candidate": "SB_1_2_14",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (with Śrīla Prabhupāda's translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "tasmād ekena manasā",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_1_2_14",
+      "linked_prabhupada_translation_node_candidate_id": "SB_1_2_14_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_1_2_14_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 80,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S02 opening monologue",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse quoted colloquially/partially; reference supplied. Transcript wording is a loose rendition.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02_CIT_002",
+      "applies_to_verse_ids": [
+        "SB_2_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "citation_scope": "lecture_segment",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 2.1.4",
+      "citation_text_or_pointer": "Dehāpatya kalatradiṣv ātma-sainyeṣv asatsv api",
+      "quoted_text_as_appears": "Dehāpatya kalatradiṣv ātma-sainyeṣv asatsv api",
+      "quoted_text_iast": "dehāpatya-kalatrādiṣv ātma-sainyeṣv asatsv api / teṣāṁ pramatto nidhanaṁ paśyann api na paśyati",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "SB 2.1.4",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_T000"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_MaterialScientificAdvancement"
+      ],
+      "normalized_reference_candidate": "SB_2_1_4",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (with Śrīla Prabhupāda's translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "dehāpatya-kalatrādiṣv",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_2_1_4",
+      "linked_prabhupada_translation_node_candidate_id": "SB_2_1_4_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_2_1_4_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 82,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S02 opening monologue",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse quoted (first line) with reference; continuation of quote begun in S01.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02_CIT_003",
+      "applies_to_verse_ids": [
+        "ISO_INVOCATION"
+      ],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrī Īśopaniṣad",
+      "source_reference": "Śrī Īśopaniṣad, Invocation (Mantra)",
+      "citation_text_or_pointer": "Pūrṇāt pūrṇam udacyate, pūrṇasya pūrṇam ādāya pūrṇam evāvaśiṣyate",
+      "quoted_text_as_appears": "Pūrṇāt pūrṇam udacyate, pūrṇasya pūrṇam ādāya pūrṇam evāvaśiṣyate",
+      "quoted_text_iast": "pūrṇam adaḥ pūrṇam idaṁ pūrṇāt pūrṇam udacyate / pūrṇasya pūrṇam ādāya pūrṇam evāvaśiṣyate",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "The Complete Whole produces complete wholes; even taking a complete whole from the Complete Whole, the Complete Whole remains complete.",
+      "citation_marker_text": "[Īśo Invocation]",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_T008"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_CompleteWholeness",
+        "Concept_SupremeLordAsLawMaker"
+      ],
+      "normalized_reference_candidate": "ISO_INVOCATION",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda translation/purport of Īśopaniṣad",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "pūrṇam adaḥ pūrṇam idaṁ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrī Īśopaniṣad",
+      "canonical_passage_candidate_id": "ISO_INVOCATION",
+      "linked_prabhupada_translation_node_candidate_id": "ISO_INVOCATION_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "ISO_INVOCATION_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S02 turn 8",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Invocation quoted from the second half; clearly identified.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02_CIT_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "citation_scope": "lecture_segment",
+      "source_name": "Bhagavad-gītā (phrase)",
+      "source_reference": "cf. BG 13.9 (duḥkha-doṣānudarśanam)",
+      "citation_text_or_pointer": "duḥkha-doṣānudarśanam",
+      "quoted_text_as_appears": "duḥkha-doṣānudarśanam",
+      "quoted_text_iast": "duḥkha-doṣānudarśanam",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": null,
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "allusion",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_T000"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_FourfoldMiseries"
+      ],
+      "normalized_reference_candidate": "BG_13_9",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇa / Vyāsadeva (with Śrīla Prabhupāda's BG As It Is)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "janma-mṛtyu-jarā-vyādhi",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_13_9",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 60,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S02 opening monologue",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 62,
+      "confidence_band": "low",
+      "confidence_reason": "Single Sanskrit phrase used without explicit reference; canonical source (BG 13.8-12) inferred.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_730420_MW_LOS_ANGELES_S02_AN_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "lecture_analogy",
+      "title_or_label": "Aeroplane in danger — one must save oneself",
+      "source_domain": "air travel / aeroplane in danger",
+      "target_domain": "individual spiritual salvation",
+      "analogy_summary": "When one's aeroplane is in danger, though thousands of other aeroplanes exist, none can save you — you must save yourself; similarly one must save oneself individually by Kṛṣṇa consciousness.",
+      "illustrates_claim_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaConsciousness"
+      ],
+      "source_text_reference": "S02 opening monologue",
+      "limitations": "Comparison is illustrative; spiritual salvation also depends on the Lord's grace and guru, which the aeroplane figure does not convey.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy explicitly drawn by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "LECTURE_730420_MW_LOS_ANGELES_S02_AN_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Fixed aeroplane wings vs flexible bird wings",
+      "source_domain": "aeroplane wings vs bird wings",
+      "target_domain": "God-given natural intelligence vs scientific contrivance",
+      "analogy_summary": "Aeroplane wings are fixed, while a bird's wings move flexibly; this flexible design is already present in millions of beings, so the scientists who imitate it deserve no credit.",
+      "illustrates_claim_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_GodGivenInnateIntelligence"
+      ],
+      "source_text_reference": "S02 turn 6",
+      "limitations": "Comparison addresses design/credit, not the full mechanics of flight.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Comparison explicitly drawn.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "LECTURE_730420_MW_LOS_ANGELES_S02_AN_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Birds flying in flocks without collision",
+      "source_domain": "birds flying together at full force without colliding",
+      "target_domain": "human (scientific) intelligence compared unfavourably",
+      "analogy_summary": "A flock of small birds flies together with great force and never collides, something scientists cannot arrange with aeroplanes without crashing — showing man is less intelligent than birds.",
+      "illustrates_claim_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_GodGivenInnateIntelligence"
+      ],
+      "source_text_reference": "S02 opening monologue",
+      "limitations": "Comparison is rhetorical; it contrasts one capability (collision-free flocking) rather than all forms of intelligence.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Comparison explicitly drawn.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_730420_MW_LOS_ANGELES_S02_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Material science will eventually conquer death and solve life's problems",
+      "view_summary": "The view, attributed to scientists, that material advancement can (now or in the future) save a person from death and solve the real problems of life.",
+      "who_or_what_holds_view": "Modern materialistic scientists ('They'll bluff, Yes, in the future we shall do')",
+      "refuted_by_claim_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_CL_001",
+        "LECTURE_730420_MW_LOS_ANGELES_S02_CL_003"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_CL_002"
+      ],
+      "source_text_reference": "S02 opening monologue",
+      "refutation_reason": "Past, present or future, material advancement can never save one from birth, death, old age and disease.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "View and refutation both explicit.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "LECTURE_730420_MW_LOS_ANGELES_S02_RV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "The subtle laws of nature operate without any law-maker",
+      "view_summary": "The (implied atheistic) view that one can study and admire the subtle laws of nature without accepting any personal law-maker behind them.",
+      "who_or_what_holds_view": "So-called scientists of 'poor fund of knowledge'",
+      "refuted_by_claim_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_CL_005",
+        "LECTURE_730420_MW_LOS_ANGELES_S02_CL_006"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_CL_006"
+      ],
+      "source_text_reference": "S02 turn 10",
+      "refutation_reason": "Subtle laws presuppose a law-maker, who must be a person with intelligence; failing to recognize Him is a defect.",
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Epistemology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "View and refutation both explicit; Bhagavān-tattva sensitive.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_730420_MW_LOS_ANGELES_S02_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "From observing nature's laws to recognizing the personal law-maker",
+      "process_type": "argument_sequence",
+      "source_text_reference": "S02 turn 10",
+      "central_claim_id": "LECTURE_730420_MW_LOS_ANGELES_S02_CL_006",
+      "related_concept_ids": [
+        "Concept_LawsOfNature",
+        "Concept_SupremeLordAsLawMaker"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Epistemology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_730420_MW_LOS_ANGELES_S02_PC_001_STEP_001",
+          "step_label": "observe subtle laws working",
+          "step_description": "One observes that the subtle laws of nature work precisely and nicely.",
+          "source_text_reference": "S02 turn 10",
+          "related_concept_ids": [
+            "Concept_LawsOfNature"
+          ],
+          "leads_to_step_id": "LECTURE_730420_MW_LOS_ANGELES_S02_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_730420_MW_LOS_ANGELES_S02_PC_001_STEP_002",
+          "step_label": "appreciate there is a law-maker",
+          "step_description": "One should appreciate that someone made these subtle laws — a law-maker.",
+          "source_text_reference": "S02 turn 10",
+          "related_concept_ids": [
+            "Concept_SupremeLordAsLawMaker"
+          ],
+          "leads_to_step_id": "LECTURE_730420_MW_LOS_ANGELES_S02_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_730420_MW_LOS_ANGELES_S02_PC_001_STEP_003",
+          "step_label": "accept the law-maker is a person",
+          "step_description": "Accepting a law-maker entails accepting that He is a person.",
+          "source_text_reference": "S02 turn 10",
+          "related_concept_ids": [
+            "Concept_SupremeLordAsLawMaker"
+          ],
+          "leads_to_step_id": "LECTURE_730420_MW_LOS_ANGELES_S02_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_730420_MW_LOS_ANGELES_S02_PC_001_STEP_004",
+          "step_label": "He has intelligence (a 'brain')",
+          "step_description": "As a person He has a brain / intelligence.",
+          "source_text_reference": "S02 turn 10",
+          "related_concept_ids": [
+            "Concept_SupremeLordAsLawMaker"
+          ],
+          "leads_to_step_id": "LECTURE_730420_MW_LOS_ANGELES_S02_PC_001_STEP_005"
+        },
+        {
+          "step_number": 5,
+          "step_id": "LECTURE_730420_MW_LOS_ANGELES_S02_PC_001_STEP_005",
+          "step_label": "therefore He can make laws",
+          "step_description": "Because He is an intelligent person, He can make the subtle laws of nature.",
+          "source_text_reference": "S02 turn 10",
+          "related_concept_ids": [
+            "Concept_SupremeLordAsLawMaker",
+            "Concept_LawsOfNature"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Argument sequence explicit; Bhagavān-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_730420_MW_LOS_ANGELES_S02_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "One must take up Kṛṣṇa consciousness to save oneself individually, since no external material arrangement can save a person from danger and death.",
+      "basis_claim_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaConsciousness"
+      ],
+      "source_text_reference": "S02 opening monologue",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly instructed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_730420_MW_LOS_ANGELES_S02_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730420_MW_LOS_ANGELES_S02"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "One should study not only the laws of nature but also the law-maker behind them, recognizing Him as an intelligent person.",
+      "basis_claim_ids": [
+        "LECTURE_730420_MW_LOS_ANGELES_S02_CL_005",
+        "LECTURE_730420_MW_LOS_ANGELES_S02_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_LawsOfNature",
+        "Concept_SupremeLordAsLawMaker"
+      ],
+      "source_text_reference": "S02 turn 10",
+      "application_domains": [
+        "preaching_content",
+        "science_preaching",
+        "devotee_training"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly instructed as 'our philosophy'; Bhagavān-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [],
+  "domain_tags": [
+    "Comparative Philosophy",
+    "Modern Commentary Layer",
+    "Theology / Bhagavat-tattva",
+    "Epistemology",
+    "Soteriology",
+    "Eschatology",
+    "Anthropology of Life Forms",
+    "Scriptural Citation Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_730420_MW_LOS_ANGELES_S02_SVF_001",
+      "topic": "Kṛṣṇa-tattva / Bhagavān as personal law-maker",
+      "related_node_ids": [
+        "Concept_SupremeLordAsLawMaker",
+        "LECTURE_730420_MW_LOS_ANGELES_S02_CL_006",
+        "LECTURE_730420_MW_LOS_ANGELES_S02_PC_001"
+      ],
+      "reason": "Teaching about God's personhood/intelligence touches Bhagavān-tattva; conversational tier (P0C) cannot define siddhānta.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "stories_or_events",
+      "layer_or_field": "stories_or_events",
+      "description": "The segment contains analogies and a dialogue exchange about science, but no narrated incident, scriptural episode, līlā, or personal anecdote; hence no Story/Event object.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "question_nodes",
+      "layer_or_field": "question_nodes / answer_nodes",
+      "description": "The audience turns (Karandhara, Svarūpa Dāmodara) are observations/statements (ants, thermodynamics, entropy), not explicit questions requiring an answer; therefore no formal Question/Answer nodes were created.",
+      "impact": "low",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamp",
+      "layer_or_field": "timestamp_start / timestamp_end",
+      "description": "No timestamps available; transcript-first with PENDING_ALIGNMENT, segment IDs and turn references preserved.",
+      "impact": "low",
+      "action_required": "timestamp_alignment_later"
+    },
+    {
+      "gap_type": "authority_profile",
+      "layer_or_field": "authority metadata",
+      "description": "Lecture metadata declares the unit P0C (morning walk, conversational). The per-turn manifest labeled Prabhupāda turns P0B; per the mandatory authority-inheritance rule for MW/RC/IV units, P0C was applied on all extracted nodes. Quoted scriptures retain their own P0A quoted-source authority.",
+      "impact": "medium",
+      "action_required": "human_authority_review"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Teaching on God as the personal intelligent law-maker touches Bhagavān/Kṛṣṇa-tattva; senior review flagged on relevant nodes.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "The SB 2.1.4 quotation (dehāpatya-kalatra...) and the aeroplane/material-civilization theme continue from segment S01; the opening sentence of S02 is a continuation of the thought begun in S01.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "INFERRED_RELATIONSHIP",
+      "detail": "REL_016 (KrishnaConsciousness LEADS_TO SupremeLordAsLawMaker) and REL_019 (CompleteWholeness IS_ATTRIBUTE_OF SupremeLordAsLawMaker) are inferred connective edges, not explicitly joined in the segment wording.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Relationship verbs CANNOT_REMOVE, ESTABLISHED_BY, EXHIBITS, IS_ATTRIBUTE_OF are outside a strict core vocabulary and are proposed for registry normalization.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "RISKY_SIDDHANTA_PHRASE",
+      "detail": "'He has got brain' anthropomorphic phrasing for God is contextual/conversational and must not be read literally as material brain; qualify before doctrinal use.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "duḥkha-doṣānudarśanam cited as a bare phrase; canonical BG 13.9 reference inferred and marked NEEDS_SOURCE_VERIFICATION.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 6,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 7,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "NOT_APPLICABLE",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Relationship vocabulary includes non-core verbs proposed for normalization.",
+      "Authority tier conflict between lecture metadata (P0C) and per-turn manifest (P0B) resolved to P0C per MW inheritance rule; human authority review advised."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_730420_MW_LOS_ANGELES_S02_CSL_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02_T000",
+      "to_segment_id": "730420_MW_LOS_ANGELES_S01",
+      "to_reference_hint": "SB 2.1.4 (dehāpatya-kalatrādiṣv ātma-sainyeṣv asatsv api) and the material-civilization theme begun in S01",
+      "evidence_span_or_pointer": "Opening of S02 continues the aeroplane-danger / cannot-be-saved thought and re-quotes SB 2.1.4 first quoted in S01.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear thematic and citation continuity from S01.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_730420_MW_LOS_ANGELES_S02_CSL_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02_CL_006",
+      "to_segment_id": "730420_MW_LOS_ANGELES_S03",
+      "to_reference_hint": "Law-maker behind laws of nature; ocean/sun examples and BG 9.10 (mayādhyakṣeṇa prakṛtiḥ) in S03"
+    },
+    {
+      "link_id": "LECTURE_730420_MW_LOS_ANGELES_S02_CSL_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02_CL_006",
+      "to_segment_id": "730420_MW_LOS_ANGELES_S03",
+      "to_reference_hint": "Law-maker behind laws of nature; ocean/sun examples and BG 9.10 (mayādhyakṣeṇa prakṛtiḥ sūyate) developed in S03",
+      "evidence_span_or_pointer": "S02 turn 10 establishes the law-maker argument, which S03 continues with the ocean-boundary and sunrise examples and BG 9.10.",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Law-maker theme explicitly continued into S03.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_730420_MW_LOS_ANGELES_S02_CSL_003",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_730420_MW_LOS_ANGELES_S02_CL_004",
+      "to_segment_id": "730420_MW_LOS_ANGELES_S03",
+      "to_reference_hint": "Living entities (birds) flying with God-given intelligence; S03 continues 'these living entities, they're flying... they know how to defend'",
+      "evidence_span_or_pointer": "S02 bird-intelligence theme is picked up again in S03 discussing āhāra-nidrā-bhaya and the difference between insect and human.",
+      "confidence_score_percent": 78,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Bird/living-entity intelligence theme recurs in S03.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No unrepresentable domains, node types, relationship types, or chunk/claim types emerged; the science-vs-law-maker critique, analogies, and citations all map onto existing schema categories. One minor observation recorded about science-dialogue framing.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": [
+      {
+        "observation_id": "LECTURE_730420_MW_LOS_ANGELES_S02_OBS_001",
+        "observation": "The segment is a dialogic science-engagement pattern where a scientist-devotee (Svarūpa Dāmodara) supplies a modern-science frame (thermodynamics, entropy) which Prabhupāda re-anchors to a Vedic verse; this 'devotee-supplied modern frame → ācārya scriptural re-anchoring' move is a recurring rhetorical dimension not explicitly modeled.",
+        "why_not_captured": "Existing chunk/claim types capture the content but not the interactive 'frame-then-re-anchor' argument dynamic across speakers.",
+        "suggested_handling": "new_relationship_type",
+        "source_text_reference": "S02 turns 7-8 and 9-10",
+        "evidence_span_or_pointer": "Svarūpa: 'the energy of the universe is constant. Just like in the Śrī Īśopaniṣad...' → Prabhupāda: 'Yes. Pūrṇāt pūrṇam udacyate...'",
+        "confidence_score_percent": 60,
+        "senior_review_required": false,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ]
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_730420_MW_LOS_ANGELES_S02",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Canonical/global concept node IDs (e.g. Concept_KrishnaConsciousness) intentionally use the global concept-registry namespace rather than the segment prefix, per the global concept registry rule; all segment-local node IDs carry the LECTURE_730420_MW_LOS_ANGELES_S02 prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "LECTURE_730420_MW_LOS_ANGELES_S02_REL_016",
+      "LECTURE_730420_MW_LOS_ANGELES_S02_REL_019"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "He's a person, He has got brain"
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "The Supreme Lord is a person possessing supreme intelligence; the conversational phrase 'He has got brain' must not be read as a material brain, but as His supreme personal intelligence by which He establishes the laws of nature.",
+    "notes": "Anthropomorphic conversational phrasing; retain verbatim as spoken but qualify before doctrinal/public use. Conversational tier (P0C) cannot define siddhānta."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: cross_segment_link_candidates_continued -> cross_segment_link_candidates (+2); emergent_discoveries taken from continuation; id_validation taken from continuation; relationship_direction_validation taken from continuation; siddhanta_risk_validation taken from continuation; repair_log taken from continuation; postprocessing_status taken from continuation; overall_status taken from continuation; validation_report taken from continuation. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-10-31T20:58:53"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Human review of the P0C-vs-P0B authority conflict between lecture metadata and per-turn manifest.",
+      "Senior review of Bhagavān-tattva (personal law-maker) claims and the 'brain' phrasing.",
+      "Registry normalization of non-core relationship verbs (CANNOT_REMOVE, ESTABLISHED_BY, EXHIBITS, IS_ATTRIBUTE_OF)."
+    ],
+    "minor_improvements": [
+      "Source verification of the duḥkha-doṣānudarśanam phrase against BG 13.9 and of the loosely quoted SB 1.2.14 wording."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

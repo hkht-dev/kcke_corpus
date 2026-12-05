@@ -1,0 +1,3518 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "730131_CONV_CALCUTTA_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 95,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "730131_CONV_CALCUTTA_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "730131_CONV_CALCUTTA.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_730131_CONV_CALCUTTA_S01",
+    "lecture_id": "730131_CONV_CALCUTTA",
+    "title": "Lecture at Indo-American Society",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "730131_CONV_CALCUTTA_S01",
+    "segment_index": 1,
+    "total_segments": 7,
+    "previous_segment_id": null,
+    "next_segment_id": "730131_CONV_CALCUTTA_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 730131_CONV_CALCUTTA_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 730131_CONV_CALCUTTA_S01>>>",
+    "lecture_topic_refs": [
+      "East and West",
+      "Kṛṣṇa consciousness movement",
+      "SB_10_84_13"
+    ],
+    "lecture_category_type": "university_or_public_address",
+    "lecture_occasion_name": "Indo-American Society public address",
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [
+      "East and West",
+      "bodily concept of life"
+    ],
+    "lecture_basis_detection_source": "metadata",
+    "lecture_category_confidence_score_percent": 80,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 75,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "public_program",
+      "occasion_name": "Indo-American Society address",
+      "deity_or_person_honored": null,
+      "ceremony_stage": "main_talk",
+      "audience_type": "public"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English talk with quoted Sanskrit verse (SB 10.84.13) and Sanskrit/Āyur-vedic technical terms.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda",
+    "section_type": "public_address",
+    "date": "1973-01-31",
+    "place": "Calcutta",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "730131_CONV_CALCUTTA",
+    "canonical_source_reference": "Lecture at Indo-American Society, Calcutta, 31 January 1973, segment S01",
+    "raw_text_ref": "LECTURE_730131_CONV_CALCUTTA_S01",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "730131_CONV_CALCUTTA",
+    "lecture_title": "Lecture at Indo-American Society",
+    "date_iso": "1973-01-31",
+    "location": "Calcutta",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "730131_CONV_CALCUTTA_S01",
+    "segment_index": 1,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Target segment S01 transcript — Prabhupāda's opening on East/West, the sun analogy, bodily concept of life, SB 10.84.13, and refutation that life can be manufactured from bodily ingredients.",
+    "verse_refs": [
+      "SB_10_84_13"
+    ],
+    "segment_discussed_refs": [
+      "SB_10_84_13"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "public_address_context",
+    "target_segment_basis_refs": [
+      "SB_10_84_13",
+      "East and West",
+      "bodily concept of life"
+    ],
+    "basis_ref_confidence_score_percent": 85,
+    "speaker_turns": [
+      {
+        "turn_id": "730131_CONV_CALCUTTA_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Full Prabhupāda teaching turn of segment S01 (East/West, sun analogy, bodily concept, SB 10.84.13, body as bag of elements, impossibility of manufacturing life).",
+        "source_text_reference": "730131_CONV_CALCUTTA_S01 turn T001",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "730131_CONV_CALCUTTA_S01",
+    "paragraphs": [
+      {
+        "paragraph_id": "730131_CONV_CALCUTTA_S01_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "Opening thanks, East/West wandering, and sun analogy for the oneness of the Kṛṣṇa consciousness movement.",
+        "source_text_reference": "730131_CONV_CALCUTTA_S01",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "730131_CONV_CALCUTTA_S01_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "Lack of knowledge = bodily concept of life; one under it is not a human being; SB 10.84.13 recited.",
+        "source_text_reference": "730131_CONV_CALCUTTA_S01",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "730131_CONV_CALCUTTA_S01_P003",
+        "paragraph_number": 3,
+        "paragraph_text_or_pointer": "Body as bag (kuṇape) of three elements; impossibility of manufacturing a living entity; soul departure leaves only matter.",
+        "source_text_reference": "730131_CONV_CALCUTTA_S01",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_730131_CONV_CALCUTTA_S01",
+      "node_type": "LectureSegment",
+      "label": "Segment S01 — East and West / bodily concept of life",
+      "work_id": "730131_CONV_CALCUTTA",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_10_84_13"
+      ],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "parent_node_id": "LECTURE_730131_CONV_CALCUTTA",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01",
+      "canonical_source_reference": "Lecture at Indo-American Society, Calcutta, 31 Jan 1973, S01",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment boundaries explicitly marked in input.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "730131_CONV_CALCUTTA_S01_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn T001",
+      "work_id": "730131_CONV_CALCUTTA",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_10_84_13"
+      ],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "parent_node_id": "LECTURE_730131_CONV_CALCUTTA_S01",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 turn T001",
+      "canonical_source_reference": "Indo-American Society lecture, S01, turn T001",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda speaker marker in input.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "730131_CONV_CALCUTTA_S01_CIT_001",
+      "node_type": "ScripturalCitation",
+      "label": "SB 10.84.13 citation occurrence",
+      "work_id": "SB",
+      "chapter_id": "SB_10_84",
+      "verse_id": "SB_10_84_13",
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_10_84_13"
+      ],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "parent_node_id": "730131_CONV_CALCUTTA_S01_T001",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 10.84.13",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted verbatim with explicit SB 10.84.13 marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "730131_CONV_CALCUTTA_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So far Kṛṣṇa consciousness movement is concerned, we have no such thing, East and West. Just like the sun rises from the eastern horizon and sets on the western horizon, but the sun is the same... Similarly, this Kṛṣṇa consciousness movement has no such distinction between East and West.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "parent_ref": "730131_CONV_CALCUTTA_S01_T001",
+      "parent_paragraph_id": "730131_CONV_CALCUTTA_S01_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "The Kṛṣṇa consciousness movement has no East/West distinction, just as the one sun merely appears to rise in the east and set in the west because the earth moves.",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P001",
+      "summary": "KC movement is one, like the single sun; apparent East/West difference is positional, not real.",
+      "answers_questions": [
+        "Is the Kṛṣṇa consciousness movement an Eastern or Western thing?"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Epistemology",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "730131_CONV_CALCUTTA_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "730131_CONV_CALCUTTA_S01_REL_001",
+        "730131_CONV_CALCUTTA_S01_REL_010"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly and clearly stated analogy with explicit conclusion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "730131_CONV_CALCUTTA_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "If there is such distinction, it is due to lack of knowledge. Why this lack of knowledge? Because we are under bodily concept of life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "parent_ref": "730131_CONV_CALCUTTA_S01_T001",
+      "parent_paragraph_id": "730131_CONV_CALCUTTA_S01_P002",
+      "chunk_sequence_number": 2,
+      "chunk_type": "CAUSAL_CLAIM",
+      "chunk_text_or_pointer": "Any East/West distinction is due to lack of knowledge, and that lack of knowledge is the bodily concept of life.",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P002",
+      "summary": "Lack of knowledge = bodily concept of life, which is the root of false distinctions.",
+      "answers_questions": [
+        "Why do people perceive East/West distinction?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Ontology",
+        "Psychology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "730131_CONV_CALCUTTA_S01_CL_002",
+        "730131_CONV_CALCUTTA_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "730131_CONV_CALCUTTA_S01_REL_002",
+        "730131_CONV_CALCUTTA_S01_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated; touches jīva/ontology (sensitive).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "730131_CONV_CALCUTTA_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "According to Kṛṣṇa culture, anyone who is going on under the bodily concept of life, he is not considered as a human being. It is said in the Śrīmad-Bhāgavatam... sa eva go-kharaḥ. Go means cow, and kharaḥ means ass.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_10_84_13"
+      ],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "parent_ref": "730131_CONV_CALCUTTA_S01_T001",
+      "parent_paragraph_id": "730131_CONV_CALCUTTA_S01_P002",
+      "chunk_sequence_number": 3,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "SB 10.84.13: one whose self-conception is the body of three elements, who treats bodily relations as his own, is like a cow and an ass (go-kharaḥ); such a person under the bodily concept is not a real human being.",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P002",
+      "summary": "SB 10.84.13 defines the bodily-conception person as go-kharaḥ (cow and ass).",
+      "answers_questions": [
+        "What does śāstra say about one who identifies with the body?"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Jīva-tattva",
+        "Ontology",
+        "Philology and Sanskrit Semantics"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "730131_CONV_CALCUTTA_S01_CL_004",
+        "730131_CONV_CALCUTTA_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "730131_CONV_CALCUTTA_S01_REL_004",
+        "730131_CONV_CALCUTTA_S01_REL_005",
+        "730131_CONV_CALCUTTA_S01_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted verbatim and explained; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "730131_CONV_CALCUTTA_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Kuṇape means bag. This body is a bag of bones, flesh, urine, blood... Tri-dhātuke. This body is made of three elements, according to Āyur-vedic system = kapha pitta vāyu, mucus, bile and air.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_10_84_13"
+      ],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "parent_ref": "730131_CONV_CALCUTTA_S01_T001",
+      "parent_paragraph_id": "730131_CONV_CALCUTTA_S01_P003",
+      "chunk_sequence_number": 4,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "The material body (kuṇape, a 'bag') is made of three elements — kapha, pitta, vāyu (mucus, bile, air) per Āyur-veda — and of bones, flesh, blood, urine.",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P003",
+      "summary": "Definition of the body as a bag of three dhātus and physical ingredients.",
+      "answers_questions": [
+        "What is the body made of?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Philology and Sanskrit Semantics",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "730131_CONV_CALCUTTA_S01_CL_006",
+        "730131_CONV_CALCUTTA_S01_CL_007"
+      ],
+      "relationship_ids": [
+        "730131_CONV_CALCUTTA_S01_REL_006",
+        "730131_CONV_CALCUTTA_S01_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated definition with Sanskrit/Āyur-vedic terms.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "730131_CONV_CALCUTTA_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "You cannot manufacture a living entity by combination of bones, flesh, blood, urine and stool. That is not possible... Is there any scientist in the world who can manufacture a human being by combination of bones, flesh, blood, urine, stool? No.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "parent_ref": "730131_CONV_CALCUTTA_S01_T001",
+      "parent_paragraph_id": "730131_CONV_CALCUTTA_S01_P003",
+      "chunk_sequence_number": 5,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "A living entity cannot be manufactured by combining bodily ingredients; no scientist can produce a human being from bones, flesh, blood, urine, stool.",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P003",
+      "summary": "Refutes the materialist claim that life is a mere combination of chemicals/physical ingredients.",
+      "answers_questions": [
+        "Can life be manufactured from matter?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Modern Commentary Layer",
+        "Comparative Philosophy",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "REFUTED_VIEW",
+      "claim_ids": [
+        "730131_CONV_CALCUTTA_S01_CL_008",
+        "730131_CONV_CALCUTTA_S01_CL_009"
+      ],
+      "relationship_ids": [
+        "730131_CONV_CALCUTTA_S01_REL_008",
+        "730131_CONV_CALCUTTA_S01_REL_012"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly argued refutation; jīva/consciousness sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "730131_CONV_CALCUTTA_S01_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "As soon as the spirit soul goes out of this body, it is nothing but bone, flesh and urine and stool, and it has to be thrown away... while he was living, he was acting so nicely, so intelligently. Now as soon as the soul is gone, immediately everything is gone.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "parent_ref": "730131_CONV_CALCUTTA_S01_T001",
+      "parent_paragraph_id": "730131_CONV_CALCUTTA_S01_P003",
+      "chunk_sequence_number": 6,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "When the spirit soul leaves, the body is merely matter to be thrown away; intelligent activity ceases the moment the soul departs, showing the soul—not the body—is the living person.",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P003",
+      "summary": "Departure of the soul reduces the body to dead matter, proving the soul's distinctness from the body.",
+      "answers_questions": [
+        "What proves the soul is distinct from the body?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jīva-tattva",
+        "Eschatology",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "730131_CONV_CALCUTTA_S01_CL_010"
+      ],
+      "relationship_ids": [
+        "730131_CONV_CALCUTTA_S01_REL_009",
+        "730131_CONV_CALCUTTA_S01_REL_013"
+      ],
+      "process_chain_ids": [
+        "730131_CONV_CALCUTTA_S01_PC_001"
+      ],
+      "instruction_ids": [
+        "730131_CONV_CALCUTTA_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated; core jīva-tattva (sensitive).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "730131_CONV_CALCUTTA_S01_ST_go",
+      "applies_to_verse_ids": [
+        "SB_10_84_13"
+      ],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "go",
+      "legacy_transliteration": null,
+      "base_form": "go",
+      "english_gloss": "cow",
+      "grammar_note": "Prabhupāda glosses 'go' as cow within go-kharaḥ.",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_GoKharah"
+      ],
+      "related_sanskrit_terms": [
+        "730131_CONV_CALCUTTA_S01_ST_kharah"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly glossed by speaker.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "730131_CONV_CALCUTTA_S01_ST_kharah",
+      "applies_to_verse_ids": [
+        "SB_10_84_13"
+      ],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "kharaḥ",
+      "legacy_transliteration": null,
+      "base_form": "khara",
+      "english_gloss": "ass",
+      "grammar_note": "Prabhupāda glosses 'kharaḥ' as ass within go-kharaḥ.",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_GoKharah"
+      ],
+      "related_sanskrit_terms": [
+        "730131_CONV_CALCUTTA_S01_ST_go"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly glossed by speaker.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "730131_CONV_CALCUTTA_S01_ST_gokharah",
+      "applies_to_verse_ids": [
+        "SB_10_84_13"
+      ],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "go-kharaḥ",
+      "legacy_transliteration": null,
+      "base_form": "go-khara",
+      "english_gloss": "a cow and an ass (i.e. an animal)",
+      "grammar_note": "Compound of go (cow) + khara (ass); created in addition to the component terms.",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "730131_CONV_CALCUTTA_S01_ST_go",
+        "730131_CONV_CALCUTTA_S01_ST_kharah"
+      ],
+      "related_concepts": [
+        "Concept_GoKharah",
+        "Concept_BodilyConceptOfLife"
+      ],
+      "related_sanskrit_terms": [
+        "730131_CONV_CALCUTTA_S01_ST_go",
+        "730131_CONV_CALCUTTA_S01_ST_kharah"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Compound explicitly used and glossed.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "730131_CONV_CALCUTTA_S01_ST_kunape",
+      "applies_to_verse_ids": [
+        "SB_10_84_13"
+      ],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "kuṇape",
+      "legacy_transliteration": null,
+      "base_form": "kuṇapa",
+      "english_gloss": "bag (of the body); corpse-like container",
+      "grammar_note": "Prabhupāda glosses kuṇape as 'bag'.",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_MaterialBody"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly glossed by speaker.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "730131_CONV_CALCUTTA_S01_ST_tridhatuke",
+      "applies_to_verse_ids": [
+        "SB_10_84_13"
+      ],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "tri-dhātuke",
+      "legacy_transliteration": null,
+      "base_form": "tri-dhātu",
+      "english_gloss": "made of three elements/humours",
+      "grammar_note": "Prabhupāda links tri-dhātu to the Āyur-vedic kapha-pitta-vāyu.",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_ThreeBodilyElements",
+        "Concept_MaterialBody"
+      ],
+      "related_sanskrit_terms": [
+        "730131_CONV_CALCUTTA_S01_ST_kapha",
+        "730131_CONV_CALCUTTA_S01_ST_pitta",
+        "730131_CONV_CALCUTTA_S01_ST_vayu"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly glossed and connected to Āyur-veda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "730131_CONV_CALCUTTA_S01_ST_kapha",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "kapha",
+      "legacy_transliteration": null,
+      "base_form": "kapha",
+      "english_gloss": "mucus",
+      "grammar_note": "Āyur-vedic humour; glossed by speaker.",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_ThreeBodilyElements"
+      ],
+      "related_sanskrit_terms": [
+        "730131_CONV_CALCUTTA_S01_ST_tridhatuke"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly glossed by speaker.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "730131_CONV_CALCUTTA_S01_ST_pitta",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "pitta",
+      "legacy_transliteration": null,
+      "base_form": "pitta",
+      "english_gloss": "bile",
+      "grammar_note": "Āyur-vedic humour; glossed by speaker.",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_ThreeBodilyElements"
+      ],
+      "related_sanskrit_terms": [
+        "730131_CONV_CALCUTTA_S01_ST_tridhatuke"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly glossed by speaker.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "730131_CONV_CALCUTTA_S01_ST_vayu",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "vāyu",
+      "legacy_transliteration": null,
+      "base_form": "vāyu",
+      "english_gloss": "air",
+      "grammar_note": "Āyur-vedic humour; glossed by speaker.",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_ThreeBodilyElements"
+      ],
+      "related_sanskrit_terms": [
+        "730131_CONV_CALCUTTA_S01_ST_tridhatuke"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly glossed by speaker.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "730131_CONV_CALCUTTA_S01_ST_sastra",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "śāstra",
+      "legacy_transliteration": null,
+      "base_form": "śāstra",
+      "english_gloss": "revealed scripture",
+      "grammar_note": "Used as authority citation marker ('the śāstra says').",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term used explicitly as scriptural authority reference.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_KrishnaConsciousnessMovement",
+      "label": "Kṛṣṇa Consciousness Movement",
+      "type": "modern_concept",
+      "aliases": [
+        "KC movement",
+        "Kṛṣṇa consciousness"
+      ],
+      "sanskrit_labels": [],
+      "description": "The spiritual movement Prabhupāda presents as universal, transcending the East/West distinction.",
+      "canonical_definition": "A movement of spiritual knowledge that, like the single sun, is one and the same regardless of East or West.",
+      "definition_source_refs": [
+        "730131_CONV_CALCUTTA_S01 P001"
+      ],
+      "source_occurrence_refs": [
+        "730131_CONV_CALCUTTA_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "730131_CONV_CALCUTTA_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaConsciousnessMovement",
+        "Concept_KrishnaConsciousness"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Central subject of the segment, clearly described.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LackOfKnowledge",
+      "label": "Lack of Knowledge",
+      "type": "domain_concept",
+      "aliases": [
+        "ignorance",
+        "lack of knowledge"
+      ],
+      "sanskrit_labels": [],
+      "description": "The ignorance Prabhupāda identifies as the cause of false East/West distinction, rooted in the bodily concept of life.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730131_CONV_CALCUTTA_S01 P002"
+      ],
+      "source_occurrence_refs": [
+        "730131_CONV_CALCUTTA_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "730131_CONV_CALCUTTA_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Ignorance",
+        "Concept_LackOfKnowledge"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly named as cause of distinction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BodilyConceptOfLife",
+      "label": "Bodily Concept of Life",
+      "type": "ontological_entity",
+      "aliases": [
+        "identification with the body",
+        "I am this body"
+      ],
+      "sanskrit_labels": [],
+      "description": "The false self-identification with the material body, root of ignorance; one under it is not considered a real human being.",
+      "canonical_definition": "The conception 'I am this body' whereby one identifies the self with the material body and its relations.",
+      "definition_source_refs": [
+        "730131_CONV_CALCUTTA_S01 P002"
+      ],
+      "source_occurrence_refs": [
+        "730131_CONV_CALCUTTA_S01_IC_002",
+        "730131_CONV_CALCUTTA_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "730131_CONV_CALCUTTA_S01_ST_gokharah"
+      ],
+      "defined_by_claim_ids": [
+        "730131_CONV_CALCUTTA_S01_CL_003",
+        "730131_CONV_CALCUTTA_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_003",
+        "730131_CONV_CALCUTTA_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "730131_CONV_CALCUTTA_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jīva-tattva",
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BodilyConceptOfLife",
+        "Concept_DehatmaBuddhi"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Central, repeated concept; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritSoul",
+      "label": "Spirit Soul",
+      "type": "theological_entity",
+      "aliases": [
+        "soul",
+        "spirit soul",
+        "ātmā",
+        "living entity (as self)"
+      ],
+      "sanskrit_labels": [],
+      "description": "The conscious living self that occupies and animates the body; upon its departure the body becomes mere dead matter.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730131_CONV_CALCUTTA_S01 P003"
+      ],
+      "source_occurrence_refs": [
+        "730131_CONV_CALCUTTA_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "730131_CONV_CALCUTTA_S01_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_010"
+      ],
+      "related_process_chain_ids": [
+        "730131_CONV_CALCUTTA_S01_PC_001"
+      ],
+      "related_instruction_ids": [
+        "730131_CONV_CALCUTTA_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_IndividualSoul",
+        "Concept_SpiritSoul",
+        "Concept_Atma"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Core jīva-tattva concept; sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialBody",
+      "label": "Material Body",
+      "type": "ontological_entity",
+      "aliases": [
+        "body",
+        "bag of bones and flesh",
+        "kuṇape"
+      ],
+      "sanskrit_labels": [],
+      "description": "The physical body, a 'bag' (kuṇape) of three elements and bodily substances, distinct from the spirit soul.",
+      "canonical_definition": "A material container made of three dhātus (kapha, pitta, vāyu) and of bones, flesh, blood, urine.",
+      "definition_source_refs": [
+        "730131_CONV_CALCUTTA_S01 P003"
+      ],
+      "source_occurrence_refs": [
+        "730131_CONV_CALCUTTA_S01_IC_004",
+        "730131_CONV_CALCUTTA_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "730131_CONV_CALCUTTA_S01_ST_kunape",
+        "730131_CONV_CALCUTTA_S01_ST_tridhatuke"
+      ],
+      "defined_by_claim_ids": [
+        "730131_CONV_CALCUTTA_S01_CL_006",
+        "730131_CONV_CALCUTTA_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_006",
+        "730131_CONV_CALCUTTA_S01_EV_007"
+      ],
+      "related_process_chain_ids": [
+        "730131_CONV_CALCUTTA_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialBody",
+        "Concept_PhysicalBody"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly defined concept.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ThreeBodilyElements",
+      "label": "Three Bodily Elements (tri-dhātu)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "tri-dhātu",
+        "kapha pitta vāyu",
+        "three humours"
+      ],
+      "sanskrit_labels": [
+        "tri-dhātu"
+      ],
+      "description": "The three Āyur-vedic constituents of the body: kapha (mucus), pitta (bile), vāyu (air).",
+      "canonical_definition": "The three humours composing the material body per the Āyur-vedic system.",
+      "definition_source_refs": [
+        "730131_CONV_CALCUTTA_S01 P003"
+      ],
+      "source_occurrence_refs": [
+        "730131_CONV_CALCUTTA_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "730131_CONV_CALCUTTA_S01_ST_kapha",
+        "730131_CONV_CALCUTTA_S01_ST_pitta",
+        "730131_CONV_CALCUTTA_S01_ST_vayu",
+        "730131_CONV_CALCUTTA_S01_ST_tridhatuke"
+      ],
+      "defined_by_claim_ids": [
+        "730131_CONV_CALCUTTA_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_007"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Philology and Sanskrit Semantics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_TriDhatu",
+        "Concept_ThreeBodilyElements"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly enumerated and glossed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_GoKharah",
+      "label": "Go-kharaḥ (cow and ass)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "go-kharaḥ",
+        "animal (cow and ass)"
+      ],
+      "sanskrit_labels": [
+        "go-kharaḥ"
+      ],
+      "description": "Scriptural designation (SB 10.84.13) for a person in the bodily concept of life — compared to a cow and an ass.",
+      "canonical_definition": "One who identifies with the body and bodily relations, described by śāstra as no better than a cow and an ass.",
+      "definition_source_refs": [
+        "730131_CONV_CALCUTTA_S01 P002"
+      ],
+      "source_occurrence_refs": [
+        "730131_CONV_CALCUTTA_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "730131_CONV_CALCUTTA_S01_ST_gokharah",
+        "730131_CONV_CALCUTTA_S01_ST_go",
+        "730131_CONV_CALCUTTA_S01_ST_kharah"
+      ],
+      "defined_by_claim_ids": [
+        "730131_CONV_CALCUTTA_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Jīva-tattva",
+        "Anthropology of Life Forms"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_GoKharah"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Scriptural term explained; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HumanBeing",
+      "label": "Human Being (real)",
+      "type": "domain_concept",
+      "aliases": [
+        "real human being",
+        "narāṇām"
+      ],
+      "sanskrit_labels": [],
+      "description": "In Kṛṣṇa culture, a true human being is one who rises above the bodily concept of life; those under it are not counted as human.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730131_CONV_CALCUTTA_S01 P002"
+      ],
+      "source_occurrence_refs": [
+        "730131_CONV_CALCUTTA_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "730131_CONV_CALCUTTA_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Ethics and Character",
+        "Anthropology of Life Forms"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HumanBeing"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated qualification for being human.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LivingEntity",
+      "label": "Living Entity",
+      "type": "theological_entity",
+      "aliases": [
+        "living being",
+        "intelligent man"
+      ],
+      "sanskrit_labels": [],
+      "description": "A conscious, intelligent being that cannot be manufactured from a combination of material ingredients.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730131_CONV_CALCUTTA_S01 P003"
+      ],
+      "source_occurrence_refs": [
+        "730131_CONV_CALCUTTA_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "730131_CONV_CALCUTTA_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_008"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Consciousness Studies",
+        "Jīva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_LivingEntity",
+        "Concept_Jiva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Core to refutation; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_EastWestDistinction",
+      "label": "East–West Distinction",
+      "type": "modern_concept",
+      "aliases": [
+        "East and West",
+        "Eastern vs Western"
+      ],
+      "sanskrit_labels": [],
+      "description": "The perceived division between Eastern and Western culture/knowledge, which Prabhupāda holds is unreal at the level of true knowledge.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730131_CONV_CALCUTTA_S01 P001"
+      ],
+      "source_occurrence_refs": [
+        "730131_CONV_CALCUTTA_S01_IC_001",
+        "730131_CONV_CALCUTTA_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "730131_CONV_CALCUTTA_S01_CL_001",
+        "730131_CONV_CALCUTTA_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_EastWestDistinction"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Framing topic of the address.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_GeorgeWashington",
+      "label": "George Washington",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "American statesman cited as an example of an intelligent man who is not a mere combination of bodily matter.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730131_CONV_CALCUTTA_S01 P003"
+      ],
+      "source_occurrence_refs": [
+        "730131_CONV_CALCUTTA_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "730131_CONV_CALCUTTA_S01_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_009"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_GeorgeWashington"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly as an example.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_MahatmaGandhi",
+      "label": "Mahatma Gandhi",
+      "type": "person",
+      "aliases": [
+        "Gandhi"
+      ],
+      "sanskrit_labels": [],
+      "description": "Indian leader cited as an example of an intelligent man who is not a mere combination of bodily matter.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730131_CONV_CALCUTTA_S01 P003"
+      ],
+      "source_occurrence_refs": [
+        "730131_CONV_CALCUTTA_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "730131_CONV_CALCUTTA_S01_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_009"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_MahatmaGandhi"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly as an example.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "730131_CONV_CALCUTTA_S01_CL_001",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So far Kṛṣṇa consciousness movement is concerned, we have no such thing, East and West... Similarly, this Kṛṣṇa consciousness movement has no such distinction between East and West.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "claim_text": "The Kṛṣṇa consciousness movement has no East/West distinction, just as the one sun merely appears to rise in the east and set in the west.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P001",
+      "basis_chunk_ids": [
+        "730131_CONV_CALCUTTA_S01_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with supporting analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730131_CONV_CALCUTTA_S01_CL_002",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "If there is such distinction, it is due to lack of knowledge.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "claim_text": "Any perceived East/West distinction is due to lack of knowledge.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P002",
+      "basis_chunk_ids": [
+        "730131_CONV_CALCUTTA_S01_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730131_CONV_CALCUTTA_S01_CL_003",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Why this lack of knowledge? Because we are under bodily concept of life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "claim_text": "The lack of knowledge arises because people are under the bodily concept of life.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P002",
+      "basis_chunk_ids": [
+        "730131_CONV_CALCUTTA_S01_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Ontology",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730131_CONV_CALCUTTA_S01_CL_004",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "According to Kṛṣṇa culture, anyone who is going on under the bodily concept of life, he is not considered as a human being.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_10_84_13"
+      ],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "claim_text": "According to Kṛṣṇa culture, one who lives under the bodily concept of life is not considered a real human being.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P002",
+      "basis_chunk_ids": [
+        "730131_CONV_CALCUTTA_S01_IC_003"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jīva-tattva",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Supported by SB 10.84.13; sensitive topic.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730131_CONV_CALCUTTA_S01_CL_005",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "yasyātma-buddhiḥ kuṇape tri-dhātuke... sa eva go-kharaḥ. Any person who is accepting this body as himself... is go-kharaḥ.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_10_84_13"
+      ],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "claim_text": "One whose self-conception is the three-element body and who treats bodily relations as his own is, per SB 10.84.13, no better than a cow and an ass (go-kharaḥ).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P002 (SB 10.84.13)",
+      "basis_chunk_ids": [
+        "730131_CONV_CALCUTTA_S01_IC_003"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Jīva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted verbatim and explained; sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730131_CONV_CALCUTTA_S01_CL_006",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Kuṇape means bag. This body is a bag of bones, flesh, urine, blood and so many other things.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_10_84_13"
+      ],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "claim_text": "The material body is a bag (kuṇape) of bones, flesh, urine, blood and other substances.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P003",
+      "basis_chunk_ids": [
+        "730131_CONV_CALCUTTA_S01_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated definition.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730131_CONV_CALCUTTA_S01_CL_007",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "This body is made of three elements, according to Āyur-vedic system = kapha pitta vāyu, mucus, bile and air.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_10_84_13"
+      ],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "claim_text": "According to the Āyur-vedic system the body is made of three elements — kapha (mucus), pitta (bile), vāyu (air).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P003",
+      "basis_chunk_ids": [
+        "730131_CONV_CALCUTTA_S01_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_007"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated and enumerated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730131_CONV_CALCUTTA_S01_CL_008",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "You cannot manufacture a living entity by combination of bones, flesh, blood, urine and stool. That is not possible.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "claim_text": "A living entity cannot be manufactured by any combination of material ingredients such as bones, flesh, blood, urine and stool.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P003",
+      "basis_chunk_ids": [
+        "730131_CONV_CALCUTTA_S01_IC_005"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_008"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Consciousness Studies",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly argued; jīva/consciousness sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730131_CONV_CALCUTTA_S01_CL_009",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Do you think that these men are combination of bag..., combination-bag of bones and flesh and urine?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "claim_text": "Intelligent men such as George Washington and Mahatma Gandhi cannot be a mere combination of bones, flesh and urine; intelligence cannot arise from matter alone.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P003",
+      "basis_chunk_ids": [
+        "730131_CONV_CALCUTTA_S01_IC_005"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_009"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Consciousness Studies",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Rhetorical argument clearly implying the claim; sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730131_CONV_CALCUTTA_S01_CL_010",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "As soon as the spirit soul goes out of this body, it is nothing but bone, flesh and urine and stool... as soon as the soul is gone, immediately everything is gone.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "claim_text": "When the spirit soul leaves, the body becomes mere matter to be thrown away and all intelligent activity ceases, proving the soul—not the body—is the living person.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P003",
+      "basis_chunk_ids": [
+        "730131_CONV_CALCUTTA_S01_IC_006"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_010"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology",
+        "Eschatology",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear jīva-tattva teaching; very sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "730131_CONV_CALCUTTA_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "source_node_id": "730131_CONV_CALCUTTA_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "730131_CONV_CALCUTTA_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P001",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda explicitly states this claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730131_CONV_CALCUTTA_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "source_node_id": "Concept_LackOfKnowledge",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_EastWestDistinction",
+      "target_node_type": "Concept",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P002",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda attributes the distinction to lack of knowledge.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730131_CONV_CALCUTTA_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "source_node_id": "Concept_BodilyConceptOfLife",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_LackOfKnowledge",
+      "target_node_type": "Concept",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P002",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda roots lack of knowledge in the bodily concept.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730131_CONV_CALCUTTA_S01_REL_004",
+      "applies_to_verse_ids": [
+        "SB_10_84_13"
+      ],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "source_node_id": "730131_CONV_CALCUTTA_S01_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "730131_CONV_CALCUTTA_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P002 (SB 10.84.13)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Jīva-tattva"
+      ],
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse directly cited to support the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730131_CONV_CALCUTTA_S01_REL_005",
+      "applies_to_verse_ids": [
+        "SB_10_84_13"
+      ],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "source_node_id": "730131_CONV_CALCUTTA_S01_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_GoKharah",
+      "target_node_type": "Concept",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P002 (SB 10.84.13)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Jīva-tattva"
+      ],
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse defines go-kharaḥ as explained in the segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730131_CONV_CALCUTTA_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "source_node_id": "730131_CONV_CALCUTTA_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "730131_CONV_CALCUTTA_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P003",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the body-as-bag definition.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730131_CONV_CALCUTTA_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "source_node_id": "Concept_MaterialBody",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_ThreeBodilyElements",
+      "target_node_type": "Concept",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P003",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_007"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Body described as composed of the three dhātus.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730131_CONV_CALCUTTA_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "source_node_id": "730131_CONV_CALCUTTA_S01_CL_008",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "730131_CONV_CALCUTTA_S01_RV_002",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P003",
+      "evidence_type": "REFUTED_VIEW",
+      "evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_008"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Consciousness Studies",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim directly refutes the materialist origin-of-life view.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730131_CONV_CALCUTTA_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "source_node_id": "730131_CONV_CALCUTTA_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "730131_CONV_CALCUTTA_S01_CL_010",
+      "target_node_type": "Claim",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P003",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_010"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the soul-departure argument.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730131_CONV_CALCUTTA_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "source_node_id": "730131_CONV_CALCUTTA_S01_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "730131_CONV_CALCUTTA_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P001",
+      "evidence_type": "ANALOGY_BASED",
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Sun analogy explicitly illustrates the oneness of the movement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730131_CONV_CALCUTTA_S01_REL_011",
+      "applies_to_verse_ids": [
+        "SB_10_84_13"
+      ],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "source_node_id": "730131_CONV_CALCUTTA_S01_CL_005",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "730131_CONV_CALCUTTA_S01_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P002",
+      "evidence_type": "REFUTED_VIEW",
+      "evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 10.84.13 condemns the 'I am this body' view the claim refutes.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730131_CONV_CALCUTTA_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "source_node_id": "Person_MahatmaGandhi",
+      "source_node_type": "Concept",
+      "relationship_type": "EXEMPLIFIES",
+      "target_node_id": "730131_CONV_CALCUTTA_S01_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P003",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_009"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Gandhi named as an example of an intelligent man not reducible to matter.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730131_CONV_CALCUTTA_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "source_node_id": "Concept_SpiritSoul",
+      "source_node_type": "Concept",
+      "relationship_type": "DISTINCT_FROM",
+      "target_node_id": "Concept_MaterialBody",
+      "target_node_type": "Concept",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P003",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_010"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Departure of soul leaving dead body establishes soul–body distinction.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730131_CONV_CALCUTTA_S01_REL_014",
+      "applies_to_verse_ids": [
+        "SB_10_84_13"
+      ],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "source_node_id": "730131_CONV_CALCUTTA_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "730131_CONV_CALCUTTA_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P002",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda recites SB 10.84.13 within the turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730131_CONV_CALCUTTA_S01_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "source_node_id": "LECTURE_730131_CONV_CALCUTTA_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "730131_CONV_CALCUTTA_S01_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 98,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment from input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730131_CONV_CALCUTTA_S01_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "source_node_id": "Person_GeorgeWashington",
+      "source_node_type": "Concept",
+      "relationship_type": "EXEMPLIFIES",
+      "target_node_id": "730131_CONV_CALCUTTA_S01_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P003",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_009"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Washington named as an example of an intelligent man not reducible to matter.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730131_CONV_CALCUTTA_S01_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "source_node_id": "Concept_BodilyConceptOfLife",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_GoKharah",
+      "target_node_type": "Concept",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P002",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "One in the bodily concept is described by śāstra as go-kharaḥ.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730131_CONV_CALCUTTA_S01_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "source_node_id": "730131_CONV_CALCUTTA_S01_CL_004",
+      "source_node_type": "Claim",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_HumanBeing",
+      "target_node_type": "Concept",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P002",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim defines the qualification of a real human being.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730131_CONV_CALCUTTA_S01_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "source_node_id": "730131_CONV_CALCUTTA_S01_CL_008",
+      "source_node_type": "Claim",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_LivingEntity",
+      "target_node_type": "Concept",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P003",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_008"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim characterizes the living entity as non-manufacturable.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730131_CONV_CALCUTTA_S01_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "source_node_id": "Concept_KrishnaConsciousnessMovement",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_EastWestDistinction",
+      "target_node_type": "Concept",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P001",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Movement is set against the false East/West distinction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730131_CONV_CALCUTTA_S01_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "source_node_id": "730131_CONV_CALCUTTA_S01_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_SpiritSoul",
+      "target_node_type": "Concept",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P003",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "730131_CONV_CALCUTTA_S01_EV_010"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction to understand the self as soul rests on the soul concept.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "730131_CONV_CALCUTTA_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P001",
+      "canonical_source_reference": "Indo-American Society lecture, Calcutta, 31 Jan 1973, S01",
+      "raw_text_pointer": "So far Kṛṣṇa consciousness movement is concerned, we have no such thing, East and West...",
+      "short_evidence_phrase": "no such thing, East and West... the sun is the same",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim speaker statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "730131_CONV_CALCUTTA_S01_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P002",
+      "canonical_source_reference": "Indo-American Society lecture, S01",
+      "raw_text_pointer": "If there is such distinction, it is due to lack of knowledge.",
+      "short_evidence_phrase": "due to lack of knowledge",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim speaker statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "730131_CONV_CALCUTTA_S01_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P002",
+      "canonical_source_reference": "Indo-American Society lecture, S01",
+      "raw_text_pointer": "Why this lack of knowledge? Because we are under bodily concept of life.",
+      "short_evidence_phrase": "under bodily concept of life",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim speaker statement; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "730131_CONV_CALCUTTA_S01_EV_004",
+      "applies_to_verse_ids": [
+        "SB_10_84_13"
+      ],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P002",
+      "canonical_source_reference": "Indo-American Society lecture, S01 (ref SB 10.84.13)",
+      "raw_text_pointer": "anyone who is going on under the bodily concept of life, he is not considered as a human being. It is said in the Śrīmad-Bhāgavatam:",
+      "short_evidence_phrase": "not considered as a human being",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Statement explicitly tied to SB 10.84.13.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "730131_CONV_CALCUTTA_S01_EV_005",
+      "applies_to_verse_ids": [
+        "SB_10_84_13"
+      ],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P002 (SB 10.84.13)",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 10.84.13",
+      "raw_text_pointer": "yasyātma-buddhiḥ kuṇape tri-dhātuke... sa eva go-kharaḥ",
+      "short_evidence_phrase": "sa eva go-kharaḥ",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 92,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted verbatim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "730131_CONV_CALCUTTA_S01_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P003",
+      "canonical_source_reference": "Indo-American Society lecture, S01",
+      "raw_text_pointer": "This body is a bag of bones, flesh, urine, blood and so many other things.",
+      "short_evidence_phrase": "bag of bones, flesh, urine, blood",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim speaker statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "730131_CONV_CALCUTTA_S01_EV_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P003",
+      "canonical_source_reference": "Indo-American Society lecture, S01",
+      "raw_text_pointer": "This body is made of three elements, according to Āyur-vedic system = kapha pitta vāyu, mucus, bile and air.",
+      "short_evidence_phrase": "kapha pitta vāyu",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim speaker statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "730131_CONV_CALCUTTA_S01_EV_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P003",
+      "canonical_source_reference": "Indo-American Society lecture, S01",
+      "raw_text_pointer": "You cannot manufacture a living entity by combination of bones, flesh, blood, urine and stool.",
+      "short_evidence_phrase": "cannot manufacture a living entity",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim refutation statement; sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "730131_CONV_CALCUTTA_S01_EV_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P003",
+      "canonical_source_reference": "Indo-American Society lecture, S01",
+      "raw_text_pointer": "Just like in your country, George Washington---many scientists. In our country also, many big leaders, Mahatma Gandhi and others. Do you think that these men are... combination-bag of bones and flesh and urine?",
+      "short_evidence_phrase": "George Washington... Mahatma Gandhi... combination-bag of bones",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim rhetorical example.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "730131_CONV_CALCUTTA_S01_EV_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P003",
+      "canonical_source_reference": "Indo-American Society lecture, S01",
+      "raw_text_pointer": "As soon as the spirit soul goes out of this body, it is nothing but bone, flesh and urine and stool... as soon as the soul is gone, immediately everything is gone.",
+      "short_evidence_phrase": "as soon as the soul is gone, immediately everything is gone",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim statement; very sensitive jīva-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "730131_CONV_CALCUTTA_S01_CIT_001",
+      "applies_to_verse_ids": [
+        "SB_10_84_13"
+      ],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 10.84.13",
+      "citation_text_or_pointer": "yasyātma-buddhiḥ kuṇape tri-dhātuke / sva-dhīḥ kalatrādiṣu bhauma ijya-dhīḥ / yat tīrtha-buddhiḥ salile na karhicij / janeṣu abhijñeṣu sa eva go-kharaḥ",
+      "quoted_text_as_appears": "yasyātma-buddhiḥ kuṇape tri-dhātuke\nsva-dhīḥ kalatrādiṣu bhauma ijya-dhīḥ\nyat tīrtha-buddhiḥ salile na karhicij\njaneṣu abhijñeṣu sa eva go-kharaḥ",
+      "quoted_text_iast": "yasyātma-buddhiḥ kuṇape tri-dhātuke sva-dhīḥ kalatrādiṣu bhauma ijya-dhīḥ yat tīrtha-buddhiḥ salile na karhicij janeṣu abhijñeṣu sa eva go-kharaḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "SB 10.84.13",
+      "appears_in_paragraph_id": "730131_CONV_CALCUTTA_S01_P002",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "730131_CONV_CALCUTTA_S01_T001",
+        "730131_CONV_CALCUTTA_S01_IC_003"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "730131_CONV_CALCUTTA_S01_CL_004",
+        "730131_CONV_CALCUTTA_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_GoKharah",
+        "Concept_BodilyConceptOfLife",
+        "Concept_MaterialBody"
+      ],
+      "normalized_reference_candidate": "SB_10_84_13",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇa-dvaipāyana Vyāsa (with Prabhupāda translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "yasyātma-buddhiḥ kuṇape tri-dhātuke",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_10_84_13",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P002",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted verbatim with explicit reference marker.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "730131_CONV_CALCUTTA_S01_AN_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "lecture_analogy",
+      "title_or_label": "The one sun appearing to rise East and set West",
+      "source_domain": "Astronomy / the sun",
+      "target_domain": "The Kṛṣṇa consciousness movement",
+      "analogy_summary": "The sun is one and the same; it only appears to rise in the east and set in the west because the earth moves. Likewise the Kṛṣṇa consciousness movement is one, with no real East/West distinction.",
+      "illustrates_claim_ids": [
+        "730131_CONV_CALCUTTA_S01_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaConsciousnessMovement",
+        "Concept_EastWestDistinction"
+      ],
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P001",
+      "limitations": "Illustrates oneness/positional illusion only; it does not describe the content or practice of the movement.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit 'Just like... Similarly' analogy.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "730131_CONV_CALCUTTA_S01_AN_002",
+      "applies_to_verse_ids": [
+        "SB_10_84_13"
+      ],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "scriptural_analogy",
+      "title_or_label": "The body as a bag (kuṇape)",
+      "source_domain": "A bag containing substances",
+      "target_domain": "The material body",
+      "analogy_summary": "Kuṇape means 'bag'; the body is a bag of bones, flesh, urine, blood — not the self.",
+      "illustrates_claim_ids": [
+        "730131_CONV_CALCUTTA_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_MaterialBody"
+      ],
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P002-P003",
+      "limitations": "Highlights the body's material composition; does not by itself describe the soul's positive nature.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit gloss of kuṇape as 'bag' applied to the body.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "730131_CONV_CALCUTTA_S01_RV_001",
+      "applies_to_verse_ids": [
+        "SB_10_84_13"
+      ],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "The body is the self ('I am this body')",
+      "view_summary": "The view that one's self is the material body, so that bodily designations (American, Indian, African) define who one is.",
+      "who_or_what_holds_view": "People under the bodily concept of life (common materialist/bodily identification)",
+      "refuted_by_claim_ids": [
+        "730131_CONV_CALCUTTA_S01_CL_005",
+        "730131_CONV_CALCUTTA_S01_CL_010"
+      ],
+      "corrected_view_claim_ids": [
+        "730131_CONV_CALCUTTA_S01_CL_010"
+      ],
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P002",
+      "refutation_reason": "Śāstra (SB 10.84.13) condemns identifying the three-element body with the self as go-kharaḥ; the soul, not the body, is the person.",
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "View explicitly characterized and rejected.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "730131_CONV_CALCUTTA_S01_RV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Life can be manufactured from a combination of matter",
+      "view_summary": "The materialist/scientific view that a living entity (human being) is or can be produced by combining physical ingredients such as bones, flesh, blood, urine, stool.",
+      "who_or_what_holds_view": "Materialist scientists",
+      "refuted_by_claim_ids": [
+        "730131_CONV_CALCUTTA_S01_CL_008",
+        "730131_CONV_CALCUTTA_S01_CL_009"
+      ],
+      "corrected_view_claim_ids": [
+        "730131_CONV_CALCUTTA_S01_CL_010"
+      ],
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P003",
+      "refutation_reason": "No scientist can manufacture a human being from such ingredients; intelligence and life come from the spirit soul, not from matter.",
+      "domain_tags": [
+        "Ontology",
+        "Consciousness Studies",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "View explicitly stated and rejected with argument.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "730131_CONV_CALCUTTA_S01_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Departure of the soul reduces the living body to dead matter",
+      "process_type": "ontological_temporal_sequence",
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P003",
+      "central_claim_id": "730131_CONV_CALCUTTA_S01_CL_010",
+      "related_concept_ids": [
+        "Concept_SpiritSoul",
+        "Concept_MaterialBody"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology",
+        "Eschatology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "730131_CONV_CALCUTTA_S01_PC_001_STEP_001",
+          "step_label": "soul present",
+          "step_description": "While the spirit soul is present, the person acts nicely and intelligently.",
+          "source_text_reference": "730131_CONV_CALCUTTA_S01 P003",
+          "related_concept_ids": [
+            "Concept_SpiritSoul"
+          ],
+          "leads_to_step_id": "730131_CONV_CALCUTTA_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "730131_CONV_CALCUTTA_S01_PC_001_STEP_002",
+          "step_label": "soul departs",
+          "step_description": "The spirit soul goes out of the body (death).",
+          "source_text_reference": "730131_CONV_CALCUTTA_S01 P003",
+          "related_concept_ids": [
+            "Concept_SpiritSoul"
+          ],
+          "leads_to_step_id": "730131_CONV_CALCUTTA_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "730131_CONV_CALCUTTA_S01_PC_001_STEP_003",
+          "step_label": "body becomes dead matter",
+          "step_description": "The body is then nothing but bone, flesh, urine and stool; intelligent activity ceases.",
+          "source_text_reference": "730131_CONV_CALCUTTA_S01 P003",
+          "related_concept_ids": [
+            "Concept_MaterialBody"
+          ],
+          "leads_to_step_id": "730131_CONV_CALCUTTA_S01_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "730131_CONV_CALCUTTA_S01_PC_001_STEP_004",
+          "step_label": "body thrown away",
+          "step_description": "In every society the dead body has to be thrown away.",
+          "source_text_reference": "730131_CONV_CALCUTTA_S01 P003",
+          "related_concept_ids": [
+            "Concept_MaterialBody"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence directly described; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "730131_CONV_CALCUTTA_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730131_CONV_CALCUTTA_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Do not identify the self with the material body ('I am this body'); understand that the self is the spirit soul distinct from the body.",
+      "basis_claim_ids": [
+        "730131_CONV_CALCUTTA_S01_CL_004",
+        "730131_CONV_CALCUTTA_S01_CL_010"
+      ],
+      "related_concept_ids": [
+        "Concept_SpiritSoul",
+        "Concept_BodilyConceptOfLife"
+      ],
+      "source_text_reference": "730131_CONV_CALCUTTA_S01 P002-P003",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "study_material"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied imperative from the whole teaching; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [],
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "730131_CONV_CALCUTTA_S01_XL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "Concept_BodilyConceptOfLife",
+      "to_segment_id": "730131_CONV_CALCUTTA_S02",
+      "to_reference_hint": "S02 continues East/West difference as knowledge of 'I am not this body'.",
+      "evidence_span_or_pointer": "730131_CONV_CALCUTTA_S01 P002 (bodily concept) → continues in S02",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The bodily-concept theme is explicitly developed further in the next segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "730131_CONV_CALCUTTA_S01_XL_002",
+      "link_type": "refers_forward_to",
+      "from_node_id": "730131_CONV_CALCUTTA_S01_CIT_001",
+      "to_segment_id": "730131_CONV_CALCUTTA_S04",
+      "to_reference_hint": "SB 10.84.13 (yasyātma-buddhiḥ...) is recited/referenced again in S04.",
+      "evidence_span_or_pointer": "SB 10.84.13 occurrence in S01 → recurs in S04",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Same verse reference appears again in a later segment per full-lecture context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "id_validation": {
+    "canonical_source_id": "LECTURE_730131_CONV_CALCUTTA_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept nodes and quoted-verse ids use shared canonical/global prefixes (Concept_*, Person_*, SB_10_84_13) per the global concept/citation registry; all segment-scoped structural, chunk, claim, relationship, evidence and citation-occurrence ids carry the 730131_CONV_CALCUTTA_S01 prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": null,
+    "notes": "Segment teaches jīva-tattva (soul distinct from body) in a safe, standard manner; sensitive-topic nodes flagged senior_review_required."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 14,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 11,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "NOT_APPLICABLE",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority conflict: lecture metadata manifest sets authority_code P0C (conversational/address unit) while the input speaker_turn sets P0B; the manifest P0C was inherited per the authority-inheritance rule, and P0B/P0C conflict flagged for human decision.",
+      "No audience Q&A in this segment (has_audience_qa=false); question/answer arrays empty by design.",
+      "No narrative story/event present; Washington and Gandhi are rhetorical examples (persons), not narrated events."
+    ]
+  },
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "730131_CONV_CALCUTTA_S01_SF_001",
+      "topic": "jiva-tattva",
+      "detail": "Soul distinct from body; soul departure reduces body to matter — sensitive jīva-tattva taught in standard safe form.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "overall_status": "PASS_WITH_WARNINGS",
+  "emergent_discoveries": {
+    "discovery_summary": "Nothing beyond the registered schema/domains emerged; the segment is standard jīva-tattva/ontology teaching with a sun analogy and one SB citation, all representable by existing types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "domain_tags": [
+    "Ontology",
+    "Jīva-tattva",
+    "Epistemology",
+    "Comparative Philosophy",
+    "Consciousness Studies",
+    "Scriptural Citation Layer",
+    "Modern Commentary Layer",
+    "Preaching and Mission Layer",
+    "Philology and Sanskrit Semantics",
+    "Eschatology"
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "stories_or_events",
+      "layer_or_field": "stories_or_events",
+      "description": "No narrated incident, episode, līlā, or anecdote appears in this segment; references to Washington and Gandhi are rhetorical person-examples, captured as concept_nodes/relationships.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "question_nodes",
+      "layer_or_field": "question_nodes / answer_nodes",
+      "description": "Segment S01 contains only Prabhupāda's monologue opening; no audience Q&A turns present (has_audience_qa=false).",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "input_file_trace",
+      "layer_or_field": "input_file_trace",
+      "description": "No input file name, hash, or char offsets supplied in the manifest; traceability limited to segment id and paragraph pointers.",
+      "impact": "low",
+      "action_required": "Populate input_file_trace during ingestion if source file metadata becomes available."
+    },
+    {
+      "gap_type": "OTHER",
+      "layer_or_field": "authority_profile",
+      "description": "Manifest authority_code (P0C) and per-turn authority_code (P0B) disagree; inherited P0C and flagged for human resolution.",
+      "impact": "medium",
+      "action_required": "Human to confirm correct authority tier for this Indo-American Society address unit (P0B lecture vs P0C conversational). Confirm whether this address warrants P0B."
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Authority conflict: manifest authority_code=P0C but input speaker_turn authority_code=P0B. Inherited the manifest value (P0C) per the authority-inheritance rule and flagged for human decision.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "A reviewer may wish to classify this Indo-American Society public address as a lecture (P0B) rather than conversational (P0C); not acted on here.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment teaches jīva-tattva (soul distinct from body, soul leaving body). Soul/body-distinction chunks, claims, concepts and relationships carry senior_review_required=true.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "stories_or_events, question_nodes and answer_nodes are empty: no narrated incident/anecdote and no audience Q&A in this monologue opening segment. See source_gap_report.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "CROSS_VERSE_LINK_NOTED",
+      "detail": "SB 10.84.13 recurs in S04 and the bodily-concept theme continues in S02; recorded as cross_segment_link_candidates rather than finished edges.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Resolve the P0C (manifest) vs P0B (speaker_turn) authority conflict before canonical import.",
+      "Populate input_file_trace with file name/hash/char offsets at ingestion."
+    ],
+    "minor_improvements": [
+      "Align char_start/char_end and timestamps once alignment pass runs."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

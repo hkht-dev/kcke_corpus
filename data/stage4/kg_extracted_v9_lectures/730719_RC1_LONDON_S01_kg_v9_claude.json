@@ -1,0 +1,4142 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_730719_RC1_LONDON_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 95,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "730719_RC1_LONDON_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "730719_RC1_LONDON.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_730719_RC1_LONDON_S01",
+    "lecture_id": "730719_RC1_LONDON",
+    "title": "Room Conversation",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "730719_RC1_LONDON_S01",
+    "segment_index": 1,
+    "total_segments": 2,
+    "previous_segment_id": null,
+    "next_segment_id": "730719_RC1_LONDON_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 730719_RC1_LONDON_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 730719_RC1_LONDON_S01>>>",
+    "lecture_topic_refs": [
+      "SB_12_13_1"
+    ],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "verse_based",
+    "lecture_basis_refs": [
+      "SB_12_13_1"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 70,
+    "occasion_context_confidence_score_percent": 60,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with Sanskrit terms and quoted Sanskrit verses (SB 12.13.1, BG 9.25) in IAST.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (room conversation)",
+    "section_type": "qa_segment",
+    "date": "1973-07-19",
+    "place": "London",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "730719_RC1_LONDON",
+    "canonical_source_reference": "Room Conversation, London, July 19, 1973 — Segment 1",
+    "raw_text_ref": "730719_RC1_LONDON_S01",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "very_high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": "730719_RC1_LONDON",
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "730719_RC1_LONDON",
+    "lecture_title": "Room Conversation",
+    "date_iso": "1973-07-19",
+    "location": "London",
+    "primary_speaker": "Prabhupāda",
+    "segment_id": "730719_RC1_LONDON_S01",
+    "segment_index": 1,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Conversation between Śrīla Prabhupāda and Revatīnandana on seeing Kṛṣṇa by meditation vs. loving relationships, attainment of Vaikuṇṭha vs. Goloka, Paramātmā realization, Bhīṣmadeva's destination, and varieties of rasa.",
+    "verse_refs": [
+      "SB_12_13_1",
+      "BG_9_25"
+    ],
+    "segment_discussed_refs": [
+      "SB_12_13_1",
+      "BG_9_25"
+    ],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [
+      "SB_12_13_1"
+    ],
+    "basis_ref_confidence_score_percent": 70,
+    "speaker_turns": [
+      {
+        "turn_id": "730719_RC1_LONDON_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "...tad-gatena manasā paśyanti yaṁ yoginaḥ SB 12.13.1. Paśyanti, this word is there. Yoginaḥ paśyanti, they see; dhyānāvasthita, by meditation.",
+        "source_text_reference": "S01 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730719_RC1_LONDON_S01_T002",
+        "speaker": "Revatīnandana",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "This is the Sixth Chapter Bhagavad-gītā? Is that what you're quoting?",
+        "source_text_reference": "S01 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730719_RC1_LONDON_S01_T003",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, this is in Bhāgavata.",
+        "source_text_reference": "S01 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730719_RC1_LONDON_S01_T004",
+        "speaker": "Revatīnandana",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "I see. But that seeing...",
+        "source_text_reference": "S01 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730719_RC1_LONDON_S01_T005",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That seeing is not ānanda. Seeing is ānanda, undoubtedly, but seeing and talking and becoming friend, that is higher. Friend or conjugal lover, father, mother, that kind of seeing is different.",
+        "source_text_reference": "S01 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730719_RC1_LONDON_S01_T006",
+        "speaker": "Revatīnandana",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "If that yogī quits his body in that condition, does he attain a Vaikuṇṭha planet?",
+        "source_text_reference": "S01 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730719_RC1_LONDON_S01_T007",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. [break]",
+        "source_text_reference": "S01 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730719_RC1_LONDON_S01_T008",
+        "speaker": "Revatīnandana",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Is it possible that if he was not... This is a question that sometimes a devotee has asked me. If a yogī does attain a Vaikuṇṭha planet, but by his constitutional nature he is meant to be associated with Kṛṣṇa in Goloka...",
+        "source_text_reference": "S01 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730719_RC1_LONDON_S01_T009",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, why not with Viṣṇu?",
+        "source_text_reference": "S01 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730719_RC1_LONDON_S01_T010",
+        "speaker": "Revatīnandana",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "But some... No.",
+        "source_text_reference": "S01 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730719_RC1_LONDON_S01_T011",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Vaikuṇṭha is Viṣṇu, Nārāyaṇa. That is also... But there Nārāyaṇa is worshiped with awe and veneration. He is God. No friendship, as in Vṛndāvana. That is not possible.",
+        "source_text_reference": "S01 turn 11",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730719_RC1_LONDON_S01_T012",
+        "speaker": "Revatīnandana",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "The question is like...",
+        "source_text_reference": "S01 turn 12",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730719_RC1_LONDON_S01_T013",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Vipralambha-sakhya. Aiśvarya, aiśvarya, opulence. There the Supreme Lord is taken in aiśvarya, opulences. Not aiśvarya-sthiti. In Vṛndāvana the devotees, they practically do not know that Kṛṣṇa is God. 'He is our very beloved friend.' That's all. They doesn't care to know whether He is God or not. Here the conception of God. Vaikuṇṭha, 'Oh, here is God,' with awe and veneration, respect.",
+        "source_text_reference": "S01 turn 13",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730719_RC1_LONDON_S01_T014",
+        "speaker": "Revatīnandana",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That I understand. The question is supposing this yogī, he has not got full knowledge, he does not know of Kṛṣṇa, and therefore he is meditating on Paramātmā, and he attains Vaikuṇṭha. Is it possible that because he hadn't got full knowledge...",
+        "source_text_reference": "S01 turn 14",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730719_RC1_LONDON_S01_T015",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, he has to go... Simply by Paramātmā conception he cannot go to Vaikuṇṭha.",
+        "source_text_reference": "S01 turn 15",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730719_RC1_LONDON_S01_T016",
+        "speaker": "Revatīnandana",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Can he later go on from Vaikuṇṭha to Goloka? Can that happen also?",
+        "source_text_reference": "S01 turn 16",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730719_RC1_LONDON_S01_T017",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes, there is such instances, can go.",
+        "source_text_reference": "S01 turn 17",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730719_RC1_LONDON_S01_T018",
+        "speaker": "Revatīnandana",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "But if a devotee knows Kṛṣṇa, if he knows of Kṛṣṇa, then wherever he is destined, he will go perfectly to his perfect position. Just like Bhīṣma knew Kṛṣṇa...",
+        "source_text_reference": "S01 turn 18",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730719_RC1_LONDON_S01_T019",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Mad-yājino yānti mām Bg. 9.25. Kṛṣṇa devotees, they go directly, especially those who are worshiping Kṛṣṇa through Caitanya Mahāprabhu. They directly go to Kṛṣṇaloka.",
+        "source_text_reference": "S01 turn 19",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730719_RC1_LONDON_S01_T020",
+        "speaker": "Revatīnandana",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "What about like the case of Bhīṣmadeva, where he knew about Kṛṣṇa in Goloka, and he went to Kṛṣṇa as Pārtha-sārathi?",
+        "source_text_reference": "S01 turn 20",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730719_RC1_LONDON_S01_T021",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, Kṛṣṇa... He understood Kṛṣṇa as Nārāyaṇa. He will go to Vaikuṇṭha, Bhīṣmadeva.",
+        "source_text_reference": "S01 turn 21",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730719_RC1_LONDON_S01_T022",
+        "speaker": "Revatīnandana",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "But he had full knowledge of everything as a mahājana. He knew also...",
+        "source_text_reference": "S01 turn 22",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730719_RC1_LONDON_S01_T023",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "But he loved Nārāyaṇa, catur-bhuja.",
+        "source_text_reference": "S01 turn 23",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730719_RC1_LONDON_S01_T024",
+        "speaker": "Revatīnandana",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "confirmation",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes, that was his constitutional position. That's all right.",
+        "source_text_reference": "S01 turn 24",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730719_RC1_LONDON_S01_T025",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Just like sometimes mādhurya-rasa is the greatest humor...",
+        "source_text_reference": "S01 turn 25",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730719_RC1_LONDON_S01_T026",
+        "speaker": "Revatīnandana",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Who?",
+        "source_text_reference": "S01 turn 26",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730719_RC1_LONDON_S01_T027",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Mādhurya-rasa, conjugal love. But still, there are devotees who prefer parental love, friendly love. That is liking. Everyone has got his own liking. But they are all the same. All the same. There is no difference between Kṛṣṇa devotee and Nārāyaṇa devotee. They are all the... But it is their liking, varieties of liking.",
+        "source_text_reference": "S01 turn 27",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "730719_RC1_LONDON_S01",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_730719_RC1_LONDON_S01",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation London 1973-07-19 Segment 1",
+      "work_id": "730719_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_12_13_1",
+        "BG_9_25"
+      ],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "parent_node_id": "730719_RC1_LONDON",
+      "source_text_reference": "S01",
+      "canonical_source_reference": "Room Conversation, London, July 19, 1973 — Segment 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity explicit in input manifest.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730719_RC1_LONDON_S01_TURN_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda T001 (SB 12.13.1 recitation)",
+      "work_id": "730719_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_12_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "parent_node_id": "LECTURE_730719_RC1_LONDON_S01",
+      "source_text_reference": "S01 turn 1",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_730719_RC1_LONDON_S01_TURN_T019",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda T019 (BG 9.25 citation)",
+      "work_id": "730719_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 19,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_9_25"
+      ],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "parent_node_id": "LECTURE_730719_RC1_LONDON_S01",
+      "source_text_reference": "S01 turn 19",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_730719_RC1_LONDON_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "That seeing is not ānanda. Seeing is ānanda, undoubtedly, but seeing and talking and becoming friend, that is higher. Friend or conjugal lover, father, mother, that kind of seeing is different.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_12_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "parent_ref": "LECTURE_730719_RC1_LONDON_S01_TURN_T005",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "Seeing the Lord by meditation is ānanda, but relationship (talking, friendship, conjugal, parental) is higher than mere seeing.",
+      "source_text_reference": "S01 turn 5",
+      "summary": "Loving reciprocal relationship with the Lord is higher than mere meditative vision.",
+      "answers_questions": [
+        "Is meditative seeing of the Lord the highest attainment?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Aesthetics and Divine Art",
+        "Spiritual Psychology of Love"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_REL_001"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct conversational statement; rasa-sensitive so reduced and flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730719_RC1_LONDON_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Vaikuṇṭha is Viṣṇu, Nārāyaṇa... But there Nārāyaṇa is worshiped with awe and veneration. He is God. No friendship, as in Vṛndāvana. That is not possible.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "parent_ref": "LECTURE_730719_RC1_LONDON_S01_TURN_T011",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "In Vaikuṇṭha Nārāyaṇa/Viṣṇu is worshiped with awe and veneration as God; the intimate friendship of Vṛndāvana is not present.",
+      "source_text_reference": "S01 turn 11",
+      "summary": "Vaikuṇṭha worship is in awe and veneration, unlike Vṛndāvana's friendship.",
+      "answers_questions": [
+        "How does Vaikuṇṭha worship differ from Vṛndāvana?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Cosmology",
+        "Soteriology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_REL_003",
+        "LECTURE_730719_RC1_LONDON_S01_REL_010"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct conversational statement on Kṛṣṇa-tattva; flagged sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730719_RC1_LONDON_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Aiśvarya, opulence. There the Supreme Lord is taken in aiśvarya... In Vṛndāvana the devotees practically do not know that Kṛṣṇa is God. 'He is our very beloved friend.' ... Vaikuṇṭha, 'Oh, here is God,' with awe and veneration, respect.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "parent_ref": "LECTURE_730719_RC1_LONDON_S01_TURN_T013",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "Vaikuṇṭha worship is in opulence (aiśvarya); Vṛndāvana devotees relate to Kṛṣṇa as beloved friend without regarding Him as God.",
+      "source_text_reference": "S01 turn 13",
+      "summary": "Aiśvarya mood in Vaikuṇṭha versus intimate friendship in Vṛndāvana.",
+      "answers_questions": [
+        "What characterizes Vaikuṇṭha versus Vṛndāvana consciousness?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Spiritual Psychology of Love"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_CL_004",
+        "LECTURE_730719_RC1_LONDON_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_REL_004",
+        "LECTURE_730719_RC1_LONDON_S01_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730719_RC1_LONDON_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Simply by Paramātmā conception he cannot go to Vaikuṇṭha.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "parent_ref": "LECTURE_730719_RC1_LONDON_S01_TURN_T015",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "Paramātmā (Supersoul) realization alone does not qualify one to attain Vaikuṇṭha.",
+      "source_text_reference": "S01 turn 15",
+      "summary": "Mere Paramātmā conception is insufficient for Vaikuṇṭha.",
+      "answers_questions": [
+        "Can Paramātmā realization alone take one to Vaikuṇṭha?"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Jīva-tattva",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_REL_006"
+      ],
+      "process_chain_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct answer; soteriology-sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730719_RC1_LONDON_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Yes, there is such instances, can go.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "parent_ref": "LECTURE_730719_RC1_LONDON_S01_TURN_T017",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "One can later progress from Vaikuṇṭha to Goloka; there are such instances.",
+      "source_text_reference": "S01 turn 17",
+      "summary": "Progression from Vaikuṇṭha to Goloka is possible.",
+      "answers_questions": [
+        "Can one go from Vaikuṇṭha to Goloka later?"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Cosmology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_REL_007"
+      ],
+      "process_chain_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Brief affirmation ('such instances') without cited specifics; sensitive and needs source verification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730719_RC1_LONDON_S01_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Mad-yājino yānti mām Bg. 9.25. Kṛṣṇa devotees, they go directly, especially those who are worshiping Kṛṣṇa through Caitanya Mahāprabhu. They directly go to Kṛṣṇaloka.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_25"
+      ],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "parent_ref": "LECTURE_730719_RC1_LONDON_S01_TURN_T019",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Citing BG 9.25, Kṛṣṇa's devotees — especially those worshiping Kṛṣṇa through Caitanya Mahāprabhu — go directly to Kṛṣṇaloka.",
+      "source_text_reference": "S01 turn 19",
+      "summary": "Kṛṣṇa's devotees, esp. via Caitanya Mahāprabhu, go directly to Kṛṣṇaloka (BG 9.25).",
+      "answers_questions": [
+        "Where do Kṛṣṇa's own devotees go?"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_REL_008",
+        "LECTURE_730719_RC1_LONDON_S01_REL_012"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct citation of BG 9.25 applied by Prabhupāda.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730719_RC1_LONDON_S01_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "He understood Kṛṣṇa as Nārāyaṇa. He will go to Vaikuṇṭha, Bhīṣmadeva... But he loved Nārāyaṇa, catur-bhuja.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "parent_ref": "LECTURE_730719_RC1_LONDON_S01_TURN_T021",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Bhīṣmadeva loved Kṛṣṇa in the catur-bhuja Nārāyaṇa feature and will therefore attain Vaikuṇṭha.",
+      "source_text_reference": "S01 turns 21,23",
+      "summary": "Bhīṣmadeva's love for the four-armed Nārāyaṇa leads him to Vaikuṇṭha.",
+      "answers_questions": [
+        "Where does Bhīṣmadeva go?"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "History / Sacred History",
+        "Spiritual Psychology of Love"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_CL_009"
+      ],
+      "relationship_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_REL_009",
+        "LECTURE_730719_RC1_LONDON_S01_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement about a mahājana's destination; sensitive and should be verified against śāstra.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_730719_RC1_LONDON_S01_IC_008",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Mādhurya-rasa, conjugal love. But still, there are devotees who prefer parental love, friendly love. ... There is no difference between Kṛṣṇa devotee and Nārāyaṇa devotee. ... varieties of liking.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "parent_ref": "LECTURE_730719_RC1_LONDON_S01_TURN_T027",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 8,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "Mādhurya-rasa (conjugal love) is the highest, yet devotees have their own liking (parental, friendly); there is no difference in status between a Kṛṣṇa devotee and a Nārāyaṇa devotee — only varieties of liking.",
+      "source_text_reference": "S01 turns 25,27",
+      "summary": "Rasas are varieties of individual liking; devotees of Kṛṣṇa and Nārāyaṇa are not different in status.",
+      "answers_questions": [
+        "Are different rasas and devotees of different forms of the Lord unequal?"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Aesthetics and Divine Art",
+        "Bhakti Science"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_CL_010"
+      ],
+      "relationship_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_REL_013",
+        "LECTURE_730719_RC1_LONDON_S01_REL_014"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct rasa teaching; highly confidential topic, flagged.",
+      "review_priority": "P0_CRITICAL",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_730719_RC1_LONDON_S01_SKT_001",
+      "applies_to_verse_ids": [
+        "SB_12_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "paśyanti",
+      "legacy_transliteration": "pasyanti",
+      "base_form": "paś",
+      "english_gloss": "they see",
+      "grammar_note": "verb, 3rd person plural present",
+      "source_text_reference": "S01 turn 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Dhyana"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730719_RC1_LONDON_S01_SKT_002"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Spoken in quoted verse context.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_730719_RC1_LONDON_S01_SKT_002",
+      "applies_to_verse_ids": [
+        "SB_12_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "dhyānāvasthita",
+      "legacy_transliteration": "dhyanavasthita",
+      "base_form": "dhyāna",
+      "english_gloss": "situated in meditation",
+      "grammar_note": "compound",
+      "source_text_reference": "S01 turn 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Dhyana"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Spoken in quoted verse context.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_730719_RC1_LONDON_S01_SKT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "aiśvarya",
+      "legacy_transliteration": "aisvarya",
+      "base_form": "aiśvarya",
+      "english_gloss": "opulence; majesty (worship in awe and veneration)",
+      "grammar_note": "noun",
+      "source_text_reference": "S01 turn 13",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Aisvarya",
+        "Concept_Vaikuntha"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Term explained in context.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_730719_RC1_LONDON_S01_SKT_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "mādhurya-rasa",
+      "legacy_transliteration": "madhurya-rasa",
+      "base_form": "mādhurya",
+      "english_gloss": "conjugal love; the sweet mellow",
+      "grammar_note": "compound",
+      "source_text_reference": "S01 turns 25,27",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_MadhuryaRasa"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Term defined by Prabhupāda as conjugal love.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_730719_RC1_LONDON_S01_SKT_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "catur-bhuja",
+      "legacy_transliteration": "catur-bhuja",
+      "base_form": "catur-bhuja",
+      "english_gloss": "four-armed (form of Nārāyaṇa/Viṣṇu)",
+      "grammar_note": "compound adjective",
+      "source_text_reference": "S01 turn 23",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_CaturBhuja",
+        "Concept_Narayana"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term used to characterize Bhīṣma's object of love.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_730719_RC1_LONDON_S01_SKT_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "vipralambha-sakhya",
+      "legacy_transliteration": "vipralambha-sakhya",
+      "base_form": "vipralambha",
+      "english_gloss": "fraternal/friendly mellow (in relation to separation moods)",
+      "grammar_note": "compound",
+      "source_text_reference": "S01 turn 13",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_SakhyaRasa"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 68,
+      "confidence_band": "low",
+      "confidence_reason": "Spoken briefly; precise meaning in this context uncertain.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_730719_RC1_LONDON_S01_SKT_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "mahājana",
+      "legacy_transliteration": "mahajana",
+      "base_form": "mahājana",
+      "english_gloss": "great authority/self-realized authority",
+      "grammar_note": "noun (used by audience)",
+      "source_text_reference": "S01 turn 22",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Bhismadeva"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Term introduced by audience questioner, not Prabhupāda; preserved for context.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Vaikuntha",
+      "label": "Vaikuṇṭha",
+      "type": "place",
+      "aliases": [
+        "Vaikuṇṭha planet"
+      ],
+      "sanskrit_labels": [
+        "Vaikuṇṭha"
+      ],
+      "description": "The spiritual planets where Viṣṇu/Nārāyaṇa is worshiped in awe and veneration (aiśvarya).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 11,13"
+      ],
+      "source_occurrence_refs": [
+        "S01 turns 7,9,11,13,15,21"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730719_RC1_LONDON_S01_SKT_003"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Theology / Bhagavat-tattva",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Vaikuntha",
+        "Concept_VaikunthaLoka"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly discussed in segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Goloka",
+      "label": "Goloka / Kṛṣṇaloka",
+      "type": "place",
+      "aliases": [
+        "Kṛṣṇaloka",
+        "Goloka Vṛndāvana"
+      ],
+      "sanskrit_labels": [
+        "Goloka",
+        "Kṛṣṇaloka"
+      ],
+      "description": "The topmost spiritual abode of Kṛṣṇa, attained directly by His devotees.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 17,19"
+      ],
+      "source_occurrence_refs": [
+        "S01 turns 8,16,19,20"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_008"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Goloka",
+        "Concept_Krsnaloka"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Discussed as Kṛṣṇa's abode.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Vrndavana",
+      "label": "Vṛndāvana",
+      "type": "place",
+      "aliases": [
+        "Vṛndāvana mood"
+      ],
+      "sanskrit_labels": [
+        "Vṛndāvana"
+      ],
+      "description": "The abode/mood where devotees relate to Kṛṣṇa in intimate friendship, not regarding Him as God.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 11,13"
+      ],
+      "source_occurrence_refs": [
+        "S01 turns 11,13"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730719_RC1_LONDON_S01_SKT_006"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Vrndavana",
+        "Concept_VrndavanaDhama"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Contrasted explicitly with Vaikuṇṭha.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Narayana",
+      "label": "Nārāyaṇa / Viṣṇu",
+      "type": "theological_entity",
+      "aliases": [
+        "Viṣṇu",
+        "Nārāyaṇa"
+      ],
+      "sanskrit_labels": [
+        "Nārāyaṇa",
+        "Viṣṇu"
+      ],
+      "description": "The Supreme Lord in His majestic (aiśvarya) four-armed feature, worshiped in Vaikuṇṭha with awe and veneration.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 9,11,23"
+      ],
+      "source_occurrence_refs": [
+        "S01 turns 9,11,21,23,27"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730719_RC1_LONDON_S01_SKT_005"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Narayana",
+        "Concept_Visnu"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Central subject of the exchange.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa",
+      "type": "theological_entity",
+      "aliases": [
+        "Kṛṣṇa",
+        "Pārtha-sārathi"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa"
+      ],
+      "description": "The Supreme Personality of Godhead, related to in Vṛndāvana as intimate friend/lover beyond the awe-veneration of Vaikuṇṭha.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 13,19"
+      ],
+      "source_occurrence_refs": [
+        "S01 turns 8,13,18,19,20,21,27"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_008"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_Krsna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Central subject.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Paramatma",
+      "label": "Paramātmā (Supersoul)",
+      "type": "theological_entity",
+      "aliases": [
+        "Supersoul",
+        "Paramātmā"
+      ],
+      "sanskrit_labels": [
+        "Paramātmā"
+      ],
+      "description": "The localized Supersoul feature of the Lord; its realization alone does not qualify one for Vaikuṇṭha.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 14,15"
+      ],
+      "source_occurrence_refs": [
+        "S01 turns 14,15"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_006"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Comparative Philosophy",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Paramatma",
+        "Concept_Supersoul"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Discussed explicitly.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Aisvarya",
+      "label": "Aiśvarya (opulence / awe and veneration)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "opulence",
+        "majesty",
+        "awe and veneration"
+      ],
+      "sanskrit_labels": [
+        "aiśvarya"
+      ],
+      "description": "The mood of reverential worship of the Lord as God, characteristic of Vaikuṇṭha.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 13"
+      ],
+      "source_occurrence_refs": [
+        "S01 turns 11,13"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730719_RC1_LONDON_S01_SKT_003"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Spiritual Psychology of Love"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Aisvarya"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Defined in context.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MadhuryaRasa",
+      "label": "Mādhurya-rasa (conjugal love)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "conjugal love",
+        "sweet mellow"
+      ],
+      "sanskrit_labels": [
+        "mādhurya-rasa"
+      ],
+      "description": "The conjugal mellow, described as the greatest rasa, while other rasas remain according to individual liking.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 25,27"
+      ],
+      "source_occurrence_refs": [
+        "S01 turns 25,27"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730719_RC1_LONDON_S01_SKT_004"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_010"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Aesthetics and Divine Art"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MadhuryaRasa"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Confidential rasa topic; flagged.",
+      "review_priority": "P0_CRITICAL",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SakhyaRasa",
+      "label": "Sakhya-rasa (friendly love)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "friendly love",
+        "fraternal mellow"
+      ],
+      "sanskrit_labels": [
+        "sakhya"
+      ],
+      "description": "The devotional relationship of friendship with the Lord, preferred by some devotees.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 27"
+      ],
+      "source_occurrence_refs": [
+        "S01 turns 13,27"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730719_RC1_LONDON_S01_SKT_006"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_010"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Spiritual Psychology of Love"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SakhyaRasa"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Named as a type of liking.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_VatsalyaRasa",
+      "label": "Vātsalya-rasa (parental love)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "parental love"
+      ],
+      "sanskrit_labels": [
+        "vātsalya"
+      ],
+      "description": "The devotional relationship of parental affection toward the Lord, preferred by some devotees.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 27"
+      ],
+      "source_occurrence_refs": [
+        "S01 turns 5,27"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_010"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Spiritual Psychology of Love"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_VatsalyaRasa"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Named as a type of liking.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Dhyana",
+      "label": "Dhyāna (meditation of the yogī)",
+      "type": "practice",
+      "aliases": [
+        "meditation",
+        "yogic meditation"
+      ],
+      "sanskrit_labels": [
+        "dhyāna",
+        "dhyānāvasthita"
+      ],
+      "description": "Meditative seeing of the Lord by the yogī, which gives ānanda but is lower than loving reciprocal relationship.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 1,5"
+      ],
+      "source_occurrence_refs": [
+        "S01 turns 1,5,6,14"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730719_RC1_LONDON_S01_SKT_001",
+        "LECTURE_730719_RC1_LONDON_S01_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_001"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Dhyana",
+        "Concept_YogicMeditation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Discussed via SB 12.13.1 reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Bhismadeva",
+      "label": "Bhīṣmadeva",
+      "type": "person",
+      "aliases": [
+        "Bhīṣma"
+      ],
+      "sanskrit_labels": [
+        "Bhīṣma"
+      ],
+      "description": "A mahājana who loved Kṛṣṇa in the four-armed Nārāyaṇa feature and is said to attain Vaikuṇṭha.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 21,23"
+      ],
+      "source_occurrence_refs": [
+        "S01 turns 18,20,21,22,23,24"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730719_RC1_LONDON_S01_SKT_007",
+        "LECTURE_730719_RC1_LONDON_S01_SKT_005"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_009"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Bhismadeva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Named person used as example.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_CaitanyaMahaprabhu",
+      "label": "Caitanya Mahāprabhu",
+      "type": "person",
+      "aliases": [
+        "Lord Caitanya"
+      ],
+      "sanskrit_labels": [
+        "Caitanya Mahāprabhu"
+      ],
+      "description": "Worshiping Kṛṣṇa through Caitanya Mahāprabhu enables devotees to go directly to Kṛṣṇaloka.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 19"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 19"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_008"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_CaitanyaMahaprabhu"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_CaturBhuja",
+      "label": "Catur-bhuja (four-armed form)",
+      "type": "theological_entity",
+      "aliases": [
+        "four-armed form"
+      ],
+      "sanskrit_labels": [
+        "catur-bhuja"
+      ],
+      "description": "The four-armed Nārāyaṇa/Viṣṇu feature of the Lord, the object of Bhīṣma's love.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 23"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 23"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_730719_RC1_LONDON_S01_SKT_005"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_009"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_CaturBhuja"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Form named explicitly.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_730719_RC1_LONDON_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Seeing is ānanda, undoubtedly, but seeing and talking and becoming friend, that is higher.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_12_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "claim_text": "Meditative seeing of the Lord gives ānanda, but loving reciprocal relationship (talking, friendship, conjugal, parental) with Him is higher than mere seeing.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 5",
+      "basis_chunk_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct conversational statement; rasa-sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730719_RC1_LONDON_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "[Q: If that yogī quits his body in that condition, does he attain a Vaikuṇṭha planet?] Yes.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_12_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "claim_text": "A yogī who quits his body while situated in meditative vision of the Lord attains a Vaikuṇṭha planet.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turns 6,7",
+      "basis_chunk_ids": [],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Answer is a single 'Yes' to an audience question; meaning depends on question context, so reduced.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730719_RC1_LONDON_S01_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Vaikuṇṭha is Viṣṇu, Nārāyaṇa... there Nārāyaṇa is worshiped with awe and veneration. He is God. No friendship, as in Vṛndāvana.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "claim_text": "In Vaikuṇṭha the Lord as Viṣṇu/Nārāyaṇa is worshiped with awe and veneration as God; the intimate friendship found in Vṛndāvana is not present there.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 11",
+      "basis_chunk_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730719_RC1_LONDON_S01_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "In Vṛndāvana the devotees, they practically do not know that Kṛṣṇa is God. 'He is our very beloved friend.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "claim_text": "In Vṛndāvana the devotees relate to Kṛṣṇa as their beloved friend and do not regard or care whether He is God.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 13",
+      "basis_chunk_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement; confidential Vṛndāvana-bhāva topic.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730719_RC1_LONDON_S01_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Aiśvarya, opulence. There the Supreme Lord is taken in aiśvarya, opulences.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "claim_text": "In Vaikuṇṭha the Supreme Lord is approached in the mood of aiśvarya (opulence and reverence).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 13",
+      "basis_chunk_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730719_RC1_LONDON_S01_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Simply by Paramātmā conception he cannot go to Vaikuṇṭha.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "claim_text": "Realization of the Lord merely as Paramātmā (Supersoul) does not qualify one to attain Vaikuṇṭha.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 15",
+      "basis_chunk_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Jīva-tattva",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct answer.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730719_RC1_LONDON_S01_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Yes, there is such instances, can go.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "claim_text": "One may later progress from Vaikuṇṭha to Goloka; there are such instances.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turns 16,17",
+      "basis_chunk_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_007"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 68,
+      "confidence_band": "low",
+      "confidence_reason": "Brief affirmation without cited instances; needs source verification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730719_RC1_LONDON_S01_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Kṛṣṇa devotees, they go directly, especially those who are worshiping Kṛṣṇa through Caitanya Mahāprabhu. They directly go to Kṛṣṇaloka.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_25"
+      ],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "claim_text": "Kṛṣṇa's devotees — especially those worshiping Kṛṣṇa through Caitanya Mahāprabhu — go directly to Kṛṣṇaloka (cf. BG 9.25, mad-yājino yānti mām).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 19",
+      "basis_chunk_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_IC_006"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_008"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Supported by cited BG 9.25.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730719_RC1_LONDON_S01_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "He understood Kṛṣṇa as Nārāyaṇa. He will go to Vaikuṇṭha, Bhīṣmadeva... But he loved Nārāyaṇa, catur-bhuja.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "claim_text": "Because Bhīṣmadeva loved the Lord in the four-armed Nārāyaṇa feature, he will attain Vaikuṇṭha.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turns 21,23",
+      "basis_chunk_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_009"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "History / Sacred History",
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement about a mahājana's destination; should be verified against śāstra.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_730719_RC1_LONDON_S01_CL_010",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Mādhurya-rasa, conjugal love. But still, there are devotees who prefer parental love, friendly love... There is no difference between Kṛṣṇa devotee and Nārāyaṇa devotee... varieties of liking.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "claim_text": "Although mādhurya-rasa (conjugal love) is the greatest, devotees relate according to their own liking (parental, friendly); there is no difference in status between a Kṛṣṇa devotee and a Nārāyaṇa devotee — only varieties of liking.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turns 25,27",
+      "basis_chunk_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_IC_008"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_010"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Aesthetics and Divine Art",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Confidential rasa topic; interrupted/elliptical final sentence.",
+      "review_priority": "P0_CRITICAL",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_730719_RC1_LONDON_S01_REL_001",
+      "applies_to_verse_ids": [
+        "SB_12_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_730719_RC1_LONDON_S01_TURN_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730719_RC1_LONDON_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn explicitly states claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730719_RC1_LONDON_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_730719_RC1_LONDON_S01_CL_006",
+      "source_node_type": "Claim",
+      "relationship_type": "SUPPORTED_BY",
+      "target_node_id": "LECTURE_730719_RC1_LONDON_S01_EV_006",
+      "target_node_type": "Evidence",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim backed by its evidence record.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730719_RC1_LONDON_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "source_node_id": "Concept_Narayana",
+      "source_node_type": "Concept",
+      "relationship_type": "WORSHIPED_IN",
+      "target_node_id": "Concept_Vaikuntha",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 11",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Nārāyaṇa stated to be worshiped in Vaikuṇṭha.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730719_RC1_LONDON_S01_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_730719_RC1_LONDON_S01_TURN_T013",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_730719_RC1_LONDON_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 13",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn states claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Turn T013 corresponds to source_structure node by segment; turn node referenced by id.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730719_RC1_LONDON_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "source_node_id": "Concept_Vaikuntha",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_CHARACTERIZED_BY",
+      "target_node_id": "Concept_Aisvarya",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 13",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Vaikuṇṭha worship characterized by aiśvarya.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730719_RC1_LONDON_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "source_node_id": "Concept_Paramatma",
+      "source_node_type": "Concept",
+      "relationship_type": "INSUFFICIENT_FOR",
+      "target_node_id": "Concept_Vaikuntha",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 15",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Paramātmā conception stated insufficient for reaching Vaikuṇṭha.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb INSUFFICIENT_FOR proposed; see validation_warnings.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730719_RC1_LONDON_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "source_node_id": "Concept_Vaikuntha",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_Goloka",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 17",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_007"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 68,
+      "confidence_band": "low",
+      "confidence_reason": "Progression affirmed briefly; verify.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730719_RC1_LONDON_S01_REL_008",
+      "applies_to_verse_ids": [
+        "BG_9_25"
+      ],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_730719_RC1_LONDON_S01_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_730719_RC1_LONDON_S01_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 19",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_008"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 9.25 cited to support claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730719_RC1_LONDON_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "source_node_id": "Concept_Bhismadeva",
+      "source_node_type": "Concept",
+      "relationship_type": "ATTAINS",
+      "target_node_id": "Concept_Vaikuntha",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 21",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_009"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 76,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated destination of Bhīṣma.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730719_RC1_LONDON_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "source_node_id": "Concept_Vrndavana",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_Vaikuntha",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 11,13",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit friendship vs awe-veneration contrast.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730719_RC1_LONDON_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "source_node_id": "Concept_CaturBhuja",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_Narayana",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 23",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_009"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Catur-bhuja is the Nārāyaṇa feature Bhīṣma loved.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730719_RC1_LONDON_S01_REL_012",
+      "applies_to_verse_ids": [
+        "BG_9_25"
+      ],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "source_node_id": "Concept_CaitanyaMahaprabhu",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_Goloka",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 19",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_008"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Worship of Kṛṣṇa through Caitanya Mahāprabhu leads directly to Kṛṣṇaloka.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730719_RC1_LONDON_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "source_node_id": "Concept_MadhuryaRasa",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_SakhyaRasa",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 27",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_010"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 76,
+      "confidence_band": "medium",
+      "confidence_reason": "Mādhurya distinguished from friendly love as varieties of liking.",
+      "review_priority": "P0_CRITICAL",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730719_RC1_LONDON_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "source_node_id": "Concept_MadhuryaRasa",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_VatsalyaRasa",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 27",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_010"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 76,
+      "confidence_band": "medium",
+      "confidence_reason": "Mādhurya distinguished from parental love as varieties of liking.",
+      "review_priority": "P0_CRITICAL",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730719_RC1_LONDON_S01_REL_015",
+      "applies_to_verse_ids": [
+        "SB_12_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_730719_RC1_LONDON_S01_TURN_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_730719_RC1_LONDON_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_008"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 12.13.1 quoted in opening turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730719_RC1_LONDON_S01_REL_016",
+      "applies_to_verse_ids": [
+        "SB_12_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "source_node_id": "Concept_Dhyana",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_Vaikuntha",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 6,7",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Based on a 'Yes' answer to audience question; context-dependent.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730719_RC1_LONDON_S01_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_730719_RC1_LONDON_S01_Q_002",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_730719_RC1_LONDON_S01_ANS_002",
+      "target_node_type": "Answer",
+      "source_text_reference": "S01 turns 14,15",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct in-segment Q&A linkage.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_730719_RC1_LONDON_S01_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_730719_RC1_LONDON_S01_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_730719_RC1_LONDON_S01_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turns 18-24",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_EV_009"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Bhīṣma example illustrates that one's loving mood determines destination.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_730719_RC1_LONDON_S01_EV_001",
+      "applies_to_verse_ids": [
+        "SB_12_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 5",
+      "canonical_source_reference": "Room Conversation, London, 1973-07-19, S01 T005",
+      "raw_text_pointer": "T005",
+      "short_evidence_phrase": "seeing and talking and becoming friend, that is higher",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim utterance.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730719_RC1_LONDON_S01_EV_002",
+      "applies_to_verse_ids": [
+        "SB_12_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turns 6,7",
+      "canonical_source_reference": "Room Conversation, London, 1973-07-19, S01 T006-T007",
+      "raw_text_pointer": "T006-T007",
+      "short_evidence_phrase": "does he attain a Vaikuṇṭha planet? — Yes.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 72,
+      "senior_review_required": true,
+      "confidence_band": "low",
+      "confidence_reason": "One-word affirmation; context-dependent.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730719_RC1_LONDON_S01_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 11",
+      "canonical_source_reference": "Room Conversation, London, 1973-07-19, S01 T011",
+      "raw_text_pointer": "T011",
+      "short_evidence_phrase": "there Nārāyaṇa is worshiped with awe and veneration... No friendship, as in Vṛndāvana",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim utterance.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730719_RC1_LONDON_S01_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 13",
+      "canonical_source_reference": "Room Conversation, London, 1973-07-19, S01 T013",
+      "raw_text_pointer": "T013",
+      "short_evidence_phrase": "they practically do not know that Kṛṣṇa is God. 'He is our very beloved friend.'",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim utterance.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730719_RC1_LONDON_S01_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 13",
+      "canonical_source_reference": "Room Conversation, London, 1973-07-19, S01 T013",
+      "raw_text_pointer": "T013",
+      "short_evidence_phrase": "Aiśvarya, opulence. There the Supreme Lord is taken in aiśvarya",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim utterance.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730719_RC1_LONDON_S01_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 15",
+      "canonical_source_reference": "Room Conversation, London, 1973-07-19, S01 T015",
+      "raw_text_pointer": "T015",
+      "short_evidence_phrase": "Simply by Paramātmā conception he cannot go to Vaikuṇṭha.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim utterance.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730719_RC1_LONDON_S01_EV_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 17",
+      "canonical_source_reference": "Room Conversation, London, 1973-07-19, S01 T017",
+      "raw_text_pointer": "T017",
+      "short_evidence_phrase": "Yes, there is such instances, can go.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 68,
+      "senior_review_required": true,
+      "confidence_band": "low",
+      "confidence_reason": "Brief; no specific instance cited.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730719_RC1_LONDON_S01_EV_008",
+      "applies_to_verse_ids": [
+        "BG_9_25"
+      ],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 19",
+      "canonical_source_reference": "Room Conversation, London, 1973-07-19, S01 T019 (BG 9.25 citation)",
+      "raw_text_pointer": "T019",
+      "short_evidence_phrase": "Mad-yājino yānti mām Bg. 9.25... They directly go to Kṛṣṇaloka.",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Cited verse applied by Prabhupāda.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730719_RC1_LONDON_S01_EV_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turns 21,23",
+      "canonical_source_reference": "Room Conversation, London, 1973-07-19, S01 T021,T023",
+      "raw_text_pointer": "T021-T023",
+      "short_evidence_phrase": "He understood Kṛṣṇa as Nārāyaṇa. He will go to Vaikuṇṭha... he loved Nārāyaṇa, catur-bhuja.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 78,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim utterance about Bhīṣma.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_730719_RC1_LONDON_S01_EV_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turns 25,27",
+      "canonical_source_reference": "Room Conversation, London, 1973-07-19, S01 T025,T027",
+      "raw_text_pointer": "T025-T027",
+      "short_evidence_phrase": "Mādhurya-rasa, conjugal love... There is no difference between Kṛṣṇa devotee and Nārāyaṇa devotee... varieties of liking.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 78,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim utterance; rasa-sensitive.",
+      "review_priority": "P0_CRITICAL",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_730719_RC1_LONDON_S01_CIT_001",
+      "applies_to_verse_ids": [
+        "SB_12_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 12.13.1",
+      "citation_text_or_pointer": "S01 turn 1",
+      "quoted_text_as_appears": "...tad-gatena manasā paśyanti yaṁ yoginaḥ",
+      "quoted_text_iast": "tad-gatena manasā paśyanti yaṁ yoginaḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "SB 12.13.1",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_TURN_T001"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_Dhyana"
+      ],
+      "normalized_reference_candidate": "SB_12_13_1",
+      "quoted_source_work_type": "purana",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": "Vyāsadeva (Śukadeva Gosvāmī narration)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "tad-gatena manasā",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_12_13_1",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 70,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Partial verse quoted; Canto 12 Prabhupāda commentary status uncertain, so verify.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_730719_RC1_LONDON_S01_CIT_002",
+      "applies_to_verse_ids": [
+        "BG_9_25"
+      ],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā As It Is",
+      "source_reference": "BG 9.25",
+      "citation_text_or_pointer": "S01 turn 19",
+      "quoted_text_as_appears": "Mad-yājino yānti mām",
+      "quoted_text_iast": "mad-yājino 'pi yānti mām",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 9.25",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_TURN_T019"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_Krishna",
+        "Concept_Goloka"
+      ],
+      "normalized_reference_candidate": "BG_9_25",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇa (spoken); A.C. Bhaktivedanta Swami Prabhupāda (translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "mad-yājino",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_9_25",
+      "linked_prabhupada_translation_node_candidate_id": "BG_9_25_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_9_25_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_9_25"
+      ],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 19",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly marked BG 9.25 citation from a Prabhupāda-commented work.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [],
+  "refuted_views": [],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_730719_RC1_LONDON_S01_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Progression of realization toward the spiritual world",
+      "process_type": "spiritual_progression",
+      "source_text_reference": "S01 turns 15,17",
+      "central_claim_id": "LECTURE_730719_RC1_LONDON_S01_CL_006",
+      "related_concept_ids": [
+        "Concept_Paramatma",
+        "Concept_Vaikuntha",
+        "Concept_Goloka"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Cosmology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_730719_RC1_LONDON_S01_PC_001_STEP_001",
+          "step_label": "Paramātmā conception insufficient",
+          "step_description": "Mere Paramātmā (Supersoul) conception does not qualify one to enter Vaikuṇṭha.",
+          "source_text_reference": "S01 turn 15",
+          "related_concept_ids": [
+            "Concept_Paramatma"
+          ],
+          "leads_to_step_id": "LECTURE_730719_RC1_LONDON_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_730719_RC1_LONDON_S01_PC_001_STEP_002",
+          "step_label": "attainment of Vaikuṇṭha",
+          "step_description": "With proper qualification one attains Vaikuṇṭha, where the Lord is worshiped in aiśvarya.",
+          "source_text_reference": "S01 turns 11,15",
+          "related_concept_ids": [
+            "Concept_Vaikuntha"
+          ],
+          "leads_to_step_id": "LECTURE_730719_RC1_LONDON_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_730719_RC1_LONDON_S01_PC_001_STEP_003",
+          "step_label": "progression to Goloka",
+          "step_description": "From Vaikuṇṭha one may later progress to Goloka; there are such instances.",
+          "source_text_reference": "S01 turn 17",
+          "related_concept_ids": [
+            "Concept_Goloka"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 68,
+      "senior_review_required": true,
+      "confidence_band": "low",
+      "confidence_reason": "Progression assembled from brief affirmations; sensitive and needs source verification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_730719_RC1_LONDON_S01_INS_001",
+      "applies_to_verse_ids": [
+        "BG_9_25"
+      ],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "Worship Kṛṣṇa through Caitanya Mahāprabhu so as to go directly to Kṛṣṇaloka.",
+      "basis_claim_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_CaitanyaMahaprabhu",
+        "Concept_Krishna",
+        "Concept_Goloka"
+      ],
+      "source_text_reference": "S01 turn 19",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 78,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied practical application of the stated teaching.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_730719_RC1_LONDON_S01_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "lila_reference",
+      "title_or_short_label": "Bhīṣmadeva's destination according to his love for Nārāyaṇa",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "In response to Revatīnandana, Prabhupāda explains that although Bhīṣmadeva was a mahājana, because he loved Kṛṣṇa in the four-armed Nārāyaṇa feature he will attain Vaikuṇṭha; this illustrates that one's loving mood determines one's spiritual destination.",
+      "characters_or_persons": [
+        "Bhīṣmadeva",
+        "Kṛṣṇa",
+        "Nārāyaṇa"
+      ],
+      "places": [
+        "Vaikuṇṭha",
+        "Goloka"
+      ],
+      "time_context": null,
+      "source_text_reference": "S01 turns 18-24",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_Bhismadeva",
+        "Concept_Narayana",
+        "Concept_CaturBhuja",
+        "Concept_Vaikuntha"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_IC_007"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Soteriology",
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "senior_review_required": true,
+      "confidence_reason": "Used as example in dialogue; destination claim should be verified against śāstra.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Conversational reference; the specific destination of Bhīṣmadeva should be confirmed from authoritative scripture before doctrinal use.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Theology / Bhagavat-tattva",
+    "Soteriology",
+    "Cosmology",
+    "Spiritual Psychology of Love",
+    "Aesthetics and Divine Art",
+    "Bhakti Science",
+    "Jīva-tattva",
+    "History / Sacred History",
+    "Scriptural Citation Layer",
+    "Comparative Philosophy"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_730719_RC1_LONDON_S01_SF_001",
+      "topic": "rasa-tattva (mādhurya, sakhya, vātsalya)",
+      "detail": "Segment discusses confidential rasa/relationship topics; requires senior review.",
+      "senior_review_required": true,
+      "review_priority": "P0_CRITICAL"
+    },
+    {
+      "flag_id": "LECTURE_730719_RC1_LONDON_S01_SF_002",
+      "topic": "Kṛṣṇa-tattva / Vaikuṇṭha vs Vṛndāvana",
+      "detail": "Distinctions of worship mood and the status of Kṛṣṇa as friend vs God are sensitive; senior review advised.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "LECTURE_730719_RC1_LONDON_S01_SF_003",
+      "topic": "liberation / destination (Vaikuṇṭha↔Goloka, Bhīṣma)",
+      "detail": "Statements about post-liberation progression and a mahājana's destination need verification.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "analogies",
+      "layer_or_field": "analogies",
+      "description": "No comparison-type analogy is present; the seeing-vs-relationship teaching is an ontological hierarchy, and the Bhīṣma material is a story/example, not an analogy.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "refuted_views",
+      "layer_or_field": "refuted_views",
+      "description": "No explicitly refuted view is stated in the target segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "Timestamps are null (PENDING_ALIGNMENT); transcript turn references used instead.",
+      "impact": "low",
+      "action_required": "align_timestamps_later"
+    },
+    {
+      "gap_type": "sanskrit_devanagari",
+      "layer_or_field": "scriptural_source_nodes.quoted_text_devanagari",
+      "description": "No Devanagari provided in transcript; only IAST quoted.",
+      "impact": "low",
+      "action_required": "none"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment covers rasa-tattva, Kṛṣṇa-tattva (Vṛndāvana vs Vaikuṇṭha moods), and liberation destinations; senior review required on affected nodes.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Relationship REL_006 uses verb INSUFFICIENT_FOR, outside the registered vocabulary; proposed for review (see emergent_discoveries).",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "Input manifest carried turn-level authority_code P0B for Prabhupāda turns, but lecture metadata and the conversation-authority rule classify RC* units as P0C (can_define_siddhanta=false). All Prabhupāda nodes emitted as P0C per the binding authority rule.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "CROSS_SEGMENT_ANSWER_PENDING",
+      "detail": "The devotee's constitutional-nature question (T008) continues into related questions; topic continues in S02 (incarnation planets).",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "analogies and refuted_views empty; reasons recorded in source_gap_report.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 14,
+    "p0_critical_review_count": 3,
+    "p1_high_review_count": 20,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS"
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_730719_RC1_LONDON_S01_Q_001",
+      "applies_to_verse_ids": [
+        "SB_12_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "730719_RC1_LONDON_S01_T006",
+      "question_text_or_pointer": "If that yogī quits his body in that condition, does he attain a Vaikuṇṭha planet?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turn 6",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_730719_RC1_LONDON_S01_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "730719_RC1_LONDON_S01_T014",
+      "question_text_or_pointer": "Supposing a yogī without full knowledge meditates on Paramātmā and attains Vaikuṇṭha — is it possible because he hadn't got full knowledge...?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turn 14",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit audience question, partly elliptical.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_730719_RC1_LONDON_S01_Q_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "730719_RC1_LONDON_S01_T016",
+      "question_text_or_pointer": "Can he later go on from Vaikuṇṭha to Goloka? Can that happen also?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_ANS_003"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turn 16",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_730719_RC1_LONDON_S01_Q_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "730719_RC1_LONDON_S01_T020",
+      "question_text_or_pointer": "What about the case of Bhīṣmadeva, where he knew about Kṛṣṇa in Goloka and went to Kṛṣṇa as Pārtha-sārathi?",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_ANS_004"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turn 20",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit audience question about Bhīṣma.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_730719_RC1_LONDON_S01_ANS_001",
+      "applies_to_verse_ids": [
+        "SB_12_13_1"
+      ],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "answered_by_turn_id": "730719_RC1_LONDON_S01_T007",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_CL_002"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turn 7",
+      "confidence_score_percent": 72,
+      "senior_review_required": true,
+      "confidence_band": "low",
+      "confidence_reason": "Single 'Yes' answer; meaning depends on question context.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_730719_RC1_LONDON_S01_ANS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "answered_by_turn_id": "730719_RC1_LONDON_S01_T015",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_Q_002"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_CL_006"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turn 15",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct answer clarifying Paramātmā conception.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_730719_RC1_LONDON_S01_ANS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "answered_by_turn_id": "730719_RC1_LONDON_S01_T017",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_Q_003"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_CL_007"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turn 17",
+      "confidence_score_percent": 68,
+      "senior_review_required": true,
+      "confidence_band": "low",
+      "confidence_reason": "Affirmative but no specific instance cited.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_730719_RC1_LONDON_S01_ANS_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730719_RC1_LONDON_S01"
+      ],
+      "answered_by_turn_id": "730719_RC1_LONDON_S01_T021",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_Q_004"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_730719_RC1_LONDON_S01_CL_009"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turns 21,23",
+      "confidence_score_percent": 78,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct answer about Bhīṣma's destination.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_730719_RC1_LONDON_S01_XLINK_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_730719_RC1_LONDON_S01_CL_003",
+      "to_segment_id": "730719_RC1_LONDON_S02",
+      "to_reference_hint": "Discussion of incarnations (Varāha, Nṛsiṁha, Rāma) and whether corresponding Vaikuṇṭha planets exist continues the Vaikuṇṭha/abodes topic.",
+      "evidence_span_or_pointer": "S01 Vaikuṇṭha/Nārāyaṇa discussion → S02 'Are there corresponding planets in Vaikuṇṭha for those forms of incarnation?'",
+      "confidence_score_percent": 72,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Thematic continuation inferred from read-only context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "One candidate relationship verb (INSUFFICIENT_FOR / qualification-requirement edge) is not cleanly covered by the registered vocabulary; otherwise registered schema suffices.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [
+      {
+        "proposed_relationship_type": "INSUFFICIENT_FOR",
+        "description": "Source state/realization X is not by itself sufficient to attain destination/result Y.",
+        "direction_rule": "insufficient_means -> unattained_goal",
+        "closest_existing_relationship_type": "LEADS_TO",
+        "reason_for_addition": "LEADS_TO asserts a positive progression; here the source explicitly denies sufficiency ('Simply by Paramātmā conception he cannot go to Vaikuṇṭha'), a negative/insufficiency relation not captured by existing verbs.",
+        "example_edges_in_this_target_segment": [
+          "Concept_Paramatma INSUFFICIENT_FOR Concept_Vaikuntha"
+        ],
+        "source_text_reference": "S01 turn 15",
+        "evidence_span_or_pointer": "Simply by Paramātmā conception he cannot go to Vaikuṇṭha.",
+        "confidence_score_percent": 65,
+        "senior_review_required": true,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": [
+      {
+        "observation_id": "LECTURE_730719_RC1_LONDON_S01_OBS_001",
+        "observation": "The segment encodes a graded hierarchy of devotional moods (awe-veneration/aiśvarya vs. intimate friendship/mādhurya) mapped onto distinct abodes (Vaikuṇṭha vs. Goloka/Vṛndāvana). This mood→abode mapping is a recurring structural pattern that the flat concept-relationship model only partially represents.",
+        "why_not_captured": "No relationship type expresses 'devotional-mood determines/corresponds-to abode' as a typed mapping.",
+        "suggested_handling": "new_relationship_type",
+        "source_text_reference": "S01 turns 11,13,21,27",
+        "evidence_span_or_pointer": "Vaikuṇṭha aiśvarya vs. Vṛndāvana friendship; Bhīṣma's catur-bhuja love → Vaikuṇṭha",
+        "confidence_score_percent": 62,
+        "senior_review_required": true,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ]
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_730719_RC1_LONDON_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept nodes use canonical registry IDs (Concept_*) per P0.5; all segment-specific nodes use the LECTURE_730719_RC1_LONDON_S01_ prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "LECTURE_730719_RC1_LONDON_S01_REL_006 (non-standard verb INSUFFICIENT_FOR)"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "In Vṛndāvana the devotees practically do not know that Kṛṣṇa is God (requires careful qualification — it describes intimacy/absence of aiśvarya-consciousness, not ignorance).",
+      "Mādhurya-rasa is the greatest / rasa topics discussed (confidential; audience-appropriateness caution).",
+      "From Vaikuṇṭha to Goloka progression (needs scriptural grounding)."
+    ],
+    "risk_level": "high",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Frame the Vṛndāvana statement as 'the Vṛndāvana devotees relate to Kṛṣṇa in pure intimacy, transcending the awe-and-veneration conception of Godhood' rather than literal ignorance.",
+    "notes": "All rasa/Kṛṣṇa-tattva/liberation items flagged senior_review_required; do not promote to canonical without senior devotee review."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: question_nodes taken from continuation; answer_nodes taken from continuation; cross_segment_link_candidates taken from continuation; emergent_discoveries taken from continuation; id_validation taken from continuation; relationship_direction_validation taken from continuation; siddhanta_risk_validation taken from continuation; repair_log taken from continuation; postprocessing_status taken from continuation; overall_status taken from continuation; validation_report taken from continuation. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-11-03T09:57:13"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Senior devotee review required for rasa-tattva and Kṛṣṇa-tattva claims (CL_001, CL_003, CL_004, CL_010).",
+      "Verify SB 12.13.1 Prabhupāda-commentary status and the Vaikuṇṭha→Goloka progression and Bhīṣma destination against authoritative scripture."
+    ],
+    "minor_improvements": [
+      "Resolve non-standard relationship verb INSUFFICIENT_FOR during ontology governance.",
+      "Align timestamps when available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "human_review_required"
+  }
+}

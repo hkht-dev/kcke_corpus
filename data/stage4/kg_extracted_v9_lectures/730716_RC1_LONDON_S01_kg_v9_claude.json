@@ -1,0 +1,4526 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "730716_RC1_LONDON_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 96,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "730716_RC1_LONDON_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "730716_RC1_LONDON.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_730716_RC1_LONDON_S01",
+    "lecture_id": "730716_RC1_LONDON",
+    "title": "Room Conversation",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "730716_RC1_LONDON_S01",
+    "segment_index": 1,
+    "total_segments": 1,
+    "previous_segment_id": null,
+    "next_segment_id": null,
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 730716_RC1_LONDON_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 730716_RC1_LONDON_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 85,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 90,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "Predominantly English with Sanskrit/Bengali devotional terms and quoted ācārya lines (Bhaktivinoda Ṭhākura song; Ṣaḍ-gosvāmy-aṣṭaka phrase) embedded.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); Satsvarūpa (audience)",
+    "section_type": "qa_segment",
+    "date": "1973-07-16",
+    "place": "London",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "730716_RC1_LONDON",
+    "canonical_source_reference": "Room Conversation, London, July 16, 1973, Segment 1",
+    "raw_text_ref": "730716_RC1_LONDON_S01",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "730716_RC1_LONDON",
+    "lecture_title": "Room Conversation",
+    "date_iso": "1973-07-16",
+    "location": "London",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "730716_RC1_LONDON_S01",
+    "segment_index": 1,
+    "boundary_type": "full_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "NOT_AVAILABLE",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Prabhupāda room conversation on stressing saṅkīrtana over ceremonial ritualism for preaching in Europe and America; includes a short Q&A on Pradyumna's Third Canto synonym work.",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "730716_RC1_LONDON_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Make-show... through ...Is that all right? Huh?",
+        "source_text_reference": "730716_RC1_LONDON_S01 turn 1 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730716_RC1_LONDON_S01_T002",
+        "speaker": "Satsvarūpa",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. Prabhupāda, regarding Pradyumna's work on the Third Canto?",
+        "source_text_reference": "730716_RC1_LONDON_S01 turn 2 (Satsvarūpa)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730716_RC1_LONDON_S01_T003",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes.",
+        "source_text_reference": "730716_RC1_LONDON_S01 turn 3 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730716_RC1_LONDON_S01_T004",
+        "speaker": "Satsvarūpa",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "There are some synonyms, and when they are finished, then the books can be published.",
+        "source_text_reference": "730716_RC1_LONDON_S01 turn 4 (Satsvarūpa)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "730716_RC1_LONDON_S01_T005",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "So he will never finish, so what [indistinct]...",
+        "source_text_reference": "730716_RC1_LONDON_S01 turn 5 (Prabhupāda)",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "730716_RC1_LONDON_S01",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "730716_RC1_LONDON_S01_SEG",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation London 1973-07-16 Segment 1",
+      "work_id": "730716_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "parent_node_id": "730716_RC1_LONDON_LECTURE",
+      "source_text_reference": "730716_RC1_LONDON_S01",
+      "canonical_source_reference": "Room Conversation, London, July 16, 1973, Segment 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 96,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity directly supplied in manifest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "730716_RC1_LONDON_S01_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn (saṅkīrtana over ritualism)",
+      "work_id": "730716_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "parent_node_id": "730716_RC1_LONDON_S01_SEG",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "canonical_source_reference": "Room Conversation, London, July 16, 1973, turn 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "730716_RC1_LONDON_S01_T002",
+      "node_type": "Question",
+      "label": "Satsvarūpa question on Pradyumna's Third Canto work",
+      "work_id": "730716_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "parent_node_id": "730716_RC1_LONDON_S01_SEG",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 2",
+      "canonical_source_reference": "Room Conversation, London, July 16, 1973, turn 2",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; non-authoritative audience turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "730716_RC1_LONDON_S01_T003",
+      "node_type": "Answer",
+      "label": "Prabhupāda answer 'Yes.'",
+      "work_id": "730716_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 3,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "parent_node_id": "730716_RC1_LONDON_S01_SEG",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 3",
+      "canonical_source_reference": "Room Conversation, London, July 16, 1973, turn 3",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "730716_RC1_LONDON_S01_T004",
+      "node_type": "Question",
+      "label": "Satsvarūpa clarification on synonyms and publishing",
+      "work_id": "730716_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "parent_node_id": "730716_RC1_LONDON_S01_SEG",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 4",
+      "canonical_source_reference": "Room Conversation, London, July 16, 1973, turn 4",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; non-authoritative audience turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "730716_RC1_LONDON_S01_T005",
+      "node_type": "Answer",
+      "label": "Prabhupāda answer on Pradyumna never finishing",
+      "work_id": "730716_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 5,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "parent_node_id": "730716_RC1_LONDON_S01_SEG",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 5",
+      "canonical_source_reference": "Room Conversation, London, July 16, 1973, turn 5",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; utterance partly indistinct.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "730716_RC1_LONDON_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Make-show. So we should not increase the show very, very much. Show, shortcut show. That's all. Real business is...",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "parent_ref": "730716_RC1_LONDON_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Make-show. So we should not increase the show very, very much. Show, shortcut show. That's all. Real business is...",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "summary": "External 'make-show'/ceremonial display should be kept minimal; the real business is elsewhere.",
+      "answers_questions": [
+        "How much external show should preaching have?"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Sadhana and Practice"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "730716_RC1_LONDON_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "730716_RC1_LONDON_S01_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "730716_RC1_LONDON_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear instruction but conversational phrasing is elliptical.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "730716_RC1_LONDON_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Āula, bāula, kartābhajā, neḍā, daraveśa, sāṅi sahajiyā, sakhībhekī, smārta, jāta-gosāñi, they have been condemned by Bhaktivinoda Ṭhākura, smārta and jāta-gosāñi.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "parent_ref": "730716_RC1_LONDON_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Āula, bāula, kartābhajā, neḍā, daraveśa, sāṅi sahajiyā, sakhībhekī, smārta, jāta-gosāñi, they have been condemned by Bhaktivinoda Ṭhākura, smārta and jāta-gosāñi.",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "summary": "Prabhupāda cites Bhaktivinoda Ṭhākura's condemnation of deviant groups (apasampradāyas), including smārtas and jāta-gosāñis.",
+      "answers_questions": [
+        "Which classes did Bhaktivinoda Ṭhākura condemn?"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Comparative Philosophy",
+        "Epistemology"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "730716_RC1_LONDON_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "730716_RC1_LONDON_S01_REL_003",
+        "730716_RC1_LONDON_S01_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted ācārya line clearly attributed; exact source work not stated in segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "730716_RC1_LONDON_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Smārta-paṇḍita. Very serious about performing ceremonial rituals, they are called smārtas. This Hari-bhakti-vilāsa also, Vaiṣṇava-smṛti, that is also imitation of smārta-ism. It is called smṛti.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "parent_ref": "730716_RC1_LONDON_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Smārta-paṇḍita. Very serious about performing ceremonial rituals, they are called smārtas. This Hari-bhakti-vilāsa also, Vaiṣṇava-smṛti, that is also imitation of smārta-ism. It is called smṛti.",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "summary": "Defines smārtas as those very serious about ceremonial rituals; notes Hari-bhakti-vilāsa (Vaiṣṇava-smṛti) as a devotional parallel to smārta-ism, called smṛti.",
+      "answers_questions": [
+        "Who are smārtas?",
+        "What is Vaiṣṇava-smṛti?"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Sadhana and Practice",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "730716_RC1_LONDON_S01_CL_003",
+        "730716_RC1_LONDON_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "730716_RC1_LONDON_S01_REL_005",
+        "730716_RC1_LONDON_S01_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Definition clear; characterization of Hari-bhakti-vilāsa as 'imitation of smārta-ism' is sensitive and needs review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "730716_RC1_LONDON_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So at least in Europe and America, they will never be able to take all these things. The things should be made shortcut; at the same time, they should be successful. So that is chanting of Hare Kṛṣṇa mahā-mantra.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "parent_ref": "730716_RC1_LONDON_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "So at least in Europe and America, they will never be able to take all these things. The things should be made shortcut; at the same time, they should be successful. So that is chanting of Hare Kṛṣṇa mahā-mantra.",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "summary": "Westerners cannot adopt elaborate ritual; preaching must be made concise yet effective — the means being chanting of the Hare Kṛṣṇa mahā-mantra.",
+      "answers_questions": [
+        "What should be stressed for preaching in the West?"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Bhakti Science",
+        "Sadhana and Practice"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "730716_RC1_LONDON_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "730716_RC1_LONDON_S01_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct, explicit teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "730716_RC1_LONDON_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "As soon as we have got some time, chant Hare Kṛṣṇa. Either loudly or silent... As far as possible loudly; if not possible, silently. But the tongue must go = Hare Kṛṣṇa, Hare Kṛṣṇa... The tongue must work. And as far as possible, should be heard.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "parent_ref": "730716_RC1_LONDON_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "As soon as we have got some time, chant Hare Kṛṣṇa. Either loudly or silent... As far as possible loudly; if not possible, silently. But the tongue must go = Hare Kṛṣṇa, Hare Kṛṣṇa, Kṛṣṇa Kṛṣṇa, Hare Hare/ Hare Rāma, Hare Rāma, Rāma Rāma, Hare Hare. The tongue must work. And as far as possible, should be heard.",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "summary": "Chant the mahā-mantra whenever one has time, loudly if possible else silently, but the tongue must work and the chanting should be heard.",
+      "answers_questions": [
+        "How should one chant the mahā-mantra?"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Bhakti Science"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "730716_RC1_LONDON_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "730716_RC1_LONDON_S01_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "730716_RC1_LONDON_S01_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit practice instruction with the mantra recited.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "730716_RC1_LONDON_S01_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Every word should be distinctly chanted and heard, not official.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "parent_ref": "730716_RC1_LONDON_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Not like that. That will not... Every word should be distinctly chanted and heard, not official.",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "summary": "Each word of the mantra must be chanted distinctly and heard, not rushed or recited as a mere formality.",
+      "answers_questions": [
+        "How distinct should chanting be?"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Bhakti Science"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "730716_RC1_LONDON_S01_CL_007"
+      ],
+      "relationship_ids": [
+        "730716_RC1_LONDON_S01_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "730716_RC1_LONDON_S01_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit instruction, reinforced by demonstration in transcript.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "730716_RC1_LONDON_S01_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "people should be encouraged to chant Hare Kṛṣṇa mahā-mantra, and try to bring the ecstasy and dance. Even there is no ecstasy, dance; it will bring ecstasy. Dancing is so nice.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "parent_ref": "730716_RC1_LONDON_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "CAUSAL_CLAIM",
+      "chunk_text_or_pointer": "So stress on this point. As far as possible, people should be encouraged to chant Hare Kṛṣṇa mahā-mantra, and try to bring the ecstasy and dance. Even there is no ecstasy, dance; it will bring ecstasy. Dancing is so nice.",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "summary": "People should be encouraged to chant and dance; even without initial ecstasy, dancing itself will bring about ecstasy.",
+      "answers_questions": [
+        "What if there is no ecstasy while chanting?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Spiritual Psychology of Love",
+        "Sadhana and Practice"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "730716_RC1_LONDON_S01_CL_008"
+      ],
+      "relationship_ids": [
+        "730716_RC1_LONDON_S01_REL_010"
+      ],
+      "process_chain_ids": [
+        "730716_RC1_LONDON_S01_PC_002"
+      ],
+      "instruction_ids": [
+        "730716_RC1_LONDON_S01_INS_004"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit causal teaching; conversational register.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "730716_RC1_LONDON_S01_IC_008",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Chanting, dancing and take prasādam, take rest. That's all. Not that you shall take rest like Kumbhakarṇa. Just to answer the call of this deficient body, we have to take little rest. But as far as possible this should be conquered. Nidrāhāra-vihārakādi-vijitau. The Gosvāmīs, they conquered over eating, sleeping.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "parent_ref": "730716_RC1_LONDON_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 8,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Chanting, dancing and take prasādam, take rest. That's all. Not that you shall take rest like Kumbhakarṇa. [laughs] Just to, I mean to say, answer the call of this deficient body, we have to take little rest. But as far as possible this should be conquered. Nidrāhāra-vihārakādi-vijitau. The Gosvāmīs, they conquered over eating, sleeping.",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "summary": "The devotional program is chanting, dancing, prasādam and rest; rest should be minimal (not like Kumbhakarṇa) and eating/sleeping conquered as the Gosvāmīs did.",
+      "answers_questions": [
+        "How much should a devotee eat and sleep?"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Ethics and Character",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "730716_RC1_LONDON_S01_CL_009",
+        "730716_RC1_LONDON_S01_CL_010"
+      ],
+      "relationship_ids": [
+        "730716_RC1_LONDON_S01_REL_011",
+        "730716_RC1_LONDON_S01_REL_012",
+        "730716_RC1_LONDON_S01_REL_013"
+      ],
+      "process_chain_ids": [
+        "730716_RC1_LONDON_S01_PC_001"
+      ],
+      "instruction_ids": [
+        "730716_RC1_LONDON_S01_INS_005"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit teaching with quoted ācārya phrase supporting it.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "730716_RC1_LONDON_S01_IC_009",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Stress on saṅkīrtana, and let them chant and dance as long as possible. If they can chant and dance twenty-four hours, that is very good. That should be stressed.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "parent_ref": "730716_RC1_LONDON_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 9,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Stress on saṅkīrtana, and let them chant and dance as long as possible. If they can chant and dance twenty-four hours, that is very good. That should be stressed.",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "summary": "Saṅkīrtana should be stressed; people should chant and dance as long as possible, ideally twenty-four hours.",
+      "answers_questions": [
+        "How long should saṅkīrtana be performed?"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Sadhana and Practice",
+        "Bhakti Science"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "730716_RC1_LONDON_S01_CL_011"
+      ],
+      "relationship_ids": [
+        "730716_RC1_LONDON_S01_REL_014"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "730716_RC1_LONDON_S01_INS_006"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct, explicit instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "730716_RC1_LONDON_S01_IC_010",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "The boy yesterday... 'Oh, I like this saṅkīrtana very much.' ... He was talking of so much, yoga and this and that, so many nonsense, but he came this morning. 'Oh, I will come again. It is very nice.' Saṅkīrtana has got so power.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "parent_ref": "730716_RC1_LONDON_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 10,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "Just see. The boy yesterday, he came, he said, \"Oh, I like this saṅkīrtana very much.\" Immediately. He was talking of so much, yoga and this and that, so many nonsense, but he came this morning. He said, \"Oh, I will come again. It is very nice.\" Saṅkīrtana has got so power. Stress on saṅkīrtana, chant yourself, induce others, dance---whole thing will be success.",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "summary": "A preaching anecdote: a yoga-oriented boy was immediately attracted by saṅkīrtana and resolved to return, illustrating saṅkīrtana's attractive power.",
+      "answers_questions": [
+        "How powerful is saṅkīrtana in attracting newcomers?"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Bhakti Science"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "claim_ids": [
+        "730716_RC1_LONDON_S01_CL_011"
+      ],
+      "relationship_ids": [
+        "730716_RC1_LONDON_S01_REL_015"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "730716_RC1_LONDON_S01_INS_006"
+      ],
+      "story_or_event_ids": [
+        "730716_RC1_LONDON_S01_STORY_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Narrated anecdote with clear teaching purpose.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "730716_RC1_LONDON_S01_IC_011",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "And especially outside India, these rituals and ceremonials, that will be simply artificial. They cannot take it seriously. But saṅkīrtana they can take seriously. This is practical. And if you recite all the Vedic hymns throughout the whole day they will join, but they will not benefit out of it.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "parent_ref": "730716_RC1_LONDON_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 11,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "And especially outside India, these rituals and ceremonials, that will be simply artificial. They cannot take it seriously. But saṅkīrtana they can take seriously. This is practical. And if you recite all the Vedic hymns throughout the whole day they will join, but they will not benefit out of it. So why should we waste?",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "summary": "Outside India ritual ceremonies are artificial and not taken seriously; saṅkīrtana is practical and effective, whereas reciting Vedic hymns all day yields no benefit for such audiences.",
+      "answers_questions": [
+        "Why stress saṅkīrtana rather than Vedic ritual outside India?"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Comparative Philosophy",
+        "Hermeneutics and Interpretation"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "730716_RC1_LONDON_S01_CL_012",
+        "730716_RC1_LONDON_S01_CL_013"
+      ],
+      "relationship_ids": [
+        "730716_RC1_LONDON_S01_REL_016",
+        "730716_RC1_LONDON_S01_REL_017"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "730716_RC1_LONDON_S01_INS_006"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct comparative teaching; contextual to Western preaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "730716_RC1_LONDON_S01_IC_012",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": true,
+      "no_claim_extracted_reason": "Administrative Q&A about Pradyumna's synonym work and book publishing; logistical remark yielding no doctrinal claim.",
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Satsvarūpa: ...regarding Pradyumna's work on the Third Canto? ... There are some synonyms... then the books can be published. Prabhupāda: So he will never finish...",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "parent_ref": "730716_RC1_LONDON_S01_T004",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 12,
+      "chunk_type": "OTHER",
+      "chunk_text_or_pointer": "Satsvarūpa: Yes. Prabhupāda, regarding Pradyumna's work on the Third Canto? Prabhupāda: Yes. Satsvarūpa: There are some synonyms, and when they are finished, then the books can be published. Prabhupāda: So he will never finish, so what [indistinct]...",
+      "source_text_reference": "730716_RC1_LONDON_S01 turns 2-5",
+      "summary": "Logistical exchange on Pradyumna's synonym work for the Third Canto and the publishing dependency.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear logistical content; last Prabhupāda line partly indistinct.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "730716_RC1_LONDON_S01_ST_sankirtana",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "saṅkīrtana",
+      "legacy_transliteration": "sankirtana",
+      "base_form": "saṅkīrtana",
+      "english_gloss": "congregational chanting of the holy names",
+      "grammar_note": null,
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Sankirtana"
+      ],
+      "related_sanskrit_terms": [
+        "730716_RC1_LONDON_S01_ST_mahamantra"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken repeatedly and central to segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "730716_RC1_LONDON_S01_ST_mahamantra",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "mantra_term",
+      "sanskrit": null,
+      "iast": "mahā-mantra",
+      "legacy_transliteration": "maha-mantra",
+      "base_form": "mahā-mantra",
+      "english_gloss": "the great chant for deliverance (Hare Kṛṣṇa mantra)",
+      "grammar_note": null,
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_HareKrishnaMahaMantra"
+      ],
+      "related_sanskrit_terms": [
+        "730716_RC1_LONDON_S01_ST_sankirtana"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken and mantra recited.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "730716_RC1_LONDON_S01_ST_smarta",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "smārta",
+      "legacy_transliteration": "smarta",
+      "base_form": "smārta",
+      "english_gloss": "one very serious about performing ceremonial rituals (ritualistic brāhmaṇa)",
+      "grammar_note": null,
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_SmartaRitualism"
+      ],
+      "related_sanskrit_terms": [
+        "730716_RC1_LONDON_S01_ST_smriti"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Term defined in-segment by speaker.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "730716_RC1_LONDON_S01_ST_jatagosani",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "jāta-gosāñi",
+      "legacy_transliteration": "jata-gosani",
+      "base_form": "jāta-gosāñi",
+      "english_gloss": "caste gosvāmī; one claiming gosvāmī status by birth",
+      "grammar_note": null,
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_JataGosani"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Term quoted from ācārya list; gloss standard but not defined fully in-segment.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "730716_RC1_LONDON_S01_ST_smriti",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "smṛti",
+      "legacy_transliteration": "smrti",
+      "base_form": "smṛti",
+      "english_gloss": "regulative/ceremonial scriptural rules",
+      "grammar_note": null,
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_CeremonialRitual"
+      ],
+      "related_sanskrit_terms": [
+        "730716_RC1_LONDON_S01_ST_smarta"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Term used in-segment in relation to Vaiṣṇava-smṛti.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "730716_RC1_LONDON_S01_ST_prasadam",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "prasādam",
+      "legacy_transliteration": "prasadam",
+      "base_form": "prasāda",
+      "english_gloss": "sanctified food offered to Kṛṣṇa",
+      "grammar_note": null,
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Prasadam"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Common term spoken in the daily-program list.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Sankirtana",
+      "label": "Saṅkīrtana (congregational chanting)",
+      "type": "practice",
+      "aliases": [
+        "congregational chanting",
+        "chanting and dancing"
+      ],
+      "sanskrit_labels": [
+        "saṅkīrtana"
+      ],
+      "description": "The congregational chanting of the holy names, which Prabhupāda stresses as the practical and powerful method of preaching, especially outside India.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730716_RC1_LONDON_S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "730716_RC1_LONDON_S01_IC_009",
+        "730716_RC1_LONDON_S01_IC_010",
+        "730716_RC1_LONDON_S01_IC_011"
+      ],
+      "related_sanskrit_terms": [
+        "730716_RC1_LONDON_S01_ST_sankirtana"
+      ],
+      "defined_by_claim_ids": [
+        "730716_RC1_LONDON_S01_CL_011"
+      ],
+      "supported_by_evidence_ids": [
+        "730716_RC1_LONDON_S01_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "730716_RC1_LONDON_S01_PC_001"
+      ],
+      "related_instruction_ids": [
+        "730716_RC1_LONDON_S01_INS_006"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Preaching and Mission Layer",
+        "Sadhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Sankirtana",
+        "Concept_CongregationalChanting"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central, repeatedly named concept.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HareKrishnaMahaMantra",
+      "label": "Hare Kṛṣṇa Mahā-mantra",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "mahā-mantra",
+        "the great chant"
+      ],
+      "sanskrit_labels": [
+        "mahā-mantra"
+      ],
+      "description": "The Hare Kṛṣṇa, Hare Rāma mantra to be chanted whenever one has time, loudly or silently, with the tongue working and the sound heard.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730716_RC1_LONDON_S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "730716_RC1_LONDON_S01_IC_004",
+        "730716_RC1_LONDON_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "730716_RC1_LONDON_S01_ST_mahamantra"
+      ],
+      "defined_by_claim_ids": [
+        "730716_RC1_LONDON_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "730716_RC1_LONDON_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "730716_RC1_LONDON_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HareKrishnaMahaMantra"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Mantra recited and named.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DistinctChanting",
+      "label": "Distinct, attentive chanting",
+      "type": "practice",
+      "aliases": [
+        "distinct chanting",
+        "hearing the holy name"
+      ],
+      "sanskrit_labels": [],
+      "description": "Chanting in which every word is distinctly pronounced and heard, as opposed to fast, slurred, 'official' chanting.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730716_RC1_LONDON_S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "730716_RC1_LONDON_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "730716_RC1_LONDON_S01_ST_mahamantra"
+      ],
+      "defined_by_claim_ids": [
+        "730716_RC1_LONDON_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "730716_RC1_LONDON_S01_INS_003"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AttentiveChanting"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly taught practice distinction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Dancing",
+      "label": "Dancing in saṅkīrtana",
+      "type": "practice",
+      "aliases": [
+        "dancing"
+      ],
+      "sanskrit_labels": [],
+      "description": "Dancing accompanying the chanting, which, even when undertaken without initial ecstasy, brings about ecstasy.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730716_RC1_LONDON_S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "730716_RC1_LONDON_S01_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "730716_RC1_LONDON_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "730716_RC1_LONDON_S01_PC_002"
+      ],
+      "related_instruction_ids": [
+        "730716_RC1_LONDON_S01_INS_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Spiritual Psychology of Love"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Dancing"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly described practice with causal role.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualEcstasy",
+      "label": "Ecstasy (spiritual)",
+      "type": "state",
+      "aliases": [
+        "ecstasy"
+      ],
+      "sanskrit_labels": [],
+      "description": "The ecstatic state that arises from and is brought about by chanting and dancing.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730716_RC1_LONDON_S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "730716_RC1_LONDON_S01_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "730716_RC1_LONDON_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "730716_RC1_LONDON_S01_PC_002"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpiritualEcstasy",
+        "Concept_Bhava"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Ecstasy touches rasa/bhāva-sensitive territory; flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SmartaRitualism",
+      "label": "Smārta ritualism",
+      "type": "refuted_view",
+      "aliases": [
+        "smārta-ism",
+        "smārtaism"
+      ],
+      "sanskrit_labels": [
+        "smārta"
+      ],
+      "description": "An overly ritual-serious approach, characteristic of smārtas, condemned by Bhaktivinoda Ṭhākura and treated by Prabhupāda as unsuitable for Western preaching.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730716_RC1_LONDON_S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "730716_RC1_LONDON_S01_IC_002",
+        "730716_RC1_LONDON_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "730716_RC1_LONDON_S01_ST_smarta"
+      ],
+      "defined_by_claim_ids": [
+        "730716_RC1_LONDON_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "730716_RC1_LONDON_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Epistemology",
+        "Sadhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SmartaRitualism"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly characterized but doctrinally sensitive classification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_JataGosani",
+      "label": "Jāta-gosāñi (caste gosvāmī)",
+      "type": "refuted_view",
+      "aliases": [
+        "caste gosvāmī"
+      ],
+      "sanskrit_labels": [
+        "jāta-gosāñi"
+      ],
+      "description": "The hereditary/caste-gosvāmī class listed among the deviant groups condemned by Bhaktivinoda Ṭhākura.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730716_RC1_LONDON_S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "730716_RC1_LONDON_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "730716_RC1_LONDON_S01_ST_jatagosani"
+      ],
+      "defined_by_claim_ids": [
+        "730716_RC1_LONDON_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "730716_RC1_LONDON_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_JataGosani",
+        "Concept_CasteGosvami"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Named in ācārya condemnation list; sensitive classification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_CeremonialRitual",
+      "label": "Ceremonial ritual / smṛti observance",
+      "type": "domain_concept",
+      "aliases": [
+        "ceremonials",
+        "rituals",
+        "smṛti"
+      ],
+      "sanskrit_labels": [
+        "smṛti"
+      ],
+      "description": "Elaborate ceremonial and ritual observances; for Western audiences, treated as artificial and not seriously adoptable.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730716_RC1_LONDON_S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "730716_RC1_LONDON_S01_IC_003",
+        "730716_RC1_LONDON_S01_IC_011"
+      ],
+      "related_sanskrit_terms": [
+        "730716_RC1_LONDON_S01_ST_smriti"
+      ],
+      "defined_by_claim_ids": [
+        "730716_RC1_LONDON_S01_CL_012"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_CeremonialRitual"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept recurs across chunks.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Prasadam",
+      "label": "Prasādam",
+      "type": "practice",
+      "aliases": [
+        "prasadam"
+      ],
+      "sanskrit_labels": [
+        "prasādam"
+      ],
+      "description": "Sanctified food taken as part of the devotee's daily program of chanting, dancing, eating and resting.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730716_RC1_LONDON_S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "730716_RC1_LONDON_S01_IC_008"
+      ],
+      "related_sanskrit_terms": [
+        "730716_RC1_LONDON_S01_ST_prasadam"
+      ],
+      "defined_by_claim_ids": [
+        "730716_RC1_LONDON_S01_CL_009"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "730716_RC1_LONDON_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sadhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Prasadam"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named element of the daily program.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ConqueringSleepAndEating",
+      "label": "Conquering sleep and eating",
+      "type": "state",
+      "aliases": [
+        "minimizing sleep and eating",
+        "nidrāhāra-vihāra-vijita"
+      ],
+      "sanskrit_labels": [
+        "nidrāhāra-vihāra"
+      ],
+      "description": "The regulative accomplishment of minimizing and conquering sleeping and eating, exemplified by the Gosvāmīs.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730716_RC1_LONDON_S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "730716_RC1_LONDON_S01_IC_008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "730716_RC1_LONDON_S01_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "730716_RC1_LONDON_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "730716_RC1_LONDON_S01_INS_005"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ConqueringSleepAndEating"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Supported by quoted Gosvāmī prayer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Gosvamis",
+      "label": "The Six Gosvāmīs",
+      "type": "person",
+      "aliases": [
+        "Gosvāmīs",
+        "the Gosvāmīs of Vṛndāvana"
+      ],
+      "sanskrit_labels": [
+        "gosvāmī"
+      ],
+      "description": "The exemplary ācāryas cited as having conquered eating and sleeping, serving as the model for regulated devotional life.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730716_RC1_LONDON_S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "730716_RC1_LONDON_S01_IC_008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "730716_RC1_LONDON_S01_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "730716_RC1_LONDON_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "730716_RC1_LONDON_S01_INS_005"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Ethics and Character",
+        "Sadhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SixGosvamis",
+        "Concept_Gosvamis"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named exemplars; which Gosvāmīs implied by the prayer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Kumbhakarna",
+      "label": "Kumbhakarṇa",
+      "type": "person",
+      "aliases": [
+        "Kumbhakarna"
+      ],
+      "sanskrit_labels": [
+        "kumbhakarṇa"
+      ],
+      "description": "The Rāmāyaṇa demon proverbial for excessive sleep, used by Prabhupāda as a negative comparison for over-resting.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730716_RC1_LONDON_S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "730716_RC1_LONDON_S01_IC_008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "730716_RC1_LONDON_S01_INS_005"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Kumbhakarna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Named as a comparison figure.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BhaktivinodaThakura",
+      "label": "Bhaktivinoda Ṭhākura",
+      "type": "person",
+      "aliases": [
+        "Bhaktivinoda Thakura"
+      ],
+      "sanskrit_labels": [
+        "bhaktivinoda ṭhākura"
+      ],
+      "description": "The Gauḍīya Vaiṣṇava ācārya cited as having condemned the deviant groups (apasampradāyas), including smārtas and jāta-gosāñis.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730716_RC1_LONDON_S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "730716_RC1_LONDON_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "730716_RC1_LONDON_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "730716_RC1_LONDON_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "History / Sacred History",
+        "Scriptural Citation Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BhaktivinodaThakura"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly named as the authority who condemned the groups.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PreachingOutsideIndia",
+      "label": "Preaching outside India (Europe and America)",
+      "type": "modern_concept",
+      "aliases": [
+        "Western preaching context",
+        "Europe and America"
+      ],
+      "sanskrit_labels": [],
+      "description": "The preaching context of Europe and America, where elaborate ritual is unworkable and saṅkīrtana is the practical, effective method.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730716_RC1_LONDON_S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "730716_RC1_LONDON_S01_IC_004",
+        "730716_RC1_LONDON_S01_IC_011"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "730716_RC1_LONDON_S01_CL_005",
+        "730716_RC1_LONDON_S01_CL_012"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "730716_RC1_LONDON_S01_INS_006"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_WesternPreachingContext"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Recurrent contextual concept.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_VedicHymnRecitation",
+      "label": "Recitation of Vedic hymns",
+      "type": "practice",
+      "aliases": [
+        "Vedic hymns",
+        "reciting hymns"
+      ],
+      "sanskrit_labels": [],
+      "description": "The practice of reciting Vedic hymns, which Prabhupāda says Western audiences will attend but not benefit from, in contrast to saṅkīrtana.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "730716_RC1_LONDON_S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "730716_RC1_LONDON_S01_IC_011"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "730716_RC1_LONDON_S01_CL_013"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Hermeneutics and Interpretation"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_VedicHymnRecitation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Named in contrast claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "730716_RC1_LONDON_S01_CL_001",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So we should not increase the show very, very much. Show, shortcut show.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "claim_text": "External ceremonial 'show' should not be increased; it should be kept to a minimum, shortcut.",
+      "claim_type": "practical",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "basis_chunk_ids": [
+        "730716_RC1_LONDON_S01_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct but elliptical conversational statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730716_RC1_LONDON_S01_CL_002",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "Āula, bāula, kartābhajā... smārta, jāta-gosāñi, they have been condemned by Bhaktivinoda Ṭhākura, smārta and jāta-gosāñi.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "claim_text": "Bhaktivinoda Ṭhākura condemned deviant groups (apasampradāyas), among them the smārtas and the jāta-gosāñis.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "basis_chunk_ids": [
+        "730716_RC1_LONDON_S01_IC_002"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "730716_RC1_LONDON_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear attribution to Bhaktivinoda; source work not named in-segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730716_RC1_LONDON_S01_CL_003",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "Very serious about performing ceremonial rituals, they are called smārtas.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "claim_text": "Those who are very serious about performing ceremonial rituals are called smārtas.",
+      "claim_type": "lexical",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "basis_chunk_ids": [
+        "730716_RC1_LONDON_S01_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct in-segment definition.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730716_RC1_LONDON_S01_CL_004",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "This Hari-bhakti-vilāsa also, Vaiṣṇava-smṛti, that is also imitation of smārta-ism. It is called smṛti.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "claim_text": "Hari-bhakti-vilāsa (Vaiṣṇava-smṛti) is a Vaiṣṇava parallel to smārta-ism and is likewise called smṛti.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "basis_chunk_ids": [
+        "730716_RC1_LONDON_S01_IC_003"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "730716_RC1_LONDON_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Sadhana and Practice",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Sensitive characterization of a Gauḍīya smṛti work; requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730716_RC1_LONDON_S01_CL_005",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So at least in Europe and America, they will never be able to take all these things. The things should be made shortcut; at the same time, they should be successful. So that is chanting of Hare Kṛṣṇa mahā-mantra.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "claim_text": "In Europe and America people cannot adopt elaborate ritual; the method must be concise yet successful, namely chanting the Hare Kṛṣṇa mahā-mantra.",
+      "claim_type": "practical",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "basis_chunk_ids": [
+        "730716_RC1_LONDON_S01_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730716_RC1_LONDON_S01_CL_006",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "As soon as we have got some time, chant Hare Kṛṣṇa... the tongue must go... The tongue must work. And as far as possible, should be heard.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "claim_text": "One should chant the mahā-mantra whenever one has time, loudly if possible and silently otherwise, with the tongue actively working and the chanting heard.",
+      "claim_type": "instruction",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "basis_chunk_ids": [
+        "730716_RC1_LONDON_S01_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "730716_RC1_LONDON_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit practice instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730716_RC1_LONDON_S01_CL_007",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Every word should be distinctly chanted and heard, not official.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "claim_text": "Every word of the mantra should be distinctly chanted and heard, not rushed or performed as a mere formality.",
+      "claim_type": "instruction",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "basis_chunk_ids": [
+        "730716_RC1_LONDON_S01_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit, demonstrated instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730716_RC1_LONDON_S01_CL_008",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Even there is no ecstasy, dance; it will bring ecstasy. Dancing is so nice.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "claim_text": "Even if there is no ecstasy to begin with, dancing in the chanting will itself bring ecstasy.",
+      "claim_type": "psychological",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "basis_chunk_ids": [
+        "730716_RC1_LONDON_S01_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit causal teaching touching ecstasy (rasa-adjacent); flagged for review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730716_RC1_LONDON_S01_CL_009",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "Chanting, dancing and take prasādam, take rest. That's all. Just to answer the call of this deficient body, we have to take little rest.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "claim_text": "The devotee's program is chanting, dancing, taking prasādam and taking only minimal rest to meet the needs of the body.",
+      "claim_type": "practical",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "basis_chunk_ids": [
+        "730716_RC1_LONDON_S01_IC_008"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit program statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730716_RC1_LONDON_S01_CL_010",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "But as far as possible this should be conquered. Nidrāhāra-vihārakādi-vijitau. The Gosvāmīs, they conquered over eating, sleeping.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "claim_text": "Eating and sleeping should as far as possible be conquered, as the Gosvāmīs did (nidrāhāra-vihārakādi-vijitau).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "basis_chunk_ids": [
+        "730716_RC1_LONDON_S01_IC_008"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "730716_RC1_LONDON_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Ethics and Character",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Supported by quoted Gosvāmī prayer phrase.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730716_RC1_LONDON_S01_CL_011",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "Saṅkīrtana has got so power. Stress on saṅkīrtana, chant yourself, induce others, dance---whole thing will be success.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "claim_text": "Saṅkīrtana has great power; by stressing it — chanting oneself, inducing others, and dancing — the whole endeavour will be a success.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "basis_chunk_ids": [
+        "730716_RC1_LONDON_S01_IC_009",
+        "730716_RC1_LONDON_S01_IC_010"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "730716_RC1_LONDON_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit teaching reinforced by the anecdote.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730716_RC1_LONDON_S01_CL_012",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "And especially outside India, these rituals and ceremonials, that will be simply artificial. They cannot take it seriously. But saṅkīrtana they can take seriously. This is practical.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "claim_text": "Outside India, rituals and ceremonials are merely artificial and cannot be taken seriously, whereas saṅkīrtana can be taken seriously and is practical.",
+      "claim_type": "practical",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "basis_chunk_ids": [
+        "730716_RC1_LONDON_S01_IC_011"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Comparative Philosophy",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct comparative teaching, contextual to Western preaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "730716_RC1_LONDON_S01_CL_013",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "And if you recite all the Vedic hymns throughout the whole day they will join, but they will not benefit out of it.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "claim_text": "Reciting Vedic hymns all day will draw Western audiences to attend, but they will not derive benefit from it.",
+      "claim_type": "practical",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "basis_chunk_ids": [
+        "730716_RC1_LONDON_S01_IC_011"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit contextual claim about Western audiences.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "730716_RC1_LONDON_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "source_node_id": "730716_RC1_LONDON_S01_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "730716_RC1_LONDON_S01_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 96,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment is explicit.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730716_RC1_LONDON_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "source_node_id": "730716_RC1_LONDON_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "730716_RC1_LONDON_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda turn directly asserts the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730716_RC1_LONDON_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "source_node_id": "730716_RC1_LONDON_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "730716_RC1_LONDON_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "730716_RC1_LONDON_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda recites the ācārya list.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730716_RC1_LONDON_S01_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "source_node_id": "Concept_BhaktivinodaThakura",
+      "source_node_type": "Concept",
+      "relationship_type": "REFUTES",
+      "target_node_id": "Concept_SmartaRitualism",
+      "target_node_type": "Concept",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "730716_RC1_LONDON_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Bhaktivinoda's condemnation of smārtas stated in-segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730716_RC1_LONDON_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "source_node_id": "Concept_CeremonialRitual",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_SmartaRitualism",
+      "target_node_type": "Concept",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Smārta is characterized by serious ceremonial ritual.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Smārta-ism is defined by seriousness about ceremonial ritual.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730716_RC1_LONDON_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "source_node_id": "730716_RC1_LONDON_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "730716_RC1_LONDON_S01_CIT_002",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "730716_RC1_LONDON_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Reference to Hari-bhakti-vilāsa / Vaiṣṇava-smṛti.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730716_RC1_LONDON_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "source_node_id": "Concept_Sankirtana",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_PreachingOutsideIndia",
+      "target_node_type": "Concept",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Saṅkīrtana is given as the effective method for the Western preaching context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Scoped to the segment's teaching that saṅkīrtana is the successful method for preaching outside India.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730716_RC1_LONDON_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "source_node_id": "730716_RC1_LONDON_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "730716_RC1_LONDON_S01_CIT_003",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "730716_RC1_LONDON_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "The mahā-mantra is recited in the turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730716_RC1_LONDON_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "source_node_id": "730716_RC1_LONDON_S01_INS_003",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_DistinctChanting",
+      "target_node_type": "Concept",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction prescribes distinct, heard chanting.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730716_RC1_LONDON_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "source_node_id": "Concept_Dancing",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_SpiritualEcstasy",
+      "target_node_type": "Concept",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "'Even there is no ecstasy, dance; it will bring ecstasy.'",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730716_RC1_LONDON_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "source_node_id": "730716_RC1_LONDON_S01_CIT_004",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "730716_RC1_LONDON_S01_CL_010",
+      "target_node_type": "Claim",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "730716_RC1_LONDON_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "The Gosvāmī prayer phrase supports the conquering-eating/sleeping claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730716_RC1_LONDON_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "source_node_id": "Concept_Gosvamis",
+      "source_node_type": "Concept",
+      "relationship_type": "EXEMPLIFIES",
+      "target_node_id": "Concept_ConqueringSleepAndEating",
+      "target_node_type": "Concept",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "730716_RC1_LONDON_S01_EV_004"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "The Gosvāmīs are cited as those who conquered eating and sleeping.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730716_RC1_LONDON_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "source_node_id": "730716_RC1_LONDON_S01_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "730716_RC1_LONDON_S01_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ethics and Character",
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Kumbhakarṇa comparison illustrates that rest should be minimal.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730716_RC1_LONDON_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "source_node_id": "730716_RC1_LONDON_S01_INS_006",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_Sankirtana",
+      "target_node_type": "Concept",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Instruction to stress saṅkīrtana.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730716_RC1_LONDON_S01_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "source_node_id": "730716_RC1_LONDON_S01_STORY_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "SUPPORTS_CLAIM",
+      "target_node_id": "730716_RC1_LONDON_S01_CL_011",
+      "target_node_type": "Claim",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "730716_RC1_LONDON_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "The boy anecdote illustrates saṅkīrtana's power.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730716_RC1_LONDON_S01_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "source_node_id": "Concept_Sankirtana",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_VedicHymnRecitation",
+      "target_node_type": "Concept",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Saṅkīrtana (beneficial) contrasted with Vedic-hymn recitation (no benefit) for Western audiences.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730716_RC1_LONDON_S01_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "source_node_id": "730716_RC1_LONDON_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "730716_RC1_LONDON_S01_CL_012",
+      "target_node_type": "Claim",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn asserts the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730716_RC1_LONDON_S01_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "source_node_id": "Concept_Prasadam",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "730716_RC1_LONDON_S01_PC_001",
+      "target_node_type": "ProcessChain",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prasādam is one step of the stated daily program.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730716_RC1_LONDON_S01_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "source_node_id": "Concept_HareKrishnaMahaMantra",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_Sankirtana",
+      "target_node_type": "Concept",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "The mahā-mantra is the content chanted in saṅkīrtana.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730716_RC1_LONDON_S01_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "source_node_id": "Concept_BhaktivinodaThakura",
+      "source_node_type": "Concept",
+      "relationship_type": "REFUTES",
+      "target_node_id": "Concept_JataGosani",
+      "target_node_type": "Concept",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "730716_RC1_LONDON_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Jāta-gosāñi named among groups condemned by Bhaktivinoda.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730716_RC1_LONDON_S01_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "source_node_id": "730716_RC1_LONDON_S01_INS_002",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_HareKrishnaMahaMantra",
+      "target_node_type": "Concept",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "730716_RC1_LONDON_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction prescribes chanting the mahā-mantra.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730716_RC1_LONDON_S01_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "source_node_id": "730716_RC1_LONDON_S01_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "730716_RC1_LONDON_S01_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "730716_RC1_LONDON_S01 turns 2-3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's 'Yes' answers the question about Pradyumna's work.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "730716_RC1_LONDON_S01_REL_023",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "source_node_id": "730716_RC1_LONDON_S01_Q_002",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "730716_RC1_LONDON_S01_ANS_002",
+      "target_node_type": "Answer",
+      "source_text_reference": "730716_RC1_LONDON_S01 turns 4-5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's reply responds to the publishing-dependency remark.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "730716_RC1_LONDON_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "canonical_source_reference": "Room Conversation, London, July 16, 1973, turn 1",
+      "raw_text_pointer": "Hare Kṛṣṇa, Hare Kṛṣṇa, Kṛṣṇa Kṛṣṇa, Hare Hare/ Hare Rāma, Hare Rāma, Rāma Rāma, Hare Hare.",
+      "short_evidence_phrase": "the mahā-mantra recited",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Mantra recited verbatim in the turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "730716_RC1_LONDON_S01_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "canonical_source_reference": "Room Conversation, London, July 16, 1973, turn 1",
+      "raw_text_pointer": "Saṅkīrtana has got so power. Stress on saṅkīrtana, chant yourself, induce others, dance---whole thing will be success.",
+      "short_evidence_phrase": "Saṅkīrtana has got so power",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 89,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement of saṅkīrtana's power.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "730716_RC1_LONDON_S01_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "canonical_source_reference": "Room Conversation, London, July 16, 1973, turn 1 (quoting Ṣaḍ-gosvāmy-aṣṭaka)",
+      "raw_text_pointer": "Nidrāhāra-vihārakādi-vijitau. The Gosvāmīs, they conquered over eating, sleeping.",
+      "short_evidence_phrase": "nidrāhāra-vihārakādi-vijitau",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S2",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted ācārya prayer phrase; exact source attribution needs verification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "730716_RC1_LONDON_S01_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "canonical_source_reference": "Room Conversation, London, July 16, 1973, turn 1",
+      "raw_text_pointer": "This Hari-bhakti-vilāsa also, Vaiṣṇava-smṛti, that is also imitation of smārta-ism. It is called smṛti.",
+      "short_evidence_phrase": "Hari-bhakti-vilāsa ... imitation of smārta-ism",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 78,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Reference to Hari-bhakti-vilāsa; sensitive characterization.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "730716_RC1_LONDON_S01_CIT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "citation_scope": "lecture_segment",
+      "source_name": "Bhaktivinoda Ṭhākura (song condemning the apasampradāyas)",
+      "source_reference": "Bhaktivinoda Ṭhākura, enumeration of deviant groups (āula, bāula, kartābhajā, neḍā, daraveśa, sāṅi, sahajiyā, sakhībhekī, smārta, jāta-gosāñi, et al.)",
+      "citation_text_or_pointer": "Āula, bāula, kartābhajā, neḍā, daraveśa, sāṅi sahajiyā, sakhībhekī, smārta, jāta-gosāñi",
+      "quoted_text_as_appears": "Āula, bāula, kartābhajā, neḍā, daraveśa, sāṅi sahajiyā, sakhībhekī, smārta, jāta-gosāñi",
+      "quoted_text_iast": "āula, bāula, kartābhajā, neḍā, daraveśa, sāṅi, sahajiyā, sakhībhekī, smārta, jāta-gosāñi",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "they have been condemned by Bhaktivinoda Ṭhākura",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "730716_RC1_LONDON_S01_T001"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [
+        "730716_RC1_LONDON_S01_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_BhaktivinodaThakura",
+        "Concept_SmartaRitualism",
+        "Concept_JataGosani"
+      ],
+      "normalized_reference_candidate": null,
+      "quoted_source_work_type": "acarya_song",
+      "quoted_source_category": "acarya_song",
+      "quoted_source_author_name": "Bhaktivinoda Ṭhākura",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Bengali",
+      "quoted_text_language_code": "bn",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "Bengali devotional song",
+      "quoted_source_opening_words": "Āula, bāula, kartābhajā",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": null,
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 60,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S2",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly attributed ācārya enumeration; exact work/edition not named in-segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S2",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "730716_RC1_LONDON_S01_CIT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "citation_scope": "lecture_segment",
+      "source_name": "Hari-bhakti-vilāsa (Vaiṣṇava-smṛti)",
+      "source_reference": "Hari-bhakti-vilāsa / Vaiṣṇava-smṛti",
+      "citation_text_or_pointer": "This Hari-bhakti-vilāsa also, Vaiṣṇava-smṛti",
+      "quoted_text_as_appears": "This Hari-bhakti-vilāsa also, Vaiṣṇava-smṛti, that is also imitation of smārta-ism. It is called smṛti.",
+      "quoted_text_iast": null,
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "This Hari-bhakti-vilāsa also, Vaiṣṇava-smṛti",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "reference_only",
+      "quoted_or_referenced_by_node_ids": [
+        "730716_RC1_LONDON_S01_T001"
+      ],
+      "citation_function": "provides_parallel_reference",
+      "supports_claim_ids": [
+        "730716_RC1_LONDON_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_CeremonialRitual"
+      ],
+      "normalized_reference_candidate": "Hari-bhakti-vilāsa",
+      "quoted_source_work_type": "acarya_work",
+      "quoted_source_category": "acarya_work",
+      "quoted_source_author_name": "Gopāla Bhaṭṭa Gosvāmī / Sanātana Gosvāmī",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "en",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": null,
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": "Hari-bhakti-vilāsa",
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 65,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S2",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 76,
+      "confidence_band": "medium",
+      "confidence_reason": "Named reference only; characterization is sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "quoted_source_authority_code": "S2",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "730716_RC1_LONDON_S01_CIT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Hare Kṛṣṇa Mahā-mantra",
+      "source_reference": "Hare Kṛṣṇa mahā-mantra (cf. Kali-santaraṇa Upaniṣad)",
+      "citation_text_or_pointer": "Hare Kṛṣṇa, Hare Kṛṣṇa, Kṛṣṇa Kṛṣṇa, Hare Hare/ Hare Rāma, Hare Rāma, Rāma Rāma, Hare Hare",
+      "quoted_text_as_appears": "Hare Kṛṣṇa, Hare Kṛṣṇa, Kṛṣṇa Kṛṣṇa, Hare Hare/ Hare Rāma, Hare Rāma, Rāma Rāma, Hare Hare",
+      "quoted_text_iast": "hare kṛṣṇa hare kṛṣṇa kṛṣṇa kṛṣṇa hare hare / hare rāma hare rāma rāma rāma hare hare",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "the tongue must go =",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "730716_RC1_LONDON_S01_T001"
+      ],
+      "citation_function": "illustrates_point",
+      "supports_claim_ids": [
+        "730716_RC1_LONDON_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_HareKrishnaMahaMantra"
+      ],
+      "normalized_reference_candidate": "Hare Kṛṣṇa Mahā-mantra",
+      "quoted_source_work_type": "upanisad",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "Hare Kṛṣṇa",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": "Kali-santaraṇa Upaniṣad",
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 70,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Mantra recited verbatim; canonical Upaniṣadic source is a candidate, not stated in-segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "730716_RC1_LONDON_S01_CIT_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Ṣaḍ-gosvāmy-aṣṭaka (Śrīnivāsa Ācārya)",
+      "source_reference": "Ṣaḍ-gosvāmy-aṣṭaka, phrase nidrāhāra-vihārakādi-vijitau",
+      "citation_text_or_pointer": "Nidrāhāra-vihārakādi-vijitau",
+      "quoted_text_as_appears": "Nidrāhāra-vihārakādi-vijitau",
+      "quoted_text_iast": "nidrāhāra-vihārakādi-vijitau",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "who conquered sleeping, eating, recreation and so on",
+      "citation_marker_text": "The Gosvāmīs, they conquered over eating, sleeping",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "730716_RC1_LONDON_S01_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "730716_RC1_LONDON_S01_CL_010"
+      ],
+      "related_concept_ids": [
+        "Concept_Gosvamis",
+        "Concept_ConqueringSleepAndEating"
+      ],
+      "normalized_reference_candidate": "Ṣaḍ-gosvāmy-aṣṭaka",
+      "quoted_source_work_type": "acarya_prayer",
+      "quoted_source_category": "acarya_prayer",
+      "quoted_source_author_name": "Śrīnivāsa Ācārya",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "aṣṭaka (prayer)",
+      "quoted_source_opening_words": "nidrāhāra-vihārakādi-vijitau",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": "Ṣaḍ-gosvāmy-aṣṭaka",
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 68,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S2",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Recognizable phrase from the Gosvāmī prayer; exact source attribution to be verified.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S2",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "730716_RC1_LONDON_S01_ANALOGY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Rest 'like Kumbhakarṇa'",
+      "source_domain": "Kumbhakarṇa's proverbial excessive sleep",
+      "target_domain": "A devotee's minimal necessary rest",
+      "analogy_summary": "Prabhupāda contrasts proper minimal rest with sleeping excessively 'like Kumbhakarṇa', warning against over-resting.",
+      "illustrates_claim_ids": [
+        "730716_RC1_LONDON_S01_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_Kumbhakarna",
+        "Concept_ConqueringSleepAndEating"
+      ],
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "limitations": "A negative comparison only; it warns against the extreme of oversleeping and does not equate a devotee's bodily needs with demonic negligence.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit comparison figure used in the teaching.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "730716_RC1_LONDON_S01_REFUTEDVIEW_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Over-emphasis on ceremonial ritualism (smārta-ism)",
+      "view_summary": "That serious performance of elaborate ceremonial rituals (smārta-ism) is the real business and should be increased.",
+      "who_or_what_holds_view": "Smārtas; ritual-oriented approach",
+      "refuted_by_claim_ids": [
+        "730716_RC1_LONDON_S01_CL_001",
+        "730716_RC1_LONDON_S01_CL_012"
+      ],
+      "corrected_view_claim_ids": [
+        "730716_RC1_LONDON_S01_CL_005",
+        "730716_RC1_LONDON_S01_CL_011"
+      ],
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "refutation_reason": "Smārtas and jāta-gosāñis were condemned by Bhaktivinoda Ṭhākura; and such ritualism is artificial and non-beneficial for Western audiences, whereas saṅkīrtana is practical and powerful.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Epistemology",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly marked as condemned/unsuitable; sensitive classification.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "730716_RC1_LONDON_S01_REFUTEDVIEW_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Reciting Vedic hymns all day benefits Western audiences",
+      "view_summary": "That reciting all the Vedic hymns throughout the day is a beneficial method for preaching outside India.",
+      "who_or_what_holds_view": "Implied ritual/hymn-recitation approach",
+      "refuted_by_claim_ids": [
+        "730716_RC1_LONDON_S01_CL_013"
+      ],
+      "corrected_view_claim_ids": [
+        "730716_RC1_LONDON_S01_CL_011",
+        "730716_RC1_LONDON_S01_CL_012"
+      ],
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "refutation_reason": "People will join but will not benefit; saṅkīrtana is the practical, effective method.",
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated as yielding no benefit for this audience.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "730716_RC1_LONDON_S01_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "The simple devotional daily program",
+      "process_type": "instruction_sequence",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "central_claim_id": "730716_RC1_LONDON_S01_CL_009",
+      "related_concept_ids": [
+        "Concept_Sankirtana",
+        "Concept_Dancing",
+        "Concept_Prasadam"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "730716_RC1_LONDON_S01_PC_001_STEP_001",
+          "step_label": "chanting",
+          "step_description": "Chant the Hare Kṛṣṇa mahā-mantra.",
+          "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+          "related_concept_ids": [
+            "Concept_Sankirtana",
+            "Concept_HareKrishnaMahaMantra"
+          ],
+          "leads_to_step_id": "730716_RC1_LONDON_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "730716_RC1_LONDON_S01_PC_001_STEP_002",
+          "step_label": "dancing",
+          "step_description": "Dance in the chanting.",
+          "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+          "related_concept_ids": [
+            "Concept_Dancing"
+          ],
+          "leads_to_step_id": "730716_RC1_LONDON_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "730716_RC1_LONDON_S01_PC_001_STEP_003",
+          "step_label": "take prasādam",
+          "step_description": "Take prasādam.",
+          "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+          "related_concept_ids": [
+            "Concept_Prasadam"
+          ],
+          "leads_to_step_id": "730716_RC1_LONDON_S01_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "730716_RC1_LONDON_S01_PC_001_STEP_004",
+          "step_label": "take minimal rest",
+          "step_description": "Take only the little rest the body requires.",
+          "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+          "related_concept_ids": [
+            "Concept_ConqueringSleepAndEating"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence explicitly enumerated in the turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "process_chain_id": "730716_RC1_LONDON_S01_PC_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Dancing brings ecstasy",
+      "process_type": "psychological_sequence",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "central_claim_id": "730716_RC1_LONDON_S01_CL_008",
+      "related_concept_ids": [
+        "Concept_Dancing",
+        "Concept_SpiritualEcstasy"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Bhakti Science"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "730716_RC1_LONDON_S01_PC_002_STEP_001",
+          "step_label": "dance without ecstasy",
+          "step_description": "One begins dancing even though there is no ecstasy present.",
+          "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+          "related_concept_ids": [
+            "Concept_Dancing"
+          ],
+          "leads_to_step_id": "730716_RC1_LONDON_S01_PC_002_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "730716_RC1_LONDON_S01_PC_002_STEP_002",
+          "step_label": "ecstasy arises",
+          "step_description": "The dancing itself brings about ecstasy.",
+          "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+          "related_concept_ids": [
+            "Concept_SpiritualEcstasy"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit but ecstasy-related (rasa-adjacent); flagged for review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "730716_RC1_LONDON_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "avoidance_instruction",
+      "instruction": "Do not increase external 'make-show'/ceremonial display; keep it minimal and shortcut while still being successful.",
+      "basis_claim_ids": [
+        "730716_RC1_LONDON_S01_CL_001",
+        "730716_RC1_LONDON_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_CeremonialRitual",
+        "Concept_PreachingOutsideIndia"
+      ],
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "application_domains": [
+        "preaching_content",
+        "temple_management",
+        "devotee_training"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit practical directive.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "730716_RC1_LONDON_S01_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Chant the Hare Kṛṣṇa mahā-mantra whenever you have time — loudly if possible, otherwise silently — but the tongue must work and the chanting should be heard.",
+      "basis_claim_ids": [
+        "730716_RC1_LONDON_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_HareKrishnaMahaMantra",
+        "Concept_ChantingHareKrishna"
+      ],
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "application_domains": [
+        "devotee_training",
+        "sadhana",
+        "preaching_content"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 89,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit practice instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "730716_RC1_LONDON_S01_INS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Chant every word distinctly so that it is heard; do not chant fast and 'official'.",
+      "basis_claim_ids": [
+        "730716_RC1_LONDON_S01_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_DistinctChanting"
+      ],
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "application_domains": [
+        "devotee_training",
+        "sadhana"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit instruction demonstrated in the turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "730716_RC1_LONDON_S01_INS_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Encourage people to chant and to dance; even if ecstasy is not felt, dance, because it will bring ecstasy.",
+      "basis_claim_ids": [
+        "730716_RC1_LONDON_S01_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_Dancing",
+        "Concept_SpiritualEcstasy"
+      ],
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "application_domains": [
+        "preaching_content",
+        "devotee_training"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit directive touching ecstasy (rasa-adjacent).",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "730716_RC1_LONDON_S01_INS_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Take only the minimal rest the body needs and strive to conquer eating and sleeping, following the example of the Gosvāmīs; do not rest excessively like Kumbhakarṇa.",
+      "basis_claim_ids": [
+        "730716_RC1_LONDON_S01_CL_009",
+        "730716_RC1_LONDON_S01_CL_010"
+      ],
+      "related_concept_ids": [
+        "Concept_ConqueringSleepAndEating",
+        "Concept_Gosvamis",
+        "Concept_Kumbhakarna"
+      ],
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "application_domains": [
+        "devotee_training",
+        "sadhana",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit directive supported by quoted Gosvāmī prayer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "730716_RC1_LONDON_S01_INS_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "preaching_application",
+      "instruction": "Stress saṅkīrtana — chant yourself, induce others, and dance, as long as possible (ideally twenty-four hours); especially outside India emphasize saṅkīrtana rather than rituals.",
+      "basis_claim_ids": [
+        "730716_RC1_LONDON_S01_CL_011",
+        "730716_RC1_LONDON_S01_CL_012"
+      ],
+      "related_concept_ids": [
+        "Concept_Sankirtana",
+        "Concept_PreachingOutsideIndia"
+      ],
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "application_domains": [
+        "preaching_content",
+        "devotee_training",
+        "temple_management"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 89,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Repeated explicit directive to stress saṅkīrtana.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "730716_RC1_LONDON_S01_STORY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "preaching_example",
+      "title_or_short_label": "The yoga-minded boy attracted by saṅkīrtana",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "A boy who had been talking about yoga and many other things came, immediately liked the saṅkīrtana, and returned the next morning saying he would come again — showing saṅkīrtana's attracting power.",
+      "characters_or_persons": [
+        "an unnamed young man"
+      ],
+      "places": [
+        "London (temple)"
+      ],
+      "time_context": "the day before and that morning",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 1",
+      "teaching_purpose": "supports_preaching",
+      "related_claim_ids": [
+        "730716_RC1_LONDON_S01_CL_011"
+      ],
+      "related_concept_ids": [
+        "Concept_Sankirtana"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "730716_RC1_LONDON_S01_IC_010"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Narrated by Prabhupāda with a clear preaching point.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "A single anecdotal preaching case; supportive/illustrative, not doctrine-defining.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Bhakti Science",
+    "Sadhana and Practice",
+    "Preaching and Mission Layer",
+    "Comparative Philosophy",
+    "Epistemology",
+    "Spiritual Psychology of Love",
+    "Ethics and Character",
+    "History / Sacred History",
+    "Scriptural Citation Layer",
+    "Philology and Sanskrit Semantics",
+    "Hermeneutics and Interpretation",
+    "Sociology"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "730716_RC1_LONDON_S01_SF_001",
+      "topic": "Characterization of Hari-bhakti-vilāsa (Vaiṣṇava-smṛti) as 'imitation of smārta-ism'",
+      "related_node_ids": [
+        "730716_RC1_LONDON_S01_CL_004",
+        "730716_RC1_LONDON_S01_CIT_002"
+      ],
+      "reason": "Sensitive statement about a Gauḍīya smṛti work; requires senior review for correct contextual understanding.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "730716_RC1_LONDON_S01_SF_002",
+      "topic": "Condemnation of apasampradāyas (smārta, jāta-gosāñi, etc.) attributed to Bhaktivinoda Ṭhākura",
+      "related_node_ids": [
+        "730716_RC1_LONDON_S01_CL_002",
+        "730716_RC1_LONDON_S01_CIT_001"
+      ],
+      "reason": "Doctrinal classification of deviant groups; verify source and context.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "730716_RC1_LONDON_S01_SF_003",
+      "topic": "Ecstasy brought about by dancing",
+      "related_node_ids": [
+        "730716_RC1_LONDON_S01_CL_008",
+        "730716_RC1_LONDON_S01_PC_002"
+      ],
+      "reason": "Touches ecstasy/bhāva (rasa-adjacent) territory; senior review advised.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "scriptural_source_reference_precision",
+      "layer_or_field": "scriptural_source_nodes.canonical_work_candidate",
+      "description": "The exact works/passages for the quoted Bhaktivinoda enumeration, the mahā-mantra's Upaniṣadic source, and the nidrāhāra phrase are not named in the segment; candidates are proposed and flagged for verification.",
+      "impact": "low",
+      "action_required": "citation-registry verification"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/timestamp_end",
+      "description": "No timestamps supplied in the manifest.",
+      "impact": "none",
+      "action_required": "none (transcript offsets/segment id preserved)"
+    },
+    {
+      "gap_type": "input_file_trace",
+      "layer_or_field": "input_file_trace",
+      "description": "No input file name/hash/offsets supplied in the manifest; traces left empty.",
+      "impact": "low",
+      "action_required": "populate during ingestion"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment contains doctrinally sensitive classifications (apasampradāya condemnation; Hari-bhakti-vilāsa characterization) and ecstasy/bhāva content; flagged for senior review.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "Manifest speaker_turns carried authority_code P0B, but per the KCKE authority-inheritance rule for room conversations (RC*) the unit is P0C (can_define_siddhanta false). All Prabhupāda nodes emitted as P0C; the P0B/P0C discrepancy is recorded for human adjudication.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "A human may wish to review whether any of this conversation's statements should carry higher authority than P0C; not acted on here.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "SCRIPTURAL_CITATION",
+      "detail": "Quoted ācārya works (Bhaktivinoda song, Ṣaḍ-gosvāmy-aṣṭaka) assigned S2 and Hare Kṛṣṇa mahā-mantra S1 as best-effort; NEEDS_SOURCE_VERIFICATION set rather than auto-merging.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "Final Prabhupāda turn contains [indistinct] and [break][end]; wording partially uncertain.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": true,
+    "warnings": [
+      "Authority normalized from manifest turn-level P0B to unit-level P0C per RC* inheritance rule."
+    ]
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 10,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 9,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "NOT_AVAILABLE",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "PASS",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority normalized to P0C per RC* inheritance rule despite manifest turn-level P0B.",
+      "Several quoted-source attributions set to NEEDS_SOURCE_VERIFICATION."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "730716_RC1_LONDON_S01_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "730716_RC1_LONDON_S01_T002",
+      "question_text_or_pointer": "Regarding Pradyumna's work on the Third Canto?",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "730716_RC1_LONDON_S01_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 2",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "730716_RC1_LONDON_S01_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "730716_RC1_LONDON_S01_T004",
+      "question_text_or_pointer": "There are some synonyms, and when they are finished, then the books can be published.",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "730716_RC1_LONDON_S01_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 4",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Audience statement functioning as an implicit query about publishing dependency.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "730716_RC1_LONDON_S01_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "answered_by_turn_id": "730716_RC1_LONDON_S01_T003",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "730716_RC1_LONDON_S01_Q_001"
+      ],
+      "basis_claim_ids": [],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 3",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Brief affirmative answer ('Yes.').",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "730716_RC1_LONDON_S01_ANS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "730716_RC1_LONDON_S01"
+      ],
+      "answered_by_turn_id": "730716_RC1_LONDON_S01_T005",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "730716_RC1_LONDON_S01_Q_002"
+      ],
+      "basis_claim_ids": [],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "730716_RC1_LONDON_S01 turn 5",
+      "confidence_score_percent": 75,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Reply partially indistinct ('So he will never finish, so what [indistinct]...').",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [],
+  "emergent_discoveries": {
+    "discovery_summary": "No material in this segment requires a new domain, node type, relationship type, or chunk/claim type; registered schema represents the content adequately.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "730716_RC1_LONDON_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Structural/claim/relationship/evidence/citation IDs use the segment prefix; concept IDs use canonical global-registry form as specified."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "Hari-bhakti-vilāsa ... imitation of smārta-ism",
+      "dance; it will bring ecstasy"
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Retain Prabhupāda's wording verbatim; in downstream use, present the Hari-bhakti-vilāsa remark and the ecstasy-through-dancing statement with contextual framing and senior-devotee review rather than as standalone doctrine.",
+    "notes": "Conversational (P0C) statements; may support but not define siddhānta."
+  },
+  "repair_log": [
+    {
+      "issue_type": "missing_required_field",
+      "original_value": "manifest turn-level authority_code = P0B",
+      "corrected_value": "unit and node authority_code = P0C",
+      "reason": "RC* room-conversation units are P0C (can_define_siddhanta false) under the KCKE authority-inheritance rule, which overrides the turn-level P0B in the manifest.",
+      "review_required": true
+    },
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: spliced at the re-emitted key. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-10-26T01:44:53"
+    }
+  ],
+  "postprocessing_status": "AUTO_REPAIRS_APPLIED_NEEDS_REVIEW",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Verify exact sources for the Bhaktivinoda enumeration, the Hare Kṛṣṇa mahā-mantra, and the nidrāhāra phrase.",
+      "Senior review of the Hari-bhakti-vilāsa characterization and the ecstasy-through-dancing statement."
+    ],
+    "minor_improvements": [
+      "Populate input_file_trace during ingestion.",
+      "Resolve the manifest P0B vs. unit P0C authority discrepancy."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}
