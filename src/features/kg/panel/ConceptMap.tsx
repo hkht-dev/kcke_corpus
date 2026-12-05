@@ -11,9 +11,9 @@ import { conceptFamily, familiesOf, humanize, partNoun } from "./kgview";
 import { LABEL } from "./sections";
 
 const MAX_NODES = 40;
-interface Node extends SimulationNodeDatum { id: string; label: string; short: string; type: string; n: number; r: number; named: boolean; x: number; y: number }
+interface Node extends SimulationNodeDatum { id: string; label: string; short: string; type: string; n: number; r: number; named: boolean; x: number; y: number; lx: number }   // lx: label centre (kept inside the frame)
 interface Edge extends SimulationLinkDatum<Node> { a: string; b: string; w: number }
-interface Graph { nodes: Omit<Node, "x" | "y" | "r" | "named">[]; edges: { a: string; b: string; w: number }[]; total: number; maxN: number; maxW: number }
+interface Graph { nodes: Omit<Node, "x" | "y" | "lx" | "r" | "named">[]; edges: { a: string; b: string; w: number }[]; total: number; maxN: number; maxW: number }
 
 const shorten = (label: string, max: number) => {
   const s = label.replace(/\s*\([^)]*\)/g, "").trim() || label;
@@ -50,11 +50,13 @@ function buildGraph(parts: KgPart[]): Graph {
 /** Static force layout. Simulated in a box squeezed horizontally by `K`, then stretched back — so the room kept
     around each dot is a wide ellipse, which is the shape a text label needs. */
 function layout(g: Graph, W: number, H: number): { nodes: Node[]; edges: Edge[] } {
-  const narrow = W < 520, K = narrow ? 1.9 : 2.5;
-  const nameAll = g.nodes.length <= (narrow ? 9 : 16), nameTop = narrow ? 8 : 14;
+  const narrow = W < 520;
+  const padX = narrow ? 30 : 64, padTop = 18, padBottom = 30;
+  const K = Math.max(1.15, Math.min(2.5, ((W - 2 * padX) / (H - padTop - padBottom)) * 1.1));   // squeeze ≈ the frame's shape
+  const few = g.nodes.length <= (narrow ? 8 : 16);
   const nodes: Node[] = g.nodes.map((d, i) => ({
-    ...d, short: shorten(d.label, narrow ? 16 : nameAll ? 28 : 22), named: nameAll || i < nameTop,
-    r: g.maxN > 1 ? 5 + 6.5 * Math.sqrt((d.n - 1) / (g.maxN - 1)) : 6, x: 0, y: 0,
+    ...d, short: shorten(d.label, narrow ? 18 : few ? 28 : 22), named: few || i < (narrow ? 10 : 18),   // label candidates; see the fitting pass below
+    r: g.maxN > 1 ? 5 + 6.5 * Math.sqrt((d.n - 1) / (g.maxN - 1)) : 6, x: 0, y: 0, lx: 0,
   }));
   const edges: Edge[] = g.edges.map((e) => ({ ...e, source: e.a, target: e.b }));
   const clique = g.maxW === 1;
@@ -72,13 +74,27 @@ function layout(g: Graph, W: number, H: number): { nodes: Node[]; edges: Edge[] 
     .stop();
   for (let i = 0; i < 280; i++) sim.tick();
 
-  // stretch back, then fit uniformly into the box (labels hang below the dots → more room at the bottom)
-  const padX = narrow ? 44 : 64, padTop = 18, padBottom = 30;
+  // stretch back, then fit into the frame (labels hang below the dots → more room at the bottom);
+  // the slack axis may stretch a little further so the map uses the room it has
   let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
   for (const n of nodes) { n.x *= K; x0 = Math.min(x0, n.x); x1 = Math.max(x1, n.x); y0 = Math.min(y0, n.y); y1 = Math.max(y1, n.y); }
-  const s = Math.min(1.5, (W - 2 * padX) / Math.max(1, x1 - x0), (H - padTop - padBottom) / Math.max(1, y1 - y0));
+  const fx = (W - 2 * padX) / Math.max(1, x1 - x0), fy = (H - padTop - padBottom) / Math.max(1, y1 - y0);
+  const s = Math.min(1.5, fx, fy), sx = Math.min(fx, s * 1.3), sy = Math.min(fy, s * 1.3);
   const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, ox = W / 2, oy = padTop + (H - padTop - padBottom) / 2;
-  for (const n of nodes) { n.x = ox + (n.x - cx) * s; n.y = oy + (n.y - cy) * s; }
+  for (const n of nodes) { n.x = ox + (n.x - cx) * sx; n.y = oy + (n.y - cy) * sy; }
+
+  // Labels: the most frequent concepts first; a label is kept only where it collides with no label already
+  // placed and covers no other dot — the rest show on hover / focus.
+  const placed: [number, number, number, number][] = [];
+  for (const n of nodes) {
+    const w = n.short.length * 6.2 + 6, top = n.y + n.r + 2, bottom = top + 14;
+    n.lx = Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, n.x));
+    if (!n.named) continue;
+    const l = n.lx - w / 2, r = n.lx + w / 2;
+    const hitsLabel = placed.some(([a, b, c, d]) => l < c && r > a && top < d && bottom > b);
+    const hitsDot = nodes.some((m) => m !== n && m.x > l - m.r && m.x < r + m.r && m.y > top - m.r && m.y < bottom + m.r);
+    if (hitsLabel || hitsDot) n.named = false; else placed.push([l, top, r, bottom]);
+  }
   return { nodes, edges };
 }
 
@@ -95,7 +111,7 @@ export function ConceptMap({ parts, kind, className }: { parts: KgPart[]; kind: 
   }, []);
 
   const graph = useMemo(() => buildGraph(parts), [parts]);
-  const H = W < 520 ? 340 : Math.round(Math.min(460, Math.max(330, W * 0.46)));
+  const H = W < 520 ? (graph.nodes.length > 16 ? 400 : 330) : Math.round(Math.min(460, Math.max(330, W * 0.46)));
   const lay = useMemo(() => (W > 0 ? layout(graph, W, H) : null), [graph, W, H]);
   const near = useMemo(() => {
     const m = new Map<string, Set<string>>();
@@ -142,7 +158,7 @@ export function ConceptMap({ parts, kind, className }: { parts: KgPart[]; kind: 
                   <circle cx={n.x} cy={n.y} r={n.r + 9} fill="transparent" />
                   <circle className="mark" cx={n.x} cy={n.y} r={n.id === hot ? n.r + 1.5 : n.r} fill={fam.css} stroke="var(--surface)" strokeWidth={2} />
                   {show && (
-                    <text x={n.x} y={n.y + n.r + 12} textAnchor="middle" fontSize={11} fontWeight={n.id === hot ? 600 : 500}
+                    <text x={n.lx} y={n.y + n.r + 12} textAnchor="middle" fontSize={11} fontWeight={n.id === hot ? 600 : 500}
                       fill={n.id === hot ? "var(--ink)" : "var(--muted)"} stroke="var(--surface)" strokeWidth={3} strokeLinejoin="round" paintOrder="stroke" style={{ pointerEvents: "none" }}>
                       {n.short}
                     </text>

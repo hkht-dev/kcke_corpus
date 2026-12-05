@@ -1,7 +1,7 @@
 /**
  * Direct references typed into the search box or the command palette:
  *   "bg 2.13" · "sb 1.2.6" · "cc madhya 20.108" · "iso 1" · "noi 5" · "bg 2" (chapter) · "1975-04-19" · "19 apr 1975"
- * Verse references are resolved against /pagefind/vani-refs.json (written by scripts/build_search.mjs), which lists
+ * Verse references are resolved against vani-refs.json in the search bundle (written by scripts/build_search.mjs), which lists
  * every verse file that really exists — so "bg 1.17" lands on the BG_1_16 file that covers verses 16–18.
  */
 import { useQuery } from "@tanstack/react-query";
@@ -16,8 +16,13 @@ export interface RefsFile {
   mode: string;
   counts: Record<string, number>;
   proseBooks: Record<string, string>;
+  /** songbook id → title */
+  songBooks?: Record<string, string>;
   divisions: Record<string, RefDivision>;
 }
+/** [id, title, first lyric line, author, …also known as] */
+export type SongRow = [string, string, string, string, ...string[]];
+export interface SongsFile { generatedAt: string; songs: SongRow[] }
 
 /** Tiny companion file of the search index (≈20 kB). `enabled` lets callers defer it until first use. */
 export function useRefsFile(enabled = true) {
@@ -31,6 +36,23 @@ export function useRefsFile(enabled = true) {
         const r = await fetch(`${PAGEFIND_BASE}vani-refs.json`);
         if (!r.ok || !(r.headers.get("content-type") ?? "").includes("json")) return null;
         return (await r.json()) as RefsFile;
+      } catch { return null; }
+    },
+  });
+}
+
+/** Titles and first lines of every song (≈60 kB gzipped) — for jumping to a song by name from the palette. */
+export function useSongsFile(enabled = true) {
+  return useQuery({
+    queryKey: ["pagefind", "vani-songs"],
+    enabled,
+    staleTime: Infinity,
+    retry: false,
+    queryFn: async (): Promise<SongsFile | null> => {
+      try {
+        const r = await fetch(`${PAGEFIND_BASE}vani-songs.json`);
+        if (!r.ok || !(r.headers.get("content-type") ?? "").includes("json")) return null;
+        return (await r.json()) as SongsFile;
       } catch { return null; }
     },
   });

@@ -19,7 +19,8 @@ import { Footer } from "./shell/Footer";
 import { applyTheme } from "./shell/theme";
 
 // Apply the stored theme as soon as this module loads, so the first paint is already in the reader's theme.
-applyTheme(usePrefs.getState().theme);
+// (Embed frames theme themselves from their URL and never render this layout.)
+if (typeof window !== "undefined" && !/^\/embed\/./.test(window.location.pathname)) applyTheme(usePrefs.getState().theme);
 
 export function Layout() {
   const { theme, readingScale } = usePrefs();
@@ -66,7 +67,7 @@ export function Layout() {
         <div className="mx-auto flex h-14 max-w-[1400px] items-center gap-2 px-4 sm:gap-3 sm:px-6">
           <Brand compact />
           <MegaNav pathname={loc.pathname} className="ml-3 hidden lg:flex xl:ml-5" />
-          <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
+          <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
             <button type="button" onClick={search} aria-label="Search or jump to anything" aria-keyshortcuts="Meta+K Control+K"
               className="group flex h-9 shrink-0 items-center gap-2 rounded-full border border-line bg-surface px-2.5 text-sm text-muted shadow-e1 transition-colors hover:border-line-strong hover:text-ink sm:px-3 xl:w-60">
               <Search aria-hidden className="size-4 shrink-0 transition-colors group-hover:text-accent" />
@@ -83,7 +84,9 @@ export function Layout() {
           </div>
         </div>
       </header>
-      <div id="content" data-above-tabbar className="flex-1"><Suspense fallback={<Loading />}><Outlet /></Suspense></div>
+      {/* relative + overflow-x-clip: nothing inside a page (not even a visually-hidden table) can widen the document, which on
+          phones would expand the layout viewport and push the fixed tab bar off screen */}
+      <div id="content" data-above-tabbar className="relative min-w-0 flex-1 overflow-x-clip"><Suspense fallback={<Loading />}><Outlet /></Suspense></div>
       <Footer onSearch={search} />
       <TabBar pathname={loc.pathname} />
       <MenuSheet open={open} onClose={() => setOpen(false)} pathname={loc.pathname} onSearch={search} />

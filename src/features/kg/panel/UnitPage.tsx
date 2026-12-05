@@ -93,12 +93,24 @@ function UnitView({ kind, id, info }: { kind: KgKind; id: string; info: SourceIn
   // deep links (#part-3, #q-…): the content arrives after the navigation, so scroll to the target ourselves
   useEffect(() => {
     if (!has) return;
-    const hash = decodeURIComponent(window.location.hash.slice(1));
-    const el = hash ? document.getElementById(hash) : null;
-    if (!el) return;
-    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    el.scrollIntoView({ block: hash.startsWith("q-") ? "center" : "start" });
-    if (hash.startsWith("q-") && !reduce) el.animate?.([{ backgroundColor: "var(--accent-soft)" }, { backgroundColor: "transparent" }], { duration: 2600, easing: "ease-out" });
+    let hash = "";
+    try { hash = decodeURIComponent(window.location.hash.slice(1)); } catch { /* malformed hash: ignore */ }
+    if (!hash) return;
+    const question = hash.startsWith("q-");
+    let flashed = false;
+    const jump = () => {
+      const el = document.getElementById(hash);
+      if (!el) return;
+      el.scrollIntoView({ block: question ? "center" : "start", behavior: "instant" });
+      if (question && !flashed && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+        flashed = true;
+        el.animate?.([{ backgroundColor: "var(--accent-soft)" }, { backgroundColor: "transparent" }], { duration: 2600, easing: "ease-out" });
+      }
+    };
+    // now, and once more when late layout (fonts, parts sized on first paint) has settled
+    const raf = requestAnimationFrame(jump);
+    const late = window.setTimeout(jump, 450);
+    return () => { cancelAnimationFrame(raf); window.clearTimeout(late); };
   }, [has]);
 
   const original = (
@@ -124,7 +136,7 @@ function UnitView({ kind, id, info }: { kind: KgKind; id: string; info: SourceIn
 
       {q.isLoading ? <Loading label="Gathering the notes…" />
         : !has ? (
-          <Empty icon={<Sparkles />} title="No knowledge layer for this item yet" action={<>{original}<Link to={kgTo.hub()} className="btn">Explore the knowledge layer</Link></>}>
+          <Empty icon={<Sparkles />} title="No knowledge layer for this item yet" action={<div className="flex min-w-0 flex-wrap justify-center gap-2">{original}<Link to={kgTo.hub()} className="btn">Explore the knowledge layer</Link></div>}>
             The study notes for this {KIND_LABEL[kind].toLowerCase()} have not been prepared — the knowledge layer is still being built, text by text. The original is ready to read.
           </Empty>
         ) : (

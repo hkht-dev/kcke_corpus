@@ -176,14 +176,27 @@ function affix(tok: string, part: string): boolean {
   if (tok.length > part.length && tok.startsWith(part.slice(0, -1))) return true; // yayātmā ← yayā
   return tok.length >= part.length - 1 && tok.endsWith(part.slice(1));             // …ātmā, 'smin ← asmin
 }
-/** For every synonym, the verse-word indexes it corresponds to (sandhi-tolerant, best effort), plus the reverse map. */
+/** For every synonym, the verse-word indexes it corresponds to (sandhi-tolerant, best effort), plus the reverse map.
+ *  Tried in order, stopping at the first that finds anything: the compound as consecutive verse words or as one word,
+ *  an exact member, a member differing only in its sandhi ending, and finally a member fused into a longer word. */
 export function matchSynonyms(syns: Syn[], keys: string[]): { bySyn: number[][]; byTok: number[][] } {
   const byTok: number[][] = keys.map(() => []);
+  const where = (test: (k: string) => boolean) => keys.flatMap((k, i) => (test(k) ? [i] : []));
   const bySyn = syns.map((s, si) => {
     const parts = s.word.split(/[\s\-—–]+/).map(foldKey).filter(Boolean);
-    const cands = [...new Set([parts.join(""), ...parts])].filter((c) => c.length > 0);
-    let hits = keys.flatMap((k, i) => (cands.some((c) => near(k, c)) ? [i] : []));
-    if (!hits.length) hits = keys.flatMap((k, i) => (cands.some((c) => affix(k, c)) ? [i] : []));
+    const joined = parts.join("");
+    const cands = [...new Set([joined, ...parts])].filter(Boolean);
+    let hits: number[] = [];
+    if (parts.length > 1) {
+      const run = new Set<number>();
+      for (let i = 0; i + parts.length <= keys.length; i++) {
+        if (parts.every((p, j) => near(keys[i + j], p))) for (let j = 0; j < parts.length; j++) run.add(i + j);
+      }
+      hits = [...new Set([...run, ...where((k) => near(k, joined))])].sort((x, y) => x - y);
+    }
+    if (!hits.length) hits = where((k) => cands.includes(k));
+    if (!hits.length) hits = where((k) => cands.some((c) => near(k, c)));
+    if (!hits.length) hits = where((k) => cands.some((c) => affix(k, c)));
     for (const i of hits) byTok[i].push(si);
     return hits;
   });

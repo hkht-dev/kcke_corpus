@@ -1,6 +1,7 @@
 /**
- * Runtime loader for the static Pagefind bundle in /pagefind (built by scripts/build_search.mjs).
- * The bundle is NOT part of the app bundle: it is fetched on first use, straight from /public.
+ * Runtime loader for the static Pagefind bundle (built by scripts/build_search.mjs into public/pagefind).
+ * The bundle is NOT part of the app bundle: it is fetched on first use from PAGEFIND_BASE — "/pagefind/" unless
+ * VITE_PAGEFIND_BASE points somewhere else (a proxied path or a CDN). Nothing else in the search code knows the location.
  */
 import { BOOK_TITLES, catLabel } from "@/lib/refs";
 
@@ -13,6 +14,10 @@ export interface PagefindDoc {
   word_count: number;
   meta: Record<string, string>;
   filters: Record<string, string[]>;
+  /** elements with an id (songs: one per stanza, "st3"), with the word offset where each starts */
+  anchors?: { element: string; id: string; text?: string; location: number }[];
+  /** word offsets of the matches */
+  locations?: number[];
 }
 export interface PagefindHit { id: string; score: number; words: number[]; data: () => Promise<PagefindDoc> }
 export interface PagefindResponse {
@@ -33,7 +38,7 @@ export interface PagefindApi {
   preload: (q: string, o?: PagefindSearchOptions) => Promise<void>;
 }
 
-/** Thrown when /pagefind/pagefind.js is not there (e.g. dev server before `npm run search-index`). */
+/** Thrown when pagefind.js is not there (e.g. dev server before `npm run search-index`). */
 export class SearchIndexMissing extends Error {
   constructor(cause?: unknown) {
     super("The full-text search index is not available here.");
@@ -42,7 +47,8 @@ export class SearchIndexMissing extends Error {
   }
 }
 
-export const PAGEFIND_BASE = "/pagefind/";
+/** Where the bundle is served from, always with a trailing slash. Override with VITE_PAGEFIND_BASE. */
+export const PAGEFIND_BASE = ((import.meta.env.VITE_PAGEFIND_BASE as string | undefined)?.trim() || "/pagefind/").replace(/\/*$/, "/");
 /**
  * Two independent Pagefind instances (each with its own worker):
  *  - "fast"   never loads the filter index → a search for a very common word still answers in well under a second;
@@ -86,21 +92,40 @@ export function loadPagefind(which: Instance = "fast"): Promise<PagefindApi> {
   return instances[which]!;
 }
 
+/** The stanza a song hit should open at: the stanza anchor whose text holds the most matches. */
+function bestStanza(d: PagefindDoc): string | null {
+  const anchors = (d.anchors ?? []).filter((a) => /^st\d+$/.test(a.id)).sort((a, b) => a.location - b.location);
+  const locs = d.locations ?? [];
+  if (!anchors.length || !locs.length) return null;
+  let best = -1, bestN = 0;
+  anchors.forEach((a, i) => {
+    const end = anchors[i + 1]?.location ?? Infinity;
+    const n = locs.filter((l) => l >= a.location && l < end).length;
+    if (n > bestN) { bestN = n; best = i; }
+  });
+  // matches only in the heading block (title, author) or in the first stanza: open the song at the top
+  return best > 0 ? anchors[best].id : null;
+}
+
 /** The route for a hit — the URL exactly as written by the index build (never rewritten by Pagefind). */
 export const hitHref = (d: PagefindDoc) => {
-  const u = d.raw_url || d.url;
-  return u.replace(/^https?:\/\/[^/]+/, "");
+  const u = (d.raw_url || d.url).replace(/^https?:\/\/[^/]+/, "");
+  if (u.startsWith("/songs/") && !u.includes("#")) { const st = bestStanza(d); if (st) return `${u}#${st}`; }
+  return u;
 };
 
 /* ------------------------------------------------------------------ kinds & labels */
-export type Kind = "Verse" | "Talk" | "Letter" | "Book";
-export const KINDS: Kind[] = ["Verse", "Talk", "Letter", "Book"];
+export type Kind = "Verse" | "Talk" | "Letter" | "Book" | "Song";
+export const KINDS: Kind[] = ["Verse", "Talk", "Letter", "Book", "Song"];
 export const KIND_META: Record<Kind, { label: string; plural: string; text: string; badge: string; dot: string; ring: string }> = {
   Verse: { label: "Verse", plural: "Verses", text: "text-verses", badge: "bg-verses/15 text-verses border-verses/30", dot: "bg-verses", ring: "border-verses/50" },
   Talk: { label: "Talk", plural: "Talks", text: "text-lectures", badge: "bg-lectures/15 text-lectures border-lectures/30", dot: "bg-lectures", ring: "border-lectures/50" },
   Letter: { label: "Letter", plural: "Letters", text: "text-letters", badge: "bg-letters/15 text-letters border-letters/30", dot: "bg-letters", ring: "border-letters/50" },
   Book: { label: "Book", plural: "Books", text: "text-books", badge: "bg-books/15 text-books border-books/30", dot: "bg-books", ring: "border-books/50" },
+  Song: { label: "Song", plural: "Songs", text: "text-convo", badge: "bg-convo/15 text-convo border-convo/30", dot: "bg-convo", ring: "border-convo/50" },
 };
+/** "song", "SONG", "Songs" → "Song" (URL parameters are forgiving); null for anything that is not a kind. */
+export const asKind = (v: string): Kind | null => KINDS.find((k) => k.toLowerCase() === v.trim().toLowerCase().replace(/s$/, "")) ?? null;
 export const kindOf = (d: PagefindDoc): Kind => {
   const k = d.meta.kind ?? d.filters?.kind?.[0];
   return (KINDS as string[]).includes(k) ? (k as Kind) : "Book";
@@ -111,14 +136,15 @@ export const COLLECTION_LABEL: Record<string, string> = {
 };
 
 /** Facets shown on the search page, in order. */
-export const FACETS = ["kind", "book", "collection", "category", "year"] as const;
+export const FACETS = ["kind", "book", "author", "collection", "category", "year"] as const;
 export type Facet = (typeof FACETS)[number];
-export const FACET_TITLE: Record<Facet, string> = { kind: "Type", book: "Book", collection: "Talk collection", category: "Occasion", year: "Year" };
+export const FACET_TITLE: Record<Facet, string> = { kind: "Type", book: "Book or songbook", author: "Song author", collection: "Talk collection", category: "Occasion", year: "Year" };
 
-export function facetLabel(facet: Facet, value: string, proseBooks?: Record<string, string>): string {
+/** `books` maps prose-book codes and songbook ids to their titles (both come from vani-refs.json). */
+export function facetLabel(facet: Facet, value: string, books?: Record<string, string>): string {
   switch (facet) {
     case "kind": return KIND_META[value as Kind]?.plural ?? value;
-    case "book": return BOOK_TITLES[value] ?? proseBooks?.[value] ?? value.replace(/_/g, " ");
+    case "book": return BOOK_TITLES[value] ?? books?.[value] ?? value.replace(/^SONGBK_/, "").replace(/_/g, " ");
     case "collection": return COLLECTION_LABEL[value] ?? value;
     case "category": return catLabel(value);
     default: return value;

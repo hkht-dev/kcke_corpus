@@ -56,15 +56,13 @@ export function usePal(): Pal {
 /** "theological_entity" -> "Theological entity" */
 export function human(s: string | null | undefined): string {
   const t = (s ?? "").replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim().toLowerCase();
-  return t ? t[0].toUpperCase() + t.slice(1) : "Unspecified";
+  return t ? (t[0].toUpperCase() + t.slice(1)).replace(/\bai\b/gi, "AI") : "Unspecified";
 }
-const REL: Record<string, string> = {
-  CO: "appears with", LEADS_TO: "leads to", PART_OF: "is part of", CONTRASTS_WITH: "contrasts with", IS_A: "is a kind of",
-  CAUSES: "causes", DEFINES: "defines", SUPPORTS: "supports", REFUTES: "refutes", EXEMPLIFIES: "is an example of",
-  PRECEDES: "comes before", REQUIRES: "requires", RESULTS_IN: "results in", OPPOSES: "opposes", HAS_PART: "includes",
-};
-/** Relationship type in plain words: LEADS_TO -> "leads to", CO -> "appears with" */
-export const relWords = (rel: string | null | undefined) => (rel ? REL[rel] ?? rel.replace(/_+/g, " ").toLowerCase() : "is related to");
+/** Relationship type in plain words: LEADS_TO -> "leads to". The data carries no direction for a pair of concepts,
+    so these words are always shown as the name of the link ("linked by …"), never as a sentence "A … B". */
+export const relWords = (rel: string | null | undefined) => (!rel || rel === "CO" ? "mentioned together" : rel.replace(/_+/g, " ").trim().toLowerCase());
+/** How two concepts are tied, phrased without implying which way the relation runs. */
+export const relPhrase = (rel: string | null | undefined) => (!rel || rel === "CO" ? "often mentioned together" : `linked by “${relWords(rel)}”`);
 
 export const KIND_ORDER: KgKind[] = ["v", "l", "t", "b"];
 /** many: the collection ("mentions in …"); units: what one source unit of that kind is */
@@ -213,7 +211,7 @@ export function HBars({ rows, unit, max, format = nf }: { rows: BarRow[]; unit?:
   const top = max ?? Math.max(1, ...rows.map((r) => r.value));
   return (
     <ul className="space-y-1.5">
-      {rows.map((r) => {
+      {rows.map((r, i) => {
         const body = (
           <>
             <span className="min-w-0 truncate text-sm text-ink group-hover:text-accent">{r.label}</span>
@@ -225,7 +223,7 @@ export function HBars({ rows, unit, max, format = nf }: { rows: BarRow[]; unit?:
         );
         const cls = "group grid grid-cols-[minmax(0,9.5rem)_1fr_4.5rem] items-center gap-3 rounded-lg px-1 py-0.5 sm:grid-cols-[minmax(0,13rem)_1fr_4.5rem]";
         const title = `${typeof r.label === "string" ? r.label : r.key}: ${format(r.value)}${unit ? ` ${unit}` : ""}${r.note ? ` · ${r.note}` : ""}`;
-        return <li key={r.key}>{r.href ? <Link to={r.href} title={title} className={cn(cls, "hover:bg-raised/60")}>{body}</Link> : <div title={title} className={cls}>{body}</div>}</li>;
+        return <li key={`${r.key}-${i}`}>{r.href ? <Link to={r.href} title={title} className={cn(cls, "hover:bg-raised/60")}>{body}</Link> : <div title={title} className={cls}>{body}</div>}</li>;
       })}
     </ul>
   );

@@ -1,6 +1,5 @@
-/*! Vani Atlas embeds. <blockquote class="vani-embed" data-verse="BG_2_13"> (or data-letter, data-talk,
-    data-widget="today|daily-verse") becomes a self-sizing iframe. Options: data-theme, data-layers,
-    data-accent, data-compact, data-seg, data-width. Docs: /embed on the site that serves this file. */
+/*! Vani Atlas embeds: <blockquote class="vani-embed" data-verse="BG_2_13"> (also data-letter, data-talk,
+    data-widget="today|daily-verse") becomes a self-sizing iframe. Options and docs: /embed on this site. */
 (function (w, d) {
   "use strict";
   if (w.VaniEmbed) { w.VaniEmbed.load(); return; }
@@ -21,11 +20,10 @@
     for (i = 0; i < KEYS.length; i++) if ((v = get(KEYS[i]))) q.push(KEYS[i] + "=" + encodeURIComponent(v.replace(/^#/, "")));
     f = d.createElement("iframe");
     f.title = "V\u0101\u1e47\u012b Atlas" + (kind ? ": " + get(kind) : "");
-    f.setAttribute("frameborder", "0");
-    f.setAttribute("scrolling", "no");
-    // Hidden but laid out until the card reports its height (the quote stays visible until then).
-    // color-scheme:light keeps the frame transparent on pages with a dark colour scheme.
-    f.style.cssText = "display:block;width:100%;max-width:" + (get("width") || "640px") + ";height:1px;border:0;margin:0;padding:0;opacity:0;color-scheme:light;transition:opacity .3s";
+    // Invisible until the card reports its height (the quote stays until then);
+    // color-scheme:light keeps the frame transparent on dark pages.
+    f.style.cssText = "display:block;width:100%;max-width:" + (get("width") || "640px") + ";height:1px;border:0;padding:0;margin:0 " +
+      (get("align") == "center" ? "auto" : "0") + ";opacity:0;color-scheme:light;transition:opacity .3s";
     f.src = origin + "/embed/" + path + "?" + q.join("&");
     el.parentNode.insertBefore(f, el);
     frames.push({ f: f, el: el });
@@ -38,17 +36,18 @@
   }
 
   w.addEventListener("message", function (e) {
-    var m = e.data, i, r;
+    var m = e.data, i, r, s;
     if (!m || m.type !== "vani-embed-height" || e.origin !== origin || !(m.height > 0)) return;
     for (i = 0; i < frames.length; i++) {
       r = frames[i];
-      if (r.f.contentWindow === e.source) {
-        r.f.style.height = Math.ceil(m.height) + "px";
-        if (r.el) {
-          r.f.style.opacity = "1";
-          if (r.el.parentNode) r.el.parentNode.removeChild(r.el);
-          r.el = null;
-        }
+      if (r.f.contentWindow !== e.source) continue;
+      s = r.f.style;
+      s.height = Math.ceil(m.height) + "px";
+      if (r.el) {
+        s.opacity = "1";
+        s.marginTop = s.marginBottom = "10px";
+        if (r.el.parentNode) r.el.parentNode.removeChild(r.el);
+        r.el = null;
       }
     }
   }, false);

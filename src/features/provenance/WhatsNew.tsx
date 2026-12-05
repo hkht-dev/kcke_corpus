@@ -71,7 +71,7 @@ export default function WhatsNew() {
           <Stat label="Last synced" value={<span className="text-2xl">{fmtDate(day(latest?.syncedAt ?? manifest?.generatedAt))}</span>} sub={latest ? time(latest.syncedAt) : undefined} />
           <Stat label="Source commit" value={<code className="font-mono text-2xl">{commit ? commit.slice(0, 7) : "—"}</code>} sub={commitDate ? `committed ${fmtDate(day(commitDate))}` : "not recorded for this build"} />
           <Stat label="Files in the mirror" value={latest || manifest ? nf(latest?.total ?? manifest?.counts.files) : "—"} sub={<Link to="/source" className="hover:text-accent">Browse the source files →</Link>} />
-          <Stat label="Syncs recorded" value={nf(entries.length)} sub={manifest ? manifest.source.repo : undefined} />
+          <Stat label="Syncs recorded" value={nf(entries.length)} sub={manifest ? <span className="break-all">{manifest.source.repo}</span> : undefined} />
         </div>
       )}
 

@@ -52,7 +52,7 @@ function shapePath(ctx: CanvasRenderingContext2D, shape: Shape, x: number, y: nu
 }
 
 function createEngine(canvas: HTMLCanvasElement, wrap: HTMLDivElement, ctx: CanvasRenderingContext2D, tip: HTMLDivElement, getProps: () => Props): Engine {
-  let w = 0, h = 0, dpr = 1, raf = 0, animRaf = 0, fitted = false, mode: "force" | "target" = "force";
+  let w = 0, h = 0, dpr = 1, raf = 0, animRaf = 0, fitStage = 0, touched = false, mode: "force" | "target" = "force";
   let t: ZoomTransform = zoomIdentity;
   let snodes: SNode[] = [], slinks: SLink[] = [];
   let byId = new Map<string, SNode>();
@@ -71,12 +71,16 @@ function createEngine(canvas: HTMLCanvasElement, wrap: HTMLDivElement, ctx: Canv
   const sim = forceSimulation<SNode, SLink>().stop();
   sim.on("tick", () => {
     requestDraw();
-    if (mode === "force" && !fitted && sim.alpha() < 0.3) { fitted = true; fit(true); }
+    // frame the free layout once it has taken shape and once more when it has settled — unless the reader has taken over
+    if (mode === "force" && !touched) {
+      const al = sim.alpha();
+      if (fitStage === 0 && al < 0.3) { fitStage = 1; fit(true); } else if (fitStage === 1 && al < 0.05) { fitStage = 2; fit(true); }
+    }
   });
 
   const sel = select<HTMLCanvasElement, unknown>(canvas);
   const zoomB = d3zoom<HTMLCanvasElement, unknown>().scaleExtent([0.12, 8])
-    .on("zoom", (e: D3ZoomEvent<HTMLCanvasElement, unknown>) => { if (e.sourceEvent) cancelAnimationFrame(animRaf); t = e.transform; requestDraw(); });
+    .on("zoom", (e: D3ZoomEvent<HTMLCanvasElement, unknown>) => { if (e.sourceEvent) { touched = true; cancelAnimationFrame(animRaf); } t = e.transform; requestDraw(); });
 
   const pick = (px: number, py: number): SNode | null => {
     const [x, y] = t.invert([px, py]);
@@ -94,7 +98,7 @@ function createEngine(canvas: HTMLCanvasElement, wrap: HTMLDivElement, ctx: Canv
     .on("drag", (e: DragEv) => {
       const s = e.subject!;
       if (!s.dragging && Math.hypot(e.x - s.sx, e.y - s.sy) < 4) return;
-      if (!s.dragging) { s.dragging = true; sim.alphaTarget(0.22).restart(); hideTip(); }
+      if (!s.dragging) { s.dragging = true; touched = true; sim.alphaTarget(0.22).restart(); hideTip(); }
       const [x, y] = t.invert([e.x, e.y]);
       s.node.fx = x; s.node.fy = y;
     })
@@ -155,6 +159,7 @@ function createEngine(canvas: HTMLCanvasElement, wrap: HTMLDivElement, ctx: Canv
   const focus = (id: string, k = 2.2) => {
     const n = byId.get(id);
     if (!n || !w) return;
+    touched = true;
     moveTo(zoomIdentity.translate(w / 2, h / 2).scale(Math.max(t.k, k)).translate(-(n.x ?? 0), -(n.y ?? 0)), true);
   };
 
@@ -189,9 +194,13 @@ function createEngine(canvas: HTMLCanvasElement, wrap: HTMLDivElement, ctx: Canv
         .force("collide", forceCollide<SNode>((n) => n.d.r + 1.5).strength(0.5));
       sim.velocityDecay(0.32);
     } else {
+      // Tuned numerically for ~500 nodes: the layout takes the shape of the canvas and stays compact enough that, once
+      // framed, even the smallest node is a mark of about 8px; small (phone) canvases pack tighter still.
+      const small = w > 0 && Math.min(w, h) < 520, portrait = h > w * 1.05;
+      const weak = small ? 0.08 : 0.06, strong = small ? 0.16 : 0.12;
       sim.force("link", forceLink<SNode, SLink>(slinks).distance((l) => 34 + 70 / Math.sqrt(l.d.w)).strength((l) => Math.min(0.7, 0.04 + l.d.w / 60)))
-        .force("charge", forceManyBody<SNode>().strength((n) => -24 - n.d.r * 7).distanceMax(420))
-        .force("x", forceX<SNode>(0).strength(0.05)).force("y", forceY<SNode>(0).strength(0.07))
+        .force("charge", forceManyBody<SNode>().strength((n) => (small ? -4 - n.d.r * 2.5 : -10 - n.d.r * 4)).distanceMax(small ? 240 : 300))
+        .force("x", forceX<SNode>(0).strength(portrait ? strong : weak)).force("y", forceY<SNode>(0).strength(portrait ? weak : strong))
         .force("collide", forceCollide<SNode>((n) => n.d.r + 2));
       sim.velocityDecay(0.4);
     }
@@ -199,7 +208,7 @@ function createEngine(canvas: HTMLCanvasElement, wrap: HTMLDivElement, ctx: Canv
       sim.stop();
       if (m === "target") for (const n of snodes) { n.x = n.d.tx ?? 0; n.y = n.d.ty ?? 0; }
       else { sim.alpha(1); sim.tick(240); }
-      fitted = true; fit(false); requestDraw();
+      fitStage = 2; fit(false); requestDraw();
     } else {
       sim.alpha(first || m === "target" ? 1 : 0.5).restart();
       if (m === "target") fit(!first);
@@ -324,7 +333,7 @@ function createEngine(canvas: HTMLCanvasElement, wrap: HTMLDivElement, ctx: Canv
   canvas.style.cursor = "grab";
 
   return {
-    setData, redraw: requestDraw, focus, fit, zoomBy: (f) => { cancelAnimationFrame(animRaf); zoomB.scaleBy(sel, f); },
+    setData, redraw: requestDraw, focus, fit, zoomBy: (f) => { touched = true; cancelAnimationFrame(animRaf); zoomB.scaleBy(sel, f); },
     destroy: () => {
       sim.stop(); sim.on("tick", null); ro.disconnect(); mo.disconnect();
       cancelAnimationFrame(raf); cancelAnimationFrame(animRaf);

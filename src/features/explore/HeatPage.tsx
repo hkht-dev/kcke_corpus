@@ -40,7 +40,8 @@ function Grid({ rowsIn, max, pal, hotId, onRowHover }: { rowsIn: Omit<Row, "y" |
   const lay = useMemo(() => {
     const avail = Math.max(120, width - gutter);
     const longest = Math.max(1, ...rowsIn.map((r) => r.cells.length));
-    const s = Math.max(5, Math.min(14, Math.floor(avail / Math.min(longest, 80))));
+    // never below 7px: the row pitch (cell + gap) then clears the 10px chapter numbers, and a cell stays hittable on a phone
+    const s = Math.max(7, Math.min(14, Math.floor(avail / Math.min(longest, 80))));
     const perLine = Math.max(1, Math.floor(avail / s));
     let y = 2;
     const rows: Row[] = rowsIn.map((r) => { const lines = Math.max(1, Math.ceil(r.cells.length / perLine)); const row = { ...r, y, lines }; y += lines * s + rowGap; return row; });
@@ -189,7 +190,7 @@ export default function HeatPage() {
         <Seg label="Scripture" value={book} onChange={(b) => { setBook(b); setGroupKey(null); setWanted([]); }} options={BOOKS.map((b) => ({ value: b, label: BOOK_SHORT[b] }))} />
         {groups.length > 1 && <Seg label="Canto or līlā" value={group?.key ?? ""} onChange={(k) => { setGroupKey(k); setWanted([]); }} options={groups.map((g) => ({ value: g.key, label: g.label }))} />}
       </div>
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
         <VizCard title={<>{BOOK_TITLES[book]}{groups.length > 1 && group ? <span className="text-muted"> · {group.label}</span> : null}</>}
           sub={toc.data ? <span className="tabular-nums">{nf(summary.verses)} verse entries · {nf(summary.cited)} cited at least once · {nf(summary.total)} citations</span> : undefined}
           footer={<>Rows are chapters (numbered at left); long chapters wrap. {small ? "" : "Hover a row to load its exact verse list. "}Click a cell to open the verse.</>}>

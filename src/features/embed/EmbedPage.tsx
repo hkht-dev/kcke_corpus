@@ -97,6 +97,7 @@ const OPTIONS: { attr: string; param: string; values: string; note: string }[] =
   { attr: "data-compact", param: "compact", values: "1", note: "Tighter spacing and smaller type, for sidebars." },
   { attr: "data-seg", param: "seg", values: "a number", note: "Talk cards: start at this segment of the transcript." },
   { attr: "data-width", param: "—", values: "CSS length", note: "Maximum width of the card on your page. Default: 640px." },
+  { attr: "data-align", param: "—", values: "center", note: "Centre the card in its column instead of aligning it to the left." },
 ];
 
 const code = "rounded-md border border-line bg-raised/60 px-1.5 py-0.5 font-mono text-[0.8125rem] text-ink";
@@ -104,7 +105,9 @@ const code = "rounded-md border border-line bg-raised/60 px-1.5 py-0.5 font-mono
 export default function EmbedPage() {
   const [text, setText] = useState("bg 2.13");
   const typed = useDeferredValue(text);
-  const res = useResolved(typed);
+  const resolved = useResolved(typed);
+  // While the deferred value is catching up with the keyboard, the old answer must not sit next to the new text.
+  const res: Resolved = text !== typed && text.trim() ? { state: "pending", target: { kind: "verse" } } : resolved;
   // Keep showing the last good card while the reader is still typing the next reference.
   const [shown, setShown] = useState<EmbedTarget>({ kind: "verse", id: "BG_2_13" });
   const okKey = res.state === "ok" ? targetKey(res.target) : null;
@@ -158,9 +161,9 @@ export default function EmbedPage() {
 
       <section aria-labelledby="embed-widgets" className="mt-16">
         <SectionTitle id="embed-widgets" eyebrow="Gallery" title="Five widgets" lede="These are the real frames, exactly as they would appear on your site." />
-        <div className="grid items-start gap-6 lg:grid-cols-2">
+        <div className="gap-6 lg:columns-2">
           {WIDGETS.map((w) => (
-            <article key={w.name} className="card flex min-w-0 flex-col p-4 sm:p-5">
+            <article key={w.name} className="card mb-6 flex min-w-0 break-inside-avoid flex-col p-4 sm:p-5">
               <header className="flex items-start gap-3">
                 <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent [&>svg]:size-5" aria-hidden>{w.icon}</span>
                 <div className="min-w-0 flex-1">
@@ -201,6 +204,7 @@ export default function EmbedPage() {
             <div className="scrollbar-thin overflow-x-auto">
               <table className="w-full min-w-[34rem] text-left text-sm">
                 <caption className="sr-only">Options of the embed script and the matching address parameters</caption>
+                <colgroup><col className="w-[12rem]" /><col className="w-[10.5rem]" /><col /></colgroup>
                 <thead className="border-b border-line bg-raised/50 text-xs uppercase tracking-wider text-faint">
                   <tr><th scope="col" className="px-4 py-2.5 font-semibold">Attribute</th><th scope="col" className="px-4 py-2.5 font-semibold">Values</th><th scope="col" className="px-4 py-2.5 font-semibold">What it does</th></tr>
                 </thead>

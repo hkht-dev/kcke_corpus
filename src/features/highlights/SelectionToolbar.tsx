@@ -108,6 +108,7 @@ function Highlights() {
   const pathRef = useRef(path); pathRef.current = path;
   const observer = useRef<MutationObserver | null>(null);
   const wanted = useRef<string | null>(null);            // highlight to scroll to (arriving from the library)
+  const arrived = useRef<string | null>(null);
   const mouseDown = useRef(false);
   const touch = useRef(typeof window !== "undefined" && !!window.matchMedia?.("(pointer: coarse)").matches);
   const busyUntil = useRef(0);
@@ -159,12 +160,15 @@ function Highlights() {
 
   // a highlight was added / recoloured / removed, or the reader moved to another page
   useLayoutEffect(() => { repaint(); }, [pageItems, repaint]);
+  // another page: close whatever was open (a mere #hash or ?query change keeps the reader's toolbar / popover)
+  useEffect(() => { setActive(null); setFlash(null); snapRef.current = null; setSnap(null); arrived.current = null; }, [path]);
+  // arriving from the library ("Open in context"): remember which highlight to bring into view — once per visit
   useEffect(() => {
     const st = loc.state as { vaniHl?: unknown } | null;
-    wanted.current = st && typeof st.vaniHl === "string" ? st.vaniHl : null;
-    setActive(null); setFlash(null);
-    snapRef.current = null; setSnap(null);
-    if (wanted.current) repaint();
+    const id = st && typeof st.vaniHl === "string" ? st.vaniHl : null;
+    if (!id || arrived.current === id) return;
+    arrived.current = id; wanted.current = id;
+    repaint();
   }, [loc.key, loc.state, repaint]);
 
   useEffect(() => {
@@ -174,8 +178,14 @@ function Highlights() {
 
   /* ---------- selection → toolbar ---------- */
   const hide = useCallback(() => { if (snapRef.current) { snapRef.current = null; setSnap(null); } setCopied(false); }, []);
+  const evalTimer = useRef(0);
   const evaluate = useCallback(() => {
-    if (Date.now() < busyUntil.current) return;           // a toolbar button is being pressed
+    const wait = busyUntil.current - Date.now();
+    if (wait > 0) {                                        // a toolbar button is being pressed: look again right after
+      window.clearTimeout(evalTimer.current);
+      evalTimer.current = window.setTimeout(() => evaluateRef.current(), wait + 20);
+      return;
+    }
     const sel = window.getSelection();
     if (!sel || sel.isCollapsed || !sel.rangeCount) { dismissed.current = null; return hide(); }
     const ae = document.activeElement;
@@ -197,9 +207,10 @@ function Highlights() {
     snapRef.current = next; setCopied(false); setSnap(next);
   }, [hide]);
 
+  const evaluateRef = useRef(evaluate); evaluateRef.current = evaluate;
+
   useEffect(() => {
-    let timer = 0;
-    const later = (ms: number) => { window.clearTimeout(timer); timer = window.setTimeout(evaluate, ms); };
+    const later = (ms: number) => { window.clearTimeout(evalTimer.current); evalTimer.current = window.setTimeout(evaluate, ms); };
     const onSel = () => {
       const sel = window.getSelection();
       if (!sel || sel.isCollapsed) dismissed.current = null;        // a fresh selection of the same words may show the bar again
@@ -222,7 +233,7 @@ function Highlights() {
     document.addEventListener("keydown", onKey, true);
     window.addEventListener("blur", onBlur);
     return () => {
-      window.clearTimeout(timer);
+      window.clearTimeout(evalTimer.current);
       document.removeEventListener("selectionchange", onSel);
       document.removeEventListener("pointerdown", onDown, true);
       document.removeEventListener("pointerup", onUp, true);
@@ -260,7 +271,7 @@ function Highlights() {
   }, []);
 
   /* ---------- actions ---------- */
-  const finish = useCallback(() => { window.getSelection()?.removeAllRanges(); dismissed.current = null; hide(); }, [hide]);
+  const finish = useCallback(() => { busyUntil.current = 0; window.getSelection()?.removeAllRanges(); dismissed.current = null; hide(); }, [hide]);
   const store = (s: Snap, color?: HlColor) => useHighlights.getState().add({ path: s.path, anchor: s.anchor, quote: s.quote, prefix: s.prefix, suffix: s.suffix, title: s.title, color });
   const onColor = (c: HlColor) => { const s = snapRef.current; if (!s) return; store(s, c); finish(); };
   const onNote = () => { const s = snapRef.current; if (!s) return; const h = store(s); finish(); setActive({ id: h.id, note: true }); };
@@ -268,13 +279,14 @@ function Highlights() {
     const s = snapRef.current; if (!s) return;
     const ok = await copyText(citation(s, s.section));
     if (!ok) { say("Could not reach the clipboard"); return; }
+    busyUntil.current = 0;
     setCopied(true);
     window.setTimeout(() => { if (snapRef.current?.key === s.key) { dismissed.current = s.key; hide(); } }, 1100);
   };
   const onShare = () => {
     const s = snapRef.current; if (!s) return;
     setShare({ quote: s.quote, title: [s.title, s.section].filter(Boolean).join(", "), url: permalink(s) });
-    dismissed.current = s.key; hide();
+    busyUntil.current = 0; dismissed.current = s.key; hide();
   };
   const onSearch = () => { const s = snapRef.current; if (!s) return; finish(); navigate(to.search(s.quote.slice(0, 200))); };
   const onWord = (w: string) => { finish(); navigate(to.word(w)); };
@@ -286,7 +298,7 @@ function Highlights() {
     <div data-vani-ui className="font-sans">
       <Markers painted={painted} tick={tick} activeId={active?.id ?? null} onOpen={(id) => setActive({ id, note: false })} />
       <AnimatePresence>
-        {snap && !share && <Bar key={snap.key} snap={snap} copied={copied} onColor={onColor} onNote={onNote} onCopy={() => void onCopy()} onShare={onShare} onSearch={onSearch} onWord={onWord} />}
+        {snap && !share && <Bar key="bar" snap={snap} copied={copied} onColor={onColor} onNote={onNote} onCopy={() => void onCopy()} onShare={onShare} onSearch={onSearch} onWord={onWord} />}
       </AnimatePresence>
       <AnimatePresence>
         {active && activeP && !share && (
@@ -372,6 +384,7 @@ function Popover({ p, tick, focusNote, onClose, onShare, say }: { p: Painted; ti
     const text = noteRef.current.trim();
     if (cur && cur.note !== text) useHighlights.getState().update(p.id, { note: text });
   }, [p.id]);
+  useEffect(() => flush, [flush]);                         // unmounted for any reason (navigation, re-render): keep what was typed
   useEffect(() => {
     if (focusNote) area.current?.focus({ preventScroll: true });
     const down = (e: PointerEvent) => {
@@ -447,7 +460,7 @@ function Markers({ painted, tick, activeId, onOpen }: { painted: React.RefObject
         if (!r) continue;
         const block = host.closest("p, li, blockquote, dd, dt, td, h1, h2, h3, h4, h5, h6, div");
         const right = block ? block.getBoundingClientRect().right : r.box.right;
-        next.push({ id: p.id, color: p.h.color, note: p.h.note, x: Math.round(Math.min(right + 6, vw - 26) + window.scrollX), y: Math.round(r.first.top + window.scrollY + (r.first.height - 22) / 2) });
+        next.push({ id: p.id, color: p.h.color, note: p.h.note, x: Math.round(Math.min(right + 6, vw - 23) + window.scrollX), y: Math.round(r.first.top + window.scrollY + (r.first.height - 22) / 2) });
       }
       // two notes on one line: fan them out instead of stacking
       next.sort((a, b) => a.y - b.y);

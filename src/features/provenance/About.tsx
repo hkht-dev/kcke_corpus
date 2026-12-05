@@ -38,7 +38,7 @@ function Tier({ code, title, Icon, tone, files, profile, sample, children }: {
       {profile && (
         <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 border-t border-line pt-4 text-sm">
           {FIELDS.filter(([k]) => k in profile).map(([k, label]) => (
-            <div key={k} className="contents"><dt className="text-faint">{label}</dt><dd className="text-right font-medium text-ink">{k === "author_attribution" || k === "source_edition" ? String(profile[k] ?? "—") : pretty(profile[k])}</dd></div>
+            <div key={k} className="contents"><dt className="text-faint">{label}</dt><dd className="min-w-0 text-right font-medium text-ink [overflow-wrap:anywhere]">{k === "author_attribution" || k === "source_edition" ? String(profile[k] ?? "—") : pretty(profile[k])}</dd></div>
           ))}
         </dl>
       )}

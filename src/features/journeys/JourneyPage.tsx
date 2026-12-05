@@ -9,7 +9,7 @@ import { ErrorState, Loading, Page, PageHeader } from "@/components/ui";
 import { usePlaces } from "@/lib/data";
 import { to } from "@/lib/refs";
 import { cn } from "@/lib/cn";
-import { fmtDay, fmtDuration, fmtRange, nf, pl, readMinutes, sparkOf, withJourney, type Journey, type Section, type Stop } from "./definitions";
+import { fmtDay, fmtDuration, fmtRange, isUnitSection, nf, pl, readMinutes, sparkOf, withJourney, type Journey, type Section, type Stop } from "./definitions";
 import { progressOf, useProgress, useVisited } from "./progress";
 import { useJourneys } from "./useJourneys";
 import { GROUPS, KIND, KindBadge, KindLegend, ProgressRing, Spark } from "./parts";
@@ -80,6 +80,7 @@ function JourneyView({ j, list }: { j: Journey; list: Journey[] }) {
     for (let i = sec.start; i < sec.start + sec.count; i++) { const s = j.stops[i]; if (visited.has(s.id)) d++; words += s.words ?? 0; }
     return { done: d, words };
   }), [j, visited]);
+  const units = useMemo(() => { const u = j.sections.filter(isUnitSection); return { n: u.length, each: u.length ? Math.round(u.reduce((n, s) => n + s.count, 0) / u.length) : 0 }; }, [j]);
   const wordsLeft = useMemo(() => j.stops.reduce((w, s) => w + (visited.has(s.id) ? 0 : s.words ?? 0), 0), [j, visited]);
 
   /* ---------- window virtualiser ---------- */
@@ -184,7 +185,7 @@ function JourneyView({ j, list }: { j: Journey; list: Journey[] }) {
           <dl className="grid grid-cols-2 gap-x-4 gap-y-4 border-t border-line pt-5 text-sm">
             <Fact label="Stops" value={nf(total)} sub={<KindLegend j={j} />} wide />
             {j.words > 0 && <Fact label="Reading time" value={fmtDuration(j.words)} sub={`${nf(j.words)} words at 200 a minute`} />}
-            {j.sections.length > 1 && <Fact label={`${j.unit[0].toUpperCase()}${j.unit.slice(1)}s`} value={nf(j.sections.length)} sub={`${nf(Math.round(total / j.sections.length))} stops each on average`} />}
+            {units.n > 1 && <Fact label={`${j.unit[0].toUpperCase()}${j.unit.slice(1)}s`} value={nf(units.n)} sub={units.each > 1 ? `${nf(units.each)} stops each on average` : undefined} />}
             {j.first && j.last && <Fact label="Dates" value={fmtRange(j.first, j.last)} wide />}
             {map.named > 0 && <Fact label="Places" value={nf(map.named)} sub={map.pts.length < map.named ? `${nf(map.pts.length)} on the map` : undefined} />}
           </dl>

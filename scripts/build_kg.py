@@ -2,7 +2,7 @@
 """build_kg.py — condense the stage-4 knowledge-graph extractions (AI-extracted, pending review) into the
 compact static files under public/kg/ defined by the contract in src/lib/kg.ts.
 
-    python3 scripts/build_kg.py [--src DIR] [--out public/kg] [--limit N] [--jobs 4]
+    python3 scripts/build_kg.py [--src data/stage4] [--out public/kg] [--limit N] [--jobs 4] [--budget-mb 228] [--budget-mode disk|bytes]
 
 Pure stdlib. Map phase (multiprocessing): one task per unit (verse / lecture / letter / prose chapter); the worker
 reads the unit's raw files one at a time, reduces each to a compact part, writes unit/{kind}/{id}.json itself and
@@ -14,7 +14,10 @@ from collections import Counter, defaultdict
 from multiprocessing import Pool
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT_SRC = "/tmp/claude-0/s/770239987828/scratchpad/poc-main/data/stage4"
+SCRATCH_SRC = "/tmp/claude-0/s/770239987828/scratchpad/poc-main/data/stage4"
+DEFAULT_SRC = os.path.join(ROOT, "data", "stage4")          # in-repo mirror of the POC repo's data/stage4 (read-only)
+if not os.path.isdir(DEFAULT_SRC) and os.path.isdir(SCRATCH_SRC):
+    DEFAULT_SRC = SCRATCH_SRC
 NOTICE = "Machine-extracted study aid, pending review by senior devotees. Always consult the original text."
 SOURCE = {"repo": "zelarhq/kkce-kg-poc", "commit": "1bca1210a", "path": "data/stage4"}
 
@@ -30,7 +33,7 @@ CONCEPT_MIN_MB, CONCEPT_MAX_MB = 18, 36
 TOP_N = 4000
 MAX_LINKS = 12000
 BLOCK = 4096
-CAT_SHARE = {"questions": 0.24, "analogies": 0.20, "refuted": 0.17, "stories": 0.15, "instructions": 0.14, "chains": 0.10}
+CAT_SHARE = {"questions": 0.23, "analogies": 0.20, "refuted": 0.20, "stories": 0.15, "instructions": 0.12, "chains": 0.10}
 CAT_HARD_MAX = {"analogies": 60000, "refuted": 60000, "chains": 60000, "instructions": 120000, "stories": 80000, "questions": 150000}
 CAT_KEEP = {"analogies": 22000, "refuted": 20000, "chains": 13000, "instructions": 22000, "stories": 17000, "questions": 48000}  # in-memory candidates (scaled by budget)
 CAT_TEXT = {"analogies": 300, "refuted": 300, "chains": 0, "instructions": 110, "stories": 280, "questions": 200}
@@ -159,7 +162,7 @@ DOMAINS = [
     "Ontology", "Comparative Philosophy", "Consciousness Studies", "Sociology", "Psychology", "Cosmology",
     "Hermeneutics and Interpretation", "Leadership and Political Science", "Economics", "Spiritual Psychology of Love",
     "Dharma and Duty", "Eschatology", "Modern Commentary Layer", "Aesthetics and Divine Art", "Jīva-tattva", "Education",
-    "Anthropology of Life Forms", "Media and Communication", "Genealogy and Dynasties", "Karma", "Guru-tattva", "Management",
+    "Anthropology of Life Forms", "Media and Communication", "Genealogy and Dynasties", "Karma", "Guru-tattva", "Management", "Avatāra-tattva",
 ]
 TAG_ALIASES = {
     "theology": "Theology / Bhagavat-tattva", "bhagavat tattva": "Theology / Bhagavat-tattva", "theology bhagavat tattva": "Theology / Bhagavat-tattva",
@@ -183,7 +186,8 @@ TAG_ALIASES = {
     "management and leadership": "Management", "leadership and management": "Management", "organizational management and training": "Management",
     "mission administration": "Management", "management and administration": "Management", "administration": "Management",
     "management and political science": "Leadership and Political Science", "krishna tattva": "Theology / Bhagavat-tattva",
-    "guru": "Guru-tattva", "law of karma": "Karma", "karma and reincarnation": "Karma",
+    "guru": "Guru-tattva", "law of karma": "Karma", "karma and reincarnation": "Karma", "avatara": "Avatāra-tattva",
+    "administration legal authorization": "Management", "legal": "Management", "financial or legal": "Management",
 }
 
 
@@ -410,6 +414,10 @@ FAMILIES = ("semantic_chunks", "concept_nodes", "claim_nodes", "relationship_rec
 _BAD_SUFFIX = ("_reason", "_note", "_status", "_notes", "_count")
 
 
+LOW_VALUE_CHUNKS = {"CITATION", "SCRIPTURAL_CITATION", "OTHER", "STORY"}
+_CONTEXTUAL = re.compile(r"\b(?:this|these|the present|the current|here)\b[^?]{0,40}\b(?:class|lecture|letter|segment|verses?|purport|chapter|passage|conversation|talk|section|text|chunk|recit\w*)\b|^(?:which|what) verses?\b", re.I)
+
+
 def gather(d, st):
     """family -> list of dict items, folding in resumed-run variants (concept_nodes_supplement…, relationship_records_final, …)"""
     fam = {f: [] for f in FAMILIES}
@@ -467,7 +475,8 @@ def reduce_file(kind, uid, seg, d, out):
         s = clean(g(c, "summary", "english_rendering_for_retrieval"), 240)
         if s:
             summaries.append(s)
-        chunk_rows.append((clean(c.get("chunk_id")), s, strs(c.get("answers_questions"), 160, 6), canon_tags(c.get("domain_tags"), st, 4), conf_of(c)))
+        chunk_rows.append((clean(c.get("chunk_id")), s, strs(c.get("answers_questions"), 160, 6), canon_tags(c.get("domain_tags"), st, 4), conf_of(c),
+                           clean(c.get("chunk_type"), 30).upper()))
     ptags = canon_tags(d.get("domain_tags"), st, 8)
     if not ptags:
         cnt = Counter(t for r in chunk_rows for t in r[3])
@@ -522,7 +531,8 @@ def reduce_file(kind, uid, seg, d, out):
         occ = c.get("source_occurrence_refs") if isinstance(c.get("source_occurrence_refs"), list) else []
         cf = conf_of(c)
         cdef = clean(c.get("canonical_definition"), 400)
-        desc = clean(c.get("description"), 400) or cdef
+        desc = cdef or clean(c.get("description"), 400)
+        dq = (0 if _CONTEXTUAL.search(desc) else 2) + (1 if cdef else 0)      # 3 = canonical & context-free … 0 = contextual description
         score = cf + 4 * len(defs) + 2 * len(occ) + (10 if cdef else 0)
         dcl = []
         for x in defs:
@@ -531,12 +541,12 @@ def reduce_file(kind, uid, seg, d, out):
                 if len(dcl) >= 2:
                     break
         rows.append((score, len(rows), cid, label, ctype, desc, tuple(strs(c.get("aliases"), 60, 6)), tuple(strs(g(c, "sanskrit_labels", "sacred_labels"), 50, 6)),
-                     tuple(canon_tags(c.get("domain_tags"), st, 4)), cf, 1 if (defs or cdef) else 0, AUTH.get(c.get("authority_code"), 0) or KIND_AUTH[kind] - 1, tuple(dcl), occ))
+                     tuple(canon_tags(c.get("domain_tags"), st, 4)), cf, 1 if (defs or cdef) else 0, AUTH.get(c.get("authority_code"), 0) or KIND_AUTH[kind] - 1, tuple(dcl), occ, dq))
     rows.sort(key=lambda r: (-r[0], r[1]))
     for rank, r in enumerate(rows):
-        (_, _, cid, label, ctype, desc, aliases, sanskrit, ctags, cf, defined, auth, dcl, occ) = r
+        (_, _, cid, label, ctype, desc, aliases, sanskrit, ctags, cf, defined, auth, dcl, occ, dq) = r
         concepts.append([cid, cut(label, 60), ctype])
-        out["cm"].append((cid, label, ctype, desc, aliases, sanskrit, ctags, cf, defined, auth, dcl, seg, 1 if rank < 3 else 0))
+        out["cm"].append((cid, label, ctype, desc, aliases, sanskrit, ctags, cf, defined, auth, dcl, seg, 1 if rank < 3 else 0, dq))
         for x in occ:
             if isinstance(x, str) and len(chunk_con[x]) < 4:
                 chunk_con[x].append(cid)
@@ -584,7 +594,7 @@ def reduce_file(kind, uid, seg, d, out):
         dom = strs(x.get("application_domains"), 32, 4)
         instr.append((t, ity, dom, cf))
         sit = clean(g(x, "applies_to_situation", "conditionality"), 110) if isinstance(g(x, "applies_to_situation", "conditionality"), str) else ""
-        out["cat"].append(("instructions", first_tag, t, sit or ity.replace("_", " "), dom[:3], seg, rel_cids(x.get("related_concept_ids"), 3), cf * 10 + kb))
+        out["cat"].append(("instructions", first_tag, t, sit if sit != t else "", dom[:3], seg, rel_cids(x.get("related_concept_ids"), 3), cf * 10 + kb))
     instr.sort(key=lambda x: -x[3])
 
     # ---- process chains
@@ -595,21 +605,27 @@ def reduce_file(kind, uid, seg, d, out):
         srt = []
         for i, s_ in enumerate(steps_raw):
             if isinstance(s_, dict):
-                lab = clean(g(s_, "step_label", "label", "title"), 90)
-                des = clean(g(s_, "step_description", "description", "text"), 90)
-                txt = lab if lab and (len(lab) >= 12 or not des) else (lab + " — " + des if lab else des)
+                lab = clean(g(s_, "step_label", "label", "title"), 64).rstrip(":. ")
+                des = clean(g(s_, "step_description", "description", "text"), 200)
+                if lab and des and not fold(des).startswith(fold(lab)[:40]):
+                    txt = lab + ": " + des                       # the catalogue UI splits "Label: description"
+                else:
+                    txt = des or lab
                 sn = s_.get("step_number")
-                srt.append((sn if isinstance(sn, (int, float)) and not isinstance(sn, bool) else i + 1, i, cut(txt, 90)))
+                srt.append((sn if isinstance(sn, (int, float)) and not isinstance(sn, bool) else i + 1, i, cut(txt, 120)))
             elif isinstance(s_, str):
-                srt.append((i + 1, i, clean(s_, 90)))
+                srt.append((i + 1, i, clean(s_, 120)))
         srt.sort()
         steps = [t for _, _, t in srt if t][:10]
         if not title or not steps:
             continue
         cf = conf_of(x)
-        pty = clean(x.get("process_type"), 40).lower().replace(" ", "_")
+        pty = clean(x.get("process_type"), 64).lower().replace(" ", "_").rstrip("…")
         chains.append((title, pty, steps, cf))
-        out["cat"].append(("chains", item_tag(x), title, pty.replace("_", " "), [cut(s, 80) for s in steps[:8]], seg, rel_cids(x.get("related_concept_ids"), 4), cf * 10 + kb + min(len(steps), 6)))
+        # catalogue `text` = the type token only when it is a short machine label (the chains page shows it as a chip, anything
+        # longer would be rendered as a paragraph)
+        pty_cat = pty if (pty and len(pty) <= 48 and len(re.split(r"[\s_-]+", pty)) <= 4 and not re.search(r"[.!?,;:…]", pty)) else ""
+        out["cat"].append(("chains", item_tag(x), title, pty_cat, [cut(s, 100) for s in steps[:8]], seg, rel_cids(x.get("related_concept_ids"), 4), cf * 10 + kb + min(len(steps), 6)))
     chains.sort(key=lambda x: -x[3])
 
     # ---- analogies
@@ -636,7 +652,9 @@ def reduce_file(kind, uid, seg, d, out):
         reply = clean(g(x, "refutation_reason", "refutation", "reply"), 300)
         cf = conf_of(x)
         refuted.append((label or cut(text, 90), text, holder, reply, cf))
-        out["cat"].append(("refuted", item_tag(x), label or cut(text, 90), reply or text, [holder] if holder else [], seg, top_cids[:3], cf * 10 + kb))
+        # extra = [who holds the view (<= 80 chars), the view in a sentence (> 90 chars, so the UI can tell them apart)]
+        note = cut(text, 220) if (reply and label and len(text) > 90) else ""
+        out["cat"].append(("refuted", item_tag(x), label or cut(text, 90), reply or text, ([holder] if holder else []) + ([note] if note else []), seg, top_cids[:3], cf * 10 + kb))
     refuted.sort(key=lambda x: -x[4])
 
     # ---- stories
@@ -680,7 +698,8 @@ def reduce_file(kind, uid, seg, d, out):
 
     # ---- questions (from the chunks' answers_questions)
     questions, qseen = [], set()
-    for (chid, summ, qs, ctags, cf) in sorted(chunk_rows, key=lambda r: -r[4]):
+    for (chid, summ, qs, ctags, cf, chtype) in sorted(chunk_rows, key=lambda r: -r[4]):
+        first = True
         for q in qs:
             st["questions"] += 1
             k = _NONALNUM.sub("", fold(q))
@@ -689,7 +708,10 @@ def reduce_file(kind, uid, seg, d, out):
             qseen.add(k)
             if len(questions) < 8:
                 questions.append(q)
-                out["cat"].append(("questions", (ctags[0] if ctags else first_tag), q, summ, None, seg, chunk_con.get(chid, [])[:3] or top_cids[:2], cf * 10 + kb))
+            if first and summ:                     # catalogue: one question per chunk, answered by that chunk's summary
+                first = False
+                pen = (15 if chtype in LOW_VALUE_CHUNKS else 0) + (40 if _CONTEXTUAL.search(q) else 0) + (10 if len(q) < 25 else 0)
+                out["cat"].append(("questions", (ctags[0] if ctags else first_tag), q, summ, None, seg, chunk_con.get(chid, [])[:3] or top_cids[:2], (cf - pen) * 10))
 
     # ---- flags, status, warnings
     flags = []
@@ -725,6 +747,17 @@ def reduce_file(kind, uid, seg, d, out):
             "analogies": analogies, "refuted": refuted, "stories": stories, "cites": cites, "questions": questions, "flags": flags, "status": status}
 
 
+def step_cut(s, n):
+    """A chain step is "Label: description". When it has to be cut short, the whole label is worth more than the label plus
+    the first words of the description."""
+    if len(s) <= n:
+        return s
+    i = s.find(": ")
+    if 3 <= i <= 64 and i <= n and (n < 70 or i > n - 14):
+        return s[:i]
+    return cut(s, n)
+
+
 def shape(p, lv):
     (nsum, lsum, ncon, ncl, lcl, nin, lin, nch, nst, lst, nan, lan, nrf, lrf, nsto, lsto, nci, lqu, nq, nfl) = lv
     return {
@@ -733,7 +766,7 @@ def shape(p, lv):
         "concepts": p["concepts"][:ncon],
         "claims": [{"t": cut(c[0], lcl), "type": c[1], "ev": c[2], "conf": c[3], "review": c[4]} for c in p["claims"][:ncl]],
         "instr": [{"t": cut(i[0], lin), "type": i[1], "dom": i[2][:3]} for i in p["instr"][:nin]],
-        "chains": [{"title": cut(c[0], 90), "type": c[1], "steps": [cut(s, lst) for s in c[2][:nst]]} for c in p["chains"][:nch]],
+        "chains": [{"title": cut(c[0], 90), "type": c[1], "steps": [step_cut(s, lst) for s in c[2][:nst]]} for c in p["chains"][:nch]],
         "analogies": [{"title": cut(a[0], 90), "text": cut(a[1], lan), "illustrates": cut(a[2], 90)} for a in p["analogies"][:nan]],
         "refuted": [{"label": cut(r[0], 100), "text": cut(r[1], lrf), "holder": cut(r[2], 70), "reply": cut(r[3], lrf)} for r in p["refuted"][:nrf]],
         "stories": [{"title": cut(s[0], 90), "text": cut(s[1], lsto), "who": s[2][:5], "where": s[3][:3]} for s in p["stories"][:nsto]],
@@ -998,7 +1031,7 @@ class CRec(object):
         self.byYear = None
         self.byBook = None
         self.tags = None
-        self.dsc = (-1, -1, -1)
+        self.dsc = (-1, -1, -1, -1)
         self.desc = ""
         self.aliases = None
         self.sanskrit = None
@@ -1057,7 +1090,7 @@ def disk(n):
 
 
 def apply_mention(A, i, m, kind, uid, year, book):
-    (cid, label, ctype, desc, aliases, sanskrit, ctags, cf, defined, auth, dcl, seg, central) = m
+    (cid, label, ctype, desc, aliases, sanskrit, ctags, cf, defined, auth, dcl, seg, central, dq) = m
     R = A.full[i]
     R.labels[label] += 1
     R.types[ctype] += 1
@@ -1077,7 +1110,7 @@ def apply_mention(A, i, m, kind, uid, year, book):
             R.tags[t] += 1
             A.dom_con[t][i] += 1
     if desc:
-        sc = (auth, cf, len(desc))
+        sc = (dq, auth, cf, len(desc))
         if sc > R.dsc:
             R.dsc, R.desc = sc, desc
     if aliases:
@@ -1312,6 +1345,24 @@ def caps_for(n, tight=0):
     return tuple(max(lo, int(round(v * f))) for v, lo in zip(c, FLOOR_TAIL))
 
 
+def uniq_names(counter, label, k=8):
+    """most frequent spellings first; variants differing only by case, diacritics or a leading article are merged"""
+    if not counter:
+        return []
+    keyf = lambda a: re.sub(r"^(?:the|a|an|lord|sri|srila) ", "", _NONALNUM.sub(" ", fold(a)).strip())
+    seen = {keyf(label)} if label else set()
+    out = []
+    for a, _ in sorted(counter.items(), key=lambda kv: (-kv[1], kv[0])):
+        kk = keyf(a)
+        if not kk or kk in seen:
+            continue
+        seen.add(kk)
+        out.append(a)
+        if len(out) >= k:
+            break
+    return out
+
+
 def write_catalog(out_dir, name, items, tag_of, extracted):
     """items: dicts (already final), best first. Shards by domain slug, split above 4 MB. -> (n items, bytes, disk, n shards)"""
     by = defaultdict(list)
@@ -1477,8 +1528,7 @@ def finish(A, meta, out_dir, rep, t0, budget, mode):
         lab = label[i]
         base[i] = {
             "id": A.cids[i], "label": lab, "type": ctype[i],
-            "aliases": [a for a, _ in sorted(R.aliases.items(), key=lambda kv: (-kv[1], kv[0])) if fold(a) != fold(lab)][:8] if R.aliases else [],
-            "sanskrit": [a for a, _ in sorted(R.sanskrit.items(), key=lambda kv: (-kv[1], kv[0]))][:8] if R.sanskrit else [],
+            "aliases": uniq_names(R.aliases, lab), "sanskrit": uniq_names(R.sanskrit, None),
             "desc": R.desc, "n": nn[i],
             "byKind": {"v": bk[0], "l": bk[1], "t": bk[2], "b": bk[3]},
             "byYear": dict(sorted(R.byYear.items())) if R.byYear else {},
@@ -1615,7 +1665,7 @@ def finish(A, meta, out_dir, rep, t0, budget, mode):
                 it["extra"] = extra
             it["src"] = [kind, uid, seg]
             it["d"] = d
-            it["concepts"] = [c for c in cids if c in A.cidx and keep[A.cidx[c]]][:CAT_NCON[name]]
+            it["concepts"] = [c for c in cids if c in A.cidx and keep[A.cidx[c]] and nn[A.cidx[c]] >= 3][:CAT_NCON[name]]   # resolvable in search.json
             lst.append((slug_of.get(tag) or "general", it, len(dumps(it).encode("utf-8")) + 1))
         prepared[name] = lst
         demand[name] = sum(x[2] for x in lst) + 40 * 3000           # + index and block rounding of ~40 shard files

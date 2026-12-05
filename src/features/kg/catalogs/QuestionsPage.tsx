@@ -140,7 +140,7 @@ function Grouped({ ex, tokens }: { ex: Explorer; tokens: string[] }) {
                 {searching ? `${nf(rows.length)} here` : `Browse ${nf(rows.length)}`}<ArrowRight className="size-3.5" />
               </Link>
             </div>
-            <div className="grid gap-4 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               {shown.map((r) => <QuestionCard key={r.id} row={r} tokens={tokens} />)}
             </div>
             {searching && rows.length > shown.length && (

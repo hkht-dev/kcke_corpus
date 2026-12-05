@@ -99,7 +99,7 @@ export default function HubPage() {
                     <details className="mt-4 text-sm">
                       <summary className="cursor-pointer text-accent hover:underline">All {nf(m.domains.length)} domains</summary>
                       <div className="scrollbar-thin mt-3 flex max-h-64 flex-wrap gap-1.5 overflow-y-auto">
-                        {m.domains.map((d) => <Link key={d.slug} to={kgTo.domain(d.slug)} className={cn(pill, "px-2.5 py-0.5 text-xs")}>{human(d.tag)} <span className="tabular-nums text-faint">{nf(d.n)}</span></Link>)}
+                        {m.domains.map((d, i) => <Link key={`${d.slug}-${i}`} to={kgTo.domain(d.slug)} className={cn(pill, "px-2.5 py-0.5 text-xs")}>{human(d.tag)} <span className="tabular-nums text-faint">{nf(d.n)}</span></Link>)}
                       </div>
                     </details>
                   )}
@@ -111,7 +111,7 @@ export default function HubPage() {
           <Section title="Catalogues" hint="Six ways into the same teachings">
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {CATALOGS.map((c, i) => (
-                <motion.li key={c.name} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-40px" }} transition={{ delay: (i % 3) * 0.05, duration: 0.3 }}>
+                <motion.li key={c.name} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.04, duration: 0.3 }}>
                   <Link to={kgTo.catalog(c.name)} className={cn(tile, "group flex h-full gap-4 p-5")}>
                     <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent"><c.icon className="size-5" /></span>
                     <span className="min-w-0">
@@ -184,7 +184,7 @@ function DomainWheel({ domains }: { domains: KgManifest["domains"] }) {
   const top = useMemo(() => domains.slice(0, 24), [domains]);
   const N = top.length; const max = Math.max(1, ...top.map((d) => d.n));
   const labels = w >= 430;
-  const r0 = 58, R = 150, V = labels ? 262 : 158;
+  const r0 = 58, R = 150, V = labels ? 272 : 158;
   const scale = useMemo(() => scaleRadial().domain([0, max]).range([r0, R]), [max]);
   const wedge = useMemo(() => arc<{ a0: number; a1: number; r: number }>().innerRadius(r0).outerRadius((d) => d.r).startAngle((d) => d.a0).endAngle((d) => d.a1).cornerRadius(3), []);
   const h = hot != null ? top[hot] : null;
@@ -198,14 +198,14 @@ function DomainWheel({ domains }: { domains: KgManifest["domains"] }) {
           const deg = (mid * 180) / Math.PI - 90; const flip = mid > Math.PI;
           const name = human(d.tag);
           return (
-            <g key={d.slug} role="link" tabIndex={0} aria-label={`${name}: ${nf(d.n)} tagged passages`} className="cursor-pointer outline-none"
+            <g key={`${d.slug}-${i}`} role="link" tabIndex={0} aria-label={`${name}: ${nf(d.n)} tagged passages`} className="cursor-pointer outline-none"
               onClick={() => navigate(kgTo.domain(d.slug))} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); navigate(kgTo.domain(d.slug)); } }}
               onPointerEnter={() => setHot(i)} onFocus={() => setHot(i)} onBlur={() => setHot(null)}>
               <path d={wedge({ a0, a1, r: R }) ?? ""} fill="var(--raised)" opacity={hot === i ? 0.9 : 0.45} />
               <path d={wedge({ a0, a1, r: Math.max(r0 + 3, scale(d.n)) }) ?? ""} fill="var(--accent)" opacity={hot == null || hot === i ? 0.9 : 0.4} />
               {labels && (
                 <text transform={`rotate(${deg}) translate(${R + 8},0)${flip ? " rotate(180)" : ""}`} textAnchor={flip ? "end" : "start"} dominantBaseline="middle" fontSize={11.5} fill={hot === i ? "var(--ink)" : "var(--muted)"} fontWeight={hot === i ? 600 : 400}>
-                  {name.length > 17 ? `${name.slice(0, 16)}…` : name}
+                  {name.length > 16 ? `${name.slice(0, 15)}…` : name}
                 </text>
               )}
             </g>

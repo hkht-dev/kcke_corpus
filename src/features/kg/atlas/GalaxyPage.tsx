@@ -85,7 +85,7 @@ export default function GalaxyPage() {
   return (
     <Page wide className="pb-12">
       <PageHeader crumbs={[{ label: "Knowledge", to: kgTo.hub() }, { label: "Concept galaxy" }]} eyebrow="Knowledge layer" title="Concept galaxy"
-        lede="Every point is an idea, person, place or practice found in the teachings — discussed together, placed together; mentioned more, shining larger." />
+        lede={<span className="hidden sm:inline">Every point is an idea, person, place or practice found in the teachings — discussed together, placed together; mentioned more, shining larger.</span>} />
       <KgNotice compact className="mb-4" />
 
       {top.isError ? <KgPreparing what="The concept galaxy" /> : top.isLoading ? <Loading label="Charting the concepts…" /> : (
@@ -137,7 +137,7 @@ export default function GalaxyPage() {
             <div className="relative h-[72vh] max-h-[880px] min-h-[440px] overflow-hidden rounded-2xl border border-line"
               style={{ background: "radial-gradient(120% 90% at 50% 38%, color-mix(in oklab, var(--raised) 60%, var(--bg)) 0%, var(--bg) 64%)" }}>
               <GalaxyCanvas stubs={stubs} links={links.data} pal={pal} colors={colors} pass={pass} selected={selected} onSelect={select} fly={fly} padRight={wide && selected ? 364 : 0} />
-              <div className="pointer-events-none absolute left-3 top-3 z-10 max-w-[70%] rounded-xl border border-line bg-surface/85 px-3 py-2 text-xs text-muted backdrop-blur">
+              <div className={cn("pointer-events-none absolute left-3 top-3 z-10 max-w-[70%] rounded-xl border border-line bg-surface/85 px-3 py-2 text-xs text-muted backdrop-blur", selected && "hidden md:block")}>
                 <div className="mb-1 font-semibold uppercase tracking-wider text-faint">{mode === "type" ? "Kind of concept" : "Dominant domain"}</div>
                 <ul className="space-y-0.5">
                   {legend.map(([k], i) => <li key={k} className="flex items-center gap-2"><span className="size-2.5 shrink-0 rounded-full" style={{ background: pal.cat[i] }} /><span className="truncate text-ink">{mode === "type" ? human(k) : domName(k)}</span></li>)}
@@ -231,7 +231,7 @@ function ConceptTable({ rows, domName, onShow }: { rows: ConceptStub[]; domName:
   const cols = "grid grid-cols-[minmax(0,1fr)_5rem_2.75rem] items-center gap-3 px-4 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_6rem_2.75rem]";
   const Head = ({ k, children, className }: { k: SortKey; children: string; className?: string }) => (
     <div role="columnheader" aria-sort={sort.key === k ? (sort.dir === 1 ? "ascending" : "descending") : "none"} className={className}>
-      <button type="button" onClick={() => setSort((s) => (s.key === k ? { key: k, dir: s.dir === 1 ? -1 : 1 } : { key: k, dir: k === "n" ? -1 : 1 }))} className={cn("inline-flex items-center gap-1 py-2.5 hover:text-ink", sort.key === k && "text-ink")}>
+      <button type="button" onClick={() => setSort((s) => (s.key === k ? { key: k, dir: s.dir === 1 ? -1 : 1 } : { key: k, dir: k === "n" ? -1 : 1 }))} className={cn("inline-flex items-center gap-1 py-2.5 uppercase tracking-wider hover:text-ink", sort.key === k && "text-ink")}>
         {children}{sort.key === k ? (sort.dir === 1 ? <ChevronUp className="size-3.5" /> : <ChevronDown className="size-3.5" />) : null}
       </button>
     </div>

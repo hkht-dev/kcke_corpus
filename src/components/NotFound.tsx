@@ -16,7 +16,7 @@ const WAYS = [
 /** Soft observatory backdrop shared by the full-page states below. */
 function Backdrop() {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[30rem] [mask-image:radial-gradient(ellipse_62%_100%_at_50%_0%,#000_18%,transparent_100%)]">
+    <div aria-hidden className="pointer-events-none absolute -inset-x-[min(18vw,14rem)] top-0 -z-10 h-[30rem] [mask-image:radial-gradient(ellipse_50%_100%_at_50%_0%,#000_12%,transparent_100%)]">
       <div className="aurora absolute inset-0" />
       <div className="grid-bg absolute inset-0" />
     </div>

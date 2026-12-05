@@ -17,6 +17,12 @@
  *   letter   /letters/{id}               body (+ postscript)              filters kind=Letter, year
  *   chapter  /books/{code}/{stem}        full chapter text                filters kind=Book,   book
  *   talk     /lectures/{id}#S{NN}        one record per segment           filters kind=Talk,   collection, category, year
+ *   song     /songs/{id}                 title, also-known-as, author, songbook, lyrics (IAST) + translation, weighted;
+ *                                        stanzas carry ids st1… so a hit can open at the stanza   filters kind=Song, book, author
+ *
+ *   public/pagefind/vani-songs.json      [id, title, first line, author, also-known-as…] for the ⌘K palette
+ *
+ * WORKERS=3 (default) caps the threads of the Pagefind binary; IN_FLIGHT=48 is the request queue depth.
  */
 import { createIndex, close } from "pagefind";
 import fs from "node:fs/promises";
@@ -31,7 +37,16 @@ const LIMIT = process.env.LIMIT ? parseInt(process.env.LIMIT, 10) : Infinity;
 const PER_LECTURE = process.env.LECTURES === "lecture";
 /** FOLD=1 appends a diacritic-folded copy of every word that carries diacritics (only needed if Pagefind does not fold). */
 const APPEND_FOLDED = process.env.FOLD === "1";
-const CONCURRENCY = 48;
+/** Thread budget handed to the Pagefind binary (it inherits this environment). */
+const WORKERS = Math.max(1, parseInt(process.env.WORKERS ?? "3", 10) || 3);
+/**
+ * Records in flight between this process and the binary. This is queue depth, not CPU: the binary works them off on
+ * its WORKERS threads. A deep queue matters on a busy machine, where every round trip waits for the scheduler
+ * (3 in flight indexed 66 records/s under load 60; 48 in flight is limited by CPU instead).
+ */
+const CONCURRENCY = Math.max(1, parseInt(process.env.IN_FLIGHT ?? "48", 10) || 48);
+process.env.RAYON_NUM_THREADS ??= String(WORKERS);
+process.env.TOKIO_WORKER_THREADS ??= String(WORKERS);
 
 const t0 = Date.now();
 const secs = () => ((Date.now() - t0) / 1000).toFixed(1) + "s";
@@ -101,7 +116,7 @@ const MAX_FRAGMENTS = process.env.MAX_FRAGMENTS === "0" ? undefined : parseInt(p
 const { index, errors: createErrors } = await createIndex({ forceLanguage: "en", ...(MAX_FRAGMENTS ? { maxFragments: MAX_FRAGMENTS } : {}) });
 if (!index) { console.error("Could not start Pagefind:", createErrors); process.exit(1); }
 
-const counts = { verses: 0, letters: 0, chapters: 0, lectures: 0, segments: 0, records: 0, chars: 0 };
+const counts = { verses: 0, letters: 0, chapters: 0, lectures: 0, segments: 0, songs: 0, records: 0, chars: 0 };
 const failures = [];
 async function add(rec) {
   const content = withFold(rec.content);
@@ -225,6 +240,74 @@ for (const folder of await subdirs(path.join(SRC, "lectures"))) {
   log(`  ${folder}: ${files.length}`);
 }
 
+/* songs ---------------------------------------------------------------------- */
+/**
+ * One record per song, added as a small HTML document so that fields can be weighted:
+ * title 5 · also-known-as / subtitle / Devanagari title 3 · author 2 · lyrics 2 · songbook 1.5 · translation 1.
+ * Word-for-word glosses and editorial notes are left out. Every stanza's lyric is <p id="stN">, the anchor the song page uses.
+ */
+const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const oneLine = (t) => String(t ?? "").replace(/\s+/g, " ").trim();
+const SONG_HDR = /^Stanza (\d+)(?:\s+—\s+\[(.*)\])?\s*$/;
+const SONG_LABEL = /^(Lyric|Word for word|Translation|Extended translation|Note)(?:\s*\(([^)\n]*)\))?:[ \t]*(.*)$/;
+function parseSongText(text) {
+  const stanzas = []; let cur = null, sec = null;
+  for (const line of String(text ?? "").replace(/\r/g, "").replace(/\\(.)/g, "$1").split("\n")) {
+    const h = line.match(SONG_HDR);
+    if (h) { cur = { n: Number(h[1]), lyric: [], tr: [], ext: [] }; stanzas.push(cur); sec = null; continue; }
+    if (!cur) continue;
+    const m = line.match(SONG_LABEL);
+    if (m) { sec = m[1] === "Lyric" ? "lyric" : m[1] === "Translation" ? "tr" : m[1] === "Extended translation" ? "ext" : null; if (sec && m[3]) cur[sec].push(m[3]); continue; }
+    if (sec) cur[sec].push(line);
+  }
+  return stanzas;
+}
+/** Latin part of "Name · देवनागरी (attributed)". */
+const latinName = (a) => oneLine(String(a ?? "").replace(/\s*\(attributed\)\s*$/i, "").split(" · ").filter((p) => !/[\u0900-\u097f]/.test(p)).join(" · "));
+log("songs…");
+const songBooks = {};
+const songList = [];
+{
+  const files = await listJson(path.join(SRC, "songs"));
+  await pool(files, async (file) => {
+    const sng = await readJson(file);
+    const id = path.basename(file, ".json");
+    const pr = sng.song_profile ?? {};
+    const title = oneLine(pr.title || sng.chapter_title || id);
+    const authorRaw = latinName(pr.author_as_found);
+    const author = /^unknown$/i.test(authorRaw) ? "" : authorRaw;
+    const memberships = pr.book_memberships?.length ? pr.book_memberships : [{ work_id: sng.book_code, book_title: sng.book_title }];
+    const books = [...new Map(memberships.filter((b) => b.work_id).map((b) => [b.work_id, oneLine(b.book_title || b.work_id)])).entries()];
+    for (const [bid, btitle] of books) songBooks[bid] ??= btitle;
+    const aka = [...new Set((pr.also_known_as ?? []).map(oneLine).filter((a) => a && a.toLowerCase() !== title.toLowerCase()))];
+    const stanzas = parseSongText(sng.full_chapter_text);
+    const lyricLines = (st) => st.lyric.map((l) => l.replace(/\s{2,}|\t+/g, " ").trim()).filter(Boolean);
+    const first = stanzas.flatMap(lyricLines).find((l) => !/^\(.*\)$/.test(l)) ?? "";
+    const html = [
+      `<html lang="en"><head><title>${esc(title)}</title></head><body>`,
+      `<span data-pagefind-meta="kind:Song" data-pagefind-filter="kind:Song"></span>`,
+      ...books.map(([bid]) => `<span data-pagefind-filter="book:${esc(bid)}"></span>`),
+      `<h1 data-pagefind-weight="5">${esc(title)}</h1>`,
+      [...aka, pr.subtitle, pr.title_hi].some(Boolean) ? `<p data-pagefind-weight="3">${esc([...aka, oneLine(pr.subtitle), oneLine(pr.title_hi)].filter(Boolean).join(" · "))}</p>` : "",
+      author ? `<p data-pagefind-weight="2" data-pagefind-meta="author" data-pagefind-filter="author">${esc(author)}</p>` : "",
+      books.length ? `<p data-pagefind-weight="1.5" data-pagefind-meta="sub">${esc(books.map(([, t]) => t).join(" · "))}</p>` : "",
+      first ? `<span data-pagefind-ignore data-pagefind-meta="first">${esc(first)}</span>` : "",
+      ...stanzas.flatMap((st) => {
+        const lyric = lyricLines(st).join("\n");
+        const tr = plain([...st.tr, ...st.ext].join("\n"));
+        return [lyric ? `<p id="st${st.n}" data-pagefind-weight="2">${esc(lyric)}</p>` : "", tr ? `<p>${esc(tr)}</p>` : ""];
+      }),
+      `</body></html>`,
+    ].filter(Boolean).join("\n");
+    const r = await index.addHTMLFile({ url: `/songs/${id}`, content: html });
+    if (r.errors?.length) failures.push([`/songs/${id}`, r.errors.join("; ")]);
+    counts.records++; counts.songs++; counts.chars += html.length;
+    songList.push([id, title, first, author, ...aka]);
+  });
+  songList.sort((a, b) => a[0].localeCompare(b[0]));
+  log(`  songs: ${files.length} in ${Object.keys(songBooks).length} songbooks`);
+}
+
 if (failures.length) { console.error(`${failures.length} records failed, e.g.`, failures.slice(0, 5)); process.exit(1); }
 
 /* write -------------------------------------------------------------------- */
@@ -269,7 +352,8 @@ const stats = {
   bundle: { files: size.files, bytes: size.bytes, largestFile: size.biggest[0], largestBytes: size.biggest[1] },
   seconds: { index: +((tIndexed - t0) / 1000).toFixed(1), total: +((Date.now() - t0) / 1000).toFixed(1) },
 };
-await fs.writeFile(path.join(TMP, "vani-refs.json"), JSON.stringify({ ...stats, proseBooks, divisions }));
+await fs.writeFile(path.join(TMP, "vani-refs.json"), JSON.stringify({ ...stats, proseBooks, songBooks, divisions }));
+await fs.writeFile(path.join(TMP, "vani-songs.json"), JSON.stringify({ generatedAt: stats.generatedAt, songs: songList }));
 await fs.rm(OUT, { recursive: true, force: true });
 await fs.rename(TMP, OUT);
 log(`done → ${path.relative(ROOT, OUT)}: ${size.files.toLocaleString()} files, ${(size.bytes / 1048576).toFixed(1)} MiB, largest ${size.biggest[0]} (${(size.biggest[1] / 1048576).toFixed(2)} MiB)`);

@@ -161,6 +161,11 @@ export const useHighlights = create<HlState>()(persist((set, get) => ({
   },
 }));
 
+// A second tab changed the highlights: adopt them, so this tab's next write does not undo the other's.
+if (typeof window !== "undefined") {
+  window.addEventListener("storage", (e) => { if (e.key === "vani-highlights" && e.newValue) void useHighlights.persist.rehydrate(); });
+}
+
 /** Pathname as stored on a highlight (no trailing slash, no query / hash). */
 export const normPath = (p: string) => (p.length > 1 ? p.replace(/\/+$/, "") : p) || "/";
 /** Link back to the exact place of a highlight. */

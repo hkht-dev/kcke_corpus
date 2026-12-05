@@ -35,7 +35,10 @@ function VerseCard({ rawId, pending, opts, kicker, msgId }: { rawId: string | un
   const d = v.data;
   const book = v.id ? verseBook(v.id) : "";
   const bookTitle = BOOK_TITLES[book] ?? "";
-  const ref = v.id ? refLabel(v.id) : "";
+  // A file that holds a group of verses (BG 1.16–18) says so in its verse_range.
+  const range = d?.verse_range as { start_verse_num?: unknown; end_verse_num?: unknown } | undefined;
+  const upTo = typeof range?.start_verse_num === "number" && typeof range.end_verse_num === "number" && range.end_verse_num > range.start_verse_num ? `–${range.end_verse_num}` : "";
+  const ref = v.id ? refLabel(v.id) + upTo : "";
   const division = v.id && book !== "ISO" && book !== "NOI" ? divisionLabel(divisionKey(v.id)) : "";
   const deva = show("deva") ? d?.verse_text_devanagari?.trim() : "";
   const iast = show("iast") ? (d?.verse_text_iast || d?.verse_text || "").trim() : "";

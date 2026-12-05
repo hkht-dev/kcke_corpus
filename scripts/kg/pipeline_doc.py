@@ -1,0 +1,283 @@
+#!/usr/bin/env python3
+"""pipeline_doc.py — regenerate docs/KG_PIPELINE.md from public/kg/build_report.json (numbers are never typed by hand).
+
+    python3 scripts/kg/pipeline_doc.py [--out public/kg] [--doc docs/KG_PIPELINE.md]
+"""
+import argparse, json, os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+
+def nf(n):
+    return "{:,}".format(int(n))
+
+
+def mb(n):
+    return "%.1f MB" % (n / 1e6)
+
+
+def mib(n):
+    return "%.1f MiB" % (n / 1048576.0)
+
+
+def dir_size(p):
+    t = d = n = 0
+    for dp, _, fs in os.walk(p):
+        for f in fs:
+            s = os.path.getsize(os.path.join(dp, f))
+            t += s
+            d += (s + 4095) // 4096 * 4096
+            n += 1
+    return t, d, n
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=os.path.join(ROOT, "public", "kg"))
+    ap.add_argument("--doc", default=os.path.join(ROOT, "docs", "KG_PIPELINE.md"))
+    a = ap.parse_args()
+    R = json.load(open(os.path.join(a.out, "build_report.json"), encoding="utf-8"))
+    M = json.load(open(os.path.join(a.out, "manifest.json"), encoding="utf-8"))
+    RV = json.load(open(os.path.join(a.out, "review.json"), encoding="utf-8"))
+    o = []
+    w = o.append
+    u, c, cs, cat = R["units"], R["counts"], R["concept_shards"], R["catalogs"]
+    out = R["output"]
+    w("# Knowledge layer pipeline — stage 4 → `public/kg/`")
+    w("")
+    w("> **Everything under `public/kg/` is machine-extracted and pending review by senior devotees.** It is a study aid derived")
+    w("> from the stage-4 knowledge-graph extractions; it is never a quotation of Śrīla Prabhupāda. Every screen that shows it")
+    w("> carries `<KgNotice/>` and links back to the source text. Standing notice (also in `manifest.json`): *%s*" % M["notice"])
+    w("")
+    w("Generated %s by `scripts/build_kg.py` from `%s@%s:%s`. This document is regenerated from `public/kg/build_report.json` by" % (R["generatedAt"], M["source"]["repo"], M["source"]["commit"], M["source"]["path"]))
+    w("`python3 scripts/kg/pipeline_doc.py` — the numbers below are the numbers of the build that is on disk.")
+    w("")
+    w("## Run")
+    w("")
+    w("```bash")
+    w("python3 scripts/build_kg.py                 # full build: data/stage4 -> public/kg (pure stdlib, 4 worker processes)")
+    w("python3 scripts/build_kg.py --src data/stage4   # the same, explicit (what the scheduled pipeline runs)")
+    w("python3 scripts/build_kg.py --limit 200     # quick test: 200 units per kind, evenly spread")
+    w("python3 scripts/build_kg.py --src DIR --out DIR --jobs 4 --budget-mb 228 --budget-mode disk|bytes")
+    w("python3 scripts/kg/validate_kg.py [--full]  # contract + link-integrity check, exit 1 on any error")
+    w("python3 scripts/kg/pipeline_doc.py          # rewrite this file from the build report")
+    w("```")
+    w("")
+    rt = R["runtime_seconds"]
+    w("Runtime of this build: **%s s** in total (map phase %s s, the rest is aggregation, layout and writing) on the shared 4-core" % (rt["total"], rt["map"]))
+    w("machine. Peak memory stays in the low hundreds of MB: a worker holds one raw file at a time, reduces it to a compact part,")
+    w("writes the unit file itself and returns only small tuples; the parent aggregates as results arrive (single-mention")
+    w("concepts stay a compact tuple, catalogue candidates are pruned on the fly).")
+    w("")
+    w("## What is read")
+    w("")
+    w("`data/stage4/` of the POC repo (read-only, ~5.7 GB; mirrored in this repo at `data/stage4/`, which is the default `--src`; if that")
+    w("folder is missing the script falls back to the scratch copy it was developed against). One task per **unit**:")
+    w("")
+    w("| folder | file pattern | unit | units | ")
+    w("|---|---|---|---:|")
+    w("| `kg_extracted_v8` | `{VERSE_ID}_kg_v8_claude.json` | verse file (`v`) | %s |" % nf(u["v"]))
+    w("| `kg_extracted_v9_lectures` | `{LECTURE_ID}_S{NN}_kg_v9_claude.json` | lecture (`l`), parts = segments | %s |" % nf(u["l"]))
+    w("| `kg_extracted_v10_letters` | `{LETTER_ID}_kg_v10_claude.json` | letter (`t`) | %s |" % nf(u["t"]))
+    w("| `kg_extracted_v10_prose` | `{STEM}_IC_{NNN}_kg_v10_claude.json` | prose chapter (`b`), parts = chunks | %s |" % nf(u["b"]))
+    w("")
+    w("%s files in %s units were queued; **%s parts** (files) were reduced. `_quarantine/` is ignored." % (nf(R["input"]["files"]), nf(R["input"]["units"]), nf(R["parts"])))
+    w("Also read: `public/index/lectures.json` (lecture ids, dates, collection), `letters.json` (dates), `books.json` (chapter stems → book")
+    w("code), `verses/ch/*.json` (range labels) and the verse file names of the mirror `public/corpus/stage3/verses/**` (canonical ids).")
+    w("When an index file is missing the script falls back to the mirror's file names.")
+    w("")
+    w("## What is produced")
+    w("")
+    w("Contract: `src/lib/kg.ts` (paths, field names, `conceptShard`). All JSON is compact UTF-8.")
+    w("")
+    w("| family | files | bytes | on disk (4 KB blocks) | content |")
+    w("|---|---:|---:|---:|---|")
+    rows = [("unit/v", "one per verse file, 1 part, `seg: null`"), ("unit/l", "one per lecture, parts = segments in order, `seg` = segment number"),
+            ("unit/t", "one per letter, 1 part, `seg: null`"), ("unit/b", "one per prose chapter stem, parts = chunks in order, `seg` = chunk number"),
+            ("concepts/shard", "full `Concept` records (≥ 2 mentions), `{id: Concept}` per two-letter shard"), ("concepts", None),
+            ("catalog/analogies", None), ("catalog/refuted", None), ("catalog/chains", None), ("catalog/instructions", None), ("catalog/stories", None), ("catalog/questions", None),
+            ("domains", "`DomainDetail` per normalised domain tag")]
+    for rel, desc in rows:
+        p = os.path.join(a.out, rel)
+        if rel == "concepts":
+            t = d = n = 0
+            for f in ("search.json", "top.json", "links.json"):
+                s = os.path.getsize(os.path.join(p, f))
+                t += s
+                d += (s + 4095) // 4096 * 4096
+                n += 1
+            desc = "`search.json` (%s rows, ≥ 3 mentions), `top.json` (%s concepts with x/y layout), `links.json` (%s links)" % (nf(R["concepts"]["searchable(n>=3)"]), nf(R["concepts"]["top"]), nf(R["concepts"]["links"]))
+        else:
+            t, d, n = dir_size(p)
+        if rel.startswith("catalog/"):
+            k = rel.split("/")[1]
+            desc = "%s items in %s domain shards (+ `index.json`); %s extracted in the corpus" % (nf(cat[k]["items"]), cat[k]["shards"], nf(cat[k]["unique"] if k == "questions" else cat[k]["extracted"]))
+        w("| `%s/` | %s | %s | %s | %s |" % (rel, nf(n), mb(t), mib(d), desc))
+    w("| `manifest.json`, `review.json`, `SOURCE.json`, `build_report.json` | 4 | small | small | totals, domains, review/pipeline health, provenance, this report's data |")
+    w("| **total** | **%s** | **%s** | **%s** | |" % (nf(out["files"]), mb(out["bytes"]), mib(out["disk_bytes"])))
+    w("")
+    w("Largest files: " + ", ".join("`%s` %s" % (f, mb(s)) for f, s in out["largest"][:6]) + ". Files over 5 MB: **%d**." % len(out["over_5MB"]))
+    w("")
+    w("Totals extracted (`manifest.counts`): %s distinct concepts in %s mentions, %s claims, %s questions, %s analogies, %s refuted views," % (nf(c["concepts"]), nf(c["conceptMentions"]), nf(c["claims"]), nf(c["questions"]), nf(c["analogies"]), nf(c["refuted"])))
+    w("%s process chains, %s instructions, %s stories/events, %s scriptural citations." % (nf(c["chains"]), nf(c["instructions"]), nf(c["stories"]), nf(c["citations"])))
+    w("")
+    w("## Size budget and how it is enforced")
+    w("")
+    b = R["budget"]
+    w("Hard budget: **%s** for the whole folder, counted in mode `%s`. `disk` counts what `du -sh public/kg` shows: every file" % (mib(b["budget_bytes"]), b["mode"]))
+    w("occupies whole 4 KB blocks, and ~31,000 small unit files make that ~%s more than the plain sum of bytes. `--budget-mode bytes`" % mib(out["disk_bytes"] - out["bytes"]))
+    w("counts the sum of file sizes instead (the deploy payload) and leaves that much more room for the catalogues. No file may exceed 5 MB.")
+    w("")
+    w("1. **Unit files** are written first. A verse or letter file is fitted into one 4 KB block (≤ 4,000 bytes): the part is")
+    w("   serialised at 15 trimming levels and the richest level that fits wins (level 0 = up to 8 summaries × 240 chars, 14 concepts,")
+    w("   10 claims × 260 chars, 6 instructions, 4 chains, 4 analogies, 4 refuted views, 4 stories, 8 citations, 8 questions, 6 flags;")
+    w("   each further level shortens every list and text a little). Lecture segments get %s bytes per part, prose chunks %s." % (nf(2300), nf(3900)))
+    w("   Inside a list the items are ordered by confidence (concepts: by centrality), so trimming drops the weakest first.")
+    w("   Every field of `KgPart` is always present (empty array / string), so the UI needs no null checks.")
+    w("2. **Concept records** get %d %% of what is left (clamped to 18–36 MiB): caps on `claims` / `sources` / `related` / `desc` / `aliases`" % 40)
+    w("   depend on how often a concept is mentioned, and a global tightening level shrinks the long tail first until the shards fit")
+    w("   (this build: level %s; budget %s, used %s). A shard above 4.6 MB is tightened further on its own, so the two-letter" % (cs["tight_level"], mb(cs["budget_bytes"]), mb(cs["bytes"])))
+    w("   `conceptShard()` of kg.ts stays valid (no three-letter shards).")
+    w("3. **Catalogues** share exactly what remains (water-filling over fixed shares: questions 23 %, analogies 20 %, refuted 20 %,")
+    w("   stories 15 %, instructions 12 %, chains 10 %): the best-scored items are kept until the catalogue's byte allowance is used.")
+    w("   `index.json.total` is what is catalogued, the extra field `extracted` is how many exist in the corpus.")
+    w("4. After everything is written the folder is measured; if the plan overshot, the catalogue tails are trimmed (they are stored")
+    w("   best-first) until the budget holds.")
+    w("")
+    w("Trimming level actually used per part (`kind:level` → parts): " + ", ".join("`%s` %s" % (k, nf(v)) for k, v in R["fit_levels"].items()) + ".")
+    w("")
+    w("Concept caps in this build (minimum mentions → claims, sources, related, description chars, aliases) and how many concepts fall in each tier:")
+    w("")
+    w("| mentions ≥ | concepts | claims | sources | related | desc | aliases |")
+    w("|---:|---:|---:|---:|---:|---:|---:|")
+    for k, v in cs["caps_by_min_mentions"].items():
+        w("| %s | %s | %s | %s | %s | %s | %s |" % (k if k != "0" else "2", nf(cs["concepts_by_min_mentions"].get(k, 0)), v[0], v[1], v[2], v[3], v[4]))
+    if cs.get("shards_tightened_further"):
+        w("")
+        w("Shards tightened further to stay under 4.6 MB: " + ", ".join("`%s` (level %s)" % kv for kv in cs["shards_tightened_further"].items()) + ".")
+    w("")
+    w("## Ids")
+    w("")
+    w("- **Verses**: the unit id is the real mirror file stem (`BG_2_13`, `SB_1_02_006`, `CC_MADHYA_08_128`, `ISO_00`, `NOI_05`). Stage-4 file")
+    w("  stems are checked against `public/corpus/stage3/verses/{BOOK}/`; %s of %s matched directly." % (nf(u["v"] - R["units_not_in_mirror"].get("v", {}).get("n", 0)), nf(u["v"])))
+    w("- **Citations** (`cites[].id`) are resolved against the same file names: the candidates `canonical_passage_candidate_id`,")
+    w("  `normalized_reference_candidate`, `source_reference`, `citation_marker_text` are parsed tolerantly (`BG_4_9`, `BG 4.9`, `Bg. 4.9`,")
+    w("  `Bhagavad-gītā 4.9`, `CC_Madhya_8_128`, `SB 1.2.6` …) into (book, division, verse) and looked up; a verse inside a range file")
+    w("  (gap before the next file, or the range label in `index/verses/ch`) resolves to that file. Unresolved → `id: null`.")
+    w("- **Lectures**: stage-4 ids are matched to `index/lectures.json` ids (NFC, then diacritic-insensitive, then `source_record.lecture_id`,")
+    w("  then a fuzzy key). Remapped: %s." % (", ".join("`%s` → `%s`" % (x[0], x[1]) for x in R["units_remapped"].get("l", [])) or "none"))
+    w("- **Prose**: the unit id is the chapter stem of the mirror (`POY_CH05`, `BG_INTRO_SP`, `LB_TEXT_22`). Chapters that stage 3 split into")
+    w("  parts are written under their real part stems, each chunk going to the part whose `chunks[].chunk_id` lists it: %s." % ("; ".join("`%s` → %s" % (x[0], ", ".join("`%s` (%s chunks)" % (p[0], p[1]) for p in x[1])) for x in R["units_remapped"].get("b", [])) or "none"))
+    nm = R["units_not_in_mirror"]
+    w("- Units whose id could not be matched to the stage-3 index: %s." % (", ".join("%s `%s`: %s" % (v["n"], k, ", ".join(v["sample"][:5])) for k, v in nm.items() if v["n"]) or "**none**"))
+    w("- **Concept ids** are canonicalised per mention: `Prefix_Rest`, prefix ∈ Concept / Person / Place / Org / Work / … (case-insensitive,")
+    w("  `CONCEPT_`, `CPT_`, `CON_` → `Concept_`), file-local prefixes are stripped (`LTR_19720121_UPENDRA_001_CONCEPT_DeityWorship`,")
+    w("  `KRSNA_CH56_IC_001_CPT_Krishna`, `TLC_CH32_IC_001_CON_…` → `Concept_…`), letter suffixes dropped (`Person_Yamuna_LTR19690313` →")
+    w("  `Person_Yamuna`), diacritics folded and separators removed (`Concept_Bhakti_Yoga` → `Concept_BhaktiYoga`); purely numeric local ids")
+    w("  take a CamelCase id from the label. %s raw ids were changed by this. Ids are then aggregated verbatim — spelling variants" % nf(R["concepts"]["raw_ids_normalised"]))
+    w("  such as `Concept_Krishna` / `Concept_Krsna` / `Concept_KrishnaSupremePersonalityOfGodhead` are **not** merged (that is a review decision).")
+    w("- `conceptShard(id)` is ported literally from kg.ts (`validate_kg.py` checks every record sits in the shard the function names).")
+    w("")
+    w("## Aggregation rules")
+    w("")
+    w("- **Concept**: `n` = parts (files) that mention it; `label`/`type` = most frequent; `desc` = the best description by (context-free")
+    w("  wording, `canonical_definition` present, authority P0A > P0B > P0C > P0D, confidence, length), ≤ 400 chars; aliases / Sanskrit labels")
+    w("  merged by frequency (case/diacritic/article variants collapsed), ≤ 8; `byYear` from lecture and letter dates; `byBook` = verse")
+    w("  book, prose book code or lecture collection; `tags` = its own domain tags with counts.")
+    w("- **related**: explicit `relationship_records` whose two ends are concepts (type names upper-cased, a few synonyms folded:")
+    w("  IS_DEFINED_BY → DEFINED_BY, IS → IS_A, RESULTS_IN → LEADS_TO …; the most common type of a pair wins) plus co-occurrence among")
+    w("  the six most central concepts of the same part (`rel: \"CO\"`). Weight `w = 3 × relationships + co-occurrences`; ranked by")
+    w("  `w / n(other)^0.25` so that hubs do not fill every list; top 24. %s relationship records, %s distinct type names." % (nf(R["concepts"]["relationship_records"]), nf(R["concepts"]["relationship_types"])))
+    w("- **sources**: per kind the best occurrences (defined there +30, among the 3 most central concepts of the part +12, confidence,")
+    w("  authority), one per unit, interleaved verse / book / lecture / letter, ≤ 60. **claims**: the concept's `defined_by_claim_ids`,")
+    w("  best authority and confidence first, de-duplicated, ≤ 12.")
+    w("- **top.json**: the %s most mentioned concepts; `dom` = slug of the concept's most frequent domain tag. Layout: domain clusters" % nf(R["concepts"]["top"]))
+    w("  start on a circle (seeded jitter), then 110 rounds of barycentric attraction along links, weak gravity to the cluster centre")
+    w("  and grid-based repulsion; scaled into [-0.98, 0.98]. Deterministic. **links.json**: each top concept keeps its 3 strongest links")
+    w("  by `w / sqrt(n_s · n_t)`, then the list is filled by global strength up to 12,000.")
+    w("- **Catalogues**: shard = slug of the item's first domain tag, else the part's first tag, else `general`; shards above 4 MB are")
+    w("  split into `slug-2`, `slug-3` … (labels `\"Bhakti Science (2)\"`). Score = confidence, with a per-kind offset (verse −7, book −3,")
+    w("  lecture 0, letter +1) so that the systematically higher confidence of verse chunks does not crowd out talks and letters; ties are")
+    w("  broken by a stable hash, so the cut is spread over the corpus. `questions`: one question per semantic chunk (its first")
+    w("  `answers_questions` entry, answered by that chunk's summary), de-duplicated case/diacritic/punctuation-insensitively; questions")
+    w("  that only make sense inside their source (“this verse/lecture/letter …”) and recitation/story chunks are down-ranked.")
+    w("  `d` = date of the talk / letter, else null. `concepts` = the item's concept ids that have a row in `concepts/search.json`")
+    w("  (≥ 3 mentions), so every chip resolves to a label and a record. Field use per catalogue (as the catalogue pages read them):")
+    w("")
+    w("  | catalogue | `title` | `text` | `extra` |")
+    w("  |---|---|---|---|")
+    w("  | analogies | analogy title | explanation | what the analogy illustrates (≤ 2) |")
+    w("  | refuted | label of the refuted view | the reply / refutation (the view's summary when no reply was extracted) | who holds the view (≤ 80 chars), then the view in a sentence when that is longer than 90 chars |")
+    w("  | chains | chain title | the process-type token (`spiritual_progression`, `causal_chain` …) or `\"\"` | the steps, each `Label: description` (≤ 8 steps, ≤ 100 chars each) |")
+    w("  | instructions | the instruction | the situation / condition it applies to, or `\"\"` | application domains |")
+    w("  | stories | story title | summary | the characters |")
+    w("  | questions | the question | the answering chunk's summary | — (omitted) |")
+    w("")
+    w("- **review.json**: `status` = units by their most common part status; `confidence` = claims per confidence bucket;")
+    w("  `flagsByTopic` = siddhānta-review topics (text before the first bracket/colon); `byCollection` = units, claims, claims flagged")
+    w("  `senior_review_required`, mean claim confidence; `warnings` = validation warning codes plus `PIPELINE:*` rows of this build.")
+    w("")
+    w("## Data-quality observations")
+    w("")
+    sk = R["skips"]
+    w("- **Skipped / malformed files**: %s. Unrecognised file names (not processed): %s." % (
+        ", ".join("%s × `%s`" % (nf(v), k[5:]) for k, v in sk.items()) or "none — every queued file parsed and was reduced",
+        "; ".join("`%s`: %s" % (k, ", ".join("`%s`" % x for x in v[:4])) for k, v in R["skipped_names"].items() if v) or "none"))
+    if R["bad_files"]:
+        w("  Files: " + "; ".join("`%s`" % x for x in R["bad_files"][:12]) + ".")
+    w("- **Parts with nothing extracted** (title pages, non-extractable sources): %s." % nf(R["parts_empty"]))
+    si = R["shape_issues"]
+    names = {"domain_tag_object": "domain tags given as objects (`primary_domain` / `secondary_domains`) — flattened",
+             "supplemental_list_folded": "stray top-level lists from resumed runs (`concept_nodes_supplement…`, `relationship_records_final`, …) folded into their family",
+             "overall_status_missing": "parts without `overall_status` (fallback: `postprocessing_status` → independent validation → validation report → `UNKNOWN`)",
+             "claim_without_text": "claims without any text — dropped", "concept_without_id": "concepts with neither a usable id nor a label — dropped",
+             "non_object_item": "list items that are not objects (strings / numbers) — ignored", "list_field_not_list": "list fields holding something else — ignored"}
+    for k, v in si.items():
+        w("- %s × %s." % (nf(v), names.get(k, k)))
+    ci = R["citations"]
+    w("- **Citations**: %s in total; **%s resolved** to a corpus verse file (%.1f %%); %s name one of the five books but no file matches" % (nf(ci["total"]), nf(ci["resolved_to_corpus_verse"]), 100.0 * ci["resolved_to_corpus_verse"] / max(1, ci["total"]), nf(ci["unresolved_but_corpus_book"])))
+    w("  (chapter-level or “general” references, and Śrīmad-Bhāgavatam cantos 10.14–12 that are not in the stage-3 mirror); %s are other" % nf(ci["other_scripture"]))
+    w("  scriptures (Upaniṣads, Brahma-saṁhitā, Purāṇas …) or carry no reference. Most frequent unresolved: " + ", ".join("`%s` ×%s" % (k, v) for k, v in ci["top_unresolved"][:14]) + ".")
+    q = R["questions"]
+    w("- **Questions**: %s extracted, %s distinct after normalisation among those offered to the catalogue (one per chunk)." % (nf(q["extracted"]), nf(q["unique"])))
+    w("- **Status values are not uniform** (units by most common part status): " + ", ".join("`%s` %s" % (k, nf(v)) for k, v in list(R["status_units"].items())[:14]) + (" …" if len(R["status_units"]) > 14 else "") + ".")
+    w("- **Concept ids are fragmented**: %s distinct ids for %s mentions; only %s occur at least twice and %s at least three times." % (nf(c["concepts"]), nf(c["conceptMentions"]), nf(R["concepts"]["with_record(n>=2)"]), nf(R["concepts"]["searchable(n>=3)"])))
+    w("  Each extraction minted its own ids, so one idea often lives under several ids; `merge_candidates` in the raw files could drive a")
+    w("  reviewed merge later.")
+    w("- **Review load**: " + ", ".join("%s %s" % (k, nf(v)) for k, v in RV["confidence"]) + " claims per confidence bucket.")
+    w("")
+    w("### Domain-tag normalisation")
+    w("")
+    w("Tags are folded (case, diacritics, punctuation, CamelCase / snake_case spelling) onto %d canonical domains; variants seen:" % len(M["domains"]))
+    w("")
+    w("| canonical tag | parts | variants folded into it (occurrences) |")
+    w("|---|---:|---|")
+    tn = R["tag_normalisation"]
+    for d in M["domains"]:
+        v = tn.get(d["tag"], [])
+        w("| %s | %s | %s |" % (d["tag"], nf(d["n"]), ", ".join("%s (%s)" % (x[0].replace("|", "/"), nf(x[1])) for x in v[:10]) or "—"))
+    tot = R["tags_unknown_total"]
+    w("")
+    w("Free-form tags outside the table are dropped from `tags` (counted here): %s occurrences of %s distinct tags. Most frequent: " % (nf(tot[0]), nf(tot[1])) + ", ".join("%s (%s)" % (k, v) for k, v in R["tags_unknown_dropped"][:30]) + ".")
+    w("")
+    w("## Contract notes")
+    w("")
+    w("- No field or path of `src/lib/kg.ts` is missing or renamed. Additions that the contract does not mention (harmless):")
+    w("  `manifest.catalogued`, `manifest.parts`, `manifest.conceptsWithRecord`, `manifest.conceptsSearchable`, `index.json.extracted` in")
+    w("  each catalogue, and the file `build_report.json`.")
+    w("- Concepts mentioned only once have **no record** (by design: full records need ≥ 2 mentions). A unit part can therefore list a")
+    w("  concept id for which `useConcept(id).data` is `undefined`; the part itself carries the label and type.")
+    w("- Catalogues hold the best-scored subset that fits the budget, not every extracted item (see the table above).")
+    w("- `CatalogItem.extra` is omitted for questions (it is optional in the contract) and present, possibly empty, elsewhere.")
+    w("- `Concept.byBook` mixes verse books and lecture collections under the same codes (`BG`, `SB`, `CC`), as specified; `CONV` and the")
+    w("  prose book codes are separate keys. Letters contribute to `byKind` / `byYear` only.")
+    w("- `tags` only ever contain the canonical domains of `manifest.domains`; every one has `domains/{slug}.json`, and the slug is")
+    w("  `fold(tag)` with non-alphanumerics → `-`.")
+    w("")
+    with open(a.doc, "w", encoding="utf-8") as f:
+        f.write("\n".join(o))
+    print("wrote", a.doc, len(o), "lines")
+
+
+if __name__ == "__main__":
+    main()

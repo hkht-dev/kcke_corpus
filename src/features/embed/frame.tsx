@@ -24,7 +24,12 @@ export function primeEmbedDocument() {
   html.classList.add(o.theme);
   html.style.background = "transparent";
   html.style.colorScheme = "light";
+  html.style.filter = "none";
   if (document.body) document.body.style.background = "transparent";
+  // A frame is a thin copy of a page that already exists on the site: keep it out of search indexes.
+  let robots = document.querySelector('meta[name="robots"]');
+  if (!robots) { robots = document.createElement("meta"); robots.setAttribute("name", "robots"); document.head.appendChild(robots); }
+  robots.setAttribute("content", "noindex, follow");
 }
 
 export function useEmbedOpts(): FrameOpts {
@@ -66,6 +71,7 @@ export function EmbedShell({ id, opts, tone, label, children }: { id: string; op
     html.style.background = "transparent";
     body.style.background = "transparent";
     html.style.colorScheme = "light"; // a canvas that matches the <iframe> element stays transparent on dark host pages
+    html.style.filter = "none"; // the theme class "sepia" is also Tailwind's sepia() filter utility: keep the card's true colours
     html.style.overflow = opts.fit ? "hidden" : "";
     if (opts.accent) {
       const hex = `#${opts.accent}`;
@@ -78,7 +84,7 @@ export function EmbedShell({ id, opts, tone, label, children }: { id: string; op
       // Hand the document back the way the site expects it (its own saved theme, opaque page background).
       html.classList.remove("light", "sepia", "dark");
       html.classList.add(usePrefs.getState().theme);
-      html.style.background = ""; body.style.background = ""; html.style.colorScheme = ""; html.style.overflow = "";
+      html.style.background = ""; body.style.background = ""; html.style.colorScheme = ""; html.style.filter = ""; html.style.overflow = "";
       ["--accent", "--accent-soft", "--accent-ink", "--ring"].forEach((v) => html.style.removeProperty(v));
     };
   }, [opts.theme, opts.accent, opts.fit]);
@@ -129,18 +135,23 @@ export function CardHead({ eyebrow, title, meta, aside, compact }: { eyebrow: Re
   );
 }
 
-/** Brand on the left (to the site), call to action on the right (to the full item). Both open in a new tab. */
+const CREDIT = "Texts © The Bhaktivedanta Book Trust International, Inc.";
+/** Brand and credit on the left, the way to the full item on the right. Links open in a new tab. */
 export function CardFoot({ href, cta, brandSuffix, compact }: { href: string; cta?: string; brandSuffix?: string; compact?: boolean }) {
+  const arrow = "size-3.5 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5";
   return (
     <footer className={cn("flex items-center justify-between gap-3 border-t border-line bg-raised/40", compact ? "px-4 py-2" : "px-5 py-3 sm:px-7")}>
-      <a href={cta ? "/" : href} target="_blank" rel="noopener" className="group flex min-w-0 items-center gap-2 text-[13px] text-muted outline-none hover:text-ink focus-visible:text-ink">
-        <span className="grid size-5 shrink-0 place-items-center rounded-md bg-accent text-accent-ink"><BookOpen className="size-3" aria-hidden /></span>
-        <span className="truncate"><span className="font-display font-semibold text-ink">{SITE}</span>{brandSuffix && <> <span className="text-faint">·</span> {brandSuffix}</>}</span>
-        {!cta && <ArrowUpRight className={cn("size-3.5 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5", TONE)} aria-hidden />}
-      </a>
+      <div className="flex min-w-0 items-center gap-2.5">
+        <a href={cta ? "/" : href} target="_blank" rel="noopener" className="group flex min-w-0 items-center gap-2 rounded-sm text-[13px] text-muted hover:text-ink">
+          <span className="grid size-5 shrink-0 place-items-center rounded-md bg-accent text-accent-ink"><BookOpen className="size-3" aria-hidden /></span>
+          <span className="truncate"><span className="font-display font-semibold text-ink">{SITE}</span>{brandSuffix && <> <span className="text-faint">·</span> {brandSuffix}</>}</span>
+          {!cta && <ArrowUpRight className={cn(arrow, TONE)} aria-hidden />}
+        </a>
+        {cta && <span className="shrink-0 text-[10px] text-faint" title={CREDIT}>© BBT</span>}
+      </div>
       {cta
-        ? <a href={href} target="_blank" rel="noopener" className={cn("group flex shrink-0 items-center gap-1 text-[13px] font-medium outline-none hover:underline focus-visible:underline", TONE)}>{cta}<ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden /></a>
-        : <span className="shrink-0 text-[10px] text-faint" title="Texts © The Bhaktivedanta Book Trust International, Inc.">© BBT</span>}
+        ? <a href={href} target="_blank" rel="noopener" className={cn("group flex shrink-0 items-center gap-1 rounded-sm text-[13px] font-medium hover:underline", TONE)}>{cta}<ArrowUpRight className={arrow} aria-hidden /></a>
+        : <span className="shrink-0 text-[10px] text-faint" title={CREDIT}>© BBT</span>}
     </footer>
   );
 }

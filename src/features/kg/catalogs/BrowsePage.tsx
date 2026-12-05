@@ -59,7 +59,7 @@ export default function BrowsePage() {
         title="Six catalogues of the teachings"
         lede="Analogies, answered objections, step-by-step processes, practical instructions, stories and the questions the texts address — each entry gathered from a passage and linked straight back to it." />
       <KgNotice className="mb-8" />
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {CATALOG_ORDER.map((n, i) => <CatalogCard key={n} name={n} i={i} />)}
       </div>
     </Page>

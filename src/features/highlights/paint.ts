@@ -119,7 +119,7 @@ export function paint(items: Highlight[], prev: Painted[] = []): Painted[] {
 
   // Fallback. Wrapping is the expensive, DOM-touching path, so skip it when nothing relevant changed.
   const sig = items.map((h) => `${h.id}:${h.color}:${h.note ? 1 : 0}`).join("|");
-  if (sig === lastSig && prev.length === items.length && stack.length > 0 && stack.every((w) => w.mark.isConnected) && main.contains(stack[0].mark)) return prev;
+  if (sig === lastSig && prev.length === items.length && stack.length > 0 && stack.every((w) => w.mark.isConnected && w.orig.data.length === w.from) && main.contains(stack[0].mark)) return prev;
   unwrapAll();
   for (const h of items) {
     // a fresh index per highlight: wrapping the previous one changed the text nodes

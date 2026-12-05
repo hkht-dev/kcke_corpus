@@ -134,12 +134,13 @@ export function ShareCard({ verse, id, onClose }: { verse: RawVerse; id: string;
             </div>
             <button ref={closeBtn} type="button" onClick={onClose} aria-label="Close share card" className={iconBtn}><X className="size-4" /></button>
           </div>
-          <label className="grid gap-1.5 text-xs uppercase tracking-wider text-faint">Palette
+          {/* plain captions, not <label>s: a label would rename (and forward clicks to) the first radio */}
+          <div className="grid gap-1.5 text-xs uppercase tracking-wider text-faint"><span aria-hidden>Palette</span>
             <Segmented label="Palette" value={palette} onChange={setPalette} options={(Object.keys(PALETTES) as Palette[]).map((p) => ({ value: p, label: PALETTES[p].label }))} className="w-fit normal-case tracking-normal" />
-          </label>
-          <label className="grid gap-1.5 text-xs uppercase tracking-wider text-faint">Shape
+          </div>
+          <div className="grid gap-1.5 text-xs uppercase tracking-wider text-faint"><span aria-hidden>Shape</span>
             <Segmented label="Shape" value={shape} onChange={setShape} options={(Object.keys(SHAPES) as Shape[]).map((s) => ({ value: s, label: SHAPES[s].label }))} className="w-fit normal-case tracking-normal" />
-          </label>
+          </div>
           {dev && !long && (
             <label className="flex cursor-pointer items-center gap-2 text-sm text-muted">
               <input type="checkbox" checked={script} onChange={(e) => setScript(e.target.checked)} className="size-4 accent-[var(--accent)]" />

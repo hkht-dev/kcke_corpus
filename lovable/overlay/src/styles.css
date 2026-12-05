@@ -1,0 +1,57 @@
+/*
+ * Tailwind v4 entry for Vāṇī Atlas on Lovable — the ONE stylesheet (linked from src/routes/__root.tsx).
+ *
+ *   ./index.css   the Vāṇī Atlas design system, copied from kcke_corpus/src/index.css by lovable/apply_overlay.sh
+ *                 (only its own `@import "tailwindcss";` line is removed, because Tailwind is imported here).
+ *                 Design changes belong in that file.
+ *   below         a small bridge so Lovable's shadcn/ui components (src/components/ui) pick up the same palette.
+ *
+ * Keep every @import in this top block. Never @import a remote URL: the build resolves @import from the filesystem.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "./index.css";
+
+/*
+ * shadcn/ui bridge. The Vāṇī tokens win wherever the two systems use the same name:
+ *   muted  = muted TEXT colour (shadcn: a subtle background)  → for a subtle surface use bg-raised / bg-surface
+ *   accent = the saffron accent (shadcn: a hover background)
+ *   ring, chart-1 … chart-5 = the Vāṇī values
+ * Everything else shadcn expects is mapped onto the theme variables, so it follows light / sepia / dark.
+ * The radius scale is left at Tailwind's defaults on purpose (the app's cards rely on them).
+ */
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--raised);
+  --color-popover-foreground: var(--ink);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--accent-ink);
+  --color-secondary: var(--raised);
+  --color-secondary-foreground: var(--ink);
+  --color-muted-foreground: var(--muted);
+  --color-accent-foreground: var(--accent-ink);
+  --color-destructive: var(--danger);
+  --color-destructive-foreground: var(--bg);
+  --color-border: var(--line);
+  --color-input: var(--line-strong);
+  --color-ring-offset-background: var(--bg);
+  --color-sidebar: var(--surface);
+  --color-sidebar-foreground: var(--ink);
+  --color-sidebar-primary: var(--accent);
+  --color-sidebar-primary-foreground: var(--accent-ink);
+  --color-sidebar-accent: var(--raised);
+  --color-sidebar-accent-foreground: var(--ink);
+  --color-sidebar-border: var(--line);
+  --color-sidebar-ring: var(--ring);
+}
+
+@layer base {
+  /* shadcn components (they all carry data-slot) expect the border token as the default border colour */
+  [data-slot] {
+    border-color: var(--color-border);
+  }
+}

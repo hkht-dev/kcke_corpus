@@ -103,8 +103,8 @@ export function Spark({ data, height = 36, onPick, className }: { data: SparkDat
         })}
       </div>
       <figcaption className="mt-1 flex justify-between gap-2 text-[11px] tabular-nums text-faint">
-        <span className="truncate">{b ? b.label : first.label}</span>
-        <span className={cn("shrink-0", b && "text-muted")}>{b ? bucketValue(b, data.mode) : last.label}</span>
+        <span className="min-w-0 truncate">{b ? b.label : first.label}</span>
+        <span className={cn("min-w-0 truncate text-right", b ? "shrink-0 text-muted" : "max-w-[48%]")}>{b ? bucketValue(b, data.mode) : last.label}</span>
       </figcaption>
     </figure>
   );

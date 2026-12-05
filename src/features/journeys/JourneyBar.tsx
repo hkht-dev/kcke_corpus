@@ -57,7 +57,7 @@ function Bar({ slug, n }: { slug: string; n: number }) {
     nav({ pathname: loc.pathname, search: qs ? `?${qs}` : "", hash: loc.hash }, { replace: true, preventScrollReset: true });
   };
 
-  const shell = "fixed inset-x-0 bottom-0 z-[25] border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-10px_30px_-18px_rgb(0_0_0/0.45)] backdrop-blur-md print:hidden";
+  const shell = "fixed inset-x-0 bottom-0 z-[25] border-t border-line bg-surface/95 shadow-[0_-10px_30px_-18px_rgb(0_0_0/0.45)] backdrop-blur-md lg:pb-[env(safe-area-inset-bottom)] print:hidden";
   if (pending) {
     return (
       <div role="status" className={shell}>

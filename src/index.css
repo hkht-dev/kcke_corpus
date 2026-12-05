@@ -166,6 +166,10 @@
   --chart-1: #1b62bd; --chart-2: #c24a14; --chart-3: #00806a; --chart-4: #946900;
   --chart-5: #c2407a; --chart-6: #0f6e1c; --chart-7: #5f41d6; --chart-8: #cc3032;
 }
+/* The theme class "sepia" is also the name of Tailwind's sepia() filter utility, which the scanner generates as soon as the
+   word appears in source — and which then tinted the entire page brown. A theme scope never carries that filter. */
+:root.sepia, .sepia:where(body, #root, [data-theme]) { filter: none; }
+
 /* Derived tokens: re-evaluated wherever a theme class is applied. */
 :root, .light, .sepia, .dark {
   --glass: color-mix(in oklab, var(--bg) 74%, transparent);
@@ -200,7 +204,6 @@
   :focus:not(:focus-visible) { outline: none; }
   ::placeholder { color: var(--faint); opacity: 1; }
   hr { border-color: var(--line); }
-  [hidden] { display: none !important; }
   /* refined overlay-style scrollbars for engines without scrollbar-color */
   @supports not (scrollbar-color: auto) {
     ::-webkit-scrollbar { width: 10px; height: 10px; }
@@ -212,7 +215,7 @@
 
 /* ─────────────────────────────── Components ─────────────────────────────── */
 @layer components {
-  .prose-reading { font-family: var(--font-serif); font-size: calc(1.125rem * var(--reading-scale, 1)); line-height: 1.75; font-variant-numeric: oldstyle-nums proportional-nums; hanging-punctuation: first; }
+  .prose-reading { font-family: var(--font-serif); font-size: calc(1.125rem * var(--reading-scale, 1)); line-height: 1.75; }
   .prose-reading p { margin: 0 0 1.1em; text-wrap: pretty; }
   .deva { font-family: var(--font-deva); line-height: 1.9; }
   .scrollbar-thin { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; }

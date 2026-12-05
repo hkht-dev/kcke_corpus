@@ -84,7 +84,7 @@ function NetworkView({ net }: { net: PeopleNet }) {
 
   const colorOf = useCallback((n: NetNode) => (n.letters > n.talks ? LETTERS : TALKS), []);
   const nodes = useMemo<FGNode[]>(() => net.nodes.map((n) => ({
-    id: n.id, label: n.name, r: 3 + Math.sqrt(n.letters + n.talks) * 0.75, color: colorOf(n),
+    id: n.id, label: n.name, r: 4 + Math.sqrt(n.letters + n.talks) * 0.8, color: colorOf(n),
     sub: `${nf(n.letters)} letters · ${nf(n.talks)} talks`,
   })), [net, colorOf]);
   const links = useMemo<FGLink[]>(() => net.links.filter((l) => l.w >= minW).map((l) => ({ s: l.s, t: l.t, w: l.w })), [net, minW]);
@@ -179,7 +179,7 @@ function NetworkView({ net }: { net: PeopleNet }) {
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="card relative overflow-hidden">
-          <ForceGraph ref={graph} nodes={nodes} links={links} selectedId={sel} nodeAlpha={nodeAlpha} linkAlpha={linkAlpha} labelMinR={10}
+          <ForceGraph ref={graph} nodes={nodes} links={links} selectedId={sel} nodeAlpha={nodeAlpha} linkAlpha={linkAlpha} labelMinR={9}
             onNodeClick={(id) => setSel((s) => (s === id ? null : id))}
             ariaLabel={`Network of ${net.nodes.length} people: circles sized by letters received plus talks spoken in, joined when two people spoke in the same conversations. An equivalent list is in the panel beside the graph.`}
             className="h-[62vh] min-h-[420px] w-full lg:h-[70vh] lg:max-h-[780px]" />

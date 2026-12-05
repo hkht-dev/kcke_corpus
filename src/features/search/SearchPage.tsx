@@ -7,10 +7,11 @@ import { cn } from "@/lib/cn";
 import { catLabel, fmtDate } from "@/lib/refs";
 import { useVerse } from "@/lib/data";
 import {
-  COLLECTION_LABEL, FACETS, FACET_TITLE, KINDS, KIND_META, SearchIndexMissing, facetLabel, hitHref, kindOf, loadPagefind,
-  type Facet, type FilterCounts, type Kind, type PagefindDoc, type PagefindHit, type PagefindSearchOptions,
+  COLLECTION_LABEL, FACETS, FACET_TITLE, KINDS, KIND_META, PAGEFIND_BASE, SearchIndexMissing, asKind, facetLabel, hitHref, kindOf, loadPagefind,
+  type Facet, type FilterCounts, type Kind, type PagefindDoc, type PagefindHit, type PagefindResponse, type PagefindSearchOptions,
 } from "./pagefind";
 import { parseRef, resolveRef, useRefsFile, type RefTarget } from "./refparse";
+import { planQuery } from "./deva";
 
 const PAGE_SIZE = 12;
 const SORTS = { relevance: "Best match", oldest: "Oldest first", newest: "Newest first" } as const;
@@ -18,7 +19,11 @@ type Sort = keyof typeof SORTS;
 type Selected = Record<Facet, string[]>;
 
 const readSelected = (sp: URLSearchParams): Selected =>
-  Object.fromEntries(FACETS.map((f) => [f, (sp.get(f) ?? "").split(",").map((s) => s.trim()).filter(Boolean)])) as Selected;
+  Object.fromEntries(FACETS.map((f) => {
+    const values = (sp.get(f) ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+    // ?kind=song and ?kind=Songs both mean the Song kind
+    return [f, f === "kind" ? [...new Set(values.map(asKind).filter((k): k is Kind => !!k))] : values];
+  })) as Selected;
 const plainText = (html: string) => html.replace(/<[^>]+>/g, "");
 
 /** Search state for one (query, filters, sort) combination, with incremental loading of result fragments. */
@@ -28,7 +33,11 @@ function usePagefindSearch(q: string, selected: Selected, sort: Sort) {
     hits: PagefindHit[]; docs: PagefindDoc[]; filters: FilterCounts; total: number; unfiltered: number; ms: number; error?: unknown; loadingMore: boolean;
     /** facet counts for the current query are still being computed */
     counting: boolean;
-  }>({ status: "idle", hits: [], docs: [], filters: {}, total: 0, unfiltered: 0, ms: 0, loadingMore: false, counting: false });
+    /** counts for the query with no filter applied (kind tabs) */
+    totals: FilterCounts;
+    /** the text that was actually searched (a Devanagari query is searched as IAST first) */
+    searched: string;
+  }>({ status: "idle", hits: [], docs: [], filters: {}, totals: {}, searched: "", total: 0, unfiltered: 0, ms: 0, loadingMore: false, counting: false });
   const run = useRef(0);
   const key = JSON.stringify([q, selected, sort]);
   const active = !!q || FACETS.some((f) => selected[f].length);
@@ -47,33 +56,41 @@ function usePagefindSearch(q: string, selected: Selected, sort: Sort) {
         if (!active) {
           // nothing typed yet: only fetch the global facet counts so the page can show what is searchable
           const all = await (await loadPagefind("facets")).filters();
-          if (!stale()) setState({ status: "ready", hits: [], docs: [], filters: all, total: 0, unfiltered: 0, ms: 0, loadingMore: false, counting: false });
+          if (!stale()) setState({ status: "ready", hits: [], docs: [], filters: all, totals: all, searched: "", total: 0, unfiltered: 0, ms: 0, loadingMore: false, counting: false });
           return;
         }
         setState((s) => ({ ...s, status: "loading" }));
         const t = performance.now();
+        // Devanagari is searched as IAST first; the text as typed is the second attempt
+        const plan = planQuery(q);
+        const attempts = plan.fallback ? [plan.primary, plan.fallback] : [plan.primary];
+        const firstWithHits = async (search: (text: string) => Promise<PagefindResponse>) => {
+          let res = await search(attempts[0]), used = attempts[0];
+          for (let i = 1; i < attempts.length && !res.results.length; i++) { res = await search(attempts[i]); used = attempts[i]; }
+          return { res, used };
+        };
         if (filtered) {
           // filtered searches need the filter index: results and counts come back together
           const pf = await loadPagefind("facets");
-          const res = await pf.search(q || null, { filters, ...sortOpt });
+          const { res, used } = await firstWithHits((text) => pf.search(text || null, { filters, ...sortOpt }));
           const first = await Promise.all(res.results.slice(0, PAGE_SIZE).map((h) => h.data()));
           if (stale()) return;
-          setState({ status: "ready", hits: res.results, docs: first, filters: res.filters ?? {}, total: res.results.length, unfiltered: res.unfilteredResultCount, ms: Math.round(performance.now() - t), loadingMore: false, counting: false });
+          setState({ status: "ready", hits: res.results, docs: first, filters: res.filters ?? {}, totals: res.totalFilters ?? {}, searched: used, total: res.results.length, unfiltered: res.unfilteredResultCount, ms: Math.round(performance.now() - t), loadingMore: false, counting: false });
           return;
         }
         // 1) the result list, from the instance that never counts facets (fast even for "krsna")
         const fast = await loadPagefind("fast");
-        const res = await fast.search(q, sortOpt);
+        const { res, used } = await firstWithHits((text) => fast.search(text, sortOpt));
         const first = await Promise.all(res.results.slice(0, PAGE_SIZE).map((h) => h.data()));
         if (stale()) return;
-        setState((s) => ({ ...s, status: "ready", hits: res.results, docs: first, total: res.results.length, unfiltered: res.unfilteredResultCount, ms: Math.round(performance.now() - t), loadingMore: false, counting: res.results.length > 0, filters: res.results.length > 0 ? s.filters : {} }));
+        setState((s) => ({ ...s, status: "ready", hits: res.results, docs: first, searched: used, total: res.results.length, unfiltered: res.unfilteredResultCount, ms: Math.round(performance.now() - t), loadingMore: false, counting: res.results.length > 0, ...(res.results.length > 0 ? {} : { filters: {}, totals: {} }) }));
         if (!res.results.length) return;
         // 2) facet counts, once typing has paused — in the second instance's worker, never blocking the list
         await new Promise((r) => setTimeout(r, 350));
         if (stale()) return;
-        const counted = await (await loadPagefind("facets")).search(q);
+        const counted = await (await loadPagefind("facets")).search(used);
         if (stale()) return;
-        setState((s) => ({ ...s, filters: counted.filters ?? {}, counting: false }));
+        setState((s) => ({ ...s, filters: counted.filters ?? {}, totals: counted.filters ?? {}, counting: false }));
       } catch (e) {
         if (cancelled || id !== run.current) return;
         setState((s) => ({ ...s, status: e instanceof SearchIndexMissing ? "missing" : "error", error: e, loadingMore: false, counting: false }));
@@ -143,8 +160,15 @@ export default function SearchPage() {
   const clearFilters = () => setSp((prev) => { const n = new URLSearchParams(prev); FACETS.forEach((f) => n.delete(f)); return n; }, { replace: true });
 
   const s = usePagefindSearch(urlQ, selected, sort);
-  const target = useMemo(() => resolveRef(parseRef(text), refs.data), [text, refs.data]);
+  const target = useMemo(() => resolveRef(parseRef(planQuery(text).primary), refs.data), [text, refs.data]);
   const nSelected = FACETS.reduce((n, f) => n + selected[f].length, 0);
+  /** prose-book codes and songbook ids → titles, for facet labels */
+  const bookTitles = useMemo(() => ({ ...refs.data?.proseBooks, ...refs.data?.songBooks }), [refs.data]);
+  const plan = useMemo(() => planQuery(urlQ), [urlQ]);
+  // kind tabs: counts for the query as if no kind were chosen (known unless another facet narrows the list)
+  const onlyKindSelected = nSelected === selected.kind.length;
+  const tabCounts = !selected.kind.length ? s.filters.kind : onlyKindSelected ? s.totals.kind : undefined;
+  const pickKind = (k: Kind | null) => setParam("kind", k);
 
   // preload the index as soon as the page opens; focus the box
   useEffect(() => { loadPagefind().catch(() => {}); inputRef.current?.focus({ preventScroll: true }); }, []);
@@ -190,20 +214,20 @@ export default function SearchPage() {
   };
 
   const facetsPanel = (
-    <Facets counts={s.filters} selected={selected} toggle={toggle} proseBooks={refs.data?.proseBooks} browsing={!s.active} counting={s.counting} />
+    <Facets counts={s.filters} selected={selected} toggle={toggle} proseBooks={bookTitles} browsing={!s.active} counting={s.counting} />
   );
 
   return (
     <Page wide>
       <PageHeader eyebrow="Full-text search" title="Search the teachings"
-        lede="Every verse and purport, every talk, letter and book chapter — searched in your browser. Diacritics are optional: krsna finds Kṛṣṇa." />
+        lede="Every verse and purport, every talk, letter, book chapter and song — searched in your browser. Diacritics are optional: krsna finds Kṛṣṇa, and देवनागरी is read as well." />
 
       <div className="sticky top-14 z-30 -mx-4 bg-bg/90 px-4 pb-3 pt-1 backdrop-blur-md sm:-mx-6 sm:px-6">
         <div role="search" className="flex items-center gap-2 rounded-2xl border border-line bg-surface px-4 shadow-sm transition-colors focus-within:border-accent">
           {s.status === "loading" ? <Loader2 className="size-5 shrink-0 animate-spin text-accent" /> : <Search className="size-5 shrink-0 text-faint" />}
           <input ref={inputRef} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={onBoxKey}
             type="search" inputMode="search" enterKeyHint="search" autoComplete="off" spellCheck={false}
-            aria-label="Search the corpus" placeholder="Search words, a phrase in “quotes”, or a reference like bg 2.13"
+            aria-label="Search the corpus" placeholder="Search words, a phrase in “quotes”, a song line, or a reference like bg 2.13"
             className="h-14 w-full min-w-0 bg-transparent text-lg text-ink outline-none placeholder:text-faint [&::-webkit-search-cancel-button]:hidden" />
           {text && <button aria-label="Clear search" onClick={() => { setText(""); inputRef.current?.focus(); }} className="grid size-8 shrink-0 place-items-center rounded-full text-muted hover:bg-raised hover:text-ink"><X className="size-4" /></button>}
           <kbd className="hidden shrink-0 rounded border border-line px-1.5 py-0.5 text-[10px] text-faint sm:block">/</kbd>
@@ -226,12 +250,34 @@ export default function SearchPage() {
             </button>
           </div>
         </div>
+        {plan.transliterated && s.active && s.status === "ready" && (
+          <p className="mt-1 text-xs text-muted" data-translit>
+            {s.searched === plan.primary
+              ? <>Searched as <b className="font-semibold text-ink">{plan.primary}</b> <span className="text-faint">— transliterated from Devanagari</span></>
+              : <>Nothing for the transliteration <span className="text-ink">{plan.primary}</span>; showing matches for the Devanagari text itself.</>}
+          </p>
+        )}
+        <div role="tablist" aria-label="Type of text" className="scrollbar-thin -mx-1 mt-2 flex gap-1 overflow-x-auto px-1 pb-0.5">
+          {[null, ...KINDS].map((k) => {
+            const on = k ? selected.kind.length === 1 && selected.kind[0] === k : selected.kind.length === 0;
+            const n = k ? tabCounts?.[k] : undefined;
+            return (
+              <button key={k ?? "all"} role="tab" aria-selected={on} onClick={() => pickKind(k)} data-kind-tab={k ?? "all"}
+                className={cn("flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent",
+                  on ? "border-accent bg-accent-soft text-ink" : "border-line bg-surface text-muted hover:text-ink")}>
+                {k && <span aria-hidden className={cn("size-2 rounded-full", KIND_META[k].dot)} />}
+                {k ? KIND_META[k].plural : "All"}
+                {n !== undefined && <span className="text-xs tabular-nums text-faint">{nf(n)}</span>}
+              </button>
+            );
+          })}
+        </div>
         {sort !== "relevance" && <p className="mt-1 text-xs text-faint">Sorted by date — only dated talks and letters are listed.</p>}
         {nSelected > 0 && (
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
             {FACETS.flatMap((f) => selected[f].map((v) => (
               <button key={f + v} onClick={() => toggle(f, v)} className="flex items-center gap-1 rounded-full border border-accent/40 bg-accent-soft px-2.5 py-0.5 text-xs text-accent hover:border-accent">
-                {facetLabel(f, v, refs.data?.proseBooks)}<X className="size-3" aria-hidden /><span className="sr-only">remove filter</span>
+                {facetLabel(f, v, bookTitles)}<X className="size-3" aria-hidden /><span className="sr-only">remove filter</span>
               </button>
             )))}
             <button onClick={clearFilters} className="px-1 text-xs text-muted underline-offset-2 hover:text-ink hover:underline">Clear all</button>
@@ -241,7 +287,7 @@ export default function SearchPage() {
 
       <div className="mt-4 grid gap-8 lg:grid-cols-[17rem_minmax(0,1fr)]">
         <aside className={cn("lg:block", showFilters ? "block" : "hidden")} aria-label="Filters">
-          <div className="scrollbar-thin lg:sticky lg:top-44 lg:max-h-[calc(100dvh-12rem)] lg:overflow-y-auto lg:pr-2">{facetsPanel}</div>
+          <div className="scrollbar-thin lg:sticky lg:top-56 lg:max-h-[calc(100dvh-15rem)] lg:overflow-y-auto lg:pr-2">{facetsPanel}</div>
         </aside>
 
         <section aria-label="Results" className="min-w-0">
@@ -298,6 +344,7 @@ function ResultCard({ doc }: { doc: PagefindDoc }) {
   const bits: React.ReactNode[] = [];
   if (kind === "Verse" && m.sub) bits.push(m.sub);
   if (kind === "Book" && m.sub) bits.push(m.sub);
+  if (kind === "Song") { if (m.author) bits.push(m.author); if (m.sub) bits.push(m.sub); }
   if (kind === "Talk") {
     if (m.category) bits.push(catLabel(m.category));
     if (m.seg && m.segs && m.segs !== "1") bits.push(`Part ${m.seg} of ${m.segs}`);
@@ -347,25 +394,25 @@ function MissingIndex() {
     <div className="card p-6 sm:p-8">
       <p className="font-display text-xl text-ink">The search index is not built here</p>
       <p className="mt-2 max-w-2xl text-sm text-muted">
-        Full-text search reads a static index from <code className="rounded bg-raised px-1">/pagefind/</code>, which was not found in this environment.
+        Full-text search reads a static index from <code className="rounded bg-raised px-1">{PAGEFIND_BASE}</code>, which was not found in this environment.
         Generate it with <code className="rounded bg-raised px-1">npm run search-index</code> (about two minutes) and reload. Direct references such as <em>bg 2.13</em> and the ⌘K palette keep working without it.
       </p>
     </div>
   );
 }
 
-const EXAMPLES = ["bg 2.13", "sb 1.2.6", "cc madhya 20.108", "chant Hare Kṛṣṇa and be happy", "“back to Godhead”", "dehino 'smin yatha dehe", "varnasrama", "spiritual master"];
+const EXAMPLES = ["bg 2.13", "sb 1.2.6", "cc madhya 20.108", "chant Hare Kṛṣṇa and be happy", "“back to Godhead”", "dehino 'smin yatha dehe", "jaya radha madhava", "धर्मक्षेत्रे कुरुक्षेत्रे", "varnasrama", "spiritual master"];
 function Welcome({ onPick, counts }: { onPick: (q: string) => void; counts: FilterCounts }) {
   const kinds = counts.kind ?? {};
   return (
     <div className="card p-6 sm:p-8">
       <p className="font-display text-2xl text-ink">What are you looking for?</p>
-      <p className="mt-2 max-w-2xl text-muted">Type a few words, a Sanskrit line, an exact phrase in quotes, or a reference. Results update as you type; use ↓ ↑ to walk through them and Enter to open.</p>
+      <p className="mt-2 max-w-2xl text-muted">Type a few words, a Sanskrit line (Roman or Devanagari), a line of a song, an exact phrase in quotes, or a reference. Results update as you type; use ↓ ↑ to walk through them and Enter to open.</p>
       <div className="mt-5 flex flex-wrap gap-2">
         {EXAMPLES.map((e) => <button key={e} onClick={() => onPick(e.replace(/[“”]/g, '"'))} className="rounded-full border border-line bg-surface px-3 py-1.5 text-sm text-muted transition-colors hover:border-accent hover:text-accent">{e}</button>)}
       </div>
       {Object.keys(kinds).length > 0 && (
-        <dl className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <dl className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {KINDS.filter((k) => kinds[k]).map((k) => (
             <div key={k} className="rounded-xl border border-line bg-bg/50 p-3">
               <dt className={cn("text-xs font-semibold uppercase tracking-wider", KIND_META[k].text)}>{k === "Talk" ? "Talk segments" : k === "Book" ? "Book chapters" : KIND_META[k].plural}</dt>

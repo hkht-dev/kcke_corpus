@@ -54,12 +54,18 @@ export const GalaxyCanvas = memo(function GalaxyCanvas({ stubs, links, pal, colo
     }
     const span = Math.max(1e-6, hi - lo);
     const rad = new Float32Array(n); const nx = new Float32Array(n); const ny = new Float32Array(n);
+    // fit the central 98% of the layout; the few outliers beyond it are pulled in softly instead of shrinking the map
+    if (n > 200) {
+      const xs = Float32Array.from(stubs, (s) => s.x).sort(), ys = Float32Array.from(stubs, (s) => s.y).sort(); const a = Math.floor(n * 0.01), b = n - 1 - a;
+      x0 = xs[a]; x1 = xs[b]; y0 = ys[a]; y1 = ys[b];
+    }
     const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, hx = (x1 - x0) / 2 || 1, hy = (y1 - y0) / 2 || 1;
+    const soft = (v: number) => { const m = Math.abs(v); return m <= 1 ? v : Math.sign(v) * (1 + Math.tanh((m - 1) * 1.5) * 0.14); };
     let maxR = 0;
     for (let i = 0; i < n; i++) {
       const t = (Math.log(Math.max(1, stubs[i].n)) - lo) / span;
       rad[i] = 1.15 + 9.5 * t * t; if (rad[i] > maxR) maxR = rad[i];
-      nx[i] = (stubs[i].x - cx) / hx; ny[i] = (stubs[i].y - cy) / hy;
+      nx[i] = soft((stubs[i].x - cx) / hx); ny[i] = soft((stubs[i].y - cy) / hy);
     }
     const text = stubs.map((s) => (s.label.length > 34 ? `${s.label.slice(0, 32)}…` : s.label));
     return { n, order, rank, rad, maxR, nx, ny, text, index: new Map(stubs.map((s, i) => [s.id, i])), widths: new Float32Array(n) };
@@ -86,7 +92,7 @@ export const GalaxyCanvas = memo(function GalaxyCanvas({ stubs, links, pal, colo
   const geo = useMemo(() => {
     const { w, h } = size; const bx = new Float32Array(model.n), by = new Float32Array(model.n);
     if (w && h) {
-      const half = Math.min(w, h) / 2; const sx = Math.min(w / 2, half * 1.5) * 0.92, sy = Math.min(h / 2, half * 1.5) * 0.92;
+      const half = Math.min(w, h) / 2; const sx = Math.min(w / 2, half * 1.5) * 0.8, sy = Math.min(h / 2, half * 1.5) * 0.8;
       for (let i = 0; i < model.n; i++) { bx[i] = w / 2 + model.nx[i] * sx; by[i] = h / 2 - model.ny[i] * sy; }
     }
     return { bx, by };
@@ -163,14 +169,16 @@ export const GalaxyCanvas = memo(function GalaxyCanvas({ stubs, links, pal, colo
     // links and neighbours of the selected / hovered concept
     const lit = new Set<number>();
     const focus = (f: number, primary: boolean) => {
-      const fx = X(f), fy = Y(f); const nb = D.graph.adj[f]; const near = new Set<number>();
+      const fx = X(f), fy = Y(f); const near = new Set<number>();
+      // neighbours are stored strongest first: draw the 48 strongest ties, label the 14 strongest
+      const nb = D.graph.adj[f].filter((e) => ok[e.j]).slice(0, 48); const top = nb.length ? nb[0].w : 1;
       ctx.strokeStyle = P.accent;
-      for (const { j, w: wt } of nb) {
-        if (!ok[j]) continue; near.add(j); lit.add(j);
-        const x = X(j), y = Y(j); const dx = x - fx, dy = y - fy;
-        ctx.globalAlpha = (primary ? 0.22 : 0.14) + 0.5 * wt; ctx.lineWidth = 0.6 + 1.8 * wt; ctx.beginPath(); ctx.moveTo(fx, fy);
+      nb.forEach(({ j, w: raw }, q) => {
+        near.add(j); if (q < 14) lit.add(j);
+        const wt = raw / top; const x = X(j), y = Y(j); const dx = x - fx, dy = y - fy;
+        ctx.globalAlpha = (primary ? 0.2 : 0.12) + 0.5 * wt; ctx.lineWidth = 0.6 + 1.6 * wt; ctx.beginPath(); ctx.moveTo(fx, fy);
         ctx.quadraticCurveTo((fx + x) / 2 - dy * 0.12, (fy + y) / 2 + dx * 0.12, x, y); ctx.stroke();
-      }
+      });
       ctx.globalAlpha = 0.16; ctx.lineWidth = 0.6; ctx.strokeStyle = P.muted; ctx.beginPath();
       for (const j of near) for (const e of D.graph.adj[j]) if (e.j > j && near.has(e.j)) { ctx.moveTo(X(j), Y(j)); ctx.lineTo(X(e.j), Y(e.j)); }
       ctx.stroke();

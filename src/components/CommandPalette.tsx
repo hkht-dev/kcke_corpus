@@ -1,6 +1,6 @@
 /**
  * Global ⌘K palette (useUi().paletteOpen). Owned by the search feature.
- * Reference jumps · section navigation · people / places / books lookup · live full-text hits · recents · themes.
+ * Reference jumps · section navigation · people / places / books / songs lookup · live full-text hits · recents · themes.
  * Nothing heavy is loaded until the palette is opened for the first time.
  */
 import { useEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent, type ReactNode } from "react";
@@ -8,8 +8,8 @@ import { useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Command } from "cmdk";
 import {
-  ArrowRight, Bookmark, BookMarked, BookOpen, Braces, CalendarDays, Check, Compass, CornerDownLeft, Database, Earth, FileText, History, House, Info,
-  Languages, Library, LoaderCircle, Mail, MapPin, MessageCircleQuestion, MicVocal, Moon, Palette, ScrollText, Search, Sparkles, Sun, TextSearch, User, Users, Waypoints,
+  Activity, ArrowRight, Bookmark, BookMarked, BookOpen, Braces, BrainCircuit, CalendarDays, Check, CodeXml, Compass, CornerDownLeft, Database, Earth, FileText, Highlighter, History, House, Info,
+  Languages, Library, LoaderCircle, Mail, MapPin, MapPinned, MessageCircleQuestion, MicVocal, Moon, Music, Network, Orbit, Palette, Route, ScrollText, Search, Shapes, Sparkles, Sun, TextSearch, User, Users, Waypoints,
 } from "lucide-react";
 import { usePrefs, useUi, type Theme } from "@/lib/store";
 import { getJSON, indexUrl } from "@/lib/data";
@@ -17,12 +17,15 @@ import { BOOK_TITLES, fmtDate, fold, to } from "@/lib/refs";
 import type { PersonStub, Place, ProseBook } from "@/lib/types";
 import { cn } from "@/lib/cn";
 import { KIND_META, SearchIndexMissing, hitHref, kindOf, loadPagefind, type Kind, type PagefindDoc } from "@/features/search/pagefind";
-import { parseRef, resolveRef, useRefsFile } from "@/features/search/refparse";
+import { parseRef, resolveRef, useRefsFile, useSongsFile } from "@/features/search/refparse";
+import { planQuery } from "@/features/search/deva";
+import { kgTo } from "@/lib/kg";
+import { songTo } from "@/features/songs/lib";
 
-type IconKey = "nav" | "verse" | "chapter" | "day" | "person" | "place" | "book" | "talk" | "letter" | "search";
+type IconKey = "nav" | "verse" | "chapter" | "day" | "person" | "place" | "book" | "talk" | "letter" | "song" | "search";
 type Icon = ComponentType<{ className?: string }>;
-const ICONS: Record<IconKey, Icon> = { nav: ArrowRight, verse: BookOpen, chapter: Library, day: CalendarDays, person: User, place: MapPin, book: BookMarked, talk: MicVocal, letter: Mail, search: TextSearch };
-const KIND_ICON: Record<Kind, IconKey> = { Verse: "verse", Talk: "talk", Letter: "letter", Book: "book" };
+const ICONS: Record<IconKey, Icon> = { nav: ArrowRight, verse: BookOpen, chapter: Library, day: CalendarDays, person: User, place: MapPin, book: BookMarked, talk: MicVocal, letter: Mail, song: Music, search: TextSearch };
+const KIND_ICON: Record<Kind, IconKey> = { Verse: "verse", Talk: "talk", Letter: "letter", Book: "book", Song: "song" };
 
 interface Entry {
   id: string;
@@ -51,7 +54,8 @@ function pushRecent(e: Recent): Recent[] {
 }
 
 /* ------------------------------------------------------------------ static commands */
-const NAV: (Omit<Entry, "id" | "icon"> & { Icon: Icon })[] = [
+/** `more` entries are offered only when the typed text matches them, to keep the opening list short. */
+const NAV: (Omit<Entry, "id" | "icon"> & { Icon: Icon; more?: boolean })[] = [
   { label: "Home", href: to.home(), Icon: House, keywords: "start atlas" },
   { label: "Scriptures", sub: "Verse-by-verse library", href: to.library(), Icon: Library, keywords: "read verses library sastra" },
   { label: BOOK_TITLES.BG, sub: "700 verses · 18 chapters", href: to.book("BG"), Icon: BookOpen, keywords: "bg gita bhagavad" },
@@ -60,18 +64,37 @@ const NAV: (Omit<Entry, "id" | "icon"> & { Icon: Icon })[] = [
   { label: BOOK_TITLES.ISO, href: to.book("ISO"), Icon: BookOpen, keywords: "iso isopanisad upanisad" },
   { label: BOOK_TITLES.NOI, href: to.book("NOI"), Icon: BookOpen, keywords: "noi upadesamrta" },
   { label: "Books", sub: "Prose books, chapter by chapter", href: to.proseBooks(), Icon: BookMarked, keywords: "prose krsna book nectar of devotion" },
+  { label: "Songs", sub: "Vaiṣṇava songbook: lyrics, word-for-word, translation", href: songTo.library(), Icon: Music, keywords: "bhajan bhajans kirtan kirtana songbook gitavali saranagati prarthana vaishnava acaryas lyrics" },
+  { label: "Songbooks", sub: "Songs book by book", href: songTo.library("books"), Icon: Music, keywords: "songs books gitavali saranagati kalyana kalpataru", more: true },
+  { label: "Song authors", sub: "Songs by ācārya and poet", href: songTo.library("authors"), Icon: Music, keywords: "songs authors bhaktivinoda narottama acaryas poets", more: true },
   { label: "Talks", sub: "Lectures, conversations, morning walks", href: to.lectures(), Icon: MicVocal, keywords: "lectures classes conversations walks audio" },
   { label: "Questions & answers", href: to.qa(), Icon: MessageCircleQuestion, keywords: "qa q&a questions answers" },
   { label: "Letters", sub: "Correspondence 1947–1977", href: to.letters(), Icon: Mail, keywords: "correspondence mail" },
   { label: "People", sub: "Disciples, correspondents, guests", href: to.people(), Icon: Users, keywords: "persons devotees recipients speakers" },
+  { label: "People network", sub: "Who wrote to and spoke with whom", href: "/people/network", Icon: Network, keywords: "network graph connections relationships social" },
+  { label: "Constellation", sub: "Everything connected to one verse, person or place", href: "/constellation", Icon: Orbit, keywords: "network graph connections links star map" },
+  { label: "Knowledge atlas", sub: "The teachings as a map of ideas", href: kgTo.hub(), Icon: BrainCircuit, keywords: "knowledge graph kg concepts ideas domains stage 4 atlas" },
+  { label: "Concept galaxy", sub: "Every concept on one map", href: kgTo.atlas(), Icon: BrainCircuit, keywords: "knowledge atlas galaxy concepts map graph", more: true },
+  { label: "Knowledge catalogues", sub: "Analogies, stories, questions, instructions…", href: "/knowledge/browse", Icon: Shapes, keywords: "knowledge browse catalogues catalogs", more: true },
+  { label: "Analogies", sub: "Knowledge catalogue", href: kgTo.catalog("analogies"), Icon: Shapes, keywords: "knowledge examples comparisons", more: true },
+  { label: "Refuted views", sub: "Knowledge catalogue", href: kgTo.catalog("refuted"), Icon: Shapes, keywords: "knowledge refutations mayavada arguments philosophies", more: true },
+  { label: "Reasoning chains", sub: "Knowledge catalogue", href: kgTo.catalog("chains"), Icon: Shapes, keywords: "knowledge logic arguments chains", more: true },
+  { label: "Instructions", sub: "Knowledge catalogue", href: kgTo.catalog("instructions"), Icon: Shapes, keywords: "knowledge practice orders duties", more: true },
+  { label: "Stories", sub: "Knowledge catalogue", href: kgTo.catalog("stories"), Icon: Shapes, keywords: "knowledge narratives pastimes", more: true },
+  { label: "Questions", sub: "Knowledge catalogue", href: kgTo.catalog("questions"), Icon: Shapes, keywords: "knowledge questions asked answered", more: true },
+  { label: "Pipeline health", sub: "Stage 3 → stage 4 coverage and review status", href: kgTo.review(), Icon: Activity, keywords: "pipeline coverage stage 3 stage 4 review extraction status team" },
+  { label: "Journeys", sub: "Guided paths through the teachings", href: "/journeys", Icon: Route, keywords: "journey guided tour path story" },
   { label: "Timeline", href: to.timeline(), Icon: History, keywords: "years chronology history" },
   { label: "Globe", sub: "Where it was spoken and written", href: to.globe(), Icon: Earth, keywords: "map places world travel journey" },
+  { label: "Places", sub: "Every city and temple in the record", href: "/places", Icon: MapPinned, keywords: "cities temples locations map", more: true },
   { label: "On this day", href: to.today(), Icon: CalendarDays, keywords: "today calendar anniversary" },
   { label: "Sanskrit dictionary", sub: "Word-for-word meanings", href: to.dictionary(), Icon: Languages, keywords: "synonyms words glossary" },
   { label: "Śloka index", sub: "Verses by first line", href: to.slokas(), Icon: ScrollText, keywords: "sloka first line index verse finder" },
   { label: "Explore", sub: "Charts and connections", href: to.explore(), Icon: Compass, keywords: "visualisations graphs statistics citations" },
   { label: "Full-text search", href: to.search(), Icon: Search, keywords: "find query" },
   { label: "My library", sub: "Bookmarks and history", href: to.me(), Icon: Bookmark, keywords: "me saved bookmarks notes" },
+  { label: "My highlights", sub: "Passages you marked, as quote cards", href: "/me/highlights", Icon: Highlighter, keywords: "highlights quotes marked passages notes share" },
+  { label: "Embeds", sub: "Put a verse, letter or talk on your own site", href: "/embed", Icon: CodeXml, keywords: "embed widget iframe share website", more: true },
   { label: "What's new", href: to.whatsNew(), Icon: Sparkles, keywords: "changelog updates sync" },
   { label: "Source files", sub: "The untouched stage-3 JSON", href: to.source(""), Icon: Braces, keywords: "json raw provenance files" },
   { label: "Open data", href: to.openData(), Icon: Database, keywords: "download api dataset" },
@@ -92,6 +115,8 @@ function score(hay: string, tokens: string[]): number {
   }
   return s;
 }
+/** Song titles are matched without diacritics and punctuation: "jaya radha-madhava" = "Jaya Rādhā Mādhava". */
+const songKey = (t: string) => fold(t).replace(/[^a-z0-9]+/g, " ").trim();
 function top<T>(items: T[], hayOf: (x: T) => string, weightOf: (x: T) => number, tokens: string[], n: number): T[] {
   const out: [number, number, T][] = [];
   for (const it of items) { const s = score(hayOf(it), tokens); if (s) out.push([s, weightOf(it), it]); }
@@ -102,7 +127,7 @@ const lazyIndex = <R,>(file: string, enabled: boolean) =>
   useQuery({ queryKey: ["index", file], queryFn: () => getJSON<R>(indexUrl(file)), enabled, staleTime: Infinity, gcTime: 30 * 60_000, retry: 1 });
 
 /** Debounced top-N full-text hits. Keeps the previous hits on screen while the next query is running. */
-function useLiveHits(q: string, enabled: boolean, n = 6) {
+function useLiveHits(q: string, fallback: string | null, enabled: boolean, n = 6) {
   const [state, setState] = useState<{ q: string; docs: PagefindDoc[]; total: number; status: "idle" | "loading" | "ready" | "missing" }>({ q: "", docs: [], total: 0, status: "idle" });
   const run = useRef(0);
   useEffect(() => {
@@ -112,7 +137,8 @@ function useLiveHits(q: string, enabled: boolean, n = 6) {
     const t = setTimeout(async () => {
       try {
         const pf = await loadPagefind();
-        const res = await pf.search(q);
+        let res = await pf.search(q);
+        if (!res.results.length && fallback) res = await pf.search(fallback);
         const docs = await Promise.all(res.results.slice(0, n).map((h) => h.data()));
         if (id === run.current) setState({ q, docs, total: res.results.length, status: "ready" });
       } catch (e) {
@@ -120,7 +146,7 @@ function useLiveHits(q: string, enabled: boolean, n = 6) {
       }
     }, 140);
     return () => clearTimeout(t);
-  }, [q, enabled, n]);
+  }, [q, fallback, enabled, n]);
   return state;
 }
 
@@ -150,17 +176,23 @@ function PaletteDialog() {
   const places = lazyIndex<Place[]>("places.json", true);
   const books = lazyIndex<ProseBook[]>("books.json", true);
   const refs = useRefsFile(true);
+  const songs = useSongsFile(true);
 
-  const query = q.trim();
+  // Devanagari is read as IAST everywhere in the palette; the text as typed is the second attempt for full-text hits
+  const typed = q.trim();
+  const plan = useMemo(() => planQuery(typed), [typed]);
+  const query = plan.primary;
   const tokens = useMemo(() => fold(query).split(/\s+/).filter(Boolean), [query]);
-  const live = useLiveHits(query, open);
+  const live = useLiveHits(query, plan.fallback, open);
 
   const folded = useMemo(() => ({
     people: (people.data ?? []).map((p) => ({ p, hay: fold(p.name) })),
     places: (places.data ?? []).map((p) => ({ p, hay: fold(`${p.name} ${p.country ?? ""}`) })),
     books: (books.data ?? []).map((b) => ({ b, hay: fold(`${b.title} ${b.code}`) })),
     nav: NAV.map((n) => ({ n, hay: fold(`${n.label} ${n.keywords ?? ""} ${n.sub ?? ""}`) })),
-  }), [people.data, places.data, books.data]);
+    // a song is found by its title or other names (ranked first) or by its first line
+    songs: (songs.data?.songs ?? []).map((row) => ({ row, title: songKey(`${row[1]} ${row.slice(4).join(" ")}`), first: songKey(row[2] ?? "") })),
+  }), [people.data, places.data, books.data, songs.data]);
 
   const jump = useMemo<Entry | null>(() => {
     const t = resolveRef(parseRef(query), refs.data);
@@ -182,7 +214,16 @@ function PaletteDialog() {
       id: `book:${b.code}`, label: b.title, href: to.proseBook(b.code), icon: "book", sub: plural(b.chapters.length, "chapter", "chapters"),
     }));
     const navEntries = top(folded.nav, (x) => x.hay, () => 0, tokens, 6).map((x) => x.n);
-    return { personEntries, placeEntries, bookEntries, navEntries };
+    const songTokens = tokens.map(songKey).filter(Boolean);
+    const songHits: [number, (typeof folded.songs)[number]][] = [];
+    if (songTokens.length) for (const sng of folded.songs) {
+      const sc = score(sng.title, songTokens) * 2 || score(sng.first, songTokens);
+      if (sc) songHits.push([sc, sng]);
+    }
+    const songEntries: Entry[] = songHits.sort((a, b) => b[0] - a[0] || a[1].row[1].length - b[1].row[1].length).slice(0, 5).map(([, { row }]) => ({
+      id: `song:${row[0]}`, label: row[1], href: songTo.song(row[0]), icon: "song", sub: [row[3], row[2]].filter(Boolean).join(" · ") || undefined,
+    }));
+    return { personEntries, placeEntries, bookEntries, navEntries, songEntries };
   }, [tokens, folded]);
 
   const go = (e: Recent) => {
@@ -195,7 +236,7 @@ function PaletteDialog() {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); e.stopPropagation(); e.nativeEvent.stopImmediatePropagation(); setOpen(false); }
   };
 
-  const hasLookups = !!groups && (groups.personEntries.length + groups.placeEntries.length + groups.bookEntries.length + groups.navEntries.length > 0);
+  const hasLookups = !!groups && (groups.personEntries.length + groups.placeEntries.length + groups.bookEntries.length + groups.navEntries.length + groups.songEntries.length > 0);
   const showHits = query.length >= 2 && live.docs.length > 0;
   const searching = query.length >= 2 && live.status === "loading";
   const nothing = !!query && !jump && !hasLookups && !showHits && !searching;
@@ -208,7 +249,7 @@ function PaletteDialog() {
       <style>{PALETTE_CSS}</style>
       <div className="flex items-center gap-3 border-b border-line px-4">
         {searching ? <LoaderCircle className="size-5 shrink-0 animate-spin text-accent" aria-hidden /> : <Search className="size-5 shrink-0 text-faint" aria-hidden />}
-        <Command.Input value={q} onValueChange={setQ} autoFocus placeholder="Search the teachings, or jump: bg 2.13 · 19 apr 1975 · a name…"
+        <Command.Input value={q} onValueChange={setQ} autoFocus placeholder="Search the teachings, or jump: bg 2.13 · 19 apr 1975 · a name · a song…"
           className="h-14 w-full min-w-0 bg-transparent text-base text-ink outline-none placeholder:text-faint" />
         <kbd className="shrink-0 rounded border border-line px-1.5 py-0.5 text-[10px] uppercase text-faint">esc</kbd>
       </div>
@@ -242,12 +283,13 @@ function PaletteDialog() {
         {groups && groups.personEntries.length > 0 && <Group heading="People">{groups.personEntries.map((e) => <Row key={e.id} entry={e} onSelect={() => go(e)} />)}</Group>}
         {groups && groups.placeEntries.length > 0 && <Group heading="Places">{groups.placeEntries.map((e) => <Row key={e.id} entry={e} onSelect={() => go(e)} />)}</Group>}
         {groups && groups.bookEntries.length > 0 && <Group heading="Books">{groups.bookEntries.map((e) => <Row key={e.id} entry={e} onSelect={() => go(e)} />)}</Group>}
+        {groups && groups.songEntries.length > 0 && <Group heading="Songs">{groups.songEntries.map((e) => <Row key={e.id} entry={e} onSelect={() => go(e)} />)}</Group>}
 
         {showHits && (
           <Group heading={<span className="flex items-center justify-between"><span>In the texts</span><span className="font-normal normal-case tracking-normal tabular-nums text-faint">{live.total.toLocaleString("en-US")} results</span></span>}>
             {live.docs.map((d, i) => {
               const kind = kindOf(d); const href = hitHref(d);
-              const sub = [d.meta.date ? fmtDate(d.meta.date, { year: "numeric", month: "short", day: "numeric" }) : "", d.meta.place ?? "", kind === "Verse" || kind === "Book" ? d.meta.sub ?? "" : ""].filter(Boolean).join(" · ");
+              const sub = [d.meta.date ? fmtDate(d.meta.date, { year: "numeric", month: "short", day: "numeric" }) : "", d.meta.place ?? "", kind === "Verse" || kind === "Book" ? d.meta.sub ?? "" : "", kind === "Song" ? d.meta.author ?? "" : ""].filter(Boolean).join(" · ");
               return (
                 <Command.Item key={`hit:${href}:${i}`} value={`hit:${href}:${i}`} onSelect={() => go({ label: d.meta.title || href, sub: sub || KIND_META[kind].label, href, icon: KIND_ICON[kind] })} className={ITEM}>
                   <span className={cn("mt-0.5 w-[3.6rem] shrink-0 rounded-full border px-1.5 py-0.5 text-center text-[10px] font-semibold uppercase tracking-wider", KIND_META[kind].badge)}>{KIND_META[kind].label}</span>
@@ -264,9 +306,9 @@ function PaletteDialog() {
           </Group>
         )}
         {query.length >= 2 && live.status !== "missing" && (
-          <Command.Item value={`all:${query}`} onSelect={() => go({ label: `Search “${query}”`, sub: "Full-text search", href: to.search(query), icon: "search" })} className={cn(ITEM, "items-center")}>
+          <Command.Item value={`all:${query}`} onSelect={() => go({ label: `Search “${typed}”`, sub: "Full-text search", href: to.search(typed), icon: "search" })} className={cn(ITEM, "items-center")}>
             <IconBox><TextSearch className="size-4" /></IconBox>
-            <span className="min-w-0 flex-1 truncate">See all {live.status === "ready" && live.q === query && live.total > 0 ? `${live.total.toLocaleString("en-US")} ` : ""}results for <b className="font-semibold text-ink">“{query}”</b></span>
+            <span className="min-w-0 flex-1 truncate">See all {live.status === "ready" && live.q === query && live.total > 0 ? `${live.total.toLocaleString("en-US")} ` : ""}results for <b className="font-semibold text-ink">“{query}”</b>{plan.transliterated && <span className="text-faint"> · from Devanagari</span>}</span>
             <CornerDownLeft className="size-3.5 shrink-0 text-faint" aria-hidden />
           </Command.Item>
         )}
@@ -274,7 +316,7 @@ function PaletteDialog() {
         {!query && (
           <>
             <Group heading="Go to">
-              {NAV.map((n) => <NavRow key={n.href} n={n} onSelect={() => go({ label: n.label, sub: n.sub, href: n.href, icon: "nav" })} />)}
+              {NAV.filter((n) => !n.more).map((n) => <NavRow key={n.href} n={n} onSelect={() => go({ label: n.label, sub: n.sub, href: n.href, icon: "nav" })} />)}
             </Group>
           </>
         )}

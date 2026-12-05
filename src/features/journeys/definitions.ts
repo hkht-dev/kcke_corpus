@@ -103,6 +103,9 @@ const chrono = (a: Stop, b: Stop) => {
 
 /* ------------------------------------------------------------------ sections */
 const UNDATED = "undated";
+/** Headings that are not a unit of the journey: undated stops, classes naming no verse, the verse opening its own journey. */
+const ASIDE = new Set([UNDATED, "none", "verse"]);
+export const isUnitSection = (s: Section) => !ASIDE.has(s.key);
 function sectionsBy(stops: Stop[], keyOf: (s: Stop, i: number) => string, labelOf: (key: string) => { label: string; sub?: string }): Section[] {
   const out: Section[] = [];
   stops.forEach((s, i) => {
@@ -416,7 +419,7 @@ export function sparkOf(j: Journey): SparkData | null {
     const size = Math.ceil(j.stops.length / 48); const n = Math.ceil(j.stops.length / size);
     const t = tally(n);
     j.stops.forEach((s, i) => t.add(Math.floor(i / size), s.kind, s.words ?? 0, i));
-    data = { mode: "words", unit: size === 1 ? "sitting" : `${size} sittings`, max: 0,
+    data = { mode: "words", unit: size === 1 ? j.unit : `${size} ${j.unit}s`, max: 0,
       buckets: t.done((i) => (size === 1 ? j.stops[i].title : `Stops ${i * size + 1}–${Math.min(j.stops.length, (i + 1) * size)}`)) };
   } else if (j.sections.length > 1) {
     const t = tally(j.sections.length);

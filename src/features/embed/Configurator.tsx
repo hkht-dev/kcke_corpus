@@ -91,8 +91,8 @@ function Snippet({ title, hint, code }: { title: string; hint: ReactNode; code: 
           {state === "copied" ? "Copied" : state === "failed" ? "Press ⌘/Ctrl+C" : "Copy"}
         </button>
       </header>
-      <pre ref={pre} tabIndex={0} aria-label={`${title} code`} className="scrollbar-thin max-h-40 overflow-auto border-t border-line bg-raised/50 px-3.5 py-3 text-[12px] leading-relaxed text-ink">
-        <code className="whitespace-pre-wrap break-all font-mono">{code}</code>
+      <pre ref={pre} tabIndex={0} aria-label={`${title} code`} className="scrollbar-thin max-h-52 overflow-auto border-t border-line bg-raised/50 px-3.5 py-3 text-[12px] leading-relaxed text-ink">
+        <code className="whitespace-pre-wrap font-mono [overflow-wrap:anywhere]">{code}</code>
       </pre>
       <span role="status" aria-live="polite" className="sr-only">{state === "copied" ? `${title} copied to the clipboard` : state === "failed" ? "The code is selected; copy it with the keyboard." : ""}</span>
     </section>
@@ -149,7 +149,7 @@ export function Configurator({ target, className }: { target: EmbedTarget; class
       </div>
 
       <div className="min-w-0 space-y-5">
-        <div className="grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+        <div className="flex flex-wrap gap-x-8 gap-y-4">
           <Field label="Theme">
             <Segmented aria-label="Card theme" value={opts.theme} onChange={(t) => setOpts((o) => ({ ...o, theme: t }))}
               options={THEMES.map((t) => ({ value: t, label: THEME_LABEL[t] }))} />

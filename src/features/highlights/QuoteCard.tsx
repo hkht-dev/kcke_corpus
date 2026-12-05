@@ -212,10 +212,11 @@ export default function QuoteCard({ quote, title, url, onClose }: { quote: strin
                   <svg aria-hidden viewBox="0 0 24 12" className="relative mx-auto mb-3 mt-2 h-2.5 w-5 shrink-0 text-accent" fill="currentColor"><path d="M12 0l4 6-4 6-4-6z" /><circle cx="2.5" cy="6" r="1.3" /><circle cx="21.5" cy="6" r="1.3" /></svg>
                 </>}
                 {style !== "folio" && (
-                  <div aria-hidden className={cn("relative -mb-3 shrink-0 font-display text-[92px] font-semibold leading-[0.8]", style === "aurora" ? "text-accent" : "opacity-45")}>“</div>
+                  <div aria-hidden className={cn("relative -mb-3 shrink-0 font-serif text-[92px] font-semibold leading-[0.8]", style === "aurora" ? "text-accent" : "opacity-45")}>“</div>
                 )}
                 <div ref={box} className={cn("relative flex min-h-0 flex-1 flex-col overflow-hidden", style === "folio" ? "justify-center text-center" : "justify-start pt-1")}>
-                  <div ref={text} className={cn("text-pretty", style === "aurora" ? "font-serif" : "font-display")} style={{ lineHeight: 1.42, fontWeight: style === "ink" ? 560 : 480 }}>
+                  {/* the reading serif, not the display face: it carries every IAST diacritic (Kṛṣṇa, Bhīṣma) cleanly at any weight */}
+                  <div ref={text} className="text-pretty font-serif" style={{ lineHeight: 1.42, fontWeight: style === "ink" ? 600 : style === "folio" ? 500 : 450 }}>
                     {style === "folio" ? `“${shown}”` : shown}
                   </div>
                 </div>
@@ -223,7 +224,7 @@ export default function QuoteCard({ quote, title, url, onClose }: { quote: strin
                   <div className="relative mt-4 shrink-0 text-center">
                     <div className="mx-auto mb-3 h-px w-14 bg-accent/55" />
                     <div className="font-sans text-[11px] font-semibold uppercase tracking-[0.26em] text-accent">{clip(title || SITE, 70)}</div>
-                    <div className="mt-2 font-display text-[13px] font-semibold tracking-tight text-ink">{SITE}</div>
+                    <div className="mt-2 font-serif text-[13.5px] font-semibold tracking-tight text-ink">{SITE}</div>
                     <div className="mt-0.5 truncate font-sans text-[8.5px] tracking-wide text-faint">{where}</div>
                   </div>
                 ) : (
@@ -233,7 +234,7 @@ export default function QuoteCard({ quote, title, url, onClose }: { quote: strin
                       <div className="mt-0.5 font-serif text-[15px] font-semibold leading-snug">{clip(title || SITE, 70)}</div>
                       <div className={cn("mt-0.5 truncate font-sans text-[8.5px] tracking-wide", style === "aurora" ? "text-faint" : "opacity-70")}>{where}</div>
                     </div>
-                    <div className={cn("shrink-0 font-display text-[15px] font-semibold tracking-tight", style === "aurora" && "text-accent")}>{SITE}</div>
+                    <div className={cn("shrink-0 font-serif text-[15px] font-semibold tracking-tight", style === "aurora" && "text-accent")}>{SITE}</div>
                   </div>
                 )}
               </div>

@@ -12,7 +12,7 @@ import { BookmarkButton } from "@/components/BookmarkButton";
 import { Inline, VerseRef } from "@/components/RichText";
 import { KgNotice } from "@/features/kg/KgNotice";
 import { conceptShard, kgTo, kgUrl, useConcept, useKgManifest, type Concept, type KgKind, type KgSrc } from "@/lib/kg";
-import { HBars, KIND, KIND_ORDER, KgPreparing, Section, YearChart, human, pill, relWords, useSize, useSrcInfo, type SrcInfo } from "./shared";
+import { HBars, KIND, KIND_ORDER, KgPreparing, Section, YearChart, human, pill, relPhrase, relWords, useSize, useSrcInfo, type SrcInfo } from "./shared";
 
 const VERSE_CHIP = "inline-flex items-center rounded-full border border-line bg-surface px-2.5 py-0.5 text-xs text-ink no-underline hover:border-accent hover:text-accent";
 
@@ -100,14 +100,15 @@ export default function ConceptPage() {
       </Section>
 
       {c.related?.length > 0 && (
-        <Section title="Related concepts" hint="Click a concept to move the map there">
+        <Section title="Related concepts" hint="Click a concept to re-centre on it · the link names come from the extraction and carry no direction">
           <div className="card grid gap-4 p-4 sm:p-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
             <EgoGraph key={c.id} concept={c} />
             <ul className="scrollbar-thin max-h-[520px] space-y-0.5 overflow-y-auto pr-1">
               {c.related.map(([rid, label, rel]) => (
                 <li key={rid}>
                   <Link to={kgTo.concept(rid)} className="group flex items-baseline justify-between gap-3 rounded-lg px-2 py-1.5 text-sm hover:bg-raised">
-                    <span className="min-w-0"><span className="text-faint">{c.label} {relWords(rel)} </span><span className="font-medium text-ink group-hover:text-accent">{label}</span></span>
+                    <span className="min-w-0 truncate font-medium text-ink group-hover:text-accent">{label}</span>
+                    <span className="shrink-0 text-xs text-faint">{relWords(rel)}</span>
                   </Link>
                 </li>
               ))}
@@ -233,7 +234,7 @@ function EgoGraph({ concept }: { concept: Concept }) {
           const on = hot === n.id || (!hot && hotRel === n.rel); const dimmed = (hot && hot !== n.id) || (!hot && hotRel && hotRel !== n.rel);
           const text = n.label.length > maxChars ? `${n.label.slice(0, Math.max(3, maxChars - 1))}…` : n.label;
           return (
-            <motion.g key={n.id} role="link" tabIndex={0} aria-label={`${concept.label} ${relWords(n.rel)} ${n.label}. Open ${n.label}.`} className="cursor-pointer outline-none"
+            <motion.g key={n.id} role="link" tabIndex={0} aria-label={`${n.label}: ${relPhrase(n.rel)}. Open this concept.`} className="cursor-pointer outline-none"
               initial={reduce ? false : { opacity: 0 }} animate={{ opacity: dimmed ? 0.35 : 1 }} transition={{ duration: 0.25, delay: reduce || hot || hotRel ? 0 : Math.min(0.5, i * 0.015) }}
               onClick={() => navigate(kgTo.concept(n.id))} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); navigate(kgTo.concept(n.id)); } }}
               onPointerEnter={() => setHot(n.id)} onFocus={() => setHot(n.id)} onBlur={() => setHot(null)}>
@@ -251,7 +252,7 @@ function EgoGraph({ concept }: { concept: Concept }) {
         </g>
       </svg>
       <p className="min-h-[1.5rem] text-center text-sm text-muted" aria-live="polite">
-        {active ? <><span className="text-ink">{concept.label}</span> {relWords(active.rel)} <span className="font-medium text-ink">{active.label}</span></> : "Hover or focus a concept to see how it is related."}
+        {active ? <><span className="font-medium text-ink">{concept.label}</span> and <span className="font-medium text-ink">{active.label}</span> · {relPhrase(active.rel)}</> : "Hover or focus a concept to see how it is linked."}
       </p>
       <ul className="mt-2 flex flex-wrap justify-center gap-1.5" aria-label="Kinds of relation">
         {groups.map((g) => (
