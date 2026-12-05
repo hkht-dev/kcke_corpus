@@ -1,0 +1,990 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LTR_19770802_EMBASSY_OF_THE_USA_001",
+    "source_type": "letter",
+    "source_type_confidence_score_percent": 100,
+    "extraction_version": "KCKE_Letters_Complete_Prompt_v1_0",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "whole_letter_is_the_unit": true,
+      "target_letter_id": "LTR_19770802_EMBASSY_OF_THE_USA_001",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "whole_letter_is_the_unit_no_external_context_used"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_model_claimed": "KCKE_Extraction_Agent",
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "C:\\Users\\User\\AppData\\Local\\Packages\\Claude_pzs8sxrjxfjjc\\LocalCache\\Roaming\\Claude\\claude-code\\2.1.304\\aed62990b91e\\claude.exe",
+    "extraction_corpus": "letters",
+    "source_manifest": "letter_extraction_ready_manifest",
+    "unit_id": "LTR_19770802_EMBASSY_OF_THE_USA_001",
+    "extracted_at": "2026-10-22T00:34:51"
+  },
+  "source_record": {
+    "source_id": "LTR_19770802_EMBASSY_OF_THE_USA_001",
+    "letter_id": "LTR_19770802_EMBASSY_OF_THE_USA_001",
+    "title": "Letter to Embassy of the USA, 2 August 1977",
+    "extraction_unit_type": "letter",
+    "recipient_name": "Embassy of the USA",
+    "recipient_role_as_stated_in_letter": "government_or_official",
+    "recipient_address": null,
+    "date_written": "1977-08-02",
+    "place_written": "Vrndavana",
+    "salutation": "Dear Sir,",
+    "closing_signature": "A.C. Bhaktivedanta Swami",
+    "has_postscript": false,
+    "is_reply_to_previous_correspondence": false,
+    "letter_purpose_type": "financial_or_legal",
+    "letter_purpose_confidence_score_percent": 90,
+    "topics_addressed": [
+      "immigration / registration card renewal",
+      "planned travel to the United States"
+    ],
+    "sequence_in_source_file": null,
+    "multiple_letters_in_input_detected": false,
+    "author_attribution": "A.C. Bhaktivedanta Swami Prabhupada",
+    "section_type": "letter_body",
+    "language": "en",
+    "edition_or_collection": null,
+    "source_path_or_reference": "LTR_19770802_EMBASSY_OF_THE_USA_001",
+    "canonical_source_reference": "Letter to Embassy of the USA, 2 August 1977 (Vrndavana)",
+    "raw_text_ref": "LTR_19770802_EMBASSY_OF_THE_USA_001_body",
+    "verification_status": "verified",
+    "authority_code": "P0D",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_personal_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "very_high",
+    "requires_context_check": true,
+    "requires_source_backing": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "unknown",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "letter",
+    "letter_id": "LTR_19770802_EMBASSY_OF_THE_USA_001",
+    "recipient_name": "Embassy of the USA",
+    "date_iso": "1977-08-02",
+    "place_written": "Vrndavana",
+    "author_attribution": "A.C. Bhaktivedanta Swami Prabhupada",
+    "sequence_index": null,
+    "boundary_type": "whole_letter",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "NOT_AVAILABLE",
+    "char_start": null,
+    "char_end": null,
+    "letter_text": "Dear Sir, I left the United States of America in July of 1976. As I am planning to go to the United States shortly, and as over one year has passed since I was last there, I am requesting your good office to extend the validity of my Registration Card for another year. Thanking you. Yours faithfully, A.C. Bhaktivedanta Swami ACBS/tkg",
+    "verse_refs": [],
+    "letter_discussed_refs": [],
+    "letter_basis_type": "general_teaching",
+    "letter_occasion_role": "none",
+    "letter_basis_refs": [],
+    "basis_ref_confidence_score_percent": 0,
+    "speaker_turns": [],
+    "letter_text_ref": "LTR_19770802_EMBASSY_OF_THE_USA_001_body",
+    "paragraphs": [
+      {
+        "paragraph_id": "LTR_19770802_EMBASSY_OF_THE_USA_001_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "I left the United States of America in July of 1976. As I am planning to go to the United States shortly, and as over one year has passed since I was last there, I am requesting your good office to extend the validity of my Registration Card for another year. Thanking you.",
+        "source_text_reference": "I left the United States of America in July of 1976. As I am planning to go to the United States shortly, and as over one year has passed since I was last there, I am requesting your good office to extend the validity of my Registration Card for another year.",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LTR_19770802_EMBASSY_OF_THE_USA_001_LETTER",
+      "node_type": "Other",
+      "label": "Letter to Embassy of the USA, 2 August 1977",
+      "work_id": "PRABHUPADA_LETTERS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001"
+      ],
+      "parent_node_id": null,
+      "source_text_reference": "I left the United States of America in July of 1976.",
+      "canonical_source_reference": "Letter to Embassy of the USA, 2 August 1977",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 100,
+      "confidence_band": "high",
+      "confidence_reason": "Letter identity and body directly supplied.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "source_structure_node_id": "LTR_19770802_EMBASSY_OF_THE_USA_001_BODY",
+      "node_type": "Other",
+      "label": "Letter body",
+      "work_id": "PRABHUPADA_LETTERS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001"
+      ],
+      "parent_node_id": "LTR_19770802_EMBASSY_OF_THE_USA_001_LETTER",
+      "source_text_reference": "As I am planning to go to the United States shortly, and as over one year has passed since I was last there, I am requesting your good office to extend the validity of my Registration Card for another year.",
+      "canonical_source_reference": "Letter to Embassy of the USA, 2 August 1977 — body",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 100,
+      "confidence_band": "high",
+      "confidence_reason": "Body text directly supplied.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LTR_19770802_EMBASSY_OF_THE_USA_001_IC_001",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "I left the United States of America in July of 1976. As I am planning to go to the United States shortly, and as over one year has passed since I was last there, I am requesting your good office to extend the validity of my Registration Card for another year.",
+      "english_rendering_for_retrieval": "Prabhupada informs the US Embassy that he left the USA in July 1976, plans to return shortly, and requests extension of his Registration Card's validity for another year.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001"
+      ],
+      "parent_ref": "LTR_19770802_EMBASSY_OF_THE_USA_001_BODY",
+      "parent_paragraph_id": "LTR_19770802_EMBASSY_OF_THE_USA_001_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "I left the United States of America in July of 1976. As I am planning to go to the United States shortly, and as over one year has passed since I was last there, I am requesting your good office to extend the validity of my Registration Card for another year.",
+      "source_text_reference": "As I am planning to go to the United States shortly, and as over one year has passed since I was last there, I am requesting your good office to extend the validity of my Registration Card for another year.",
+      "summary": "An administrative request to the US Embassy to extend the validity of Prabhupada's Registration Card for a further year, grounded on his having left the USA in July 1976 and his intention to return shortly.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Administration",
+        "Travel"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001_CL_001",
+        "LTR_19770802_EMBASSY_OF_THE_USA_001_CL_002",
+        "LTR_19770802_EMBASSY_OF_THE_USA_001_CL_003"
+      ],
+      "relationship_ids": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001_REL_001",
+        "LTR_19770802_EMBASSY_OF_THE_USA_001_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Request and supporting facts stated directly; exact source reference preserved.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [],
+  "concept_nodes": [
+    {
+      "concept_id": "LTR_19770802_EMBASSY_OF_THE_USA_001_Concept_RegistrationCard",
+      "label": "Registration Card",
+      "type": "domain_concept",
+      "aliases": [
+        "Registration Card"
+      ],
+      "sanskrit_labels": [],
+      "description": "An official registration/immigration document whose validity Prabhupada asks the US Embassy to extend for another year.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001_INS_001"
+      ],
+      "domain_tags": [
+        "Administration",
+        "Travel"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term explicitly named in the letter.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "LTR_19770802_EMBASSY_OF_THE_USA_001_Concept_EmbassyUSA",
+      "label": "Embassy of the USA",
+      "type": "person",
+      "aliases": [
+        "US Embassy",
+        "Embassy of the United States"
+      ],
+      "sanskrit_labels": [],
+      "description": "The United States embassy office addressed as recipient of the request to extend the Registration Card.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001_INS_001"
+      ],
+      "domain_tags": [
+        "Administration"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Recipient identity from letter metadata and salutation ('Dear Sir').",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "LTR_19770802_EMBASSY_OF_THE_USA_001_Concept_USA",
+      "label": "United States of America",
+      "type": "place",
+      "aliases": [
+        "United States",
+        "USA"
+      ],
+      "sanskrit_labels": [],
+      "description": "The country Prabhupada left in July 1976 and plans to return to shortly.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Travel"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Place explicitly named in the letter.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "LTR_19770802_EMBASSY_OF_THE_USA_001_Person_Bhaktivedanta",
+      "label": "A.C. Bhaktivedanta Swami",
+      "type": "person",
+      "aliases": [
+        "A.C. Bhaktivedanta Swami Prabhupada",
+        "ACBS"
+      ],
+      "sanskrit_labels": [],
+      "description": "The author of the letter, requesting extension of his Registration Card and planning to travel to the USA.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001_INS_001"
+      ],
+      "domain_tags": [
+        "Travel"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Author/signatory of the letter.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LTR_19770802_EMBASSY_OF_THE_USA_001_CL_001",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "I left the United States of America in July of 1976.",
+      "english_rendering_for_retrieval": "Prabhupada left the United States in July 1976.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001"
+      ],
+      "claim_text": "The author left the United States of America in July of 1976.",
+      "claim_type": "historical",
+      "source_text_reference": "I left the United States of America in July of 1976.",
+      "basis_chunk_ids": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001_IC_001"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001_EV_001"
+      ],
+      "domain_tags": [
+        "Travel"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Directly and clearly stated personal/historical fact.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LTR_19770802_EMBASSY_OF_THE_USA_001_CL_002",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "As I am planning to go to the United States shortly",
+      "english_rendering_for_retrieval": "Prabhupada plans to travel to the United States shortly.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001"
+      ],
+      "claim_text": "The author is planning to go to the United States shortly.",
+      "claim_type": "historical",
+      "source_text_reference": "As I am planning to go to the United States shortly",
+      "basis_chunk_ids": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001_IC_001"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001_EV_001"
+      ],
+      "domain_tags": [
+        "Travel"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated intention.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LTR_19770802_EMBASSY_OF_THE_USA_001_CL_003",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "over one year has passed since I was last there",
+      "english_rendering_for_retrieval": "More than one year has passed since Prabhupada was last in the USA.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001"
+      ],
+      "claim_text": "Over one year has passed since the author was last in the United States.",
+      "claim_type": "historical",
+      "source_text_reference": "over one year has passed since I was last there",
+      "basis_chunk_ids": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001_IC_001"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001_EV_001"
+      ],
+      "domain_tags": [
+        "Travel"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; forms the stated basis for the request.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LTR_19770802_EMBASSY_OF_THE_USA_001_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001"
+      ],
+      "source_node_id": "LTR_19770802_EMBASSY_OF_THE_USA_001_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "APPLIES_TO",
+      "target_node_id": "LTR_19770802_EMBASSY_OF_THE_USA_001_Concept_EmbassyUSA",
+      "target_node_type": "concept_node",
+      "source_text_reference": "I am requesting your good office to extend the validity of my Registration Card for another year.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001_EV_002"
+      ],
+      "domain_tags": [
+        "Administration"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Request is addressed directly to the embassy office.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19770802_EMBASSY_OF_THE_USA_001_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001"
+      ],
+      "source_node_id": "LTR_19770802_EMBASSY_OF_THE_USA_001_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "CONCERNS",
+      "target_node_id": "LTR_19770802_EMBASSY_OF_THE_USA_001_Concept_RegistrationCard",
+      "target_node_type": "concept_node",
+      "source_text_reference": "to extend the validity of my Registration Card for another year",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001_EV_002"
+      ],
+      "domain_tags": [
+        "Administration"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "The request's object is the Registration Card.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19770802_EMBASSY_OF_THE_USA_001_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001"
+      ],
+      "source_node_id": "LTR_19770802_EMBASSY_OF_THE_USA_001_Person_Bhaktivedanta",
+      "source_node_type": "concept_node",
+      "relationship_type": "PLANS_TRAVEL_TO",
+      "target_node_id": "LTR_19770802_EMBASSY_OF_THE_USA_001_Concept_USA",
+      "target_node_type": "concept_node",
+      "source_text_reference": "As I am planning to go to the United States shortly",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001_EV_001"
+      ],
+      "domain_tags": [
+        "Travel"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Stated travel intention of the author to the USA.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb; scoped to this situational statement, not a universal claim.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19770802_EMBASSY_OF_THE_USA_001_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001"
+      ],
+      "source_node_id": "LTR_19770802_EMBASSY_OF_THE_USA_001_IC_001",
+      "source_node_type": "semantic_chunk",
+      "relationship_type": "ASSERTS",
+      "target_node_id": "LTR_19770802_EMBASSY_OF_THE_USA_001_CL_001",
+      "target_node_type": "claim_node",
+      "source_text_reference": "I left the United States of America in July of 1976.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001_EV_001"
+      ],
+      "domain_tags": [
+        "Travel"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Chunk directly asserts the historical claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LTR_19770802_EMBASSY_OF_THE_USA_001_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "I left the United States of America in July of 1976. As I am planning to go to the United States shortly, and as over one year has passed since I was last there",
+      "canonical_source_reference": "Letter to Embassy of the USA, 2 August 1977",
+      "raw_text_pointer": "LTR_19770802_EMBASSY_OF_THE_USA_001_P001",
+      "short_evidence_phrase": "left USA July 1976; planning to return; over one year passed",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring of the letter body.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "LTR_19770802_EMBASSY_OF_THE_USA_001_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "I am requesting your good office to extend the validity of my Registration Card for another year.",
+      "canonical_source_reference": "Letter to Embassy of the USA, 2 August 1977",
+      "raw_text_pointer": "LTR_19770802_EMBASSY_OF_THE_USA_001_P001",
+      "short_evidence_phrase": "request to extend Registration Card validity for another year",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring of the letter body.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "scriptural_source_nodes": [],
+  "analogies": [],
+  "refuted_views": [],
+  "process_chains": [],
+  "instructions": [
+    {
+      "instruction_id": "LTR_19770802_EMBASSY_OF_THE_USA_001_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001"
+      ],
+      "instruction_scope": "personal",
+      "instruction_type": "other",
+      "instruction": "Requesting the US Embassy's good office to extend the validity of the author's Registration Card for another year, grounded on his having left the USA in July 1976 and his plan to return shortly (over one year having passed since he was last there).",
+      "basis_claim_ids": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001_CL_001",
+        "LTR_19770802_EMBASSY_OF_THE_USA_001_CL_002",
+        "LTR_19770802_EMBASSY_OF_THE_USA_001_CL_003"
+      ],
+      "related_concept_ids": [
+        "LTR_19770802_EMBASSY_OF_THE_USA_001_Concept_RegistrationCard",
+        "LTR_19770802_EMBASSY_OF_THE_USA_001_Concept_EmbassyUSA"
+      ],
+      "source_text_reference": "I am requesting your good office to extend the validity of my Registration Card for another year.",
+      "application_domains": [
+        "immigration_or_legal_correspondence",
+        "travel_arrangements"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 95,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Request explicitly stated; this is a personal administrative request directed to a specific office and is not a general injunction.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "stories_or_events": [],
+  "domain_tags": [
+    "Administration",
+    "Travel"
+  ],
+  "siddhanta_validation_flags": [],
+  "source_gap_report": [
+    {
+      "gap_type": "recipient_metadata",
+      "layer_or_field": "recipient_role / recipient_location",
+      "description": "The input metadata provides recipient role and location as None; role inferred as government_or_official from the salutation and content, location left null.",
+      "impact": "low",
+      "action_required": "confirm_recipient_office_during_review"
+    },
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "scriptural_source_nodes",
+      "description": "The letter is a purely administrative request and quotes no scripture or acarya work.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "analogies",
+      "layer_or_field": "analogies",
+      "description": "No analogy appears in this letter.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "refuted_views",
+      "layer_or_field": "refuted_views",
+      "description": "No misconception is corrected in this letter.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "No ordered or causal sequence is presented beyond a single simple request.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "stories_or_events",
+      "layer_or_field": "stories_or_events",
+      "description": "No narrated incident, episode, or anecdote appears in this letter.",
+      "impact": "none",
+      "action_required": "none"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "RECIPIENT_METADATA_MISSING",
+      "detail": "recipient_role and recipient_location were null/None in the input; role inferred from salutation and content as government_or_official, location left null.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "PERSONAL_INSTRUCTION_SCOPE",
+      "detail": "The single instruction is a personal administrative request to a particular embassy office, scoped to the author and his situation; it is not a general injunction.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "PLANS_TRAVEL_TO used for REL_003 to capture the author's stated travel intention; scoped to the situational statement.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "Input authority_profile asserted can_define_siddhanta true / siddhanta_weight primary_doctrinal; per non-negotiable letter discipline this was overridden to can_define_siddhanta false and siddhanta_weight primary_personal_contextual.",
+      "severity": "medium",
+      "review_required": true
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 1,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 0,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "NOT_APPLICABLE",
+    "citation_occurrence_normalization_status": "NOT_APPLICABLE",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "NOT_APPLICABLE",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "NOT_AVAILABLE",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "NOT_APPLICABLE",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P2_MEDIUM",
+    "lecture_category_detection_status": "NOT_APPLICABLE",
+    "lecture_basis_detection_status": "NOT_APPLICABLE",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "NOT_APPLICABLE",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Non-standard relationship verb PLANS_TRAVEL_TO used and flagged for review."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_letter_link_candidates": [],
+  "emergent_discoveries": {
+    "discovery_summary": "No unrepresentable novelty beyond an administrative/immigration correspondence context, which is noted as an observation only; a formal new-domain proposal is not warranted for a single short request.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": [
+      {
+        "observation_id": "LTR_19770802_EMBASSY_OF_THE_USA_001_OBS_001",
+        "observation": "This is a purely administrative/immigration request to a government office; the registered domains have no dedicated 'Administrative/Legal Correspondence' category, though 'Administration' is used as a tag.",
+        "why_not_captured": "The domain registry is oriented to doctrinal and mission domains, not personal legal/immigration logistics.",
+        "suggested_handling": "new_domain",
+        "source_text_reference": "I am requesting your good office to extend the validity of my Registration Card for another year.",
+        "evidence_span_or_pointer": "LTR_19770802_EMBASSY_OF_THE_USA_001_P001",
+        "confidence_score_percent": 60,
+        "senior_review_required": false,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ]
+  },
+  "id_validation": {
+    "canonical_source_id": "LTR_19770802_EMBASSY_OF_THE_USA_001",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": null
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "REL_003 uses non-standard verb PLANS_TRAVEL_TO"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "none",
+    "senior_review_required": false,
+    "safe_rewording_suggestion": null,
+    "notes": "Administrative letter with no doctrinal content; input authority_profile's can_define_siddhanta=true was overridden to false per letter discipline."
+  },
+  "repair_log": [
+    {
+      "repair_type": "AUTHORITY_RESTORED_FROM_MANIFEST",
+      "detail": "39 authority field(s) on LTR_19770802_EMBASSY_OF_THE_USA_001 were replaced with the manifest's authority_profile (P0D). Observed values: {\"semantic_chunks.siddhanta_weight\": [\"primary_personal_contextual\"], \"semantic_chunks.can_define_siddhanta\": [\"False\"], \"claim_nodes.siddhanta_weight\": [\"primary_personal_contextual\"], \"claim_nodes.can_define_siddhanta\": [\"False\"], \"concept_nodes.siddhanta_weight\": [\"primary_personal_contextual\"], \"concept_nodes.can_define_siddhanta\": [\"False\"], \"relationship_records.siddhanta_weight\": [\"primary_personal_contextual\"], \"relationship_records.can_define_siddhanta\": [\"False\"], \"instructions.siddhanta_weight\": [\"primary_personal_contextual\"]}",
+      "repaired_by": "extract_prose_letters_session.enforce_authority",
+      "repaired_at": "2026-10-22T00:34:51"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Confirm the exact embassy office/location of the recipient during review."
+    ],
+    "minor_improvements": [
+      "Consider a registry-standard verb for the travel-intention relationship."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "excellent",
+    "recommended_action": "approve_for_staging"
+  }
+}
