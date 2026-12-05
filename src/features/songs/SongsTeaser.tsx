@@ -33,7 +33,7 @@ export function SongsTeaser({ className }: { className?: string }) {
           {idx.data ? `All ${nf(idx.data.total)} songs` : "Open the songbook"} <ArrowRight className="size-4" />
         </Link>
       </div>
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         {idx.isLoading && [0, 1, 2].map((i) => <div key={i} className="card h-36 animate-pulse bg-raised/50" aria-hidden="true" />)}
         {picks.map((s) => (
           <Link key={s.id} to={songTo.song(s.id)} className="card group flex min-h-36 flex-col justify-between p-5 outline-none transition-colors hover:border-accent/60 focus-visible:border-accent">

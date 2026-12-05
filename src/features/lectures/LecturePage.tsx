@@ -557,7 +557,7 @@ export default function LecturePage() {
                 The second file of a recording has no extraction of its own — it shows the one made from the first file — so the
                 panel waits for the index, which says whether this is such a file (and never asks for a file that does not exist). */}
             {(map.data || map.isError) && <KnowledgePanel kind="l" id={stub?.dupOf ?? id} className="mt-8" />}
-            <nav aria-label="Previous and next talk" className="mt-6 grid gap-3 sm:grid-cols-2">
+            <nav aria-label="Previous and next talk" className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {before ? (
                 <Link to={to.lecture(before.id)} className="card group p-4 transition-colors hover:border-accent">
                   <div className="flex items-center gap-1.5 font-sans text-[11px] font-semibold uppercase tracking-widest text-faint"><ArrowLeft className="size-3.5" />Earlier talk</div>

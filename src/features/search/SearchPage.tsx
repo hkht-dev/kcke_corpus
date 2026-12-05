@@ -314,7 +314,7 @@ export default function SearchPage() {
         )}
       </div>
 
-      <div className="mt-4 grid gap-8 lg:grid-cols-[17rem_minmax(0,1fr)]">
+      <div className="mt-4 grid grid-cols-1 gap-8 lg:grid-cols-[17rem_minmax(0,1fr)]">
         <aside className={cn("lg:block", showFilters ? "block" : "hidden")} aria-label="Filters">
           <div className="scrollbar-thin lg:sticky lg:top-56 lg:max-h-[calc(100dvh-15rem)] lg:overflow-y-auto lg:pr-2">{facetsPanel}</div>
         </aside>

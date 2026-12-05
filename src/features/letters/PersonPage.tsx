@@ -10,8 +10,7 @@ import { Empty, ErrorState, Loading, Page, PageHeader, Stat, nf } from "@/compon
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { LensBanner, useLensFilter } from "@/features/shell/TimeLens";
 import { ChartTip, Segmented, VirtualGrid } from "./parts";
-import { MONTHS, byDate, dateParts, inLensLoose, isFullDate, letterDate, monthKey, niceDate, plural, snippet, tint, useFilters, useWidth } from "./lib";
-import { activeYears } from "./PeoplePage";
+import { MONTHS, activeYears, byDate, dateParts, inLensLoose, isFullDate, letterDate, monthKey, niceDate, plural, snippet, tint, useFilters, useWidth } from "./lib";
 
 type Item = { kind: "T"; id: string; d: string | null; letter?: LetterStub } | { kind: "L"; id: string; d: string | null; talk?: LectureStub };
 type TypeKey = "all" | "letters" | "talks";

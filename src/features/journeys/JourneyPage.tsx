@@ -150,7 +150,7 @@ function JourneyView({ j, list }: { j: Journey; list: Journey[] }) {
       <PageHeader crumbs={[{ label: "Journeys", to: to.journeys() }, ...(group ? [{ label: group.label, to: to.journeys() }] : []), { label: j.title }]}
         eyebrow={j.family} title={j.title} lede={j.blurb} />
 
-      <div className="grid gap-4 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         {/* progress, call to action, facts */}
         <section aria-label="Progress" className={cn("card flex flex-col gap-5 p-5 sm:p-6", map.pts.length || chart ? "lg:col-span-5" : "lg:col-span-12", complete && "border-accent/50")}>
           <div className="flex items-center gap-4">
@@ -265,7 +265,7 @@ function JourneyView({ j, list }: { j: Journey; list: Journey[] }) {
       )}
 
       {(before || after) && (
-        <nav aria-label="Neighbouring journeys" className="mt-10 grid gap-3 sm:grid-cols-2">
+        <nav aria-label="Neighbouring journeys" className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {before ? <Neighbour j={before} dir="prev" /> : <span className="hidden sm:block" />}
           {after && <Neighbour j={after} dir="next" />}
         </nav>

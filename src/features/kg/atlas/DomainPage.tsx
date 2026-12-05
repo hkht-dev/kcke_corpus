@@ -67,7 +67,7 @@ export default function DomainPage() {
         ))}
       </dl>
 
-      <div className="mt-3 grid gap-3 lg:grid-cols-2">
+      <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-2">
         <div className="card p-4 sm:p-5">
           <h2 className="mb-3 text-sm font-semibold text-ink">Where it is discussed <span className="font-normal text-muted">· tagged passages by kind of source</span></h2>
           <HBars unit="tagged passages" rows={kinds.map(({ k, n }) => ({ key: k, label: KIND[k as KgKind].many, value: n, color: KIND[k as KgKind].css }))} />
@@ -109,7 +109,7 @@ export default function DomainPage() {
             </div>
           )}
           {others.length > 0 && (
-            <ul className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
+            <ul className="grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-2">
               {others.map((s, i) => { const x = info(s); return (
                 <li key={`${s[1]}-${s[2]}-${i}`} className="min-w-0">
                   <Link to={x.href} className="group flex items-baseline gap-2.5 rounded-lg px-2 py-1.5 hover:bg-raised">

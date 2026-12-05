@@ -201,7 +201,7 @@ function Provenance({ song, className }: { song: RawSong; className?: string }) 
   return (
     <aside aria-label="Provenance" className={cn("card border-accent/30 p-5", className)}>
       <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent"><ShieldCheck className="size-4" /> Provenance</div>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {row("Lyric", lp.authority_code,
           <>{lyricWho}{lp.author_attributed_marker ? " (attributed)" : ""}</>,
           <>{[humanize(lp.siddhanta_weight), lp.verification_status && `verification: ${humanize(lp.verification_status)}`].filter(Boolean).join(" · ")}</>)}
@@ -285,7 +285,7 @@ function StanzaBlock({ s, view, wfw, canon, sourceUrl, sing }: { s: Stanza; view
         <span className="h-px min-w-6 flex-1 bg-line/70" />
         {refs.map((r) => <VerseRef key={r} id={r} className="text-sm">{verseLabel(r)}</VerseRef>)}
       </div>
-      <div className={cn("grid gap-6", two && "lg:grid-cols-2 lg:gap-12")}>
+      <div className={cn("grid grid-cols-1 gap-6", two && "lg:grid-cols-2 lg:gap-12")}>
         {showLyric && (lyric.length > 0 || lyricMissing) && (
           <div>
             {lyric.length > 0 ? <Lines lines={lyric} /> : (

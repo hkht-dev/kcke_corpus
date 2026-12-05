@@ -46,7 +46,7 @@ export default function LoginPage() {
               ? "Signing out also removes what was saved for reading on this device (offline books and cached pages). Everything in your account stays."
               : "What you had read on this device has been merged into your account."}
           </p>
-          <div className="mt-5 grid gap-2 sm:grid-cols-2">
+          <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
             <Link to="/me" className={primary}>Go to my reading</Link>
             <button type="button" className={secondary} disabled={leaving} onClick={() => { setLeaving(true); void signOut().finally(() => setLeaving(false)); }}>
               <LogOut aria-hidden className="size-4" />{leaving ? "Signing out…" : "Sign out"}

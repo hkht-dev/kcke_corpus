@@ -42,14 +42,14 @@ export function PrevNext({ prev, next, pending, className }: { prev?: Step | nul
   const sub = "block max-w-full truncate text-sm text-muted";
   if (pending) {
     return (
-      <div aria-hidden className={cn("mt-12 grid gap-3 sm:grid-cols-2", className)}>
+      <div aria-hidden className={cn("mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2", className)}>
         {[0, 1].map((i) => <div key={i} className={cn("card flex min-h-20 flex-col justify-center gap-2 p-4", i === 1 && "sm:items-end")}><span className="skeleton h-3 w-16" /><span className="skeleton h-5 w-28" /></div>)}
       </div>
     );
   }
   if (!prev && !next) return null;
   return (
-    <nav aria-label="Previous and next" className={cn("mt-12 grid gap-3 sm:grid-cols-2", className)}>
+    <nav aria-label="Previous and next" className={cn("mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2", className)}>
       {prev ? (
         <Link to={prev.href} rel="prev" className={cell}>
           <span className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-faint"><ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" />Previous</span>

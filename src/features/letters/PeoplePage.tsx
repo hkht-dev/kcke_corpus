@@ -9,14 +9,10 @@ import { cn } from "@/lib/cn";
 import { Empty, ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
 import { LensBanner, useLensFilter } from "@/features/shell/TimeLens";
 import { AzStrip, ChartTip, SearchBox, Segmented, VirtualGrid } from "./parts";
-import { azOf, dateParts, initials, matcher, nameKey, plural, tint, useFilters, useQueryParam, useWidth } from "./lib";
+import { activeYears, azOf, initials, matcher, nameKey, plural, tint, useFilters, useQueryParam, useWidth } from "./lib";
 
 type SortKey = "letters" | "talks" | "name";
 const SORTS: { value: SortKey; label: string }[] = [{ value: "letters", label: "Most letters" }, { value: "talks", label: "Most talks" }, { value: "name", label: "A–Z" }];
-export const activeYears = (p: { first: string | null; last: string | null }) => {
-  const a = dateParts(p.first)?.y, b = dateParts(p.last)?.y;
-  return a && b ? (a === b ? String(a) : `${a}–${b}`) : a || b ? String(a ?? b) : null;
-};
 
 export default function PeoplePage() {
   const people = usePeople();
@@ -121,7 +117,7 @@ function PeopleBubbles({ people }: { people: PersonStub[] }) {
         <h2 className="font-display text-xl font-semibold text-ink sm:text-2xl">The circle of correspondents</h2>
         <p className="mt-1 max-w-2xl text-sm text-muted">The {top.length} people who received the most letters. Each bubble's area is the number of letters; select one to meet the person.</p>
       </div>
-      <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,620px)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,620px)_minmax(0,1fr)]">
         <div ref={ref} className="relative mx-auto w-full max-w-[620px]">
           {size > 0 && (
             <svg width={size} height={size} role="group" aria-label={`Bubble chart of the ${top.length} most frequent recipients of letters`} className="block select-none" onMouseLeave={() => setHover(null)}>

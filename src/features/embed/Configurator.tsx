@@ -132,7 +132,7 @@ export function Configurator({ target, className }: { target: EmbedTarget; class
   const bar = (w: string) => <div className="h-2.5 rounded-full" style={{ width: w, background: host.bar }} />;
 
   return (
-    <div className={cn("grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]", className)}>
+    <div className={cn("grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]", className)}>
       <div className="min-w-0">
         <div className="mb-2 flex items-center justify-between gap-3">
           <div className="text-xs font-semibold uppercase tracking-[0.14em] text-faint">Live preview</div>

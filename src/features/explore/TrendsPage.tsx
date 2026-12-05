@@ -285,12 +285,12 @@ export default function TrendsPage() {
       {stats.isLoading ? <Loading label="Loading corpus statistics…" /> : stats.error || !stats.data ? <ErrorState error={stats.error ?? "stats.json is not available yet"} /> : (
         <div className="space-y-5">
           <Stream rows={rows} pal={pal} />
-          <div className="grid gap-5 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             <YearMini title="Letters per year" sub="Dated letters written each year" pts={rows.map((r) => ({ year: r.year, v: r.letters }))} pal={pal} color={pal.letters} mode="columns" unit="Letters" kind="letters" />
             <YearMini title="Words per year" sub="Words spoken and written each year" pts={rows.map((r) => ({ year: r.year, v: r.words }))} pal={pal} color={pal.lectures} mode="columns" unit="Words" kind="timeline" />
             <YearMini title="The record grows" sub="Cumulative words of dated talks and letters" pts={cum} pal={pal} color={pal.accent} mode="line" unit="Words so far" kind="timeline" />
           </div>
-          <div className="grid gap-5 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
             <Donut title="Authority" sub="Files by authority code" entries={Object.entries(stats.data.authority ?? {})} pal={pal} />
             <Donut title="Verification" sub="Files by verification status" entries={Object.entries(stats.data.verification ?? {})} pal={pal} />
           </div>

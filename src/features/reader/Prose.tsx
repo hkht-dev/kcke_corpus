@@ -29,7 +29,7 @@ export function ProseLibrary() {
       <PageHeader crumbs={[{ label: "Home", to: to.home() }, { label: "Books" }]} eyebrow="The prose books" title="Books"
         lede={books.length ? <><span className="tabular-nums text-ink">{books.length}</span> books, <span className="tabular-nums text-ink">{nf(chapters)}</span> chapters and <span className="tabular-nums text-ink">{compact(words)}</span> words of prose — alongside the <Link to={to.library()} className="text-accent underline decoration-accent/40 underline-offset-4">verse-by-verse scriptures</Link>.</> : undefined} />
       {q.isLoading ? <Loading /> : q.error ? <ErrorState error={q.error} /> : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[...books].sort((a, b) => b.words - a.words).map((b, i) => (
             <motion.div key={b.code} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: Math.min(i, 12) * 0.03 }} whileHover={{ y: -3 }}>
               <Link to={to.proseBook(b.code)} className="card group relative flex h-full min-h-44 flex-col overflow-hidden p-5 transition-colors hover:border-books/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:p-6">

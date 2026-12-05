@@ -151,7 +151,7 @@ export default function GlobePage() {
         ) : undefined} />
       <LensBanner className="mb-4" />
       {error ? <ErrorState error={error} /> : (
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_380px]">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_380px]">
           <div className="card relative overflow-hidden">
             <div ref={setStage} className="relative h-[58vh] min-h-[340px] w-full lg:h-[calc(100vh-330px)] lg:min-h-[460px]" style={{ background: "radial-gradient(ellipse at 50% 40%, var(--raised), var(--surface) 70%)" }}>
               {places.isLoading || world.isLoading ? <div className="absolute inset-0 grid place-items-center"><Loading label="Preparing the globe…" /></div>

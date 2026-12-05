@@ -27,11 +27,14 @@ export default function CalendarHeatmap({ letters, year, onYear }: { letters: Le
   const model = useMemo(() => {
     const rows = new Map<number, Map<number, Bin>>();
     const totals = new Map<number, number>();
-    let offCalendar = 0; let max = 0;
+    const months = new Map<number, number[]>();        // per year: Jan … Dec, then the letters whose month is not recorded
+    let offCalendar = 0; let noYear = 0; let max = 0;
     for (const l of letters) {
       const p = dateParts(l.d);
-      if (!p || p.y < FIRST_YEAR || p.y > LAST_YEAR) { offCalendar++; continue; }
+      if (!p || p.y < FIRST_YEAR || p.y > LAST_YEAR) { offCalendar++; noYear++; continue; }
       totals.set(p.y, (totals.get(p.y) ?? 0) + 1);
+      let mm = months.get(p.y); if (!mm) months.set(p.y, (mm = new Array<number>(13).fill(0)));
+      mm[p.m === null ? 12 : p.m - 1]++;
       if (p.m === null || p.d === null) { offCalendar++; continue; }
       const doy = Math.round((Date.UTC(p.y, p.m - 1, p.d) - Date.UTC(p.y, 0, 1)) / DAY);
       const b = mode === "week" ? Math.floor(doy / 7) : doy;
@@ -42,7 +45,7 @@ export default function CalendarHeatmap({ letters, year, onYear }: { letters: Le
       day.items.push(l); bin.n++;
       if (bin.n > max) max = bin.n;
     }
-    return { rows, totals, offCalendar, max };
+    return { rows, totals, months, offCalendar, noYear, max };
   }, [letters, mode]);
 
   const cols = mode === "week" ? 53 : 366;
@@ -93,7 +96,7 @@ export default function CalendarHeatmap({ letters, year, onYear }: { letters: Le
         <div className="relative" style={{ width: svgW }}>
           {width > 0 && (
             <svg width={svgW} height={height} role="img" className="block select-none"
-              aria-label={`Calendar heatmap of ${nf(letters.length)} letters per ${mode}, ${FIRST_YEAR} to ${LAST_YEAR}${peak ? `. Most letters in ${peak[0]}: ${peak[1]}` : ""}.`}
+              aria-label={`Calendar of letters per ${mode}, ${FIRST_YEAR} to ${LAST_YEAR}: ${nf(letters.length - model.offCalendar)} letters with a full date${model.offCalendar ? `; ${nf(model.offCalendar)} without one are not drawn` : ""}${peak ? `. Most letters in ${peak[0]}: ${nf(peak[1])}` : ""}. The same numbers follow as a table by year and month.`}
               onMouseMove={(e) => { const c = cellAt(e); setHover((h) => (c ? (h && h.y === c.y && h.b === c.b ? h : c) : null)); }}
               onMouseLeave={() => setHover(null)}
               onClick={(e) => { const c = cellAt(e); const bin = c && model.rows.get(c.y)?.get(c.b); if (bin) navigate(to.day(busiest(bin).date)); }}>
@@ -147,6 +150,21 @@ export default function CalendarHeatmap({ letters, year, onYear }: { letters: Le
           )}
         </div>
       </div>
+
+      {/* the same numbers as text: letters per month of every year */}
+      <table className="sr-only">
+        <caption>
+          Letters per month, {FIRST_YEAR} to {LAST_YEAR}: {nf(letters.length - model.noYear)} letters
+          {model.noYear > 0 ? `; ${nf(model.noYear)} more have no year and are not in this table` : ""}.
+        </caption>
+        <thead><tr><th scope="col">Year</th>{MONTHS.map((m) => <th key={m} scope="col">{m}</th>)}<th scope="col">Month not recorded</th><th scope="col">Total</th></tr></thead>
+        <tbody>
+          {YEARS.filter((y) => model.totals.has(y)).map((y) => {
+            const mm = model.months.get(y) ?? [];
+            return <tr key={y}><th scope="row">{y}</th>{mm.map((n, i) => <td key={i}>{n}</td>)}<td>{model.totals.get(y)}</td></tr>;
+          })}
+        </tbody>
+      </table>
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-xs text-muted">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1" aria-label={`Colour scale: letters per ${mode}`}>

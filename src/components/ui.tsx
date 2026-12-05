@@ -98,7 +98,7 @@ export const Loading = ({ label = "Loading…", variant = "spinner", className }
       <Skeleton className="h-3 w-28" />
       <Skeleton className="mt-4 h-10 w-2/3 max-w-xl rounded-xl" />
       <Skeleton className="mt-4 h-4 w-full max-w-2xl" />
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {[0, 1, 2].map((i) => <div key={i} className="card p-5"><Skeleton className="h-4 w-1/2" /><Skeleton className="mt-4" lines={3} /></div>)}
       </div>
     </div>

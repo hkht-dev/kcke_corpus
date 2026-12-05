@@ -93,7 +93,7 @@ export default function PlacePage() {
         <Stat label="Years" value={nf(Object.keys(place.byYear ?? {}).length)} sub={place.first ? `${place.first.slice(0, 4)}–${(place.last ?? place.first).slice(0, 4)}` : undefined} />
       </div>
 
-      <div className="mb-8 grid gap-4 lg:grid-cols-[320px_minmax(0,1fr)]">
+      <div className="mb-8 grid grid-cols-1 gap-4 lg:grid-cols-[320px_minmax(0,1fr)]">
         <div className="card overflow-hidden">
           {hasGeo ? <MiniMap height={280} places={others} activeSlug={place.slug} center={{ lat: place.lat!, lng: place.lng! }} className="rounded-none" unit={TALKS_LETTERS} ariaLabel={`Globe view centred on ${place.name}`} />
             : <div className="grid h-40 place-items-center px-6 text-center text-sm text-faint">This place has not been located on the map yet.</div>}

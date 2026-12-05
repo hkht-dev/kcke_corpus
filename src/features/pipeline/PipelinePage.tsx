@@ -38,7 +38,7 @@ function Headline({ s, scope }: { s: S4Summary; scope: S4Collection | null }) {
   const missingWords = colls.filter((c) => c.folder && c.none > 0).map((c) => `${nf(c.none)} ${SHORT[c.key].toLowerCase()}`).join(" · ");
   const allPending = scope != null && !scope.folder;
   return (
-    <section aria-label="Headline numbers" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <section aria-label="Headline numbers" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       <div className="card p-5 sm:col-span-2">
         <div className="text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-faint">Stage 3 files with their stage 4 extraction</div>
         <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -334,7 +334,7 @@ function LooseEnds({ s, o, scope }: { s: S4Summary; o: S4Orphans; scope: S4Colle
   // what upstream itself says its quarantine labels mean ("orphan = …", "wrong = …"), taken from the batch's README
   const upstreamNotes = [...new Set((o.quarantined.notes ?? []).flatMap((n) => n.text.split("\n")).map((l) => l.trim()).filter((l) => /^[a-z_]+\s+=\s+\S/i.test(l)))].slice(0, 6);
   return (
-    <div className="grid items-start gap-3 lg:grid-cols-2">
+    <div className="grid grid-cols-1 items-start gap-3 lg:grid-cols-2">
       <Fold title="Orphans — stage 4 files without a stage 3 source" count={orphans.length} tone={orphans.length ? "note" : "ok"}>
         {orphans.length === 0 ? "None. Every stage 4 file belongs to a stage 3 file (matched by the id the JSON itself states, not only by its name)."
           : <ul className="space-y-1.5">{orphans.map((x) => <li key={x.folder + x.file}><Mono>{x.folder}/{x.file}</Mono> — {x.reason} · {s4Bytes(x.bytes)}</li>)}</ul>}
@@ -463,7 +463,7 @@ export default function PipelinePage() {
 
       <section aria-labelledby="contents-title" className="mt-12">
         <SectionTitle id="contents-title" eyebrow="Summary statistics" title="Inside stage 4" lede={scope ? undefined : "Totals over the four extracted collections."} />
-        <div className="grid items-start gap-6 xl:grid-cols-2">
+        <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
           <Contents s={s} scope={scope} />
           <Review s={s} scope={scope} />
           <Timeline s={s} scope={scope} />
@@ -481,7 +481,7 @@ export default function PipelinePage() {
         <SectionTitle id="method-title" as="h3" title="How a stage 3 file is linked to its stage 4 file" />
         <div className="card p-4 text-sm text-muted sm:p-5">
           <p>File name rule: <span className="break-all font-mono text-[0.8125rem] text-ink">{s.naming.pattern}</span>. The part ids are the ids the stage 3 JSON itself declares; each stage 4 file is opened and the source it names is compared with its file name.</p>
-          <dl className="mt-3 grid gap-x-6 gap-y-2 sm:grid-cols-[8rem_minmax(0,1fr)]">
+          <dl className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-[8rem_minmax(0,1fr)]">
             {(scope ? [scope.key] : s.order).map((k) => <div key={k} className="contents"><dt className="font-medium text-ink">{s.collections[k].label}</dt><dd>{s.naming.rules[k]}</dd></div>)}
           </dl>
           <p className="mt-3 text-xs text-faint">

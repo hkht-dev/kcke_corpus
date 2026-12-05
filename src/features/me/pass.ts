@@ -58,6 +58,8 @@ export const passProblem = (): string | null => problem;
 export function onPassDenied(fn: (reason: PassResult) => void): void { onDenied = fn; }
 /** True while a pass is held that has not run out. */
 export const hasPass = (): boolean => held !== null && Date.now() < held.expiresAt;
+/** True while a pass is in memory at all — run out or not, it is still sent along with data requests. */
+export const holdsPass = (): boolean => held !== null;
 
 function drop(): void {
   held = null;

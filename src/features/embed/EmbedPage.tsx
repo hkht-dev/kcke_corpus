@@ -187,7 +187,7 @@ export default function EmbedPage() {
 
       <section aria-labelledby="embed-how" className="mt-16">
         <SectionTitle id="embed-how" eyebrow="How it works" title="One quote, one script" />
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
           <ol className="space-y-4">
             {[
               ["Write an ordinary quote", <>Mark a <code className={code}>&lt;blockquote class="vani-embed"&gt;</code> with what you want to show. Whatever you put inside is what readers see without JavaScript, in feed readers and in search results.</>],
@@ -221,7 +221,7 @@ export default function EmbedPage() {
             </div>
           </div>
         </div>
-        <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
           <div className="card p-4 sm:p-5">
             <h3 className="font-semibold text-ink">Pages that load content later</h3>
             <p className="mt-1 text-pretty text-sm leading-relaxed text-muted">The script upgrades the quotes it finds when it loads. If your site inserts posts afterwards (a single-page app, infinite scroll), call it again; quotes that are already cards are left alone.</p>

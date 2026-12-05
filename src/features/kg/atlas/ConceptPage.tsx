@@ -100,7 +100,7 @@ export default function ConceptPage() {
             </div>
           ))}
         </dl>
-        <div className="mt-3 grid gap-3 lg:grid-cols-2">
+        <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-2">
           <div className="card p-4 sm:p-5">
             <h3 className="mb-2 text-sm font-semibold text-ink">Mentions over time <span className="font-normal text-muted">· dated talks and letters, per year</span></h3>
             <YearChart data={c.byYear ?? {}} label={`Mentions of ${c.label} per year`} height={bookRows.length > 9 ? 320 : 220} />
@@ -125,7 +125,7 @@ export default function ConceptPage() {
 
       {c.related?.length > 0 && (
         <Section title="Related concepts" hint="Click a concept to re-centre on it · the link names come from the extraction and carry no direction">
-          <div className="card grid gap-4 p-4 sm:p-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+          <div className="card grid grid-cols-1 gap-4 p-4 sm:p-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
             <EgoGraph key={c.id} concept={c} />
             <div className="min-w-0">
               <ul className="space-y-0.5">
@@ -146,7 +146,7 @@ export default function ConceptPage() {
 
       {c.claims?.length > 0 && (
         <Section title="What is said about it" hint="AI-written summaries of the sources — not quotations. Follow each link to read the original words.">
-          <ul className="grid gap-3 lg:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-3 lg:grid-cols-2">
             {c.claims.map((cl, i) => (
               <li key={i} className="card flex flex-col justify-between gap-3 p-4 sm:p-5">
                 <p className="font-serif text-[17px] leading-relaxed text-ink"><Inline text={cl.t} /></p>
@@ -209,7 +209,7 @@ function SourceGroup({ kind, list, info }: { kind: KgKind; list: KgSrc[]; info: 
       {kind === "v" ? (
         <div className="flex flex-wrap gap-1.5">{shown.map((s, i) => <VerseRef key={`${s[1]}-${i}`} id={s[1]} className={VERSE_CHIP}>{verseLabel(s[1])}</VerseRef>)}</div>
       ) : (
-        <ul className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-2">
           {shown.map((s, i) => { const x = info(s); return (
             <li key={`${s[1]}-${s[2]}-${i}`} className="min-w-0">
               <Link to={x.href} className="group block rounded-lg px-2 py-1.5 hover:bg-raised">

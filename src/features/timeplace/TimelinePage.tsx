@@ -5,7 +5,7 @@
    the same items as links, and records without a full date are listed beside it instead of being left out. */
 import { startTransition, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { brushX, easeCubicInOut, scaleUtc, select, zoom as d3zoom, zoomIdentity, type BrushBehavior, type ZoomBehavior, type ZoomTransform } from "d3";
+import { brushX, easeCubicInOut, easeCubicOut, scaleUtc, select, zoom as d3zoom, zoomIdentity, type BrushBehavior, type ZoomBehavior, type ZoomTransform } from "d3";
 import { ArrowRight, ChevronLeft, ChevronRight, Focus, Maximize2, Minus, Plus } from "lucide-react";
 import { useJourney, useLetters, usePlaces } from "@/lib/data";
 import type { LectureStub, LetterStub, Stay } from "@/lib/types";
@@ -15,8 +15,8 @@ import { cn } from "@/lib/cn";
 import { useTimeLens } from "@/lib/store";
 import { LensBanner, useLensFilter } from "@/features/shell/TimeLens";
 import {
-  DAY, LANES, LetterRow, REGIONS, TalkRow, Toggle, VirtualList, alpha, distanceKm, fmtRange, iconBtn, isIso, isoToMs, laneOfCat, msToIso,
-  partialDate, partialSpan, regionOf, useRecordings, useSize, useThemeColors,
+  DAY, KEY_DATES, LANES, LetterRow, REGIONS, TalkRow, Toggle, VirtualList, alpha, distanceKm, fmtRange, iconBtn, isIso, isoToMs, laneOfCat, msToIso,
+  partialDate, partialSpan, regionOf, useRecordings, useSize, useThemeColors, type KeyDate as KeyDateBase,
 } from "./shared";
 
 const FULL: [number, number] = [Date.UTC(1947, 0, 1), Date.UTC(1978, 0, 1)];
@@ -44,21 +44,12 @@ interface Item { ms: number; day: number; lane: number; stack: number; lec?: Lec
 interface StayX { a: number; b: number; s: Stay; name: string; region: 0 | 1 | 2; geo: { lat: number; lng: number } | null }
 /** What lies between two consecutive stays: a journey when the place changes, otherwise a stretch without dated records. */
 interface Leg { a: number; b: number; from: StayX; to: StayX; move: boolean; km: number | null }
-interface KeyDate { date: string; ms: number; label: string; short: string; from: "biography" | "records" }
+interface KeyDate extends KeyDateBase { ms: number }
 interface Loose { key: string; from: string; to: string; lec?: LectureStub; let?: LetterStub }
 type Hit =
   | { kind: "item"; it: Item } | { kind: "bin"; lane: number; a: number; b: number; n: number } | { kind: "day"; day: number; lane: number; n: number }
   | { kind: "stay"; st: StayX } | { kind: "leg"; leg: Leg } | { kind: "event"; ev: KeyDate } | null;
 
-/** Five dates from the standard biography. They are not records of this collection; the two "first" dates added to them
-    below are read from the indexes. */
-const ANCHORS: Omit<KeyDate, "ms">[] = [
-  { date: "1959-09-17", label: "Accepts sannyāsa in Mathurā", short: "Sannyāsa", from: "biography" },
-  { date: "1965-08-13", label: "Sails from Calcutta aboard the Jaladuta", short: "Jaladuta sails", from: "biography" },
-  { date: "1965-09-17", label: "Lands at Commonwealth Pier, Boston", short: "Lands in Boston", from: "biography" },
-  { date: "1966-07-13", label: "ISKCON is incorporated in New York", short: "ISKCON incorporated", from: "biography" },
-  { date: "1977-11-14", label: "Disappearance in Vṛndāvana", short: "Disappearance", from: "biography" },
-];
 
 function buildItems(talks: LectureStub[], letters: LetterStub[]): Item[] {
   const out: Item[] = [];
@@ -73,10 +64,14 @@ function lowerBound(items: Item[], ms: number) { let lo = 0, hi = items.length; 
 const clampDomain = (d0: number, d1: number): [number, number] => {
   const span = Math.min(FULL[1] - FULL[0], Math.max(MIN_SPAN, d1 - d0));
   let a = (d0 + d1) / 2 - span / 2;
+  if (span <= MIN_SPAN) a = Math.floor((d0 + d1) / 2 / DAY) * DAY;      // at the closest zoom the view is exactly one calendar day
   if (a < FULL[0]) a = FULL[0];
   if (a + span > FULL[1]) a = FULL[1] - span;
   return [a, a + span];
 };
+/** The calendar days at least partly in view, as day numbers (a sliver under five minutes at either edge does not count). */
+const EDGE = 5 * 60_000;
+const viewDays = (r: [number, number]): [number, number] => { const a = Math.floor((r[0] + EDGE) / DAY); return [a, Math.max(a, Math.floor((r[1] - EDGE) / DAY))]; };
 const itemTitle = (it: Item) => (it.lec ? it.lec.t || it.lec.id : `Letter to ${it.let!.to || "unknown recipient"}`);
 const itemHref = (it: Item) => (it.lec ? to.lecture(it.lec.id) : to.letter(it.let!.id));
 const laneWord = (lane: number, n: number) => (n === 1 ? LANES[lane].one : LANES[lane].label).toLowerCase();
@@ -135,7 +130,7 @@ export default function TimelinePage() {
   const journeyCount = useMemo(() => legs.filter((l) => l.move).length, [legs]);
   /** Key dates: the five anchors, plus the first letter and the first talk this collection holds (read from the indexes, whatever the lens). */
   const events = useMemo<KeyDate[]>(() => {
-    const out: KeyDate[] = ANCHORS.map((e) => ({ ...e, ms: isoToMs(e.date) }));
+    const out: KeyDate[] = KEY_DATES.map((e) => ({ ...e, ms: isoToMs(e.date) }));      // from the biography; the two "first" dates below are read from the indexes
     let firstLetter: LetterStub | null = null, firstTalk: LectureStub | null = null;
     for (const l of letters.data ?? []) if (isIso(l.d) && (!firstLetter || l.d < firstLetter.d!)) firstLetter = l;
     for (const l of rec.talks ?? []) if (isIso(l.d) && (!firstTalk || l.d < firstTalk.d!)) firstTalk = l;
@@ -183,6 +178,7 @@ export default function TimelinePage() {
   const zoomRef = useRef<ZoomBehavior<HTMLCanvasElement, unknown> | null>(null);
   const brushRef = useRef<BrushBehavior<unknown> | null>(null);
   const hoverRef = useRef<{ x: number; y: number; hit: Hit } | null>(null);
+  const targetRef = useRef<[number, number] | null>(null);      // where a running fly-to is heading; null when the view is at rest
   const rafRef = useRef(0); const tweenRef = useRef(0); const rangeTimer = useRef(0); const hintTimer = useRef(0); const brushing = useRef(false);
   const labelEls = useRef<(HTMLDivElement | null)[]>([]);
   const S = useRef({ W: 0, H: 0, laneH: 60, items, byDay, stays, legs, events, colors, enabled, labelW: [0, 0, 0, 0, 0] });
@@ -420,22 +416,25 @@ export default function TimelinePage() {
     z.transform(select(cv), zoomIdentity.scale(k).translate(-x0(a), 0));
   }, [x0]);
   const flyTo = useCallback((d0: number, d1: number) => {
+    const moving = targetRef.current !== null;      // a second key press while the view is still moving: carry on at once, no slow start
     cancelAnimationFrame(tweenRef.current);
     const [a0, b0] = domainRef.current; const [a1, b1] = clampDomain(d0, d1);
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) { applyDomain(a1, b1); return; }
-    const start = performance.now(); const dur = 520;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) { targetRef.current = null; applyDomain(a1, b1); return; }
+    targetRef.current = [a1, b1];
+    const start = performance.now(); const dur = moving ? 300 : 520; const ease = moving ? easeCubicOut : easeCubicInOut;
     const step = (now: number) => {
-      const t = Math.min(1, (now - start) / dur), e = easeCubicInOut(t);
+      const t = Math.min(1, (now - start) / dur), e = ease(t);
       // interpolate the span geometrically so zooming feels even
       const span = Math.exp(Math.log(b0 - a0) + (Math.log(b1 - a1) - Math.log(b0 - a0)) * e);
       const mid = (a0 + b0) / 2 + ((a1 + b1) / 2 - (a0 + b0) / 2) * e;
       applyDomain(mid - span / 2, mid + span / 2);
-      if (t < 1) tweenRef.current = requestAnimationFrame(step);
+      if (t < 1) tweenRef.current = requestAnimationFrame(step); else targetRef.current = null;
     };
     tweenRef.current = requestAnimationFrame(step);
   }, [applyDomain]);
-  const zoomBy = (f: number) => { const [a, b] = domainRef.current; const mid = (a + b) / 2, span = (b - a) / f; flyTo(mid - span / 2, mid + span / 2); };
-  const panBy = (f: number) => { const [a, b] = domainRef.current; const d = (b - a) * f; flyTo(a + d, b + d); };
+  // steps add up from where the view is heading, so quick presses (or a held key) are never lost
+  const zoomBy = (f: number) => { const [a, b] = targetRef.current ?? domainRef.current; const mid = (a + b) / 2, span = (b - a) / f; flyTo(mid - span / 2, mid + span / 2); };
+  const panBy = (f: number) => { const [a, b] = targetRef.current ?? domainRef.current; const d = b - a <= 1.5 * DAY ? Math.sign(f) * DAY : (b - a) * f; flyTo(a + d, b + d); };   // day by day at the closest zoom
 
   /* ---- hit testing ---- */
   const hitTest = useCallback((mx: number, my: number): Hit => {
@@ -535,11 +534,16 @@ export default function TimelinePage() {
         tRef.current = e.transform as ZoomTransform;
         const x = tRef.current.rescaleX(x0); const d = x.domain().map(Number) as [number, number];
         domainRef.current = d;
-        if (e.sourceEvent) { hoverRef.current = null; if (tipRef.current) tipRef.current.style.opacity = "0"; cancelAnimationFrame(tweenRef.current); }
+        if (e.sourceEvent) { hoverRef.current = null; if (tipRef.current) tipRef.current.style.opacity = "0"; cancelAnimationFrame(tweenRef.current); targetRef.current = null; }
         schedule();
         if (!brushing.current && brushGRef.current && brushRef.current) select(brushGRef.current).call(brushRef.current.move as never, [x0(d[0]), x0(d[1])]);
         // the React side (header, feed, URL) follows a moment later, as a transition, so it never blocks a frame
         window.clearTimeout(rangeTimer.current); rangeTimer.current = window.setTimeout(() => startTransition(() => setRange(d)), 110);
+      })
+      .on("end", (e) => {      // a wheel or drag that ends at the closest zoom settles on one calendar day
+        if (!e.sourceEvent) return;
+        const [a, b] = domainRef.current; if (b - a > 1.5 * DAY) return;
+        const d = Math.floor((a + b) / 2 / DAY) * DAY; if (Math.abs(a - d) > EDGE || Math.abs(b - d - DAY) > EDGE) flyTo(d, d + DAY);
       });
     zoomRef.current = z; sel.call(z).on("dblclick.zoom", null);
     const onWheel = (e: WheelEvent) => {
@@ -553,7 +557,7 @@ export default function TimelinePage() {
       brushing.current = e.type !== "end";
       const selc = e.selection as [number, number] | null;
       if (!selc) { if (e.type === "end" && brushGRef.current) { const d = domainRef.current; select(brushGRef.current).call(brush.move as never, [x0(d[0]), x0(d[1])]); } return; }
-      cancelAnimationFrame(tweenRef.current);
+      cancelAnimationFrame(tweenRef.current); targetRef.current = null;
       applyDomain(x0.invert(selc[0]).getTime(), x0.invert(selc[1]).getTime());
       if (e.type === "end" && brushGRef.current) { const d = domainRef.current; select(brushGRef.current).call(brush.move as never, [x0(d[0]), x0(d[1])]); }
     });
@@ -565,8 +569,8 @@ export default function TimelinePage() {
     }
     applyDomain(domainRef.current[0], domainRef.current[1]);
     drawOverview();
-    return () => { sel.on(".zoom", null); cv.removeEventListener("wheel", onWheel); cancelAnimationFrame(tweenRef.current); window.clearTimeout(rangeTimer.current); window.clearTimeout(hintTimer.current); };
-  }, [W, H, x0, schedule, applyDomain, drawOverview]);
+    return () => { sel.on(".zoom", null); cv.removeEventListener("wheel", onWheel); cancelAnimationFrame(tweenRef.current); targetRef.current = null; window.clearTimeout(rangeTimer.current); window.clearTimeout(hintTimer.current); };
+  }, [W, H, x0, schedule, applyDomain, drawOverview, flyTo]);
   useEffect(() => { schedule(); drawOverview(); }, [items, stays, legs, events, colors, enabled, laneH, schedule, drawOverview]);
   useEffect(() => { let live = true; void document.fonts?.ready.then(() => { if (live) { schedule(); drawOverview(); } }); return () => { live = false; }; }, [schedule, drawOverview]);
   useEffect(() => () => { cancelAnimationFrame(rafRef.current); rafRef.current = 0; }, []);
@@ -577,19 +581,20 @@ export default function TimelinePage() {
     const isFull = range[0] <= FULL[0] + DAY / 2 && range[1] >= FULL[1] - DAY / 2;
     const next = new URLSearchParams(window.location.search);
     next.delete("year");      // the alias has been turned into the period by now; from/to carry it from here on
-    if (isFull) { next.delete("from"); next.delete("to"); } else { next.set("from", msToIso(range[0])); next.set("to", msToIso(Math.max(range[0], range[1] - DAY))); }
+    if (isFull) { next.delete("from"); next.delete("to"); } else { const [d0, d1] = viewDays(range); next.set("from", msToIso(d0 * DAY)); next.set("to", msToIso(d1 * DAY)); }
     if (lanesKey) next.set("types", lanesKey); else next.delete("types");
     if (next.toString() !== new URLSearchParams(window.location.search).toString()) setParams(next, { replace: true, preventScrollReset: true });
   }, [range, lanesKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /* ---- what is in view ---- */
-  const fromIso = msToIso(range[0]), toIso = msToIso(Math.max(range[0], range[1] - DAY));
+  const [day0, day1] = viewDays(range);
+  const fromIso = msToIso(day0 * DAY), toIso = msToIso(day1 * DAY);
   const feed = useMemo(() => {
-    const i0 = lowerBound(items, Math.floor(range[0] / DAY) * DAY), i1 = lowerBound(items, range[1]);
+    const i0 = lowerBound(items, day0 * DAY), i1 = lowerBound(items, (day1 + 1) * DAY);
     const out: Item[] = []; const counts = [0, 0, 0, 0, 0];
     for (let i = i0; i < i1; i++) { const it = items[i]; counts[it.lane]++; if (enabled[it.lane]) out.push(it); }
     return { list: out, counts };
-  }, [items, range, enabled]);
+  }, [items, day0, day1, enabled]);
   const looseHere = useMemo(() => loose.dated.filter((p) => p.from <= toIso && p.to >= fromIso && enabled[p.lec ? laneOfCat(p.lec.cat) : 0]), [loose, fromIso, toIso, enabled]);
   const jumpNearest = () => {
     if (!items.length) return; const mid = (range[0] + range[1]) / 2; const i = Math.min(items.length - 1, lowerBound(items, mid));
@@ -616,17 +621,18 @@ export default function TimelinePage() {
   const onKey = (e: React.KeyboardEvent<HTMLCanvasElement>) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     const k = e.key;
-    if (k === "ArrowLeft" || k === "ArrowRight") { e.preventDefault(); panBy((k === "ArrowLeft" ? -1 : 1) * (e.shiftKey ? 1 : 0.25)); }
-    else if (k === "PageUp" || k === "PageDown") { e.preventDefault(); panBy(k === "PageUp" ? -1 : 1); }
-    else if (k === "+" || k === "=" || k === "ArrowUp") { e.preventDefault(); zoomBy(2); }
-    else if (k === "-" || k === "_" || k === "ArrowDown") { e.preventDefault(); zoomBy(0.5); }
+    const held = e.repeat;      // a held key repeats about thirty times a second: take small steps then
+    if (k === "ArrowLeft" || k === "ArrowRight") { e.preventDefault(); panBy((k === "ArrowLeft" ? -1 : 1) * (held ? 0.06 : e.shiftKey ? 1 : 0.25)); }
+    else if (k === "PageUp" || k === "PageDown") { e.preventDefault(); panBy((k === "PageUp" ? -1 : 1) * (held ? 0.2 : 1)); }
+    else if (k === "+" || k === "=" || k === "ArrowUp") { e.preventDefault(); zoomBy(held ? 1.12 : 2); }
+    else if (k === "-" || k === "_" || k === "ArrowDown") { e.preventDefault(); zoomBy(held ? 1 / 1.12 : 0.5); }
     else if (k === "Home" || k === "0") { e.preventDefault(); flyTo(FULL[0], FULL[1]); }
     else if (k === "Escape") e.currentTarget.blur();
   };
 
   const loading = rec.isLoading || letters.isLoading; const error = rec.error ?? letters.error;
-  const spanDays = Math.max(1, Math.round((range[1] - range[0]) / DAY));
-  const activeYear = spanDays <= 366 && new Date(range[0] + DAY).getUTCFullYear() === new Date(range[1] - 2 * DAY).getUTCFullYear() ? new Date(range[0] + DAY).getUTCFullYear() : null;
+  const spanDays = day1 - day0 + 1;
+  const activeYear = new Date(day0 * DAY).getUTCFullYear() === new Date(day1 * DAY).getUTCFullYear() ? new Date(day0 * DAY).getUTCFullYear() : null;
   const pxDayNow = W > 0 ? W / ((range[1] - range[0]) / DAY) : 0; const mode = modeOf(pxDayNow);
   const isFullRange = range[0] <= FULL[0] + DAY / 2 && range[1] >= FULL[1] - DAY / 2;
   const lensOn = !!(lens.from || lens.to); const lensHere = lens.from === fromIso && lens.to === toIso;
@@ -744,14 +750,14 @@ export default function TimelinePage() {
               <h2 className="font-display text-lg font-semibold text-ink">Not on the axis{looseHere.length > 0 && <span className="ml-2 text-sm font-normal tabular-nums text-muted">{nf(looseHere.length)} dated to a month or a year only</span>}</h2>
               <p className="mt-1 text-xs text-muted">The axis holds records with a full date. {looseHere.length > 0 ? `Where the source gives only a month or a year, the record is listed here whenever that period is in view.` : "No record dated to a month or a year only falls in this view."}</p>
               {looseHere.length > 0 && (
-                <ul className="mt-2 grid gap-x-4 sm:grid-cols-2">
+                <ul className="mt-2 grid grid-cols-1 gap-x-4 sm:grid-cols-2">
                   {looseHere.map((p) => <li key={p.key}>{p.lec ? <TalkRow l={p.lec} /> : <LetterRow l={p.let!} />}</li>)}
                 </ul>
               )}
               {loose.undatedLetters + loose.undatedTalks > 0 && (
                 <p className="mt-2 border-t border-line pt-2 text-xs text-muted">
                   {loose.undatedLetters > 0 && <>{nf(loose.undatedLetters)} {loose.undatedLetters === 1 ? "letter carries" : "letters carry"} no date at all — <Link to={`${to.letters()}?year=undated`} className="font-medium text-accent hover:underline">read them in Letters</Link>. </>}
-                  {loose.undatedTalks > 0 && <>{nf(loose.undatedTalks)} {loose.undatedTalks === 1 ? "talk has" : "talks have"} no date — <Link to={`${to.lectures()}?y=undated`} className="font-medium text-accent hover:underline">see them in Talks</Link>. </>}
+                  {loose.undatedTalks > 0 && <>{nf(loose.undatedTalks)} {loose.undatedTalks === 1 ? "talk has" : "talks have"} no date; {loose.undatedTalks === 1 ? "it is" : "they are"} listed in <Link to={to.lectures()} className="font-medium text-accent hover:underline">Talks</Link>. </>}
                   Recordings that the source holds in two files are counted once.
                 </p>
               )}
@@ -772,7 +778,7 @@ export default function TimelinePage() {
               <Empty>Nothing with a full date in this period{lensFilter.active ? " inside the time lens" : ""}{enabled.every(Boolean) ? "" : " for the selected types"}. <button type="button" className="text-accent underline" onClick={jumpNearest}>Jump to the nearest items</button></Empty>
             ) : (
               <div className="card p-1.5">
-                <VirtualList items={feed.list} height="70vh" estimate={66} resetKey={`${Math.round(range[0] / DAY)}-${lanesKey}`}
+                <VirtualList items={feed.list} height="70vh" estimate={66} resetKey={`${day0}-${lanesKey}`}
                   getKey={(it) => (it.lec ? it.lec.id : it.let!.id)}
                   render={(it) => (it.lec ? <TalkRow l={it.lec} also={rec.second?.get(it.lec.id)?.length} /> : <LetterRow l={it.let!} />)} />
               </div>

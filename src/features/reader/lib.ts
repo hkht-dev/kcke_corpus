@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { create } from "zustand";
-import type { CiteCounts, RawVerse, VerseChapter, VerseStub } from "@/lib/types";
+import type { CiteCounts, RawVerse, VerseChapter, VerseStub, VerseToc } from "@/lib/types";
 import { corpusUrl, getJSON, indexUrl } from "@/lib/data";
 import { BOOK_TITLES, divisionKey, fold, rawPath, verseLabel } from "@/lib/refs";
 
@@ -86,36 +86,48 @@ export class VerseNotFound extends Error {
 export interface ResolvedVerse { id: string; requested: string; verse: RawVerse; via: "exact" | "variant" | "range" }
 
 const isVerse = (v: unknown): v is RawVerse => !!v && typeof v === "object" && "translation" in (v as object);
-const fetchVerse = async (id: string) => {
-  const v = await getJSON<RawVerse>(corpusUrl(rawPath.verse(id)));
+
+/** Read through the shared cache — the same keys as the hooks of @/lib/data — so that nothing is fetched twice. */
+const viaCache = <R,>(qc: QueryClient, key: "index" | "raw", path: string) =>
+  qc.fetchQuery<R>({ queryKey: [key, path], queryFn: () => getJSON<R>(key === "index" ? indexUrl(path) : corpusUrl(path)), staleTime: Infinity });
+const readVerse = async (qc: QueryClient, stem: string) => {
+  const v = await viaCache<RawVerse>(qc, "raw", rawPath.verse(stem));
   if (!isVerse(v)) throw new Error("not a verse file");
   return v;
 };
-
-/** Find the file that holds a (possibly guessed) verse id — without ever asking for a file that is not there.
- *  The chapter index lists every file stem of its chapter, so it answers both questions: is this id a file of its own,
- *  and if not, which grouped file (named after its first verse, "1.16–18") covers it. `known(stem)` lets the caller
- *  vouch for a stem it has already seen (cached, or counted in the citation index), which saves the chapter index. */
-export async function resolveVerse(id: string, known?: (stem: string) => boolean): Promise<ResolvedVerse> {
-  const stem = canonicalId(id);
-  const via = stem === id ? "exact" : "variant";
-  if (known?.(stem)) return { id: stem, requested: id, verse: await fetchVerse(stem), via };
-  const key = divisionKey(stem);
-  let ch: VerseChapter | null = null;
-  try { ch = await getJSON<VerseChapter>(indexUrl(`verses/ch/${key}.json`)); } catch { ch = null; }
-  if (!ch || !Array.isArray(ch.verses)) throw new VerseNotFound(id, null);       // no such chapter
-  if (ch.verses.some((s) => s.id === stem)) return { id: stem, requested: id, verse: await fetchVerse(stem), via };
-  const target = lastNum(stem);
-  const group = Number.isFinite(target) ? ch.verses.find((s) => lastNum(s.id) < target && stubEnd(s) >= target) : undefined;
-  if (group) return { id: group.id, requested: id, verse: await fetchVerse(group.id), via: "range" };
-  throw new VerseNotFound(id, ch.key ?? key);
-}
 /** A stem that is certainly a file: its verse is already in the cache, or the citation index (keyed by file stem) counts it. */
 export const stemKnown = (qc: QueryClient, stem: string) =>
   qc.getQueryData(["raw", rawPath.verse(stem)]) !== undefined || !!qc.getQueryData<CiteCounts>(["index", "citecounts.json"])?.[stem];
+
+/** Find the file that holds a (possibly guessed) verse id — without ever asking for a file that is not there.
+ *  A citation in running text is only a guess: it may name one verse of a grouped range ("Bg. 1.17" lives in the file
+ *  of 1.16–18), or a chapter the corpus does not have (the Eleventh and Twelfth Cantos are cited often). So:
+ *    1. a stem already read, or counted in the citation index, is a file — read it;
+ *    2. otherwise the book's contents say whether the chapter exists (a few kB, read once per book);
+ *    3. the chapter index lists every file stem of the chapter — the id itself, or the grouped file that covers it. */
+export async function resolveVerse(id: string, qc: QueryClient): Promise<ResolvedVerse> {
+  const stem = canonicalId(id);
+  const via = stem === id ? "exact" : "variant";
+  if (stemKnown(qc, stem)) return { id: stem, requested: id, verse: await readVerse(qc, stem), via };
+  const key = divisionKey(stem), book = stem.split("_")[0];
+  if (!(book in BOOK_TITLES)) throw new VerseNotFound(id, null);                    // not one of the five books
+  const chPath = `verses/ch/${key}.json`;
+  let ch = qc.getQueryData<VerseChapter>(["index", chPath]) ?? null;
+  if (!ch) {
+    const toc = await viaCache<VerseToc>(qc, "index", `verses/toc/${book}.json`).catch(() => null);
+    if (toc && !toc.groups.some((g) => g.divisions.some((d) => d.key === key))) throw new VerseNotFound(id, null);       // no such chapter
+    ch = await viaCache<VerseChapter>(qc, "index", chPath).catch(() => null);
+  }
+  if (!ch || !Array.isArray(ch.verses)) throw new VerseNotFound(id, null);
+  if (ch.verses.some((s) => s.id === stem)) return { id: stem, requested: id, verse: await readVerse(qc, stem), via };
+  const target = lastNum(stem);
+  const group = Number.isFinite(target) ? ch.verses.find((s) => lastNum(s.id) < target && stubEnd(s) >= target) : undefined;
+  if (group) return { id: group.id, requested: id, verse: await readVerse(qc, group.id), via: "range" };
+  throw new VerseNotFound(id, ch.key ?? key);
+}
 export function useResolvedVerse(id?: string | null, enabled = true) {
   const qc = useQueryClient();
-  return useQuery<ResolvedVerse, Error>({ queryKey: ["resolveVerse", id], queryFn: () => resolveVerse(id!, (stem) => stemKnown(qc, stem)), enabled: !!id && enabled, staleTime: Infinity, gcTime: 30 * 60_000, retry: false });
+  return useQuery<ResolvedVerse, Error>({ queryKey: ["resolveVerse", id], queryFn: () => resolveVerse(id!, qc), enabled: !!id && enabled, staleTime: Infinity, gcTime: 30 * 60_000, retry: false });
 }
 /** Same key + fetcher as useVerse(), for warming the cache before a verse is expanded. */
 export const verseQuery = (id: string) => ({ queryKey: ["raw", rawPath.verse(id)], queryFn: () => getJSON<RawVerse>(corpusUrl(rawPath.verse(id))), staleTime: Infinity });

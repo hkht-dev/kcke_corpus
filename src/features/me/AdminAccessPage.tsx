@@ -343,7 +343,7 @@ function Emails({ list, loading, error, retry, working, run }: {
 
   const rows = (list ?? []).filter((r) => !q.trim() || r.email.includes(q.trim().toLowerCase()) || (r.note ?? "").toLowerCase().includes(q.trim().toLowerCase()));
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:items-start">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:items-start">
       <form onSubmit={(e) => void add(e)} className="card p-4 sm:p-5">
         <h2 className="font-display text-xl font-semibold text-ink">Pre-approve addresses</h2>
         <p className="mt-1 text-sm text-muted">

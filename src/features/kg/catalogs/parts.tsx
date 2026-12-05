@@ -72,16 +72,18 @@ export function SourceLink({ row, cta = "Read it in the source", className }: { 
   const { resolve } = useCatalogCtx();
   const s = resolve(row.it.src, row.it.d);
   const k = KIND_META[s.kind];
+  // a class is titled after its verse ("Śrīmad-Bhāgavatam 1.2.13"): say that it is a talk, in words, not by the colour bar alone
+  const sub = s.kind === "l" ? ["Talk", s.sub].filter(Boolean).join(" · ") : s.sub;
   return (
-    <Link to={s.href} title={`${cta}: ${s.label}`}
+    <Link to={s.href} title={`${cta}: ${s.label}${sub ? ` · ${sub}` : ""}`}
       className={cn("group/src @container flex min-w-0 items-center gap-2.5 rounded-xl border border-line bg-bg/50 px-3 py-2 text-left transition-colors hover:border-accent/60 hover:bg-accent-soft/30", className)}>
       <span className="min-h-8 w-1 shrink-0 self-stretch rounded-full" style={{ background: k?.color ?? "var(--faint)" }} aria-hidden />
       <span className="min-w-0 flex-1">
         <span className="block text-[11px] font-semibold uppercase tracking-wider text-faint">{cta}</span>
         {/* where the link is narrow (a phone, a three-column gallery) the date and place get a line of their own,
             so the name of the text is not cut to make room for them */}
-        <span className="block truncate text-sm font-medium text-ink group-hover/src:text-accent">{s.label}{s.sub && <span className="hidden font-normal text-muted @sm:inline"> · {s.sub}</span>}</span>
-        {s.sub && <span className="block truncate text-xs text-muted @sm:hidden">{s.sub}</span>}
+        <span className="block truncate text-sm font-medium text-ink group-hover/src:text-accent">{s.label}{sub && <span className="hidden font-normal text-muted @sm:inline"> · {sub}</span>}</span>
+        {sub && <span className="block truncate text-xs text-muted @sm:hidden">{sub}</span>}
       </span>
       <ArrowUpRight className="size-4 shrink-0 text-faint transition-transform group-hover/src:-translate-y-0.5 group-hover/src:translate-x-0.5 group-hover/src:text-accent" />
     </Link>

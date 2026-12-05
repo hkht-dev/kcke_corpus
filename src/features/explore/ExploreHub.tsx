@@ -170,7 +170,7 @@ export default function ExploreHub() {
           <Stat label="Words" value={compact(c.words)} sub="in the whole corpus" className="col-span-2 sm:col-span-1" />
         </div>
       )}
-      <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {EXPLORE.map((e, i) => (
           <motion.div key={e.path} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: i * 0.05, ease: "easeOut" }} whileHover={{ y: -3 }}>
             <Link to={e.path === "/explore/constellation" ? e.path : e.path} className="card group block h-full overflow-hidden transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-accent">

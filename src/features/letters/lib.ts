@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { useSearchParams } from "react-router-dom";
 import { fold } from "@/lib/refs";
-import type { LetterStub, RawLetter } from "@/lib/types";
+import type { LectureStub, LetterStub, RawLetter } from "@/lib/types";
 
 /* =====================================================================================
    Shared helpers for the letters + people feature (dates, names, URL state, letter parsing).
@@ -13,7 +13,11 @@ export const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "
 export const FIRST_YEAR = 1947;
 export const LAST_YEAR = 1977;
 
-/* ---------- dates (index dates may be full, year-only "1949-00-00", or null) ---------- */
+/* ---------- dates ----------
+   An index date `d` is a full ISO date or null. Where the source knows only the year, or the year and month, the index
+   carries a partial date `dp` ("1949", "1972-02") beside the null. Inside this feature every date travels as one string
+   in the raw files' own form — "1973-01-09", "1972-02-00", "1949-00-00" — so that a partial date is shown as far as it
+   goes ("February 1972", "1949"), sorts at the start of its period and counts in its year. */
 export interface DateParts { y: number; m: number | null; d: number | null }
 export function dateParts(s: string | null | undefined): DateParts | null {
   if (!s) return null;
@@ -39,19 +43,38 @@ export function niceDate(s: string | null | undefined, short = false): string {
 }
 export const weekday = (s: string) => { const p = dateParts(s); return p && p.d !== null ? new Date(Date.UTC(p.y, p.m! - 1, p.d)).toLocaleDateString("en-GB", { weekday: "long", timeZone: "UTC" }) : ""; };
 export const isoOf = (y: number, m: number, d: number) => `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-/** The index stores year-only dates ("1949-00-00" in the raw file) as null; the letter id still carries the year. */
-export function letterDate(l: { id: string; d: string | null }): string | null {
+/** A partial date of the index ("1949", "1972-02") in the raw files' form ("1949-00-00", "1972-02-00"). */
+export const looseDate = (dp: string | null | undefined): string | null => (dp ? (dp.length > 4 ? `${dp.slice(0, 7)}-00` : `${dp.slice(0, 4)}-00-00`) : null);
+/** The date of a letter: the full date, else the index's partial date, else what the letter id carries (LTR_19490000_…). */
+export function letterDate(l: { id: string; d: string | null; dp?: string | null }): string | null {
   if (l.d) return l.d;
+  if (l.dp) return looseDate(l.dp);
   const m = /^LTR_(\d{4})(\d{2})(\d{2})_/.exec(l.id);
   return m && +m[1] >= 1900 ? `${m[1]}-${m[2]}-${m[3]}` : null;
 }
-/** Time-lens test for these dates: a letter dated to the year only ("1949-00-00", from its id) is inside when that year touches the lens. */
-export const inLensLoose = (d: string | null, lens: { from: string | null; to: string | null; test: (d: string | null) => boolean }) =>
-  lens.test(d) || (!!d && d.endsWith("-00-00") && (!lens.from || d.slice(0, 4) >= lens.from.slice(0, 4)) && (!lens.to || d.slice(0, 4) <= lens.to.slice(0, 4)));
+/** The date of a talk in the same form (full, or partial from `dp`). */
+export const talkLooseDate = (l: Pick<LectureStub, "d" | "dp">): string | null => l.d ?? looseDate(l.dp);
+/** Time-lens test for these dates: an item known only to its month or year is inside when that period touches the lens. */
+export function inLensLoose(d: string | null, lens: { from: string | null; to: string | null; test: (d: string | null) => boolean }): boolean {
+  const p = dateParts(d);
+  if (!p || p.d !== null) return lens.test(d);          // full dates and undated items: the lens's own rule
+  const start = isoOf(p.y, p.m ?? 1, 1), end = isoOf(p.y, p.m ?? 12, 31);
+  return (!lens.to || start <= lens.to) && (!lens.from || end >= lens.from);
+}
+/** What a partial date lacks, for a tooltip. */
+export const partialDateNote = (d: string | null): string | null => {
+  const p = dateParts(d);
+  return !p || p.d !== null ? null : p.m === null ? "Only the year of this item is recorded" : "Only the month and year of this item are recorded";
+};
 export const withDates = (ls: LetterStub[]): LetterStub[] => ls.map((l) => { const d = letterDate(l); return d === l.d ? l : { ...l, d }; });
+/** "1967–1977" from a person's first and last dated appearance. */
+export const activeYears = (p: { first: string | null; last: string | null }) => {
+  const a = dateParts(p.first)?.y, b = dateParts(p.last)?.y;
+  return a && b ? (a === b ? String(a) : `${a}–${b}`) : a || b ? String(a ?? b) : null;
+};
 /** Opening words for a card: markdown stars removed, a single ellipsis when the index cut the text. */
 export const snippet = (sn: string) => { const s = sn.replace(/\*+/g, "").trim(); return s.length >= 150 && !/[….!?]$/.test(s) ? `${s}…` : s; };
-/** Compare index dates, unknown dates last. */
+/** Compare index dates, unknown dates last ("1949-00-00" sorts before every full date of 1949). */
 export const byDate = (a: string | null, b: string | null) => (a ?? "9999").localeCompare(b ?? "9999");
 
 /* ---------- names ---------- */
@@ -71,6 +94,30 @@ export function initials(name: string): string {
   const w = nameKey(name).split(/[^a-z0-9]+/).filter(Boolean);
   return ((w[0]?.[0] ?? "") + (w.length > 1 ? w[w.length - 1][0] : "")).toUpperCase() || "·";
 }
+/* ---------- several recipients ----------
+   The letter index files a letter under its first-named recipient (`toSlug`); the people index lists it under every person
+   the address names (people/{slug}.json → letterIds). To get from one letter to all of them, the names in its address are
+   matched against the people list (nameKeys) and each match is then confirmed against that person's own record. */
+/** Does an addressee line name several people or a group ("Satsvarupa, Hansadutta", "Boys and Girls", "A / B")? */
+export const isJointAddress = (to: string) => /,|\band\b|\/|&/.test(to);
+const PARENS = /\s*\([^)]*\)?/g;
+const NAME_PREFIX = /^(?:(?:mr|mrs|ms|miss|messrs|dr|prof|professor|sri|sriman|srimati|shri|shriman|shrimati|smt|sm|sir|rev|pandit|the|his|her|hon'?ble)\b\.?\s+)+/;
+const NAME_SUFFIX = /\s+(?:dasa|das|dasi|devi dasi|dasadhikari|dasa adhikari|das adhikari|adhikari|adhikary|das adhikary|brahmacari|brahmachari|brahmachary|das brahmachary|dasa brahmacari|prabhu|swami|maharaja|maharaj|gosvami|goswami)$/;
+const NAME_ALIAS: Record<string, string> = { hansadutta: "hamsaduta", hansadutt: "hamsaduta", hamsadutta: "hamsaduta" };
+/** Comparison keys of a name: folded and closed up, with and without honorific and devotional title ("Sriman Satsvarupa Brahmacari" → "satsvarupa"). */
+export function nameKeys(name: string): string[] {
+  const f = fold(name.replace(PARENS, " ")).replace(/[^a-z0-9.' -]+/g, " ").replace(/\s+/g, " ").replace(/^[ .,-]+|[ .,-]+$/g, "");
+  const out = new Set<string>();
+  for (const v of [f, f.replace(NAME_PREFIX, "").trim()]) {
+    const s = v.replace(NAME_SUFFIX, "");
+    for (const x of [v, s, s.replace(NAME_SUFFIX, "")]) { const k = x.replace(/[^a-z0-9]+/g, ""); if (k) out.add(NAME_ALIAS[k] ?? k); }
+  }
+  return [...out];
+}
+/** One key per name for comparing without a second source to confirm: the honorific goes, a devotional title stays. */
+export const nameKeyStrict = (name: string) => fold(name.replace(PARENS, " ")).replace(/[^a-z0-9.' -]+/g, " ").replace(/\s+/g, " ").replace(/^[ .,-]+|[ .,-]+$/g, "").replace(NAME_PREFIX, "").replace(/[^a-z0-9]+/g, "");
+/** The names in an addressee line ("Satsvarupa, Hansadutta" → ["Satsvarupa", "Hansadutta"]). */
+export const addressParts = (to: string): string[] => to.replace(PARENS, " ").split(/,|\band\b|\/|&/).map((t) => t.trim()).filter(Boolean);
 export const titleCase = (s: string) => s.replace(/_/g, " ").replace(/^\w/, (m) => m.toUpperCase());
 export const plural = (n: number, one: string, many = one + "s") => `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
 

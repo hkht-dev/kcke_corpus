@@ -242,7 +242,8 @@ export function ExplorerShell({ ex, children, filters, hero, search = true, plac
       <PageHeader
         crumbs={[{ label: "Knowledge", to: kgTo.hub() }, { label: "Catalogues", to: BROWSE }, ...(domain ? [{ label: meta.short, to: kgTo.catalog(ex.name) }, { label: domain }] : [{ label: meta.short }])]}
         eyebrow={<>Knowledge layer · {ex.index ? `${nf(ex.index.total)} ${meta.many}` : "catalogue"}</>}
-        title={meta.title} lede={meta.lede} actions={<SurpriseButton ex={ex} />} />
+        // the tab title follows the h1 (components/Layout): name the domain there too, so a domain page is not titled like the whole catalogue
+        title={domain ? <>{meta.title}<span className="sr-only"> — {domain}</span></> : meta.title} lede={meta.lede} actions={<SurpriseButton ex={ex} />} />
       <KgNotice className="mb-6" />
       {ex.indexQ.isLoading ? <Loading label="Opening the catalogue…" /> : !ex.index ? <Preparing what={`The catalogue of ${meta.many}`} /> : (
         <CatalogProvider name={ex.name} domains={ex.index.shards}>

@@ -190,7 +190,7 @@ export default function HeatPage() {
         <Seg label="Scripture" value={book} onChange={(b) => { setBook(b); setGroupKey(null); setWanted([]); }} options={BOOKS.map((b) => ({ value: b, label: BOOK_SHORT[b] }))} />
         {groups.length > 1 && <Seg label="Canto or līlā" value={group?.key ?? ""} onChange={(k) => { setGroupKey(k); setWanted([]); }} options={groups.map((g) => ({ value: g.key, label: g.label }))} />}
       </div>
-      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
         <VizCard title={<>{BOOK_TITLES[book]}{groups.length > 1 && group ? <span className="text-muted"> · {group.label}</span> : null}</>}
           sub={toc.data ? <span className="tabular-nums">{nf(summary.verses)} verse entries · {nf(summary.cited)} cited at least once · {nf(summary.total)} citations</span> : undefined}
           footer={<>Rows are chapters (numbered at left); long chapters wrap. {small ? "" : "Hover a row to load its exact verse list. "}Click a cell to open the verse.</>}>
@@ -207,7 +207,7 @@ export default function HeatPage() {
               <Grid rowsIn={rows} max={bookMax} pal={pal} hotId={hotId} onRowHover={(k) => { if (!small) setWanted((w) => (w.includes(k) ? w : [...w, k])); }} />
               <details className="mt-4 text-sm">
                 <summary className="cursor-pointer text-muted hover:text-ink">Chapters as a list</summary>
-                <ol className="mt-2 grid gap-x-6 sm:grid-cols-2">
+                <ol className="mt-2 grid grid-cols-1 gap-x-6 sm:grid-cols-2">
                   {divisions.map((d) => (
                     <li key={d.key} className="flex items-baseline gap-2 border-t border-line py-1.5">
                       <span className="w-6 shrink-0 text-right tabular-nums text-faint">{d.chapter}</span>

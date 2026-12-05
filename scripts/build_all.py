@@ -13,7 +13,7 @@
   songs      scripts/build_songs.py      stage-3 mirror: songs/                       public/index/songs/
   graph      scripts/build_graph.py      public/index (xref, lectures, letters, …)    public/index/related/, network/
   coverage   scripts/build_coverage.py   stage-3 mirror + stage-4 mirror              public/index/stage4/
-  kg         scripts/build_kg.py         stage-4 mirror (+ public/index for labels)   public/kg/
+  kg         scripts/build_kg.py         stage-4 mirror, stage-3 talks, public/index   public/kg/
   search     scripts/build_search.mjs    stage-3 mirror                               public/pagefind/
 
 A builder whose script does not exist is skipped. "Inputs changed" is decided from a key per builder — the SHA-256 of
@@ -148,7 +148,9 @@ BUILDERS = [
          inputs=lambda: [stage3_id(), stage4_id(), stage4_commit()], after=[], out=lambda: os.path.join(INDEX, "stage4")),
     dict(name="kg", script="build_kg.py",
          cmd=lambda: [sys.executable, script("build_kg.py"), "--src", STAGE4, "--out", KG, "--index", INDEX, "--corpus", MIRROR],
-         inputs=lambda: [stage4_id()], after=[], out=lambda: KG),
+         # also the stage 3 mirror and the index: asked/ reads the talk transcripts, and every label, date and place
+         # comes from public/index — a re-made index must re-make the digest
+         inputs=lambda: [stage4_id(), stage3_id()], after=["index"], out=lambda: KG),
     dict(name="search", script="build_search.mjs", cmd=lambda: ["node", script("build_search.mjs")],
          inputs=lambda: [stage3_id()], after=[], out=lambda: PAGEFIND),
 ]

@@ -128,7 +128,7 @@ function ItemView({ kind, id }: { kind: S4Kind; id: string }) {
       <KgNotice className="mb-6" />
 
       {/* the pair */}
-      <section aria-label="The stage 3 file and its stage 4 counterpart" className="grid gap-4 lg:grid-cols-2">
+      <section aria-label="The stage 3 file and its stage 4 counterpart" className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div className="card min-w-0 p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="flex items-center gap-2 font-display text-lg font-semibold text-ink"><BookOpen aria-hidden className="size-4 shrink-0 text-accent" /> Stage 3 · source text</h2>

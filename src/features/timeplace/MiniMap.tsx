@@ -1,6 +1,6 @@
 /* 2D world map (d3-geo + bundled world-atlas). Used as the compact map across the site and as the
    no-WebGL fallback of the globe. Theme-aware: every colour is a CSS token. */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
 import { geoGraticule10, geoNaturalEarth1, geoOrthographic, geoPath, scaleSqrt, select, zoom as d3zoom, zoomIdentity, type GeoProjection, type ZoomBehavior } from "d3";
@@ -23,6 +23,8 @@ export interface MiniMapProps {
   activeSlug?: string | null;
   /** centre an orthographic (half-globe) view on this point instead of the flat world */
   center?: { lat: number; lng: number } | null;
+  /** with `center`: how much of the smaller side the half-globe fills (default 1) */
+  globeFill?: number;
   /** number of largest places to label (default 0; the active place is always labelled) */
   labels?: number;
   zoomable?: boolean;
@@ -42,8 +44,10 @@ function tally(n: number, unit: NonNullable<MiniMapProps["unit"]>): string {
   return u ? `${nf(n)} ${u}` : "";
 }
 
-export function MiniMap({ places, height = 240, legs, current, activeSlug, center, labels = 0, zoomable = false, onSelect, onHover, unit = ITEMS, className, ariaLabel }: MiniMapProps) {
+export function MiniMap({ places, height = 240, legs, current, activeSlug, center, globeFill = 1, labels = 0, zoomable = false, onSelect, onHover, unit = ITEMS, className, ariaLabel }: MiniMapProps) {
   const world = useWorld();
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");      // several maps can share a page: their gradient and filter ids must differ
+  const oceanId = `mm-ocean-${uid}`, glowId = `mm-glow-${uid}`;
   const nav = useNavigate();
   const still = useReducedMotion();
   const [setEl, { w }] = useSize<HTMLDivElement>();
@@ -56,13 +60,13 @@ export function MiniMap({ places, height = 240, legs, current, activeSlug, cente
   const { projection, path } = useMemo(() => {
     let projection: GeoProjection;
     if (center) {
-      const r = Math.min(width, height) / 2 - 6;
+      const r = (Math.min(width, height) / 2 - 6) * globeFill;
       projection = geoOrthographic().rotate([-center.lng, -Math.max(-60, Math.min(60, center.lat)) * 0.85]).scale(r).translate([width / 2, height / 2]).clipAngle(90).precision(0.4);
     } else {
       projection = geoNaturalEarth1().precision(0.4).fitExtent([[4, 4], [width - 4, height - 4]], { type: "Sphere" });
     }
     return { projection, path: geoPath(projection) };
-  }, [width, height, center?.lat, center?.lng]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [width, height, center?.lat, center?.lng, globeFill]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const land = useMemo(() => (world.data ? world.data.features.map((f, i) => ({ d: path(f) ?? "", i })).filter((x) => x.d) : []), [world.data, path]);
   const sphere = useMemo(() => path({ type: "Sphere" }) ?? "", [path]);
@@ -124,13 +128,13 @@ export function MiniMap({ places, height = 240, legs, current, activeSlug, cente
       <svg ref={svgRef} width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={ariaLabel ?? `Map of ${places.length} places`}
         className={cn("block", zoomable && "cursor-grab active:cursor-grabbing")} style={zoomable ? { touchAction: "pan-y" } : undefined}>
         <defs>
-          <radialGradient id="mm-ocean" cx="50%" cy="42%" r="70%">
+          <radialGradient id={oceanId} cx="50%" cy="42%" r="70%">
             <stop offset="0%" stopColor="var(--raised)" /><stop offset="100%" stopColor="var(--surface)" />
           </radialGradient>
-          <filter id="mm-glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.2" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+          <filter id={glowId} x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.2" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
         </defs>
         <g transform={`translate(${tf.x},${tf.y}) scale(${k})`}>
-          <path d={sphere} fill="url(#mm-ocean)" stroke="var(--line)" strokeWidth={1} vectorEffect="non-scaling-stroke" />
+          <path d={sphere} fill={`url(#${oceanId})`} stroke="var(--line)" strokeWidth={1} vectorEffect="non-scaling-stroke" />
           <path d={grat} fill="none" stroke="var(--line)" strokeOpacity={0.55} strokeWidth={0.5} vectorEffect="non-scaling-stroke" />
           <g>{land.map((l) => <path key={l.i} d={l.d} fill="var(--bg)" stroke="var(--faint)" strokeOpacity={0.55} strokeWidth={0.5} vectorEffect="non-scaling-stroke" />)}</g>
           <g fill="none" strokeLinecap="round">
@@ -150,7 +154,7 @@ export function MiniMap({ places, height = 240, legs, current, activeSlug, cente
                   onFocus={() => setHover({ p, x: x * k + tf.x, y: y * k + tf.y })} onBlur={() => setHover(null)}
                   onClick={() => pick(p)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(p); } }}>
                   <circle r={rr * 1.9} fill="var(--accent)" opacity={active ? 0.3 : 0.12} />
-                  <circle r={rr} fill={active ? "var(--ink)" : "var(--accent)"} fillOpacity={active ? 1 : 0.82} stroke="var(--bg)" strokeWidth={0.8 / k} filter={pts.length < 60 ? "url(#mm-glow)" : undefined} />
+                  <circle r={rr} fill={active ? "var(--ink)" : "var(--accent)"} fillOpacity={active ? 1 : 0.82} stroke="var(--bg)" strokeWidth={0.8 / k} filter={pts.length < 60 ? `url(#${glowId})` : undefined} />
                 </g>
               );
             })}

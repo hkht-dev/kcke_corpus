@@ -110,9 +110,10 @@ export interface KgReview { status: Record<string, number>; confidence: [bucket:
    kg/asked/index.json · kg/asked/{shardId}.json · kg/asked/all.json
    The extraction marks every audience question of a talk and points from it to the claims that render the answer.
    NOTHING here is a quotation. `q` is the question as the extraction worded it — in about half the cases the speaker's own words, otherwise
-   a tidied paraphrase, now and then with an editorial note in brackets. `a` holds machine-written claims about what was replied, not
-   Śrīla Prabhupāda's words. Show both as study notes under <KgNotice/>, never in quotation marks, and link to the talk
-   (to.lecture(talk, seg)) where the real exchange can be read. Letters, verses and books have no such questions. */
+   a tidied paraphrase or a description ("Objection that …"); about one in six ends with an editorial note in brackets ("(topic inferred: …)"),
+   and a third do not end with a question mark. `a` holds machine-written claims about what was replied, not Śrīla Prabhupāda's words.
+   Show both as study notes under <KgNotice/>, never in quotation marks, and link to the talk (to.lecture(talk, seg)) where the real
+   exchange can be read. Letters, verses and books have no such questions. */
 /** kg/asked/index.json */
 export interface KgAskedIndex {
   total: number;                                        // questions published (= rows of all.json = sum of shards[].n)
@@ -125,14 +126,16 @@ export interface KgAskedIndex {
   byCat: Record<string, number>;                        // talk category (room_conversation, regular_class, morning_walk …) -> questions, most first
   byType: Record<string, number>;                       // question type -> questions, most first
   byTag: [tag: string, n: number][];                    // domain tag -> questions carrying it, most first
-  /** in time order. id is "1974", or "1975-1", "1975-2" … when a year is cut (at a talk boundary) to keep files small; from / to: first and last talk date in the file */
+  /** in time order. id is "1974", or "1975-1", "1975-2" … when a year is cut (at a talk boundary) to keep files small; from / to: first and last talk date
+      in the file (two talks of one day can fall on either side of a cut, so `to` of one file can equal `from` of the next) */
   shards: { id: string; year: number | null; n: number; from: string | null; to: string | null }[];
   caps: { q: number; a: number; aLen: number; concepts: number; tags: number };   // the limits this build applied to q, a, a[i], concepts, tags
   notice: string;                                       // the standing "AI-extracted, pending review" text
 }
 /** kg/asked/{shardId}.json — KgAskedItem[] ordered by date, talk, segment, position; every file is under 1.5 MB */
 export interface KgAskedItem {
-  id: string;                                           // `${talk}_S${seg}_Q${n}` — seg and n padded to 2 digits, n = position among the questions extracted from that segment. Unique
+  id: string;                                           // `${talk}_S${seg}_Q${n}` — seg and n padded to 2 digits, n = position among the questions extracted from that segment. Unique.
+                                                        // Like every lecture id it can hold diacritics and dots ("760706_RC1_WASHINGTON_D.C._S02_Q02"): encode it in a URL
   q: string;                                            // the question as extracted (≤ 400 chars, never empty) — see the note above: not always the speaker's wording
   type: string;                                         // clarification | practical_question | philosophical_question | objection | doubt | other (free-form, from the extraction)
   who: string;                                          // speaker label of the asking turn in the transcript ("Tamāla Kṛṣṇa", "Guest (2)", "Reporter"); "" when unknown (≈ 14 %)
@@ -140,7 +143,7 @@ export interface KgAskedItem {
   talk: string; seg: number;                            // lecture id and 1-based segment index: to.lecture(talk, seg), kgTo.unit("l", talk)
   d: string | null; dp?: string;                        // date of the talk; dp = partial date "YYYY" | "YYYY-MM", present only when d is null
   y: number | null;                                     // year (of d, else of dp)
-  loc: string | null; place: string | null;             // the talk's location name and place slug (to.place)
+  loc: string | null; place: string | null;             // the talk's location name and place slug (to.place); null for a handful of talks
   title: string; cat: string;                           // the talk's title and category, as in index/lectures.json. Many titles are generic ("Room Conversation")
   a: string[];                                          // the answer: the claims the extraction's answer points to, in its order (≤ 6, each ≤ 260 chars). [] = no answer could be resolved
   more?: number;                                        // answering claims left out by the cap of 6 (present only when > 0)

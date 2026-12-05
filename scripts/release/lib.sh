@@ -54,11 +54,25 @@ need_browser() {
 lcurl() { curl -s --noproxy 127.0.0.1,localhost "$@"; }
 
 # ---- settings ------------------------------------------------------------------------------------------------
+physical() {     # the absolute, physical path of a folder that may not exist yet (nothing is created)
+  local p="$1" rest="" name
+  case "$p" in /*) ;; *) p="$PWD/$p" ;; esac
+  while [ ! -d "$p" ]; do
+    name=$(basename "$p")
+    case "$name" in .|..) return 1 ;; esac
+    rest="/$name$rest"; p=$(dirname "$p")
+  done
+  printf '%s%s\n' "$(cd "$p" && pwd -P)" "$rest"
+}
 setup_work() {   # WORK_DIR, LOGS, SHOTS and the five ports
   WORK_DIR="${WORK_DIR:-${TMPDIR:-/tmp}/vani-release}"
-  mkdir -p "$WORK_DIR" || die "cannot create WORK_DIR $WORK_DIR"
-  WORK_DIR="$(cd "$WORK_DIR" && pwd -P)"
+  WORK_DIR=$(physical "$WORK_DIR") || usage_error "WORK_DIR must be a plain path"
+  WORK_DIR="${WORK_DIR%/}"
   case "$WORK_DIR/" in "$REPO"/*) die "WORK_DIR ($WORK_DIR) is inside the repository — logs, builds and screenshots must stay outside it" ;; esac
+  if [ -n "${LOVABLE_DIR:-}" ] && [ -d "$LOVABLE_DIR" ]; then
+    case "$WORK_DIR/" in "$(cd "$LOVABLE_DIR" && pwd -P)"/*) die "WORK_DIR ($WORK_DIR) is inside the Lovable clone — choose a folder outside both repositories" ;; esac
+  fi
+  mkdir -p "$WORK_DIR" || die "cannot create WORK_DIR $WORK_DIR"
   LOGS="$WORK_DIR/logs"; SHOTS="$WORK_DIR/shots"
   mkdir -p "$LOGS" "$SHOTS"
   PORT_BASE="${PORT_BASE:-4850}"
@@ -78,7 +92,6 @@ setup_lovable() {   # LOVABLE_DIR: the clone of the Lovable repository (required
   grep -q '"@tanstack/react-start"' "$LOVABLE_DIR/package.json" 2>/dev/null || die "$LOVABLE_DIR does not look like the Lovable (TanStack Start) repository"
   [ -d "$LOVABLE_DIR/node_modules" ] || die "$LOVABLE_DIR has no node_modules — run 'bun install' there first"
   case "$LOVABLE_DIR/" in "$REPO"/*) die "LOVABLE_DIR must be a separate clone, outside this repository" ;; esac
-  case "$WORK_DIR/" in "$LOVABLE_DIR"/*) die "WORK_DIR ($WORK_DIR) is inside the Lovable clone — choose a folder outside both repositories" ;; esac
 }
 
 # ---- one run at a time per WORK_DIR ---------------------------------------------------------------------------

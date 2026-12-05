@@ -116,7 +116,7 @@ export default function Compare() {
               <Segmented label="Column shown" value={String(mobile)} onChange={(v) => setMobile(Number(v))} className="w-full [&>button]:flex-1 [&>button]:justify-center"
                 options={picks.map((p, i) => ({ value: String(i), label: p ? fmtDate(p.stub.d, { year: "numeric", month: "short" }) : `Talk ${i + 1}` }))} />
             </div>
-            <div className={cn("grid gap-5 md:gap-6", n === 3 ? "md:grid-cols-3" : "md:grid-cols-2")}>
+            <div className={cn("grid grid-cols-1 gap-5 md:gap-6", n === 3 ? "md:grid-cols-3" : "md:grid-cols-2")}>
               {picks.map((p, i) => (
                 <Column key={`${i}-${p?.id}`} slot={i} option={p} options={options} taken={picks.filter((o, j) => j !== i && o).map((o) => o!.id)} verseId={id} whole={whole}
                   onPick={(lid) => patch({ [SLOTS[i]]: lid })} className={i === mobile ? "" : "hidden md:block"} />

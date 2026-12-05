@@ -10,7 +10,7 @@ export function Footer({ onSearch }: { onSearch: () => void }) {
     <footer data-shell="footer" className="relative mt-16 border-t border-line bg-surface/40">
       <div aria-hidden className="grid-bg grid-fade pointer-events-none absolute inset-0" />
       <div className="relative mx-auto max-w-[1400px] px-4 pb-8 pt-10 sm:px-6 sm:pt-14">
-        <div className="grid gap-10 xl:grid-cols-[minmax(0,1fr)_minmax(0,3.3fr)] xl:gap-14">
+        <div className="grid grid-cols-1 gap-10 xl:grid-cols-[minmax(0,1fr)_minmax(0,3.3fr)] xl:gap-14">
           <div>
             <Brand />
             <p className="mt-4 max-w-sm font-serif text-[0.9375rem] leading-relaxed text-muted">

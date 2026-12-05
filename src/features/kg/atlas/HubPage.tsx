@@ -97,7 +97,7 @@ export default function HubPage() {
 
           {m && m.domains.length > 0 && (
             <Section title="The domains of the teaching" hint={`${nf(m.domains.length)} subject areas · click one to explore it`}>
-              <div className="card grid items-center gap-6 p-4 sm:p-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+              <div className="card grid grid-cols-1 items-center gap-6 p-4 sm:p-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
                 <DomainWheel domains={m.domains} />
                 <div>
                   <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-faint">Most discussed domains · tagged passages</h3>
@@ -116,7 +116,7 @@ export default function HubPage() {
           )}
 
           <Section title="Catalogues" hint="Six ways into the same teachings">
-            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {CATALOGS.map((c, i) => (
                 <motion.li key={c.name} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.04, duration: 0.3 }}>
                   <Link to={kgTo.catalog(c.name)} className={cn(tile, "group flex h-full gap-4 p-5")}>

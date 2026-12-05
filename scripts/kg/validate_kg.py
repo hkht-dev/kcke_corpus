@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """validate_kg.py — sanity-check public/kg/ against the contract in src/lib/kg.ts (stdlib only).
 
-    python3 scripts/kg/validate_kg.py [--out public/kg] [--full]
+    python3 scripts/kg/validate_kg.py [--out public/kg] [--index public/index] [--corpus public/corpus/stage3] [--full]
 
 Checks every file family exists and parses, field presence/types, id conventions, shard function, link integrity
 (catalogue indexes -> shard files, concept ids -> shards, verse ids -> mirror), size limits. The asked family (asked/index.json,
@@ -328,12 +328,18 @@ def check_timeline(out, index_dir, man, units, known, search, top):
             err("timeline.json: concept %s: more dated mentions than byKind has" % cid)
         if any(c[k][i] > tl["parts"][k][i] for k in "lt" for i in range(ny)):
             err("timeline.json: concept %s: more mentions in a year than there are parts" % cid)
-    # the least-mentioned concept listed must not have fewer dated mentions than a searchable concept that is left out
-    if cs and len(cs) == 400:
+    # the list is exactly the searchable concepts with the most dated mentions: none missing, none left out that has more, ties by id
+    elig = [sum(v["byYear"].values()) for k, v in known.items() if k in srow and v.get("byYear")]
+    if len(cs) != min(400, len(elig)):
+        err("timeline.json: %d concepts listed, %d expected (the searchable concepts with dated mentions, 400 at most)" % (len(cs), min(400, len(elig))))
+    if cs and all(isinstance(c.get("n"), int) and isinstance(c.get("id"), str) for c in cs):
         inl = {c["id"] for c in cs}
         best_out = max((sum(v.get("byYear", {}).values()) for k, v in known.items() if k not in inl and k in srow), default=0)
         if best_out > cs[-1]["n"]:
             err("timeline.json: a concept with %d dated mentions is left out while one with %d is listed" % (best_out, cs[-1]["n"]))
+        order = [(-c["n"], c["id"]) for c in cs]
+        if order != sorted(order):
+            err("timeline.json: concepts are not ordered by dated mentions (most first), ties by id")
     # domains
     ds = tl["domains"]
     if [(d.get("tag"), d.get("slug"), d.get("all")) for d in ds] != [(d["tag"], d["slug"], d["n"]) for d in man["domains"]]:

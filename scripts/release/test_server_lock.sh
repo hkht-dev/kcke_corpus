@@ -29,7 +29,7 @@ need node curl
 setup_work
 TMP="$WORK_DIR/tmp/server-lock.$$"
 mkdir -p "$TMP"
-cleanup_extra() { rm -rf "$TMP"; }
+cleanup_extra() { rm -rf "$TMP"; rmdir "$WORK_DIR/tmp" 2>/dev/null || true; }
 
 if [ -n "${BASE:-}" ]; then
   # a harness somebody else started: use it, start nothing, stop nothing

@@ -43,7 +43,8 @@ function Verse({ id }: { id: string }) {
   const qc = useQueryClient();
   const key = divisionKey(id);
   const book = verseBook(id);
-  const ch = useVerseChapter(key);
+  const inCorpus = book in BOOK_TITLES;                           // one of the five books; anything else is not asked for at all
+  const ch = useVerseChapter(inCorpus ? key : undefined);
   const cites = useCiteCounts();
   const layers = usePrefs((s) => s.layers);
   const { mode, setMode } = useReaderMode();
@@ -58,7 +59,7 @@ function Verse({ id }: { id: string }) {
   const inGroup = !isFile && !!verses;
   const group = useResolvedVerse(inGroup ? id : null);
   const v = q.data;
-  const failed = q.isError || (inGroup && group.isError) || (!isFile && ch.isError);
+  const failed = !inCorpus || q.isError || (inGroup && group.isError) || (!isFile && ch.isError);
 
   /* ---- neighbours from the chapter index (crossing into adjacent chapters at the edges) ---- */
   const prevCh = useVerseChapter(i === 0 && ch.data?.prev ? ch.data.prev : undefined);
@@ -148,7 +149,7 @@ function Verse({ id }: { id: string }) {
   const scriptName = (v ? isBengali(v.verse_text_devanagari ?? "") : book === "CC") ? "Bengali" : "Devanāgarī";
   const asked = (loc.state as { asked?: unknown } | null)?.asked;
   const edition = v ? editionOf(v) : "";
-  const pending = !ch.data && !ch.isError;      // the neighbours are not known yet
+  const pending = ch.isPending;                 // the neighbours are not known yet
 
   return (
     <Page>

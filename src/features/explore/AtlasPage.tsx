@@ -186,7 +186,7 @@ export default function AtlasPage() {
           </VizCard>
           {kids.length > 0 && (
             <VizCard title={`Inside ${focus.data.name}`} sub={`Ranked by ${unit}. The same figures as the map, as a list.`}>
-              <ol className="grid gap-x-8 gap-y-1 sm:grid-cols-2 xl:grid-cols-3">
+              <ol className="grid grid-cols-1 gap-x-8 gap-y-1 sm:grid-cols-2 xl:grid-cols-3">
                 {kids.slice(0, 60).map((k) => (
                   <li key={idOf(k)}>
                     <button type="button" onClick={() => pick(k)} disabled={!k.children && !k.data.href} className={cn("group grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 rounded py-1 text-left text-sm focus-visible:outline-2 focus-visible:outline-accent")}>

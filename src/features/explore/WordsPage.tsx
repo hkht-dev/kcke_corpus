@@ -31,7 +31,7 @@ export default function WordsPage() {
         lede="The words that carry the verses. Each circle is one Sanskrit word from the word-for-word synonyms, sized by how many times it appears." />
       <ExploreNav />
       {dict.isLoading ? <Loading label="Counting words…" /> : dict.error || !dict.data ? <ErrorState error={dict.error ?? "The dictionary index is not available yet"} /> : (
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
           <VizCard title={`The ${nf(words.length)} most frequent words`} sub={<span className="tabular-nums">out of {nf(dict.data.total)} distinct words in the dictionary</span>} footer="Click a word to open its dictionary entry with every meaning and verse.">
             <div ref={ref} className="w-full">
               {width > 0 && (

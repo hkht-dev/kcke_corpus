@@ -81,7 +81,7 @@ export default function ReviewPage() {
                 <div className="flex h-3 gap-[2px] overflow-hidden rounded-full" role="img" aria-label={shares.map((x) => `${x.label}: ${nf(x.n)}`).join(", ")}>
                   {shares.map((x, i) => <span key={x.key} title={`${x.label}: ${nf(x.n)} (${pct(x.n, statusTotal)})`} style={x.code ? { flexGrow: x.n, flexBasis: 0, minWidth: 3, background: "var(--accent)", opacity: STEPS[Math.min(i, STEPS.length - 1)] } : { flexGrow: x.n, flexBasis: 0, minWidth: 3, background: "var(--faint)", opacity: 0.55 }} />)}
                 </div>
-                <ul className="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2">
+                <ul className="mt-4 grid grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-2">
                   {shares.map((x, i) => (
                     <li key={x.key} className="flex items-baseline justify-between gap-3 text-sm" title={x.code ?? undefined}>
                       <span className="flex min-w-0 items-baseline gap-2"><span className="size-2.5 shrink-0 translate-y-px rounded-sm" style={x.code ? { background: "var(--accent)", opacity: STEPS[Math.min(i, STEPS.length - 1)] } : { background: "var(--faint)", opacity: 0.55 }} /><span className="min-w-0 break-words text-ink">{x.label}</span></span>
@@ -117,7 +117,7 @@ export default function ReviewPage() {
 
           {review.isError ? <KgPreparing what="The detailed pipeline report" className="mt-10" /> : r && (
             <>
-              <div className="grid gap-x-6 lg:grid-cols-2">
+              <div className="grid grid-cols-1 gap-x-6 lg:grid-cols-2">
                 <Section title="Extraction confidence" hint="Claims per confidence band">
                   <div className="card p-4 sm:p-5"><Histogram bins={r.confidence ?? []} /></div>
                 </Section>
@@ -186,6 +186,9 @@ export default function ReviewPage() {
                       )}
                     </table>
                   </div>
+                  <p className="mt-2 text-xs leading-relaxed text-faint">
+                    Flagged: claims the extraction itself marked “senior review required”. Where the rate is close to 100 %, that collection carries the mark on almost every claim.
+                  </p>
                 </Section>
               )}
 

@@ -168,7 +168,7 @@ export function Landing() {
         </div>
       </header>
 
-      <main className="mx-auto grid max-w-6xl gap-x-14 gap-y-10 px-4 pb-16 pt-6 sm:px-6 sm:pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:pt-16">
+      <main className="mx-auto grid grid-cols-1 max-w-6xl gap-x-14 gap-y-10 px-4 pb-16 pt-6 sm:px-6 sm:pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:pt-16">
         <section className="min-w-0 lg:col-start-1 lg:row-start-1">
           <motion.div {...rise(0)} className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.14em] text-muted backdrop-blur sm:text-xs">
             <Lock aria-hidden className="size-3.5 text-accent" />A private library · by invitation
@@ -202,7 +202,7 @@ export function Landing() {
         <section aria-labelledby="landing-inside" className="min-w-0 lg:col-span-2">
           <div className="eyebrow">Inside</div>
           <h2 id="landing-inside" className="mt-1 font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">What members find here</h2>
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {INSIDE.map((f) => (
               <li key={f.title} className="card flex gap-3.5 p-4">
                 <span className={cn("grid size-10 shrink-0 place-items-center rounded-xl border border-line bg-raised", f.tone)}><f.icon aria-hidden className="size-5" /></span>
@@ -218,7 +218,7 @@ export function Landing() {
         <section aria-labelledby="landing-how" className="min-w-0 lg:col-span-2">
           <div className="eyebrow">Access</div>
           <h2 id="landing-how" className="mt-1 font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">How you get in</h2>
-          <ol className="mt-6 grid gap-3 sm:grid-cols-3">
+          <ol className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
             {STEPS.map((s, i) => (
               <li key={s.title} className="card p-4">
                 <span aria-hidden className="grid size-8 place-items-center rounded-full bg-accent-soft font-display text-base font-semibold text-accent">{i + 1}</span>

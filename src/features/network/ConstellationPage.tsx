@@ -320,7 +320,7 @@ function Ego({ kind, id }: { kind: Kind; id: string }) {
         })}
       </nav>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="card relative overflow-hidden">
           <ForceGraph ref={graph} layout="target" nodes={shown.nodes} links={shown.links} notes={shown.notes} centerId={shown.cid} spawnFrom={shown.cid} selectedId={leaf}
             nodeAlpha={nodeAlpha} labelMinR={7} onNodeClick={onNode}

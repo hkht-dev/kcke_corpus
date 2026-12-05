@@ -13,7 +13,7 @@ export function DebateCard({ row }: { row: Row }) {
   const notes = extra.filter((e) => e.length > 90);
   return (
     <CardShell className="overflow-hidden !p-0">
-      <div className="grid md:grid-cols-[minmax(0,5fr)_auto_minmax(0,6fr)]">
+      <div className="grid grid-cols-1 md:grid-cols-[minmax(0,5fr)_auto_minmax(0,6fr)]">
         <section className="bg-letters/[0.07] p-4 sm:p-6" aria-label="The view">
           <Eyebrow className="text-letters">The view<span className="font-normal normal-case tracking-normal text-faint">· {domain(row.shard)}</span></Eyebrow>
           <h3 className="mt-2 text-balance font-display text-xl font-semibold leading-snug text-ink [overflow-wrap:anywhere] sm:text-[1.4rem]">{soft(it.title)}</h3>

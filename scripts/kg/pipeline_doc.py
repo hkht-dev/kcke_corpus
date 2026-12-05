@@ -94,6 +94,69 @@ def pct(a, b):
     return "%.1f %%" % (100.0 * a / b) if b else "—"
 
 
+def answer_overlap(out_dir):
+    """how the answering claims of the asked items relate to the claims the talk's unit file shows for that segment:
+    (claims in all, word for word in the unit file, there in a shorter cut, not there)"""
+    units, tot, same, shorter = {}, 0, 0, 0
+    adir = os.path.join(out_dir, "asked")
+    try:
+        names = sorted(f for f in os.listdir(adir) if f.endswith(".json") and f not in ("index.json", "all.json"))
+    except OSError:
+        return None
+    for name in names:
+        for it in json.load(open(os.path.join(adir, name), encoding="utf-8")):
+            if not it["a"]:
+                continue
+            if it["talk"] not in units:
+                try:
+                    u = json.load(open(os.path.join(out_dir, "unit", "l", it["talk"] + ".json"), encoding="utf-8"))
+                    units[it["talk"]] = {p["seg"]: [c["t"] for c in p["claims"]] for p in u["parts"]}
+                except (OSError, ValueError):
+                    units[it["talk"]] = {}
+            shown = units[it["talk"]].get(it["seg"], [])
+            for a in it["a"]:
+                tot += 1
+                if a in shown:
+                    same += 1
+                elif any(x.endswith("…") and a.startswith(x[:-1].rstrip()) for x in shown):
+                    shorter += 1
+    return tot, same, shorter, tot - same - shorter
+
+
+def asked_texts(out_dir):
+    """what the published items look like (measured on the shards), for the section 'What a page has to expect'"""
+    import re
+    from collections import Counter
+    adir = os.path.join(out_dir, "asked")
+    items = []
+    try:
+        for name in sorted(f for f in os.listdir(adir) if f.endswith(".json") and f not in ("index.json", "all.json")):
+            items += json.load(open(os.path.join(adir, name), encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not items:
+        return None
+    ql = sorted(len(it["q"]) for it in items)
+    al = sorted(len(t) for it in items for t in it["a"])
+    talks = {it["talk"] for it in items}
+    return {
+        "n": len(items), "q_median": ql[len(ql) // 2], "q_max": ql[-1], "q_short": sum(1 for x in ql if x <= 15),
+        "no_qmark": sum(1 for it in items if not it["q"].rstrip(" )\"'’”]").endswith("?")),
+        "end_note": sum(1 for it in items if re.search(r"\([^)]{6,}\)\s*$", it["q"])),
+        "square": sum(1 for it in items if "[" in it["q"]),
+        "devanagari": sum(1 for it in items if re.search("[\u0900-\u097f]", it["q"])),
+        "a_count": sorted(Counter(len(it["a"]) for it in items).items()),
+        "a_median": al[len(al) // 2] if al else 0, "a_cut": sum(1 for it in items for t in it["a"] if t.endswith("…")), "a_total": len(al),
+        "who": len({it["who"] for it in items if it["who"]}), "slugs": len({it["whoSlug"] for it in items if it["whoSlug"]}),
+        "who_top": Counter(it["who"] for it in items if it["who"] and not it["whoSlug"]).most_common(6),
+        "titles": len({it["title"] for it in items}), "title_top": Counter(it["title"] for it in items).most_common(3),
+        "no_place": sum(1 for it in items if it["place"] is None), "no_loc": sum(1 for it in items if it["loc"] is None),
+        "talks": len(talks), "non_ascii": sum(1 for t in talks if not t.isascii()), "dots": sum(1 for t in talks if "." in t),
+        "per_talk": Counter(it["talk"] for it in items).most_common(1)[0],
+        "dp": sorted({it["talk"] for it in items if "dp" in it}), "dup": sorted({it["talk"] for it in items if "dupOf" in it}),
+    }
+
+
 def asked_section(w, R, out_dir):
     """the asked family: printed from build_report.json and asked/index.json"""
     A = R.get("asked")
@@ -132,7 +195,8 @@ def asked_section(w, R, out_dir):
     w("   repeats dropped (rule 4). `q` is `question_text_or_pointer` with white space squeezed, cut at a word boundary beyond %s" % nf(caps["q"]))
     w("   characters (%s were that long). It is never rewritten. `type` is the node's `question_type` (%s)." % (nf(A["question_text_cut"]), ", ".join("`%s` %s" % (k, nf(v)) for k, v in I["byType"].items())))
     w("2. **Answer.** `answered_by_answer_ids` → `answer_nodes` → their `basis_claim_ids` → the claims' texts, in the extraction's order,")
-    w("   repeated claims dropped. The text is the one a unit file shows for the claim (`KgPart.claims[].t`, ≤ %s characters). At most %s" % (nf(caps["aLen"]), caps["a"]))
+    w("   repeated claims dropped. A claim text is prepared as everywhere in the digest: white space squeezed, cut at a word boundary")
+    w("   beyond %s characters (the richest form `KgPart.claims[].t` can take). At most %s" % (nf(caps["aLen"]), caps["a"]))
     w("   claims are kept; `more` says how many were left out (%s items have it). An answer that names the question in" % nf(A["answers_capped"]))
     w("   `answers_question_ids` counts too when the forward pointer is missing (%s questions are answered only that way). Node ids are" % nf(ptr["answer_by_reverse_pointer_only"]))
     w("   compared without the `LECTURE_` prefix that some files put on some of their ids, and a pointer is followed inside its own")
@@ -178,6 +242,32 @@ def asked_section(w, R, out_dir):
     w("allowance (see the size budget): if it ever outgrew it, the answers would be cut to fewer and shorter claims level by level")
     w("(%s claims × characters; this build: level %s) — `index.json.caps` always states what was applied." % (" → ".join("%s × %s" % (a_, l_) for a_, l_ in A.get("levels", [])), A["level"]))
     w("")
+    X = asked_texts(out_dir)
+    if X:
+        w("### What a page has to expect")
+        w("")
+        w("Measured on the published items:")
+        w("")
+        w("- **`q`** is %s characters long at the median, %s at most. %s (%s) do not end with a question mark: the extraction often" % (X["q_median"], X["q_max"], nf(X["no_qmark"]), pct(X["no_qmark"], X["n"])))
+        w("  describes the question (“Objection that …”, “Confusion about …”) instead of repeating it. %s (%s) end with an editorial" % (nf(X["end_note"]), pct(X["end_note"], X["n"])))
+        w("  note in round brackets (“(topic inferred: …)”, “(objection)”), %s hold a note in square brackets (“[Hindi]”," % nf(X["square"]))
+        w("  “[indistinct]”). %s are in Devanagari (Hindi questions; a few Indian talks hold an exchange twice, once in Hindi and once" % nf(X["devanagari"]))
+        w("  in the translated part of the transcript, both kept). %s are 15 characters or shorter (“What?”, “Mukti?”)." % nf(X["q_short"]))
+        w("- **`a`**: claims per item — %s. A claim is %s characters at the median; %s of %s" % (", ".join("%s: %s" % (k, nf(v)) for k, v in X["a_count"]), X["a_median"], nf(X["a_cut"]), nf(X["a_total"])))
+        w("  end with “…” because they were cut.")
+        w("- **`who`**: %s distinct labels, %s distinct people with a page. The commonest labels without a page: %s." % (nf(X["who"]), nf(X["slugs"]), ", ".join("“%s” (%s)" % (k, nf(v)) for k, v in X["who_top"])))
+        w("  Numbered labels (“Guest (2)”) are numbered per talk, as in the transcript.")
+        w("- **`title`**: %s distinct titles, and the commonest are generic — %s —" % (nf(X["titles"]), ", ".join("“%s” (%s)" % (k, nf(v)) for k, v in X["title_top"])))
+        w("  so a title needs the date and the place beside it. `loc` / `place` are null for %s / %s questions." % (nf(X["no_loc"]), nf(X["no_place"])))
+        w("- **ids**: %s of the %s talks have an id with diacritics and %s one with dots (`760706_RC1_WASHINGTON_D.C.`); `id` inherits both, so" % (nf(X["non_ascii"]), nf(X["talks"]), nf(X["dots"])))
+        w("  encode it in a URL. The talk with the most questions is `%s` (%s)." % (X["per_talk"][0], nf(X["per_talk"][1])))
+        if X["dp"]:
+            w("- Partial date only (`d` null, `dp` set, `y` known): %s." % ", ".join("`%s`" % t for t in X["dp"]))
+        if X["dup"]:
+            w("- Second recordings (`dupOf` set, their questions exist twice): %s." % ", ".join("`%s`" % t for t in X["dup"]))
+        w("- A cut inside a year falls between two talks, and two talks of one day can end up on either side of it: `shards[].to` of")
+        w("  one file can equal `shards[].from` of the next.")
+        w("")
     w("| year | questions | with an answer | files |")
     w("|---|---:|---:|---|")
     for y, c in I["byYear"].items():
@@ -219,6 +309,10 @@ def timeline_section(w, R, out_dir):
     w("- `leftOut`: what is not on the axis — %s verses (%s mentions) and %s book chapters (%s parts, %s mentions), which have no date" % (nf(lo["v"]["units"]), nf(lo["v"]["mentions"]), nf(lo["b"]["units"]), nf(lo["b"]["parts"]), nf(lo["b"]["mentions"])))
     w("  by nature, and the units without a known year: %s talks, %s letters (%s mentions)." % (nf(lo["l"]["units"]), nf(lo["t"]["units"]), nf(lo["t"]["mentions"])))
     w("")
+    empty = [str(y) for i, y in enumerate(ys) if not (J["units"]["l"][i] or J["units"]["t"][i])]
+    if empty:
+        w("The table lists the years that have a dated unit; %s have none and are zeros in every series." % ", ".join(empty))
+        w("")
     w("| year | talks | segments | letters | concept mentions (talks) | concept mentions (letters) |")
     w("|---|---:|---:|---:|---:|---:|")
     for i, y in enumerate(ys):
@@ -299,7 +393,12 @@ def main():
     w("")
     w("## What is read")
     w("")
-    w("`data/stage4/` of the POC repo (read-only, ~5.7 GB; mirrored in this repo at `data/stage4/`, which is the default `--src`; if that")
+    try:
+        S4 = json.load(open(os.path.join(ROOT, "data", "SOURCE_stage4.json"), encoding="utf-8"))
+        s4 = "%.2f GB in %s files at this commit" % (S4["bytes"] / 1e9, nf(S4["files"])) if S4.get("commit") == M["source"]["commit"] else "about 6 GB"
+    except (OSError, ValueError, KeyError, TypeError):
+        s4 = "about 6 GB"
+    w("`data/stage4/` of the POC repo (read-only, %s; mirrored in this repo at `data/stage4/`, which is the default `--src`; if that" % s4)
     w("folder is missing the script falls back to the scratch copy it was developed against). One task per **unit**:")
     w("")
     w("| folder | file pattern | unit | units | ")
@@ -618,8 +717,12 @@ def main():
     w("- `KgPart.questions` and the questions catalogue are the chunks' `answers_questions` (questions a passage answers). The lecture")
     w("  files' `question_nodes` / `answer_nodes` (what the audience asked, and which claims answered it) are the `asked/` family; a")
     w("  unit file does not repeat them. `manifest.counts.questions` counts the former only.")
-    w("- An asked item's `a[i]` is the same text as a claim of `unit/l/{talk}.json` at that segment, but the unit file keeps only its")
-    w("  highest-confidence claims within its byte budget, so not every answering claim can be found there.")
+    ov = answer_overlap(a.out) if R.get("asked") else None
+    if ov and ov[0]:
+        w("- An asked item's `a[i]` comes from the same claim node as the claims of `unit/l/{talk}.json` at that segment, but it cannot be")
+        w("  looked up there: a talk segment's unit part keeps only its one or two highest-confidence claims within its byte budget and")
+        w("  may show them cut shorter. Of the %s answering claims shown in `asked/`, %s (%s) stand word for word in the unit file, %s" % (nf(ov[0]), nf(ov[1]), pct(ov[1], ov[0]), nf(ov[2])))
+        w("  (%s) in a shorter cut and %s (%s) not at all. `asked/` is therefore the only place where most of them can be read." % (pct(ov[2], ov[0]), nf(ov[3]), pct(ov[3], ov[0])))
     w("- `Concept.byBook` mixes verse books and lecture collections under the same codes (`BG`, `SB`, `CC`), as specified; `CONV` and the")
     w("  prose book codes are separate keys. Letters contribute to `byKind` / `byYear` only.")
     w("- `tags` only ever contain the canonical domains of `manifest.domains`; every one has `domains/{slug}.json`, and the slug is")

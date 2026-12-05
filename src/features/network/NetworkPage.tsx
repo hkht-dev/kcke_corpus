@@ -135,7 +135,7 @@ function NetworkView({ net }: { net: PeopleNet }) {
 
   return (
     <>
-      <div className="card mb-4 grid gap-x-6 gap-y-4 p-4 lg:grid-cols-[minmax(0,260px)_minmax(0,1fr)_auto] lg:items-end">
+      <div className="card mb-4 grid grid-cols-1 gap-x-6 gap-y-4 p-4 lg:grid-cols-[minmax(0,260px)_minmax(0,1fr)_auto] lg:items-end">
         <div className="relative">
           <label htmlFor="net-q" className="mb-1 block text-xs font-medium uppercase tracking-wider text-faint">Find a person</label>
           <div className="flex items-center gap-2 rounded-full border border-line bg-bg px-3">
@@ -177,7 +177,7 @@ function NetworkView({ net }: { net: PeopleNet }) {
         </div>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="card relative overflow-hidden">
           <ForceGraph ref={graph} nodes={nodes} links={links} selectedId={sel} nodeAlpha={nodeAlpha} linkAlpha={linkAlpha} labelMinR={9}
             onNodeClick={(id) => setSel((s) => (s === id ? null : id))}

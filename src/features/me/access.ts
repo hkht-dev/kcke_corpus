@@ -18,7 +18,7 @@ import { create } from "zustand";
 import type { Session } from "@supabase/supabase-js";
 import { getSession, onUserChange } from "./supabase";
 import { supabase } from "./supabaseClient";
-import { closePass, ensurePass, installPassShim, onPassDenied, passProblem } from "./pass";
+import { closePass, ensurePass, holdsPass, installPassShim, onPassDenied, passProblem } from "./pass";
 import { useProgress, useSaved, useTime } from "./store";
 import { syncNow } from "./sync";
 
@@ -77,18 +77,25 @@ async function wipeContentCaches(): Promise<void> {
     await Promise.all(names.filter((n) => n.startsWith("vani-") && !KEEP_CACHES.test(n)).map((n) => caches.delete(n)));
   } catch { /* private mode, or the browser refused */ }
 }
-let wiped = false;
 /**
  * Access ended (signed out, not approved, blocked): forget that this device was let in, give the data pass
- * back and remove what was cached for reading. Cheap to call again: without `force` it only does the work
- * once per page load, or when this device still held a note of approval.
+ * back and remove what was cached for reading.
+ *
+ * The caches are emptied on EVERY call, not once: the service worker hands a kept file to any request that
+ * carries a pass, whichever pass it is (public/sw.js looks files up by address alone), so nothing may stay
+ * behind — neither what was read before, nor an answer that was still on its way when access ended. Whatever
+ * slipped in after one check is swept out by the next one. It costs one look at the list of caches.
+ *
+ * The pass is given back when this page holds one, when this device held a note of approval, or with `force`
+ * (sign-out, and an approved reader who is let in no longer).
  */
 async function lockDevice(force = false): Promise<void> {
-  const hadPass = readPass() !== null;
+  const hadNote = readPass() !== null;
   dropPass();
   const jobs: Promise<unknown>[] = [];
-  if (force || hadPass) jobs.push(closePass());
-  if (force || hadPass || !wiped) { wiped = true; jobs.push(wipeContentCaches()); }
+  // first, because its first step is immediate: from here on no request of this page carries a pass
+  if (force || hadNote || holdsPass()) jobs.push(closePass());
+  jobs.push(wipeContentCaches());
   await Promise.all(jobs);
 }
 

@@ -77,7 +77,7 @@ export default function GalleryPage() {
           {active.length > 0 && !needle && (
             <section aria-labelledby="journeys-continue" className="mb-12">
               <h2 id="journeys-continue" className="mb-4 font-display text-2xl font-semibold tracking-tight text-ink">Continue</h2>
-              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
                 {active.slice(0, 6).map((j) => {
                   const p = prog.get(j.slug)!; const stop = j.stops[p.next];
                   return (
@@ -115,7 +115,7 @@ export default function GalleryPage() {
                   return (
                     <div key={f} className="mb-8 last:mb-0">
                       {families.length > 1 && <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-faint">{f} <span className="tabular-nums">· {fam.length}</span></p>}
-                      <div className={cn("grid gap-4 sm:grid-cols-2", fam.length > 6 ? "lg:grid-cols-3 2xl:grid-cols-4" : "xl:grid-cols-3")}>
+                      <div className={cn("grid grid-cols-1 gap-4 sm:grid-cols-2", fam.length > 6 ? "lg:grid-cols-3 2xl:grid-cols-4" : "xl:grid-cols-3")}>
                         {fam.map((j, i) => <Card key={j.slug} j={j} p={prog.get(j.slug)} i={i} />)}
                       </div>
                     </div>

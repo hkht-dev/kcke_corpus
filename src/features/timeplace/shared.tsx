@@ -8,7 +8,7 @@ import type { Topology } from "topojson-specification";
 import type { FeatureCollection, Geometry } from "geojson";
 import { Mail, MessageCircle, Footprints, BookOpen, Sparkles } from "lucide-react";
 import type { LectureStub, LetterStub } from "@/lib/types";
-import { useLectures } from "@/lib/data";
+import { useLectures, useLetters } from "@/lib/data";
 import { catLabel, fmtDate, to } from "@/lib/refs";
 import { nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
@@ -83,6 +83,52 @@ export function useRecordings() {
   }, [q.data]);
   return { talks: split?.talks, second: split?.second, isLoading: q.isLoading, error: q.error };
 }
+
+/** Is a record inside the time lens? A full date must fall inside the period; a record dated to a month or a year only
+    counts when that month or year overlaps it; a record with no date at all belongs to no period. */
+export function recordInLens(l: Dated, lens: { active: boolean; from: string | null; to: string | null }): boolean {
+  if (!lens.active) return true;
+  if (l.d) return (!lens.from || l.d >= lens.from) && (!lens.to || l.d <= lens.to);
+  const p = partialDate(l); if (!p) return false;
+  const [a, b] = partialSpan(p); return (!lens.to || a <= lens.to) && (!lens.from || b >= lens.from);
+}
+
+/* ------------------------------------------------------------------ places, counted from the records */
+/** What the records say about one place: talks are recordings (a second file of the same recording is not counted again).
+    `first` / `last` come from full dates only; `byYear` also holds the records dated to a month or a year. */
+export interface PlaceTally { talks: number; letters: number; first: string | null; last: string | null; byYear: Map<number, [talks: number, letters: number]> }
+export function tallyPlaces(talks: LectureStub[], letters: LetterStub[], keep?: (l: Dated) => boolean): Map<string, PlaceTally> {
+  const m = new Map<string, PlaceTally>();
+  const add = (slug: string | null, l: Dated, k: 0 | 1) => {
+    if (!slug || (keep && !keep(l))) return;
+    let t = m.get(slug); if (!t) m.set(slug, (t = { talks: 0, letters: 0, first: null, last: null, byYear: new Map() }));
+    if (k === 0) t.talks++; else t.letters++;
+    if (l.d) { if (!t.first || l.d < t.first) t.first = l.d; if (!t.last || l.d > t.last) t.last = l.d; }
+    const y = yearOfRecord(l);
+    if (y != null) { let a = t.byYear.get(y); if (!a) t.byYear.set(y, (a = [0, 0])); a[k]++; }
+  };
+  for (const l of talks) add(l.place, l, 0);
+  for (const l of letters) add(l.place, l, 1);
+  return m;
+}
+/** Per-place counts inside the given lens (pass the result of `useLensFilter()`), read from the talks and letters indexes. */
+export function usePlaceTallies(lens: { active: boolean; from: string | null; to: string | null }) {
+  const rec = useRecordings(); const letters = useLetters();
+  const tallies = useMemo(() => (rec.talks && letters.data ? tallyPlaces(rec.talks, letters.data, lens.active ? (l) => recordInLens(l, lens) : undefined) : null), [rec.talks, letters.data, lens]);
+  return { tallies, talks: rec.talks, second: rec.second, letters: letters.data, isLoading: rec.isLoading || letters.isLoading, error: rec.error ?? letters.error };
+}
+export const NO_TALLY: PlaceTally = { talks: 0, letters: 0, first: null, last: null, byYear: new Map() };
+
+/* ------------------------------------------------------------------ key dates */
+/** Five dates from the standard biography. They are not records of this collection, and the pages that show them say so. */
+export interface KeyDate { date: string; label: string; short: string; from: "biography" | "records" }
+export const KEY_DATES: KeyDate[] = [
+  { date: "1959-09-17", label: "Accepts sannyāsa in Mathurā", short: "Sannyāsa", from: "biography" },
+  { date: "1965-08-13", label: "Sails from Calcutta aboard the Jaladuta", short: "Jaladuta sails", from: "biography" },
+  { date: "1965-09-17", label: "Lands at Commonwealth Pier, Boston", short: "Lands in Boston", from: "biography" },
+  { date: "1966-07-13", label: "ISKCON is incorporated in New York", short: "ISKCON incorporated", from: "biography" },
+  { date: "1977-11-14", label: "Disappearance in Vṛndāvana", short: "Disappearance", from: "biography" },
+];
 
 /* ------------------------------------------------------------------ talks and letters as chart series */
 /* Colour follows the collection: talks teal, letters rose. On their own those two tokens are hard to tell apart with

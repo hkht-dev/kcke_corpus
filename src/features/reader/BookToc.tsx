@@ -82,7 +82,7 @@ export default function BookToc() {
       )}
 
       {group && (
-        <motion.ol key={group.key} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} role={tabbed ? "tabpanel" : undefined} className="grid gap-3 md:grid-cols-2">
+        <motion.ol key={group.key} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} role={tabbed ? "tabpanel" : undefined} className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {group.divisions.map((d) => {
             const pos = saved[d.key];
             const top = gMax > 0 && d.cites === gMax;

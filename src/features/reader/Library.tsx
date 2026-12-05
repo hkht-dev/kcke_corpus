@@ -51,7 +51,7 @@ export default function Library() {
       )}
 
       {m.isLoading ? <Loading /> : (
-        <div className="grid gap-4 md:grid-cols-6">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-6">
           {books.map((b, i) => {
             const art = BOOK_ART[b.book];
             return (

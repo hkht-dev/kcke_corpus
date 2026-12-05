@@ -2,6 +2,7 @@ import { Fragment, useEffect, useId, useMemo, type CSSProperties, type ReactNode
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, BookOpenText, CalendarDays, CornerUpLeft, FileJson, Info, MapPin, Mic, ScrollText } from "lucide-react";
+import { useStage4For } from "@/lib/stage4";
 import { useDays, useLectureMap, useLetter, useLetters } from "@/lib/data";
 import { catLabel, rawPath, to, verseLabel } from "@/lib/refs";
 import type { LetterStub, RawLetter } from "@/lib/types";
@@ -12,7 +13,8 @@ import { BookmarkButton } from "@/components/BookmarkButton";
 import { EmbedButton, KnowledgePanel, Stage4Card } from "@/components/Guarded";
 import { isWidgetTarget } from "@/features/shell/dom";
 import { SectionTitle } from "./parts";
-import { byDate, dateParts, isFullDate, niceDate, parseLetter, reflow, snippet, titleCase, withDates, yearOf, MONTHS } from "./lib";
+import { addressParts, byDate, dateParts, isFullDate, niceDate, parseLetter, plural, reflow, snippet, titleCase, withDates, yearOf, MONTHS } from "./lib";
+import { useRecipients, type Recipients } from "./recipients";
 
 /** Paper that still belongs to the theme: surface colour, a warm wash of the accent, faint laid lines in ink. */
 const PAPER: CSSProperties = {
@@ -38,8 +40,20 @@ export default function LetterPage() {
   const stub = pos >= 0 ? sorted[pos] : undefined;
   const prev = pos > 0 ? sorted[pos - 1] : undefined;
   const next = pos >= 0 && pos < sorted.length - 1 ? sorted[pos + 1] : undefined;
-  const thread = useMemo(() => (stub ? sorted.filter((l) => l.toSlug === stub.toSlug) : []), [sorted, stub]);
+  // Everyone the letter is addressed to, as the people index records it. The thread is the first-named recipient's whole
+  // correspondence (that person's own record, which also lists the letters shared with others).
+  const recipients = useRecipients(stub);
+  const firstIds = recipients.first?.letterIds;
+  const thread = useMemo(() => {
+    if (!stub) return [];
+    if (firstIds?.includes(stub.id)) { const mine = new Set(firstIds); return sorted.filter((l) => mine.has(l.id)); }
+    return sorted.filter((l) => l.toSlug === stub.toSlug);
+  }, [sorted, stub, firstIds]);
   const tpos = thread.findIndex((l) => l.id === id);
+  const firstName = recipients.first?.name ?? (stub ? (recipients.joint ? addressParts(stub.to)[0] ?? stub.to : stub.to) : "");
+  // The knowledge panel is asked for only when the stage 4 index says the letter has one (a few letters do not yet).
+  const s4 = useStage4For("t", id);
+  const kgId = s4.isError || s4.data === null ? id : s4.data?.kgId ?? null;
   const parsed = useMemo(() => (letter.data ? parseLetter(letter.data) : null), [letter.data]);
 
   // ← / → move through the archive chronologically
@@ -87,7 +101,7 @@ export default function LetterPage() {
       <PageHeader
         crumbs={[{ label: "Letters", to: to.letters() }, ...(year !== "undated" ? [{ label: year, to: `${to.letters()}?year=${year}` }] : []), { label: `To ${recipient}` }]}
         eyebrow={<>Letter{place ? <> · {place}</> : null}</>}
-        title={<>To {stub?.toSlug ? <Link to={to.person(stub.toSlug)} className="underline decoration-accent/40 decoration-2 underline-offset-[6px] transition-colors hover:text-accent">{recipient}</Link> : recipient}</>}
+        title={<>To <Addressee text={recipient} slug={stub?.toSlug} recipients={recipients} /></>}
         actions={<><EmbedButton kind="letter" id={id} /><BookmarkButton kind="letter" id={id} title={title} href={to.letter(id)} /></>}
       />
 
@@ -103,7 +117,7 @@ export default function LetterPage() {
         <Link to={to.source(rawPath.letter(id))} className="ml-auto inline-flex items-center gap-1.5 text-xs text-faint hover:text-accent"><FileJson className="size-3.5" />View source JSON</Link>
       </div>
 
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] xl:gap-14">
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] xl:gap-14">
         <div className="min-w-0">
           {raw && (
             <p className="mx-auto mb-4 flex max-w-[46rem] items-start gap-2 text-sm text-muted">
@@ -168,9 +182,9 @@ export default function LetterPage() {
           </motion.article>
 
           {/* knowledge layer of this letter (kg feature): AI-extracted study notes, outside the letter itself; nothing when there is none */}
-          <KnowledgePanel kind="t" id={id} className="mx-auto mt-8 max-w-[46rem]" />
+          {kgId && <KnowledgePanel kind="t" id={kgId} className="mx-auto mt-8 max-w-[46rem]" />}
 
-          <nav aria-label="Previous and next letter" className="mx-auto mt-8 grid max-w-[46rem] gap-3 sm:grid-cols-2">
+          <nav aria-label="Previous and next letter" className="mx-auto mt-8 grid grid-cols-1 max-w-[46rem] gap-3 sm:grid-cols-2">
             <Neighbour dir="prev" l={prev} />
             <Neighbour dir="next" l={next} />
           </nav>
@@ -191,9 +205,24 @@ export default function LetterPage() {
             </section>
           )}
 
+          {stub && recipients.list.length > 1 && (
+            <section>
+              <SectionTitle aside={<span className="tabular-nums">{recipients.list.length}</span>}>Recipients</SectionTitle>
+              <ul className="space-y-1.5">
+                {recipients.list.map((r) => (
+                  <li key={r.slug} className="flex items-baseline justify-between gap-3 text-sm">
+                    <Link to={to.person(r.slug)} className="min-w-0 truncate text-ink underline decoration-line underline-offset-4 hover:text-accent hover:decoration-accent">{r.name}</Link>
+                    <span className="shrink-0 text-xs tabular-nums text-faint">{plural(r.letters, "letter")}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2 text-xs leading-relaxed text-faint">One letter, addressed to {recipients.list.length} people. It is listed on each of their pages; the letter index files it under the first name.</p>
+            </section>
+          )}
+
           {stub && thread.length > 1 && (
             <section>
-              <SectionTitle aside={<><span className="tabular-nums">{tpos + 1}</span> of <span className="tabular-nums">{nf(thread.length)}</span></>}>More to {stub.to}</SectionTitle>
+              <SectionTitle aside={<><span className="tabular-nums">{tpos + 1}</span> of <span className="tabular-nums">{nf(thread.length)}</span></>}>More to {firstName}</SectionTitle>
               <ol className="relative ml-1.5 border-l border-line">
                 {thread.slice(Math.max(0, tpos - 2), tpos + 3).map((l) => {
                   const here = l.id === id;
@@ -212,13 +241,13 @@ export default function LetterPage() {
                   );
                 })}
               </ol>
-              <Link to={to.person(stub.toSlug)} className="mt-3 inline-flex items-center gap-1 text-sm text-accent hover:underline">All {nf(thread.length)} letters to {stub.to}<ArrowRight className="size-3.5" /></Link>
+              <Link to={to.person(stub.toSlug)} className="mt-3 inline-flex items-center gap-1 text-sm text-accent hover:underline">All {nf(thread.length)} letters to {firstName}<ArrowRight className="size-3.5" /></Link>
             </section>
           )}
           {stub && thread.length === 1 && (
             <section>
               <SectionTitle>Recipient</SectionTitle>
-              <p className="text-sm text-muted">The only letter to <Link to={to.person(stub.toSlug)} className="text-accent hover:underline">{stub.to}</Link> in the corpus.</p>
+              <p className="text-sm text-muted">The only letter to <Link to={to.person(stub.toSlug)} className="text-accent hover:underline">{firstName}</Link> in the corpus.</p>
             </section>
           )}
 
@@ -270,6 +299,24 @@ export default function LetterPage() {
         </aside>
       </div>
     </Page>
+  );
+}
+
+const NAME_LINK = "underline decoration-accent/40 decoration-2 underline-offset-[6px] transition-colors hover:text-accent";
+/** The addressee line exactly as the file gives it. One recipient: the name opens that person. Several: each name the
+ *  people index confirms for this letter opens its own person; a group the index keeps whole ("Boys and Girls") stays one link. */
+function Addressee({ text, slug, recipients }: { text: string; slug?: string; recipients: Recipients }) {
+  if (!slug) return <>{text}</>;
+  if (!recipients.joint || (recipients.settled && recipients.byPart.size === 0)) return <Link to={to.person(slug)} className={NAME_LINK}>{text}</Link>;
+  return (
+    <>
+      {text.split(/(,|\band\b|\/|&)/).map((t, i) => {
+        const person = i % 2 === 0 ? recipients.byPart.get(addressParts(t)[0] ?? "") : undefined;
+        if (!person) return <Fragment key={i}>{t}</Fragment>;
+        const lead = /^\s*/.exec(t)![0], tail = /\s*$/.exec(t)![0];
+        return <Fragment key={i}>{lead}<Link to={to.person(person)} className={NAME_LINK}>{t.trim()}</Link>{tail}</Fragment>;
+      })}
+    </>
   );
 }
 

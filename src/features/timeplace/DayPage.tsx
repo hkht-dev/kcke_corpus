@@ -152,7 +152,7 @@ export default function DayPage() {
       </nav>
 
       {days.error ? <ErrorState error={days.error} /> : days.isLoading ? <Loading /> : (
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">
           <div className="min-w-0 space-y-8">
             {total === 0 && (
               <Empty>

@@ -95,7 +95,7 @@ function BooksGrid({ books, songs }: { books: SongBook[]; songs: SongStub[] }) {
     return [b.id, [...c.entries()].sort((x, y) => y[1] - x[1]).slice(0, 2).map(([n]) => n)] as const;
   })), [books, byId]);
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {books.map((b, i) => (
         <motion.div key={b.id} initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: Math.min(i, 12) * 0.025 }}>
           <Link to={songTo.book(b.id)} className="card group flex h-full flex-col p-5 outline-none transition-colors hover:border-accent/60 focus-visible:border-accent">
@@ -124,7 +124,7 @@ function AuthorsGrid({ authors }: { authors: SongAuthor[] }) {
       {groups.map(([family, list]) => (
         <div key={family || "other"}>
           <Ornament label={`${FAMILY_LABEL[family] ?? "Other authors"} · ${nf(list.reduce((n, a) => n + a.songs, 0))} songs`} />
-          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {list.map((a) => (
               <Link key={a.id} to={songTo.author(a.id)} className="card group flex items-center justify-between gap-4 px-5 py-4 outline-none transition-colors hover:border-accent/60 focus-visible:border-accent">
                 <span className="min-w-0">

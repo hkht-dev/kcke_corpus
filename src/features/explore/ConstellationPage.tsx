@@ -325,7 +325,7 @@ export default function ConstellationPage() {
         </div>
       )}
       {!center ? (stats.isLoading ? <Loading label="Finding the most cited verse…" /> : <ErrorState error={stats.error ?? "stats.json is not available yet"} />) : (
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
           <VizCard className="relative" title={<>Around {verseLabel(center)}</>}
             sub={graph && xr.data ? <span className="tabular-nums">{graph.total > graph.shown ? `Showing ${nf(graph.shown)} of ${nf(graph.total)} citing sources` : `${nf(graph.total)} citing ${graph.total === 1 ? "source" : "sources"}`}{expanded.length ? ` · ${nf(byKind.verse ?? 0)} neighbouring verses` : ""}</span> : undefined}
             footer="Drag a point to move it, scroll or pinch to zoom, drag the background to pan. Clicking a verse makes it the new centre.">

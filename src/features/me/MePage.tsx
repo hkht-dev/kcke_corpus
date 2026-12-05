@@ -100,7 +100,7 @@ export default function MePage() {
 
       <AccountBar configured={configured} signedIn={!!user} name={displayName(user)} email={user?.email ?? ""} />
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <Card i={0} className="lg:col-span-1">
           <div className="flex items-center gap-5">
             <Ring value={today / goalSeconds} size={132} stroke={11}>
@@ -149,7 +149,7 @@ export default function MePage() {
         <Heatmap days={days} goalSeconds={goalSeconds} />
       </Card>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-2">
+      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Card i={6} title="Last 30 days" hint="Minutes of active reading per day.">
           <DayBars data={last30} goalSeconds={goalSeconds} />
         </Card>
@@ -165,7 +165,7 @@ export default function MePage() {
 
       <ProgressSection />
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-2">
+      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Card i={9} title="Recently read" hint="The pages you spent time on most recently.">
           {recent.length ? (
             <ul className="-mx-2">
@@ -270,7 +270,7 @@ function ProgressSection() {
   return (
     <Card i={8} className="mt-4" title="How far you have read" hint="Counted when you spend a few attentive seconds on a verse, chapter, talk or letter."
       actions={!started.length ? <Link to={to.proseBooks()} className={btn}>Start a book<ArrowRight className="size-4" /></Link> : undefined}>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {rows.map((r) => {
           const read = r.total ? Math.min(r.read, r.total) : r.read;
           const frac = r.total ? read / r.total : 0;
@@ -426,7 +426,7 @@ function PrivacySection({ signedIn }: { signedIn: boolean }) {
   };
   return (
     <Card i={12} className="mt-4" title="Your data, plainly">
-      <div className="grid gap-4 text-sm text-muted md:grid-cols-[1fr_auto] md:items-end">
+      <div className="grid grid-cols-1 gap-4 text-sm text-muted md:grid-cols-[1fr_auto] md:items-end">
         <ul className="max-w-3xl list-disc space-y-1.5 pl-5">
           <li><span className="text-ink">What is recorded:</span> seconds of active reading per day and per part of the site, which verses, chapters, talks and letters you opened, the last page you read, and your bookmarks and notes.</li>
           <li><span className="text-ink">What is not:</span> no advertising or analytics trackers, no keystrokes, no scroll positions, nothing while the tab is hidden or you are idle for a minute.</li>
