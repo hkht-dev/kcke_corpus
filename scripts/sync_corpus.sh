@@ -28,7 +28,10 @@
 #   ALLOW_OLDER=1      accept a source whose commit is older than the one the mirror records
 #   SKIP_BUILD=1       mirror + records only;  SKIP_SEARCH=1 skips scripts/build_search.mjs;  FORCE_BUILD=1 rebuilds all
 #   Output locations (tests): OUT_ROOT moves everything below another root; or one by one with
-#   MIRROR_DIR, SOURCE_JSON, INDEX_DIR (stage 3) · STAGE4_DIR, STAGE4_SOURCE_JSON, STAGE4_SUMS, STAGE4_CHANGELOG · KG_DIR
+#   MIRROR_DIR, SOURCE_JSON, INDEX_DIR (stage 3) · STAGE4_DIR, STAGE4_SOURCE_JSON, STAGE4_SUMS, STAGE4_CHANGELOG ·
+#   KG_DIR, PAGEFIND_DIR (both default to folders next to INDEX_DIR).
+#   A run that would write partly into this checkout and partly elsewhere is refused (ALLOW_MIXED=1 overrides): a test
+#   that redirects the stage-3 folders must not mirror stage 4 into the checkout's data/stage4.
 #
 # A mirror is never edited: files are only ever written from the source or deleted when the source deleted them
 # (and only if this script put them there), and the result is verified against the source before anything is recorded.
@@ -50,9 +53,10 @@ STAGE4_DIR="${STAGE4_DIR:-$OUT_ROOT/data/stage4}"
 STAGE4_SOURCE_JSON="${STAGE4_SOURCE_JSON:-$(dirname "$STAGE4_DIR")/SOURCE_stage4.json}"
 STAGE4_SUMS="${STAGE4_SUMS:-$(dirname "$STAGE4_DIR")/stage4.SHA256SUMS.txt}"
 STAGE4_CHANGELOG="${STAGE4_CHANGELOG:-$INDEX_DIR/changelog_stage4.json}"
-KG_DIR="${KG_DIR:-$OUT_ROOT/public/kg}"
+KG_DIR="${KG_DIR:-$(dirname "$INDEX_DIR")/kg}"
+PAGEFIND_DIR="${PAGEFIND_DIR:-$(dirname "$INDEX_DIR")/pagefind}"
 FORCE="${FORCE:-0}"
-export OUT_ROOT MIRROR_DIR SOURCE_JSON INDEX_DIR STAGE4_DIR STAGE4_SOURCE_JSON STAGE4_SUMS KG_DIR
+export OUT_ROOT MIRROR_DIR SOURCE_JSON INDEX_DIR STAGE4_DIR STAGE4_SOURCE_JSON STAGE4_SUMS KG_DIR PAGEFIND_DIR
 
 log() { printf '[sync] %s\n' "$*"; }
 die() { printf '[sync] ERROR: %s\n' "$*" >&2; exit 1; }
@@ -92,6 +96,37 @@ WORK="$(mktemp -d "${TMPDIR:-/tmp}/corpus-sync.XXXXXX")"
 trap 'rm -rf "$WORK"' EXIT
 for s in $STAGES; do stage_config "$s"; done   # validate STAGES early
 TODO=""
+
+# ---------------------------------------------------------------- a run is entirely real or entirely redirected
+# Every location this run writes is either the checkout's own or none of them is.
+if [ "${CHECK_ONLY:-0}" != 1 ] && [ "${ALLOW_MIXED:-0}" != 1 ]; then
+  LOCS=()   # triples: name, location, the checkout's own location
+  for s in $STAGES; do
+    case "$s" in
+      3) LOCS+=(MIRROR_DIR "$MIRROR_DIR" "$ROOT/public/corpus/stage3" SOURCE_JSON "$SOURCE_JSON" "$ROOT/public/corpus/SOURCE.json"
+                INDEX_DIR "$INDEX_DIR" "$ROOT/public/index") ;;
+      4) LOCS+=(STAGE4_DIR "$STAGE4_DIR" "$ROOT/data/stage4" STAGE4_SOURCE_JSON "$STAGE4_SOURCE_JSON" "$ROOT/data/SOURCE_stage4.json"
+                STAGE4_SUMS "$STAGE4_SUMS" "$ROOT/data/stage4.SHA256SUMS.txt"
+                STAGE4_CHANGELOG "$STAGE4_CHANGELOG" "$ROOT/public/index/changelog_stage4.json") ;;
+    esac
+  done
+  if [ "${SKIP_BUILD:-0}" != 1 ]; then
+    LOCS+=(INDEX_DIR "$INDEX_DIR" "$ROOT/public/index" KG_DIR "$KG_DIR" "$ROOT/public/kg")
+    if [ "${SKIP_SEARCH:-0}" != 1 ]; then LOCS+=(PAGEFIND_DIR "$PAGEFIND_DIR" "$ROOT/public/pagefind"); fi
+  fi
+  MIXED="$(python3 -c '
+import os, sys
+a = sys.argv[1:]
+real, moved = [], []
+for i in range(0, len(a), 3):
+    (real if os.path.realpath(a[i + 1]) == os.path.realpath(a[i + 2]) else moved).append(a[i])
+if real and moved:
+    print("in the checkout: %s — elsewhere: %s" % (" ".join(dict.fromkeys(real)), " ".join(dict.fromkeys(moved))))
+' "${LOCS[@]}")"
+  if [ -n "$MIXED" ]; then
+    die "this run would write partly into the checkout and partly elsewhere ($MIXED). Set OUT_ROOT to redirect everything, or leave the rest out with STAGES=… / SKIP_BUILD=1 (ALLOW_MIXED=1 overrides)."
+  fi
+fi
 
 if [ -n "${SOURCE_DIR:-}" ]; then
   # ---------------------------------------------------------------- source = a local clone or plain directory

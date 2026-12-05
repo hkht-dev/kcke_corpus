@@ -15,6 +15,7 @@ export const KIND_LABEL: Record<S4Kind, string> = { v: "Verse", l: "Lecture or c
 export const KIND_PART: Record<S4Kind, [one: string, many: string]> = { v: ["verse", "verses"], l: ["segment", "segments"], t: ["letter", "letters"], b: ["chunk", "chunks"], s: ["chunk", "chunks"] };
 /** Categorical series colour of a collection (the validated chart tokens, fixed order — never reassigned by rank or filter). */
 export const SERIES: Record<S4CollectionKey, string> = { verses: "var(--chart-1)", lectures: "var(--chart-2)", letters: "var(--chart-3)", prose: "var(--chart-4)", songs: "var(--chart-5)" };
+export const COLL_SHORT: Record<S4CollectionKey, string> = { verses: "Verses", lectures: "Lectures", letters: "Letters", prose: "Prose", songs: "Songs" };
 export const COLL_TONE: Record<S4CollectionKey, Tone> = { verses: "verses", lectures: "lectures", letters: "letters", prose: "books", songs: "convo" };
 
 type IconType = ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
@@ -33,7 +34,7 @@ const TONE_SOFT: Partial<Record<Tone, string>> = {
 export function StatusBadge({ status, children, className }: { status: S4Status; children?: ReactNode; className?: string }) {
   const s = STATUS[status];
   return (
-    <span className={cn("inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-xs font-semibold leading-5", TONE_SOFT[s.tone], className)}>
+    <span className={cn("inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-semibold leading-5", TONE_SOFT[s.tone], className)}>
       <s.Icon aria-hidden className="size-3.5 shrink-0" />{children ?? s.label}
     </span>
   );
@@ -63,6 +64,15 @@ export function stage3Route(kind: S4Kind, id: string, book?: string | null): str
   return `/songs/${id}`;
 }
 export const kgKind = (kind: S4Kind): KgKind | null => (kind === "s" ? null : kind);
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+/** "1976-06-18" → "18 June 1976" · "1976-06-00" → "June 1976" · "1976-00-00" → "1976" (the corpus marks unknown days and months with 00). */
+export function dateWords(d: string | null | undefined): string {
+  if (!d) return "undated";
+  const [y, m, day] = d.slice(0, 10).split("-").map(Number);
+  if (!y) return d;
+  if (!m || m > 12) return String(y);
+  return day ? `${day} ${MONTHS[m - 1]} ${y}` : `${MONTHS[m - 1]} ${y}`;
+}
 export const itemTitle = (kind: S4Kind, id: string, label?: string | null) => (kind === "v" ? verseLabel(id) : label || id);
 
 /* ───────────────────────────── meter ───────────────────────────── */

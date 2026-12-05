@@ -6,6 +6,7 @@ import { fold, to } from "@/lib/refs";
 import type { LetterStub } from "@/lib/types";
 import { Empty, ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
 import { LensBanner, useLensFilter } from "@/features/shell/TimeLens";
+import { KnowledgeBadge } from "@/components/Guarded";
 import CalendarHeatmap from "./CalendarHeatmap";
 import { AzStrip, FacetPicker, SearchBox, VirtualGrid, type FacetOption } from "./parts";
 import { FIRST_YEAR, LAST_YEAR, MONTHS, azOf, byDate, dateParts, inLensLoose, isFullDate, matcher, nameKey, niceDate, plural, snippet, useFilters, useQueryParam, withDates, yearOf } from "./lib";
@@ -153,6 +154,8 @@ export const LetterCard = memo(function LetterCard({ l, hideRecipient }: { l: Le
         <div className="mt-auto flex items-center gap-3 pt-2 text-xs text-faint">
           <span className="tabular-nums">{nf(l.wc)} words</span>
           {l.refs.length > 0 && <span className="tabular-nums">{plural(l.refs.length, "verse")} cited</span>}
+          {/* sparkle + number of key points when the letter has a knowledge layer (kg feature); asks only once the card rests in view */}
+          <KnowledgeBadge kind="t" id={l.id} />
         </div>
       </div>
       <div aria-hidden className="m-3 ml-0 flex h-[4.25rem] w-14 shrink-0 flex-col items-center justify-center rounded-md border border-dashed border-letters/50 bg-letters/10 text-letters">

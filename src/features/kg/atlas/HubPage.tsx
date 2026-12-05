@@ -6,12 +6,12 @@ import { animate, motion, useReducedMotion } from "framer-motion";
 import { arc, scaleRadial } from "d3";
 import { Activity, ArrowRight, BookOpen, Compass, Lightbulb, ListOrdered, MessageCircleQuestion, Orbit, ShieldX, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { fmtDate } from "@/lib/refs";
+import { fmtDate, fold } from "@/lib/refs";
 import { Page, PageHeader, nf } from "@/components/ui";
 import { KgNotice } from "@/features/kg/KgNotice";
 import { kgTo, useConceptTop, useKgManifest, type CatalogName, type ConceptStub, type KgManifest } from "@/lib/kg";
 import { GalaxyCanvas } from "./GalaxyCanvas";
-import { ConceptSearch, HBars, KIND, KIND_ORDER, KgPreparing, Section, Skeleton, human, identityColors, otherColor, pill, tile, usePal, useSize } from "./shared";
+import { ConceptSearch, HBars, KIND, KIND_ORDER, KgPreparing, SHAPES, Section, Skeleton, familyMark, labelOf, pill, tile, usePal, useSize } from "./shared";
 
 const CATALOGS: { name: CatalogName; count: keyof KgManifest["counts"]; title: string; text: string; icon: LucideIcon }[] = [
   { name: "questions", count: "questions", title: "Questions answered", text: "The questions each passage answers — start from what you want to know.", icon: MessageCircleQuestion },
@@ -39,15 +39,22 @@ export default function HubPage() {
   const top = useConceptTop();
   const navigate = useNavigate();
   const m = manifest.data;
-  const mostDiscussed = useMemo(() => [...(top.data ?? [])].sort((a, b) => b.n - a.n).slice(0, 30), [top.data]);
+  // the same name is often recorded under several concept ids ("Kṛṣṇa" six times): show a name once, with its most-mentioned record
+  const mostDiscussed = useMemo(() => {
+    const seen = new Set<string>(); const out: ConceptStub[] = [];
+    for (const c of [...(top.data ?? [])].sort((a, b) => b.n - a.n)) { const k = fold(c.label); if (seen.has(k)) continue; seen.add(k); out.push(c); if (out.length >= 30) break; }
+    return out;
+  }, [top.data]);
+  // the big figures are everything the extraction found; a catalogue holds a ranked selection of it — say how many
+  const held = (name: CatalogName, fallback: string) => { const n = m?.catalogued?.[name]; return n != null ? `${nf(n)} in the catalogue` : fallback; };
   const numbers: { label: string; value: number; to?: string; sub: string }[] = m ? [
     { label: "Concepts", value: m.counts.concepts, to: kgTo.atlas(), sub: `${nf(m.counts.conceptMentions)} mentions` },
     { label: "Claims", value: m.counts.claims, sub: "statements traced to a source" },
-    { label: "Questions answered", value: m.counts.questions, to: kgTo.catalog("questions"), sub: "what each passage answers" },
-    { label: "Analogies", value: m.counts.analogies, to: kgTo.catalog("analogies"), sub: "pictures that explain" },
-    { label: "Step-by-step processes", value: m.counts.chains, to: kgTo.catalog("chains"), sub: "how one thing leads to another" },
-    { label: "Views refuted", value: m.counts.refuted, to: kgTo.catalog("refuted"), sub: "positions answered" },
-    { label: "Stories", value: m.counts.stories, to: kgTo.catalog("stories"), sub: "histories and anecdotes" },
+    { label: "Questions answered", value: m.counts.questions, to: kgTo.catalog("questions"), sub: held("questions", "what each passage answers") },
+    { label: "Analogies", value: m.counts.analogies, to: kgTo.catalog("analogies"), sub: held("analogies", "pictures that explain") },
+    { label: "Step-by-step processes", value: m.counts.chains, to: kgTo.catalog("chains"), sub: held("chains", "how one thing leads to another") },
+    { label: "Views refuted", value: m.counts.refuted, to: kgTo.catalog("refuted"), sub: held("refuted", "positions answered") },
+    { label: "Stories", value: m.counts.stories, to: kgTo.catalog("stories"), sub: held("stories", "histories and anecdotes") },
   ] : [];
 
   return (
@@ -94,12 +101,12 @@ export default function HubPage() {
                 <DomainWheel domains={m.domains} />
                 <div>
                   <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-faint">Most discussed domains · tagged passages</h3>
-                  <HBars unit="tagged passages" rows={m.domains.slice(0, 12).map((d) => ({ key: d.slug, label: human(d.tag), value: d.n, href: kgTo.domain(d.slug) }))} />
+                  <HBars unit="tagged passages" rows={m.domains.slice(0, 12).map((d) => ({ key: d.slug, label: labelOf(d.tag), value: d.n, href: kgTo.domain(d.slug) }))} />
                   {m.domains.length > 12 && (
                     <details className="mt-4 text-sm">
                       <summary className="cursor-pointer text-accent hover:underline">All {nf(m.domains.length)} domains</summary>
                       <div className="scrollbar-thin mt-3 flex max-h-64 flex-wrap gap-1.5 overflow-y-auto">
-                        {m.domains.map((d, i) => <Link key={`${d.slug}-${i}`} to={kgTo.domain(d.slug)} className={cn(pill, "px-2.5 py-0.5 text-xs")}>{human(d.tag)} <span className="tabular-nums text-faint">{nf(d.n)}</span></Link>)}
+                        {m.domains.map((d, i) => <Link key={`${d.slug}-${i}`} to={kgTo.domain(d.slug)} className={cn(pill, "px-2.5 py-0.5 text-xs")}>{labelOf(d.tag)} <span className="tabular-nums text-faint">{nf(d.n)}</span></Link>)}
                       </div>
                     </details>
                   )}
@@ -117,7 +124,9 @@ export default function HubPage() {
                     <span className="min-w-0">
                       <span className="flex flex-wrap items-baseline gap-x-2">
                         <span className="font-display text-xl font-semibold text-ink group-hover:text-accent">{c.title}</span>
-                        {m && <span className="text-sm tabular-nums text-muted">{nf(m.counts[c.count])}</span>}
+                        {m && (m.catalogued?.[c.name] != null
+                          ? <span className="text-sm tabular-nums text-muted">{nf(m.catalogued[c.name])} <span className="text-xs text-faint">of {nf(m.counts[c.count])} extracted</span></span>
+                          : <span className="text-sm tabular-nums text-muted">{nf(m.counts[c.count])}</span>)}
                       </span>
                       <span className="mt-1 block text-sm text-muted">{c.text}</span>
                     </span>
@@ -127,7 +136,7 @@ export default function HubPage() {
             </ul>
           </Section>
 
-          <Section title="Most discussed concepts" hint={top.data ? `the ${nf(mostDiscussed.length)} most-mentioned of ${nf(m?.counts.concepts ?? top.data.length)}` : undefined}>
+          <Section title="Most discussed concepts" hint={top.data ? `the ${nf(mostDiscussed.length)} most-mentioned names among ${nf(m?.counts.concepts ?? top.data.length)} concepts` : undefined}>
             {top.isError ? <p className="text-sm text-muted">The concept list is still being prepared.</p> : !top.data ? <Skeleton className="h-24" /> : (
               <ul className="flex flex-wrap gap-2">
                 {mostDiscussed.map((c) => (
@@ -156,17 +165,15 @@ export default function HubPage() {
 /* ------------------------------------------------------------------ galaxy teaser */
 function GalaxyTeaser({ stubs, failed }: { stubs?: ConceptStub[]; failed: boolean }) {
   const pal = usePal();
-  const colors = useMemo(() => {
-    if (!stubs) return [];
-    const tc = new Map<string, number>(); for (const s of stubs) tc.set(s.type, (tc.get(s.type) ?? 0) + 1);
-    const map = identityColors([...tc].sort((a, b) => b[1] - a[1]).map(([k]) => k), pal);
-    return stubs.map((s) => map.get(s.type) ?? otherColor(pal));
-  }, [stubs, pal]);
+  // same marks as the full map: hue + shape of the concept's kind
+  const marks = useMemo(() => (stubs ?? []).map((s) => familyMark(s.type, pal)), [stubs, pal]);
+  const colors = useMemo(() => marks.map((k) => k.color), [marks]);
+  const shapes = useMemo(() => Uint8Array.from(marks, (k) => SHAPES.indexOf(k.shape)), [marks]);
   const pass = useMemo(() => new Uint8Array(stubs?.length ?? 0).fill(1), [stubs]);
   return (
     <Link to={kgTo.atlas()} aria-label="Open the concept galaxy" className="group relative block h-[300px] overflow-hidden rounded-2xl border border-line transition-colors hover:border-accent/60 sm:h-[420px]"
       style={{ background: "radial-gradient(120% 90% at 50% 38%, color-mix(in oklab, var(--raised) 60%, var(--bg)) 0%, var(--bg) 64%)" }}>
-      {stubs?.length ? <GalaxyCanvas teaser stubs={stubs} pal={pal} colors={colors} pass={pass} />
+      {stubs?.length ? <GalaxyCanvas teaser stubs={stubs} pal={pal} colors={colors} shapes={shapes} pass={pass} />
         : <div className="grid h-full place-items-center px-6 text-center text-sm text-muted">{failed ? "The galaxy is still being charted — the concepts will appear here soon." : "Charting the concepts…"}</div>}
       <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-bg/90 to-transparent p-4 pt-16">
         <span className="max-w-md text-sm text-muted">{stubs?.length ? <>The <span className="tabular-nums text-ink">{nf(stubs.length)}</span> most-discussed concepts, placed so that ideas discussed together sit together.</> : null}</span>
@@ -188,15 +195,21 @@ function DomainWheel({ domains }: { domains: KgManifest["domains"] }) {
   const scale = useMemo(() => scaleRadial().domain([0, max]).range([r0, R]), [max]);
   const wedge = useMemo(() => arc<{ a0: number; a1: number; r: number }>().innerRadius(r0).outerRadius((d) => d.r).startAngle((d) => d.a0).endAngle((d) => d.a1).cornerRadius(3), []);
   const h = hot != null ? top[hot] : null;
-  const words = (h ? human(h.tag) : "").split(" ");
-  const lines = h ? (words.length > 2 ? [words.slice(0, Math.ceil(words.length / 2)).join(" "), words.slice(Math.ceil(words.length / 2)).join(" ")] : [words.join(" ")]) : [];
+  // the hovered domain's name, wrapped to the width of the hub (≤ 16 characters a line, at most three lines)
+  const lines = useMemo(() => {
+    if (!h) return [];
+    const out: string[] = []; let cur = "";
+    for (const word of labelOf(h.tag).split(/\s+/)) { if (cur && word !== "/" && `${cur} ${word}`.length > 16) { out.push(cur); cur = word; } else cur = cur ? `${cur} ${word}` : word; }
+    if (cur) out.push(cur);
+    return out.length > 3 ? [out[0], out[1], out.slice(2).join(" ")] : out;
+  }, [h]);
   return (
     <div ref={ref} className="mx-auto w-full max-w-[560px]">
       <svg viewBox={`${-V} ${-V} ${V * 2} ${V * 2}`} className="block w-full" role="group" aria-label={`Radial chart of the ${N} most discussed domains`} onPointerLeave={() => setHot(null)}>
         {top.map((d, i) => {
           const a0 = (i / N) * Math.PI * 2 + 0.012, a1 = ((i + 1) / N) * Math.PI * 2 - 0.012; const mid = (a0 + a1) / 2;
           const deg = (mid * 180) / Math.PI - 90; const flip = mid > Math.PI;
-          const name = human(d.tag);
+          const name = labelOf(d.tag);
           return (
             <g key={`${d.slug}-${i}`} role="link" tabIndex={0} aria-label={`${name}: ${nf(d.n)} tagged passages`} className="cursor-pointer outline-none"
               onClick={() => navigate(kgTo.domain(d.slug))} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); navigate(kgTo.domain(d.slug)); } }}
@@ -215,7 +228,7 @@ function DomainWheel({ domains }: { domains: KgManifest["domains"] }) {
           {h ? (
             <>
               {lines.map((l, i) => <text key={i} y={(i - (lines.length - 1) / 2) * 14 - 8} fontSize={12} fontWeight={600} fill="var(--ink)">{l.length > 16 ? `${l.slice(0, 15)}…` : l}</text>)}
-              <text y={lines.length > 1 ? 24 : 14} fontSize={12} fill="var(--muted)" className="tabular-nums">{nf(h.n)}</text>
+              <text y={lines.length > 2 ? 30 : lines.length > 1 ? 24 : 14} fontSize={12} fill="var(--muted)" className="tabular-nums">{nf(h.n)}</text>
             </>
           ) : (
             <>

@@ -9,7 +9,7 @@ import { Empty, ErrorState, Loading, Page, PageHeader, Stat, nf } from "@/compon
 import { cn } from "@/lib/cn";
 import { LensBanner, useLensFilter } from "@/features/shell/TimeLens";
 import { MiniMap } from "./MiniMap";
-import { placeInLens } from "./shared";
+import { TALKS_LETTERS, placeInLens } from "./shared";
 
 type SortKey = "name" | "lectures" | "letters" | "total" | "first" | "last";
 const COLS: { k: SortKey; label: string; cls: string; num?: boolean }[] = [
@@ -52,7 +52,7 @@ export default function PlacesPage() {
           </div>
           <LensBanner className="mb-4" />
           <div className="card mb-6 overflow-hidden">
-            <MiniMap places={mapPlaces} activeSlug={hover} labels={12} zoomable height={typeof window !== "undefined" && window.innerWidth < 640 ? 260 : 460} unit="talks & letters" className="rounded-none" />
+            <MiniMap places={mapPlaces} activeSlug={hover} labels={12} zoomable height={typeof window !== "undefined" && window.innerWidth < 640 ? 260 : 460} unit={TALKS_LETTERS} className="rounded-none" />
             <div className="border-t border-line px-4 py-2 text-[11px] text-faint">Drag to pan · pinch or use the buttons to zoom · click a point to open the place</div>
           </div>
 

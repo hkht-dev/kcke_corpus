@@ -3,6 +3,7 @@
 Static full-text search for Vāṇī Atlas: a [Pagefind](https://pagefind.app) 1.6.0 bundle built by
 `scripts/build_search.mjs` (`npm run search-index`) from the untouched mirror in `public/corpus/stage3/`,
 written to `public/pagefind/` (committed) and loaded by the browser at runtime — never bundled into the app.
+The browser fetches it from `/pagefind/` unless `VITE_PAGEFIND_BASE` names another location (see below).
 
 ## What is indexed
 
@@ -12,56 +13,128 @@ written to `public/pagefind/` (committed) and loaded by the browser at runtime �
 | Letter | 6,582 | `/letters/{id}` | one header line ("To X, from Place, date.") + body + postscript | `kind`, `year` ("Undated" for 50 letters) | `title` ("Letter to X"), `kind`, `date`, `place` |
 | Book | 402 | `/books/{folder}/{stem}` | full chapter text | `kind`, `book` (folder code, e.g. POY) | `title` (chapter title), `kind`, `book`, `sub` (book title) |
 | Talk | 23,773 segments of 3,854 talks | `/lectures/{id}#S{NN}` | the segment's `normalized_text` | `kind`, `collection` (BG, SB, CC, CONV), `category`, `year` | `title`, `kind`, `collection`, `date`, `place`, `category`, `seg`, `segs` |
+| Song | 1,566 | `/songs/{id}` | title, other names, author, songbooks, every stanza's lyrics (IAST) and translation | `kind`, `book` (songbook id, `SONGBK_…`; 26 songbooks), `author` (95) | `title`, `kind`, `author`, `sub` (songbook titles), `first` (first line) |
 
-Total 51,058 records, 113.5 M characters. Dated letters and talks also carry a `date` sort key.
+Total 52,624 records, 118.1 M characters. Dated letters and talks also carry a `date` sort key.
 Markdown emphasis asterisks are stripped so excerpts read cleanly. `lectures/_archive` is not in the mirror;
 folders starting with `_` are skipped anyway.
 
-`public/pagefind/vani-refs.json` (20 kB) is written alongside: every verse file that exists, as runs per chapter
-(so "bg 1.17" resolves to the `BG_1_16` file that covers 16–18), prose-book titles, and the build statistics below.
+### Songs
 
-## Measured (full build, 4 cores)
+One record per song, added as HTML (`addHTMLFile`) so that Pagefind's element weights and anchors apply:
 
-| | Per segment, one fragment file per record | **Per segment, fragments bundled (`maxFragments: 12000`) — committed** |
+| Part of the record | Weight |
+|---|---:|
+| Title | 5 |
+| Other names (`also_known_as`), subtitle, Devanagari title | 3 |
+| Author (not indexed when "Unknown") | 2 |
+| Lyrics, one paragraph per stanza with `id="st{n}"` | 2 |
+| Songbook titles | 1.5 |
+| Translation and extended translation | 1 |
+
+Word-for-word glosses and notes are left out: they repeat every lyric word. The stanza anchors come back with each
+hit, so a result opens at `/songs/{id}#st{n}` when a later stanza holds more matches than the title block; a search
+for the song itself opens it at the top.
+
+### Companion files (written next to the bundle)
+
+- `vani-refs.json` (27 kB, 6 kB gzipped): every verse file that exists, as runs per chapter (so "bg 1.17" resolves to
+  the `BG_1_16` file that covers 16–18), prose-book and songbook titles, and the build statistics below.
+- `vani-songs.json` (230 kB, 79 kB gzipped): `[id, title, first line, author, …other names]` for each song. The ⌘K
+  palette loads it when it opens and uses it to jump to a song by title, other name or first line.
+
+## Measured
+
+Committed bundle (per segment, fragments bundled with `maxFragments: 12000`, songs included):
+
+| | |
+|---|---:|
+| Records | 52,624 |
+| Files | 11,528 (+ the two JSON files) |
+| Total bytes | 96.4 MiB (101,062,086 bytes) |
+| `du -sh public/pagefind` | 118M |
+| Largest file | 0.85 MiB (`index/*.pf_index`) |
+| Breakdown | `fragment/` 49.5 MiB in 10,525 files, `index/` 45.4 MiB in 984 files, `filter/` 0.3 MiB, `pf_meta` 0.5 MiB |
+| Build time | 744.5 s (667.8 s indexing + 77 s writing) with the machine shared (load average 30–64) and the Pagefind binary held to 3 threads |
+
+The build time is dominated by the load on the machine: the same build without the songs took 105 s on four idle
+cores (table below), so expect about two minutes when nothing else is running.
+
+Earlier comparison, before songs (51,058 records, 4 idle cores), which decided the layout:
+
+| | Per segment, one fragment file per record | Per segment, fragments bundled (`maxFragments: 12000`) |
 |---|---:|---:|
 | Build time | 105.5 s (46.5 s indexing + 59 s writing) | 105.1 s (47.1 s + 58 s) |
-| Files | 52,013 | 11,167 (+ `vani-refs.json`) |
-| Total bytes | 105.5 MiB | 92.3 MiB (96,743,541 bytes) |
-| `du -sh public/pagefind` | 250M (4 kB blocks × 51 k tiny files) | **113M** |
-| Largest file | 0.83 MiB (`index/*.pf_index`) | **0.83 MiB** |
+| Files | 52,013 | 11,167 |
+| Total bytes | 105.5 MiB | 92.3 MiB |
+| `du -sh public/pagefind` | 250M (4 kB blocks × 51 k tiny files) | 113M |
+| Largest file | 0.83 MiB | 0.83 MiB |
 
 Both are within the target (under ~250 MB, no file over 50 MB), so talks stay indexed per segment. Bundling fragments
 (about four records per ~8 kB file) was chosen because it cuts the file count by 80 % and the on-disk size by half.
-Breakdown of the committed bundle: `fragment/` 48 MiB, `index/` 44 MiB, `filter/` 0.3 MiB, `pf_meta` 0.4 MiB.
 
-Build options: `LIMIT=200` (sample build), `LECTURES=lecture` (one record per talk), `MAX_FRAGMENTS=0` (one file per
-record), `OUT=dir`. The bundle is written to `public/pagefind.tmp` and swapped in at the end.
+Build options (environment variables): `LIMIT=200` (sample build), `LECTURES=lecture` (one record per talk),
+`MAX_FRAGMENTS=0` (one file per record), `OUT=dir`, `WORKERS=3` (threads for the Pagefind binary; default 3),
+`IN_FLIGHT=48` (records queued to the binary at once; a short queue is about 50 times slower on a busy machine),
+`FOLD=1` (append a diacritic-free copy of the text). The bundle is written to `public/pagefind.tmp` and swapped in at
+the end, so an interrupted build leaves the previous index in place.
 
-## Diacritics
+## Diacritics and Devanagari
 
 Pagefind 1.6.0 folds diacritics itself, at index and query time, so no folded copy of the text is added
-(`FOLD=1` would append one, should a future version stop folding). Measured on the full index:
+(`FOLD=1` would append one, should a future version stop folding). Measured on the committed index:
 
 | Query | Results | Query | Results |
 |---|---:|---|---:|
-| `krsna` | 28,513 | `kṛṣṇa` | 28,513 |
-| `bhagavad-gita` | 13,205 | `bhagavad-gītā` | 13,205 |
-| `caitanya` | 14,794 | `Caitanya` | 14,794 |
+| `krsna` | 29,330 | `kṛṣṇa` | 29,330 |
+| `bhagavad-gita` | 13,217 | `bhagavad-gītā` | 13,217 |
+| `caitanya` | 15,000 | `Caitanya` | 15,000 |
+| `dharmaksetre` | 112 | `dharma-kṣetre` | 112 |
 
-Exact-diacritic matches rank a little higher; excerpts always show the original spelling.
-`dehino smin yatha dehe` finds the Bg. 2.13 classes first; `"chant hare krsna and be happy"` works as a phrase.
+Exact-diacritic matches rank a little higher; excerpts always show the original spelling. Hyphenated compounds are
+also indexed joined. `dehino smin yatha dehe` finds the Bg. 2.13 classes first; `"chant hare krsna and be happy"`
+works as a phrase.
+
+A query that contains Devanagari is transliterated to IAST by `src/features/search/deva.ts` (no dependencies; the
+corpus's conventions: anusvāra as ṁ or the class nasal before a stop, visarga ḥ, avagraha as a separate apostrophe)
+and searched in that form; the text as typed is the second attempt, which finds the few Hindi passages transcribed
+in Devanagari. `धर्मक्षेत्रे कुरुक्षेत्रे` is searched as `dharmakṣetre kurukṣetre`: 106 results, against 1 as typed. The page
+says "Searched as … — transliterated from Devanagari"; the palette does the same.
+
+## Where the bundle is served from
+
+`PAGEFIND_BASE` in `src/features/search/pagefind.ts` is `import.meta.env.VITE_PAGEFIND_BASE`, or `/pagefind/` when
+that is unset. It is the only place that knows the location: `pagefind.js`, Pagefind's `basePath` (index chunks,
+fragments, wasm) and the two JSON files are all fetched from it. Result links are app routes (`baseUrl: "/"`), so
+they do not depend on it. A base on another origin works (checked with a sample bundle served from another port) if
+that origin sends CORS headers; Pagefind then runs without its web worker, on the main thread.
+
+## Ranking
+
+- **Exact titles lead.** A record whose title is exactly what was typed (diacritics and punctuation ignored) is moved
+  to the top of the first page and of the palette's hits. Pagefind alone put "Jaya Radha Madhava Radha Madhava Radhe"
+  (103.1) just above "Jaya Radha Madhava" (102.6), because the longer title repeats the words.
+- **Lyric lines typed without diacritics.** For 35 sampled songs, one line from a later stanza each: the song came
+  first for 30 and second or third for 5 (another version of the same song, or a song sharing the line, came first);
+  never lower. A talk in which a song is sung and explained can rank just above the song
+  (`yasoda nandana braja jana ranjana`: talk 64.2, song 62.0).
+- **Every word must match.** A lyric typed in another transliteration (`dana` for `dān`, `yei` for `jei`) finds nothing.
+- **One-word searches for names the songs are full of** (`radha`, `caitanya`, `guru`) open with songs on the "All"
+  tab: short, term-dense records reach the top of BM25 for such words, and the title weight adds to it. The kind tabs
+  narrow the list in one click. Lowering the song weights (and rebuilding) would soften this only slightly.
 
 ## Runtime behaviour worth knowing
 
 - **Facet counts are the slow part.** Once the filter index is loaded, Pagefind counts every filter value for every
-  search, and that cost grows with the number of hits: `krsna` (28,513 hits) took 0.5 s without counts and about 9 s
-  with them (Node, busy machine). The UI therefore uses two instances, each in its own worker: `fast` never loads
-  filters and feeds the result list and the ⌘K palette; `facets` (imported as `pagefind.js?facets`) computes counts
-  350 ms after typing pauses and runs filtered searches. Results appear immediately; counts follow.
-  A filtered search for a very common word still takes a second or two.
-- Cold start for a query downloads `pf_meta` (0.4 MiB), the wasm and one to four index chunks (≤ 0.83 MiB each);
+  search, and that cost grows with the number of hits: `krsna` took 0.5 s without counts and about 9 s with them
+  (Node, busy machine). The UI therefore uses two instances, each in its own worker: `fast` never loads filters and
+  feeds the result list and the ⌘K palette; `facets` (imported as `pagefind.js?facets`) computes counts 350 ms after
+  typing pauses and runs filtered searches. Results appear immediately; the counts on the kind tabs and in the facet
+  panel follow. A filtered search for a very common word still takes a second or two.
+- Cold start for a query downloads `pf_meta` (0.5 MiB), the wasm and one to four index chunks (≤ 0.85 MiB each);
   each page of 12 results then fetches up to 12 fragment bundles (~8 kB each).
 - Sorting by date lists only records that have a `date` sort key (dated talks and letters).
+- `?kind=song`, `?kind=Song` and `?kind=Songs` all select the Songs tab; the filter value stored in the index is `Song`.
 - In `vite dev` the module is imported through `new Function("u", "return import(u)")`, because the dev server
   appends `?import` to dynamic imports and refuses files in `/public`. Production uses a plain
   `import(/* @vite-ignore */ url)`. Without the bundle the page and the palette say so and keep reference jumps working.

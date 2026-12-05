@@ -35,7 +35,7 @@ export default function TodayPage() {
   return (
     <Page>
       <PageHeader eyebrow={md === real ? "On this day" : "On a day"} title={mdLabel(md)}
-        lede={isLoading ? "Looking through thirty-one years…" : groups.length ? `${groups.length} year${groups.length === 1 ? "" : "s"} have records for this day — ${nf(totals.L)} talk${totals.L === 1 ? "" : "s"} and ${nf(totals.T)} letter${totals.T === 1 ? "" : "s"}.` : hidden ? "Nothing dated for this day falls inside the time lens." : "Nothing dated survives for this day."}
+        lede={isLoading ? "Looking through thirty-one years…" : groups.length ? `${groups.length === 1 ? "1 year has" : `${groups.length} years have`} records for this day — ${nf(totals.L)} talk${totals.L === 1 ? "" : "s"} and ${nf(totals.T)} letter${totals.T === 1 ? "" : "s"}.` : hidden ? "Nothing dated for this day falls inside the time lens." : "Nothing dated survives for this day."}
         actions={<>
           <button type="button" className={iconBtn} aria-label="Previous day" onClick={() => go(shift(md, -1))}><ChevronLeft className="size-4" /></button>
           <select aria-label="Month" value={month} onChange={(e) => { const m = +e.target.value; go(`${pad2(m)}-${pad2(Math.min(day, DIM[m - 1]))}`); }} className="rounded-full border border-line bg-surface px-3 py-1.5 text-sm text-ink">

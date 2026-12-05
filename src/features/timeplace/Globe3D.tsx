@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import Globe, { type GlobeInstance } from "globe.gl";
 import { MeshPhongMaterial } from "three";
 import { interpolateRgb } from "d3";
-import { alpha, type ThemeColors, type World } from "./shared";
+import { TALKS_LETTERS, alpha, type ThemeColors, type World } from "./shared";
 
 export interface GPoint { slug: string; name: string; lat: number; lng: number; weight: number; visited: boolean }
 export interface GArc { key: string; a: { lat: number; lng: number }; b: { lat: number; lng: number }; hot: boolean }
@@ -45,7 +45,7 @@ export default function Globe3D({ world, points, arcs, current, focus, activeSlu
         n.style.cssText = "pointer-events:none;transform:translate(-50%,-150%);white-space:nowrap;padding:3px 10px;border-radius:999px;font:600 12px 'Inter Variable',system-ui,sans-serif;background:var(--ink);color:var(--bg);box-shadow:0 4px 18px rgba(0,0,0,.35)";
         n.textContent = (d as { name: string }).name; return n;
       })
-      .pointLabel((d) => { const p = d as GPoint; return `<div style="background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:500 12px 'Inter Variable',system-ui,sans-serif"><b>${esc(p.name)}</b><br/><span style="color:var(--muted)">${p.weight.toLocaleString("en-US")} talks &amp; letters</span></div>`; })
+      .pointLabel((d) => { const p = d as GPoint; return `<div style="background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:500 12px 'Inter Variable',system-ui,sans-serif"><b>${esc(p.name)}</b><br/><span style="color:var(--muted)">${p.weight.toLocaleString("en-US")} ${esc(TALKS_LETTERS[p.weight === 1 ? 0 : 1])}</span></div>`; })
       .onPointClick((d) => cb.current.onSelect((d as GPoint).slug))
       .onLabelClick((d) => cb.current.onSelect((d as GPoint).slug));
     const controls = g.controls();

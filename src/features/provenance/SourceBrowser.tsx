@@ -6,6 +6,7 @@ import { corpusUrl, getJSON, indexUrl } from "@/lib/data";
 import { to } from "@/lib/refs";
 import { Empty, ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
+import { Stage4Pair } from "@/components/Guarded";
 import { SearchBox, VirtualList } from "@/features/language/shared";
 import { JsonTree } from "./JsonTree";
 
@@ -269,6 +270,9 @@ function FileView({ path }: { path: string }) {
                 {d.sha && <dd><Verify path={path} sha={d.sha} /></dd>}
               </div>
             </dl>
+
+            {/* the stage 4 file(s) made from this stage 3 file (pipeline feature); renders nothing for other paths, or until that feature exists */}
+            <Stage4Pair path={path} className="mt-4" />
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-2">
               <div role="tablist" aria-label="View" className="flex rounded-full border border-line bg-surface p-1 text-sm">

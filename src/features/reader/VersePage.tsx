@@ -15,7 +15,8 @@ import { authorityOf, fullLabel, isBengali, isTyping, longLabel, useDocTitle, us
 import { VerseLayers, type Layers } from "./VerseLayers";
 import { VerseHub } from "./VerseHub";
 import { ShareCard } from "./ShareCard";
-import { EmbedButton, KnowledgePanel, RelatedVerses } from "./Guarded";
+import { EmbedButton, KnowledgePanel, RelatedVerses, Stage4Card } from "./Guarded";
+import { isWidgetTarget } from "@/features/shell/dom";
 
 const LAYERS: { k: keyof Layers; label: string }[] = [
   { k: "deva", label: "Script" }, { k: "iast", label: "IAST" }, { k: "synonyms", label: "Word-for-word" }, { k: "translation", label: "Translation" }, { k: "purport", label: "Purport" },
@@ -70,6 +71,7 @@ export default function VersePage() {
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey || isTyping(e) || share) return;
+      if (e.defaultPrevented || isWidgetTarget(e.target)) return;      // the arrows belong to the knowledge panel's tabs or to an open dialog (embed)
       const ui = useUi.getState();
       if (ui.drawerVerse || ui.paletteOpen) return;
       if (e.key === "ArrowLeft" && prev) { e.preventDefault(); navigate(prev.href); }
@@ -169,6 +171,8 @@ export default function VersePage() {
         </motion.article>
       )}
       {!overlay && <KnowledgePanel kind="v" id={id} className="mx-auto mt-12 max-w-3xl" />}
+      {/* stage 3 → stage 4 status of this verse's file (pipeline feature); renders nothing until that feature exists */}
+      {!overlay && <Stage4Card kind="v" id={id} className="mx-auto mt-6 max-w-3xl" />}
 
       <div className="mx-auto mt-10 flex max-w-3xl flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-line pt-5">
         <AuthorityBadge profile={v.authority_profile} />

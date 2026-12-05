@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark light" />
     <!-- Dark is the default theme; the inline script below keeps this in step with the light / sepia / dark themes. -->
-    <meta name="theme-color" content="#14121f" />
+    <meta name="theme-color" content="#0a0b14" />
     <meta name="description" content="The complete teachings of Śrīla Prabhupāda — books, lectures, conversations and letters — connected, searchable and visualised." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -29,6 +29,9 @@
     <meta property="og:image:alt" content="Vāṇī Atlas — The complete teachings of Śrīla Prabhupāda" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="/og/default.png" />
+    <!-- Embed frames (/embed/<kind>/…) sit inside other people's pages: make the canvas transparent before the stylesheet
+         arrives, so the iframe never flashes the app background. The embed feature sets the same thing again once it loads. -->
+    <script>if(/^\/embed\/./.test(location.pathname)){var s=document.createElement("style");s.textContent="html,body{background:transparent!important;color-scheme:light!important}";document.head.appendChild(s)}</script>
     <!-- Inline boot script (kept tiny: it is copied into every prerendered page):
          1. paints the saved theme before React mounts and keeps <meta name="theme-color"> in step with light / sepia / dark;
          2. keeps <link rel="canonical"> and og:url on the current route — prerendered pages ship a static canonical, every
@@ -36,7 +39,7 @@
     <script>
       (function(){var d=document,r=d.documentElement,c=r.classList,L=location;
       try{var t=(JSON.parse(localStorage.getItem("vani-prefs")||"{}").state||{}).theme;if(t==="light"||t==="sepia"||t==="dark"){c.remove("light","sepia","dark");c.add(t)}}catch(e){}
-      var m=d.querySelector('meta[name="theme-color"]'),k=m&&m.content;function p(){if(m)m.content=c.contains("light")?"#faf6ee":c.contains("sepia")?"#f1e7d0":k}
+      var m=d.querySelector('meta[name="theme-color"]'),k=m&&m.content;function p(){if(m)m.content=c.contains("light")?"#fbf8f1":c.contains("sepia")?"#f3e9d2":k}
       p();if(window.MutationObserver)new MutationObserver(p).observe(r,{attributes:true,attributeFilter:["class"]});
       var l=d.querySelector('link[rel="canonical"]'),o=L.origin;try{if(l)o=new URL(l.href).origin}catch(e){}
       function s(){var u=o+(L.pathname.replace(/\/+$/,"")||"/");if(!l){l=d.createElement("link");l.rel="canonical";d.head.appendChild(l)}if(l.href!==u)l.href=u;var g=d.querySelector('meta[property="og:url"]');if(g)g.content=u}

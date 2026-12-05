@@ -7,6 +7,7 @@ import { Inline, VerseRef } from "@/components/RichText";
 import { useVerse } from "@/lib/data";
 import { BOOK_TITLES, to, verseBook, verseLabel } from "@/lib/refs";
 import { cn } from "@/lib/cn";
+import { Stage4Card } from "@/components/Guarded";
 import {
   useSong, useSongIndex, useSongBooks, useSongCanon, useSongPrefs, parseSong, stanzaHasText, wordPairs, splitBilingual, songTo, songRawPath, humanize,
   FAMILY_ONE, UNKNOWN_AUTHOR, type LyricLine, type RawSong, type SongCanon, type SongView, type Stanza,
@@ -155,12 +156,15 @@ export default function SongPage() {
             <Link to={songTo.book(book.id)} className="text-accent underline decoration-dotted underline-offset-4">{book.title}</Link>
             <span className="tabular-nums"> · {pos + 1} of {nf(book.songs.length)}</span>
           </p>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {prev ? <NavCard dir="prev" to={songTo.song(prev[1], book.id)} num={prev[0]} title={titleOf(prev[1])} /> : <span />}
             {next ? <NavCard dir="next" to={songTo.song(next[1], book.id)} num={next[0]} title={titleOf(next[1])} /> : <span />}
           </div>
         </nav>
       )}
+
+      {/* stage 3 → stage 4 status of this song's file (pipeline feature); renders nothing until that feature exists */}
+      <Stage4Card kind="s" id={id} className="mx-auto mt-10 max-w-3xl print:hidden" />
 
       {sing && <SingAlong title={title} author={p.author_id ? author.name : null} stanzas={stanzas} canon={canon.data} sourceUrl={p.source_url_en} onClose={() => setSing(false)} />}
     </Page>

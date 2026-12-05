@@ -24,12 +24,17 @@
  *   DATA_ORIGIN_STAGE4  with DATA_ORIGIN only: base URL for /corpus/stage4/** (a server over kcke_corpus/data/stage4).
  *                       Without it stage 4 is read from <DATA_ORIGIN>/corpus/stage4/.
  *
+ * Access: the site is closed. Before anything is fetched the request must carry a valid access pass (./access.ts);
+ * guarded answers are sent with Cache-Control: private so no shared cache keeps them.
+ *
  * Caching: every 200 carries
  *   Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
  * and is stored in the Workers Cache API (caches.default) when that exists, so GitHub is only asked on a cache miss.
  * The cache key contains DATA_REPO and DATA_REF: point DATA_REF at a new tag / commit and every file is fresh at once.
  * Hosting compresses responses at the edge — never set Content-Encoding here.
  */
+
+import { dataAccess, privately } from "./access";
 
 const PREFIXES = ["index", "corpus", "kg", "pagefind"] as const;
 export type DataPrefix = (typeof PREFIXES)[number];
@@ -156,6 +161,16 @@ export async function proxyData(request: Request, prefix: DataPrefix): Promise<R
   const segs = segments(url.pathname, prefix);
   if (!segs) return plain(404, "Not found", { "Cache-Control": CACHE_MISSING });
 
+  // The site is closed: without a valid access pass nothing below runs (see ./access.ts). When the guard is
+  // active the answer is marked private, so only the reader's own browser may keep it.
+  const access = await dataAccess(request, prefix, segs);
+  if (access.denied) return access.denied;
+  const res = await fetchData(request, prefix, segs, url, head);
+  return access.guarded ? privately(res) : res;
+}
+
+/** The proxy proper: edge cache → upstream. Only reached once the access guard has let the request through. */
+async function fetchData(request: Request, prefix: DataPrefix, segs: string[], url: URL, head: boolean): Promise<Response> {
   const src = source(request);
   const target = upstream(src, prefix, segs);
   const file = segs.map(encodeURIComponent).join("/");

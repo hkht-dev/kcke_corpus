@@ -51,7 +51,7 @@ function PartRow({ kind, part, single }: { kind: S4Kind; part: S4Part; single: b
             <span className={cn("text-xs font-semibold", S.text)}>{PART_STATE_WORDS[part.state]}</span>
           </div>
           {part.exists && c ? (
-            <p className="mt-1 text-sm text-muted">
+            <p className="mt-1 text-sm text-muted [overflow-wrap:anywhere]">
               {nf(c.concepts)} concepts · {nf(c.claims)} claims · {nf(c.rels)} relationships · {nf(c.cites)} citations · {nf(c.chunks)} chunks · {s4Bytes(part.bytes)}
               {part.words > 0 && <> · from {nf(part.words)} words</>}
               {part.verdict && <> · {S4_VERDICT_LABEL[part.verdict] ?? part.verdict}</>}
@@ -130,8 +130,8 @@ function ItemView({ kind, id }: { kind: S4Kind; id: string }) {
       {/* the pair */}
       <section aria-label="The stage 3 file and its stage 4 counterpart" className="grid gap-4 lg:grid-cols-2">
         <div className="card min-w-0 p-4 sm:p-5">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="flex items-center gap-2 font-display text-lg font-semibold text-ink"><BookOpen aria-hidden className="size-4 text-accent" /> Stage 3 · source text</h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="flex items-center gap-2 font-display text-lg font-semibold text-ink"><BookOpen aria-hidden className="size-4 shrink-0 text-accent" /> Stage 3 · source text</h2>
             <StatusBadge status="complete">File exists</StatusBadge>
           </div>
           <div className="mt-3 space-y-3">
@@ -149,16 +149,17 @@ function ItemView({ kind, id }: { kind: S4Kind; id: string }) {
         </div>
 
         <div className="card min-w-0 p-4 sm:p-5">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="flex items-center gap-2 font-display text-lg font-semibold text-ink"><Workflow aria-hidden className="size-4 text-accent" /> Stage 4 · knowledge-graph extraction</h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="flex items-center gap-2 font-display text-lg font-semibold text-ink"><Workflow aria-hidden className="size-4 shrink-0 text-accent" /> Stage 4 · knowledge-graph extraction</h2>
             <StatusBadge status={item.status} />
           </div>
           <div className="mt-3 space-y-3">
             <PathLine label={item.present === 1 ? "Repository path" : "Repository folder"}
               path={!item.folder ? "none — no stage 4 folder for songs yet" : item.present === 1 ? item.files[0].repoPath : `data/stage4/${item.folder}/`} />
             <p className="text-sm text-ink">{statusSentence(kind, item.status, item.present, item.expected)}</p>
+            {item.exists && item.empty === item.present && <p className="text-sm text-warn">{item.present === 1 ? "The file is" : "All of them are"} empty: no concepts and no claims were extracted.</p>}
             {item.exists && (
-              <p className="text-sm text-muted">
+              <p className="text-sm text-muted [overflow-wrap:anywhere]">
                 {nf(item.present)} {item.present === 1 ? "file" : "files"} · {s4Bytes(item.bytes)}
                 {verdictWords && <> · {verdictWords}</>}
                 {item.versions.length > 0 && <> · {item.versions.join(", ")}</>}

@@ -3,7 +3,7 @@
  * shares it through the query cache) and renders a quiet placeholder — or nothing — while loading or when the index is absent.
  *
  *   <Stage4Card kind="l" id={lectureId} />        on an item page (loads one small detail shard)
- *   <Stage4Dot kind="v" id={verseId} />           in lists (one rows file per collection, fetched once when the browser is idle)
+ *   <Stage4Dot kind="v" id={verseId} />           in lists (a small shard per chapter / month / year / book, fetched when the browser is idle)
  *   <Stage4Pair path="verses/BG/BG_2_13.json" />  beside a stage 3 source file
  *   <PipelineTeaser />                            home tile linking to /pipeline
  */
@@ -14,12 +14,12 @@ import { cn } from "@/lib/cn";
 import { to } from "@/lib/refs";
 import { kgTo } from "@/lib/kg";
 import {
-  s4Bytes, s4FromPath, s4Pct, s4To, useStage4For, useStage4Lookup, useStage4Summary,
+  s4Bytes, s4FromPath, s4Pct, s4To, useStage4For, useStage4Status, useStage4Summary,
   type S4Item, type S4Kind, type S4RowStatus, type S4Status,
 } from "@/lib/stage4";
-import { CoverageMeter, KIND_PART, STATUS, StatusBadge, kgKind, statusSentence } from "./parts";
+import { COLL_SHORT, CoverageMeter, KIND_PART, STATUS, StatusBadge, kgKind, statusSentence } from "./parts";
 
-const NOTICE = "AI-extracted, pending review";
+const NOTICE = "AI-extracted, pending review";   // reads right both as a label and inside a sentence
 
 /* ───────────────────────────── dot ───────────────────────────── */
 
@@ -40,11 +40,12 @@ function dotTitle(kind: S4Kind, s: S4RowStatus): string {
 /**
  * A 10 px status mark: filled = the stage 4 file(s) exist, half = some of them, hollow = missing, dashed = not extracted yet.
  * Shape carries the state as well as colour, and the words are there for screen readers and on hover.
- * Pass `status` (from useStage4Lookup) to skip the lookup; pass `link` to make the dot open the stage 4 view.
+ * On its own it fetches the small detail shard of its item (shared with its neighbours in a list) once the browser is idle;
+ * pass `status` (from useStage4Lookup, one rows file for a whole list) to skip that; pass `link` to make the dot open the stage 4 view.
  */
 export function Stage4Dot({ kind, id, status, link, showLabel, className }: { kind: S4Kind; id: string; status?: S4RowStatus | null; link?: boolean; showLabel?: boolean; className?: string }) {
-  const lookup = useStage4Lookup(kind, status === undefined);
-  const s = status === undefined ? lookup.get(id) : status;
+  const own = useStage4Status(kind, id, status === undefined);
+  const s = status === undefined ? own : status;
   if (!s) return <span aria-hidden className={cn("inline-block size-2.5 shrink-0 rounded-full border border-transparent", className)} />;
   const title = dotTitle(kind, s);
   const body = (
@@ -87,6 +88,7 @@ export function Stage4Card({ kind, id, className }: { kind: S4Kind; id: string; 
         <StatusBadge status={item.status} />
       </div>
       <p className="mt-2.5 text-sm text-ink">{statusSentence(kind, item.status, item.present, item.expected)}{item.sameAs && <> Shared with <span className="break-all font-mono text-[0.8125rem]">{item.sameAs}</span> (same recording).</>}</p>
+      {item.status === "partial" && <p className="mt-1 break-all text-sm text-warn">Missing: {item.missingParts.slice(0, 4).join(", ")}{item.missingParts.length > 4 ? ` and ${nf(item.missingParts.length - 4)} more` : ""}</p>}
       {item.exists && (
         <p className="mt-1 text-sm text-muted">
           {nf(item.counts.concepts)} concepts · {nf(item.counts.claims)} claims · {nf(item.counts.rels)} relationships · {s4Bytes(item.bytes)}
@@ -163,8 +165,8 @@ export function PipelineTeaser({ className }: { className?: string }) {
               const pending = !c.folder;
               return (
                 <li key={key}>
-                  <Link to={s4To.collection(key)} className="group grid grid-cols-[5.5rem_minmax(0,1fr)_auto] items-center gap-3 rounded-lg text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                    <span className="font-medium text-ink group-hover:text-accent">{c.label}</span>
+                  <Link to={s4To.collection(key)} title={c.label} className="group grid grid-cols-[4.25rem_minmax(0,1fr)_auto] items-center gap-3 rounded-lg text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                    <span className="font-medium text-ink group-hover:text-accent">{COLL_SHORT[key]}</span>
                     <CoverageMeter complete={c.complete} partial={c.partial} none={c.none} pending={pending} label={`${c.label}: ${nf(c.complete)} of ${nf(c.stage3Files)} files have stage 4`} />
                     <span className="text-right text-xs text-muted">{pending ? STATUS.pending.label.toLowerCase() : s4Pct(c.complete, c.stage3Files)}</span>
                   </Link>
@@ -172,7 +174,7 @@ export function PipelineTeaser({ className }: { className?: string }) {
               );
             })}
           </ul>
-          <p className="mt-4 text-xs text-faint">Stage 4 is {NOTICE.toLowerCase()}. {s.totals.orphans === 0 ? "No stage 4 file is without its stage 3 source." : `${nf(s.totals.orphans)} stage 4 files have no stage 3 source.`}</p>
+          <p className="mt-4 text-xs text-faint">Stage 4 is {NOTICE}. {s.totals.orphans === 0 ? "No stage 4 file is without its stage 3 source." : `${nf(s.totals.orphans)} stage 4 files have no stage 3 source.`}</p>
         </>
       )}
     </section>

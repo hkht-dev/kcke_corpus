@@ -471,7 +471,7 @@ function FacetList({ facet, counts, values, selected, toggle, proseBooks }: { fa
   const max = Math.max(1, ...sorted.map((v) => counts[v] ?? 0));
   const shown = all ? sorted : sorted.slice(0, 8);
   return (
-    <fieldset>
+    <fieldset className="min-w-0">
       <legend className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-faint">{FACET_TITLE[facet]}</legend>
       <ul className="space-y-0.5">
         {shown.map((v) => {
@@ -510,7 +510,7 @@ function YearFacet({ counts, selected, toggle }: { counts: Record<string, number
   const shown = hover ?? (selected.length === 1 ? selected[0] : null);
   if (!years.length && !undated) return null;
   return (
-    <fieldset>
+    <fieldset className="min-w-0">
       <legend className="mb-2 flex w-full items-baseline justify-between text-xs font-semibold uppercase tracking-[0.16em] text-faint">
         <span>{FACET_TITLE.year}</span>
         <span className="font-normal normal-case tracking-normal tabular-nums text-muted">{shown ? `${shown} · ${nf(counts[shown] ?? 0)}` : "talks & letters per year"}</span>

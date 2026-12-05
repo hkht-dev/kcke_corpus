@@ -29,12 +29,20 @@ export interface MiniMapProps {
   /** called on click; default navigates to the place page when the place has a slug */
   onSelect?: (p: MiniMapPlace) => void;
   onHover?: (p: MiniMapPlace | null) => void;
-  unit?: string;
+  /** what a place's weight counts: a plural ("stops"), or [one, many] so that a count of 1 reads right (["stop", "stops"]); "" shows no count */
+  unit?: string | readonly [one: string, many: string];
   className?: string;
   ariaLabel?: string;
 }
 
-export function MiniMap({ places, height = 240, legs, current, activeSlug, center, labels = 0, zoomable = false, onSelect, onHover, unit = "items", className, ariaLabel }: MiniMapProps) {
+const ITEMS = ["item", "items"] as const;
+/** "1 talk or letter" · "2,104 talks & letters" · "" when the map was given no unit */
+function tally(n: number, unit: NonNullable<MiniMapProps["unit"]>): string {
+  const u = typeof unit === "string" ? unit : unit[n === 1 ? 0 : 1];
+  return u ? `${nf(n)} ${u}` : "";
+}
+
+export function MiniMap({ places, height = 240, legs, current, activeSlug, center, labels = 0, zoomable = false, onSelect, onHover, unit = ITEMS, className, ariaLabel }: MiniMapProps) {
   const world = useWorld();
   const nav = useNavigate();
   const still = useReducedMotion();
@@ -137,7 +145,7 @@ export function MiniMap({ places, height = 240, legs, current, activeSlug, cente
               return (
                 <g key={(p.slug ?? p.label ?? "") + i} transform={`translate(${x},${y})`}
                   className={cn(clickable(p) && "cursor-pointer")} tabIndex={clickable(p) ? 0 : undefined} role={clickable(p) ? "link" : undefined}
-                  aria-label={p.label ? `${p.label}: ${nf(p.weight)} ${unit}` : undefined}
+                  aria-label={p.label ? [p.label, tally(p.weight, unit)].filter(Boolean).join(": ") : undefined}
                   onMouseEnter={() => { setHover({ p, x: x * k + tf.x, y: y * k + tf.y }); onHover?.(p); }} onMouseLeave={() => { setHover(null); onHover?.(null); }}
                   onFocus={() => setHover({ p, x: x * k + tf.x, y: y * k + tf.y })} onBlur={() => setHover(null)}
                   onClick={() => pick(p)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(p); } }}>
@@ -172,7 +180,7 @@ export function MiniMap({ places, height = 240, legs, current, activeSlug, cente
         <div className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs shadow-lg"
           style={{ left: Math.min(Math.max(hover.x, 70), width - 70), top: Math.max(hover.y - 10, 34) }}>
           <div className="font-medium text-ink">{hover.p.label ?? "Place"}</div>
-          <div className="tabular-nums text-muted">{nf(hover.p.weight)} {unit}</div>
+          {tally(hover.p.weight, unit) && <div className="tabular-nums text-muted">{tally(hover.p.weight, unit)}</div>}
         </div>
       )}
       {zoomable && (

@@ -16,6 +16,12 @@ const SITE_TITLE = "Vāṇī Atlas — The Prabhupāda Corpus";
 const SITE_DESCRIPTION =
   "The complete teachings of Śrīla Prabhupāda — books, lectures, conversations and letters — connected, searchable and visualised.";
 
+// Runs before the stylesheet paints (mirrors the inline script in kcke_corpus/index.html):
+//  1. puts the reader's saved theme on <html> so a light / sepia reader never sees a dark flash on a hard load, and
+//     keeps <meta name="theme-color"> in step with it;
+//  2. makes the canvas transparent inside embed frames (/embed/<kind>/…).
+const THEME_BOOT = `(function(){var d=document,r=d.documentElement,c=r.classList;try{var t=(JSON.parse(localStorage.getItem("vani-prefs")||"{}").state||{}).theme;if(t==="light"||t==="sepia"||t==="dark"){c.remove("light","sepia","dark");c.add(t)}}catch(e){}var m=d.querySelector('meta[name="theme-color"]'),k=m&&m.content;function p(){if(m)m.content=c.contains("light")?"#fbf8f1":c.contains("sepia")?"#f3e9d2":k}p();if(window.MutationObserver)new MutationObserver(p).observe(r,{attributes:true,attributeFilter:["class"]});if(/^\\/embed\\/./.test(location.pathname)){var s=d.createElement("style");s.textContent="html,body{background:transparent!important;color-scheme:light!important}";d.head.appendChild(s)}})();`;
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -84,6 +90,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "color-scheme", content: "dark light" },
+      // The library is private (sign-in + approval): keep search engines away from the door as well.
+      { name: "robots", content: "noindex, nofollow" },
       { title: SITE_TITLE },
       { name: "description", content: SITE_DESCRIPTION },
       // src/components/shell/theme.ts keeps this in step with the reader's theme
@@ -116,9 +125,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
       </head>
       <body>
         {children}

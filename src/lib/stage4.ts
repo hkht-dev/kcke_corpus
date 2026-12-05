@@ -453,15 +453,18 @@ export function useStage4For(kind?: S4Kind | null, id?: string | null, enabled =
   return { data, isLoading: q.isLoading, isError: q.isError, error: q.error, refetch: q.refetch };
 }
 
+let idleSeen = false;
 /** True once the browser has been idle for a moment: lets cheap embeds wait for the page's own content first. */
 export function useIdle(delay = 250): boolean {
-  const [ready, setReady] = useState(false);
+  const [ready, setReady] = useState(idleSeen);
   useEffect(() => {
+    if (ready) return;
+    const done = () => { idleSeen = true; setReady(true); };
     const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (h: number) => void };
-    if (w.requestIdleCallback) { const h = w.requestIdleCallback(() => setReady(true), { timeout: 1500 }); return () => w.cancelIdleCallback?.(h); }
-    const t = window.setTimeout(() => setReady(true), delay);
+    if (w.requestIdleCallback) { const h = w.requestIdleCallback(done, { timeout: 1500 }); return () => w.cancelIdleCallback?.(h); }
+    const t = window.setTimeout(done, delay);
     return () => window.clearTimeout(t);
-  }, [delay]);
+  }, [delay, ready]);
   return ready;
 }
 
@@ -479,6 +482,38 @@ export function useStage4Lookup(kind?: S4Kind | null, enabled = true) {
   }), [rows, q.isError]);
 }
 
+/** The light status of an item, from its decoded detail record. */
+export function s4ItemStatus(item: S4Item): S4RowStatus {
+  const fl = (item.sameAs ? S4_FLAG.alias : 0) | (item.empty ? S4_FLAG.empty : 0) | (item.status === "excluded" ? S4_FLAG.excluded : 0)
+    | (item.parts.some((p) => p.quarantined) ? S4_FLAG.quarantined : 0) | (item.files.some((f) => !f.counted) ? S4_FLAG.extra : 0) | (item.irregular ? S4_FLAG.irregular : 0);
+  return { kind: item.kind, id: item.id, row: -1, status: item.status, exists: item.exists, found: item.present, expected: item.expected, bytes: item.bytes,
+    flags: fl, verdict: item.worstVerdict, sameAs: item.sameAs, concepts: item.counts.concepts, claims: item.counts.claims };
+}
+
+const SHARDS_ASKED: Record<S4Kind, Set<string>> = { v: new Set(), l: new Set(), t: new Set(), b: new Set(), s: new Set() };
+const ROWS_AFTER = 6;   // distinct shards of one kind asked for in a session before the whole rows file becomes the cheaper source
+
+/**
+ * Status of ONE item for a dot or a badge, fetched the cheapest way: the small detail shard the item lives in (a verse chapter,
+ * a month of talks, a year of letters, a book — 10–150 KB, shared by its neighbours in a list), or the collection's rows file once
+ * it is already loaded or the page has asked for more than a handful of shards. Waits until the browser is idle.
+ * Returns undefined while loading, null when the id is not a stage 3 file.
+ */
+export function useStage4Status(kind?: S4Kind | null, id?: string | null, enabled = true): S4RowStatus | null | undefined {
+  const idle = useIdle();
+  const on = !!kind && !!id && enabled;
+  if (on) SHARDS_ASKED[kind].add(s4Shard(kind, id));
+  const wide = on && SHARDS_ASKED[kind].size > ROWS_AFTER;
+  const rowsQ = useStage4Rows(kind ? S4_COLLECTION[kind] : null, on && idle && wide);      // a disabled query still hands out cached rows
+  const shardQ = useStage4Shard(kind, id, on && idle && !wide && !rowsQ.data);
+  return useMemo(() => {
+    if (!on) return undefined;
+    if (rowsQ.data) return s4RowStatus(rowsQ.data, id);
+    if (shardQ.data) { const item = s4DecodeItem(shardQ.data, id); return item ? s4ItemStatus(item) : null; }
+    return rowsQ.isError || shardQ.isError ? null : undefined;
+  }, [on, id, rowsQ.data, shardQ.data, rowsQ.isError, shardQ.isError]);
+}
+
 /* ───────────────────────────── formatting ───────────────────────────── */
 
 export function s4Bytes(n: number | null | undefined): string {
@@ -488,12 +523,12 @@ export function s4Bytes(n: number | null | undefined): string {
   if (v < 1024 ** 3) return `${(v / 1024 / 1024).toFixed(v < 10 * 1024 * 1024 ? 2 : 1)} MB`;
   return `${(v / 1024 ** 3).toFixed(2)} GB`;
 }
-/** Share as a percentage that never rounds a gap away: 99.96 % stays "99.9 %", only a true 100 % reads "100 %". */
+/** Share as a percentage, rounded to one decimal, that never rounds a gap away: 99.96 % reads "99.9%", only a true 100 % reads "100%". */
 export function s4Pct(part: number, whole: number): string {
   if (!whole) return "–";
   const r = part / whole;
   if (r >= 1) return "100%";
   if (r <= 0) return "0%";
-  const p = Math.floor(r * 1000) / 10;
-  return `${p < 0.1 ? "<0.1" : p.toFixed(1)}%`;
+  const p = Math.round(r * 1000) / 10;
+  return p >= 100 ? "99.9%" : p < 0.1 ? "<0.1%" : `${p.toFixed(1)}%`;
 }

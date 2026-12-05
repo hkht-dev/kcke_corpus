@@ -125,8 +125,16 @@ export async function syncNow(opts: { pull?: boolean } = {}): Promise<void> {
   if (!supabase || !session || busy) return;
   if (typeof navigator !== "undefined" && navigator.onLine === false) return;
   const uid = session.user.id;
+  const previous = useTime.getState().syncedUser;
+  const firstForUser = previous !== uid;
+  if (firstForUser && previous) {
+    // what is on this device belongs to ANOTHER account (it could not be synced before that reader signed out):
+    // it must never be merged into this one
+    useTime.getState().reset(); useSaved.getState().reset(); useProgress.getState().reset();
+    useTime.setState({ syncedUser: null });
+    try { localStorage.removeItem("vani-last"); } catch { /* ignore */ }
+  }
   // first sync for this account on this device: merge the whole local history into it
-  const firstForUser = useTime.getState().syncedUser !== uid;
   if (firstForUser) {
     useTime.setState((s) => ({ dirtyDays: Object.keys(s.days), goalDirty: s.goalDirty }));
     useSaved.getState().markAllDirty();

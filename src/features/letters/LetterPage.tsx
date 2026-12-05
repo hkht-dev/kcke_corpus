@@ -9,6 +9,8 @@ import { cn } from "@/lib/cn";
 import { ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
 import { Inline, VerseRef } from "@/components/RichText";
 import { BookmarkButton } from "@/components/BookmarkButton";
+import { EmbedButton, KnowledgePanel, Stage4Card } from "@/components/Guarded";
+import { isWidgetTarget } from "@/features/shell/dom";
 import { SectionTitle } from "./parts";
 import { byDate, dateParts, isFullDate, niceDate, parseLetter, reflow, snippet, titleCase, withDates, yearOf, MONTHS } from "./lib";
 
@@ -44,6 +46,7 @@ export default function LetterPage() {
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+      if (e.defaultPrevented || isWidgetTarget(e.target)) return;      // the arrows belong to the knowledge panel's tabs or to an open dialog (embed)
       const t = e.target as HTMLElement | null;
       if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
       if (e.key === "ArrowLeft" && prev) navigate(to.letter(prev.id));
@@ -85,7 +88,7 @@ export default function LetterPage() {
         crumbs={[{ label: "Letters", to: to.letters() }, ...(year !== "undated" ? [{ label: year, to: `${to.letters()}?year=${year}` }] : []), { label: `To ${recipient}` }]}
         eyebrow={<>Letter{place ? <> · {place}</> : null}</>}
         title={<>To {stub?.toSlug ? <Link to={to.person(stub.toSlug)} className="underline decoration-accent/40 decoration-2 underline-offset-[6px] transition-colors hover:text-accent">{recipient}</Link> : recipient}</>}
-        actions={<BookmarkButton kind="letter" id={id} title={title} href={to.letter(id)} />}
+        actions={<><EmbedButton kind="letter" id={id} /><BookmarkButton kind="letter" id={id} title={title} href={to.letter(id)} /></>}
       />
 
       <div className="-mt-3 mb-8 flex flex-wrap items-center gap-2 text-sm">
@@ -163,6 +166,9 @@ export default function LetterPage() {
               </div>
             )}
           </motion.article>
+
+          {/* knowledge layer of this letter (kg feature): AI-extracted study notes, outside the letter itself; nothing when there is none */}
+          <KnowledgePanel kind="t" id={id} className="mx-auto mt-8 max-w-[46rem]" />
 
           <nav aria-label="Previous and next letter" className="mx-auto mt-8 grid max-w-[46rem] gap-3 sm:grid-cols-2">
             <Neighbour dir="prev" l={prev} />
@@ -259,6 +265,8 @@ export default function LetterPage() {
               </div>
             </section>
           )}
+          {/* stage 3 → stage 4 status of this file (pipeline feature); renders nothing until that feature exists */}
+          <Stage4Card kind="t" id={id} />
         </aside>
       </div>
     </Page>

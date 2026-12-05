@@ -18,7 +18,7 @@ import { GROUPS, KIND, KindBadge, KindLegend, ProgressRing, Spark } from "./part
 interface MapPlace { lat: number; lng: number; weight: number; label?: string; slug?: string }
 interface MapProps {
   places: MapPlace[]; height?: number;
-  legs?: { a: [number, number]; b: [number, number]; hot?: boolean }[]; labels?: number; unit?: string;
+  legs?: { a: [number, number]; b: [number, number]; hot?: boolean }[]; labels?: number; unit?: string | readonly [one: string, many: string];
   activeSlug?: string | null; center?: { lat: number; lng: number } | null; ariaLabel?: string; className?: string;
 }
 const MiniMap = lazy(async () => {
@@ -199,7 +199,7 @@ function JourneyView({ j, list }: { j: Journey; list: Journey[] }) {
           <section aria-label="Places on this journey" className="card flex min-w-0 flex-col overflow-hidden">
             <Boundary fallback={<div className="grid h-40 place-items-center px-6 text-center text-sm text-faint">The map is not available right now. The places are listed below.</div>}>
               <Suspense fallback={<div className="grid h-[300px] place-items-center text-sm text-faint">Loading the map…</div>}>
-                <MiniMap places={map.pts} height={300} legs={map.legs} labels={single ? 1 : 4} unit="stops" activeSlug={single?.slug ?? null}
+                <MiniMap places={map.pts} height={300} legs={map.legs} labels={single ? 1 : 4} unit={["stop", "stops"]} activeSlug={single?.slug ?? null}
                   center={single ? { lat: single.lat, lng: single.lng } : null} ariaLabel={`Map of the places on “${j.title}”`} />
               </Suspense>
             </Boundary>

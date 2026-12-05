@@ -1,17 +1,19 @@
 /* /knowledge/atlas — the concept galaxy: map + filters + detail drawer, with a virtualised table as the
    keyboard / screen-reader alternative ("Browse as list"). */
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useVirtualizer } from "@tanstack/react-virtual";
-import { ArrowRight, ChevronDown, ChevronUp, List, LocateFixed, Orbit, X } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronUp, List, LocateFixed, Orbit, SlidersHorizontal, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { fold } from "@/lib/refs";
-import { Loading, Page, PageHeader, nf } from "@/components/ui";
+import { Loading, Page, PageHeader, Sheet, nf, useDisclosure } from "@/components/ui";
 import { KgNotice } from "@/features/kg/KgNotice";
+import { FamilyMark } from "@/features/kg/FamilyMark";
+import { FAMILIES, conceptFamily } from "@/features/kg/panel/kgview";
 import { kgTo, useConcept, useConceptLinks, useConceptTop, useKgManifest, type ConceptSearchRow, type ConceptStub } from "@/lib/kg";
-import { GalaxyCanvas } from "./GalaxyCanvas";
-import { ConceptSearch, KIND, KIND_ORDER, KgPreparing, Skeleton, human, identityColors, otherColor, pill, relWords, useMedia, usePal } from "./shared";
+import { GalaxyCanvas, markScale, starRadius } from "./GalaxyCanvas";
+import { ConceptSearch, KIND, KIND_ORDER, KgPreparing, RANKED_MARKS, SHAPES, Skeleton, familyMark, human, labelOf, otherMark, pill, rankMarks, relTag, useMedia, usePal, useSize, type Mark } from "./shared";
 
 const NONE: ConceptStub[] = [];
 type Mode = "type" | "domain";
@@ -23,10 +25,13 @@ export default function GalaxyPage() {
   const pal = usePal();
   const navigate = useNavigate();
   const wide = useMedia("(min-width: 768px)");
+  const sheet = useDisclosure();
+  const [boxRef, box] = useSize<HTMLDivElement>();
   const [sp, setSp] = useSearchParams();
   const selected = sp.get("c");
   const view = sp.get("view") === "list" ? "list" : "map";
   const [mode, setMode] = useState<Mode>("type");
+  /** families (kinds of concept) switched off — keys of FAMILIES */
   const [off, setOff] = useState<Set<string>>(() => new Set());
   const [domain, setDomain] = useState("");
   const [step, setStep] = useState(0);
@@ -34,28 +39,36 @@ export default function GalaxyPage() {
   const stubs = top.data ?? NONE;
 
   const stats = useMemo(() => {
-    const tc = new Map<string, number>(), dc = new Map<string, number>(); let lo = Infinity, hi = 1;
-    for (const s of stubs) { tc.set(s.type, (tc.get(s.type) ?? 0) + 1); dc.set(s.dom, (dc.get(s.dom) ?? 0) + 1); if (s.n < lo) lo = s.n; if (s.n > hi) hi = s.n; }
-    const desc = (m: Map<string, number>) => [...m].sort((a, b) => b[1] - a[1]);
-    return { types: desc(tc), doms: desc(dc), lo: Number.isFinite(lo) ? Math.max(1, lo) : 1, hi, index: new Map(stubs.map((s) => [s.id, s])) };
+    const fc = new Map<string, number>(), dc = new Map<string, number>(); let lo = Infinity, hi = 1;
+    const fam = stubs.map((s) => conceptFamily(s.type).key);
+    stubs.forEach((s, i) => { fc.set(fam[i], (fc.get(fam[i]) ?? 0) + 1); dc.set(s.dom, (dc.get(s.dom) ?? 0) + 1); if (s.n < lo) lo = s.n; if (s.n > hi) hi = s.n; });
+    return {
+      fam, // family key of every stub
+      fams: FAMILIES.filter((f) => fc.has(f.key)).map((f) => ({ fam: f, n: fc.get(f.key)! })), // fixed order: the mark follows the kind
+      doms: [...dc].sort((a, b) => b[1] - a[1]),
+      lo: Number.isFinite(lo) ? Math.max(1, lo) : 1, hi, index: new Map(stubs.map((s) => [s.id, s])),
+    };
   }, [stubs]);
   const domName = useMemo(() => {
     const m = new Map((manifest.data?.domains ?? []).map((d) => [d.slug, d.tag]));
-    return (slug: string) => human(m.get(slug) ?? slug);
+    return (slug: string) => { const tag = m.get(slug); return tag ? labelOf(tag) : human(slug); };
   }, [manifest.data]);
   const minN = step === 0 ? 0 : Math.round(Math.exp(Math.log(stats.lo) + (Math.log(stats.hi) - Math.log(stats.lo)) * (step / 100) * 0.85));
 
-  const typeColors = useMemo(() => identityColors(stats.types.map(([k]) => k), pal), [stats, pal]);
-  const domColors = useMemo(() => identityColors(stats.doms.map(([k]) => k), pal), [stats, pal]);
-  const colors = useMemo(() => stubs.map((s) => (mode === "type" ? typeColors.get(s.type) : domColors.get(s.dom)) ?? otherColor(pal)), [stubs, mode, typeColors, domColors, pal]);
+  // identity = hue + shape. By kind: the family's own mark. By domain: the nine largest domains get a mark each.
+  const domMarks = useMemo(() => rankMarks(stats.doms.map(([k]) => k), pal), [stats, pal]);
+  const marks = useMemo<Mark[]>(() => stubs.map((s) => (mode === "type" ? familyMark(s.type, pal) : domMarks.get(s.dom) ?? otherMark(pal))), [stubs, mode, domMarks, pal]);
+  const colors = useMemo(() => marks.map((m) => m.color), [marks]);
+  const shapes = useMemo(() => Uint8Array.from(marks, (m) => SHAPES.indexOf(m.shape)), [marks]);
   const pass = useMemo(() => {
     const p = new Uint8Array(stubs.length);
-    for (let i = 0; i < stubs.length; i++) { const s = stubs[i]; p[i] = !off.has(s.type) && (!domain || s.dom === domain) && s.n >= minN ? 1 : 0; }
+    for (let i = 0; i < stubs.length; i++) { const s = stubs[i]; p[i] = !off.has(stats.fam[i]) && (!domain || s.dom === domain) && s.n >= minN ? 1 : 0; }
     return p;
-  }, [stubs, off, domain, minN]);
+  }, [stubs, stats, off, domain, minN]);
   const visible = useMemo(() => stubs.filter((_, i) => pass[i]), [stubs, pass]);
   const searchRows = useMemo<ConceptSearchRow[]>(() => stubs.map((s) => [s.id, s.label, s.type, s.n]), [stubs]);
-  const filtered = off.size > 0 || !!domain || step > 0;
+  const active = (off.size > 0 ? 1 : 0) + (domain ? 1 : 0) + (step > 0 ? 1 : 0);
+  const clear = () => { setOff(new Set()); setDomain(""); setStep(0); };
 
   const setParam = useCallback((k: string, v: string | null) => setSp((prev) => { const n = new URLSearchParams(prev); if (v) n.set(k, v); else n.delete(k); return n; }, { replace: true }), [setSp]);
   const select = useCallback((id: string | null) => setParam("c", id), [setParam]);
@@ -69,8 +82,20 @@ export default function GalaxyPage() {
   const flown = useRef(false);
   useEffect(() => { if (!flown.current && selected && stats.index.has(selected)) { flown.current = true; setFly({ id: selected, tick: Date.now() }); } }, [selected, stats]);
 
-  const legend = (mode === "type" ? stats.types : stats.doms).slice(0, pal.cat.length);
-  const restCount = (mode === "type" ? stats.types : stats.doms).length - legend.length;
+  // legend: what each mark stands for (always shown) + what its size means, with real figures
+  const legend = useMemo<{ key: string; label: string; mark: Pick<Mark, "css" | "shape"> }[]>(() => {
+    if (mode === "type") return stats.fams.map(({ fam }) => ({ key: fam.key, label: fam.plural, mark: fam }));
+    const rows = stats.doms.slice(0, RANKED_MARKS).map(([slug]) => ({ key: slug, label: domName(slug), mark: domMarks.get(slug)! }));
+    const rest = stats.doms.length - rows.length;
+    return rest > 0 ? [...rows, { key: "·rest", label: `${nf(rest)} other domains`, mark: otherMark(pal) }] : rows;
+  }, [mode, stats, domName, domMarks, pal]);
+  const sizes = useMemo(() => {
+    const span = Math.log(stats.hi) - Math.log(stats.lo);
+    if (!(span > 0)) return [];
+    const steps: number[] = []; for (let v = 10 ** Math.ceil(Math.log10(stats.lo)); v <= stats.hi; v *= 10) steps.push(v);
+    const unit = markScale(box.w, box.h); // the picture's own scale, so the key shows the sizes as drawn (before zooming in)
+    return steps.slice(-3).map((v) => ({ v, r: starRadius((Math.log(v) - Math.log(stats.lo)) / span) * unit }));
+  }, [stats, box]);
   const neighbours = useMemo(() => {
     if (!selected || !links.data) return [];
     const out: [string, string, string, number][] = [];
@@ -82,74 +107,126 @@ export default function GalaxyPage() {
     return out.sort((a, b) => b[3] - a[3]).slice(0, 10);
   }, [selected, links.data, stats]);
 
+  /* ---- the filter controls: one row above the picture on wide screens, a bottom sheet on a phone ---- */
+  const field = "flex h-11 items-center rounded-full border border-line bg-surface text-sm text-muted";
+  const modeToggle = (
+    <div role="group" aria-label="Colour the map by" className="inline-flex h-11 items-center rounded-full border border-line bg-surface p-1 text-sm">
+      {(["type", "domain"] as Mode[]).map((m) => (
+        <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)} className={cn("h-full rounded-full px-3.5 transition-colors", mode === m ? "bg-accent text-accent-ink" : "text-muted hover:text-ink")}>{m === "type" ? "By kind" : "By domain"}</button>
+      ))}
+    </div>
+  );
+  const domainSelect = (full: boolean) => (
+    <label className={cn(field, "gap-2 pl-4 pr-2", full && "w-full")}>
+      <span className="shrink-0">Domain</span>
+      <select value={domain} onChange={(e) => setDomain(e.target.value)} className={cn("h-8 min-w-0 rounded-full bg-transparent pr-1 text-ink outline-none", full ? "flex-1" : "max-w-[11rem]")}>
+        <option value="">All domains</option>
+        {stats.doms.map(([slug, n]) => <option key={slug} value={slug}>{domName(slug)} ({nf(n)})</option>)}
+      </select>
+    </label>
+  );
+  const mentions = (full: boolean) => (
+    <label className={cn(field, "gap-3 px-4", full && "w-full")}>
+      <span className="shrink-0">Mentions ≥ <span className="inline-block min-w-[2.5rem] tabular-nums text-ink">{nf(minN || stats.lo)}</span></span>
+      <input type="range" min={0} max={100} value={step} onChange={(e) => setStep(Number(e.target.value))} aria-label="Minimum number of mentions" className={cn("accent-[var(--accent)]", full ? "min-w-0 flex-1" : "w-28")} />
+    </label>
+  );
+  const kindChips = (wrap: boolean) => (
+    <div className={cn("flex items-center gap-1.5", wrap ? "flex-wrap" : "scrollbar-thin -mx-1 overflow-x-auto px-1 pb-1")} role="group" aria-label="Kinds of concept shown">
+      {stats.fams.map(({ fam, n }) => {
+        const on = !off.has(fam.key);
+        return (
+          <button key={fam.key} type="button" aria-pressed={on} onClick={() => setOff((old) => { const next = new Set(old); if (next.has(fam.key)) next.delete(fam.key); else next.add(fam.key); return next; })}
+            className={cn(pill, "shrink-0 whitespace-nowrap px-2.5 text-xs hover:text-ink", !on && "text-faint line-through opacity-60")}>
+            <FamilyMark fam={mode === "type" ? fam : { shape: fam.shape, css: "var(--faint)" }} size={11} />
+            {fam.plural} <span className="tabular-nums text-faint">{nf(n)}</span>
+          </button>
+        );
+      })}
+      {off.size > 0 && stats.fams.length > 1 && <button type="button" onClick={() => setOff(new Set())} className="shrink-0 px-2 text-xs text-accent hover:underline">Show all kinds</button>}
+    </div>
+  );
+  const viewBtn = (v: "map" | "list", icon: ReactNode, text: string) => (
+    <button type="button" aria-pressed={view === v} aria-label={text} title={text} onClick={() => setParam("view", v === "map" ? null : "list")}
+      className={cn("flex h-full items-center gap-1.5 rounded-full px-3 sm:px-3.5", view === v ? "bg-raised text-ink" : "text-muted hover:text-ink")}>{icon}<span className="hidden sm:inline">{text}</span></button>
+  );
+  const legendItems = legend.map((l) => <li key={l.key} className="flex min-w-0 items-center gap-1.5"><FamilyMark fam={l.mark} size={12} /><span className="truncate text-ink">{l.label}</span></li>);
+  const sizeKey = sizes.length > 0 && (
+    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-faint" role="img" aria-label={`Size shows the number of mentions: ${sizes.map((x) => nf(x.v)).join(", ")}`}>
+      <span>Mentions</span>
+      {sizes.map((x) => (
+        <span key={x.v} className="inline-flex items-center gap-1">
+          <svg aria-hidden width={Math.ceil(x.r * 2) + 2} height={Math.ceil(x.r * 2) + 2}><circle cx={x.r + 1} cy={x.r + 1} r={x.r} fill="var(--muted)" /></svg>
+          <span className="tabular-nums">{nf(x.v)}</span>
+        </span>
+      ))}
+    </div>
+  );
+
   return (
     <Page wide className="pb-12">
-      <PageHeader crumbs={[{ label: "Knowledge", to: kgTo.hub() }, { label: "Concept galaxy" }]} eyebrow="Knowledge layer" title="Concept galaxy"
-        lede={<span className="hidden sm:inline">Every point is an idea, person, place or practice found in the teachings — discussed together, placed together; mentioned more, shining larger.</span>} />
-      <KgNotice compact className="mb-4" />
+      <PageHeader crumbs={[{ label: "Knowledge", to: kgTo.hub() }, { label: "Concept galaxy" }]} eyebrow="Knowledge layer" title="Concept galaxy" className="mb-4 sm:mb-8"
+        lede={<span className="hidden sm:inline">Every point is an idea, person, place or practice found in the teachings — discussed together, placed together; mentioned more, drawn larger.</span>} />
+      <KgNotice compact className="mb-3 sm:mb-4" />
 
       {top.isError ? <KgPreparing what="The concept galaxy" /> : top.isLoading ? <Loading label="Charting the concepts…" /> : (
         <>
-          {/* filters — one row above the picture */}
-          <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2">
-            <ConceptSearch rows={searchRows} onPick={(r) => go(r[0])} placeholder="Find a concept and fly to it…" className="w-full sm:w-72" />
-            <div role="group" aria-label="Colour the map by" className="inline-flex h-11 items-center rounded-full border border-line bg-surface p-1 text-sm">
-              {(["type", "domain"] as Mode[]).map((m) => (
-                <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)} className={cn("h-full rounded-full px-3.5 transition-colors", mode === m ? "bg-accent text-accent-ink" : "text-muted hover:text-ink")}>{m === "type" ? "By kind" : "By domain"}</button>
-              ))}
-            </div>
-            <label className="flex h-11 items-center gap-2 rounded-full border border-line bg-surface pl-4 pr-2 text-sm text-muted">
-              <span className="shrink-0">Domain</span>
-              <select value={domain} onChange={(e) => setDomain(e.target.value)} className="h-8 max-w-[11rem] rounded-full bg-transparent pr-1 text-ink outline-none">
-                <option value="">All domains</option>
-                {stats.doms.map(([slug, n]) => <option key={slug} value={slug}>{domName(slug)} ({nf(n)})</option>)}
-              </select>
-            </label>
-            <label className="flex h-11 items-center gap-3 rounded-full border border-line bg-surface px-4 text-sm text-muted">
-              <span className="shrink-0">Mentions ≥ <span className="inline-block min-w-[2.5rem] tabular-nums text-ink">{nf(minN || stats.lo)}</span></span>
-              <input type="range" min={0} max={100} value={step} onChange={(e) => setStep(Number(e.target.value))} aria-label="Minimum number of mentions" className="w-28 accent-[var(--accent)]" />
-            </label>
-            <div className="ml-auto inline-flex h-11 items-center rounded-full border border-line bg-surface p-1 text-sm" role="group" aria-label="View">
-              <button type="button" aria-pressed={view === "map"} onClick={() => setParam("view", null)} className={cn("flex h-full items-center gap-1.5 rounded-full px-3.5", view === "map" ? "bg-raised text-ink" : "text-muted hover:text-ink")}><Orbit className="size-4" />Map</button>
-              <button type="button" aria-pressed={view === "list"} onClick={() => setParam("view", "list")} className={cn("flex h-full items-center gap-1.5 rounded-full px-3.5", view === "list" ? "bg-raised text-ink" : "text-muted hover:text-ink")}><List className="size-4" />Browse as list</button>
+          {/* filters — one row above the picture; on a phone everything but the search folds into a sheet */}
+          <div className="mb-3 flex items-center gap-2 sm:flex-wrap sm:gap-x-3">
+            <ConceptSearch rows={searchRows} onPick={(r) => go(r[0])} placeholder={wide ? "Find a concept and fly to it…" : "Find a concept…"} className="min-w-0 flex-1 sm:w-72 sm:flex-none" />
+            <button type="button" onClick={sheet.open} aria-haspopup="dialog" aria-label={active ? `Filters (${active} active)` : "Filters"}
+              className="relative inline-flex h-11 shrink-0 items-center gap-2 rounded-full border border-line bg-surface px-3.5 text-sm text-ink hover:border-accent sm:hidden">
+              <SlidersHorizontal aria-hidden className="size-4" /><span className="hidden min-[400px]:inline">Filters</span>
+              {active > 0 && <span className="grid size-5 place-items-center rounded-full bg-accent text-[11px] font-semibold tabular-nums text-accent-ink">{active}</span>}
+            </button>
+            <div className="hidden sm:contents">{modeToggle}{domainSelect(false)}{mentions(false)}</div>
+            <div className="inline-flex h-11 shrink-0 items-center rounded-full border border-line bg-surface p-1 text-sm sm:ml-auto" role="group" aria-label="View">
+              {viewBtn("map", <Orbit aria-hidden className="size-4" />, "Map")}
+              {viewBtn("list", <List aria-hidden className="size-4" />, "Browse as list")}
             </div>
           </div>
-          <div className="scrollbar-thin -mx-1 mb-3 flex items-center gap-1.5 overflow-x-auto px-1 pb-1" role="group" aria-label="Kinds of concept shown">
-            {stats.types.map(([t, n]) => {
-              const on = !off.has(t);
-              return (
-                <button key={t} type="button" aria-pressed={on} onClick={() => setOff((old) => { const s = new Set(old); if (s.has(t)) s.delete(t); else s.add(t); return s; })}
-                  className={cn(pill, "shrink-0 whitespace-nowrap px-2.5 text-xs hover:text-ink", !on && "text-faint line-through opacity-60")}>
-                  {mode === "type" && <span className="size-2 rounded-full" style={{ background: typeColors.get(t) }} />}
-                  {human(t)} <span className="tabular-nums text-faint">{nf(n)}</span>
-                </button>
-              );
-            })}
-            {off.size > 0 && stats.types.length > 1 && <button type="button" onClick={() => setOff(new Set())} className="shrink-0 px-2 text-xs text-accent hover:underline">Show all kinds</button>}
-          </div>
+          <div className="mb-3 hidden sm:block">{kindChips(false)}</div>
           <p className="mb-3 text-sm text-muted" aria-live="polite">
             Showing <span className="tabular-nums text-ink">{nf(visible.length)}</span> of {nf(stubs.length)} most-discussed concepts
-            {manifest.data ? <> (of {nf(manifest.data.counts.concepts)} extracted in all)</> : null}.
-            {filtered && <button type="button" onClick={() => { setOff(new Set()); setDomain(""); setStep(0); }} className="ml-2 text-accent hover:underline">Clear filters</button>}
+            {manifest.data ? <span className="hidden sm:inline"> (of {nf(manifest.data.counts.concepts)} extracted in all)</span> : null}.
+            {active > 0 && <button type="button" onClick={clear} className="ml-2 text-accent hover:underline">Clear filters</button>}
           </p>
+          <Sheet open={sheet.isOpen} onClose={sheet.close} side="bottom" title="Filters" description={`Showing ${nf(visible.length)} of ${nf(stubs.length)} concepts`}
+            footer={<>
+              {active > 0 && <button type="button" onClick={clear} className="btn btn-ghost">Clear filters</button>}
+              <button type="button" onClick={sheet.close} className="btn btn-primary" data-autofocus>Show {nf(visible.length)} concepts</button>
+            </>}>
+            <div className="space-y-4">
+              <div><div className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-faint">Colour and shape show</div>{modeToggle}</div>
+              <div><div className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-faint">Only one domain</div>{domainSelect(true)}</div>
+              <div><div className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-faint">Most-mentioned only</div>{mentions(true)}</div>
+              <div><div className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-faint">Kinds of concept</div>{kindChips(true)}</div>
+            </div>
+          </Sheet>
 
           {view === "map" ? (
-            <div className="relative h-[72vh] max-h-[880px] min-h-[440px] overflow-hidden rounded-2xl border border-line"
-              style={{ background: "radial-gradient(120% 90% at 50% 38%, color-mix(in oklab, var(--raised) 60%, var(--bg)) 0%, var(--bg) 64%)" }}>
-              <GalaxyCanvas stubs={stubs} links={links.data} pal={pal} colors={colors} pass={pass} selected={selected} onSelect={select} fly={fly} padRight={wide && selected ? 364 : 0} />
-              <div className={cn("pointer-events-none absolute left-3 top-3 z-10 max-w-[70%] rounded-xl border border-line bg-surface/85 px-3 py-2 text-xs text-muted backdrop-blur", selected && "hidden md:block")}>
-                <div className="mb-1 font-semibold uppercase tracking-wider text-faint">{mode === "type" ? "Kind of concept" : "Dominant domain"}</div>
-                <ul className="space-y-0.5">
-                  {legend.map(([k], i) => <li key={k} className="flex items-center gap-2"><span className="size-2.5 shrink-0 rounded-full" style={{ background: pal.cat[i] }} /><span className="truncate text-ink">{mode === "type" ? human(k) : domName(k)}</span></li>)}
-                  {restCount > 0 && <li className="flex items-center gap-2"><span className="size-2.5 shrink-0 rounded-full" style={{ background: otherColor(pal) }} /><span>{nf(restCount)} other {mode === "type" ? "kinds" : "domains"}</span></li>}
-                </ul>
-                <div className="mt-1.5 flex items-center gap-1.5 text-faint"><span className="size-1 rounded-full bg-current" /><span className="size-2 rounded-full bg-current" /><span className="size-3 rounded-full bg-current" /><span className="ml-0.5">more mentions</span></div>
+            <>
+              {/* on a phone the picture ends above the bottom bar, leaving room to scroll the page beside and below it */}
+              <div ref={boxRef} className="relative h-[calc(100svh-25.5rem)] max-h-[880px] min-h-[340px] overflow-hidden rounded-2xl border border-line sm:h-[72vh] sm:min-h-[440px]"
+                style={{ background: "radial-gradient(120% 90% at 50% 38%, color-mix(in oklab, var(--raised) 60%, var(--bg)) 0%, var(--bg) 64%)" }}>
+                <GalaxyCanvas stubs={stubs} links={links.data} pal={pal} colors={colors} shapes={shapes} pass={pass} selected={selected} onSelect={select} fly={fly} padRight={wide && selected ? 364 : 0} />
+                <div className="pointer-events-none absolute left-3 top-3 z-10 hidden max-w-[15rem] rounded-xl border border-line bg-surface/85 px-3 py-2 text-xs text-muted backdrop-blur md:block">
+                  <div className="mb-1 font-semibold uppercase tracking-wider text-faint">{mode === "type" ? "Kind of concept" : "Dominant domain"}</div>
+                  <ul className="space-y-0.5">{legendItems}</ul>
+                  {sizeKey && <div className="mt-2 border-t border-line pt-1.5">{sizeKey}</div>}
+                </div>
+                {!selected && <p className="pointer-events-none absolute inset-x-0 bottom-3 z-10 hidden text-center text-xs text-faint sm:block">Scroll or pinch to zoom · drag to move · click a point to read about it</p>}
+                <AnimatePresence>
+                  {selected && <ConceptDrawer key="drawer" id={selected} stub={stats.index.get(selected)} fallbackRelated={neighbours} onClose={() => select(null)} onGo={go} domName={domName} />}
+                </AnimatePresence>
               </div>
-              {!selected && <p className="pointer-events-none absolute inset-x-0 bottom-3 z-10 hidden text-center text-xs text-faint sm:block">Scroll or pinch to zoom · drag to move · click a point to read about it</p>}
-              <AnimatePresence>
-                {selected && <ConceptDrawer key="drawer" id={selected} stub={stats.index.get(selected)} fallbackRelated={neighbours} onClose={() => select(null)} onGo={go} domName={domName} />}
-              </AnimatePresence>
-            </div>
+              {/* the same legend below the picture where an overlay would hide the map */}
+              <div className="mt-3 text-xs text-muted md:hidden">
+                <div className="mb-1.5 font-semibold uppercase tracking-wider text-faint">{mode === "type" ? "Kind of concept" : "Dominant domain"}</div>
+                <ul className="flex flex-wrap gap-x-4 gap-y-1.5">{legendItems}</ul>
+                {sizeKey && <div className="mt-2">{sizeKey}</div>}
+              </div>
+            </>
           ) : (
             <ConceptTable rows={visible} domName={domName} onShow={go} />
           )}
@@ -197,13 +274,14 @@ function ConceptDrawer({ id, stub, fallbackRelated, onClose, onGo, domName }: { 
           <ul className="space-y-0.5">
             {related.map(([rid, rlabel, rel]) => (
               <li key={rid}>
-                <button type="button" onClick={() => onGo(rid)} className="group flex w-full items-baseline justify-between gap-2 rounded-lg px-2 py-1 text-left text-sm hover:bg-raised">
-                  <span className="min-w-0 truncate text-ink group-hover:text-accent">{rlabel}</span>
-                  <span className="shrink-0 text-xs text-faint">{relWords(rel)}</span>
+                <button type="button" onClick={() => onGo(rid)} title={`${rlabel} — ${relTag(rel)}`} className="group flex w-full items-baseline justify-between gap-2 rounded-lg px-2 py-1 text-left text-sm hover:bg-raised">
+                  <span className="min-w-0 flex-1 truncate text-ink group-hover:text-accent">{rlabel}</span>
+                  <span className="max-w-[48%] shrink-0 truncate text-xs text-faint">{relTag(rel)}</span>
                 </button>
               </li>
             ))}
           </ul>
+          <p className="mt-1 px-2 text-[11px] text-faint">The link names come from the extraction and carry no direction.</p>
         </div>
       )}
       <Link to={kgTo.concept(id)} className="mt-4 flex items-center justify-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-ink hover:opacity-90">Open concept page <ArrowRight className="size-4" /></Link>

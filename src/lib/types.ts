@@ -67,13 +67,16 @@ export interface LectureStub {
   col: LectureCol;       // folder: BG_v2 | SB_v2 | CC_v2 | CONV_v2
   t: string;             // title
   d: string | null;      // date
+  dp?: string;           // partial date "YYYY" | "YYYY-MM" — only when d is null and part of the date is known
   loc: string | null;    // location display name
   place: string | null;  // place slug (see places.json)
   cat: string;           // lecture_category_type, e.g. regular_class, morning_walk, room_conversation
   wc: number;            // words
   ns: number;            // segments
   refs: string[];        // canonical verse ids discussed/cited
-  qa: boolean;           // has audience Q&A
+  tv?: string[];         // topic verse ids (the verses the class is about) — a subset of refs; omitted when empty
+  dupOf?: string;        // id of the canonical file of the same recording (the canonical file has no dupOf)
+  qa: boolean;           // this talk has at least one item in qa/*.json
   sp: string[];          // person slugs of other speakers (not Prabhupāda)
 }
 
@@ -81,6 +84,7 @@ export interface LectureStub {
 export interface LetterStub {
   id: string;            // LTR_19730109_MR_ROBERT_KEENE_001
   d: string | null;
+  dp?: string;           // partial date "YYYY" | "YYYY-MM" — only when d is null and part of the date is known
   loc: string | null;
   place: string | null;  // place slug
   to: string;            // recipient display name
@@ -109,7 +113,7 @@ export interface Place {
 export type Days = Record<string, { L?: string[]; T?: string[]; place?: string }>;
 
 /** index/journey.json — consecutive stays, in order */
-export interface Stay { from: string; to: string; place: string; n: number }
+export interface Stay { from: string; to: string; place: string; n: number; days?: number } // days = days with records in the stay
 
 /** index/people.json (summary) and index/people/{slug}.json (detail) */
 export interface PersonStub { slug: string; name: string; letters: number; talks: number; first: string | null; last: string | null }
@@ -145,7 +149,7 @@ export interface Stats {
   authority: Record<string, number>;               // authority_code -> files
   verification: Record<string, number>;
   categories: Record<string, number>;              // lecture category -> count
-  quality: { undatedLetters: number; unresolvedReplies: number; segmentsWithoutTimestamps: number; unknownLocations: number; ungeocodedPlaces: number };
+  quality: { undatedLetters: number; unresolvedReplies: number; segmentsWithoutTimestamps: number; unknownLocations: number; ungeocodedPlaces: number; partialDates?: number; duplicateRecordings?: number };
   atlas: AtlasNode;                                // hierarchy for treemap/sunburst
 }
 export interface AtlasNode { name: string; key?: string; href?: string; words?: number; items?: number; children?: AtlasNode[] }

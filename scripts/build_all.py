@@ -25,6 +25,9 @@ knows what is up to date. A builder also runs when the folder it writes is missi
 Locations follow the same environment variables as the sync: OUT_ROOT, MIRROR_DIR, SOURCE_JSON, INDEX_DIR, STAGE4_DIR,
 STAGE4_SOURCE_JSON, STAGE4_SUMS, KG_DIR, PAGEFIND_DIR. They are exported to every builder; builders with command-line options get them
 as options too (build_graph --index, build_coverage --stage3/--stage4/--out/--commit, build_kg --src/--out/--index/--corpus).
+The generated folders are siblings: unless KG_DIR / PAGEFIND_DIR say otherwise, kg/ and pagefind/ are written next to the
+index folder, so a run with INDEX_DIR=/scratch/x/index writes nothing into this checkout. build_search.mjs can only read
+public/corpus/stage3, so it is skipped when MIRROR_DIR points somewhere else.
 """
 import argparse
 import datetime
@@ -37,16 +40,24 @@ import sys
 import time
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-OUT_ROOT = os.environ.get("OUT_ROOT") or ROOT
-MIRROR = os.environ.get("MIRROR_DIR") or os.path.join(OUT_ROOT, "public", "corpus", "stage3")
-SOURCE_JSON = os.environ.get("SOURCE_JSON") or os.path.join(os.path.dirname(MIRROR), "SOURCE.json")
-INDEX = os.environ.get("INDEX_DIR") or os.path.join(OUT_ROOT, "public", "index")
-STAGE4 = os.environ.get("STAGE4_DIR") or os.path.join(OUT_ROOT, "data", "stage4")
+
+
+def _loc(var, *default):
+    """An absolute path: the builders run with the checkout as working directory, whatever ours is."""
+    return os.path.abspath(os.environ.get(var) or os.path.join(*default))
+
+
+OUT_ROOT = _loc("OUT_ROOT", ROOT)
+REAL_MIRROR = os.path.join(ROOT, "public", "corpus", "stage3")
+MIRROR = _loc("MIRROR_DIR", OUT_ROOT, "public", "corpus", "stage3")
+SOURCE_JSON = _loc("SOURCE_JSON", os.path.dirname(MIRROR), "SOURCE.json")
+INDEX = _loc("INDEX_DIR", OUT_ROOT, "public", "index")
+STAGE4 = _loc("STAGE4_DIR", OUT_ROOT, "data", "stage4")
 SUMS3 = os.path.join(INDEX, "SHA256SUMS.txt")
-SUMS4 = os.environ.get("STAGE4_SUMS") or os.path.join(os.path.dirname(STAGE4), "stage4.SHA256SUMS.txt")
-SOURCE4_JSON = os.environ.get("STAGE4_SOURCE_JSON") or os.path.join(os.path.dirname(STAGE4), "SOURCE_stage4.json")
-KG = os.environ.get("KG_DIR") or os.path.join(OUT_ROOT, "public", "kg")
-PAGEFIND = os.environ.get("PAGEFIND_DIR") or os.path.join(OUT_ROOT, "public", "pagefind")
+SUMS4 = _loc("STAGE4_SUMS", os.path.dirname(STAGE4), "stage4.SHA256SUMS.txt")
+SOURCE4_JSON = _loc("STAGE4_SOURCE_JSON", os.path.dirname(STAGE4), "SOURCE_stage4.json")
+KG = _loc("KG_DIR", os.path.dirname(INDEX), "kg")              # generated folders are siblings of the index folder
+PAGEFIND = _loc("PAGEFIND_DIR", os.path.dirname(INDEX), "pagefind")
 STATE = os.path.join(INDEX, "build_state.json")
 
 
@@ -204,9 +215,9 @@ def main():
         return 0
 
     env = dict(os.environ, OUT_ROOT=OUT_ROOT, MIRROR_DIR=MIRROR, SOURCE_JSON=SOURCE_JSON, INDEX_DIR=INDEX, STAGE4_DIR=STAGE4,
-               STAGE4_SUMS=SUMS4, KG_DIR=KG, PAGEFIND_DIR=PAGEFIND)
-    if os.environ.get("PAGEFIND_DIR") or OUT_ROOT != ROOT:
-        env["OUT"] = PAGEFIND  # build_search.mjs reads OUT
+               STAGE4_SOURCE_JSON=SOURCE4_JSON, STAGE4_SUMS=SUMS4, KG_DIR=KG, PAGEFIND_DIR=PAGEFIND,
+               OUT=PAGEFIND)  # build_search.mjs writes to OUT
+    redirected_mirror = os.path.realpath(MIRROR) != os.path.realpath(REAL_MIRROR)
     stale, ran, t_all = [], [], time.time()
     for b in BUILDERS:
         n = b["name"]
@@ -215,6 +226,13 @@ def main():
         if not os.path.isfile(script(b["script"])):
             if a.list:
                 print("%-9s scripts/%s is not there — skipped" % (n, b["script"]))
+            continue
+        if n == "search" and redirected_mirror:
+            msg = "skipped — scripts/build_search.mjs reads public/corpus/stage3 only and MIRROR_DIR points elsewhere"
+            if a.list or a.check:
+                print("%-9s %-22s %s" % (n, "scripts/" + b["script"], msg))
+            else:
+                log("%s: %s" % (n, msg))
             continue
         key = key_of(b)
         why = ""

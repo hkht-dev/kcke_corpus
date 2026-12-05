@@ -31,6 +31,70 @@ def dir_size(p):
     return t, d, n
 
 
+RAW_NOTES = {
+    "sanskrit_terms": "glossary entries (`iast`, `english_gloss`, `related_concepts`; in verses mostly the word-for-word synonyms). `Concept.sanskrit` comes from the concept nodes' own `sanskrit_labels` instead",
+    "source_structure_nodes": "work / chapter / verse / segment hierarchy nodes — already known from stage 3",
+    "evidence_records": "short evidence phrases with pointers into the source text; a claim keeps only its `evidence_type` (`ev`)",
+    "source_gap_report": "what the source lacked (no legacy transliteration, indistinct audio …)",
+    "cross_segment_link_candidates": "proposed links from a lecture segment to another segment (`topic_continued_in` …)",
+    "cross_letter_link_candidates": "proposed links from a letter to other letters (`refers_back_to` …)",
+    "cross_chunk_link_candidates": "proposed links from a prose chunk to other chunks",
+    "repair_log": "log of the post-processing repairs",
+    "question_nodes": "questions the audience asked in a talk (`question_text_or_pointer`, `question_type`, `asked_by_turn_id`); the extraction marks them as audience context, not teaching",
+    "answer_nodes": "pointers to the answering turn and its claims (`answered_by_turn_id`, `basis_claim_ids`); no answer text of their own",
+}
+KIND_NAMES = (("v", "verses"), ("l", "lectures"), ("t", "letters"), ("b", "prose"))
+
+
+def raw_census(w):
+    """section printed from scripts/kg/raw_census.json (written by scripts/kg/raw_census.py); skipped when that file is absent"""
+    p = os.path.join(ROOT, "scripts", "kg", "raw_census.json")
+    try:
+        C = json.load(open(p, encoding="utf-8"))
+        L = C["lists"]
+    except Exception:
+        return
+    tot = lambda v: sum(x[1] for x in v.values())
+    main_ = [(k, v) for k, v in L.items() if tot(v) >= 100]
+    rest = [(k, v) for k, v in L.items() if tot(v) < 100]
+    w("### Raw data the digest does not carry")
+    w("")
+    w("The builder reads the families the contract has a field for (%s;" % ", ".join("`%s`" % f for f in C.get("families", [])))
+    w("also %s). The raw files hold more." % ", ".join("`%s`" % f for f in C.get("read_directly", [])))
+    w("`python3 scripts/kg/raw_census.py` measured it on `%s` (%s, %s files): non-empty top-level lists that are **not** in the" % (C.get("src", "data/stage4"), C.get("measuredAt", "")[:10], nf(sum(C["files"].values()))))
+    w("digest, as items (files).")
+    w("")
+    w("| raw list | " + " | ".join(n for _, n in KIND_NAMES) + " | what it is |")
+    w("|---|" + "---:|" * len(KIND_NAMES) + "---|")
+    for k, v in main_:
+        w("| `%s` | %s | %s |" % (k, " | ".join(("%s (%s)" % (nf(v[kd][1]), nf(v[kd][0]))) if kd in v else "—" for kd, _ in KIND_NAMES), RAW_NOTES.get(k, "")))
+    w("")
+    if rest:
+        cont = [k for k, _ in rest if any(k.startswith(m) or ("_" + m) in k for m, _ in main_)]
+        other = [k for k, _ in rest if k not in cont]
+        show = lambda ks: ", ".join("`%s`" % k.replace("`", "'") for k in ks[:5]) + (" …" if len(ks) > 5 else "")
+        w("Besides these, %s other stray list names hold %s items in all: %s continuations of the lists above that a resumed run wrote" % (nf(len(rest)), nf(sum(tot(v) for _, v in rest)), nf(len(cont))))
+        w("under another name (%s) and %s fields of a single node that ended up at the top level of a" % (show(cont), nf(len(other))))
+        w("resumed file (%s). Pieces of a family the digest *does* carry are folded into it whatever the" % show(other))
+        w("name puts first (`concept_nodes_supplement`, `additional_concept_nodes`, `_resume_relationship_records` …).")
+        w("")
+    B = C.get("blocks", {})
+    nfiles = sum(C["files"].values())
+    common = [k for k, v in B.items() if sum(v.values()) >= 0.3 * nfiles]
+    if common:
+        w("Per-file metadata and validation objects that are not read either: " + ", ".join("`%s`" % k for k in common) + ".")
+        if "emergent_discoveries" in common:
+            w("`emergent_discoveries` holds the extraction's own proposals for new domains, node types and relationship types.")
+        w("")
+    q, an = L.get("question_nodes", {}).get("l"), L.get("answer_nodes", {}).get("l")
+    if q and an:
+        w("The audience questions are the family here that a reader would miss most: **%s `question_nodes` in %s lecture segments, with" % (nf(q[1]), nf(q[0])))
+        w("%s `answer_nodes`** that point to the answering turn and its claims. They could feed a “questions put to Śrīla Prabhupāda”" % nf(an[1]))
+        w("catalogue once the contract has a place for them (the answer shown would be the claims named in `basis_claim_ids` — extracted")
+        w("statements pending review, not quotations).")
+        w("")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=os.path.join(ROOT, "public", "kg"))
@@ -60,22 +124,37 @@ def main():
     w("python3 scripts/build_kg.py --limit 200     # quick test: 200 units per kind, evenly spread")
     w("python3 scripts/build_kg.py --src DIR --out DIR --jobs 4 --budget-mb 228 --budget-mode disk|bytes")
     w("python3 scripts/kg/validate_kg.py [--full]  # contract + link-integrity check, exit 1 on any error")
+    w("python3 scripts/kg/raw_census.py            # optional, ~1 min: what the raw files hold that the digest leaves out -> scripts/kg/raw_census.json")
     w("python3 scripts/kg/pipeline_doc.py          # rewrite this file from the build report")
     w("```")
     w("")
     rt = R["runtime_seconds"]
     w("Runtime of this build: **%s s wall-clock** in total (map phase %s s, the rest is aggregation, layout and writing) with %s worker" % (rt["total"], rt["map"], rt.get("jobs", 4)))
     if "cpu_workers" in rt:
-        est = (max(rt["cpu_workers"] / 4.0, rt["cpu_parent"] * 0.6) + rt["cpu_parent"] * 0.4) / 60.0
         w("processes, at a 1-minute load average of %s on the 4 shared cores. The build used **%s s of CPU in the workers and %s s in the" % (rt["load_avg_1m"], rt["cpu_workers"], rt["cpu_parent"]))
-        w("parent**, which suggests about %d–%d minutes on an idle 4-core machine (estimate). Wall-clock time depends almost entirely on" % (max(1, int(est)), int(est) + 2))
-        w("how busy the machine is: an earlier full run of the same data while ~20 other builders kept the load average near 60 took")
-        w("1,195 s (map phase 1,035 s).")
+        w("parent**. Wall-clock time depends almost entirely on how busy the machine is. Earlier full runs of the same data, for")
+        w("reference: about one minute on a quiet machine (61 s at load ≈ 3), 131 s at load ≈ 16, and 1,195 s (map phase 1,035 s) while")
+        w("~20 other builders kept the load average near 60.")
     else:
         w("processes on the shared 4-core machine.")
-    w("Peak memory stays in the hundreds of MB: a worker holds one raw file at a time, reduces it to a compact part,")
-    w("writes the unit file itself and returns only small tuples; the parent aggregates as results arrive (single-mention")
+    w("Peak memory: the largest process of a measured full run reached **949 MiB** resident — that is the aggregating parent")
+    w("(concept mentions, co-occurrence pairs, catalogue candidates). A worker holds one raw file at a time, reduces it to a compact")
+    w("part, writes the unit file itself and returns only small tuples; the parent absorbs the results in task order (single-mention")
     w("concepts stay a compact tuple, catalogue candidates are pruned on the fly).")
+    w("")
+    w("The build rewrites the output folder in place (it empties `unit/`, `concepts/`, `catalog/`, `domains/` and the four top-level")
+    w("files first). To keep the previous copy servable until the new one is complete, build with `--out` into another folder and")
+    w("swap the two.")
+    w("")
+    w("**The build is reproducible.** Two runs on the same input write byte-identical files; only the time stamps differ (`generatedAt`")
+    w("in `manifest.json` and `SOURCE.json`, plus the runtime block of `build_report.json`). Three things make it so: units are")
+    w("processed in a fixed total order and their results absorbed in that order (`Pool.imap`, not `imap_unordered`), so every tie")
+    w("in a ranking falls the same way; the result does not vary with Python's string-hash seed (random in every run that was")
+    w("compared); and the size accounting models")
+    w("directory blocks instead of measuring them (a directory's real size depends on the order in which the parallel workers")
+    w("happened to create its files, and it used to shift the catalogue budget by a few KB). A scheduled re-run on unchanged data")
+    w("therefore changes nothing but those time stamps. Checked by building twice — once into a fresh folder, once over an existing")
+    w("build — and comparing every file.")
     w("")
     w("## What is read")
     w("")
@@ -93,6 +172,22 @@ def main():
     w("Also read: `public/index/lectures.json` (lecture ids, dates, collection), `letters.json` (dates), `books.json` (chapter stems → book")
     w("code), `verses/ch/*.json` (range labels) and the verse file names of the mirror `public/corpus/stage3/verses/**` (canonical ids).")
     w("When an index file is missing the script falls back to the mirror's file names.")
+    cov = []
+    for name, kind, label in (("lectures", "l", "lectures"), ("letters", "t", "letters")):
+        try:
+            rows_ = json.load(open(os.path.join(ROOT, "public", "index", name + ".json"), encoding="utf-8"))
+            s3 = {r["id"] for r in rows_ if isinstance(r, dict) and r.get("id")}
+            kg = {f[:-5] for f in os.listdir(os.path.join(a.out, "unit", kind)) if f.endswith(".json")}
+            if s3:
+                miss = sorted(s3 - kg)
+                cov.append("%s of the %s stage-3 %s (%s without, e.g. `%s`)" % (nf(len(s3 & kg)), nf(len(s3)), label, nf(len(miss)), miss[0]) if miss else "all %s stage-3 %s" % (nf(len(s3)), label))
+        except Exception:
+            pass
+    if cov:
+        w("")
+        w("**Coverage**: stage 4 holds extractions for all %s verse files and all %s prose chapters, and for %s." % (nf(u["v"]), nf(u["b"]), " and ".join(cov)))
+        w("A unit without stage-4 files has no `unit/{kind}/{id}.json` — `useKgUnit` gets a 404 there, which the UI has to treat as “no")
+        w("digest for this text”, not as an error. No stage-4 unit is missing from the stage-3 index.")
     w("")
     w("## What is produced")
     w("")
@@ -137,6 +232,7 @@ def main():
     w("Hard budget: **%s** for the whole folder, counted in mode `%s`. `disk` counts what `du -sh public/kg` shows: every file" % (mib(b["budget_bytes"]), b["mode"]))
     w("occupies whole 4 KB blocks, and ~31,000 small unit files make that ~%s more than the plain sum of bytes. `--budget-mode bytes`" % mib(out["disk_bytes"] - out["bytes"]))
     w("counts the sum of file sizes instead (the deploy payload) and leaves that much more room for concept records and catalogues.")
+    w("(In `disk` mode directories are counted by a model, about 0.1 MiB above what `du` really reports — on the safe side.)")
     w("No file may exceed 5 MB (the largest is %s)." % mb(out["largest"][0][1]))
     w("")
     w("1. **Unit files** are written first. A verse or letter file is fitted into one 4 KB block (≤ 4,000 bytes): the part is")
@@ -266,7 +362,7 @@ def main():
     w("- **Parts with nothing extracted** (title pages, non-extractable sources): %s." % nf(R["parts_empty"]))
     si = R["shape_issues"]
     names = {"domain_tag_object": "domain tags given as objects (`primary_domain` / `secondary_domains`) — flattened",
-             "supplemental_list_folded": "stray top-level lists from resumed runs (`concept_nodes_supplement…`, `relationship_records_final`, …) folded into their family",
+             "supplemental_list_folded": "stray top-level lists and objects that resumed runs left under other names (`concept_nodes_supplement…`, `relationship_records_final`, `additional_concept_nodes`, `_resume_relationship_records` …) folded into their family",
              "overall_status_missing": "parts without `overall_status` (fallback: `postprocessing_status` → independent validation → validation report → `UNKNOWN`)",
              "claim_without_text": "claims without any text — dropped", "concept_without_id": "concepts with neither a usable id nor a label — dropped",
              "non_object_item": "list items that are not objects (strings / numbers) — ignored", "list_field_not_list": "list fields holding something else — ignored"}
@@ -282,7 +378,9 @@ def main():
     if all("extracted_by_kind" in v for v in cat.values()):
         ek = cat["questions"]["extracted_by_kind"]
         w("  They come almost only from verses and lectures: the v10 extractions (letters, prose) rarely fill `answers_questions`")
-        w("  (%s letter chunks and %s prose chunks have one; `question_nodes` is empty), so letters and book chapters have few questions." % (nf(ek.get("t", 0)), nf(ek.get("b", 0))))
+        w("  (%s letter chunks and %s prose chunks have one), so letters and book chapters have few questions. These are the questions a" % (nf(ek.get("t", 0)), nf(ek.get("b", 0))))
+        w("  passage *answers*, phrased by the extraction; the questions the audience actually *asked* in a talk are a separate raw family")
+        w("  (`question_nodes`, lectures only) that the digest does not carry — see the next section.")
     w("- **Status values are not uniform** (units by most common part status): " + ", ".join("`%s` %s" % (k, nf(v)) for k, v in list(R["status_units"].items())[:14]) + (" …" if len(R["status_units"]) > 14 else "") + ".")
     w("- **Concept ids are fragmented**: %s distinct ids for %s mentions; only %s occur at least twice and %s at least three times." % (nf(c["concepts"]), nf(c["conceptMentions"]), nf(R["concepts"]["with_record(n>=2)"]), nf(R["concepts"]["searchable(n>=3)"])))
     w("  Each extraction minted its own ids, so one idea often lives under several ids; `merge_candidates` in the raw files could drive a")
@@ -303,6 +401,7 @@ def main():
         pass
     w("- **Review load**: " + ", ".join("%s %s" % (k, nf(v)) for k, v in RV["confidence"]) + " claims per confidence bucket.")
     w("")
+    raw_census(w)
     w("### Domain-tag normalisation")
     w("")
     w("Tags are folded (case, diacritics, punctuation, CamelCase / snake_case spelling) onto %d canonical domains: the 29 standard ones" % len(M["domains"]))
@@ -343,6 +442,9 @@ def main():
     w("  number (`…_IC_003` → 3); `null` for verses and letters.")
     w("- `Concept.byYear` and `DomainDetail.byYear` count dated units only (lectures and letters).")
     w("- `CatalogItem.extra` is omitted for questions (it is optional in the contract) and present, possibly empty, elsewhere.")
+    w("- `KgPart.questions` and the questions catalogue are the chunks' `answers_questions`. The lecture files' `question_nodes` /")
+    w("  `answer_nodes` (what the audience asked, and which turn and claims answered it) have no field in the contract and are left out,")
+    w("  like the other raw families listed under “Raw data the digest does not carry”.")
     w("- `Concept.byBook` mixes verse books and lecture collections under the same codes (`BG`, `SB`, `CC`), as specified; `CONV` and the")
     w("  prose book codes are separate keys. Letters contribute to `byKind` / `byYear` only.")
     w("- `tags` only ever contain the canonical domains of `manifest.domains`; every one has `domains/{slug}.json`, and the slug is")

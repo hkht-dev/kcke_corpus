@@ -150,6 +150,13 @@ Safety rules built into the script:
   ask for these paths). Lovable's own convention is `src/routes/api/`; if its edge ever stopped routing root paths
   to the Worker, mount the same handlers under `/api/data/…` and set `VITE_INDEX_BASE`, `VITE_CORPUS_BASE`,
   `VITE_KG_BASE`, `VITE_STAGE4_BASE` and `VITE_PAGEFIND_BASE` (build-time variables read by the app).
+- **`index.html`, `src/main.tsx` and `vite.config.ts` of this repository are not used on Lovable.** The entry is
+  `src/vani/VaniApp.tsx` (the same providers as `main.tsx` — add a provider there too when one is added to
+  `main.tsx`), and the document head comes from `src/routes/__root.tsx` and `src/routes/index.tsx` in the overlay.
+  Not mirrored today: the inline boot script of `index.html` (it paints the saved theme before React mounts, so
+  light / sepia readers see a dark flash on a hard load; it also keeps the canonical link and `og:url` on the
+  current route), the `robots` and `color-scheme` metas, the default `og:image`, the `<noscript>` text, and the pages
+  written by the prerender plugin. Port head changes into `lovable/overlay/src/routes/__root.tsx` by hand.
 - **SEO head per page** (title / description / og tags for `/verse/:id`, `/letters/:id`, … rendered on the server)
   is not implemented yet: every page is served with the site-wide head and the app sets `document.title` in the
   browser. The hook for it is a `loader` + `head()` on `src/routes/$.tsx` that reads through `proxyData`.

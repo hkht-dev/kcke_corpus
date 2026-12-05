@@ -7,6 +7,7 @@ import {
   MessageCircleQuestion, Mic, Search, ShieldCheck, Shuffle, Sparkles, Users, type LucideIcon,
 } from "lucide-react";
 import { getJSON, indexUrl, useManifest, useStats, useVerse } from "@/lib/data";
+import { kgTo, useKgManifest } from "@/lib/kg";
 import { BOOK_TITLES, fmtDate, to, verseBook, verseLabel } from "@/lib/refs";
 import { useUi } from "@/lib/store";
 import { compact, nf } from "@/components/ui";
@@ -14,7 +15,8 @@ import { Inline } from "@/components/RichText";
 import { cn } from "@/lib/cn";
 import type * as T from "@/lib/types";
 import { Constellation } from "./Constellation";
-import { CorpusPulseEmbed, OnThisDayEmbed } from "./embeds";
+import { KgNotice } from "@/features/kg/KgNotice";
+import { CorpusPulseEmbed, OnThisDayEmbed, PipelineTeaserEmbed, SongsTeaserEmbed } from "./embeds";
 
 /* ------------------------------------------------------------------ helpers */
 
@@ -431,6 +433,27 @@ function MostDiscussed({ top }: { top: [string, number][] | undefined }) {
   );
 }
 
+/* ------------------------------------------------------------------ knowledge layer (a secondary tile) */
+
+/** Way into the stage 4 knowledge layer. It is AI-extracted and unreviewed, so the tile carries the standing notice. */
+function KnowledgeTile() {
+  const c = useKgManifest().data?.counts;
+  return (
+    <motion.section {...fadeUp} aria-labelledby="home-knowledge-title" className="card flex min-w-0 flex-1 flex-col p-5 sm:p-6 lg:basis-2/5">
+      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent"><Sparkles aria-hidden className="size-3.5" /> Knowledge layer</div>
+      <h2 id="home-knowledge-title" className="mt-1 font-display text-2xl font-semibold text-ink">Concepts, key points and questions</h2>
+      <p className="mt-2 text-sm leading-relaxed text-muted">
+        A study map drawn from the texts{c ? <> — <span className="tabular-nums text-ink">{nf(c.concepts)}</span> concepts, <span className="tabular-nums text-ink">{nf(c.claims)}</span> key points and <span className="tabular-nums text-ink">{nf(c.questions)}</span> questions</> : null}, each one linked back to the verse, talk, letter or chapter it came from.
+      </p>
+      <KgNotice className="mt-4" />
+      <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-5 text-sm">
+        <Link to={to.knowledge()} className="inline-flex items-center gap-1.5 font-medium text-accent hover:underline">Open the knowledge hub <ArrowRight aria-hidden className="size-4" /></Link>
+        <Link to={kgTo.atlas()} className="text-muted hover:text-accent">Concept galaxy</Link>
+      </div>
+    </motion.section>
+  );
+}
+
 /* ------------------------------------------------------------------ trust strip */
 
 function TrustStrip({ manifest }: { manifest: T.Manifest | undefined }) {
@@ -488,6 +511,9 @@ export default function Home() {
 
         <MostDiscussed top={top} />
 
+        {/* three songs at random (songs feature): lazy, boundary-wrapped, absent if its file is */}
+        <SongsTeaserEmbed />
+
         {/* widgets owned by other features: each is lazy, boundary-wrapped and simply absent if its file is */}
         <div className="flex flex-col gap-4 lg:flex-row lg:items-stretch">
           <OnThisDayEmbed className="h-full" frame={(w) => <div className="min-w-0 flex-1 lg:basis-2/5">{w}</div>} />
@@ -504,6 +530,12 @@ export default function Home() {
               <div className="mt-auto pt-6">{chart}</div>
             </section>
           )} />
+        </div>
+
+        {/* secondary tiles: the AI-extracted knowledge layer, and the stage 3 → stage 4 pipeline behind it (absent until that feature exists) */}
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-stretch">
+          <KnowledgeTile />
+          <PipelineTeaserEmbed className="h-full" frame={(w) => <div className="min-w-0 flex-1 empty:hidden lg:basis-3/5">{w}</div>} />
         </div>
 
         <TrustStrip manifest={manifest} />

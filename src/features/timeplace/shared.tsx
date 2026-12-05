@@ -29,6 +29,8 @@ export function placeInLens(p: { first: string | null; last: string | null; byYe
   const y0 = lens.from?.slice(0, 4), y1 = lens.to?.slice(0, 4), years = Object.keys(p.byYear ?? {});
   return !years.length || years.some((y) => (!y0 || y >= y0) && (!y1 || y <= y1));
 }
+/** What the maps count at a place, as [one, many]: "1 talk or letter", "214 talks & letters". */
+export const TALKS_LETTERS = ["talk or letter", "talks & letters"] as const;
 /** "12–18 March 1972", "28 Feb – 3 Mar 1972", "30 Dec 1971 – 4 Jan 1972" */
 export function fmtRange(a: string, b: string) {
   if (a === b) return fmtDate(a);

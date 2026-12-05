@@ -9,7 +9,7 @@ import { Empty, ErrorState, Loading, Page, PageHeader, Stat, nf } from "@/compon
 import { cn } from "@/lib/cn";
 import { LensBanner, useLensFilter } from "@/features/shell/TimeLens";
 import { MiniMap } from "./MiniMap";
-import { DAY, LetterRow, TalkRow, VirtualList, fmtRange, isIso, isoToMs, useSize } from "./shared";
+import { DAY, LetterRow, TALKS_LETTERS, TalkRow, VirtualList, fmtRange, isIso, isoToMs, useSize } from "./shared";
 
 function YearBars({ place }: { place: Place }) {
   const nav = useNavigate();
@@ -95,7 +95,7 @@ export default function PlacePage() {
 
       <div className="mb-8 grid gap-4 lg:grid-cols-[320px_minmax(0,1fr)]">
         <div className="card overflow-hidden">
-          {hasGeo ? <MiniMap height={280} places={others} activeSlug={place.slug} center={{ lat: place.lat!, lng: place.lng! }} className="rounded-none" unit="talks & letters" ariaLabel={`Globe view centred on ${place.name}`} />
+          {hasGeo ? <MiniMap height={280} places={others} activeSlug={place.slug} center={{ lat: place.lat!, lng: place.lng! }} className="rounded-none" unit={TALKS_LETTERS} ariaLabel={`Globe view centred on ${place.name}`} />
             : <div className="grid h-40 place-items-center px-6 text-center text-sm text-faint">This place has not been located on the map yet.</div>}
           <div className="flex items-center justify-between border-t border-line px-4 py-2.5 text-xs text-muted">
             <span className="tabular-nums">{hasGeo ? `${Math.abs(place.lat!).toFixed(2)}°${place.lat! >= 0 ? "N" : "S"}, ${Math.abs(place.lng!).toFixed(2)}°${place.lng! >= 0 ? "E" : "W"}` : "No coordinates"}</span>

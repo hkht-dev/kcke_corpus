@@ -67,9 +67,16 @@ corpus content and are never mirrored, at any depth (`SYNC_EXCLUDE`, default `_*
 Switches: `STAGES="3 4"`, `SOURCE_REPO`, `SOURCE_REF`, `SOURCE_PATH` (stage 3), `STAGE4_PATH`, `SOURCE_REPO_TOKEN`,
 `SOURCE_DIR=/path/to/local/clone` (no network; the working tree is mirrored), `SOURCE_URL`, `FORCE=1` (skip the
 shortcuts of step 1 and compare every file — also repairs a tampered mirror), `CHECK_ONLY=1`, `SKIP_BUILD=1`,
-`SKIP_SEARCH=1`, `FORCE_BUILD=1`. Output locations for tests: `OUT_ROOT=/some/dir` moves every output below another
-root; or one by one with `MIRROR_DIR`, `SOURCE_JSON`, `INDEX_DIR`, `STAGE4_DIR`, `STAGE4_SOURCE_JSON`, `STAGE4_SUMS`,
-`STAGE4_CHANGELOG`, `KG_DIR`, `PAGEFIND_DIR`.
+`SKIP_SEARCH=1`, `FORCE_BUILD=1`.
+
+**Testing without touching the checkout:** `OUT_ROOT=/some/dir bash scripts/sync_corpus.sh` moves every output — both
+mirrors, their records, the index, `kg/`, `pagefind/` — below another root. Single locations can be set too
+(`MIRROR_DIR`, `SOURCE_JSON`, `INDEX_DIR`, `STAGE4_DIR`, `STAGE4_SOURCE_JSON`, `STAGE4_SUMS`, `STAGE4_CHANGELOG`,
+`KG_DIR`, `PAGEFIND_DIR`; the last two default to folders next to `INDEX_DIR`), but a run that would write partly into
+the checkout and partly elsewhere is refused before anything happens — for example the stage-3 folders redirected
+while stage 4 would still go to `data/stage4`. Use `OUT_ROOT`, or leave the rest out with `STAGES=3` / `SKIP_BUILD=1`
+(`ALLOW_MIXED=1` overrides). `build_search.mjs` can only read `public/corpus/stage3`, so it is skipped whenever the
+mirror is redirected.
 
 ### Record formats
 
@@ -88,13 +95,15 @@ root; or one by one with `MIRROR_DIR`, `SOURCE_JSON`, `INDEX_DIR`, `STAGE4_DIR`,
 | --- | --- | --- |
 | nothing new (API check for both stages) | 1–2 s | nothing |
 | stage 4 incremental — upstream added 21 files to the 50,868 mirrored | 46 s (hash 23 s, verify 20 s) | 21 blobs, 2 MB |
-| stage 3 first-time mirror, 32,705 files / 675 MB | about 1 min | 32,705 blobs |
-| stage 4 first-time mirror, 50,889 files / 5.96 GB | @@FULL4@@ | 50,889 blobs |
+| stage 3 first-time mirror, 32,705 files / 675 MB | about 1 min (41 s download and write) | 32,705 blobs |
+| stage 4 first-time mirror, 50,889 files / 5.96 GB | about 6 min (346 s download and write, about 17 MB/s) | 50,889 blobs |
+| both stages first-time, into an empty folder | 7 min 2 s | 83,594 blobs, 6.6 GB |
 | `verify_mirror.py` — stage 3 / stage 4 | 5 s / 22 s | — |
 
-Disk: a mirror plus less than 1 GB of temporary clone (packs are deleted as their files are written). The same
-commands were run against `zelarhq/kkce-kg-poc@main` into scratch copies; the results were byte-identical to the
-committed mirrors.
+Disk: the mirror itself plus a temporary clone that holds the trees and one batch of at most 4,000 packed files at
+a time (each pack is deleted as soon as its files are written). These runs went against `zelarhq/kkce-kg-poc@main`
+into scratch folders: the incremental and the first-time result have identical checksum lists, and stage 3 is
+identical to the committed mirror.
 
 ## Builders (`scripts/build_all.py`)
 
@@ -162,8 +171,8 @@ from the branch (Netlify, Cloudflare Pages, Vercel…) is notified as usual; an 
 ## The guarantee: mirrored files are never altered
 
 * Nothing in this repository writes into `public/corpus/stage3/` or `data/stage4/` except step 5 above, which writes
-  bytes received from upstream. Builders and the UI only read them; all derived data lives in `public/index/`,
-  `public/kg/` and `public/pagefind/`.
+  bytes received from upstream and removes files that upstream removed. Builders and the UI only read them; all
+  derived data lives in `public/index/`, `public/kg/` and `public/pagefind/`.
 * Every sync ends with a comparison of every file against the source (step 6).
 * `.github/workflows/verify-mirror.yml` (every push and pull request) and `verify-stage4.yml` (when `data/` changes)
   run `scripts/verify_mirror.py`: a mirrored file that is missing, extra, or differs from its SHA-256 fails the check.

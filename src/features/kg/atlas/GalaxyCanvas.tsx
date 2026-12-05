@@ -1,6 +1,7 @@
 /* The concept galaxy canvas: the most-discussed concepts as a zoomable point cloud at their precomputed positions.
-   One 2-D canvas, drawn on demand (no idle animation loop): points are batched per colour, hit-testing goes through
-   a quadtree, labels are placed greedily (largest first) with collision avoidance and reveal more as you zoom. */
+   One 2-D canvas, drawn on demand (no idle animation loop): points are batched per colour and shape, hit-testing
+   goes through a quadtree, labels are placed greedily (largest first) with collision avoidance and reveal more as
+   you zoom. Identity is a composite of hue and shape (see panel/kgview.ts); size is the number of mentions. */
 import { memo, useCallback, useEffect, useMemo, useRef } from "react";
 import { easeCubicInOut, interpolateZoom, quadtree, select, zoom, zoomIdentity, type ZoomBehavior, type ZoomTransform } from "d3";
 import { useReducedMotion } from "framer-motion";
@@ -8,6 +9,7 @@ import { Maximize, Minus, Plus } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { nf } from "@/components/ui";
 import type { ConceptLink, ConceptStub } from "@/lib/kg";
+import { fold } from "@/lib/refs";
 import { human, useSize, type Pal } from "./shared";
 
 export interface GalaxyProps {
@@ -16,6 +18,8 @@ export interface GalaxyProps {
   pal: Pal;
   /** colour of every concept (same order as stubs) */
   colors: string[];
+  /** shape of every concept's mark: an index into SHAPES (circle, diamond, triangle, square), same order as stubs. Circles when omitted. */
+  shapes?: Uint8Array;
   /** 1 where the concept passes the current filters (same order as stubs) */
   pass: Uint8Array;
   selected?: string | null;
@@ -33,8 +37,23 @@ const TAU = Math.PI * 2;
 const K_MIN = 0.7, K_MAX = 60;
 const FONT = (bold: boolean) => `${bold ? 600 : 500} ${bold ? 13 : 11.5}px "Inter Variable", ui-sans-serif, system-ui, sans-serif`;
 const sizeAt = (k: number) => Math.pow(k, 0.42); // points grow slower than the map, so zooming opens up space
+/** Radius in px at zoom 1 of a concept whose mentions sit at `t` (0…1) on the log scale between the least and the most mentioned. */
+export const starRadius = (t: number) => 1.5 + 9.5 * t * t;
+/** Marks shrink with the picture on a small screen (a phone), so the cloud does not clot. */
+export const markScale = (w: number, h: number) => (w > 0 && h > 0 ? Math.max(0.55, Math.min(1, Math.min(w, h) / 620)) : 1);
+/** On-screen radius from which a mark is drawn with a thin ring in the surface colour, so that overlapping marks stay apart. */
+const RING = 2.8;
+/* Marks of every shape cover the same area as a circle of radius r (the factors of markPath in panel/kgview.ts);
+   REACH is how far each shape extends beyond that circle — for rings, labels and the hover card. */
+const REACH = [1, 1.2533, 1.5551, 1.2533];
+function trace(ctx: CanvasRenderingContext2D, shape: number, x: number, y: number, r: number) {
+  if (shape === 1) { const d = r * 1.2533; ctx.moveTo(x, y - d); ctx.lineTo(x + d, y); ctx.lineTo(x, y + d); ctx.lineTo(x - d, y); ctx.closePath(); }
+  else if (shape === 2) { const R = r * 1.5551, hx = R * 0.866, hy = R * 0.5; ctx.moveTo(x, y - R); ctx.lineTo(x + hx, y + hy); ctx.lineTo(x - hx, y + hy); ctx.closePath(); }
+  else if (shape === 3) { const a = r * 0.8862; ctx.rect(x - a, y - a, a * 2, a * 2); }
+  else { ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, TAU); }
+}
 
-export const GalaxyCanvas = memo(function GalaxyCanvas({ stubs, links, pal, colors, pass, selected = null, onSelect, fly = null, padRight = 0, teaser = false, className }: GalaxyProps) {
+export const GalaxyCanvas = memo(function GalaxyCanvas({ stubs, links, pal, colors, shapes, pass, selected = null, onSelect, fly = null, padRight = 0, teaser = false, className }: GalaxyProps) {
   const [wrapRef, size] = useSize<HTMLDivElement>();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const tipRef = useRef<HTMLDivElement>(null);
@@ -64,11 +83,13 @@ export const GalaxyCanvas = memo(function GalaxyCanvas({ stubs, links, pal, colo
     let maxR = 0;
     for (let i = 0; i < n; i++) {
       const t = (Math.log(Math.max(1, stubs[i].n)) - lo) / span;
-      rad[i] = 1.15 + 9.5 * t * t; if (rad[i] > maxR) maxR = rad[i];
+      rad[i] = starRadius(t); if (rad[i] > maxR) maxR = rad[i];
       nx[i] = soft((stubs[i].x - cx) / hx); ny[i] = soft((stubs[i].y - cy) / hy);
     }
     const text = stubs.map((s) => (s.label.length > 34 ? `${s.label.slice(0, 32)}…` : s.label));
-    return { n, order, rank, rad, maxR, nx, ny, text, index: new Map(stubs.map((s, i) => [s.id, i])), widths: new Float32Array(n) };
+    // several concept records can carry the same name ("Kṛṣṇa" is recorded under six ids): a name is written once per frame
+    const name = stubs.map((s) => fold(s.label));
+    return { n, order, rank, rad, maxR, nx, ny, text, name, index: new Map(stubs.map((s, i) => [s.id, i])), widths: new Float32Array(n) };
   }, [stubs]);
 
   /* ---- links: neighbours of every concept + the strongest ties as faint constellation lines ---- */
@@ -95,32 +116,35 @@ export const GalaxyCanvas = memo(function GalaxyCanvas({ stubs, links, pal, colo
       const half = Math.min(w, h) / 2; const sx = Math.min(w / 2, half * 1.5) * 0.8, sy = Math.min(h / 2, half * 1.5) * 0.8;
       for (let i = 0; i < model.n; i++) { bx[i] = w / 2 + model.nx[i] * sx; by[i] = h / 2 - model.ny[i] * sy; }
     }
-    return { bx, by };
+    return { bx, by, unit: markScale(w, h) };
   }, [size, model]);
   const tree = useMemo(() => {
     const ids: number[] = []; for (let i = 0; i < model.n; i++) if (pass[i]) ids.push(i);
     return quadtree<number>().x((i) => geo.bx[i]).y((i) => geo.by[i]).addAll(ids);
   }, [geo, pass, model]);
+  // one batch per colour × shape; inside a batch the concepts stay in draw order (most mentioned, i.e. largest, first)
   const buckets = useMemo(() => {
-    const m = new Map<string, number[]>(); const dim: number[] = [];
+    const m = new Map<string, { color: string; shape: number; idx: number[] }>(); const dim: number[] = [];
     for (const i of model.order) {
       if (!pass[i]) { dim.push(i); continue; }
-      let a = m.get(colors[i]); if (!a) m.set(colors[i], (a = [])); a.push(i);
+      const shape = shapes ? shapes[i] : 0; const key = `${colors[i]}|${shape}`;
+      let b = m.get(key); if (!b) m.set(key, (b = { color: colors[i], shape, idx: [] })); b.idx.push(i);
     }
-    return { list: [...m].map(([color, idx]) => ({ color, idx })).sort((a, b) => b.idx.length - a.idx.length), dim };
-  }, [colors, pass, model]);
+    return { list: [...m.values()].sort((a, b) => b.idx.length - a.idx.length), dim };
+  }, [colors, shapes, pass, model]);
 
   const selectedIdx = selected ? model.index.get(selected) ?? -1 : -1;
-  const data = useRef({ stubs, model, graph, geo, tree, buckets, pal, colors, pass, size, selectedIdx, teaser, dpr: 1 });
-  data.current = { stubs, model, graph, geo, tree, buckets, pal, colors, pass, size, selectedIdx, teaser, dpr: data.current.dpr };
+  const data = useRef({ stubs, model, graph, geo, tree, buckets, pal, colors, shapes, pass, size, selectedIdx, teaser, dpr: 1 });
+  data.current = { stubs, model, graph, geo, tree, buckets, pal, colors, shapes, pass, size, selectedIdx, teaser, dpr: data.current.dpr };
 
   /* ---- drawing ---- */
   const draw = useCallback(() => {
     const c = canvasRef.current; const D = data.current; const ctx = c?.getContext("2d");
     const { w, h } = D.size;
     if (!c || !ctx || !w || !h) return;
-    const { bx, by } = D.geo; const { rad, order, rank, text, widths } = D.model; const { pal: P, pass: ok, colors: col } = D;
-    const { t, hover } = view.current; const k = t.k, tx = t.x, ty = t.y; const grow = sizeAt(k); const sel = D.selectedIdx;
+    const { bx, by } = D.geo; const { rad, order, rank, text, name, widths } = D.model; const { pal: P, pass: ok, colors: col } = D;
+    const shp = (i: number) => (D.shapes ? D.shapes[i] : 0);
+    const { t, hover } = view.current; const k = t.k, tx = t.x, ty = t.y; const grow = sizeAt(k) * D.geo.unit; const sel = D.selectedIdx;
     const X = (i: number) => bx[i] * k + tx, Y = (i: number) => by[i] * k + ty;
     const out = (x: number, y: number, m: number) => x < -m || x > w + m || y < -m || y > h + m;
     ctx.setTransform(D.dpr, 0, 0, D.dpr, 0, 0);
@@ -153,17 +177,18 @@ export const GalaxyCanvas = memo(function GalaxyCanvas({ stubs, links, pal, colo
       ctx.fill();
     }
     ctx.globalCompositeOperation = "source-over";
-    // the stars
+    // the stars: the small ones first, then the larger ones — each with a thin ring in the surface colour, so that
+    // marks which overlap stay apart and their shapes stay readable (in every theme)
     for (const b of D.buckets.list) {
       ctx.fillStyle = b.color; ctx.globalAlpha = base; ctx.beginPath();
-      for (const i of b.idx) { const x = X(i), y = Y(i); const r = rad[i] * grow; if (out(x, y, r)) continue; ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, TAU); }
+      for (let q = b.idx.length - 1; q >= 0; q--) { const i = b.idx[q]; const r = rad[i] * grow; if (r >= RING) break; const x = X(i), y = Y(i); if (out(x, y, r * 1.6)) continue; trace(ctx, b.shape, x, y, r); }
       ctx.fill();
-      if (!P.dark) { ctx.globalAlpha = base * 0.7; ctx.strokeStyle = P.bg; ctx.lineWidth = 0.6; ctx.stroke(); }
     }
-    if (P.dark) { // bright hearts
-      ctx.fillStyle = P.ink; ctx.globalAlpha = base * 0.5; ctx.beginPath();
-      for (let q = 0; q < order.length && q < 260; q++) { const i = order[q]; if (!ok[i]) continue; const x = X(i), y = Y(i); const r = rad[i] * grow * 0.36; if (out(x, y, r)) continue; ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, TAU); }
-      ctx.fill();
+    ctx.lineJoin = "round"; ctx.lineWidth = 1; ctx.strokeStyle = P.bg;
+    for (const b of D.buckets.list) {
+      ctx.fillStyle = b.color; ctx.globalAlpha = base; ctx.beginPath();
+      for (const i of b.idx) { const r = rad[i] * grow; if (r < RING) break; const x = X(i), y = Y(i); if (out(x, y, r * 1.6)) continue; trace(ctx, b.shape, x, y, r); }
+      ctx.fill(); ctx.globalAlpha = Math.min(1, base * 1.6) * 0.9; ctx.stroke();
     }
 
     // links and neighbours of the selected / hovered concept
@@ -182,21 +207,23 @@ export const GalaxyCanvas = memo(function GalaxyCanvas({ stubs, links, pal, colo
       ctx.globalAlpha = 0.16; ctx.lineWidth = 0.6; ctx.strokeStyle = P.muted; ctx.beginPath();
       for (const j of near) for (const e of D.graph.adj[j]) if (e.j > j && near.has(e.j)) { ctx.moveTo(X(j), Y(j)); ctx.lineTo(X(e.j), Y(e.j)); }
       ctx.stroke();
-      ctx.globalAlpha = 1;
-      for (const j of near) { const r = rad[j] * grow; ctx.fillStyle = col[j]; ctx.beginPath(); ctx.arc(X(j), Y(j), r, 0, TAU); ctx.fill(); }
-      const r = rad[f] * grow; ctx.fillStyle = col[f]; ctx.beginPath(); ctx.arc(fx, fy, r, 0, TAU); ctx.fill();
-      ctx.strokeStyle = P.accent; ctx.lineWidth = primary ? 2 : 1.25; ctx.beginPath(); ctx.arc(fx, fy, r + 4, 0, TAU); ctx.stroke();
+      ctx.globalAlpha = 1; ctx.lineWidth = 1; ctx.strokeStyle = P.bg;
+      for (const j of near) { const r = Math.max(2.2, rad[j] * grow); ctx.fillStyle = col[j]; ctx.beginPath(); trace(ctx, shp(j), X(j), Y(j), r); ctx.fill(); if (r >= RING) ctx.stroke(); }
+      const r = Math.max(2.6, rad[f] * grow); ctx.fillStyle = col[f]; ctx.beginPath(); trace(ctx, shp(f), fx, fy, r); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = P.accent; ctx.lineWidth = primary ? 2 : 1.25; ctx.beginPath(); ctx.arc(fx, fy, r * REACH[shp(f)] + 4, 0, TAU); ctx.stroke();
     };
     if (sel >= 0) focus(sel, true);
     if (hover >= 0 && hover !== sel) focus(hover, false);
 
     // labels: greedy placement, most-mentioned first; more become eligible as the zoom grows
     const placed: number[] = []; const queue: { i: number; x: number; y: number; bold: boolean; color: string; a: number }[] = [];
+    const said = new Set<string>();
     ctx.font = FONT(false); ctx.textBaseline = "middle"; ctx.textAlign = "left";
     const width = (i: number) => widths[i] || (widths[i] = ctx.measureText(text[i]).width);
     const place = (i: number, bold: boolean, color: string, a: number, force: boolean) => {
       const x = X(i), y = Y(i); if (out(x, y, 30)) return false;
-      const r = rad[i] * grow; const fs = bold ? 13 : 11.5; const tw = width(i) * (bold ? 1.17 : 1);
+      if (!force && said.has(name[i])) return false;
+      const r = rad[i] * grow * (shp(i) ? 1.25 : 1); const fs = bold ? 13 : 11.5; const tw = width(i) * (bold ? 1.17 : 1);
       const opts = [x + r + 5, y, x - r - 5 - tw, y, x - tw / 2, y - r - 10, x - tw / 2, y + r + 11];
       for (let o = 0; o < 8; o += 2) {
         const lx = opts[o], ly = opts[o + 1]; const a0 = lx - 3, b0 = ly - fs * 0.66, a1 = lx + tw + 3, b1 = ly + fs * 0.66;
@@ -206,6 +233,7 @@ export const GalaxyCanvas = memo(function GalaxyCanvas({ stubs, links, pal, colo
         for (let p = 0; p < placed.length; p += 4) if (a0 < placed[p + 2] && a1 > placed[p] && b0 < placed[p + 3] && b1 > placed[p + 1]) { clash = true; break; }
         if (clash && !(force && last)) continue;
         placed.push(a0, b0, a1, b1); queue.push({ i, x: Math.min(Math.max(lx, 4), Math.max(4, w - tw - 4)), y: ly, bold, color, a });
+        said.add(name[i]);
         return true;
       }
       return false;
@@ -233,7 +261,7 @@ export const GalaxyCanvas = memo(function GalaxyCanvas({ stubs, links, pal, colo
     if (tip) {
       if (hover >= 0 && !D.teaser) {
         const s = D.stubs[hover];
-        tip.style.display = "block"; tip.style.left = `${Math.min(Math.max(X(hover), 70), w - 70)}px`; tip.style.top = `${Math.max(34, Y(hover) - rad[hover] * grow - 22)}px`;
+        tip.style.display = "block"; tip.style.left = `${Math.min(Math.max(X(hover), 70), w - 70)}px`; tip.style.top = `${Math.max(34, Y(hover) - rad[hover] * grow * REACH[shp(hover)] - 22)}px`;
         (tip.firstElementChild as HTMLElement).textContent = `${human(s.type)} · ${nf(s.n)} mentions`;
       } else tip.style.display = "none";
     }
@@ -251,7 +279,9 @@ export const GalaxyCanvas = memo(function GalaxyCanvas({ stubs, links, pal, colo
     draw();
   }, [size, draw]);
   useEffect(() => { schedule(); }, [geo, buckets, graph, pal, selectedIdx, schedule]);
-  useEffect(() => () => { cancelAnimationFrame(view.current.raf); cancelAnimationFrame(view.current.anim); }, []);
+  // (the handles are cleared as well: a remount that keeps the refs — StrictMode in development, Fast Refresh — would
+  //  otherwise find a stale frame id in `raf` and never schedule a redraw again)
+  useEffect(() => () => { cancelAnimationFrame(view.current.raf); cancelAnimationFrame(view.current.anim); view.current.raf = 0; view.current.anim = 0; }, []);
   // fonts arrive late: label widths measured with the fallback font would be wrong
   useEffect(() => {
     let live = true;
@@ -306,7 +336,7 @@ export const GalaxyCanvas = memo(function GalaxyCanvas({ stubs, links, pal, colo
 
   /* ---- pointer: hover + click through the quadtree ---- */
   const hit = (mx: number, my: number) => {
-    const D = data.current; const { bx, by } = D.geo; const { rad, maxR } = D.model; const t = view.current.t; const k = t.k; const grow = sizeAt(k);
+    const D = data.current; const { bx, by } = D.geo; const { rad, maxR } = D.model; const t = view.current.t; const k = t.k; const grow = sizeAt(k) * D.geo.unit;
     const x = t.invertX(mx), y = t.invertY(my); const R = (maxR * grow + 8) / k;
     let best = -1, bestD = 8;
     D.tree.visit((node, x0, y0, x1, y1) => {

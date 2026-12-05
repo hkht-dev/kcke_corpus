@@ -86,6 +86,7 @@ const ALIASES: [RegExp, string][] = [
   [/^\/day(\/|$)/, "/today"],
   [/^\/login(\/|$)/, "/me"],
   [/^\/knowledge\/(concept|domain)(\/|$)/, "/knowledge/atlas"],
+  [/^\/stage4(\/|$)/, "/pipeline"],
 ];
 const ALL_ITEMS = NAV_GROUPS.flatMap((g) => g.items);
 const under = (pathname: string, to: string) => pathname === to || pathname.startsWith(`${to}/`);

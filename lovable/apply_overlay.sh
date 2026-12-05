@@ -24,4 +24,9 @@ if [ "$dry" = 0 ] && [ "$install" = 1 ] && grep -q '"pkgChanged":true' "$here/.l
   fi
 fi
 rm -f "$here/.last-run.json"
-echo "apply_overlay: done. Next: cd $dest && git status   (commit + normal push; no force-push)"
+if [ "$dry" = 0 ]; then
+  # tsc is the check that matters: `vite build` alone passes with a missing export and the page then fails in the browser.
+  echo "apply_overlay: done. Next: cd $dest && bunx tsc --noEmit && bunx vite build && git status   (both must pass; then commit + normal push, no force-push)"
+else
+  echo "apply_overlay: dry run, nothing was written."
+fi

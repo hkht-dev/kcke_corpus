@@ -3,10 +3,15 @@
  *  <Tracker/>  mounted once in the layout, renders nothing: counts ACTIVE reading time, records progress,
  *              remembers the last item for "Continue reading", syncs to the account when signed in and
  *              registers the service worker in production.
- *  <HeaderMe/> small header widget: today's reading time as a goal ring + sign-in state.
+ *  <HeaderMe/> small header widget: today's reading time as a goal ring + sign-in state, and for
+ *              administrators of the locked site a shield that leads to /admin/access (with the number waiting).
  */
 import { useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { ShieldCheck } from "lucide-react";
+import { accessRequired, useAccess } from "./access";
+import { ADMIN_KEYS, countWaiting } from "./accessAdmin";
 import { Ring } from "./Ring";
 import { classify, titleFor, type PathInfo } from "./paths";
 import { dayKey, fmtDur, useProgress, useSaved, useTime } from "./store";
@@ -103,15 +108,32 @@ export function Tracker() {
   return null;
 }
 
+/** Administrators only: the way to /admin/access, with a badge when requests are waiting (asked once a minute). */
+function AdminLink() {
+  const { data: waiting = 0 } = useQuery({ queryKey: ADMIN_KEYS.waiting, queryFn: countWaiting, refetchInterval: 60_000, staleTime: 30_000, retry: false });
+  const label = waiting > 0 ? `Access: ${waiting} ${waiting === 1 ? "request is" : "requests are"} waiting` : "Access: decide who may read the atlas";
+  return (
+    <Link to="/admin/access" aria-label={label} title={label}
+      className="relative grid size-9 shrink-0 place-items-center rounded-full border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:text-ink">
+      <ShieldCheck aria-hidden className="size-4" />
+      {waiting > 0 && (
+        <span aria-hidden className="absolute -right-1 -top-1 grid h-[1.125rem] min-w-[1.125rem] place-items-center rounded-full bg-accent px-1 text-[0.625rem] font-bold leading-none text-accent-ink">{waiting > 99 ? "99+" : waiting}</span>
+      )}
+    </Link>
+  );
+}
+
 export function HeaderMe() {
   const today = useTime((s) => s.days[dayKey()]?.total ?? 0);
   const goal = useTime((s) => s.goalMinutes);
+  const isAdmin = useAccess((s) => s.isAdmin);
   const { user, configured } = useSession();
   const name = displayName(user);
   const avatar = (user?.user_metadata as { avatar_url?: string } | undefined)?.avatar_url;
   const label = `Today's reading: ${Math.floor(today / 60)} of ${goal} minutes. Open your reading dashboard`;
   return (
     <>
+      {accessRequired && isAdmin && <AdminLink />}
       <Link to="/me" aria-label={label} title={label}
         className="flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-line bg-surface px-1.5 text-sm tabular-nums text-muted transition-colors hover:text-ink min-[420px]:pr-3">
         <Ring value={today / (goal * 60)} size={24} stroke={3} />

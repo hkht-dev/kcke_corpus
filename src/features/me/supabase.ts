@@ -1,20 +1,14 @@
 /**
- * Optional Supabase client (Lovable Cloud). The site works fully without it: when the env vars are absent
- * `supabase` is null and every caller falls back to local-only storage.
- * Env: VITE_SUPABASE_URL + VITE_SUPABASE_PUBLISHABLE_KEY (or the older VITE_SUPABASE_ANON_KEY).
+ * Sign-in state on top of the Supabase client (Lovable Cloud). Without Supabase env vars `supabase` is null and
+ * every caller falls back to local-only storage. The client itself is created in ./supabaseClient.ts — the only
+ * place that may do so (the Lovable deployment swaps that one file for its generated client).
  */
-import { createClient, type Session, type SupabaseClient, type User } from "@supabase/supabase-js";
+import type { Session, User } from "@supabase/supabase-js";
 import { create } from "zustand";
+import { supabase, supabaseRest } from "./supabaseClient";
 
-const url = (import.meta.env.VITE_SUPABASE_URL as string | undefined) || undefined;
-const key = ((import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined) || (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)) || undefined;
-
-export const supabase: SupabaseClient | null = url && key
-  ? createClient(url, key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } })
-  : null;
+export { supabase, supabaseRest };
 export const supabaseConfigured = supabase !== null;
-/** Raw REST coordinates, used only for the keepalive flush when the page is being hidden. */
-export const supabaseRest: { url: string; key: string } | null = url && key ? { url: url.replace(/\/+$/, ""), key } : null;
 
 interface AuthState { session: Session | null; loading: boolean }
 const useAuth = create<AuthState>(() => ({ session: null, loading: supabase !== null }));
@@ -29,6 +23,14 @@ if (supabase) {
 
 /** Current session without subscribing (for timers and unload handlers). */
 export const getSession = (): Session | null => useAuth.getState().session;
+/** Calls `fn` whenever the signed-in user changes (sign-in, sign-out, another account). Returns the unsubscribe. */
+export function onUserChange(fn: (userId: string | null) => void): () => void {
+  let last = useAuth.getState().session?.user.id ?? null;
+  return useAuth.subscribe((st) => {
+    const id = st.session?.user.id ?? null;
+    if (id !== last) { last = id; fn(id); }
+  });
+}
 
 export interface SessionInfo { session: Session | null; user: User | null; loading: boolean; configured: boolean }
 /** Auth state. `configured` is false when Supabase env vars are absent (login UI then shows "not configured yet"). */

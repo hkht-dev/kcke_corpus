@@ -8,6 +8,7 @@ import { kgTo, useKgManifest, type KgKind } from "@/lib/kg";
 import { fold, to, verseLabel } from "@/lib/refs";
 import { Inline, VerseRef } from "@/components/RichText";
 import { cn } from "@/lib/cn";
+import { FamilyMark } from "@/features/kg/FamilyMark";
 import { conceptFamily, domainSlug, familiesOf, humanize, partNoun, qAnchor, type KgView, type SectionKey } from "./kgview";
 
 export interface SectionCtx {
@@ -17,6 +18,8 @@ export interface SectionCtx {
   anchors?: boolean;     // give questions an in-page anchor (full page only — one per document)
 }
 
+/** A machine code (snake_case / SCREAMING_SNAKE) rather than a written label. */
+const isCode = (s: string) => /^[A-Za-z0-9]+(?:_[A-Za-z0-9]+)+$/.test(s);
 /** Small-caps margin label. */
 export const LABEL = "text-[10px] font-semibold uppercase tracking-[0.16em] text-faint";
 const NOTE = "rounded-xl border border-line bg-surface px-3 py-2.5";
@@ -36,10 +39,9 @@ function TypeBadge({ type, title }: { type: string; title?: string }) {
   return <span title={title} className="rounded-md border border-line bg-raised px-1.5 py-px text-[10px] font-semibold uppercase tracking-wider text-muted">{humanize(type)}</span>;
 }
 
-/** Confidence meter: the extraction model's own estimate, 0–100 %. */
+/** Confidence meter: the extraction model's own estimate — an integer percentage (0–100) in the digest. */
 function Confidence({ value }: { value: number }) {
-  const raw = Number.isFinite(value) ? value : 0;
-  const pct = Math.max(0, Math.min(100, Math.round(raw > 0 && raw <= 1 ? raw * 100 : raw)));
+  const pct = Math.max(0, Math.min(100, Math.round(Number.isFinite(value) ? value : 0)));
   return (
     <span className="inline-flex items-center gap-1.5" title={`Extraction confidence ${pct}% — the model's own estimate`}>
       <span className={LABEL}>Confidence</span>
@@ -183,7 +185,7 @@ function Concepts({ v, c }: { v: KgView; c: SectionCtx }) {
               <Link to={kgTo.concept(x.id)} title={`${x.label} — ${type}`}
                 onMouseEnter={() => setHot(x.id)} onMouseLeave={() => setHot(null)} onFocus={() => setHot(x.id)} onBlur={() => setHot(null)}
                 className={cn("inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs text-ink transition-colors", fam.chip)}>
-                <span aria-hidden className={cn("size-2 shrink-0 rounded-full", fam.dot)} />
+                <FamilyMark fam={fam} size={10} />
                 <span className="truncate">{x.label}</span>
                 <span className="sr-only">({type})</span>
                 {x.n > 1 && <span className="shrink-0 tabular-nums text-faint" title={`In ${x.n} ${noun}s`}>×{x.n}</span>}
@@ -196,7 +198,7 @@ function Concepts({ v, c }: { v: KgView; c: SectionCtx }) {
         {hov
           ? <span aria-live="polite"><span className="font-medium text-ink">{hov.label}</span> · {humanize(hov.type).toLowerCase() || "concept"}{hov.n > 1 ? ` · in ${hov.n} ${noun}s` : ""}</span>
           : fams.map(({ fam, n }) => (
-            <span key={fam.key} className="inline-flex items-center gap-1.5"><span aria-hidden className={cn("size-2 rounded-full", fam.dot)} />{fam.label}<span className="tabular-nums text-faint">{n}</span></span>
+            <span key={fam.key} className="inline-flex items-center gap-1.5"><FamilyMark fam={fam} size={10} />{fam.label}<span className="tabular-nums text-faint">{n}</span></span>
           ))}
       </div>
     </div>
@@ -390,7 +392,7 @@ export function ReviewLine({ v, max = 4, className }: { v: KgView; max?: number;
       {v.flags.length > 0 && (
         <span className="inline-flex flex-wrap items-center gap-1.5">
           <span className={cn(LABEL, "inline-flex items-center gap-1")}><ShieldAlert aria-hidden className="size-3 text-warn" />Siddhānta review</span>
-          {flags.map((f) => <span key={f} className="rounded-md border border-warn/35 bg-warn/5 px-1.5 py-px text-[11px] text-muted">{f}</span>)}
+          {flags.map((f) => <span key={f} title={isCode(f) ? f : undefined} className="max-w-full break-words rounded-md border border-warn/35 bg-warn/5 px-1.5 py-px text-[11px] text-muted">{isCode(f) ? humanize(f) : f}</span>)}
           {v.flags.length > max && <button type="button" onClick={() => setAll((a) => !a)} aria-expanded={all} className="font-medium text-accent hover:underline">{all ? "fewer" : `+${v.flags.length - max} more`}</button>}
         </span>
       )}

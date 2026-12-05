@@ -18,10 +18,17 @@ import { routes as highlights } from "./features/highlights/routes";
 import { routes as embed, bareRoutes as embedBare } from "./features/embed/routes";
 import { routes as kg } from "./features/kg/routes";
 import { routes as songs } from "./features/songs/routes";
+import { routes as pipeline } from "./features/pipeline/routes";
+import { AccessGate } from "./features/me/AccessGate";
 
-export const routes: RouteObject[] = [...embedBare.map((r) => ({ errorElement: <RouteError standalone />, ...r })), {
+const pages: RouteObject[] = [...embedBare.map((r) => ({ errorElement: <RouteError standalone />, ...r })), {
   element: <Layout />,
   errorElement: <RouteError standalone />,
   // The pathless wrapper keeps the header/footer on screen when a single page fails.
-  children: [{ errorElement: <RouteError />, children: [...home, ...reader, ...lectures, ...letters, ...timeplace, ...explore, ...language, ...search, ...provenance, ...me, ...journeys, ...network, ...highlights, ...embed, ...kg, ...songs, { path: "*", element: <NotFound /> }] }],
+  children: [{ errorElement: <RouteError />, children: [...home, ...reader, ...lectures, ...letters, ...timeplace, ...explore, ...language, ...search, ...provenance, ...me, ...journeys, ...network, ...highlights, ...embed, ...kg, ...songs, ...pipeline, { path: "*", element: <NotFound /> }] }],
 }];
+
+// The site is closed: the access gate wraps EVERY route (bare embeds included), so nothing of the app is mounted —
+// and no corpus, index, knowledge or search request is made — until a signed-in reader has been approved.
+// Without a configured sign-in backend (plain local development) the gate lets everything through.
+export const routes: RouteObject[] = [{ element: <AccessGate />, errorElement: <RouteError standalone />, children: pages }];

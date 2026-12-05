@@ -619,7 +619,7 @@ def main():
     ap.add_argument("--out", default=None, help="output folder (default public/index/stage4)")
     ap.add_argument("--jobs", type=int, default=3, help="worker processes (default 3)")
     ap.add_argument("--cache", default=None, help="optional JSON file that remembers per-file results (keyed by name, size, mtime) so a re-run only reads new or changed stage 4 files")
-    ap.add_argument("--commit", default=None, help="commit of the source repository the stage 4 files come from (default: head recorded in public/corpus/SOURCE.json)")
+    ap.add_argument("--commit", default=None, help="commit of the source repository the stage 4 files come from (default: the one recorded in data/SOURCE_stage4.json, else public/corpus/SOURCE.json)")
     ap.add_argument("--limit", type=int, default=0, help="debug: only read the first N stage 4 files of each folder (nothing is written unless --out is given)")
     ap.add_argument("--quiet", action="store_true")
     a = ap.parse_args()
@@ -643,12 +643,16 @@ def main():
 
     commit = a.commit
     if not commit:
-        try:
-            with open(os.path.join(ROOT, "public", "corpus", "SOURCE.json"), encoding="utf-8") as fh:
-                src = json.load(fh)
-            commit = src.get("head") or src.get("commit") or ""
-        except Exception:  # noqa: BLE001
-            commit = ""
+        # the provenance record the sync writes beside the stage 4 mirror, else the one of the stage 3 mirror
+        for rec in (os.path.join(os.path.dirname(stage4), "SOURCE_stage4.json"), os.path.join(ROOT, "public", "corpus", "SOURCE.json")):
+            try:
+                with open(rec, encoding="utf-8") as fh:
+                    src = json.load(fh)
+                commit = src.get("head") or src.get("commit") or ""
+            except Exception:  # noqa: BLE001
+                commit = ""
+            if commit:
+                break
 
     prev_summary, prev_orphans = None, None
     try:

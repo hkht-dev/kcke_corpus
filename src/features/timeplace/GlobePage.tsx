@@ -10,7 +10,7 @@ import { cn } from "@/lib/cn";
 import { LensBanner, useLensFilter } from "@/features/shell/TimeLens";
 import { MiniMap, type MiniMapLeg } from "./MiniMap";
 import type { GArc, GPoint } from "./Globe3D";
-import { DAY, LetterRow, MONTHS, TalkRow, VirtualList, fmtRange, iconBtn, isIso, isoToMs, pad2, placeInLens, sortTalksForDay, useSize, useThemeColors, useWorld } from "./shared";
+import { DAY, LetterRow, MONTHS, TALKS_LETTERS, TalkRow, VirtualList, fmtRange, iconBtn, isIso, isoToMs, pad2, placeInLens, sortTalksForDay, useSize, useThemeColors, useWorld } from "./shared";
 
 const Globe3D = lazy(() => import("./Globe3D"));
 const Y0 = 1965, MAX = (1977 - Y0) * 12 + 10; // Jan 1965 … Nov 1977
@@ -137,7 +137,7 @@ export default function GlobePage() {
   const use3d = mode === "3d" && webgl && !failed;
   const year = Y0 + Math.floor(month / 12);
   const stageH = Math.max(h, 320);
-  const flat = <MiniMap places={mapPlaces} legs={legs2d} current={current} activeSlug={selected} labels={w < 640 ? 5 : 14} zoomable height={stageH} onSelect={(p) => p.slug && pick(p.slug)} unit="talks & letters" ariaLabel="Map of Śrīla Prabhupāda's journey" className="rounded-none" />;
+  const flat = <MiniMap places={mapPlaces} legs={legs2d} current={current} activeSlug={selected} labels={w < 640 ? 5 : 14} zoomable height={stageH} onSelect={(p) => p.slug && pick(p.slug)} unit={TALKS_LETTERS} ariaLabel="Map of Śrīla Prabhupāda's journey" className="rounded-none" />;
 
   return (
     <Page wide>

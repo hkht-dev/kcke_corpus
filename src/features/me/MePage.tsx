@@ -1,4 +1,8 @@
-/** /me — the personal dashboard. Works signed out (everything is local); the account only adds cross-device sync. */
+/**
+ * /me — the personal dashboard: reading time, streak, bookmarks and notes, progress, offline books.
+ * On the locked site the reader is always signed in here and everything syncs to the account; on a copy of the
+ * site without sign-in it works from this device alone.
+ */
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
@@ -12,7 +16,8 @@ import { Ring } from "./Ring";
 import { DayBars, Heatmap, SectionDonut, type DayPoint } from "./charts";
 import { fmtBytes, offlineSupported, OFFLINE_BOOKS, readOfflineMeta, removeBookOffline, saveBookOffline, type OfflineBook, type OfflineInfo } from "./offline";
 import { addDays, dayKey, fmtDur, fmtLong, kindMeta, parseDay, useProgress, useSaved, useTime, type DayTime, type SavedItem, type Section } from "./store";
-import { displayName, supabase, useSession } from "./supabase";
+import { accessRequired, signOut, useAccess } from "./access";
+import { displayName, useSession } from "./supabase";
 import { deleteAllData, syncNow, useSyncStatus } from "./sync";
 
 const ACTIVE_DAY = 60; // a day counts towards a streak with at least a minute of reading
@@ -89,7 +94,9 @@ export default function MePage() {
   return (
     <Page>
       <PageHeader eyebrow="Your reading" title="My Atlas"
-        lede="A quiet record of the time you spend with these teachings — your streak, what you have opened, and the passages you saved. It lives on this device; signing in is optional." />
+        lede={accessRequired
+          ? "A quiet record of the time you spend with these teachings — your streak, what you have opened, and the passages you saved. It belongs to your account and follows you to every device where you sign in."
+          : "A quiet record of the time you spend with these teachings — your streak, what you have opened, and the passages you saved. It lives on this device; signing in is optional."} />
 
       <AccountBar configured={configured} signedIn={!!user} name={displayName(user)} email={user?.email ?? ""} />
 
@@ -201,6 +208,9 @@ const EmptyNote = ({ children }: { children: ReactNode }) => <p className="py-6 
 /* ------------------------------------------------------------------ account */
 function AccountBar({ configured, signedIn, name, email }: { configured: boolean; signedIn: boolean; name: string; email: string }) {
   const { syncing, lastSyncAt, error } = useSyncStatus();
+  const isAdmin = useAccess((s) => s.isAdmin);
+  const offline = useAccess((s) => s.offline);
+  const [leaving, setLeaving] = useState(false);
   if (signedIn) {
     return (
       <div className="card mb-4 flex flex-wrap items-center gap-3 p-4 text-sm">
@@ -209,17 +219,23 @@ function AccountBar({ configured, signedIn, name, email }: { configured: boolean
           <div className="truncate text-ink">{name}{email && email !== name && <span className="text-faint"> · {email}</span>}</div>
           <div className="text-xs text-muted" aria-live="polite">
             {syncing ? "Syncing…" : error ? `Sync paused — ${error}` : lastSyncAt ? `Synced across your devices · ${formatDistanceToNow(lastSyncAt, { addSuffix: true })}` : "Syncing across your devices"}
+            {accessRequired && <span className="text-faint"> · {isAdmin ? "Administrator" : "Member"}</span>}
           </div>
         </div>
+        {accessRequired && isAdmin && <Link to="/admin/access" className={btn}><ShieldCheck className="size-4" />Manage access</Link>}
         <button type="button" className={btn} disabled={syncing} onClick={() => void syncNow({ pull: true })}><RefreshCw className={cn("size-4", syncing && "animate-spin")} />Sync now</button>
-        <button type="button" className={btn} onClick={() => void supabase?.auth.signOut()}><LogOut className="size-4" />Sign out</button>
+        <button type="button" className={btn} disabled={leaving} title={accessRequired ? "Signs you out and removes what was saved for reading on this device" : undefined}
+          onClick={() => { setLeaving(true); void signOut().finally(() => setLeaving(false)); }}><LogOut className="size-4" />{leaving ? "Signing out…" : "Sign out"}</button>
       </div>
     );
   }
   return (
     <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border border-line bg-accent-soft/40 px-4 py-3 text-sm text-muted">
       <ShieldCheck className="size-4 shrink-0 text-accent" />
-      {configured ? (
+      {accessRequired ? (
+        // the locked site only shows this page without a session when the device is offline
+        <span className="min-w-0 flex-1">{offline ? "You are offline: this is what is saved on this device. It syncs with your account when the connection is back." : "Your session has ended — sign in again to sync with your account."}</span>
+      ) : configured ? (
         <>
           <span className="min-w-0 flex-1">Everything here is saved on this device only. <span className="text-ink">Sign in to keep it across devices</span> — optional, and nothing changes if you don't.</span>
           <Link to="/login" className={btnPrimary}>Sign in</Link>

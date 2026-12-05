@@ -10,6 +10,8 @@ import { ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { VerseRef } from "@/components/RichText";
 import { cn } from "@/lib/cn";
+import { EmbedButton, KnowledgePanel, Stage4Card } from "@/components/Guarded";
+import { continuesChord, isWidgetTarget } from "@/features/shell/dom";
 import { NameChip, RefContext, SegmentView, VERSE_CHIP } from "./Transcript";
 import { COL_LABEL, byDate, catColor, isVerseId, makeResolver, nameKey, pad2, parseTalk, readTime, resolveRefs, segAnchor, speakerKeys, stemRef, voicesOf, type Voice } from "./lib";
 
@@ -252,8 +254,12 @@ export default function LecturePage() {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const t = e.target as HTMLElement | null;
       if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-      if (e.key === "j" || e.key === "]") go(active + 1);
-      else if (e.key === "k" || e.key === "[") go(active - 1);
+      if (e.defaultPrevented || isWidgetTarget(e.target)) return;      // the key belongs to a widget or an open dialog (embed), not to the transcript
+      if (continuesChord(e)) return;      // "g j" is the global "go to Journeys", not a segment step
+      const step = e.key === "j" || e.key === "]" ? 1 : e.key === "k" || e.key === "[" ? -1 : 0;
+      if (!step) return;
+      e.preventDefault();      // handled here: tells the global j / k shortcut (features/shell/Shortcuts.tsx) to stand down
+      go(active + step);
     };
     window.addEventListener("keydown", h);
     return () => window.removeEventListener("keydown", h);
@@ -289,7 +295,7 @@ export default function LecturePage() {
         eyebrow={<span className="inline-flex items-center gap-2"><span className="size-2 rounded-full" style={{ background: catColor(meta.cat) }} />{catLabel(meta.cat)}</span>}
         title={meta.title}
         lede={occasion}
-        actions={<BookmarkButton kind="lecture" id={id} title={meta.title} href={to.lecture(id)} />}
+        actions={<><EmbedButton kind="talk" id={id} /><BookmarkButton kind="lecture" id={id} title={meta.title} href={to.lecture(id)} /></>}
       />
       <div className="-mt-3 mb-8 flex flex-wrap items-center gap-2 font-sans text-sm">
         {meta.date
@@ -347,6 +353,8 @@ export default function LecturePage() {
             </article>
 
             <div className="mt-10 flex items-center gap-3 font-sans text-xs text-faint"><span className="h-px flex-1 bg-line" />End of transcript<span className="h-px flex-1 bg-line" /></div>
+            {/* knowledge layer of this talk (kg feature): AI-extracted study notes, kept apart from the transcript; nothing when there is none */}
+            <KnowledgePanel kind="l" id={id} className="mt-8" />
             <nav aria-label="Previous and next talk" className="mt-6 grid gap-3 sm:grid-cols-2">
               {before ? (
                 <Link to={to.lecture(before.id)} className="card group p-4 transition-colors hover:border-accent">
@@ -416,6 +424,8 @@ export default function LecturePage() {
           )}
 
           {topicRefs.length > 0 && lectures.data && <OtherTalks key={id} verses={topicRefs} all={lectures.data} selfId={id} />}
+          {/* stage 3 → stage 4 status of this file (pipeline feature); renders nothing until that feature exists */}
+          <Stage4Card kind="l" id={id} />
         </aside>
       </div>
     </Page>

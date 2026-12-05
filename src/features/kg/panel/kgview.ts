@@ -17,10 +17,15 @@ export const KIND_LABEL: Record<KgKind, string> = { v: "Verse", l: "Talk", t: "L
 export const partNoun = (kind: KgKind) => (kind === "l" ? "Segment" : "Part");
 export const isKgKind = (s: string | undefined): s is KgKind => s === "v" || s === "l" || s === "t" || s === "b";
 
-/** Book code of a prose chapter stem: the part before "_CH", else before the first underscore (POY_CH05 -> POY). */
+/** Book code of a prose chapter stem when the books index has not resolved it: the part before "_CH<digits>"
+    (POY_CH05 -> POY; TLC_LORD_CHAITANYA_S_MISSION has no chapter number, so its "_CH" must not split it), else the
+    part before the first underscore. The Gītā's front matter (BG_INTRO_SP, BG_PREFACE_SP, BG_FOREWORD_DIMOCK) is
+    filed under BG_FRONT_MATTER. */
 export function bookCodeOf(stem: string): string {
-  const i = stem.indexOf("_CH");
-  return i > 0 ? stem.slice(0, i) : stem.split("_")[0];
+  const i = stem.search(/_CH\d/);
+  if (i > 0) return stem.slice(0, i);
+  if (/^BG_(INTRO|PREFACE|FOREWORD)/.test(stem)) return "BG_FRONT_MATTER";
+  return stem.split("_")[0];
 }
 /** Link back to the source text of a unit (and, for talks, to one of its segments). */
 export function sourceHref(kind: KgKind, id: string, seg?: number | null, bookCode?: string): string {
@@ -36,24 +41,38 @@ export function qAnchor(t: string): string {
   return `q-${h.toString(36)}`;
 }
 
-/* ------------------------------------------------------------------ concept types -> colour families
-   The design system's categorical order (chart-1 … chart-8) is assigned to the families in a FIXED order —
-   a family always wears the same colour; everything beyond the eighth folds into a neutral "Other". */
-export interface ConceptFamily { key: string; label: string; dot: string; chip: string; css: string }
-const FAMILIES: ConceptFamily[] = [
-  { key: "person", label: "Person", dot: "bg-chart-1", chip: "border-chart-1/45 bg-chart-1/10 hover:bg-chart-1/20", css: "var(--chart-1)" },
-  { key: "theological", label: "Theological entity", dot: "bg-chart-2", chip: "border-chart-2/45 bg-chart-2/10 hover:bg-chart-2/20", css: "var(--chart-2)" },
-  { key: "concept", label: "Concept", dot: "bg-chart-3", chip: "border-chart-3/45 bg-chart-3/10 hover:bg-chart-3/20", css: "var(--chart-3)" },
-  { key: "practice", label: "Practice / process", dot: "bg-chart-4", chip: "border-chart-4/45 bg-chart-4/10 hover:bg-chart-4/20", css: "var(--chart-4)" },
-  { key: "state", label: "State", dot: "bg-chart-5", chip: "border-chart-5/45 bg-chart-5/10 hover:bg-chart-5/20", css: "var(--chart-5)" },
-  { key: "place", label: "Place", dot: "bg-chart-6", chip: "border-chart-6/45 bg-chart-6/10 hover:bg-chart-6/20", css: "var(--chart-6)" },
-  { key: "ontological", label: "Ontological entity", dot: "bg-chart-7", chip: "border-chart-7/45 bg-chart-7/10 hover:bg-chart-7/20", css: "var(--chart-7)" },
-  { key: "sanskrit", label: "Sanskrit term", dot: "bg-chart-8", chip: "border-chart-8/45 bg-chart-8/10 hover:bg-chart-8/20", css: "var(--chart-8)" },
-  { key: "other", label: "Other", dot: "bg-faint", chip: "border-line-strong bg-surface hover:bg-raised", css: "var(--faint)" },
+/* ------------------------------------------------------------------ concept types -> families (colour + shape)
+   ONE encoding for every knowledge screen (galaxy, concept map, chips, legends):
+   · hue = the broad group. Only three hues are used, because in a scatter every pair of marks can sit side by
+     side and chart-1/2/3 are the only tokens that stay pairwise distinguishable for normal and colour-deficient
+     vision in the dark, light and sepia themes (checked with the palette validator; any four of chart-1…8 collapse).
+       chart-2  beings and the divine      person · theological entity
+       chart-1  ideas and realities        concept · Sanskrit term · ontological entity
+       chart-3  practice and experience    practice / process · state
+       neutral  (--muted)                  place · everything else
+   · shape = the kind within the group (circle, diamond, triangle, square), so identity never rests on hue alone.
+   A family always wears the same hue and shape; filters never repaint the survivors. */
+export type MarkShape = "circle" | "diamond" | "triangle" | "square";
+export interface ConceptFamily { key: string; label: string; plural: string; shape: MarkShape; css: string; dot: string; text: string; chip: string }
+const BEING = { css: "var(--chart-2)", dot: "bg-chart-2", text: "text-chart-2", chip: "border-chart-2/45 bg-chart-2/10 hover:bg-chart-2/20" };
+const IDEA = { css: "var(--chart-1)", dot: "bg-chart-1", text: "text-chart-1", chip: "border-chart-1/45 bg-chart-1/10 hover:bg-chart-1/20" };
+const PRACTICE = { css: "var(--chart-3)", dot: "bg-chart-3", text: "text-chart-3", chip: "border-chart-3/45 bg-chart-3/10 hover:bg-chart-3/20" };
+const NEUTRAL = { css: "var(--muted)", dot: "bg-muted", text: "text-muted", chip: "border-line-strong bg-surface hover:bg-raised" };
+export const FAMILIES: ConceptFamily[] = [
+  { key: "person", label: "Person", plural: "People", shape: "circle", ...BEING },
+  { key: "theological", label: "Theological entity", plural: "Theological entities", shape: "diamond", ...BEING },
+  { key: "concept", label: "Concept", plural: "Concepts", shape: "circle", ...IDEA },
+  { key: "sanskrit", label: "Sanskrit term", plural: "Sanskrit terms", shape: "diamond", ...IDEA },
+  { key: "ontological", label: "Ontological entity", plural: "Ontological entities", shape: "triangle", ...IDEA },
+  { key: "practice", label: "Practice / process", plural: "Practices & processes", shape: "circle", ...PRACTICE },
+  { key: "state", label: "State", plural: "States", shape: "diamond", ...PRACTICE },
+  { key: "place", label: "Place", plural: "Places", shape: "square", ...NEUTRAL },
+  { key: "other", label: "Other", plural: "Other kinds", shape: "circle", ...NEUTRAL },
 ];
 const FAMILY_BY_KEY = new Map(FAMILIES.map((f) => [f.key, f]));
 const TYPE_FAMILY: Record<string, string> = {
-  person: "person", theological_entity: "theological", domain_concept: "concept",
+  person: "person", theological_entity: "theological",
+  domain_concept: "concept", concept: "concept",
   practice: "practice", process: "practice", process_chain: "practice", instruction_concept: "practice",
   state: "state", place: "place", ontological_entity: "ontological", sanskrit_concept: "sanskrit",
 };
@@ -63,6 +82,13 @@ export function familiesOf(concepts: { type: string }[]): { fam: ConceptFamily; 
   const n = new Map<string, number>();
   for (const c of concepts) { const k = conceptFamily(c.type).key; n.set(k, (n.get(k) ?? 0) + 1); }
   return FAMILIES.filter((f) => n.has(f.key)).map((fam) => ({ fam, n: n.get(fam.key)! }));
+}
+/** SVG path of a mark of the given shape centred on (0,0); every shape covers the same area as a circle of radius r. */
+export function markPath(shape: MarkShape, r: number): string {
+  if (shape === "diamond") { const d = r * 1.2533; return `M0,${-d}L${d},0L0,${d}L${-d},0Z`; }
+  if (shape === "square") { const h = r * 0.8862; return `M${-h},${-h}H${h}V${h}H${-h}Z`; }
+  if (shape === "triangle") { const R = r * 1.5551, x = R * 0.866, y = R * 0.5; return `M0,${-R}L${x},${y}L${-x},${y}Z`; }
+  return `M${-r},0A${r},${r} 0 1,0 ${r},0A${r},${r} 0 1,0 ${-r},0Z`;
 }
 
 /* ------------------------------------------------------------------ view model */

@@ -9,6 +9,7 @@ import { nf } from "@/components/ui";
 import { useBooks, useLectureMap, useLetterMap } from "@/lib/data";
 import { BOOK_TITLES, fmtDate, fold, to, verseLabel } from "@/lib/refs";
 import { kgTo, useConceptSearch, type ConceptSearchRow, type KgKind, type KgSrc } from "@/lib/kg";
+import { bookCodeOf, conceptFamily, type MarkShape } from "@/features/kg/panel/kgview";
 
 /* ------------------------------------------------------------------ palette */
 export interface Pal {
@@ -16,34 +17,41 @@ export interface Pal {
   bg: string; surface: string; raised: string; ink: string; muted: string; faint: string; line: string;
   accent: string; accentSoft: string;
   verses: string; lectures: string; letters: string; books: string; convo: string;
-  /** identity hues for the galaxy, in a fixed order (never cycled — the tail folds into "Other") */
+  /** the three identity hues of the design system (--chart-1, --chart-2, --chart-3) as this theme defines them.
+      Only these three: in a scatter every pair of marks can meet, and they are the only chart tokens that stay
+      pairwise distinguishable for normal and colour-deficient vision in the dark, light and sepia themes. */
   cat: string[];
 }
-// blue, orange, aqua: the three slots of the validated categorical palette that stay distinguishable in a
-// scatter (every pair on screen at once) for normal and colour-deficient vision, in both modes.
-const CAT_LIGHT = ["#257de0", "#f47230", "#00b894"];
-const CAT_DARK = ["#338ced", "#e76624", "#00a888"];
-
+/** Perceived lightness of a CSS hex colour, 0…1 (used to tell a dark surface from a light one — the high-contrast
+    and print variants of a theme keep its class but may change its surface). */
+function luminance(hex: string): number {
+  const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(hex.trim());
+  if (!m) return 0;
+  const h = m[1].length === 3 ? m[1].replace(/./g, "$&$&") : m[1];
+  const ch = [0, 2, 4].map((i) => { const c = parseInt(h.slice(i, i + 2), 16) / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; });
+  return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+}
 function readPal(): Pal {
   const el = document.documentElement;
   const cs = getComputedStyle(el);
   const v = (n: string, fb: string) => cs.getPropertyValue(n).trim() || fb;
-  const dark = el.classList.contains("dark");
+  const bg = v("--bg", "#0a0b14");
   return {
-    dark,
-    bg: v("--bg", "#100e19"), surface: v("--surface", "#181527"), raised: v("--raised", "#221e36"),
-    ink: v("--ink", "#efe9dc"), muted: v("--muted", "#b1a996"), faint: v("--faint", "#7a7388"), line: v("--line", "#2e2947"),
+    dark: luminance(bg) < 0.2,
+    bg, surface: v("--surface", "#11131f"), raised: v("--raised", "#1a1d2e"),
+    ink: v("--ink", "#f3efe6"), muted: v("--muted", "#b9b5c6"), faint: v("--faint", "#8d8aa0"), line: v("--line", "#262a41"),
     accent: v("--accent", "#f0ab45"), accentSoft: v("--accent-soft", "#3a2c14"),
     verses: v("--c-verses", "#f0ab45"), lectures: v("--c-lectures", "#3fc7c0"), letters: v("--c-letters", "#f07a98"),
     books: v("--c-books", "#8aa2ff"), convo: v("--c-convo", "#b794f6"),
-    cat: dark ? CAT_DARK : CAT_LIGHT,
+    cat: [v("--chart-1", "#338ced"), v("--chart-2", "#e76624"), v("--chart-3", "#00a888")],
   };
 }
+const samePal = (a: Pal, b: Pal) => a.dark === b.dark && a.bg === b.bg && a.ink === b.ink && a.muted === b.muted && a.accent === b.accent && a.cat.join() === b.cat.join();
 /** Theme colours for canvas work; re-read whenever the theme class on <html> changes. */
 export function usePal(): Pal {
   const [p, setP] = useState<Pal>(readPal);
   useEffect(() => {
-    const read = () => setP((old) => { const n = readPal(); return old.dark === n.dark && old.bg === n.bg && old.ink === n.ink && old.accent === n.accent ? old : n; });
+    const read = () => setP((old) => { const n = readPal(); return samePal(old, n) ? old : n; });
     read();
     const mo = new MutationObserver(read);
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
@@ -53,16 +61,33 @@ export function usePal(): Pal {
 }
 
 /* ------------------------------------------------------------------ words */
-/** "theological_entity" -> "Theological entity" */
+/** A machine code in plain words: "theological_entity" -> "Theological entity", "PASS_WITH_WARNINGS" -> "Pass with
+    warnings". ONLY for codes (type names, status codes, slugs): it lower-cases, so never feed it a written label. */
 export function human(s: string | null | undefined): string {
   const t = (s ?? "").replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim().toLowerCase();
   return t ? (t[0].toUpperCase() + t.slice(1)).replace(/\bai\b/gi, "AI") : "Unspecified";
 }
+/** A machine code (snake_case / SCREAMING_SNAKE, no spaces) rather than a written label. */
+export const isCode = (s: string) => /^[A-Za-z0-9]+(?:_[A-Za-z0-9]+)+$/.test(s.trim());
+/** Text for a value that is usually already a display label ("Theology / Bhagavat-tattva", "Verses · SB",
+    "Kṛṣṇa-tattva"): shown verbatim; only a machine code is put into plain words. */
+export function labelOf(s: string | null | undefined): string {
+  const t = (s ?? "").replace(/\s+/g, " ").trim();
+  if (!t) return "Unspecified";
+  return isCode(t) ? human(t) : t;
+}
 /** Relationship type in plain words: LEADS_TO -> "leads to". The data carries no direction for a pair of concepts,
-    so these words are always shown as the name of the link ("linked by …"), never as a sentence "A … B". */
-export const relWords = (rel: string | null | undefined) => (!rel || rel === "CO" ? "mentioned together" : rel.replace(/_+/g, " ").trim().toLowerCase());
+    so these words are always shown as the name of the link ("linked by …"), never as a sentence "A … B".
+    (The digest cuts a type name at 40 characters; a name of exactly that length is marked as cut.) */
+export const relWords = (rel: string | null | undefined) => {
+  if (!rel || rel === "CO") return "mentioned together";
+  const t = rel.replace(/_+/g, " ").trim().toLowerCase();
+  return rel.length >= 40 ? `${t}…` : t;
+};
 /** How two concepts are tied, phrased without implying which way the relation runs. */
 export const relPhrase = (rel: string | null | undefined) => (!rel || rel === "CO" ? "often mentioned together" : `linked by “${relWords(rel)}”`);
+/** The same, as a short tag beside a concept's name in a list. */
+export const relTag = (rel: string | null | undefined) => (!rel || rel === "CO" ? "mentioned together" : `link: “${relWords(rel)}”`);
 
 export const KIND_ORDER: KgKind[] = ["v", "l", "t", "b"];
 /** many: the collection ("mentions in …"); units: what one source unit of that kind is */
@@ -98,7 +123,7 @@ export function useSrcInfo() {
       return { kind, id, href: to.letter(id), label: l ? `Letter to ${l.to}` : prettyId(id), sub: l ? [fmtDate(l.d), l.loc].filter(Boolean).join(" · ") : null };
     }
     const ch = chapters.get(id);
-    const code = ch?.code ?? (id.includes("_CH") ? id.split("_CH")[0] : id.split("_")[0]);
+    const code = ch?.code ?? bookCodeOf(id);
     return { kind, id, href: to.proseChapter(code, id), label: ch ? ch.title || (ch.n != null ? `Chapter ${ch.n}` : prettyId(id)) : prettyId(id), sub: ch?.book ?? code };
   }, [lm, tm, chapters]);
 }
@@ -171,6 +196,16 @@ export function YearChart({ data, unit = "mentions", color = "var(--accent)", he
   const top = niceMax(max); const step = iw / years.length; const bw = Math.max(1.5, Math.min(26, step - 2));
   const y = (n: number) => m.t + ih - (n / top) * ih;
   const every = years.length > 24 ? 5 : years.length > 12 ? 2 : 1;
+  // axis labels: every round year; the first one shown carries the century, the rest are shortened ("’55").
+  // The very first year gets a label of its own only when the next round year is far enough away not to collide.
+  const round = years.findIndex((d) => d.y % every === 0);
+  const lead = round > 0 && round * step >= 34;
+  const tickText = (i: number): string | null => {
+    const d = years[i];
+    if (i === 0 && (lead || round === 0 || round < 0)) return String(d.y);
+    if (i === 0 || d.y % every !== 0) return null;
+    return every > 1 && (lead || i !== round) ? `’${String(d.y).slice(2)}` : String(d.y);
+  };
   const h = hot != null ? years[hot] : null;
   return (
     <div ref={ref} className="relative" onPointerLeave={() => setHot(null)}>
@@ -189,7 +224,7 @@ export function YearChart({ data, unit = "mentions", color = "var(--accent)", he
               {bh > 0 && <path d={`M${x},${y0}V${y1 + r}Q${x},${y1} ${x + r},${y1}H${x + bw - r}Q${x + bw},${y1} ${x + bw},${y1 + r}V${y0}Z`} fill={color} opacity={hot == null || hot === i ? 0.92 : 0.45} />}
               <rect x={m.l + i * step} y={m.t} width={step} height={ih} fill="transparent" tabIndex={d.n ? 0 : -1} aria-label={`${d.y}: ${nf(d.n)} ${unit}`}
                 onPointerEnter={() => setHot(i)} onFocus={() => setHot(i)} onBlur={() => setHot(null)} className="outline-none" />
-              {(d.y % every === 0 || i === 0) && <text x={m.l + i * step + step / 2} y={height - 7} textAnchor="middle" fontSize={10} fill="var(--faint)" className="tabular-nums">{every > 1 && i !== 0 ? `’${String(d.y).slice(2)}` : d.y}</text>}
+              {tickText(i) && <text x={m.l + i * step + step / 2} y={height - 7} textAnchor="middle" fontSize={10} fill="var(--faint)" className="tabular-nums">{tickText(i)}</text>}
             </g>
           );
         })}
@@ -214,7 +249,7 @@ export function HBars({ rows, unit, max, format = nf }: { rows: BarRow[]; unit?:
       {rows.map((r, i) => {
         const body = (
           <>
-            <span className="min-w-0 truncate text-sm text-ink group-hover:text-accent">{r.label}</span>
+            <span className="line-clamp-2 min-w-0 break-words text-sm leading-snug text-ink group-hover:text-accent sm:line-clamp-1">{r.label}</span>
             <span className="relative h-2 overflow-hidden rounded-r-[4px] bg-raised">
               <span className="absolute inset-y-0 left-0 rounded-r-[4px]" style={{ width: `${Math.max(1.5, (r.value / top) * 100)}%`, background: r.color ?? "var(--accent)" }} />
             </span>
@@ -299,13 +334,31 @@ export function ConceptSearch({ rows: given, onPick, placeholder = "Search conce
   );
 }
 
-/* ------------------------------------------------------------------ identity colours */
+/* ------------------------------------------------------------------ identity marks (hue + shape)
+   The galaxy is a scatter of thousands of marks, so identity is a composite of two channels: one of the three
+   validated hues (or the neutral) AND a shape. See the encoding in panel/kgview.ts. */
+export const SHAPES: MarkShape[] = ["circle", "diamond", "triangle", "square"];
+/** css: the token to use in the DOM (legend, chips); color: the same resolved for canvas work. */
+export interface Mark { css: string; color: string; shape: MarkShape }
+/** Resolve one of the tokens used by the encoding (var(--chart-1…3), var(--muted)) to this theme's colour. */
+export function palColor(pal: Pal, css: string): string {
+  const m = /^var\(--chart-([123])\)$/.exec(css);
+  if (m) return pal.cat[Number(m[1]) - 1];
+  return css === "var(--muted)" ? pal.muted : css === "var(--faint)" ? pal.faint : css;
+}
 /** Neutral "starlight" shared by every category beyond the hued ones. */
-export const otherColor = (pal: Pal) => pal.muted;
-/** The most frequent categories get the validated hues (fixed order, colour follows the category — not the filter); the rest share the neutral. */
-export function identityColors(keysByFrequency: string[], pal: Pal): Map<string, string> {
-  const m = new Map<string, string>();
-  keysByFrequency.forEach((k, i) => m.set(k, i < pal.cat.length ? pal.cat[i] : otherColor(pal)));
+export const otherMark = (pal: Pal): Mark => ({ css: "var(--muted)", color: pal.muted, shape: "circle" });
+/** The mark of a concept's kind: the family's hue and shape (fixed — it follows the kind, never a filter or a rank). */
+export function familyMark(type: string | null | undefined, pal: Pal): Mark {
+  const f = conceptFamily(type);
+  return { css: f.css, color: palColor(pal, f.css), shape: f.shape };
+}
+/** Marks for a ranked list of categories (the domains): the nine largest get a hue × shape pair of their own, in a
+    fixed order — hue 1·2·3 as circles, then as diamonds, then as triangles; everything after shares the neutral. */
+export const RANKED_MARKS = 9;
+export function rankMarks(keysByFrequency: string[], pal: Pal): Map<string, Mark> {
+  const m = new Map<string, Mark>();
+  keysByFrequency.forEach((k, i) => m.set(k, i < RANKED_MARKS ? { css: `var(--chart-${(i % 3) + 1})`, color: pal.cat[i % 3], shape: SHAPES[Math.floor(i / 3)] } : otherMark(pal)));
   return m;
 }
 export function useMedia(query: string) {

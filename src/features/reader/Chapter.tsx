@@ -11,6 +11,7 @@ import { ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { cn } from "@/lib/cn";
 import { btn, NavArrow, PrevNext, SizeControl } from "./bits";
+import { continuesChord } from "@/features/shell/dom";
 import { clearPosition, heat, heatBg, isTyping, loadPositions, savePosition, useDocTitle, verseQuery } from "./lib";
 import { VerseLayers, type Layers } from "./VerseLayers";
 
@@ -105,10 +106,13 @@ export default function Chapter() {
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey || isTyping(e) || !verses.length) return;
+      if (continuesChord(e)) return;      // "g j" / "g e" are the global "go to" shortcuts, not this page's keys
       const i = active ? verses.findIndex((v) => v.id === active) : -1;
       if (e.key === "j" && i < verses.length - 1) jump(verses[i + 1].id);
       else if (e.key === "k" && i > 0) jump(verses[i - 1].id);
       else if (e.key === "e" && active) toggle(active);
+      else return;
+      e.preventDefault();      // handled here: tells the global j / k shortcut (features/shell/Shortcuts.tsx) to stand down
     };
     window.addEventListener("keydown", h);
     return () => window.removeEventListener("keydown", h);
@@ -121,6 +125,9 @@ export default function Chapter() {
 
   const single = divKey === book;
   const anyOpen = allOpen || open.size > 0;
+  // A guided journey (?journey=…&stop=n, the same test as JourneyBar) pins its bar to the bottom edge: the toast below sits above it.
+  const journey = new URLSearchParams(loc.search);
+  const onJourney = !!journey.get("journey") && Number.isFinite(Number.parseInt(journey.get("stop") ?? "", 10));
   return (
     <Page>
       <PageHeader
@@ -151,7 +158,7 @@ export default function Chapter() {
       </div>
 
       {resumed && byId.get(resumed) && (
-        <div role="status" className="fixed inset-x-0 bottom-5 z-30 mx-auto flex w-fit max-w-[92vw] items-center gap-3 rounded-full border border-accent/40 bg-raised px-4 py-2 text-sm shadow-xl">
+        <div role="status" className={cn("fixed inset-x-0 z-30 mx-auto flex w-fit max-w-[92vw] items-center gap-3 rounded-full border border-accent/40 bg-raised px-4 py-2 text-sm shadow-xl", onJourney ? "bottom-20" : "bottom-5")}>
           <span className="text-muted">Resumed at <span className="font-medium tabular-nums text-ink">text {byId.get(resumed)!.label}</span></span>
           <button type="button" onClick={() => { clearPosition(ch.key); setResumed(null); window.scrollTo({ top: 0 }); }} className="inline-flex items-center gap-1 text-accent hover:underline"><RotateCcw className="size-3.5" />Start over</button>
         </div>

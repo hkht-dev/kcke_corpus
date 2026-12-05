@@ -455,8 +455,19 @@ LOW_VALUE_CHUNKS = {"CITATION", "SCRIPTURAL_CITATION", "OTHER", "STORY"}
 _CONTEXTUAL = re.compile(r"\b(?:this|these|the present|the current|here)\b[^?]{0,40}\b(?:class|lecture|letter|segment|verses?|purport|chapter|passage|conversation|talk|section|text|chunk|recit\w*)\b|^(?:which|what) verses?\b", re.I)
 
 
+def fold_family(k):
+    """the family a stray top-level key belongs to: pieces of resumed runs are named {family}_… (concept_nodes_supplement,
+    relationship_records_final, process_chains_PC_002) or …_{family}[_…] (additional_concept_nodes, _resume_relationship_records)"""
+    if k.endswith(_BAD_SUFFIX):
+        return None
+    for f in FAMILIES:
+        if k.startswith(f + "_") or k.endswith("_" + f) or ("_" + f + "_") in k:
+            return f
+    return None
+
+
 def gather(d, st):
-    """family -> list of dict items, folding in resumed-run variants (concept_nodes_supplement…, relationship_records_final, …)"""
+    """family -> list of dict items, folding in the pieces that resumed runs left under other names (see fold_family)"""
     fam = {f: [] for f in FAMILIES}
     for k, v in d.items():
         if not isinstance(k, str):
@@ -464,12 +475,10 @@ def gather(d, st):
         base = None
         if k in fam:
             base = k
-        else:
-            for f in FAMILIES:
-                if k.startswith(f + "_") and not k.endswith(_BAD_SUFFIX):
-                    base = f
-                    st["shape:supplemental_list_folded"] += 1
-                    break
+        elif v and isinstance(v, (list, dict)):       # notes about a family (strings) are not part of it
+            base = fold_family(k)
+            if base:
+                st["shape:supplemental_list_folded"] += 1
         if base is None:
             continue
         if isinstance(v, dict):
@@ -1286,17 +1295,17 @@ def write(path, obj):
 
 
 def du_tree(path):
-    """(sum of file bytes, disk usage as `du` counts it incl. directories, number of files)"""
+    """(sum of file bytes, disk usage the way `du` counts it, number of files). A file counts as whole 4 KB blocks. Directories
+    are MODELLED (ext4: per entry an 8-byte header + the name padded to 4 bytes, blocks about 5/8 full) rather than measured:
+    the real size of a directory depends on the order in which the parallel workers created its files, and measuring it made
+    the catalogue budget — and with it the catalogue contents — differ slightly between two runs on the same input."""
     tb = td = nf = 0
-    for dp, _, fs in os.walk(path):
-        try:
-            td += os.lstat(dp).st_blocks * 512
-        except OSError:
-            pass
+    for dp, ds, fs in os.walk(path):
+        td += disk(max(1, int(1.6 * sum(8 + (len(n.encode("utf-8", "surrogateescape")) + 3) // 4 * 4 for n in ds + fs))))
         for f in fs:
-            st = os.lstat(os.path.join(dp, f))
-            tb += st.st_size
-            td += max(st.st_blocks * 512, disk(st.st_size))
+            sz = os.lstat(os.path.join(dp, f)).st_size
+            tb += sz
+            td += disk(sz)
             nf += 1
     return tb, td, nf
 
@@ -1874,14 +1883,21 @@ def main():
     if os.path.isdir(OUT):
         for sub in ("unit", "concepts", "catalog", "domains"):
             shutil.rmtree(os.path.join(OUT, sub), ignore_errors=True)
+        for f in ("manifest.json", "review.json", "SOURCE.json", "build_report.json"):
+            try:                                         # all four are rewritten below; a leftover would count against the
+                os.remove(os.path.join(OUT, f))          # catalogue budget and make a rebuild in place differ from a fresh one
+            except OSError:
+                pass
     for k in "vltb":
         os.makedirs(os.path.join(OUT, "unit", k), exist_ok=True)
-    tasks.sort(key=lambda t: -len(t[2]))             # big units first so the pool stays balanced
+    tasks.sort(key=lambda t: (-len(t[2]), t[0], t[1]))   # big units first so the pool stays balanced; a total order, so that
+                                                          # two runs on the same input absorb the units in the same sequence
     scale = (args.budget_mb / float(BUDGET_MB)) * (1.6 if args.budget_mode == "bytes" else 1.0)
     A = Agg(1.0 if args.limit else scale)
     done = 0
     with Pool(args.jobs) as pool:
-        for r in pool.imap_unordered(process_unit, tasks, chunksize=8):
+        for r in pool.imap(process_unit, tasks, chunksize=8):    # ordered on purpose: every tie-break downstream (pool pruning,
+                                                                 # question de-duplication, equal scores) is then reproducible
             absorb(A, r, meta)
             done += 1
             if done % 2500 == 0:

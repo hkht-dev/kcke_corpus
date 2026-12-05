@@ -1,13 +1,14 @@
 /* A small concept map of ONE unit: its concepts as dots, joined when they occur in the same part
    (talk segment / chapter part). Laid out once with d3-force (no animation), drawn as SVG so every dot is a
-   real, focusable link to the concept's page. Colour = type family (fixed order, see kgview.ts); a legend and
-   the hover / focus card name the type, so identity never rests on colour alone. */
+   real, focusable link to the concept's page. Hue + shape = type family (see the encoding in kgview.ts); a legend
+   and the hover / focus card name the type, so identity never rests on colour alone. */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { forceCollide, forceLink, forceManyBody, forceSimulation, forceX, forceY, type SimulationLinkDatum, type SimulationNodeDatum } from "d3";
 import { kgTo, type KgKind, type KgPart } from "@/lib/kg";
 import { cn } from "@/lib/cn";
-import { conceptFamily, familiesOf, humanize, partNoun } from "./kgview";
+import { FamilyMark } from "@/features/kg/FamilyMark";
+import { conceptFamily, familiesOf, humanize, markPath, partNoun } from "./kgview";
 import { LABEL } from "./sections";
 
 const MAX_NODES = 40;
@@ -154,9 +155,9 @@ export function ConceptMap({ parts, kind, className }: { parts: KgPart[]; kind: 
               return (
                 <Link key={n.id} to={kgTo.concept(n.id)} aria-label={`${n.label} — ${humanize(n.type).toLowerCase() || "concept"}`}
                   onMouseEnter={() => setHot(n.id)} onMouseLeave={() => setHot(null)} onFocus={() => setHot(n.id)} onBlur={() => setHot(null)}
-                  className="cursor-pointer outline-none [&:focus-visible>circle.mark]:stroke-[var(--ring)]" style={{ opacity: on ? 1 : 0.28, transition: "opacity .15s" }}>
+                  className="cursor-pointer outline-none [&:focus-visible>.mark]:stroke-[var(--ring)]" style={{ opacity: on ? 1 : 0.28, transition: "opacity .15s" }}>
                   <circle cx={n.x} cy={n.y} r={n.r + 9} fill="transparent" />
-                  <circle className="mark" cx={n.x} cy={n.y} r={n.id === hot ? n.r + 1.5 : n.r} fill={fam.css} stroke="var(--surface)" strokeWidth={2} />
+                  <path className="mark" d={markPath(fam.shape, n.id === hot ? n.r + 1.5 : n.r)} transform={`translate(${n.x} ${n.y})`} fill={fam.css} stroke="var(--surface)" strokeWidth={2} strokeLinejoin="round" />
                   {show && (
                     <text x={n.lx} y={n.y + n.r + 12} textAnchor="middle" fontSize={11} fontWeight={n.id === hot ? 600 : 500}
                       fill={n.id === hot ? "var(--ink)" : "var(--muted)"} stroke="var(--surface)" strokeWidth={3} strokeLinejoin="round" paintOrder="stroke" style={{ pointerEvents: "none" }}>
@@ -173,7 +174,7 @@ export function ConceptMap({ parts, kind, className }: { parts: KgPart[]; kind: 
             style={{ left: Math.max(96, Math.min(W - 96, hov.x)), top: Math.max(56, hov.y - hov.r - 8) }}>
             <div className="font-semibold text-ink">{hov.label}</div>
             <div className="mt-0.5 flex items-center gap-1.5 text-muted">
-              <span aria-hidden className={cn("size-2 shrink-0 rounded-full", conceptFamily(hov.type).dot)} />
+              <FamilyMark fam={conceptFamily(hov.type)} size={10} />
               {humanize(hov.type) || "Concept"}{multi && <span className="tabular-nums text-faint">· in {hov.n} of {parts.length} {noun}s</span>}
             </div>
           </div>
@@ -182,7 +183,7 @@ export function ConceptMap({ parts, kind, className }: { parts: KgPart[]; kind: 
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-line px-4 py-3 text-[11px] text-muted sm:px-5">
         {fams.map(({ fam, n }) => (
-          <span key={fam.key} className="inline-flex items-center gap-1.5"><span aria-hidden className={cn("size-2.5 rounded-full", fam.dot)} />{fam.label}<span className="tabular-nums text-faint">{n}</span></span>
+          <span key={fam.key} className="inline-flex items-center gap-1.5"><FamilyMark fam={fam} size={11} />{fam.label}<span className="tabular-nums text-faint">{n}</span></span>
         ))}
         <span className="ml-auto text-faint">Select a dot to open the concept</span>
       </div>

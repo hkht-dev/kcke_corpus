@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, type ComponentType, type ReactNode } from "react";
+import { Component, lazy, Suspense, useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 
 /** Swallows render/load errors of an embedded widget so a broken or half-written neighbour never takes the home page down. */
 export class Boundary extends Component<{ children: ReactNode; fallback?: ReactNode }, { failed: boolean }> {
@@ -33,14 +33,32 @@ function lazyNamed(mods: Record<string, Loader>, name: string): Widget | null {
 
 const OnThisDayLazy = lazyNamed(import.meta.glob("../timeplace/OnThisDay.{ts,tsx}"), "OnThisDay");
 const CorpusPulseLazy = lazyNamed(import.meta.glob("../explore/CorpusPulse.{ts,tsx}"), "CorpusPulse");
+const SongsTeaserLazy = lazyNamed(import.meta.glob("../songs/SongsTeaser.{ts,tsx}"), "SongsTeaser");
+const PipelineTeaserLazy = lazyNamed(import.meta.glob("../pipeline/index.{ts,tsx}"), "PipelineTeaser");
 
 const Skeleton = ({ h }: { h: string }) => <div aria-hidden className={`card animate-pulse bg-raised/40 ${h}`} />;
 
+/** Holds a widget back until its place comes near the viewport: teasers far down the page then cost no code and no data on arrival. */
+function WhenNear({ h, children }: { h: string; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") { setNear(true); return; }
+    const io = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) setNear(true); }, { rootMargin: "600px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return near ? <>{children}</> : <div ref={ref}><Skeleton h={h} /></div>;
+}
+
 type Frame = (widget: ReactNode) => ReactNode;
 /** The optional `frame` (heading, card…) lives inside the boundary, so a missing or crashing widget leaves no empty shell behind. */
-function Embed({ C, h, frame, className }: { C: Widget | null; h: string; frame?: Frame; className?: string }) {
+function Embed({ C, h, frame, className, deferred }: { C: Widget | null; h: string; frame?: Frame; className?: string; deferred?: boolean }) {
   if (!C) return null;
-  const widget = <Suspense fallback={<Skeleton h={h} />}><C className={className} /></Suspense>;
+  const lazyWidget = <Suspense fallback={<Skeleton h={h} />}><C className={className} /></Suspense>;
+  const widget = deferred ? <WhenNear h={h}>{lazyWidget}</WhenNear> : lazyWidget;
   return <Boundary>{frame ? frame(widget) : widget}</Boundary>;
 }
 
@@ -48,3 +66,7 @@ function Embed({ C, h, frame, className }: { C: Widget | null; h: string; frame?
 export const OnThisDayEmbed = (p: { frame?: Frame; className?: string }) => <Embed C={OnThisDayLazy} h="h-64" {...p} />;
 /** `CorpusPulse` from the explore feature — renders nothing if that file is missing or throws. */
 export const CorpusPulseEmbed = (p: { frame?: Frame; className?: string }) => <Embed C={CorpusPulseLazy} h="h-40" {...p} />;
+/** `SongsTeaser` from the songs feature (three songs at random). Its index is large, so it waits until it is nearly in view. */
+export const SongsTeaserEmbed = (p: { frame?: Frame; className?: string }) => <Embed C={SongsTeaserLazy} h="h-56" deferred {...p} />;
+/** `PipelineTeaser` from the pipeline feature (stage 3 → stage 4 coverage) — renders nothing while that feature does not exist. */
+export const PipelineTeaserEmbed = (p: { frame?: Frame; className?: string }) => <Embed C={PipelineTeaserLazy} h="h-80" deferred {...p} />;

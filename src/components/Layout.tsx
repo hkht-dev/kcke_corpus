@@ -95,7 +95,7 @@ export function Layout() {
       <VerseDrawer /><CommandPalette /><Tracker /><SelectionToolbar /><Shortcuts />
       {/* display:contents wrapper: lets the bottom-anchored journey bar clear the mobile tab bar (see index.css) */}
       <div data-above-tabbar className="contents"><JourneyBar /></div>
-      <ScrollRestoration />
+      <ScrollRestoration getKey={(l) => (l.key === "default" ? l.pathname + l.search : l.key)} />
     </div>
   );
 }
