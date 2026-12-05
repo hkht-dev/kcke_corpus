@@ -1,0 +1,4211 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "KRSNA_CH54_IC_002",
+    "source_type": "book_prose",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Prose_Chapter_Complete_Prompt_v1_0",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_chapter_context_used": true,
+      "target_chunk_id": "KRSNA_CH54_IC_002",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "pronoun_resolution",
+        "referent_resolution",
+        "narrative_continuity",
+        "scripture_reference_context",
+        "cross_chunk_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_model_claimed": "claude-opus-4-8",
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "C:\\Users\\User\\AppData\\Local\\Packages\\Claude_pzs8sxrjxfjjc\\LocalCache\\Roaming\\Claude\\claude-code\\2.1.281\\claude.exe",
+    "extraction_corpus": "prose",
+    "source_manifest": "prose_extraction_ready_manifest",
+    "unit_id": "KRSNA_CH54_IC_002",
+    "extracted_at": "2026-10-18T15:07:30"
+  },
+  "source_record": {
+    "source_id": "KRSNA_CH54",
+    "book_code": "KRSNA",
+    "book_title": "Kṛṣṇa, the Supreme Personality of Godhead",
+    "chapter_number": 54,
+    "chapter_title": "54. Pradyumna Born to Kṛṣṇa and Rukmiṇī",
+    "title": "Pradyumna Born to Kṛṣṇa and Rukmiṇī — target chunk KRSNA_CH54_IC_002",
+    "extraction_unit_type": "prose_chunk",
+    "chunk_id": "KRSNA_CH54_IC_002",
+    "chunk_index": 2,
+    "total_chunks": null,
+    "previous_chunk_id": "KRSNA_CH54_IC_001",
+    "next_chunk_id": null,
+    "full_chapter_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_CHUNK_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS CHUNK: KRSNA_CH54_IC_002>>>",
+    "target_marker_end": "<<<END EXTRACT THIS CHUNK: KRSNA_CH54_IC_002>>>",
+    "chapter_topic_refs": [
+      "Śrīmad-Bhāgavatam Canto 10 (Pradyumna's birth and the killing of Śambara)"
+    ],
+    "chunk_discussed_refs": [
+      "Śrīmad-Bhāgavatam (narration of Śrīla Śukadeva Gosvāmī)"
+    ],
+    "prose_content_type": "narrative_pastime",
+    "prose_content_type_confidence_score_percent": 95,
+    "narrative_present": true,
+    "narrative_scope": "continues_from_previous",
+    "book_context_code": "KRSNA",
+    "author_attribution": "A.C. Bhaktivedanta Swami Prabhupada",
+    "section_type": "chapter_conclusion",
+    "date": null,
+    "place": null,
+    "language": "en",
+    "edition_or_collection": "Kṛṣṇa, the Supreme Personality of Godhead (Volume One)",
+    "source_path_or_reference": "KRSNA/Chapter_54/KRSNA_CH54_IC_002",
+    "canonical_source_reference": "Kṛṣṇa, the Supreme Personality of Godhead, Chapter 54, target chunk KRSNA_CH54_IC_002",
+    "raw_text_ref": "KRSNA_CH54_IC_002",
+    "verification_status": "verified",
+    "authority_code": "P0A",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_doctrinal",
+    "can_define_siddhanta": true,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": false,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "unknown",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "prose_chunk",
+    "book_code": "KRSNA",
+    "book_title": "Kṛṣṇa, the Supreme Personality of Godhead",
+    "chapter_number": 54,
+    "chapter_title": "54. Pradyumna Born to Kṛṣṇa and Rukmiṇī",
+    "author_attribution": "A.C. Bhaktivedanta Swami Prabhupada",
+    "chunk_id": "KRSNA_CH54_IC_002",
+    "chunk_index": 2,
+    "boundary_type": "semantic_narrative_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "NOT_AVAILABLE",
+    "char_start": null,
+    "char_end": null,
+    "chunk_text": null,
+    "verse_refs": [],
+    "chunk_discussed_refs": [
+      "Śrīmad-Bhāgavatam (Śukadeva Gosvāmī narration)"
+    ],
+    "target_chunk_basis_type": "narrative_pastime",
+    "target_chunk_basis_refs": [
+      "Śrīmad-Bhāgavatam Canto 10 Pradyumna pastime"
+    ],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [],
+    "chapter_text_ref": "KRSNA_CH54",
+    "paragraphs": [
+      {
+        "paragraph_id": "KRSNA_CH54_IC_002_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "Śambara felt the words of Pradyumna as if they were a kick. ... the fighting between Śambarāsura and Pradyumna began very seriously.",
+        "source_text_reference": "Śambara felt the words of Pradyumna as if they were a kick.",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "KRSNA_CH54_IC_002_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "But Śambarāsura knew the art of mystic powers ... began to shower flowers on him.",
+        "source_text_reference": "But Śambarāsura knew the art of mystic powers and could raise himself in the sky and fight from outer space.",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "KRSNA_CH54_IC_002_P003",
+        "paragraph_number": 3,
+        "paragraph_text_or_pointer": "Pradyumna's wife, Māyāvatī, could travel in outer space ... hide in a different corner of the palace.",
+        "source_text_reference": "Pradyumna's wife, Māyāvatī, could travel in outer space, and therefore they directly reached his father's capital, Dvārakā, by the airways.",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "KRSNA_CH54_IC_002_P004",
+        "paragraph_number": 4,
+        "paragraph_text_or_pointer": "When the women saw, however ... her left arm was trembling.",
+        "source_text_reference": "Simply by intuition, Rukmiṇī could understand that Pradyumna was her own lost son.",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "KRSNA_CH54_IC_002_P005",
+        "paragraph_number": 5,
+        "paragraph_text_or_pointer": "At that very moment, Lord Kṛṣṇa ... What can be more pleasing than this?",
+        "source_text_reference": "At that very moment, Lord Kṛṣṇa, along with His father and mother, Devakī and Vasudeva, appeared on the scene.",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "KRSNA_CH54_IC_002_P006",
+        "paragraph_number": 6,
+        "paragraph_text_or_pointer": "Śrīla Śukadeva Gosvāmī has explained ... mistaken to be Kṛṣṇa even by his mother.",
+        "source_text_reference": "Śrīla Śukadeva Gosvāmī has explained that, in the beginning, all the residents of the palace, who were all mothers and stepmothers of Pradyumna, mistook him to be Kṛṣṇa and were all bashful, infected by the desire for conjugal love.",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "KRSNA_CH54_IC_002_CHUNK",
+      "node_type": "IdeaChunk",
+      "label": "Target prose chunk: battle, death of Śambara, and Pradyumna's return to Dvārakā",
+      "work_id": "KRSNA",
+      "chapter_id": "KRSNA_CH54",
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "parent_node_id": "KRSNA_CH54",
+      "source_text_reference": "Śambara felt the words of Pradyumna as if they were a kick.",
+      "canonical_source_reference": "Kṛṣṇa book, Chapter 54, chunk KRSNA_CH54_IC_002",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 97,
+      "confidence_band": "high",
+      "confidence_reason": "Chunk identity and boundaries are explicit in the run input.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "KRSNA_CH54_IC_002_IC_001",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Śambara felt the words of Pradyumna as if they were a kick. He immediately took his club in his hand and appeared before Pradyumna to fight. In great anger, he began to beat Pradyumna with his club, just as a thunderbolt beats a mountain. The demon was also groaning and making a noise like a thundering cloud. Pradyumna protected himself with his own club, and eventually he struck the demon very severely. In this way, the fighting between Śambarāsura and Pradyumna began very seriously.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "parent_ref": "KRSNA_CH54_IC_002_CHUNK",
+      "parent_paragraph_id": "KRSNA_CH54_IC_002_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "Śambara felt the words of Pradyumna as if they were a kick. ... the fighting between Śambarāsura and Pradyumna began very seriously.",
+      "source_text_reference": "Śambara felt the words of Pradyumna as if they were a kick. He immediately took his club in his hand and appeared before Pradyumna to fight.",
+      "summary": "Insulted, Śambara takes up his club and attacks Pradyumna; Pradyumna defends himself and strikes back severely, and a serious battle begins.",
+      "answers_questions": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "claim_ids": [],
+      "relationship_ids": [
+        "KRSNA_CH54_IC_002_REL_016",
+        "KRSNA_CH54_IC_002_REL_017"
+      ],
+      "process_chain_ids": [
+        "KRSNA_CH54_IC_002_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "KRSNA_CH54_IC_002_STORY_001"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Directly narrated in the target chunk with exact wording.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "KRSNA_CH54_IC_002_IC_002",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "But Śambarāsura knew the art of mystic powers and could raise himself in the sky and fight from outer space. There is another demon of the name Maya, and Śambarāsura learned many mystic powers from him. He thus raised himself high in the sky and began to threw various types of nuclear weapons at the body of Pradyumna.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "parent_ref": "KRSNA_CH54_IC_002_CHUNK",
+      "parent_paragraph_id": "KRSNA_CH54_IC_002_P002",
+      "chunk_sequence_number": 2,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "But Śambarāsura knew the art of mystic powers ... various types of nuclear weapons at the body of Pradyumna.",
+      "source_text_reference": "There is another demon of the name Maya, and Śambarāsura learned many mystic powers from him.",
+      "summary": "Śambarāsura, who learned mystic powers from the demon Maya, rises into the sky and hurls various mystic (nuclear) weapons at Pradyumna.",
+      "answers_questions": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Cosmology"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "claim_ids": [],
+      "relationship_ids": [
+        "KRSNA_CH54_IC_002_REL_002",
+        "KRSNA_CH54_IC_002_REL_018"
+      ],
+      "process_chain_ids": [
+        "KRSNA_CH54_IC_002_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "KRSNA_CH54_IC_002_STORY_001"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Directly narrated in the target chunk.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "KRSNA_CH54_IC_002_IC_003",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "In order to combat the mystic powers of Śambarāsura, Pradyumna remembered another mystic power, known as mahāvidyā, which was different from the black mystic power. The mahāvidyā mystic power is based on the quality of goodness.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "parent_ref": "KRSNA_CH54_IC_002_CHUNK",
+      "parent_paragraph_id": "KRSNA_CH54_IC_002_P002",
+      "chunk_sequence_number": 3,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "In order to combat the mystic powers of Śambarāsura, Pradyumna remembered another mystic power, known as *mahāvidyā,* ... The *mahāvidyā* mystic power is based on the quality of goodness.",
+      "source_text_reference": "The *mahāvidyā* mystic power is based on the quality of goodness.",
+      "summary": "Pradyumna employs mahāvidyā — a mystic power distinct from the 'black' mystic power and based on the quality of goodness — to combat Śambara's powers.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Ontology",
+        "Comparative Philosophy",
+        "Cosmology"
+      ],
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "claim_ids": [
+        "KRSNA_CH54_IC_002_CL_001"
+      ],
+      "relationship_ids": [
+        "KRSNA_CH54_IC_002_REL_004",
+        "KRSNA_CH54_IC_002_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit doctrinal statement that mahāvidyā is based on goodness and distinct from black mystic power.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "KRSNA_CH54_IC_002_IC_004",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Understanding that his enemy was formidable, Śambara took assistance from various kinds of demonic mystic powers belonging to the Guhyakas, the Gandharvas, the Piśācas, the snakes and the Rākṣasas. But although the demon exhibited his mystic powers and took shelter of supernatural strength, Pradyumna was able to counteract his strength and powers by the superior power of mahāvidyā.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "parent_ref": "KRSNA_CH54_IC_002_CHUNK",
+      "parent_paragraph_id": "KRSNA_CH54_IC_002_P002",
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Understanding that his enemy was formidable, Śambara took assistance from various kinds of demonic mystic powers ... Pradyumna was able to counteract his strength and powers by the superior power of *mahāvidyā.*",
+      "source_text_reference": "Pradyumna was able to counteract his strength and powers by the superior power of *mahāvidyā.*",
+      "summary": "Despite Śambara's drawing on demonic mystic powers of the Guhyakas, Gandharvas, Piśācas, snakes and Rākṣasas, Pradyumna counteracts them by the superior power of mahāvidyā.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Ontology",
+        "Comparative Philosophy",
+        "Anthropology of Life Forms"
+      ],
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "claim_ids": [
+        "KRSNA_CH54_IC_002_CL_002"
+      ],
+      "relationship_ids": [
+        "KRSNA_CH54_IC_002_REL_003",
+        "KRSNA_CH54_IC_002_REL_006",
+        "KRSNA_CH54_IC_002_REL_007",
+        "KRSNA_CH54_IC_002_REL_008",
+        "KRSNA_CH54_IC_002_REL_009",
+        "KRSNA_CH54_IC_002_REL_010"
+      ],
+      "process_chain_ids": [
+        "KRSNA_CH54_IC_002_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "KRSNA_CH54_IC_002_STORY_001"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; goodness-based power supersedes the enumerated demonic powers.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "KRSNA_CH54_IC_002_IC_005",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "When Śambarāsura was defeated in every respect, Pradyumna then took his sharpened sword and immediately cut off the demon's head, which was decorated with a helmet and with valuable jewels. When Pradyumna thus killed the demon, all the demigods in the higher planetary systems began to shower flowers on him.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "parent_ref": "KRSNA_CH54_IC_002_CHUNK",
+      "parent_paragraph_id": "KRSNA_CH54_IC_002_P002",
+      "chunk_sequence_number": 5,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "When Śambarāsura was defeated in every respect, Pradyumna then took his sharpened sword and immediately cut off the demon's head ... began to shower flowers on him.",
+      "source_text_reference": "Pradyumna then took his sharpened sword and immediately cut off the demon's head, which was decorated with a helmet and with valuable jewels.",
+      "summary": "Śambara being completely defeated, Pradyumna beheads him with his sword, and the demigods of the higher planets shower flowers upon Pradyumna.",
+      "answers_questions": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "claim_ids": [
+        "KRSNA_CH54_IC_002_CL_003"
+      ],
+      "relationship_ids": [
+        "KRSNA_CH54_IC_002_REL_001"
+      ],
+      "process_chain_ids": [
+        "KRSNA_CH54_IC_002_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "KRSNA_CH54_IC_002_STORY_001"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Directly narrated event with exact wording.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "KRSNA_CH54_IC_002_IC_006",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Pradyumna's wife, Māyāvatī, could travel in outer space, and therefore they directly reached his father's capital, Dvārakā, by the airways. They passed above the palace of Lord Kṛṣṇa and began to come down as a cloud comes down with lightning. The inner section of a palace is known as antaḥpura (private apartments).",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "parent_ref": "KRSNA_CH54_IC_002_CHUNK",
+      "parent_paragraph_id": "KRSNA_CH54_IC_002_P003",
+      "chunk_sequence_number": 6,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Pradyumna's wife, Māyāvatī, could travel in outer space ... The inner section of a palace is known as *antaḥpura* (private apartments).",
+      "source_text_reference": "The inner section of a palace is known as *antaḥpura* (private apartments).",
+      "summary": "Māyāvatī can travel through outer space, so she and Pradyumna reach Dvārakā by air and descend into the palace; the inner section of a palace is called antaḥpura.",
+      "answers_questions": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Philology and Sanskrit Semantics"
+      ],
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "claim_ids": [
+        "KRSNA_CH54_IC_002_CL_005"
+      ],
+      "relationship_ids": [
+        "KRSNA_CH54_IC_002_REL_014",
+        "KRSNA_CH54_IC_002_REL_019",
+        "KRSNA_CH54_IC_002_REL_020"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "KRSNA_CH54_IC_002_STORY_002"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated narrative plus an explicit lexical definition of antaḥpura.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "KRSNA_CH54_IC_002_IC_007",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "When the women saw Pradyumna, dressed in bluish garments, with very long arms, curling hair, beautiful eyes, a smiling reddish face, jewelry and ornaments, they first of all could not recognize him as Pradyumna, a personality different from Kṛṣṇa. They all felt themselves to be very much blessed by the sudden presence of Kṛṣṇa, and they wanted to hide in a different corner of the palace.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "parent_ref": "KRSNA_CH54_IC_002_CHUNK",
+      "parent_paragraph_id": "KRSNA_CH54_IC_002_P003",
+      "chunk_sequence_number": 7,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "When the women saw Pradyumna, dressed in bluish garments ... they wanted to hide in a different corner of the palace.",
+      "source_text_reference": "they first of all could not recognize him as Pradyumna, a personality different from Kṛṣṇa.",
+      "summary": "Because of Pradyumna's beautiful Kṛṣṇa-like appearance, the women of the palace cannot recognize him as distinct from Kṛṣṇa and feel blessed by the sudden presence of 'Kṛṣṇa'.",
+      "answers_questions": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Theology / Bhagavat-tattva"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "claim_ids": [],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "KRSNA_CH54_IC_002_STORY_002"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly narrated; touches Kṛṣṇa-tattva resemblance, hence senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "KRSNA_CH54_IC_002_IC_008",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Among the women was Rukmiṇīdevī ... Simply by intuition, Rukmiṇī could understand that Pradyumna was her own lost son. She could also observe that Pradyumna resembled Lord Kṛṣṇa in every respect. ... as an auspicious sign, her left arm was trembling.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "parent_ref": "KRSNA_CH54_IC_002_CHUNK",
+      "parent_paragraph_id": "KRSNA_CH54_IC_002_P004",
+      "chunk_sequence_number": 8,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "Among the women was Rukmiṇīdevī ... Simply by intuition, Rukmiṇī could understand that Pradyumna was her own lost son. She could also observe that Pradyumna resembled Lord Kṛṣṇa in every respect.",
+      "source_text_reference": "Simply by intuition, Rukmiṇī could understand that Pradyumna was her own lost son.",
+      "summary": "On seeing Pradyumna, Rukmiṇī's maternal affection stirs (milk flows from her breast), and by intuition she recognizes her lost son, observing that he resembles Kṛṣṇa in every respect; her trembling left arm is an auspicious sign.",
+      "answers_questions": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Spiritual Psychology of Love",
+        "Theology / Bhagavat-tattva"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "claim_ids": [
+        "KRSNA_CH54_IC_002_CL_006"
+      ],
+      "relationship_ids": [
+        "KRSNA_CH54_IC_002_REL_011",
+        "KRSNA_CH54_IC_002_REL_021"
+      ],
+      "process_chain_ids": [
+        "KRSNA_CH54_IC_002_PC_002"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "KRSNA_CH54_IC_002_STORY_003"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly narrated; resemblance to Kṛṣṇa is Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "KRSNA_CH54_IC_002_IC_009",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "At that very moment, Lord Kṛṣṇa, along with His father and mother, Devakī and Vasudeva, appeared on the scene. ... by the desire of Lord Śrī Kṛṣṇa, the great sage Nārada also appeared on the scene, and he began to disclose all the incidents ... all of the members of the family ... began to embrace both Pradyumna and his wife Māyāvatī. ... The dead son has come back. What can be more pleasing than this?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "parent_ref": "KRSNA_CH54_IC_002_CHUNK",
+      "parent_paragraph_id": "KRSNA_CH54_IC_002_P005",
+      "chunk_sequence_number": 9,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "At that very moment, Lord Kṛṣṇa ... began to embrace both Pradyumna and his wife Māyāvatī. ... The dead son has come back. What can be more pleasing than this?",
+      "source_text_reference": "However, by the desire of Lord Śrī Kṛṣṇa, the great sage Nārada also appeared on the scene, and he began to disclose all the incidents",
+      "summary": "Kṛṣṇa (who knows everything yet remains silent) appears with Devakī and Vasudeva; by Kṛṣṇa's desire Nārada discloses the whole story, and the family and the citizens of Dvārakā joyfully receive the returned Pradyumna and Māyāvatī.",
+      "answers_questions": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Theology / Bhagavat-tattva"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "claim_ids": [],
+      "relationship_ids": [
+        "KRSNA_CH54_IC_002_REL_022",
+        "KRSNA_CH54_IC_002_REL_023",
+        "KRSNA_CH54_IC_002_REL_024",
+        "KRSNA_CH54_IC_002_REL_025",
+        "KRSNA_CH54_IC_002_REL_027"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "KRSNA_CH54_IC_002_STORY_003"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Directly narrated reunion scene.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "KRSNA_CH54_IC_002_IC_010",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Śrīla Śukadeva Gosvāmī has explained that, in the beginning, all the residents of the palace, who were all mothers and stepmothers of Pradyumna, mistook him to be Kṛṣṇa and were all bashful, infected by the desire for conjugal love. The explanation is that Pradyumna's personal appearance is exactly like Kṛṣṇa's, and he was factually Cupid himself. ... he was mistaken to be Kṛṣṇa even by his mother.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "parent_ref": "KRSNA_CH54_IC_002_CHUNK",
+      "parent_paragraph_id": "KRSNA_CH54_IC_002_P006",
+      "chunk_sequence_number": 10,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Śrīla Śukadeva Gosvāmī has explained ... The explanation is that Pradyumna's personal appearance is exactly like Kṛṣṇa's, and he was factually Cupid himself.",
+      "source_text_reference": "The explanation is that Pradyumna's personal appearance is exactly like Kṛṣṇa's, and he was factually Cupid himself.",
+      "summary": "Śrīla Śukadeva Gosvāmī's explanation: because Pradyumna's bodily features are exactly like Kṛṣṇa's and he was factually Cupid himself, the palace women (his mothers and stepmothers) at first mistook him for Kṛṣṇa, even his own mother.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Spiritual Psychology of Love",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "KRSNA_CH54_IC_002_CL_004"
+      ],
+      "relationship_ids": [
+        "KRSNA_CH54_IC_002_REL_012",
+        "KRSNA_CH54_IC_002_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly attributed explanation; Kṛṣṇa-tattva and conjugal-rasa sensitivity requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "KRSNA_CH54_IC_002_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "scope": "source_unit",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "mahāvidyā",
+      "legacy_transliteration": "mahavidya",
+      "base_form": "mahāvidyā",
+      "english_gloss": "a mystic power based on the quality of goodness, different from (and superior to) the 'black' mystic power",
+      "grammar_note": null,
+      "source_text_reference": "The *mahāvidyā* mystic power is based on the quality of goodness.",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Mahavidya",
+        "Concept_ModeOfGoodness"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Term and its contextual meaning stated explicitly in the chunk.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "term_id": "KRSNA_CH54_IC_002_ST_002",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "scope": "source_unit",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "antaḥpura",
+      "legacy_transliteration": "antahpura",
+      "base_form": "antaḥpura",
+      "english_gloss": "the inner section of a palace; private apartments",
+      "grammar_note": null,
+      "source_text_reference": "The inner section of a palace is known as *antaḥpura* (private apartments).",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Antahpura"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 96,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit in-text definition.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "term_id": "KRSNA_CH54_IC_002_ST_003",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "scope": "source_unit",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "Guhyakas",
+      "legacy_transliteration": "Guhyakas",
+      "base_form": "Guhyaka",
+      "english_gloss": "a class of beings possessing demonic mystic power, from whom Śambara took assistance",
+      "grammar_note": null,
+      "source_text_reference": "belonging to the *Guhyakas,* the *Gandharvas,* the *Piśācas,* the snakes and the *Rākṣasas.*",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Guhyakas"
+      ],
+      "related_sanskrit_terms": [
+        "KRSNA_CH54_IC_002_ST_004",
+        "KRSNA_CH54_IC_002_ST_005",
+        "KRSNA_CH54_IC_002_ST_006"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly in the chunk.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "term_id": "KRSNA_CH54_IC_002_ST_004",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "scope": "source_unit",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "Gandharvas",
+      "legacy_transliteration": "Gandharvas",
+      "base_form": "Gandharva",
+      "english_gloss": "a class of celestial beings whose mystic power Śambara enlisted",
+      "grammar_note": null,
+      "source_text_reference": "the *Gandharvas,* the *Piśācas,* the snakes and the *Rākṣasas.*",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Gandharvas"
+      ],
+      "related_sanskrit_terms": [
+        "KRSNA_CH54_IC_002_ST_003"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly in the chunk.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "term_id": "KRSNA_CH54_IC_002_ST_005",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "scope": "source_unit",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "Piśācas",
+      "legacy_transliteration": "Pisacas",
+      "base_form": "Piśāca",
+      "english_gloss": "a class of ghostly/demonic beings whose mystic power Śambara enlisted",
+      "grammar_note": null,
+      "source_text_reference": "the *Piśācas,* the snakes and the *Rākṣasas.*",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Pisacas"
+      ],
+      "related_sanskrit_terms": [
+        "KRSNA_CH54_IC_002_ST_003"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly in the chunk.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "term_id": "KRSNA_CH54_IC_002_ST_006",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "scope": "source_unit",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "Rākṣasas",
+      "legacy_transliteration": "Raksasas",
+      "base_form": "Rākṣasa",
+      "english_gloss": "a class of man-eating demons whose mystic power Śambara enlisted",
+      "grammar_note": null,
+      "source_text_reference": "the snakes and the *Rākṣasas.*",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Rakshasas"
+      ],
+      "related_sanskrit_terms": [
+        "KRSNA_CH54_IC_002_ST_003"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly in the chunk.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "term_id": "KRSNA_CH54_IC_002_ST_007",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "scope": "source_unit",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "Dvārakā",
+      "legacy_transliteration": "Dvaraka",
+      "base_form": "Dvārakā",
+      "english_gloss": "Kṛṣṇa's capital city; here, Pradyumna's father's capital",
+      "grammar_note": null,
+      "source_text_reference": "they directly reached his father's capital, Dvārakā, by the airways.",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Dvaraka"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly as a place in the chunk.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Pradyumna",
+      "label": "Pradyumna",
+      "type": "person",
+      "aliases": [
+        "Pradyumna"
+      ],
+      "sanskrit_labels": [
+        "Pradyumna"
+      ],
+      "description": "Son of Kṛṣṇa and Rukmiṇī; formerly Cupid; in this chunk he defeats and beheads the demon Śambara and returns to Dvārakā, where he resembles Kṛṣṇa in every respect.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "KRSNA_CH54_IC_002_IC_001",
+        "KRSNA_CH54_IC_002_IC_005",
+        "KRSNA_CH54_IC_002_IC_008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "KRSNA_CH54_IC_002_EV_002",
+        "KRSNA_CH54_IC_002_EV_005"
+      ],
+      "related_process_chain_ids": [
+        "KRSNA_CH54_IC_002_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Pradyumna",
+        "Concept_PradyumnaSonOfKrishna"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Central character of the chunk; tattva status (Viṣṇu-tattva vs jīva-tattva Pradyumna) is sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Sambarasura",
+      "label": "Śambara (Śambarāsura)",
+      "type": "person",
+      "aliases": [
+        "Śambara",
+        "Śambarāsura"
+      ],
+      "sanskrit_labels": [
+        "Śambara",
+        "Śambarāsura"
+      ],
+      "description": "A demon skilled in mystic powers (learned from the demon Maya) who was destined to be killed by Pradyumna; beheaded by Pradyumna in this chunk.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "KRSNA_CH54_IC_002_IC_001",
+        "KRSNA_CH54_IC_002_IC_004",
+        "KRSNA_CH54_IC_002_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "KRSNA_CH54_IC_002_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "KRSNA_CH54_IC_002_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Anthropology of Life Forms"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Sambara",
+        "Concept_Sambarasura"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly named demon antagonist in the chunk.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DemonMaya",
+      "label": "Maya (the demon)",
+      "type": "person",
+      "aliases": [
+        "Maya"
+      ],
+      "sanskrit_labels": [
+        "Maya"
+      ],
+      "description": "A demon from whom Śambarāsura learned many mystic powers.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "KRSNA_CH54_IC_002_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Anthropology of Life Forms"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MayaDanava",
+        "Concept_DemonMaya"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly named in the chunk as the teacher of Śambara's mystic powers.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Mayavati",
+      "label": "Māyāvatī",
+      "type": "person",
+      "aliases": [
+        "Māyāvatī",
+        "Rati"
+      ],
+      "sanskrit_labels": [
+        "Māyāvatī",
+        "Rati"
+      ],
+      "description": "Pradyumna's wife, formerly Rati the wife of Cupid; she can travel through outer space and carries Pradyumna to Dvārakā.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "KRSNA_CH54_IC_002_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Mayavati",
+        "Concept_Rati"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Named in the chunk; identity as former Rati resolved via chapter context, but stated within the target chunk too.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Cupid",
+      "label": "Cupid (Kāmadeva)",
+      "type": "person",
+      "aliases": [
+        "Cupid",
+        "Kāmadeva",
+        "Kāma"
+      ],
+      "sanskrit_labels": [
+        "Kāmadeva"
+      ],
+      "description": "The demigod of lusty desire; Māyāvatī was formerly Rati, his wife; Pradyumna was factually Cupid himself (per the chunk's reference).",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "KRSNA_CH54_IC_002_IC_009",
+        "KRSNA_CH54_IC_002_IC_010"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Kamadeva",
+        "Concept_Cupid"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Referenced in the target chunk (Māyāvatī formerly Rati wife of Cupid; Pradyumna factually Cupid himself).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaSPG",
+      "label": "Kṛṣṇa, the Supreme Personality of Godhead",
+      "type": "theological_entity",
+      "aliases": [
+        "Kṛṣṇa",
+        "Lord Śrī Kṛṣṇa",
+        "Supreme Personality of Godhead"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa"
+      ],
+      "description": "The Supreme Personality of Godhead; Pradyumna's father, whom Pradyumna resembles in every respect; Kṛṣṇa knows everything yet remains silent and by His desire Nārada discloses the incidents.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "KRSNA_CH54_IC_002_IC_007",
+        "KRSNA_CH54_IC_002_IC_008",
+        "KRSNA_CH54_IC_002_IC_009"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "KRSNA_CH54_IC_002_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_SupremePersonalityOfGodhead"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Kṛṣṇa-tattva; central and sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Rukmini",
+      "label": "Rukmiṇī (Rukmiṇīdevī)",
+      "type": "person",
+      "aliases": [
+        "Rukmiṇī",
+        "Rukmiṇīdevī"
+      ],
+      "sanskrit_labels": [
+        "Rukmiṇī"
+      ],
+      "description": "Kṛṣṇa's queen and Pradyumna's mother; by maternal affection and intuition she recognizes the returned Pradyumna as her lost son.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "KRSNA_CH54_IC_002_IC_008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "KRSNA_CH54_IC_002_PC_002"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Spiritual Psychology of Love"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Rukmini"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly; central to the recognition scene.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Devaki",
+      "label": "Devakī",
+      "type": "person",
+      "aliases": [
+        "Devakī"
+      ],
+      "sanskrit_labels": [
+        "Devakī"
+      ],
+      "description": "Kṛṣṇa's mother, who appears with Kṛṣṇa and Vasudeva and embraces the returned Pradyumna.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "KRSNA_CH54_IC_002_IC_009"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Devaki"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly in the reunion scene.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Vasudeva",
+      "label": "Vasudeva",
+      "type": "person",
+      "aliases": [
+        "Vasudeva"
+      ],
+      "sanskrit_labels": [
+        "Vasudeva"
+      ],
+      "description": "Kṛṣṇa's father, who appears with Kṛṣṇa and Devakī and embraces the returned Pradyumna.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "KRSNA_CH54_IC_002_IC_009"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Vasudeva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly in the reunion scene.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Balarama",
+      "label": "Lord Balarāma",
+      "type": "person",
+      "aliases": [
+        "Balarāma",
+        "Lord Balarāma"
+      ],
+      "sanskrit_labels": [
+        "Balarāma"
+      ],
+      "description": "Kṛṣṇa's elder brother, among the family members who embrace the returned Pradyumna and Māyāvatī.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "KRSNA_CH54_IC_002_IC_009"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Balarama"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly among the family.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Narada",
+      "label": "Nārada Muni",
+      "type": "person",
+      "aliases": [
+        "Nārada",
+        "the great sage Nārada"
+      ],
+      "sanskrit_labels": [
+        "Nārada"
+      ],
+      "description": "The great sage who, by Kṛṣṇa's desire, appears and discloses all the incidents of Pradyumna's disappearance and return.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "KRSNA_CH54_IC_002_IC_009"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Narada"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly as disclosing the incidents.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SukadevaGosvami",
+      "label": "Śrīla Śukadeva Gosvāmī",
+      "type": "person",
+      "aliases": [
+        "Śukadeva Gosvāmī",
+        "Śrīla Śukadeva Gosvāmī"
+      ],
+      "sanskrit_labels": [
+        "Śukadeva Gosvāmī"
+      ],
+      "description": "The narrator of Śrīmad-Bhāgavatam, cited in this chunk as having explained why the palace women mistook Pradyumna for Kṛṣṇa.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "KRSNA_CH54_IC_002_IC_010"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "KRSNA_CH54_IC_002_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SukadevaGosvami"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly named as the source of the concluding explanation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Mahavidya",
+      "label": "mahāvidyā (mystic power in goodness)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "mahāvidyā",
+        "mahavidya"
+      ],
+      "sanskrit_labels": [
+        "mahāvidyā"
+      ],
+      "description": "A mystic power based on the quality of goodness, different from and superior to the 'black' (demonic) mystic power; by it Pradyumna counteracts Śambara's powers.",
+      "canonical_definition": "A mystic power based on the quality of goodness.",
+      "definition_source_refs": [
+        "KRSNA_CH54_IC_002_IC_003"
+      ],
+      "source_occurrence_refs": [
+        "KRSNA_CH54_IC_002_IC_003",
+        "KRSNA_CH54_IC_002_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "KRSNA_CH54_IC_002_ST_001"
+      ],
+      "defined_by_claim_ids": [
+        "KRSNA_CH54_IC_002_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "KRSNA_CH54_IC_002_EV_001"
+      ],
+      "related_process_chain_ids": [
+        "KRSNA_CH54_IC_002_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Cosmology",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Mahavidya"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term and its definition stated explicitly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BlackMysticPower",
+      "label": "black (demonic) mystic power",
+      "type": "domain_concept",
+      "aliases": [
+        "black mystic power",
+        "demonic mystic power"
+      ],
+      "sanskrit_labels": [],
+      "description": "Mystic power of the demonic/lower order, contrasted with mahāvidyā which is based on goodness; employed by Śambara with the help of the Guhyakas, Gandharvas, Piśācas, snakes and Rākṣasas.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "KRSNA_CH54_IC_002_IC_003",
+        "KRSNA_CH54_IC_002_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "KRSNA_CH54_IC_002_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Comparative Philosophy",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BlackMysticPower",
+        "Concept_DemonicMysticPower"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly contrasted with mahāvidyā in the chunk.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ModeOfGoodness",
+      "label": "the quality of goodness",
+      "type": "ontological_entity",
+      "aliases": [
+        "quality of goodness",
+        "mode of goodness",
+        "sattva-guṇa"
+      ],
+      "sanskrit_labels": [
+        "sattva-guṇa"
+      ],
+      "description": "The quality (mode) of goodness, upon which the mahāvidyā mystic power is based.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "KRSNA_CH54_IC_002_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "KRSNA_CH54_IC_002_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ModeOfGoodness",
+        "Concept_Sattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Named as the basis of mahāvidyā; mapping to sattva-guṇa is an inference flagged as a merge candidate.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Antahpura",
+      "label": "antaḥpura (private apartments)",
+      "type": "domain_concept",
+      "aliases": [
+        "antaḥpura",
+        "private apartments",
+        "inner section of a palace"
+      ],
+      "sanskrit_labels": [
+        "antaḥpura"
+      ],
+      "description": "The inner section of a palace; the private apartments where the women reside.",
+      "canonical_definition": "The inner section of a palace (private apartments).",
+      "definition_source_refs": [
+        "KRSNA_CH54_IC_002_IC_006"
+      ],
+      "source_occurrence_refs": [
+        "KRSNA_CH54_IC_002_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "KRSNA_CH54_IC_002_ST_002"
+      ],
+      "defined_by_claim_ids": [
+        "KRSNA_CH54_IC_002_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "KRSNA_CH54_IC_002_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Antahpura"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit lexical definition.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Dvaraka",
+      "label": "Dvārakā",
+      "type": "place",
+      "aliases": [
+        "Dvārakā"
+      ],
+      "sanskrit_labels": [
+        "Dvārakā"
+      ],
+      "description": "Kṛṣṇa's capital city, Pradyumna's father's capital, to which Pradyumna and Māyāvatī travel by air.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "KRSNA_CH54_IC_002_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "KRSNA_CH54_IC_002_ST_007"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Dvaraka"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly as a place.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ConjugalLove",
+      "label": "desire for conjugal love",
+      "type": "state",
+      "aliases": [
+        "conjugal love",
+        "desire for conjugal love"
+      ],
+      "sanskrit_labels": [],
+      "description": "The mood of conjugal attraction; the palace women, mistaking Pradyumna for Kṛṣṇa, became bashful, 'infected by the desire for conjugal love' — a rasa-sensitive point.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "KRSNA_CH54_IC_002_IC_010"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "KRSNA_CH54_IC_002_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Aesthetics and Divine Art"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ConjugalLove",
+        "Concept_MadhuryaRasa"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Rasa-sensitive topic; must carry senior review wherever it appears.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Guhyakas",
+      "label": "Guhyakas",
+      "type": "ontological_entity",
+      "aliases": [
+        "Guhyakas"
+      ],
+      "sanskrit_labels": [
+        "Guhyaka"
+      ],
+      "description": "A class of beings possessing demonic mystic power from whom Śambara took assistance.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "KRSNA_CH54_IC_002_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "KRSNA_CH54_IC_002_ST_003"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Guhyakas"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Enumerated explicitly as a source of demonic mystic power.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Gandharvas",
+      "label": "Gandharvas",
+      "type": "ontological_entity",
+      "aliases": [
+        "Gandharvas"
+      ],
+      "sanskrit_labels": [
+        "Gandharva"
+      ],
+      "description": "A class of celestial beings whose mystic power Śambara enlisted against Pradyumna.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "KRSNA_CH54_IC_002_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "KRSNA_CH54_IC_002_ST_004"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Gandharvas"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Enumerated explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Pisacas",
+      "label": "Piśācas",
+      "type": "ontological_entity",
+      "aliases": [
+        "Piśācas"
+      ],
+      "sanskrit_labels": [
+        "Piśāca"
+      ],
+      "description": "A class of ghostly/demonic beings whose mystic power Śambara enlisted against Pradyumna.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "KRSNA_CH54_IC_002_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "KRSNA_CH54_IC_002_ST_005"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Pisacas"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Enumerated explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Snakes",
+      "label": "the snakes (serpents)",
+      "type": "ontological_entity",
+      "aliases": [
+        "snakes",
+        "serpents"
+      ],
+      "sanskrit_labels": [],
+      "description": "Serpents whose demonic mystic power Śambara enlisted against Pradyumna.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "KRSNA_CH54_IC_002_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Anthropology of Life Forms"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Snakes",
+        "Concept_Serpents"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Enumerated explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Rakshasas",
+      "label": "Rākṣasas",
+      "type": "ontological_entity",
+      "aliases": [
+        "Rākṣasas"
+      ],
+      "sanskrit_labels": [
+        "Rākṣasa"
+      ],
+      "description": "A class of man-eating demons whose mystic power Śambara enlisted against Pradyumna.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "KRSNA_CH54_IC_002_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "KRSNA_CH54_IC_002_ST_006"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Rakshasas"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Enumerated explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "KRSNA_CH54_IC_002_CL_001",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The mahāvidyā mystic power is based on the quality of goodness.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "claim_text": "The mystic power called mahāvidyā is based on the quality of goodness and is different from (and superior to) the black, demonic mystic power.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "The *mahāvidyā* mystic power is based on the quality of goodness.",
+      "basis_chunk_ids": [
+        "KRSNA_CH54_IC_002_IC_003"
+      ],
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "evidence_ids": [
+        "KRSNA_CH54_IC_002_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Comparative Philosophy",
+        "Cosmology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit doctrinal statement in the chunk.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "KRSNA_CH54_IC_002_CL_002",
+      "claim_scope": "source_unit",
+      "original_claim_text_or_pointer": "Pradyumna was able to counteract his strength and powers by the superior power of mahāvidyā.",
+      "original_text_language_code": "en",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "claim_text": "Though Śambara exhibited demonic mystic powers drawn from the Guhyakas, Gandharvas, Piśācas, snakes and Rākṣasas, Pradyumna counteracted them by the superior power of mahāvidyā.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "Pradyumna was able to counteract his strength and powers by the superior power of *mahāvidyā.*",
+      "basis_chunk_ids": [
+        "KRSNA_CH54_IC_002_IC_004"
+      ],
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "evidence_ids": [
+        "KRSNA_CH54_IC_002_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "KRSNA_CH54_IC_002_CL_003",
+      "claim_scope": "source_unit",
+      "original_claim_text_or_pointer": "Pradyumna then took his sharpened sword and immediately cut off the demon's head.",
+      "original_text_language_code": "en",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "claim_text": "When Śambara was completely defeated, Pradyumna beheaded him with his sharpened sword, and the demigods of the higher planets showered flowers on Pradyumna.",
+      "claim_type": "historical",
+      "source_text_reference": "Pradyumna then took his sharpened sword and immediately cut off the demon's head, which was decorated with a helmet and with valuable jewels.",
+      "basis_chunk_ids": [
+        "KRSNA_CH54_IC_002_IC_005"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "KRSNA_CH54_IC_002_EV_002"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Directly narrated event.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "KRSNA_CH54_IC_002_CL_004",
+      "claim_scope": "source_unit",
+      "original_claim_text_or_pointer": "The explanation is that Pradyumna's personal appearance is exactly like Kṛṣṇa's, and he was factually Cupid himself.",
+      "original_text_language_code": "en",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "claim_text": "As Śrīla Śukadeva Gosvāmī explains, Pradyumna's personal appearance is exactly like Kṛṣṇa's, and he was factually Cupid himself; therefore the palace women (even his own mother) at first mistook him for Kṛṣṇa.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "The explanation is that Pradyumna's personal appearance is exactly like Kṛṣṇa's, and he was factually Cupid himself.",
+      "basis_chunk_ids": [
+        "KRSNA_CH54_IC_002_IC_010"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "KRSNA_CH54_IC_002_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly attributed to Śukadeva Gosvāmī; Kṛṣṇa-tattva and conjugal-rasa sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "KRSNA_CH54_IC_002_CL_005",
+      "claim_scope": "source_unit",
+      "original_claim_text_or_pointer": "The inner section of a palace is known as antaḥpura (private apartments).",
+      "original_text_language_code": "en",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "claim_text": "The inner section of a palace is known as antaḥpura, i.e. the private apartments.",
+      "claim_type": "lexical",
+      "source_text_reference": "The inner section of a palace is known as *antaḥpura* (private apartments).",
+      "basis_chunk_ids": [
+        "KRSNA_CH54_IC_002_IC_006"
+      ],
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "evidence_ids": [
+        "KRSNA_CH54_IC_002_EV_004"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 96,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit lexical definition.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "KRSNA_CH54_IC_002_CL_006",
+      "claim_scope": "source_unit",
+      "original_claim_text_or_pointer": "She could also observe that Pradyumna resembled Lord Kṛṣṇa in every respect.",
+      "original_text_language_code": "en",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "claim_text": "Pradyumna resembled Lord Kṛṣṇa in every respect, having acquired all the symptoms of Kṛṣṇa.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "She could also observe that Pradyumna resembled Lord Kṛṣṇa in every respect.",
+      "basis_chunk_ids": [
+        "KRSNA_CH54_IC_002_IC_008"
+      ],
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "evidence_ids": [
+        "KRSNA_CH54_IC_002_EV_005"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; Kṛṣṇa-tattva resemblance is sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "KRSNA_CH54_IC_002_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "source_node_id": "Concept_Pradyumna",
+      "source_node_type": "concept_person",
+      "relationship_type": "KILLS",
+      "target_node_id": "Concept_Sambarasura",
+      "target_node_type": "concept_person",
+      "source_text_reference": "Pradyumna then took his sharpened sword and immediately cut off the demon's head, which was decorated with a helmet and with valuable jewels.",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "KRSNA_CH54_IC_002_EV_002"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "KRSNA_CH54_IC_002_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "source_node_id": "Concept_Sambarasura",
+      "source_node_type": "concept_person",
+      "relationship_type": "LEARNED_FROM",
+      "target_node_id": "Concept_DemonMaya",
+      "target_node_type": "concept_person",
+      "source_text_reference": "There is another demon of the name Maya, and Śambarāsura learned many mystic powers from him.",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "KRSNA_CH54_IC_002_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "source_node_id": "Concept_Pradyumna",
+      "source_node_type": "concept_person",
+      "relationship_type": "USES",
+      "target_node_id": "Concept_Mahavidya",
+      "target_node_type": "sanskrit_concept",
+      "source_text_reference": "Pradyumna was able to counteract his strength and powers by the superior power of *mahāvidyā.*",
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "evidence_ids": [
+        "KRSNA_CH54_IC_002_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "KRSNA_CH54_IC_002_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "source_node_id": "Concept_Mahavidya",
+      "source_node_type": "sanskrit_concept",
+      "relationship_type": "BASED_ON",
+      "target_node_id": "Concept_ModeOfGoodness",
+      "target_node_type": "ontological_entity",
+      "source_text_reference": "The *mahāvidyā* mystic power is based on the quality of goodness.",
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "evidence_ids": [
+        "KRSNA_CH54_IC_002_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "KRSNA_CH54_IC_002_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "source_node_id": "Concept_Mahavidya",
+      "source_node_type": "sanskrit_concept",
+      "relationship_type": "COUNTERACTS",
+      "target_node_id": "Concept_BlackMysticPower",
+      "target_node_type": "domain_concept",
+      "source_text_reference": "known as *mahāvidyā,* which was different from the black mystic power.",
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "evidence_ids": [
+        "KRSNA_CH54_IC_002_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Stated that mahāvidyā is superior to and distinct from black mystic power and overcame it.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "KRSNA_CH54_IC_002_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "source_node_id": "Concept_Sambarasura",
+      "source_node_type": "concept_person",
+      "relationship_type": "TOOK_ASSISTANCE_FROM",
+      "target_node_id": "Concept_Guhyakas",
+      "target_node_type": "ontological_entity",
+      "source_text_reference": "Śambara took assistance from various kinds of demonic mystic powers belonging to the *Guhyakas,*",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Enumerated explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Enumerable collective expanded per rule 5a.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "KRSNA_CH54_IC_002_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "source_node_id": "Concept_Sambarasura",
+      "source_node_type": "concept_person",
+      "relationship_type": "TOOK_ASSISTANCE_FROM",
+      "target_node_id": "Concept_Gandharvas",
+      "target_node_type": "ontological_entity",
+      "source_text_reference": "the *Gandharvas,*",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Enumerated explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Enumerable collective expanded per rule 5a.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "KRSNA_CH54_IC_002_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "source_node_id": "Concept_Sambarasura",
+      "source_node_type": "concept_person",
+      "relationship_type": "TOOK_ASSISTANCE_FROM",
+      "target_node_id": "Concept_Pisacas",
+      "target_node_type": "ontological_entity",
+      "source_text_reference": "the *Piśācas,*",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Enumerated explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Enumerable collective expanded per rule 5a.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "KRSNA_CH54_IC_002_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "source_node_id": "Concept_Sambarasura",
+      "source_node_type": "concept_person",
+      "relationship_type": "TOOK_ASSISTANCE_FROM",
+      "target_node_id": "Concept_Snakes",
+      "target_node_type": "ontological_entity",
+      "source_text_reference": "the snakes and the *Rākṣasas.*",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Enumerated explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Enumerable collective expanded per rule 5a.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "KRSNA_CH54_IC_002_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "source_node_id": "Concept_Sambarasura",
+      "source_node_type": "concept_person",
+      "relationship_type": "TOOK_ASSISTANCE_FROM",
+      "target_node_id": "Concept_Rakshasas",
+      "target_node_type": "ontological_entity",
+      "source_text_reference": "the snakes and the *Rākṣasas.*",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Enumerated explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Enumerable collective expanded per rule 5a.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "KRSNA_CH54_IC_002_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "source_node_id": "Concept_Pradyumna",
+      "source_node_type": "concept_person",
+      "relationship_type": "RESEMBLES",
+      "target_node_id": "Concept_KrishnaSPG",
+      "target_node_type": "theological_entity",
+      "source_text_reference": "She could also observe that Pradyumna resembled Lord Kṛṣṇa in every respect.",
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "evidence_ids": [
+        "KRSNA_CH54_IC_002_EV_005"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "KRSNA_CH54_IC_002_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "source_node_id": "Concept_SukadevaGosvami",
+      "source_node_type": "concept_person",
+      "relationship_type": "EXPLAINS",
+      "target_node_id": "KRSNA_CH54_IC_002_CL_004",
+      "target_node_type": "claim",
+      "source_text_reference": "Śrīla Śukadeva Gosvāmī has explained that, in the beginning, all the residents of the palace, who were all mothers and stepmothers of Pradyumna, mistook him to be Kṛṣṇa",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "KRSNA_CH54_IC_002_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 89,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit attribution of the explanation to Śukadeva Gosvāmī.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "KRSNA_CH54_IC_002_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "source_node_id": "KRSNA_CH54_IC_002_CIT_001",
+      "source_node_type": "scriptural_source_node",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "KRSNA_CH54_IC_002_CL_004",
+      "target_node_type": "claim",
+      "source_text_reference": "Śrīla Śukadeva Gosvāmī has explained that, in the beginning, all the residents of the palace ... mistook him to be Kṛṣṇa and were all bashful, infected by the desire for conjugal love.",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "KRSNA_CH54_IC_002_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Citation occurrence supports the attributed claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "KRSNA_CH54_IC_002_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "source_node_id": "Concept_Antahpura",
+      "source_node_type": "domain_concept",
+      "relationship_type": "DEFINED_BY",
+      "target_node_id": "KRSNA_CH54_IC_002_IC_006",
+      "target_node_type": "semantic_chunk",
+      "source_text_reference": "The inner section of a palace is known as *antaḥpura* (private apartments).",
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "evidence_ids": [
+        "KRSNA_CH54_IC_002_EV_004"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit definition in the idea chunk.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "KRSNA_CH54_IC_002_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "source_node_id": "Concept_Mayavati",
+      "source_node_type": "concept_person",
+      "relationship_type": "FORMER_WIFE_OF",
+      "target_node_id": "Concept_Cupid",
+      "target_node_type": "concept_person",
+      "source_text_reference": "his wife Māyāvatī, who formerly had been Rati, the wife of Cupid.",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Stated directly in the chunk.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "KRSNA_CH54_IC_002_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "source_node_id": "KRSNA_CH54_IC_002_STORY_001",
+      "source_node_type": "story_or_event",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Pradyumna",
+      "target_node_type": "concept_person",
+      "source_text_reference": "the fighting between Śambarāsura and Pradyumna began very seriously.",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Pradyumna is a protagonist of the battle narrative.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "KRSNA_CH54_IC_002_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "source_node_id": "KRSNA_CH54_IC_002_STORY_001",
+      "source_node_type": "story_or_event",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Sambarasura",
+      "target_node_type": "concept_person",
+      "source_text_reference": "the fighting between Śambarāsura and Pradyumna began very seriously.",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Śambara is the antagonist of the battle narrative.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "KRSNA_CH54_IC_002_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "source_node_id": "KRSNA_CH54_IC_002_STORY_001",
+      "source_node_type": "story_or_event",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_DemonMaya",
+      "target_node_type": "concept_person",
+      "source_text_reference": "There is another demon of the name Maya, and Śambarāsura learned many mystic powers from him.",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Maya is referenced as a figure within the battle narrative.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "KRSNA_CH54_IC_002_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "source_node_id": "KRSNA_CH54_IC_002_STORY_002",
+      "source_node_type": "story_or_event",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Mayavati",
+      "target_node_type": "concept_person",
+      "source_text_reference": "Pradyumna's wife, Māyāvatī, could travel in outer space, and therefore they directly reached his father's capital, Dvārakā, by the airways.",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Māyāvatī is a character in the return narrative.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "KRSNA_CH54_IC_002_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "source_node_id": "KRSNA_CH54_IC_002_STORY_002",
+      "source_node_type": "story_or_event",
+      "relationship_type": "HAS_PLACE",
+      "target_node_id": "Concept_Dvaraka",
+      "target_node_type": "place",
+      "source_text_reference": "they directly reached his father's capital, Dvārakā, by the airways.",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Dvārakā is the setting of the return narrative.",
+      "review_priority": "P3_LOW"
+    },
+    {
+      "relationship_id": "KRSNA_CH54_IC_002_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "source_node_id": "KRSNA_CH54_IC_002_STORY_002",
+      "source_node_type": "story_or_event",
+      "relationship_type": "HAS_PLACE",
+      "target_node_id": "Concept_Dvaraka",
+      "target_node_type": "place",
+      "source_text_reference": "they directly reached his father's capital, Dvārakā, by the airways.",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Dvārakā is the setting of the return narrative.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "KRSNA_CH54_IC_002_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "source_node_id": "KRSNA_CH54_IC_002_STORY_003",
+      "source_node_type": "story_or_event",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Rukmini",
+      "target_node_type": "concept_person",
+      "source_text_reference": "Simply by intuition, Rukmiṇī could understand that Pradyumna was her own lost son.",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Rukmiṇī is central to the recognition narrative.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "KRSNA_CH54_IC_002_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "source_node_id": "KRSNA_CH54_IC_002_STORY_003",
+      "source_node_type": "story_or_event",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Devaki",
+      "target_node_type": "concept_person",
+      "source_text_reference": "along with His father and mother, Devakī and Vasudeva, appeared on the scene.",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Devakī is a named participant in the reunion.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "KRSNA_CH54_IC_002_REL_023",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "source_node_id": "KRSNA_CH54_IC_002_STORY_003",
+      "source_node_type": "story_or_event",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Vasudeva",
+      "target_node_type": "concept_person",
+      "source_text_reference": "along with His father and mother, Devakī and Vasudeva, appeared on the scene.",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Vasudeva is a named participant in the reunion.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "KRSNA_CH54_IC_002_REL_024",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "source_node_id": "KRSNA_CH54_IC_002_STORY_003",
+      "source_node_type": "story_or_event",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Balarama",
+      "target_node_type": "concept_person",
+      "source_text_reference": "all of the members of the family—Devakī, Vasudeva, Lord Śrī Kṛṣṇa, Lord Balarāma, and Rukmiṇī and all the women of the family—began to embrace both Pradyumna and his wife Māyāvatī.",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Balarāma is a named participant in the reunion.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "KRSNA_CH54_IC_002_REL_025",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "source_node_id": "KRSNA_CH54_IC_002_STORY_003",
+      "source_node_type": "story_or_event",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Narada",
+      "target_node_type": "concept_person",
+      "source_text_reference": "by the desire of Lord Śrī Kṛṣṇa, the great sage Nārada also appeared on the scene, and he began to disclose all the incidents",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Epistemology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Nārada discloses the incidents in this narrative.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "KRSNA_CH54_IC_002_REL_026",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "source_node_id": "KRSNA_CH54_IC_002_STORY_003",
+      "source_node_type": "story_or_event",
+      "relationship_type": "LINKED_TO_CONCEPT",
+      "target_node_id": "Concept_ConjugalLove",
+      "target_node_type": "state",
+      "source_text_reference": "mistook him to be Kṛṣṇa and were all bashful, infected by the desire for conjugal love.",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "KRSNA_CH54_IC_002_EV_003"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Rasa-sensitive point stated in the chunk; links the recognition narrative to conjugal-love mood.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "KRSNA_CH54_IC_002_REL_027",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "source_node_id": "KRSNA_CH54_IC_002_STORY_003",
+      "source_node_type": "story_or_event",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_KrishnaSPG",
+      "target_node_type": "theological_entity",
+      "source_text_reference": "At that very moment, Lord Kṛṣṇa, along with His father and mother, Devakī and Vasudeva, appeared on the scene. Kṛṣṇa, the Supreme Personality of Godhead, could understand everything, yet in that situation He remained silent.",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Kṛṣṇa is a named participant in the reunion.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "KRSNA_CH54_IC_002_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "The *mahāvidyā* mystic power is based on the quality of goodness.",
+      "canonical_source_reference": "Kṛṣṇa book, Ch. 54, chunk KRSNA_CH54_IC_002",
+      "raw_text_pointer": "KRSNA_CH54_IC_002_P002",
+      "short_evidence_phrase": "mahāvidyā is based on the quality of goodness",
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring of the target chunk.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "KRSNA_CH54_IC_002_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "Pradyumna then took his sharpened sword and immediately cut off the demon's head, which was decorated with a helmet and with valuable jewels.",
+      "canonical_source_reference": "Kṛṣṇa book, Ch. 54, chunk KRSNA_CH54_IC_002",
+      "raw_text_pointer": "KRSNA_CH54_IC_002_P002",
+      "short_evidence_phrase": "Pradyumna cut off the demon's head",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring of the target chunk.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "KRSNA_CH54_IC_002_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "Śrīla Śukadeva Gosvāmī has explained that, in the beginning, all the residents of the palace, who were all mothers and stepmothers of Pradyumna, mistook him to be Kṛṣṇa and were all bashful, infected by the desire for conjugal love.",
+      "canonical_source_reference": "Kṛṣṇa book, Ch. 54, chunk KRSNA_CH54_IC_002 (citing Śukadeva Gosvāmī / Śrīmad-Bhāgavatam)",
+      "raw_text_pointer": "KRSNA_CH54_IC_002_P006",
+      "short_evidence_phrase": "Śukadeva Gosvāmī's explanation of the mistaken identity",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 89,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring; carries Kṛṣṇa-tattva and conjugal-rasa sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "KRSNA_CH54_IC_002_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "The inner section of a palace is known as *antaḥpura* (private apartments).",
+      "canonical_source_reference": "Kṛṣṇa book, Ch. 54, chunk KRSNA_CH54_IC_002",
+      "raw_text_pointer": "KRSNA_CH54_IC_002_P003",
+      "short_evidence_phrase": "antaḥpura = inner section / private apartments",
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 96,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring of the target chunk.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "KRSNA_CH54_IC_002_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "She could also observe that Pradyumna resembled Lord Kṛṣṇa in every respect.",
+      "canonical_source_reference": "Kṛṣṇa book, Ch. 54, chunk KRSNA_CH54_IC_002",
+      "raw_text_pointer": "KRSNA_CH54_IC_002_P004",
+      "short_evidence_phrase": "Pradyumna resembled Kṛṣṇa in every respect",
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 91,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "KRSNA_CH54_IC_002_CIT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "citation_scope": "source_unit",
+      "source_name": "Śrīmad-Bhāgavatam (narration of Śrīla Śukadeva Gosvāmī)",
+      "source_reference": "Śrīmad-Bhāgavatam, Canto 10 (Pradyumna pastime); specific verse not cited in this chunk",
+      "citation_text_or_pointer": "KRSNA_CH54_IC_002_P006",
+      "quoted_text_as_appears": "Śrīla Śukadeva Gosvāmī has explained that, in the beginning, all the residents of the palace, who were all mothers and stepmothers of Pradyumna, mistook him to be Kṛṣṇa and were all bashful, infected by the desire for conjugal love.",
+      "quoted_text_iast": null,
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Śrīla Śukadeva Gosvāmī has explained that",
+      "appears_in_paragraph_id": "KRSNA_CH54_IC_002_P006",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "paraphrase",
+      "quoted_or_referenced_by_node_ids": [
+        "KRSNA_CH54_IC_002_IC_010"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "KRSNA_CH54_IC_002_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_SukadevaGosvami",
+        "Concept_Pradyumna",
+        "Concept_KrishnaSPG",
+        "Concept_ConjugalLove"
+      ],
+      "normalized_reference_candidate": "SB_10 (Pradyumna episode; exact verse to be verified)",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Śukadeva Gosvāmī (narrator of Śrīmad-Bhāgavatam)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "en",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": null,
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam (Canto 10)",
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 55,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "Śrīla Śukadeva Gosvāmī has explained that, in the beginning, all the residents of the palace, who were all mothers and stepmothers of Pradyumna, mistook him to be Kṛṣṇa and were all bashful, infected by the desire for conjugal love.",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly attributed to Śukadeva Gosvāmī, but it is a paraphrased reference with no verse number quoted; exact SB passage must be verified.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "quoting_context_authority_code": "P0A",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "KRSNA_CH54_IC_002_ANALOGY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "scope": "source_unit",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Club-blow like a thunderbolt beating a mountain",
+      "source_domain": "thunderbolt striking a mountain",
+      "target_domain": "Śambara beating Pradyumna with his club",
+      "analogy_summary": "Śambara's furious club attack on Pradyumna is compared to a thunderbolt beating a mountain, conveying the force of the blows.",
+      "illustrates_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_Pradyumna",
+        "Concept_Sambarasura"
+      ],
+      "source_text_reference": "In great anger, he began to beat Pradyumna with his club, just as a thunderbolt beats a mountain.",
+      "limitations": "A descriptive intensity comparison only; Pradyumna (like a mountain) is unmoved, but the figure is not meant to establish any ontological identity.",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit simile in the chunk.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "analogy_id": "KRSNA_CH54_IC_002_ANALOGY_002",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "scope": "source_unit",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Demon groaning like a thundering cloud",
+      "source_domain": "a thundering cloud",
+      "target_domain": "Śambara groaning in battle",
+      "analogy_summary": "The demon's groaning and roaring in the fight is likened to the noise of a thundering cloud.",
+      "illustrates_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_Sambarasura"
+      ],
+      "source_text_reference": "The demon was also groaning and making a noise like a thundering cloud.",
+      "limitations": "Purely a descriptive sound comparison.",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit simile in the chunk.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "analogy_id": "KRSNA_CH54_IC_002_ANALOGY_003",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "scope": "source_unit",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Descent like a cloud coming down with lightning",
+      "source_domain": "a cloud descending with lightning",
+      "target_domain": "Pradyumna and Māyāvatī descending onto the palace",
+      "analogy_summary": "Pradyumna and Māyāvatī's aerial descent onto the palace is compared to a cloud coming down with lightning — Māyāvatī being the lightning beside the dark-garbed Pradyumna.",
+      "illustrates_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_Pradyumna",
+        "Concept_Mayavati"
+      ],
+      "source_text_reference": "They passed above the palace of Lord Kṛṣṇa and began to come down as a cloud comes down with lightning.",
+      "limitations": "A poetic visual comparison for their descent; not a doctrinal statement.",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 89,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit simile in the chunk.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "refuted_views": [],
+  "process_chains": [
+    {
+      "process_chain_id": "KRSNA_CH54_IC_002_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "process_chain_scope": "source_unit",
+      "title": "The battle leading to Śambara's defeat and death",
+      "process_type": "causal_sequence",
+      "source_text_reference": "In this way, the fighting between Śambarāsura and Pradyumna began very seriously.",
+      "central_claim_id": "KRSNA_CH54_IC_002_CL_002",
+      "related_concept_ids": [
+        "Concept_Pradyumna",
+        "Concept_Sambarasura",
+        "Concept_Mahavidya",
+        "Concept_BlackMysticPower"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Ontology",
+        "Comparative Philosophy"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "KRSNA_CH54_IC_002_PC_001_STEP_001",
+          "step_label": "Śambara attacks with his club",
+          "step_description": "Insulted, Śambara takes his club and in great anger beats Pradyumna.",
+          "source_text_reference": "In great anger, he began to beat Pradyumna with his club, just as a thunderbolt beats a mountain.",
+          "related_concept_ids": [
+            "Concept_Sambarasura"
+          ],
+          "leads_to_step_id": "KRSNA_CH54_IC_002_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "KRSNA_CH54_IC_002_PC_001_STEP_002",
+          "step_label": "Pradyumna defends and strikes back",
+          "step_description": "Pradyumna protects himself with his own club and strikes the demon severely, and a serious fight begins.",
+          "source_text_reference": "Pradyumna protected himself with his own club, and eventually he struck the demon very severely.",
+          "related_concept_ids": [
+            "Concept_Pradyumna"
+          ],
+          "leads_to_step_id": "KRSNA_CH54_IC_002_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "KRSNA_CH54_IC_002_PC_001_STEP_003",
+          "step_label": "Śambara fights by mystic power from the sky",
+          "step_description": "Śambara, having learned mystic powers from the demon Maya, rises into the sky and hurls mystic (nuclear) weapons.",
+          "source_text_reference": "He thus raised himself high in the sky and began to threw various types of nuclear weapons at the body of Pradyumna.",
+          "related_concept_ids": [
+            "Concept_Sambarasura",
+            "Concept_BlackMysticPower"
+          ],
+          "leads_to_step_id": "KRSNA_CH54_IC_002_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "KRSNA_CH54_IC_002_PC_001_STEP_004",
+          "step_label": "Pradyumna invokes mahāvidyā",
+          "step_description": "Pradyumna remembers mahāvidyā, the mystic power based on goodness, to combat Śambara's powers.",
+          "source_text_reference": "Pradyumna remembered another mystic power, known as *mahāvidyā,* which was different from the black mystic power.",
+          "related_concept_ids": [
+            "Concept_Mahavidya",
+            "Concept_ModeOfGoodness"
+          ],
+          "leads_to_step_id": "KRSNA_CH54_IC_002_PC_001_STEP_005"
+        },
+        {
+          "step_number": 5,
+          "step_id": "KRSNA_CH54_IC_002_PC_001_STEP_005",
+          "step_label": "Śambara enlists demonic powers but is counteracted",
+          "step_description": "Śambara draws on the mystic powers of Guhyakas, Gandharvas, Piśācas, snakes and Rākṣasas, but Pradyumna counteracts them by the superior power of mahāvidyā.",
+          "source_text_reference": "Pradyumna was able to counteract his strength and powers by the superior power of *mahāvidyā.*",
+          "related_concept_ids": [
+            "Concept_Mahavidya",
+            "Concept_BlackMysticPower"
+          ],
+          "leads_to_step_id": "KRSNA_CH54_IC_002_PC_001_STEP_006"
+        },
+        {
+          "step_number": 6,
+          "step_id": "KRSNA_CH54_IC_002_PC_001_STEP_006",
+          "step_label": "Śambara defeated and beheaded",
+          "step_description": "Completely defeated, Śambara is beheaded by Pradyumna's sword, and the demigods shower flowers.",
+          "source_text_reference": "When Śambarāsura was defeated in every respect, Pradyumna then took his sharpened sword and immediately cut off the demon's head",
+          "related_concept_ids": [
+            "Concept_Pradyumna",
+            "Concept_Sambarasura"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "The sequence is narrated in order within the chunk.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "process_chain_id": "KRSNA_CH54_IC_002_PC_002",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "process_chain_scope": "source_unit",
+      "title": "Rukmiṇī's recognition of her lost son",
+      "process_type": "psychological_sequence",
+      "source_text_reference": "Seeing Pradyumna, she naturally remembered her own son, and milk began to flow from her breast out of motherly affection.",
+      "central_claim_id": "KRSNA_CH54_IC_002_CL_006",
+      "related_concept_ids": [
+        "Concept_Rukmini",
+        "Concept_Pradyumna",
+        "Concept_KrishnaSPG"
+      ],
+      "domain_tags": [
+        "Spiritual Psychology of Love",
+        "History / Sacred History"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "KRSNA_CH54_IC_002_PC_002_STEP_001",
+          "step_label": "Maternal affection stirs",
+          "step_description": "On seeing Pradyumna, Rukmiṇī remembers her own son and milk flows from her breast out of motherly affection.",
+          "source_text_reference": "Seeing Pradyumna, she naturally remembered her own son, and milk began to flow from her breast out of motherly affection.",
+          "related_concept_ids": [
+            "Concept_Rukmini"
+          ],
+          "leads_to_step_id": "KRSNA_CH54_IC_002_PC_002_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "KRSNA_CH54_IC_002_PC_002_STEP_002",
+          "step_label": "Recognition by intuition",
+          "step_description": "By intuition Rukmiṇī understands that Pradyumna is her own lost son.",
+          "source_text_reference": "Simply by intuition, Rukmiṇī could understand that Pradyumna was her own lost son.",
+          "related_concept_ids": [
+            "Concept_Rukmini",
+            "Concept_Pradyumna"
+          ],
+          "leads_to_step_id": "KRSNA_CH54_IC_002_PC_002_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "KRSNA_CH54_IC_002_PC_002_STEP_003",
+          "step_label": "Observing Kṛṣṇa-like resemblance",
+          "step_description": "She observes that Pradyumna resembles Kṛṣṇa in every respect, wondering how he acquired all Kṛṣṇa's symptoms.",
+          "source_text_reference": "She could also observe that Pradyumna resembled Lord Kṛṣṇa in every respect.",
+          "related_concept_ids": [
+            "Concept_Pradyumna",
+            "Concept_KrishnaSPG"
+          ],
+          "leads_to_step_id": "KRSNA_CH54_IC_002_PC_002_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "KRSNA_CH54_IC_002_PC_002_STEP_004",
+          "step_label": "Auspicious bodily sign confirms",
+          "step_description": "Her left arm trembling as an auspicious sign, she grows more confident that the boy is her grown-up son.",
+          "source_text_reference": "as an auspicious sign, her left arm was trembling.",
+          "related_concept_ids": [
+            "Concept_Rukmini"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Recognition sequence narrated in order; resemblance to Kṛṣṇa is sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "instructions": [],
+  "stories_or_events": [
+    {
+      "story_id": "KRSNA_CH54_IC_002_STORY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "story_scope": "source_unit",
+      "story_or_event_type": "scriptural_episode",
+      "title_or_short_label": "Battle and death of Śambarāsura",
+      "narrator_or_speaker": "A.C. Bhaktivedanta Swami Prabhupada",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Śambara attacks Pradyumna with his club; both fight, and Śambara rises into the sky using mystic powers learned from the demon Maya, hurling weapons. Pradyumna invokes mahāvidyā (power of goodness) and, though Śambara enlists the demonic powers of Guhyakas, Gandharvas, Piśācas, snakes and Rākṣasas, Pradyumna counteracts them and beheads the demon, upon which the demigods shower flowers.",
+      "characters_or_persons": [
+        "Pradyumna",
+        "Śambara (Śambarāsura)",
+        "Maya (demon)",
+        "demigods"
+      ],
+      "places": [
+        "the sky / outer space"
+      ],
+      "time_context": "During the Dvārakā period of Kṛṣṇa's pastimes",
+      "source_text_reference": "In this way, the fighting between Śambarāsura and Pradyumna began very seriously.",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "KRSNA_CH54_IC_002_CL_002",
+        "KRSNA_CH54_IC_002_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_Pradyumna",
+        "Concept_Sambarasura",
+        "Concept_Mahavidya",
+        "Concept_BlackMysticPower",
+        "Concept_DemonMaya"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "KRSNA_CH54_IC_002_IC_001",
+        "KRSNA_CH54_IC_002_IC_002",
+        "KRSNA_CH54_IC_002_IC_004",
+        "KRSNA_CH54_IC_002_IC_005"
+      ],
+      "related_analogy_ids": [
+        "KRSNA_CH54_IC_002_ANALOGY_001",
+        "KRSNA_CH54_IC_002_ANALOGY_002"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Ontology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "senior_review_required": false,
+      "confidence_reason": "Complete battle episode narrated within the target chunk; teaching purpose (goodness-power supersedes demonic power) is explicit.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "primary_doctrinal",
+      "limitations": "The Pradyumna pastime as a whole begins earlier (Śambara's kidnapping, Pradyumna's empowerment by Māyāvatī) in the prior chunk; only the final battle is complete here.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "KRSNA_CH54_IC_002_STORY_002",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "story_scope": "source_unit",
+      "story_or_event_type": "scriptural_episode",
+      "title_or_short_label": "Pradyumna and Māyāvatī return to Dvārakā and enter the palace",
+      "narrator_or_speaker": "A.C. Bhaktivedanta Swami Prabhupada",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Māyāvatī, able to travel in outer space, brings Pradyumna by air to Dvārakā; they descend onto Kṛṣṇa's palace and sit among the women of the antaḥpura. Because of his Kṛṣṇa-like beauty the women first mistake him for Kṛṣṇa and feel blessed, wishing to hide.",
+      "characters_or_persons": [
+        "Pradyumna",
+        "Māyāvatī",
+        "the women of the palace",
+        "Lord Kṛṣṇa (mistaken for)"
+      ],
+      "places": [
+        "Dvārakā",
+        "the palace of Lord Kṛṣṇa",
+        "antaḥpura (private apartments)"
+      ],
+      "time_context": "Immediately after Śambara's death",
+      "source_text_reference": "Pradyumna's wife, Māyāvatī, could travel in outer space, and therefore they directly reached his father's capital, Dvārakā, by the airways.",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "KRSNA_CH54_IC_002_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_Pradyumna",
+        "Concept_Mayavati",
+        "Concept_Dvaraka",
+        "Concept_Antahpura",
+        "Concept_KrishnaSPG"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "KRSNA_CH54_IC_002_IC_006",
+        "KRSNA_CH54_IC_002_IC_007"
+      ],
+      "related_analogy_ids": [
+        "KRSNA_CH54_IC_002_ANALOGY_003"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "senior_review_required": true,
+      "confidence_reason": "Narrated within the target chunk; involves Kṛṣṇa-tattva resemblance, hence senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "primary_doctrinal",
+      "limitations": "The women's mistaking Pradyumna for Kṛṣṇa is explained doctrinally in the chunk's concluding Śukadeva Gosvāmī reference.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "KRSNA_CH54_IC_002_STORY_003",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "KRSNA_CH54_IC_002"
+      ],
+      "story_scope": "source_unit",
+      "story_or_event_type": "scriptural_episode",
+      "title_or_short_label": "Rukmiṇī's recognition and the family reunion in Dvārakā",
+      "narrator_or_speaker": "A.C. Bhaktivedanta Swami Prabhupada",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Rukmiṇī, through maternal affection and intuition, recognizes Pradyumna as her lost son and notes his resemblance to Kṛṣṇa, her left arm trembling auspiciously. Kṛṣṇa appears with Devakī and Vasudeva but stays silent; by His desire Nārada discloses the whole history. The family (Devakī, Vasudeva, Kṛṣṇa, Balarāma, Rukmiṇī and the women) embrace Pradyumna and Māyāvatī, and the citizens of Dvārakā rejoice that 'the dead son has come back.'",
+      "characters_or_persons": [
+        "Rukmiṇī",
+        "Pradyumna",
+        "Māyāvatī",
+        "Lord Kṛṣṇa",
+        "Devakī",
+        "Vasudeva",
+        "Lord Balarāma",
+        "Nārada",
+        "the citizens of Dvārakā"
+      ],
+      "places": [
+        "Dvārakā",
+        "the palace"
+      ],
+      "time_context": "Immediately upon Pradyumna's return",
+      "source_text_reference": "When they understood that it was Pradyumna who was present, they began to receive him with great delight.",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "KRSNA_CH54_IC_002_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_Rukmini",
+        "Concept_Pradyumna",
+        "Concept_KrishnaSPG",
+        "Concept_Devaki",
+        "Concept_Vasudeva",
+        "Concept_Balarama",
+        "Concept_Narada",
+        "Concept_Mayavati",
+        "Concept_ConjugalLove"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "KRSNA_CH54_IC_002_IC_008",
+        "KRSNA_CH54_IC_002_IC_009"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Spiritual Psychology of Love",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "senior_review_required": true,
+      "confidence_reason": "Narrated within the target chunk; involves Kṛṣṇa-tattva and conjugal-rasa sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "primary_doctrinal",
+      "limitations": "The doctrinal basis for the mistaken identity is Śukadeva Gosvāmī's explanation captured separately as CL_004.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "History / Sacred History",
+    "Theology / Bhagavat-tattva",
+    "Ontology",
+    "Comparative Philosophy",
+    "Cosmology",
+    "Anthropology of Life Forms",
+    "Spiritual Psychology of Love",
+    "Philology and Sanskrit Semantics",
+    "Scriptural Citation Layer",
+    "Epistemology"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "KRSNA_CH54_IC_002_SVF_001",
+      "topic": "Kṛṣṇa-tattva / avatāra-tattva",
+      "description": "Pradyumna's identity and his resemblance to Kṛṣṇa 'in every respect', including being 'factually Cupid himself' and being mistaken for Kṛṣṇa even by his mother, requires senior review to avoid collapsing the distinction between Kṛṣṇa (Viṣṇu-tattva) and the jīva-tattva Pradyumna established earlier in the chapter.",
+      "related_node_ids": [
+        "KRSNA_CH54_IC_002_CL_004",
+        "KRSNA_CH54_IC_002_CL_006",
+        "Concept_Pradyumna",
+        "Concept_KrishnaSPG"
+      ],
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "KRSNA_CH54_IC_002_SVF_002",
+      "topic": "Conjugal love / rasa",
+      "description": "The reference to the palace women (Pradyumna's mothers and stepmothers) being 'infected by the desire for conjugal love' when mistaking Pradyumna for Kṛṣṇa is a confidential rasa-sensitive topic; must carry senior review and must not be generalized for all audiences.",
+      "related_node_ids": [
+        "KRSNA_CH54_IC_002_CL_004",
+        "Concept_ConjugalLove",
+        "KRSNA_CH54_IC_002_CIT_001"
+      ],
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "refuted_views",
+      "layer_or_field": "refuted_views",
+      "description": "No objection or refuted position is raised or answered in this target chunk; it is narrative and doctrinal exposition.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "instructions",
+      "layer_or_field": "instructions",
+      "description": "The chunk is narrative/doctrinal and contains no direct practical instruction, application, or conduct implication addressed to the reader.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "scriptural_source_nodes",
+      "description": "Only one citation occurrence (a paraphrased reference to Śukadeva Gosvāmī's explanation) is present; no Sanskrit verse is quoted with a verse number in this chunk.",
+      "impact": "low",
+      "action_required": "verify_exact_SB_passage_in_registry"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Chunk touches Kṛṣṇa-tattva (Pradyumna's exact resemblance to Kṛṣṇa, mistaken for Kṛṣṇa even by his mother) and confidential conjugal-rasa (mothers 'infected by the desire for conjugal love'). Senior review required for CL_004, CL_006, Concept_ConjugalLove, Concept_KrishnaSPG, Concept_Pradyumna, and CIT_001.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "NEEDS_SOURCE_VERIFICATION",
+      "detail": "The reference 'Śrīla Śukadeva Gosvāmī has explained...' is a paraphrase of Śrīmad-Bhāgavatam narration with no verse number; exact SB 10th-canto passage must be verified before citation-registry merge.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "CHUNK_BOUNDARY_NOTE",
+      "detail": "The overall Pradyumna pastime (Śambara's kidnapping, Pradyumna's rescue, Māyāvatī's empowering of Pradyumna) begins in the previous chunk KRSNA_CH54_IC_001; only the final battle and reunion are contained here. Cross-chunk link candidate recorded.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "EMPTY_WITH_REASON",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 9,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 9,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "WARNING",
+    "citation_occurrence_normalization_status": "WARNING",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "NOT_AVAILABLE",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "NOT_APPLICABLE",
+    "lecture_basis_detection_status": "NOT_APPLICABLE",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "NOT_APPLICABLE",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Kṛṣṇa-tattva and conjugal-rasa sensitivity require senior review; exact SB passage behind the Śukadeva reference needs verification."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_chunk_link_candidates": [
+    {
+      "link_id": "KRSNA_CH54_IC_002_LINK_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "KRSNA_CH54_IC_002_STORY_001",
+      "to_chunk_id": "KRSNA_CH54_IC_001",
+      "to_reference_hint": "Earlier portion of the Pradyumna pastime: Śambara's destiny to be killed by Pradyumna, the kidnapping, Pradyumna's rescue by Māyāvatī, and the challenge to Śambara.",
+      "evidence_span_or_pointer": "In this way, the fighting between Śambarāsura and Pradyumna began very seriously.",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "The battle in this chunk directly continues the challenge and empowerment narrated in the prior chunk.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "KRSNA_CH54_IC_002_LINK_002",
+      "link_type": "refers_back_to",
+      "from_node_id": "Concept_Mayavati",
+      "to_chunk_id": "KRSNA_CH54_IC_001",
+      "to_reference_hint": "Māyāvatī's identity as formerly Rati the wife of Cupid, and her delivering mahāmāyā power to Pradyumna, is established in the previous chunk.",
+      "evidence_span_or_pointer": "his wife Māyāvatī, who formerly had been Rati, the wife of Cupid.",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "The chunk refers back to Māyāvatī's prior identity established earlier in the chapter.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No schema-unrepresentable material emerged; mahāvidyā vs black mystic power, demonic-being classes, and the recognition pastime all map to existing concept/story/process-chain types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "KRSNA_CH54_IC_002",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Node/edge/evidence IDs are prefixed with KRSNA_CH54_IC_002; canonical concept nodes intentionally use registry-style Concept_* IDs per the global concept registry rule (P0.5)."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "Pradyumna's personal appearance is exactly like Kṛṣṇa's, and he was factually Cupid himself",
+        "why_risky": "Could be misread as identity between Kṛṣṇa and a jīva-tattva being; must be read against the chapter's own distinction that this Pradyumna belongs to jīva-tattva and only resembles the Viṣṇu-category Pradyumna/Kṛṣṇa.",
+        "handling": "Flagged senior_review_required; kept as attributed explanation (Śukadeva Gosvāmī), not as an independent identity claim."
+      },
+      {
+        "phrase": "mistook him to be Kṛṣṇa and were all bashful, infected by the desire for conjugal love",
+        "why_risky": "Confidential rasa topic that must not be generalized for all audiences.",
+        "handling": "Flagged rasa-sensitive, senior_review_required; marked NEEDS_SENIOR_REVIEW."
+      }
+    ],
+    "risk_level": "high",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Present the resemblance as Pradyumna (a jīva empowered by Kṛṣṇa) sharing Kṛṣṇa's bodily features, per Śukadeva Gosvāmī, while preserving the tattva distinction; keep the conjugal-love detail within its confidential narrative frame.",
+    "notes": "Doctrinal distinction between the Viṣṇu-category Pradyumna and this jīva-tattva Pradyumna is established in the prior chunk (read-only context) and must guide reviewers."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: relationship_records_continued -> relationship_records (+8); evidence_records taken from continuation; scriptural_source_nodes taken from continuation; analogies taken from continuation; refuted_views taken from continuation; process_chains taken from continuation; instructions taken from continuation; stories_or_events taken from continuation; domain_tags taken from continuation; siddhanta_validation_flags taken from continuation; source_gap_report taken from continuation; validation_warnings taken from continuation …. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-10-18T15:07:30"
+    },
+    {
+      "repair_type": "AUTHORITY_RESTORED_FROM_MANIFEST",
+      "detail": "184 authority field(s) on KRSNA_CH54_IC_002 were replaced with the manifest's authority_profile (P0A). Observed values: {\"semantic_chunks.siddhanta_weight\": [\"primary_contextual\"], \"semantic_chunks.can_define_siddhanta\": [\"False\"], \"claim_nodes.siddhanta_weight\": [\"contextual_only\", \"primary_contextual\"], \"claim_nodes.can_define_siddhanta\": [\"False\"], \"concept_nodes.siddhanta_weight\": [\"contextual_only\", \"primary_contextual\", \"strong_supporting_authority\"], \"concept_nodes.can_define_siddhanta\": [\"False\"], \"relationship_records.siddhanta_weight\": [\"contextual_only\", \"primary_contextual\", \"strong_supporting_authority\"], \"relationship_records.can_define_siddhanta\": [\"False\"], \"stories_or_events.siddhanta_weight\": [\"contextual_only\", \"strong_supporting_authority\"], \"stories_or_events.can_define_siddhanta\": [\"False\"], \"process_chains.siddhanta_weight\": [\"contextual_only\", \"primary_contextual\"], \"scriptural_source_nodes.authority_code\": [\"S1\"], \"scriptural_source_nodes.authority_family\": [\"SASTRA_AND_ACARYA_REFERENCE\"], \"scriptural_source_nodes.siddhanta_weight\": [\"strong_supporting_authority\"], \"scriptural_source_nodes.can_define_siddhanta\": [\"False\"]}",
+      "repaired_by": "extract_prose_letters_session.enforce_authority",
+      "repaired_at": "2026-10-18T15:07:30"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Verify the exact Śrīmad-Bhāgavatam (Canto 10) passage behind the Śukadeva Gosvāmī reference before citation-registry merge.",
+      "Senior devotee review of the Kṛṣṇa-tattva resemblance and conjugal-rasa statements."
+    ],
+    "minor_improvements": [
+      "Confirm mapping of 'the quality of goodness' to sattva-guṇa in the global concept registry."
+    ],
+    "chunking_quality": "excellent",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "excellent",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

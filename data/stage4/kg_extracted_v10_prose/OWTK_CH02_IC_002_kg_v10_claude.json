@@ -1,0 +1,4083 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "OWTK_CH02_IC_002",
+    "source_type": "book_prose",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Prose_Chapter_Complete_Prompt_v1_0",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_chapter_context_used": true,
+      "target_chunk_id": "OWTK_CH02_IC_002",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "pronoun_resolution",
+        "referent_resolution",
+        "narrative_continuity",
+        "scripture_reference_context",
+        "cross_chunk_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_model_claimed": "claude-opus-4-8",
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "C:\\Users\\User\\AppData\\Local\\Packages\\Claude_pzs8sxrjxfjjc\\LocalCache\\Roaming\\Claude\\claude-code\\2.1.281\\claude.exe",
+    "extraction_corpus": "prose",
+    "source_manifest": "prose_extraction_ready_manifest",
+    "unit_id": "OWTK_CH02_IC_002",
+    "extracted_at": "2026-10-18T18:41:41"
+  },
+  "source_record": {
+    "source_id": "OWTK_CH02_IC_002",
+    "book_code": "OWTK",
+    "book_title": "On the Way to Kṛṣṇa",
+    "chapter_number": 2,
+    "chapter_title": "The Way of Chanting and Knowing Kṛṣṇa",
+    "title": "On the Way to Kṛṣṇa — Chapter 2, target chunk OWTK_CH02_IC_002",
+    "extraction_unit_type": "prose_chunk",
+    "chunk_id": "OWTK_CH02_IC_002",
+    "chunk_index": 2,
+    "total_chunks": null,
+    "previous_chunk_id": "OWTK_CH02_IC_001",
+    "next_chunk_id": "OWTK_CH02_IC_003",
+    "full_chapter_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_CHUNK_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS CHUNK: OWTK_CH02_IC_002>>>",
+    "target_marker_end": "<<<END EXTRACT THIS CHUNK: OWTK_CH02_IC_002>>>",
+    "chapter_topic_refs": [
+      "Bg. 4.7-8",
+      "Bg. 9.30",
+      "Bg. 9.31",
+      "Bg. 4.9",
+      "Bg. 2.13"
+    ],
+    "chunk_discussed_refs": [
+      "Bg. 9.30",
+      "Bg. 9.31",
+      "Bg. 4.9",
+      "Śrīmad-Bhāgavatam (all good qualities; canonical SB 5.18.12)"
+    ],
+    "prose_content_type": "doctrinal_exposition",
+    "prose_content_type_confidence_score_percent": 90,
+    "narrative_present": true,
+    "narrative_scope": "complete_in_chunk",
+    "book_context_code": null,
+    "author_attribution": "A.C. Bhaktivedanta Swami Prabhupada",
+    "section_type": "prose_chunk",
+    "date": null,
+    "place": null,
+    "language": "en",
+    "edition_or_collection": null,
+    "source_path_or_reference": "OWTK / Chapter 2 / chunk OWTK_CH02_IC_002",
+    "canonical_source_reference": "On the Way to Kṛṣṇa, Chapter 2 (The Way of Chanting and Knowing Kṛṣṇa), prose chunk OWTK_CH02_IC_002",
+    "raw_text_ref": "OWTK_CH02_IC_002",
+    "verification_status": "needs_review",
+    "authority_code": "P0A",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_doctrinal",
+    "can_define_siddhanta": true,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": false,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "unknown",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "prose_chunk",
+    "book_code": "OWTK",
+    "book_title": "On the Way to Kṛṣṇa",
+    "chapter_number": 2,
+    "chapter_title": "The Way of Chanting and Knowing Kṛṣṇa",
+    "author_attribution": "A.C. Bhaktivedanta Swami Prabhupada",
+    "chunk_id": "OWTK_CH02_IC_002",
+    "chunk_index": 2,
+    "boundary_type": "semantic_prose_chunk",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "NOT_AVAILABLE",
+    "char_start": null,
+    "char_end": null,
+    "chunk_text": null,
+    "verse_refs": [],
+    "chunk_discussed_refs": [
+      "Bg. 9.30",
+      "Bg. 9.31",
+      "Bg. 4.9",
+      "Śrīmad-Bhāgavatam (all good qualities)"
+    ],
+    "target_chunk_basis_type": "doctrinal_exposition",
+    "target_chunk_basis_refs": [
+      "Bg. 9.30",
+      "Bg. 9.31",
+      "Bg. 4.9"
+    ],
+    "basis_ref_confidence_score_percent": 90,
+    "speaker_turns": [],
+    "chapter_text_ref": "OWTK Chapter 2 full chapter (read-only context)",
+    "paragraphs": [
+      {
+        "paragraph_id": "OWTK_CH02_IC_002_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "On the mundane platform, what is morality for one person is immorality for another ... his bad habits diminish, and he attains to saintly perfection.",
+        "source_text_reference": "On the mundane platform, what is morality for one person is immorality for another, and what is immorality for one person is morality for another.",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "OWTK_CH02_IC_002_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "In this regard there is the story of a thief who went on a pilgrimage ... even if out of past habit or by chance he yields to his fault.",
+        "source_text_reference": "In this regard there is the story of a thief who went on a pilgrimage to a holy town",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "OWTK_CH02_IC_002_P003",
+        "paragraph_number": 3,
+        "paragraph_text_or_pointer": "Because one has committed himself to Kṛṣṇa consciousness ... If one is devoid of Kṛṣṇa consciousness, he is sure to commit mischief in this material world.",
+        "source_text_reference": "Once we take shelter of the lotus feet of Kṛṣṇa, we turn the switch off for our karmic activities",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "OWTK_CH02_IC_002_P004",
+        "paragraph_number": 4,
+        "paragraph_text_or_pointer": "The mission for which Kṛṣṇa appears is here further explained ... This partiality, however, should not be accepted in the ordinary sense.",
+        "source_text_reference": "The mission for which Kṛṣṇa appears is here further explained.",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "OWTK_CH02_IC_002_BOOK",
+      "node_type": "Work",
+      "label": "On the Way to Kṛṣṇa",
+      "work_id": "OWTK",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 0,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "parent_node_id": null,
+      "source_text_reference": "On the Way to Kṛṣṇa",
+      "canonical_source_reference": "On the Way to Kṛṣṇa",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 100,
+      "confidence_band": "high",
+      "confidence_reason": "Book identity supplied verbatim in run input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "source_structure_node_id": "OWTK_CH02_IC_002_CHAP",
+      "node_type": "Other",
+      "label": "Chapter 2 — The Way of Chanting and Knowing Kṛṣṇa",
+      "work_id": "OWTK",
+      "chapter_id": "OWTK_CH02",
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "parent_node_id": "OWTK_CH02_IC_002_BOOK",
+      "source_text_reference": "The Way of Chanting and Knowing Kṛṣṇa",
+      "canonical_source_reference": "On the Way to Kṛṣṇa, Chapter 2",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 100,
+      "confidence_band": "high",
+      "confidence_reason": "Chapter number and title supplied verbatim in run input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "source_structure_node_id": "OWTK_CH02_IC_002_CHUNK",
+      "node_type": "IdeaChunk",
+      "label": "Target chunk OWTK_CH02_IC_002 — morality relativity, the sādhu, the thief story, becoming saintly, Kṛṣṇa's mission",
+      "work_id": "OWTK",
+      "chapter_id": "OWTK_CH02",
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "parent_node_id": "OWTK_CH02_IC_002_CHAP",
+      "source_text_reference": "On the mundane platform, what is morality for one person is immorality for another",
+      "canonical_source_reference": "On the Way to Kṛṣṇa, Chapter 2, chunk OWTK_CH02_IC_002",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 97,
+      "confidence_band": "high",
+      "confidence_reason": "Chunk boundary clearly marked by extraction markers.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "OWTK_CH02_IC_002_IC_001",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "On the mundane platform, what is morality for one person is immorality for another ... So morality is dependent on time, place, circumstance, social position, etc.",
+      "english_rendering_for_retrieval": "Mundane morality is relative, varying by person and society and depending on time, place, circumstance and social position.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "parent_ref": "OWTK_CH02_IC_002_CHUNK",
+      "parent_paragraph_id": "OWTK_CH02_IC_002_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "On the mundane platform, what is morality for one person is immorality for another, and what is immorality for one person is morality for another. According to the Hindu conception, the drinking of wine is immoral, whereas in the Western world, wine drinking is not considered immoral but is a common thing. So morality is dependent on time, place, circumstance, social position, etc.",
+      "source_text_reference": "So morality is dependent on time, place, circumstance, social position, etc.",
+      "summary": "On the mundane platform morality is relative — what is moral for one is immoral for another — and depends on time, place, circumstance and social position, illustrated by wine drinking in Hindu vs Western conceptions.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Ethics and Character",
+        "Sociology"
+      ],
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "claim_ids": [
+        "OWTK_CH02_IC_002_CL_001"
+      ],
+      "relationship_ids": [
+        "OWTK_CH02_IC_002_REL_001"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Directly and explicitly stated in the chunk.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "OWTK_CH02_IC_002_IC_002",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "In this verse Kṛṣṇa points out that even if one is engaged in immoral acts but at the same time is fully in Kṛṣṇa consciousness, he is to be considered a sādhu ... his bad habits diminish, and he attains to saintly perfection.",
+      "english_rendering_for_retrieval": "A person fully in Kṛṣṇa consciousness, even with immoral habits from past association, is to be considered a sādhu; by progressing in Kṛṣṇa consciousness his bad habits diminish and he reaches saintly perfection.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "parent_ref": "OWTK_CH02_IC_002_CHUNK",
+      "parent_paragraph_id": "OWTK_CH02_IC_002_P001",
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "In this verse Kṛṣṇa points out that even if one is engaged in immoral acts but at the same time is fully in Kṛṣṇa consciousness, he is to be considered a sādhu or a saint. ... Whatever the case, if one becomes Kṛṣṇa conscious, he will gradually be purified and will become a sādhu. As one progresses in executing Kṛṣṇa consciousness, his bad habits diminish, and he attains to saintly perfection.",
+      "source_text_reference": "if one becomes Kṛṣṇa conscious, he will gradually be purified and will become a sādhu. As one progresses in executing Kṛṣṇa consciousness, his bad habits diminish, and he attains to saintly perfection.",
+      "summary": "Even one engaged in immoral acts, if fully in Kṛṣṇa consciousness, is to be considered a sādhu; past immoral habits are not important, and progress in Kṛṣṇa consciousness gradually purifies him until he attains saintly perfection.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "claim_ids": [
+        "OWTK_CH02_IC_002_CL_002",
+        "OWTK_CH02_IC_002_CL_003"
+      ],
+      "relationship_ids": [
+        "OWTK_CH02_IC_002_REL_002",
+        "OWTK_CH02_IC_002_REL_003"
+      ],
+      "process_chain_ids": [
+        "OWTK_CH02_IC_002_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; 'in this verse' resolves to Bg. 9.30 quoted in the prior chunk (read-only context).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "OWTK_CH02_IC_002_IC_003",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "In this regard there is the story of a thief who went on a pilgrimage ... even if out of past habit or by chance he yields to his fault.",
+      "english_rendering_for_retrieval": "A thief on pilgrimage, unable to overcome his habit, spent the night rearranging the pilgrims' bags but could steal nothing; this illustrates that one determined to give up immoral habits for Kṛṣṇa consciousness is a sādhu even if his old habit occasionally resurfaces.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "parent_ref": "OWTK_CH02_IC_002_CHUNK",
+      "parent_paragraph_id": "OWTK_CH02_IC_002_P002",
+      "chunk_sequence_number": 3,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "In this regard there is the story of a thief who went on a pilgrimage to a holy town ... Thus Kṛṣṇa says that one who has decided to refrain from his immoral habits and make progress in Kṛṣṇa consciousness is to be considered a sādhu, even if out of past habit or by chance he yields to his fault.",
+      "source_text_reference": "Thus Kṛṣṇa says that one who has decided to refrain from his immoral habits and make progress in Kṛṣṇa consciousness is to be considered a sādhu, even if out of past habit or by chance he yields to his fault.",
+      "summary": "The story of the pilgrim-thief who rearranged but could not steal the bags, illustrating that a bad habit may still act even when one has resolved to stop, and that such a resolved devotee is still a sādhu.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Ethics and Character",
+        "Psychology",
+        "Bhakti Science"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "claim_ids": [
+        "OWTK_CH02_IC_002_CL_004"
+      ],
+      "relationship_ids": [
+        "OWTK_CH02_IC_002_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "OWTK_CH02_IC_002_INS_001"
+      ],
+      "story_or_event_ids": [
+        "OWTK_CH02_IC_002_STORY_001"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Narrative and its stated purpose are fully present in the chunk.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "OWTK_CH02_IC_002_IC_004",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "sa",
+      "original_text_or_pointer": "kṣipraṁ bhavati dharmātmā śaśvac-chāntiṁ nigacchati kaunteya pratijānīhi na me bhaktaḥ praṇaśyati",
+      "english_rendering_for_retrieval": "He quickly becomes righteous and attains lasting peace. O son of Kuntī, declare it boldly that My devotee never perishes.",
+      "english_rendering_authority_code": "P0A",
+      "english_rendering_is_evidence": true,
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "parent_ref": "OWTK_CH02_IC_002_CHUNK",
+      "parent_paragraph_id": "OWTK_CH02_IC_002_P002",
+      "chunk_sequence_number": 4,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "kṣipraṁ bhavati dharmātmā / śaśvac-chāntiṁ nigacchati / kaunteya pratijānīhi / na me bhaktaḥ praṇaśyati — \"He quickly becomes righteous and attains lasting peace. O son of Kuntī, declare it boldly that My devotee never perishes.\" (Bg. 9.31)",
+      "source_text_reference": "\"He quickly becomes righteous and attains lasting peace. O son of Kuntī, declare it boldly that My devotee never perishes.\"",
+      "summary": "Bhagavad-gītā 9.31 quoted: Kṛṣṇa declares His devotee quickly becomes righteous, attains lasting peace, and never perishes.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "OWTK_CH02_IC_002_CL_005"
+      ],
+      "relationship_ids": [
+        "OWTK_CH02_IC_002_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 97,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted verbatim with reference marker (Bg. 9.31).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "OWTK_CH02_IC_002_IC_005",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "One may pull the plug out of an electric fan ... it is to be understood that they will quickly diminish.",
+      "english_rendering_for_retrieval": "Like a fan that keeps revolving after the plug is pulled but will soon stop, once one takes shelter of Kṛṣṇa's lotus feet the karmic activities are switched off and, though they may still revolve a while, will quickly diminish.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "parent_ref": "OWTK_CH02_IC_002_CHUNK",
+      "parent_paragraph_id": "OWTK_CH02_IC_002_P003",
+      "chunk_sequence_number": 5,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "One may pull the plug out of an electric fan, and the fan may still go on even though the juice has been disconnected, but it is understood that the fan will soon come to a stop. Once we take shelter of the lotus feet of Kṛṣṇa, we turn the switch off for our karmic activities, and although these activities may still revolve, it is to be understood that they will quickly diminish.",
+      "source_text_reference": "Once we take shelter of the lotus feet of Kṛṣṇa, we turn the switch off for our karmic activities, and although these activities may still revolve, it is to be understood that they will quickly diminish.",
+      "summary": "The electric-fan analogy: taking shelter of Kṛṣṇa's lotus feet switches off karmic activities, which, like a fan after the plug is pulled, continue briefly but quickly diminish.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "History / Sacred History",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "OWTK_CH02_IC_002_CL_006"
+      ],
+      "relationship_ids": [
+        "OWTK_CH02_IC_002_REL_006"
+      ],
+      "process_chain_ids": [
+        "OWTK_CH02_IC_002_PC_002"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy and its teaching explicitly stated in the chunk.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "OWTK_CH02_IC_002_IC_006",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "It is a fact that whoever takes to Kṛṣṇa consciousness does not have to endeavor independently to become a good man ... If one is devoid of Kṛṣṇa consciousness, he is sure to commit mischief in this material world.",
+      "english_rendering_for_retrieval": "Whoever takes to Kṛṣṇa consciousness need not independently strive to be good — all good qualities come automatically (Śrīmad-Bhāgavatam); but one devoid of God consciousness has useless good qualities and is sure to commit mischief.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "parent_ref": "OWTK_CH02_IC_002_CHUNK",
+      "parent_paragraph_id": "OWTK_CH02_IC_002_P003",
+      "chunk_sequence_number": 6,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "It is a fact that whoever takes to Kṛṣṇa consciousness does not have to endeavor independently to become a good man. All the good qualifications will automatically come. It is stated in Śrīmad-Bhāgavatam that one who has attained Kṛṣṇa consciousness has simultaneously attained all good qualities. On the other hand, if a person is devoid of God consciousness and yet has many good qualities, his good qualities are to be considered useless, for he will not in any way be prohibited from doing that which is undesirable. If one is devoid of Kṛṣṇa consciousness, he is sure to commit mischief in this material world.",
+      "source_text_reference": "It is stated in Śrīmad-Bhāgavatam that one who has attained Kṛṣṇa consciousness has simultaneously attained all good qualities.",
+      "summary": "One who takes to Kṛṣṇa consciousness acquires all good qualities automatically (Śrīmad-Bhāgavatam); the good qualities of one devoid of God consciousness are useless, and such a person is sure to commit mischief.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Ethics and Character",
+        "Bhakti Science",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "claim_ids": [
+        "OWTK_CH02_IC_002_CL_007",
+        "OWTK_CH02_IC_002_CL_008"
+      ],
+      "relationship_ids": [
+        "OWTK_CH02_IC_002_REL_007",
+        "OWTK_CH02_IC_002_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "OWTK_CH02_IC_002_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; the SB reference is a paraphrase without a verse number in this chunk.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "OWTK_CH02_IC_002_IC_007",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "sa",
+      "original_text_or_pointer": "janma karma ca me divyam evaṁ yo vetti tattvataḥ tyaktvā dehaṁ punar janma naiti mām eti so 'rjuna",
+      "english_rendering_for_retrieval": "One who knows the transcendental nature of My appearance and activities does not, upon leaving the body, take birth again in this material world, but attains My eternal abode.",
+      "english_rendering_authority_code": "P0A",
+      "english_rendering_is_evidence": true,
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "parent_ref": "OWTK_CH02_IC_002_CHUNK",
+      "parent_paragraph_id": "OWTK_CH02_IC_002_P003",
+      "chunk_sequence_number": 7,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "janma karma ca me divyam / evaṁ yo vetti tattvataḥ / tyaktvā dehaṁ punar janma / naiti mām eti so 'rjuna — \"One who knows the transcendental nature of My appearance and activities does not, upon leaving the body, take his birth again in this material world, but attains My eternal abode, O Arjuna.\" (Bg. 4.9)",
+      "source_text_reference": "\"One who knows the transcendental nature of My appearance and activities does not, upon leaving the body, take his birth again in this material world, but attains My eternal abode, O Arjuna.\"",
+      "summary": "Bhagavad-gītā 4.9 quoted: one who truly knows the transcendental nature of Kṛṣṇa's birth and activities is freed from rebirth and attains His eternal abode.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Soteriology",
+        "Theology / Bhagavat-tattva",
+        "Eschatology"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "OWTK_CH02_IC_002_CL_009"
+      ],
+      "relationship_ids": [
+        "OWTK_CH02_IC_002_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 97,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted verbatim with reference marker (Bg. 4.9); touches Kṛṣṇa-tattva and liberation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "OWTK_CH02_IC_002_IC_008",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "The mission for which Kṛṣṇa appears is here further explained ... whatever is spoken in Bhagavad-gītā must be accepted, otherwise there is no reason in reading it.",
+      "english_rendering_for_retrieval": "Kṛṣṇa appears with a mission and attendant activities; although some philosophers deny that God incarnates ('Why should God come to this rotten world?'), Bhagavad-gītā is to be read as scripture and whatever it says must be accepted.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "parent_ref": "OWTK_CH02_IC_002_CHUNK",
+      "parent_paragraph_id": "OWTK_CH02_IC_002_P004",
+      "chunk_sequence_number": 8,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "Of course there are some philosophers who do not believe that God comes as an incarnation. They say, \"Why should God come to this rotten world?\" But from Bhagavad-gītā we understand otherwise. We should always remember that we read Bhagavad-gītā as scripture, and whatever is spoken in Bhagavad-gītā must be accepted, otherwise there is no reason in reading it. In Gītā Kṛṣṇa says that He has come as an incarnation with a mission, and along with His mission there are some activities.",
+      "source_text_reference": "In Gītā Kṛṣṇa says that He has come as an incarnation with a mission, and along with His mission there are some activities.",
+      "summary": "Kṛṣṇa appears with a mission accompanied by activities; the philosophers' view that God would not come to this world is answered by Bhagavad-gītā, which must be accepted as scripture.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy",
+        "Hermeneutics and Interpretation",
+        "Epistemology"
+      ],
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "claim_ids": [
+        "OWTK_CH02_IC_002_CL_010",
+        "OWTK_CH02_IC_002_CL_011"
+      ],
+      "relationship_ids": [
+        "OWTK_CH02_IC_002_REL_010",
+        "OWTK_CH02_IC_002_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "OWTK_CH02_IC_002_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Refuted view and its answer directly stated; avatāra-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "OWTK_CH02_IC_002_IC_009",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "We can see, for example, that Kṛṣṇa is active as chariot-driver for Arjuna ... This partiality, however, should not be accepted in the ordinary sense.",
+      "english_rendering_for_retrieval": "Kṛṣṇa acts as Arjuna's chariot-driver and engages in activities at Kurukṣetra; like a party siding with one side in war He externally appears partial to Arjuna, yet He is actually not partial to anyone, and this apparent partiality is not to be taken in the ordinary sense.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "parent_ref": "OWTK_CH02_IC_002_CHUNK",
+      "parent_paragraph_id": "OWTK_CH02_IC_002_P004",
+      "chunk_sequence_number": 9,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "We can see, for example, that Kṛṣṇa is active as chariot-driver for Arjuna and engages in so many activities on the battlefield of Kurukṣetra. Just as when there is war one person or nation may side with another person or nation and show partiality, Lord Kṛṣṇa on the battlefield shows some partiality and sides with Arjuna. Actually Kṛṣṇa is not partial to anyone, but externally it appears that He is partial. This partiality, however, should not be accepted in the ordinary sense.",
+      "source_text_reference": "Actually Kṛṣṇa is not partial to anyone, but externally it appears that He is partial.",
+      "summary": "Kṛṣṇa acts as Arjuna's chariot-driver at Kurukṣetra and externally appears partial by siding with Arjuna, but in fact He is not partial to anyone; His apparent partiality is not to be understood in the ordinary sense.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "History / Sacred History"
+      ],
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "claim_ids": [
+        "OWTK_CH02_IC_002_CL_012"
+      ],
+      "relationship_ids": [
+        "OWTK_CH02_IC_002_REL_012"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "OWTK_CH02_IC_002_STORY_002"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; Kṛṣṇa-tattva sensitivity regarding His apparent partiality.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "OWTK_CH02_IC_002_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "scope": "source_unit",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "sādhu",
+      "legacy_transliteration": "sadhu",
+      "base_form": "sādhu",
+      "english_gloss": "a saint; a saintly or holy person; here, one fully engaged in Kṛṣṇa consciousness who is to be so considered even with lingering immoral habits",
+      "grammar_note": null,
+      "source_text_reference": "he is to be considered a sādhu or a saint",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Sadhu",
+        "Concept_KrishnaConsciousness"
+      ],
+      "related_sanskrit_terms": [
+        "OWTK_CH02_IC_002_ST_002"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Term used and glossed in the running prose of the chunk.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "term_id": "OWTK_CH02_IC_002_ST_002",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "dharmātmā",
+      "legacy_transliteration": "dharmatma",
+      "base_form": "dharmātmā",
+      "english_gloss": "righteous (one); within Bg. 9.31 as quoted, 'he quickly becomes righteous'",
+      "grammar_note": null,
+      "source_text_reference": "kṣipraṁ bhavati dharmātmā",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Sadhu"
+      ],
+      "related_sanskrit_terms": [
+        "OWTK_CH02_IC_002_ST_001"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Word appears in the verse quoted in the chunk; gloss from the chunk's own translation.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "term_id": "OWTK_CH02_IC_002_ST_003",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "bhakta",
+      "legacy_transliteration": "bhakta",
+      "base_form": "bhakta",
+      "english_gloss": "devotee; within Bg. 9.31 as quoted, 'My devotee never perishes'",
+      "grammar_note": null,
+      "source_text_reference": "na me bhaktaḥ praṇaśyati",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Devotee",
+        "Concept_KrishnaConsciousness"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Word appears in the verse quoted in the chunk.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "term_id": "OWTK_CH02_IC_002_ST_004",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "divyam",
+      "legacy_transliteration": "divyam",
+      "base_form": "divya",
+      "english_gloss": "transcendental; within Bg. 4.9 as quoted, qualifying Kṛṣṇa's appearance and activities ('the transcendental nature of My appearance and activities')",
+      "grammar_note": null,
+      "source_text_reference": "janma karma ca me divyam",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_TranscendentalBirthAndActivities",
+        "Concept_Incarnation"
+      ],
+      "related_sanskrit_terms": [
+        "OWTK_CH02_IC_002_ST_005"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Word appears in the verse quoted here; gloss drawn from the chunk's own translation (explicit definition of divyam occurs in a later, context-only passage).",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "term_id": "OWTK_CH02_IC_002_ST_005",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "tattvataḥ",
+      "legacy_transliteration": "tattvatah",
+      "base_form": "tattvataḥ",
+      "english_gloss": "in truth; within Bg. 4.9 as quoted, knowing Kṛṣṇa's appearance and activities 'in truth'",
+      "grammar_note": null,
+      "source_text_reference": "evaṁ yo vetti tattvataḥ",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_TranscendentalBirthAndActivities"
+      ],
+      "related_sanskrit_terms": [
+        "OWTK_CH02_IC_002_ST_004"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Word appears in the verse quoted here; explicit gloss of tattvataḥ as 'in truth' occurs in a later context-only passage.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_MundaneMorality",
+      "label": "Mundane (relative) morality",
+      "type": "domain_concept",
+      "aliases": [
+        "relative morality",
+        "worldly morality and immorality"
+      ],
+      "sanskrit_labels": [],
+      "description": "Morality judged on the mundane platform, which varies between persons and societies and is dependent on time, place, circumstance and social position.",
+      "canonical_definition": "Morality on the mundane platform is relative — what is moral for one person or society is immoral for another — and depends on time, place, circumstance and social position.",
+      "definition_source_refs": [
+        "OWTK_CH02_IC_002_IC_001"
+      ],
+      "source_occurrence_refs": [
+        "OWTK_CH02_IC_002_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "OWTK_CH02_IC_002_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "OWTK_CH02_IC_002_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ethics and Character",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Morality",
+        "Concept_MaterialEthics"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly defined in the chunk.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Sadhu",
+      "label": "Sādhu (saint)",
+      "type": "theological_entity",
+      "aliases": [
+        "saint",
+        "saintly person",
+        "holy man"
+      ],
+      "sanskrit_labels": [
+        "sādhu"
+      ],
+      "description": "A saintly person; in this chunk, one fully engaged in Kṛṣṇa consciousness is to be considered a sādhu even if some immoral habit lingers, and attains saintly perfection as he progresses.",
+      "canonical_definition": "A sādhu is a saint; here, one who has decided to refrain from immoral habits and progress in Kṛṣṇa consciousness is to be considered a sādhu even if out of past habit he occasionally yields to his fault.",
+      "definition_source_refs": [
+        "OWTK_CH02_IC_002_IC_002",
+        "OWTK_CH02_IC_002_IC_003"
+      ],
+      "source_occurrence_refs": [
+        "OWTK_CH02_IC_002_IC_002",
+        "OWTK_CH02_IC_002_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "OWTK_CH02_IC_002_ST_001",
+        "OWTK_CH02_IC_002_ST_002"
+      ],
+      "defined_by_claim_ids": [
+        "OWTK_CH02_IC_002_CL_002",
+        "OWTK_CH02_IC_002_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "OWTK_CH02_IC_002_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "OWTK_CH02_IC_002_PC_001"
+      ],
+      "related_instruction_ids": [
+        "OWTK_CH02_IC_002_INS_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SaintlyPerson",
+        "Concept_Devotee"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Defined and used repeatedly in the chunk.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaConsciousness",
+      "label": "Kṛṣṇa consciousness",
+      "type": "state",
+      "aliases": [
+        "KC",
+        "full Kṛṣṇa consciousness",
+        "God consciousness"
+      ],
+      "sanskrit_labels": [],
+      "description": "The purified, devotional state of consciousness; here, being fully in Kṛṣṇa consciousness makes one a sādhu, gradually purifies bad habits, and automatically brings all good qualities.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "OWTK_CH02_IC_002_IC_002",
+        "OWTK_CH02_IC_002_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "OWTK_CH02_IC_002_ST_001"
+      ],
+      "defined_by_claim_ids": [
+        "OWTK_CH02_IC_002_CL_002",
+        "OWTK_CH02_IC_002_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "OWTK_CH02_IC_002_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "OWTK_CH02_IC_002_PC_001"
+      ],
+      "related_instruction_ids": [
+        "OWTK_CH02_IC_002_INS_001",
+        "OWTK_CH02_IC_002_INS_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrsnaConsciousness",
+        "Concept_DevotionalService"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Central, repeatedly used concept in the chunk.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BadHabit",
+      "label": "Bad habit (immoral habit)",
+      "type": "domain_concept",
+      "aliases": [
+        "immoral habit",
+        "past habit"
+      ],
+      "sanskrit_labels": [],
+      "description": "An ingrained immoral tendency from past association that may still act even after one resolves to stop; it diminishes as one progresses in Kṛṣṇa consciousness.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "OWTK_CH02_IC_002_IC_002",
+        "OWTK_CH02_IC_002_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "OWTK_CH02_IC_002_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "OWTK_CH02_IC_002_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "OWTK_CH02_IC_002_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialHabit"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Described explicitly and illustrated by the thief story.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KarmicActivity",
+      "label": "Karmic activity",
+      "type": "process",
+      "aliases": [
+        "karmic activities",
+        "fruitive activity"
+      ],
+      "sanskrit_labels": [],
+      "description": "Fruitive material activity that continues by momentum after one takes shelter of Kṛṣṇa but, like a fan after the plug is pulled, quickly diminishes.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "OWTK_CH02_IC_002_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "OWTK_CH02_IC_002_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "OWTK_CH02_IC_002_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "OWTK_CH02_IC_002_PC_002"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Karma",
+        "Concept_FruitiveActivity"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly discussed with the fan analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ShelterOfKrishnasLotusFeet",
+      "label": "Taking shelter of Kṛṣṇa's lotus feet",
+      "type": "practice",
+      "aliases": [
+        "taking shelter of Kṛṣṇa",
+        "surrender to Kṛṣṇa"
+      ],
+      "sanskrit_labels": [],
+      "description": "The act of taking refuge at Kṛṣṇa's lotus feet, which switches off one's karmic activities.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "OWTK_CH02_IC_002_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "OWTK_CH02_IC_002_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "OWTK_CH02_IC_002_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "OWTK_CH02_IC_002_PC_002"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Sarana",
+        "Concept_Surrender"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly stated as switching off karmic activities.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_GoodQualities",
+      "label": "Good qualities (good qualifications)",
+      "type": "domain_concept",
+      "aliases": [
+        "good qualifications",
+        "all good qualities"
+      ],
+      "sanskrit_labels": [],
+      "description": "Virtuous qualities that come automatically to one in Kṛṣṇa consciousness (per Śrīmad-Bhāgavatam), but which are useless in one devoid of God consciousness.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "OWTK_CH02_IC_002_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "OWTK_CH02_IC_002_CL_007",
+        "OWTK_CH02_IC_002_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "OWTK_CH02_IC_002_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "OWTK_CH02_IC_002_INS_002"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SaintlyQualities",
+        "Concept_DivineQualities"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly stated with SB reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_GodConsciousness",
+      "label": "God consciousness",
+      "type": "state",
+      "aliases": [
+        "God conscious"
+      ],
+      "sanskrit_labels": [],
+      "description": "Consciousness of God; its absence renders one's good qualities useless and leaves one sure to commit mischief in the material world.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "OWTK_CH02_IC_002_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "OWTK_CH02_IC_002_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "OWTK_CH02_IC_002_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaConsciousness"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly contrasted with Kṛṣṇa consciousness in the chunk.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Incarnation",
+      "label": "Incarnation of Kṛṣṇa (avatāra)",
+      "type": "theological_entity",
+      "aliases": [
+        "avatāra",
+        "descent of God",
+        "Kṛṣṇa's appearance"
+      ],
+      "sanskrit_labels": [],
+      "description": "Kṛṣṇa's descent into the material world with a mission accompanied by activities; His appearance is transcendental.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "OWTK_CH02_IC_002_IC_008"
+      ],
+      "related_sanskrit_terms": [
+        "OWTK_CH02_IC_002_ST_004"
+      ],
+      "defined_by_claim_ids": [
+        "OWTK_CH02_IC_002_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "OWTK_CH02_IC_002_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Avatara",
+        "Concept_DescentOfGod"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly discussed; avatāra-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_TranscendentalBirthAndActivities",
+      "label": "Transcendental nature of Kṛṣṇa's birth and activities",
+      "type": "theological_entity",
+      "aliases": [
+        "janma karma divyam",
+        "transcendental appearance and activities"
+      ],
+      "sanskrit_labels": [
+        "divyam janma karma"
+      ],
+      "description": "The transcendental (divya) character of Kṛṣṇa's appearance and activities; knowing them in truth frees one from rebirth and grants His eternal abode (Bg. 4.9).",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "OWTK_CH02_IC_002_IC_007"
+      ],
+      "related_sanskrit_terms": [
+        "OWTK_CH02_IC_002_ST_004",
+        "OWTK_CH02_IC_002_ST_005"
+      ],
+      "defined_by_claim_ids": [
+        "OWTK_CH02_IC_002_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "OWTK_CH02_IC_002_EV_007"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Incarnation",
+        "Concept_KrsnaTattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Directly tied to Bg. 4.9 quoted in the chunk; Kṛṣṇa-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LiberationFromRebirth",
+      "label": "Liberation from rebirth / attaining Kṛṣṇa's abode",
+      "type": "state",
+      "aliases": [
+        "not taking birth again",
+        "attaining the eternal abode",
+        "liberated soul"
+      ],
+      "sanskrit_labels": [],
+      "description": "Freedom from taking birth again in the material world upon leaving the body, and attainment of Kṛṣṇa's eternal abode, gained by knowing His birth and activities in truth.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "OWTK_CH02_IC_002_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "OWTK_CH02_IC_002_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "OWTK_CH02_IC_002_EV_007"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Liberation",
+        "Concept_Moksha",
+        "Concept_SpiritualWorld"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly stated via Bg. 4.9; liberation is a sensitive topic.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ApparentPartialityOfKrishna",
+      "label": "Apparent partiality of Kṛṣṇa",
+      "type": "theological_entity",
+      "aliases": [
+        "external partiality",
+        "Kṛṣṇa siding with Arjuna"
+      ],
+      "sanskrit_labels": [],
+      "description": "Kṛṣṇa externally appears partial by siding with Arjuna on the battlefield, yet He is actually not partial to anyone; this partiality is not to be taken in the ordinary sense.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "OWTK_CH02_IC_002_IC_009"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "OWTK_CH02_IC_002_CL_012"
+      ],
+      "supported_by_evidence_ids": [
+        "OWTK_CH02_IC_002_EV_008"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrsnaImpartiality",
+        "Concept_KrsnaTattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly stated; Kṛṣṇa-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa (the Supreme Lord)",
+      "type": "person",
+      "aliases": [
+        "Lord Kṛṣṇa",
+        "Śrī Kṛṣṇa",
+        "the Lord"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa"
+      ],
+      "description": "The Supreme Personality of Godhead who appears with a mission and activities, acts as Arjuna's chariot-driver at Kurukṣetra, and whose devotee never perishes.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "OWTK_CH02_IC_002_IC_008",
+        "OWTK_CH02_IC_002_IC_009"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "OWTK_CH02_IC_002_CL_010",
+        "OWTK_CH02_IC_002_CL_012"
+      ],
+      "supported_by_evidence_ids": [
+        "OWTK_CH02_IC_002_EV_006",
+        "OWTK_CH02_IC_002_EV_008"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SupremeLord",
+        "Concept_Bhagavan"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Named throughout the chunk; Kṛṣṇa-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Arjuna",
+      "label": "Arjuna",
+      "type": "person",
+      "aliases": [
+        "son of Kuntī",
+        "O Arjuna"
+      ],
+      "sanskrit_labels": [
+        "Arjuna"
+      ],
+      "description": "The devotee and friend of Kṛṣṇa, recipient of Bhagavad-gītā, for whom Kṛṣṇa acts as chariot-driver on the battlefield of Kurukṣetra.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "OWTK_CH02_IC_002_IC_009"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "OWTK_CH02_IC_002_CL_012"
+      ],
+      "supported_by_evidence_ids": [
+        "OWTK_CH02_IC_002_EV_008"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ArjunaKaunteya"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Named in the chunk's prose and quoted verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Kurukshetra",
+      "label": "Battlefield of Kurukṣetra",
+      "type": "place",
+      "aliases": [
+        "the battlefield",
+        "Kurukṣetra"
+      ],
+      "sanskrit_labels": [
+        "Kurukṣetra"
+      ],
+      "description": "The battlefield where Kṛṣṇa acts as chariot-driver for Arjuna and engages in many activities, externally appearing to side with Arjuna.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "OWTK_CH02_IC_002_IC_009"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "OWTK_CH02_IC_002_CL_012"
+      ],
+      "supported_by_evidence_ids": [
+        "OWTK_CH02_IC_002_EV_008"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KurukshetraField"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly in the chunk.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Devotee",
+      "label": "Devotee (bhakta) of Kṛṣṇa",
+      "type": "theological_entity",
+      "aliases": [
+        "bhakta",
+        "My devotee"
+      ],
+      "sanskrit_labels": [
+        "bhakta"
+      ],
+      "description": "One engaged in devotional service to Kṛṣṇa; Kṛṣṇa declares His devotee never perishes (Bg. 9.31).",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "OWTK_CH02_IC_002_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "OWTK_CH02_IC_002_ST_003"
+      ],
+      "defined_by_claim_ids": [
+        "OWTK_CH02_IC_002_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "OWTK_CH02_IC_002_EV_009"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Bhakta",
+        "Concept_Sadhu"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Present in the quoted verse and its application.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "OWTK_CH02_IC_002_CL_001",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So morality is dependent on time, place, circumstance, social position, etc.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "claim_text": "On the mundane platform morality is relative — what is moral for one is immoral for another — and is dependent on time, place, circumstance and social position.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "So morality is dependent on time, place, circumstance, social position, etc.",
+      "basis_chunk_ids": [
+        "OWTK_CH02_IC_002_IC_001"
+      ],
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "evidence_ids": [
+        "OWTK_CH02_IC_002_EV_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Sociology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim doctrinal statement with exact reference.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "OWTK_CH02_IC_002_CL_002",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "even if one is engaged in immoral acts but at the same time is fully in Kṛṣṇa consciousness, he is to be considered a sādhu or a saint",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "claim_text": "Even one engaged in immoral acts, if at the same time fully in Kṛṣṇa consciousness, is to be considered a sādhu or saint; past immoral habits are not to be considered important.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "even if one is engaged in immoral acts but at the same time is fully in Kṛṣṇa consciousness, he is to be considered a sādhu or a saint",
+      "basis_chunk_ids": [
+        "OWTK_CH02_IC_002_IC_002"
+      ],
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "evidence_ids": [
+        "OWTK_CH02_IC_002_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; potentially context-sensitive (risk of misuse to excuse immorality), so flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "OWTK_CH02_IC_002_CL_003",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "if one becomes Kṛṣṇa conscious, he will gradually be purified and will become a sādhu. As one progresses in executing Kṛṣṇa consciousness, his bad habits diminish, and he attains to saintly perfection.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "claim_text": "By becoming Kṛṣṇa conscious one is gradually purified and becomes a sādhu; as one progresses in Kṛṣṇa consciousness bad habits diminish and saintly perfection is attained.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "if one becomes Kṛṣṇa conscious, he will gradually be purified and will become a sādhu. As one progresses in executing Kṛṣṇa consciousness, his bad habits diminish, and he attains to saintly perfection.",
+      "basis_chunk_ids": [
+        "OWTK_CH02_IC_002_IC_002"
+      ],
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "evidence_ids": [
+        "OWTK_CH02_IC_002_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim doctrinal statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "OWTK_CH02_IC_002_CL_004",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "one who has decided to refrain from his immoral habits and make progress in Kṛṣṇa consciousness is to be considered a sādhu, even if out of past habit or by chance he yields to his fault",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "claim_text": "One who has decided to refrain from immoral habits and progress in Kṛṣṇa consciousness is to be considered a sādhu, even if out of past habit or by chance he yields to his fault.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "Thus Kṛṣṇa says that one who has decided to refrain from his immoral habits and make progress in Kṛṣṇa consciousness is to be considered a sādhu, even if out of past habit or by chance he yields to his fault.",
+      "basis_chunk_ids": [
+        "OWTK_CH02_IC_002_IC_003"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "OWTK_CH02_IC_002_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated as the moral of the thief story; context-sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "OWTK_CH02_IC_002_CL_005",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Because one has committed himself to Kṛṣṇa consciousness, it is proclaimed here by Śrī Kṛṣṇa that within a very short time he will become saintly.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "claim_text": "Because one has committed himself to Kṛṣṇa consciousness, Kṛṣṇa proclaims (Bg. 9.31) that within a very short time he will become saintly.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "Because one has committed himself to Kṛṣṇa consciousness, it is proclaimed here by Śrī Kṛṣṇa that within a very short time he will become saintly.",
+      "basis_chunk_ids": [
+        "OWTK_CH02_IC_002_IC_004"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "OWTK_CH02_IC_002_EV_009"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated and supported by the quoted Bg. 9.31.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "OWTK_CH02_IC_002_CL_006",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Once we take shelter of the lotus feet of Kṛṣṇa, we turn the switch off for our karmic activities, and although these activities may still revolve, it is to be understood that they will quickly diminish.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "claim_text": "Once one takes shelter of Kṛṣṇa's lotus feet, karmic activities are switched off; though they may still revolve by momentum, they quickly diminish.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "Once we take shelter of the lotus feet of Kṛṣṇa, we turn the switch off for our karmic activities, and although these activities may still revolve, it is to be understood that they will quickly diminish.",
+      "basis_chunk_ids": [
+        "OWTK_CH02_IC_002_IC_005"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "OWTK_CH02_IC_002_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Eschatology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim statement illustrated by the fan analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "OWTK_CH02_IC_002_CL_007",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "whoever takes to Kṛṣṇa consciousness does not have to endeavor independently to become a good man. All the good qualifications will automatically come.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "claim_text": "Whoever takes to Kṛṣṇa consciousness need not independently endeavor to become good; all good qualifications come automatically, and one who has attained Kṛṣṇa consciousness has simultaneously attained all good qualities (Śrīmad-Bhāgavatam).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "It is stated in Śrīmad-Bhāgavatam that one who has attained Kṛṣṇa consciousness has simultaneously attained all good qualities.",
+      "basis_chunk_ids": [
+        "OWTK_CH02_IC_002_IC_006"
+      ],
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "evidence_ids": [
+        "OWTK_CH02_IC_002_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; the SB attribution is a paraphrase without a verse number here.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "OWTK_CH02_IC_002_CL_008",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "if a person is devoid of God consciousness and yet has many good qualities, his good qualities are to be considered useless ... If one is devoid of Kṛṣṇa consciousness, he is sure to commit mischief in this material world.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "claim_text": "A person devoid of God consciousness, even with many good qualities, has useless good qualities since he is not restrained from undesirable acts; one devoid of Kṛṣṇa consciousness is sure to commit mischief in the material world.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "if a person is devoid of God consciousness and yet has many good qualities, his good qualities are to be considered useless, for he will not in any way be prohibited from doing that which is undesirable.",
+      "basis_chunk_ids": [
+        "OWTK_CH02_IC_002_IC_006"
+      ],
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "evidence_ids": [
+        "OWTK_CH02_IC_002_EV_005"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim doctrinal statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "OWTK_CH02_IC_002_CL_009",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "One who knows the transcendental nature of My appearance and activities does not, upon leaving the body, take his birth again in this material world, but attains My eternal abode",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "P0A",
+      "english_rendering_is_evidence": true,
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "claim_text": "One who knows in truth the transcendental nature of Kṛṣṇa's appearance and activities does not take birth again on leaving the body but attains Kṛṣṇa's eternal abode (Bg. 4.9).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "\"One who knows the transcendental nature of My appearance and activities does not, upon leaving the body, take his birth again in this material world, but attains My eternal abode, O Arjuna.\"",
+      "basis_chunk_ids": [
+        "OWTK_CH02_IC_002_IC_007"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "OWTK_CH02_IC_002_EV_007"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Soteriology",
+        "Eschatology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 96,
+      "confidence_band": "high",
+      "confidence_reason": "Quoted verbatim from Bg. 4.9; Kṛṣṇa-tattva and liberation sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "OWTK_CH02_IC_002_CL_010",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "In Gītā Kṛṣṇa says that He has come as an incarnation with a mission, and along with His mission there are some activities.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "claim_text": "In Bhagavad-gītā Kṛṣṇa says He has come as an incarnation with a mission, and along with His mission there are some activities.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "In Gītā Kṛṣṇa says that He has come as an incarnation with a mission, and along with His mission there are some activities.",
+      "basis_chunk_ids": [
+        "OWTK_CH02_IC_002_IC_008"
+      ],
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "evidence_ids": [
+        "OWTK_CH02_IC_002_EV_006"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; avatāra-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "OWTK_CH02_IC_002_CL_011",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "we read Bhagavad-gītā as scripture, and whatever is spoken in Bhagavad-gītā must be accepted, otherwise there is no reason in reading it",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "claim_text": "Bhagavad-gītā is to be read as scripture, and whatever is spoken in it must be accepted; otherwise there is no reason to read it.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "We should always remember that we read Bhagavad-gītā as scripture, and whatever is spoken in Bhagavad-gītā must be accepted, otherwise there is no reason in reading it.",
+      "basis_chunk_ids": [
+        "OWTK_CH02_IC_002_IC_008"
+      ],
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "evidence_ids": [
+        "OWTK_CH02_IC_002_EV_006"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim hermeneutic instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "OWTK_CH02_IC_002_CL_012",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Actually Kṛṣṇa is not partial to anyone, but externally it appears that He is partial. This partiality, however, should not be accepted in the ordinary sense.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "claim_text": "Kṛṣṇa acts as Arjuna's chariot-driver at Kurukṣetra and externally appears partial by siding with Arjuna, but He is actually not partial to anyone, and this apparent partiality must not be taken in the ordinary sense.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "Actually Kṛṣṇa is not partial to anyone, but externally it appears that He is partial. This partiality, however, should not be accepted in the ordinary sense.",
+      "basis_chunk_ids": [
+        "OWTK_CH02_IC_002_IC_009"
+      ],
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "evidence_ids": [
+        "OWTK_CH02_IC_002_EV_008"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; Kṛṣṇa-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "OWTK_CH02_IC_002_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "source_node_id": "OWTK_CH02_IC_002_IC_001",
+      "source_node_type": "IdeaChunk",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_MundaneMorality",
+      "target_node_type": "Concept",
+      "source_text_reference": "So morality is dependent on time, place, circumstance, social position, etc.",
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "evidence_ids": [
+        "OWTK_CH02_IC_002_EV_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Sociology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "The idea chunk explicitly defines the relative nature of mundane morality.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "OWTK_CH02_IC_002_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "source_node_id": "Concept_KrishnaConsciousness",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_Sadhu",
+      "target_node_type": "Concept",
+      "source_text_reference": "if one becomes Kṛṣṇa conscious, he will gradually be purified and will become a sādhu",
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "evidence_ids": [
+        "OWTK_CH02_IC_002_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Direction confirmed: Kṛṣṇa consciousness leads one to become a sādhu.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "OWTK_CH02_IC_002_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "source_node_id": "Concept_KrishnaConsciousness",
+      "source_node_type": "Concept",
+      "relationship_type": "REMOVES",
+      "target_node_id": "Concept_BadHabit",
+      "target_node_type": "Concept",
+      "source_text_reference": "As one progresses in executing Kṛṣṇa consciousness, his bad habits diminish",
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "evidence_ids": [
+        "OWTK_CH02_IC_002_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Psychology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Progress in Kṛṣṇa consciousness diminishes bad habits.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "OWTK_CH02_IC_002_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "source_node_id": "OWTK_CH02_IC_002_STORY_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "OWTK_CH02_IC_002_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "This is the characteristic of a bad habit. He does not want to commit theft anymore, but because he is habituated, sometimes he does.",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "OWTK_CH02_IC_002_EV_003"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Psychology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "The thief story explicitly illustrates the claim that a resolved devotee is a sādhu despite a lingering habit.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "OWTK_CH02_IC_002_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "source_node_id": "OWTK_CH02_IC_002_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "OWTK_CH02_IC_002_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "\"He quickly becomes righteous and attains lasting peace. O son of Kuntī, declare it boldly that My devotee never perishes.\"",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "OWTK_CH02_IC_002_EV_009"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Bg. 9.31 is quoted to support the claim that the KC devotee quickly becomes saintly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "OWTK_CH02_IC_002_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "source_node_id": "OWTK_CH02_IC_002_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "OWTK_CH02_IC_002_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "One may pull the plug out of an electric fan, and the fan may still go on even though the juice has been disconnected, but it is understood that the fan will soon come to a stop.",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "OWTK_CH02_IC_002_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "The fan analogy illustrates the diminishing of karmic activities after taking shelter of Kṛṣṇa.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "OWTK_CH02_IC_002_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "source_node_id": "Concept_ShelterOfKrishnasLotusFeet",
+      "source_node_type": "Concept",
+      "relationship_type": "REMOVES",
+      "target_node_id": "Concept_KarmicActivity",
+      "target_node_type": "Concept",
+      "source_text_reference": "Once we take shelter of the lotus feet of Kṛṣṇa, we turn the switch off for our karmic activities",
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "evidence_ids": [
+        "OWTK_CH02_IC_002_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Eschatology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Taking shelter switches off karmic activities so that they diminish.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "OWTK_CH02_IC_002_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "source_node_id": "Concept_KrishnaConsciousness",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_GoodQualities",
+      "target_node_type": "Concept",
+      "source_text_reference": "whoever takes to Kṛṣṇa consciousness does not have to endeavor independently to become a good man. All the good qualifications will automatically come.",
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "evidence_ids": [
+        "OWTK_CH02_IC_002_EV_005"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Kṛṣṇa consciousness brings all good qualities automatically.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "OWTK_CH02_IC_002_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "source_node_id": "OWTK_CH02_IC_002_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "OWTK_CH02_IC_002_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "\"One who knows the transcendental nature of My appearance and activities does not, upon leaving the body, take his birth again in this material world, but attains My eternal abode, O Arjuna.\"",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "OWTK_CH02_IC_002_EV_007"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Soteriology",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Bg. 4.9 is quoted directly as the basis of the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "OWTK_CH02_IC_002_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "source_node_id": "Concept_TranscendentalBirthAndActivities",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_LiberationFromRebirth",
+      "target_node_type": "Concept",
+      "source_text_reference": "does not, upon leaving the body, take his birth again in this material world, but attains My eternal abode",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "OWTK_CH02_IC_002_EV_007"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Knowing Kṛṣṇa's transcendental birth and activities in truth leads to liberation from rebirth.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "OWTK_CH02_IC_002_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "source_node_id": "OWTK_CH02_IC_002_CL_010",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "OWTK_CH02_IC_002_REFUTEDVIEW_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "But from Bhagavad-gītā we understand otherwise.",
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "evidence_ids": [
+        "OWTK_CH02_IC_002_EV_006"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "The claim that Kṛṣṇa comes with a mission refutes the philosophers' denial of incarnation; direction: authoritative claim → refuted view.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "OWTK_CH02_IC_002_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "source_node_id": "OWTK_CH02_IC_002_ANALOGY_002",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "Concept_ApparentPartialityOfKrishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "Just as when there is war one person or nation may side with another person or nation and show partiality, Lord Kṛṣṇa on the battlefield shows some partiality and sides with Arjuna.",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "OWTK_CH02_IC_002_EV_008"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "The war-partiality comparison illustrates Kṛṣṇa's merely apparent partiality.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "OWTK_CH02_IC_002_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "source_node_id": "Concept_Krishna",
+      "source_node_type": "Concept",
+      "relationship_type": "INSTRUCTS",
+      "target_node_id": "Concept_Arjuna",
+      "target_node_type": "Concept",
+      "source_text_reference": "kaunteya pratijānīhi",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "OWTK_CH02_IC_002_EV_009"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Kṛṣṇa addresses and instructs Arjuna ('O son of Kuntī, declare it boldly'); direction: instructor → recipient.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "OWTK_CH02_IC_002_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "source_node_id": "Concept_Krishna",
+      "source_node_type": "Concept",
+      "relationship_type": "PERFORMS_ACTIVITIES_AT",
+      "target_node_id": "Concept_Kurukshetra",
+      "target_node_type": "Concept",
+      "source_text_reference": "Kṛṣṇa is active as chariot-driver for Arjuna and engages in so many activities on the battlefield of Kurukṣetra",
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "evidence_ids": [
+        "OWTK_CH02_IC_002_EV_008"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Kṛṣṇa engages in activities as chariot-driver at Kurukṣetra; non-standard verb flagged for vocabulary review.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Relationship verb PERFORMS_ACTIVITIES_AT is outside the registered controlled vocabulary; proposed under emergent_discoveries and flagged in validation_warnings.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "OWTK_CH02_IC_002_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "source_node_id": "Concept_GodConsciousness",
+      "source_node_type": "Concept",
+      "relationship_type": "PREVENTS",
+      "target_node_id": "Concept_GoodQualities",
+      "target_node_type": "Concept",
+      "source_text_reference": "if a person is devoid of God consciousness and yet has many good qualities, his good qualities are to be considered useless",
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "evidence_ids": [
+        "OWTK_CH02_IC_002_EV_005"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Source states that absence of God consciousness renders good qualities useless; expressed as the absence negating the value of good qualities — direction and verb reviewed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Models that without God consciousness the value of good qualities is nullified; verb choice (PREVENTS vs RENDERS_USELESS) flagged for review.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "OWTK_CH02_IC_002_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "source_node_id": "Concept_Devotee",
+      "source_node_type": "Concept",
+      "relationship_type": "ATTAINS",
+      "target_node_id": "Concept_LiberationFromRebirth",
+      "target_node_type": "Concept",
+      "source_text_reference": "declare it boldly that My devotee never perishes",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "OWTK_CH02_IC_002_EV_009"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Bg. 9.31 declares the devotee never perishes, implying ultimate deliverance; linkage to liberation partly inferred.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "OWTK_CH02_IC_002_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "So morality is dependent on time, place, circumstance, social position, etc.",
+      "canonical_source_reference": "On the Way to Kṛṣṇa, Chapter 2, chunk OWTK_CH02_IC_002",
+      "raw_text_pointer": "OWTK_CH02_IC_002_P001",
+      "short_evidence_phrase": "morality dependent on time, place, circumstance, social position",
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring of the chunk.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "OWTK_CH02_IC_002_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "even if one is engaged in immoral acts but at the same time is fully in Kṛṣṇa consciousness, he is to be considered a sādhu or a saint",
+      "canonical_source_reference": "On the Way to Kṛṣṇa, Chapter 2, chunk OWTK_CH02_IC_002",
+      "raw_text_pointer": "OWTK_CH02_IC_002_P001",
+      "short_evidence_phrase": "fully in KC → considered a sādhu",
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring; context-sensitive teaching.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "OWTK_CH02_IC_002_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "This is the characteristic of a bad habit. He does not want to commit theft anymore, but because he is habituated, sometimes he does.",
+      "canonical_source_reference": "On the Way to Kṛṣṇa, Chapter 2, chunk OWTK_CH02_IC_002",
+      "raw_text_pointer": "OWTK_CH02_IC_002_P002",
+      "short_evidence_phrase": "characteristic of a bad habit",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 94,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring drawn from the thief narrative.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "OWTK_CH02_IC_002_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "Once we take shelter of the lotus feet of Kṛṣṇa, we turn the switch off for our karmic activities, and although these activities may still revolve, it is to be understood that they will quickly diminish.",
+      "canonical_source_reference": "On the Way to Kṛṣṇa, Chapter 2, chunk OWTK_CH02_IC_002",
+      "raw_text_pointer": "OWTK_CH02_IC_002_P003",
+      "short_evidence_phrase": "taking shelter switches off karmic activities",
+      "evidence_type": "ANALOGY_BASED",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 94,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring of the chunk.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "OWTK_CH02_IC_002_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "It is stated in Śrīmad-Bhāgavatam that one who has attained Kṛṣṇa consciousness has simultaneously attained all good qualities.",
+      "canonical_source_reference": "On the Way to Kṛṣṇa, Chapter 2, chunk OWTK_CH02_IC_002",
+      "raw_text_pointer": "OWTK_CH02_IC_002_P003",
+      "short_evidence_phrase": "KC → all good qualities simultaneously (SB)",
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring; the SB reference is a paraphrase without verse number here.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "OWTK_CH02_IC_002_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "In Gītā Kṛṣṇa says that He has come as an incarnation with a mission, and along with His mission there are some activities.",
+      "canonical_source_reference": "On the Way to Kṛṣṇa, Chapter 2, chunk OWTK_CH02_IC_002",
+      "raw_text_pointer": "OWTK_CH02_IC_002_P004",
+      "short_evidence_phrase": "Kṛṣṇa comes as incarnation with a mission and activities",
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 93,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring; avatāra-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "OWTK_CH02_IC_002_EV_007",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "\"One who knows the transcendental nature of My appearance and activities does not, upon leaving the body, take his birth again in this material world, but attains My eternal abode, O Arjuna.\"",
+      "canonical_source_reference": "Bhagavad-gītā 4.9 (as quoted in On the Way to Kṛṣṇa, Chapter 2)",
+      "raw_text_pointer": "OWTK_CH02_IC_002_P003",
+      "short_evidence_phrase": "knowing Kṛṣṇa in truth → no rebirth, eternal abode (Bg. 4.9)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 96,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim quoted verse; Kṛṣṇa-tattva/liberation sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "OWTK_CH02_IC_002_EV_008",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "Actually Kṛṣṇa is not partial to anyone, but externally it appears that He is partial.",
+      "canonical_source_reference": "On the Way to Kṛṣṇa, Chapter 2, chunk OWTK_CH02_IC_002",
+      "raw_text_pointer": "OWTK_CH02_IC_002_P004",
+      "short_evidence_phrase": "Kṛṣṇa not actually partial, only externally appears so",
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring; Kṛṣṇa-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "OWTK_CH02_IC_002_EV_009",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "\"He quickly becomes righteous and attains lasting peace. O son of Kuntī, declare it boldly that My devotee never perishes.\"",
+      "canonical_source_reference": "Bhagavad-gītā 9.31 (as quoted in On the Way to Kṛṣṇa, Chapter 2)",
+      "raw_text_pointer": "OWTK_CH02_IC_002_P002",
+      "short_evidence_phrase": "devotee quickly becomes righteous, never perishes (Bg. 9.31)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 96,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim quoted verse with reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "OWTK_CH02_IC_002_CIT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "Bg. 9.31",
+      "citation_text_or_pointer": "kṣipraṁ bhavati dharmātmā / śaśvac-chāntiṁ nigacchati / kaunteya pratijānīhi / na me bhaktaḥ praṇaśyati",
+      "quoted_text_as_appears": "kṣipraṁ bhavati dharmātmā\nśaśvac-chāntiṁ nigacchati\nkaunteya pratijānīhi\nna me bhaktaḥ praṇaśyati",
+      "quoted_text_iast": "kṣipraṁ bhavati dharmātmā śaśvac-chāntiṁ nigacchati kaunteya pratijānīhi na me bhaktaḥ praṇaśyati",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "He quickly becomes righteous and attains lasting peace. O son of Kuntī, declare it boldly that My devotee never perishes.",
+      "citation_marker_text": "(Bg. 9.31)",
+      "appears_in_paragraph_id": "OWTK_CH02_IC_002_P002",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "OWTK_CH02_IC_002_IC_004",
+        "OWTK_CH02_IC_002_IC_002"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "OWTK_CH02_IC_002_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_Devotee",
+        "Concept_Sadhu",
+        "Concept_KrishnaConsciousness"
+      ],
+      "normalized_reference_candidate": "BG_9_31",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "A.C. Bhaktivedanta Swami Prabhupada (translation); Vyāsadeva (original)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "anuṣṭubh śloka",
+      "quoted_source_opening_words": "kṣipraṁ bhavati dharmātmā",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_9_31",
+      "linked_prabhupada_translation_node_candidate_id": "BG_9_31_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_9_31_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_9_31"
+      ],
+      "normalization_confidence_score_percent": 95,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "\"He quickly becomes righteous and attains lasting peace. O son of Kuntī, declare it boldly that My devotee never perishes.\"",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 96,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted verbatim with explicit reference marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0A",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "OWTK_CH02_IC_002_CIT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "Bg. 4.9",
+      "citation_text_or_pointer": "janma karma ca me divyam / evaṁ yo vetti tattvataḥ / tyaktvā dehaṁ punar janma / naiti mām eti so 'rjuna",
+      "quoted_text_as_appears": "janma karma ca me divyam\nevaṁ yo vetti tattvataḥ\ntyaktvā dehaṁ punar janma\nnaiti mām eti so 'rjuna",
+      "quoted_text_iast": "janma karma ca me divyam evaṁ yo vetti tattvataḥ tyaktvā dehaṁ punar janma naiti mām eti so 'rjuna",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "One who knows the transcendental nature of My appearance and activities does not, upon leaving the body, take his birth again in this material world, but attains My eternal abode, O Arjuna.",
+      "citation_marker_text": "(Bg. 4.9)",
+      "appears_in_paragraph_id": "OWTK_CH02_IC_002_P003",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "OWTK_CH02_IC_002_IC_007",
+        "OWTK_CH02_IC_002_IC_008"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "OWTK_CH02_IC_002_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_TranscendentalBirthAndActivities",
+        "Concept_Incarnation",
+        "Concept_LiberationFromRebirth",
+        "Concept_Krishna"
+      ],
+      "normalized_reference_candidate": "BG_4_9",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "A.C. Bhaktivedanta Swami Prabhupada (translation); Vyāsadeva (original)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "anuṣṭubh / tristubh variant śloka",
+      "quoted_source_opening_words": "janma karma ca me divyam",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_4_9",
+      "linked_prabhupada_translation_node_candidate_id": "BG_4_9_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_4_9_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_4_9"
+      ],
+      "normalization_confidence_score_percent": 95,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "\"One who knows the transcendental nature of My appearance and activities does not, upon leaving the body, take his birth again in this material world, but attains My eternal abode, O Arjuna.\"",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 96,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted verbatim with explicit reference marker; Kṛṣṇa-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0A",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "OWTK_CH02_IC_002_CIT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "citation_scope": "source_unit",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "Śrīmad-Bhāgavatam (no verse number given in chunk; canonical candidate SB 5.18.12)",
+      "citation_text_or_pointer": "It is stated in Śrīmad-Bhāgavatam that one who has attained Kṛṣṇa consciousness has simultaneously attained all good qualities.",
+      "quoted_text_as_appears": null,
+      "quoted_text_iast": null,
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "It is stated in Śrīmad-Bhāgavatam",
+      "appears_in_paragraph_id": "OWTK_CH02_IC_002_P003",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "paraphrase",
+      "quoted_or_referenced_by_node_ids": [
+        "OWTK_CH02_IC_002_IC_006"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "OWTK_CH02_IC_002_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_GoodQualities",
+        "Concept_KrishnaConsciousness"
+      ],
+      "normalized_reference_candidate": "SB_5_18_12",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "A.C. Bhaktivedanta Swami Prabhupada (translation); Vyāsadeva (original)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "unknown",
+      "quoted_text_script": "unknown",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": null,
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_5_18_12",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [
+        "SB_5_18_12"
+      ],
+      "normalization_confidence_score_percent": 60,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "It is stated in Śrīmad-Bhāgavatam that one who has attained Kṛṣṇa consciousness has simultaneously attained all good qualities.",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Referenced by name only; no verse number or quoted text present in the chunk, so the normalized reference (SB 5.18.12) is a candidate requiring source verification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0A",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "OWTK_CH02_IC_002_ANALOGY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "scope": "source_unit",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Electric fan after the plug is pulled",
+      "source_domain": "An electric fan that continues revolving after its plug is pulled but soon stops",
+      "target_domain": "Karmic activities that continue by momentum after one takes shelter of Kṛṣṇa but quickly diminish",
+      "analogy_summary": "As a fan keeps turning briefly after being unplugged but inevitably stops, so after one takes shelter of Kṛṣṇa's lotus feet the karmic activities are switched off and, though they may still revolve a while, quickly diminish.",
+      "illustrates_claim_ids": [
+        "OWTK_CH02_IC_002_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_KarmicActivity",
+        "Concept_ShelterOfKrishnasLotusFeet"
+      ],
+      "source_text_reference": "One may pull the plug out of an electric fan, and the fan may still go on even though the juice has been disconnected, but it is understood that the fan will soon come to a stop.",
+      "limitations": "The analogy addresses the cessation of karmic momentum only; it does not describe the positive attainment of devotional perfection, nor should the fan's purely mechanical stopping be taken to deny the role of Kṛṣṇa's grace and the devotee's endeavor.",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy and its application stated verbatim.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "analogy_id": "OWTK_CH02_IC_002_ANALOGY_002",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "scope": "source_unit",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Siding with one party in war",
+      "source_domain": "A person or nation that sides with another in war and so shows partiality",
+      "target_domain": "Kṛṣṇa on the battlefield of Kurukṣetra externally appearing partial by siding with Arjuna",
+      "analogy_summary": "Just as in war one party may side with another and show partiality, Kṛṣṇa externally appears partial by siding with Arjuna, yet He is actually not partial to anyone, and this apparent partiality is not to be taken in the ordinary sense.",
+      "illustrates_claim_ids": [
+        "OWTK_CH02_IC_002_CL_012"
+      ],
+      "related_concept_ids": [
+        "Concept_ApparentPartialityOfKrishna",
+        "Concept_Krishna",
+        "Concept_Arjuna"
+      ],
+      "source_text_reference": "Just as when there is war one person or nation may side with another person or nation and show partiality, Lord Kṛṣṇa on the battlefield shows some partiality and sides with Arjuna.",
+      "limitations": "Mundane partisanship arises from self-interest and bias; Kṛṣṇa's apparent partiality is transcendental and 'should not be accepted in the ordinary sense,' as He is actually impartial to all.",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Comparison and its qualification stated in the chunk; Kṛṣṇa-tattva sensitivity.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "OWTK_CH02_IC_002_REFUTEDVIEW_001",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "scope": "source_unit",
+      "view_label": "God does not descend as an incarnation",
+      "view_summary": "Some philosophers do not believe that God comes as an incarnation, objecting, 'Why should God come to this rotten world?'",
+      "who_or_what_holds_view": "Some philosophers (impersonalist / those denying avatāra)",
+      "refuted_by_claim_ids": [
+        "OWTK_CH02_IC_002_CL_010"
+      ],
+      "corrected_view_claim_ids": [
+        "OWTK_CH02_IC_002_CL_010",
+        "OWTK_CH02_IC_002_CL_011"
+      ],
+      "source_text_reference": "Of course there are some philosophers who do not believe that God comes as an incarnation. They say, \"Why should God come to this rotten world?\"",
+      "refutation_reason": "Bhagavad-gītā, which must be accepted as scripture, states that Kṛṣṇa comes as an incarnation with a mission and activities; 'from Bhagavad-gītā we understand otherwise.'",
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "View and its refutation stated explicitly; avatāra-tattva sensitivity.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "OWTK_CH02_IC_002_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "process_chain_scope": "source_unit",
+      "title": "Becoming Kṛṣṇa conscious and attaining saintly perfection",
+      "process_type": "spiritual_progression",
+      "source_text_reference": "if one becomes Kṛṣṇa conscious, he will gradually be purified and will become a sādhu. As one progresses in executing Kṛṣṇa consciousness, his bad habits diminish, and he attains to saintly perfection.",
+      "central_claim_id": "OWTK_CH02_IC_002_CL_003",
+      "related_concept_ids": [
+        "Concept_KrishnaConsciousness",
+        "Concept_BadHabit",
+        "Concept_Sadhu"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies",
+        "Ethics and Character"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "OWTK_CH02_IC_002_PC_001_STEP_001",
+          "step_label": "becomes Kṛṣṇa conscious",
+          "step_description": "One takes to and becomes fully Kṛṣṇa conscious.",
+          "source_text_reference": "if one becomes Kṛṣṇa conscious",
+          "related_concept_ids": [
+            "Concept_KrishnaConsciousness"
+          ],
+          "leads_to_step_id": "OWTK_CH02_IC_002_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "OWTK_CH02_IC_002_PC_001_STEP_002",
+          "step_label": "gradual purification",
+          "step_description": "He is gradually purified.",
+          "source_text_reference": "he will gradually be purified",
+          "related_concept_ids": [
+            "Concept_KrishnaConsciousness"
+          ],
+          "leads_to_step_id": "OWTK_CH02_IC_002_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "OWTK_CH02_IC_002_PC_001_STEP_003",
+          "step_label": "bad habits diminish",
+          "step_description": "As he progresses, his bad habits diminish.",
+          "source_text_reference": "As one progresses in executing Kṛṣṇa consciousness, his bad habits diminish",
+          "related_concept_ids": [
+            "Concept_BadHabit"
+          ],
+          "leads_to_step_id": "OWTK_CH02_IC_002_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "OWTK_CH02_IC_002_PC_001_STEP_004",
+          "step_label": "saintly perfection",
+          "step_description": "He attains to saintly perfection (becomes a sādhu).",
+          "source_text_reference": "he attains to saintly perfection",
+          "related_concept_ids": [
+            "Concept_Sadhu"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "BOOK_PROSE_STATEMENT",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 93,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Sequential progression explicitly stated in the chunk.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "process_chain_id": "OWTK_CH02_IC_002_PC_002",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "process_chain_scope": "source_unit",
+      "title": "Taking shelter of Kṛṣṇa and the diminishing of karmic activity",
+      "process_type": "causal_sequence",
+      "source_text_reference": "Once we take shelter of the lotus feet of Kṛṣṇa, we turn the switch off for our karmic activities, and although these activities may still revolve, it is to be understood that they will quickly diminish.",
+      "central_claim_id": "OWTK_CH02_IC_002_CL_006",
+      "related_concept_ids": [
+        "Concept_ShelterOfKrishnasLotusFeet",
+        "Concept_KarmicActivity"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Eschatology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "OWTK_CH02_IC_002_PC_002_STEP_001",
+          "step_label": "take shelter of Kṛṣṇa's lotus feet",
+          "step_description": "One takes shelter of the lotus feet of Kṛṣṇa.",
+          "source_text_reference": "Once we take shelter of the lotus feet of Kṛṣṇa",
+          "related_concept_ids": [
+            "Concept_ShelterOfKrishnasLotusFeet"
+          ],
+          "leads_to_step_id": "OWTK_CH02_IC_002_PC_002_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "OWTK_CH02_IC_002_PC_002_STEP_002",
+          "step_label": "switch off karmic activities",
+          "step_description": "The switch is turned off for one's karmic activities.",
+          "source_text_reference": "we turn the switch off for our karmic activities",
+          "related_concept_ids": [
+            "Concept_KarmicActivity"
+          ],
+          "leads_to_step_id": "OWTK_CH02_IC_002_PC_002_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "OWTK_CH02_IC_002_PC_002_STEP_003",
+          "step_label": "activities still revolve briefly",
+          "step_description": "The activities may still revolve for a time by momentum.",
+          "source_text_reference": "although these activities may still revolve",
+          "related_concept_ids": [
+            "Concept_KarmicActivity"
+          ],
+          "leads_to_step_id": "OWTK_CH02_IC_002_PC_002_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "OWTK_CH02_IC_002_PC_002_STEP_004",
+          "step_label": "quickly diminish",
+          "step_description": "The karmic activities quickly diminish.",
+          "source_text_reference": "it is to be understood that they will quickly diminish",
+          "related_concept_ids": [
+            "Concept_KarmicActivity"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Causal sequence explicitly stated and illustrated by the fan analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "OWTK_CH02_IC_002_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Decide to refrain from immoral habits and make steady progress in Kṛṣṇa consciousness; even if an old habit occasionally resurfaces, continue, for one so determined is to be considered a sādhu.",
+      "basis_claim_ids": [
+        "OWTK_CH02_IC_002_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaConsciousness",
+        "Concept_Sadhu",
+        "Concept_BadHabit"
+      ],
+      "source_text_reference": "one who has decided to refrain from his immoral habits and make progress in Kṛṣṇa consciousness is to be considered a sādhu, even if out of past habit or by chance he yields to his fault",
+      "application_domains": [
+        "devotee_training",
+        "spiritual_counseling",
+        "preaching_content"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Directly derivable from the stated conclusion; context-sensitive (must not be misused to excuse immorality).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "instruction_id": "OWTK_CH02_IC_002_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Take to Kṛṣṇa consciousness rather than endeavoring independently to become a good man, for all good qualities come automatically; understand that good qualities without God consciousness are useless.",
+      "basis_claim_ids": [
+        "OWTK_CH02_IC_002_CL_007",
+        "OWTK_CH02_IC_002_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaConsciousness",
+        "Concept_GoodQualities",
+        "Concept_GodConsciousness"
+      ],
+      "source_text_reference": "whoever takes to Kṛṣṇa consciousness does not have to endeavor independently to become a good man. All the good qualifications will automatically come.",
+      "application_domains": [
+        "devotee_training",
+        "class_material",
+        "preaching_content"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 91,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Directly derivable from the stated teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "instruction_id": "OWTK_CH02_IC_002_INS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "authority_instruction",
+      "instruction": "Read Bhagavad-gītā as scripture and accept whatever is spoken in it; otherwise there is no reason to read it.",
+      "basis_claim_ids": [
+        "OWTK_CH02_IC_002_CL_011"
+      ],
+      "related_concept_ids": [
+        "Concept_Krishna"
+      ],
+      "source_text_reference": "we read Bhagavad-gītā as scripture, and whatever is spoken in Bhagavad-gītā must be accepted, otherwise there is no reason in reading it",
+      "application_domains": [
+        "epistemology",
+        "hermeneutics",
+        "preaching_content",
+        "class_preparation"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated hermeneutic instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "OWTK_CH02_IC_002_STORY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "story_scope": "source_unit",
+      "story_or_event_type": "preaching_example",
+      "title_or_short_label": "The pilgrim-thief who could not steal",
+      "narrator_or_speaker": "A.C. Bhaktivedanta Swami Prabhupada",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "A thief addicted to stealing went on a pilgrimage; resting overnight at an inn with other pilgrims, he could not keep his hands off their baggage yet felt it wrong to steal on pilgrimage, so he spent the whole night merely rearranging the bags without taking anything. In the morning the pilgrims found their bags scattered, and the thief confessed his occupation and habit, asking to be excused. The story illustrates how a bad habit still acts even when one has resolved to stop, yet such a resolved person is still a sādhu.",
+      "characters_or_persons": [
+        "the thief",
+        "the other pilgrims"
+      ],
+      "places": [
+        "an inn on the way to a holy town",
+        "a holy town (place of pilgrimage)"
+      ],
+      "time_context": "overnight during a pilgrimage",
+      "source_text_reference": "In this regard there is the story of a thief who went on a pilgrimage to a holy town, and on route he and the other pilgrims stopped to rest overnight at an inn.",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "OWTK_CH02_IC_002_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_BadHabit",
+        "Concept_Sadhu",
+        "Concept_KrishnaConsciousness"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "OWTK_CH02_IC_002_IC_003"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Ethics and Character",
+        "Psychology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "senior_review_required": false,
+      "confidence_reason": "Complete narrative with its stated teaching purpose fully present in the chunk.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": true,
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "primary_doctrinal",
+      "limitations": "Illustrative example; the doctrinal conclusion rests on Prabhupāda's stated principle and Bg. 9.30–9.31, not on the anecdote alone.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "OWTK_CH02_IC_002_STORY_002",
+      "applies_to_verse_ids": [],
+      "applies_to_chunk_ids": [
+        "OWTK_CH02_IC_002"
+      ],
+      "story_scope": "source_unit",
+      "story_or_event_type": "lila_reference",
+      "title_or_short_label": "Kṛṣṇa as Arjuna's chariot-driver at Kurukṣetra",
+      "narrator_or_speaker": "A.C. Bhaktivedanta Swami Prabhupada",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Kṛṣṇa is active as the chariot-driver for Arjuna and engages in many activities on the battlefield of Kurukṣetra; He externally sides with Arjuna and so appears partial, although He is actually not partial to anyone.",
+      "characters_or_persons": [
+        "Kṛṣṇa",
+        "Arjuna"
+      ],
+      "places": [
+        "battlefield of Kurukṣetra"
+      ],
+      "time_context": "during the Kurukṣetra war",
+      "source_text_reference": "We can see, for example, that Kṛṣṇa is active as chariot-driver for Arjuna and engages in so many activities on the battlefield of Kurukṣetra.",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "OWTK_CH02_IC_002_CL_010",
+        "OWTK_CH02_IC_002_CL_012"
+      ],
+      "related_concept_ids": [
+        "Concept_Krishna",
+        "Concept_Arjuna",
+        "Concept_Kurukshetra",
+        "Concept_Incarnation",
+        "Concept_ApparentPartialityOfKrishna"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "OWTK_CH02_IC_002_IC_009"
+      ],
+      "related_analogy_ids": [
+        "OWTK_CH02_IC_002_ANALOGY_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "senior_review_required": true,
+      "confidence_reason": "Referenced within the chunk to show Kṛṣṇa's transcendental activities and apparent partiality; Kṛṣṇa-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": true,
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "primary_doctrinal",
+      "limitations": "Referenced as an example within this chunk rather than narrated in full; the fuller pastime and its interpretation continue in adjacent chunks.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Ethics and Character",
+    "Sociology",
+    "Bhakti Science",
+    "Consciousness Studies",
+    "Psychology",
+    "Theology / Bhagavat-tattva",
+    "Soteriology",
+    "Eschatology",
+    "Comparative Philosophy",
+    "Epistemology",
+    "Hermeneutics and Interpretation",
+    "History / Sacred History",
+    "Scriptural Citation Layer",
+    "Philology and Sanskrit Semantics"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "OWTK_CH02_IC_002_SVF_001",
+      "topic": "sadhu-tattva / standing of a devotee with lingering immoral habits",
+      "related_node_ids": [
+        "OWTK_CH02_IC_002_CL_002",
+        "OWTK_CH02_IC_002_CL_004",
+        "OWTK_CH02_IC_002_INS_001"
+      ],
+      "issue": "Teaching that a person fully in Kṛṣṇa consciousness is a sādhu even with immoral acts (Bg. 9.30) is context-sensitive and can be misapplied to excuse ongoing immorality; must be presented together with the clarifying principle that he has decided to refrain and his habits are diminishing.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "OWTK_CH02_IC_002_SVF_002",
+      "topic": "avatāra-tattva / Kṛṣṇa-tattva — incarnation, transcendental birth and activities, apparent partiality",
+      "related_node_ids": [
+        "OWTK_CH02_IC_002_CL_009",
+        "OWTK_CH02_IC_002_CL_010",
+        "OWTK_CH02_IC_002_CL_012",
+        "Concept_Incarnation",
+        "Concept_TranscendentalBirthAndActivities",
+        "Concept_ApparentPartialityOfKrishna"
+      ],
+      "issue": "Statements about Kṛṣṇa's descent, transcendental birth/activities, and His merely apparent partiality are Kṛṣṇa-tattva/avatāra-tattva sensitive and require senior review to ensure correct, non-reductive presentation.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "scriptural_source_nodes[Śrīmad-Bhāgavatam reference]",
+      "description": "The chunk refers to Śrīmad-Bhāgavatam ('one who has attained Kṛṣṇa consciousness has simultaneously attained all good qualities') by name only, with no verse number or quoted text. The canonical candidate (SB 5.18.12) is recorded but requires source verification.",
+      "impact": "low",
+      "action_required": "Verify and attach the canonical SB passage during citation-registry normalization."
+    },
+    {
+      "gap_type": "char_offsets",
+      "layer_or_field": "source_hierarchy.char_start / char_end and input_file_trace offsets",
+      "description": "No character offsets or input file metadata were supplied with the run input, so positional offsets are null.",
+      "impact": "low",
+      "action_required": "Populate offsets during ingestion from the raw source file."
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Chunk touches Kṛṣṇa-tattva/avatāra-tattva (incarnation, transcendental birth and activities, apparent partiality) and sādhu-tattva (devotee with lingering immoral habits). Senior review advised on the relevant claims, concepts, story, and relationships.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Relationship OWTK_CH02_IC_002_REL_014 uses verb PERFORMS_ACTIVITIES_AT, which is outside the registered controlled vocabulary. Proposed under emergent_discoveries for ontology-governance review.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "INFERRED_RELATIONSHIP",
+      "detail": "Relationships OWTK_CH02_IC_002_REL_015 (God-consciousness absence rendering good qualities useless) and OWTK_CH02_IC_002_REL_016 (devotee attaining liberation from Bg. 9.31 'never perishes') are partly inferred/condensed from the source wording and flagged for review.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "CROSS_VERSE_LINK_NOTED",
+      "detail": "The phrase 'In this verse Kṛṣṇa points out...' refers back to Bg. 9.30, quoted in the previous chunk (OWTK_CH02_IC_001, read-only context). Recorded as a cross_chunk_link_candidate rather than creating a scriptural_source_node for Bg. 9.30 in this chunk.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "CHUNK_BOUNDARY_NOTE",
+      "detail": "'The mission for which Kṛṣṇa appears is here further explained' and the Kṛṣṇa-as-chariot-driver example continue into the next chunk (OWTK_CH02_IC_003); recorded as a cross_chunk_link_candidate.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 9,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 8,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "WARNING",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "NOT_AVAILABLE",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "NOT_APPLICABLE",
+    "lecture_basis_detection_status": "NOT_APPLICABLE",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "PASS",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "One relationship uses a non-standard verb (PERFORMS_ACTIVITIES_AT); proposed for registry review.",
+      "Śrīmad-Bhāgavatam reference lacks a verse number in the chunk; normalization needs verification.",
+      "Multiple Kṛṣṇa-tattva/avatāra-tattva and sādhu-tattva items flagged for senior review."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_chunk_link_candidates": [
+    {
+      "link_id": "OWTK_CH02_IC_002_XC_001",
+      "link_type": "refers_back_to",
+      "from_node_id": "OWTK_CH02_IC_002_IC_002",
+      "to_chunk_id": "OWTK_CH02_IC_001",
+      "to_reference_hint": "Bg. 9.30 (api cet su-durācāro ... sādhur eva sa mantavyaḥ), quoted in the previous chunk",
+      "evidence_span_or_pointer": "In this verse Kṛṣṇa points out that even if one is engaged in immoral acts but at the same time is fully in Kṛṣṇa consciousness, he is to be considered a sādhu or a saint.",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "'In this verse' clearly refers to Bg. 9.30 quoted just before the target chunk.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "OWTK_CH02_IC_002_XC_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "OWTK_CH02_IC_002_IC_008",
+      "to_chunk_id": "OWTK_CH02_IC_003",
+      "to_reference_hint": "Continued exposition of Bg. 4.9, the word divyam, Janmāṣṭamī, and Kṛṣṇa's transcendental birth/activities",
+      "evidence_span_or_pointer": "The mission for which Kṛṣṇa appears is here further explained.",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The exposition of Kṛṣṇa's transcendental appearance/activities continues immediately after the target chunk boundary.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "OWTK_CH02_IC_002_XC_003",
+      "link_type": "topic_continued_from",
+      "from_node_id": "OWTK_CH02_IC_002_IC_001",
+      "to_chunk_id": "OWTK_CH02_IC_001",
+      "to_reference_hint": "The discussion of sādhu / twenty-six qualifications of a holy man and Bg. 9.30 introduced in the previous chunk",
+      "evidence_span_or_pointer": "On the mundane platform, what is morality for one person is immorality for another",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The target chunk opens as a continuation of the preceding discussion of the sādhu and Bg. 9.30.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "One relationship-verb proposal (Kṛṣṇa's activity localized to a place); no new domains, node subtypes, or chunk/claim types were needed — existing schema represents the chunk adequately.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [
+      {
+        "proposed_relationship_type": "PERFORMS_ACTIVITIES_AT",
+        "description": "Connects a divine/personal agent to the place where they perform transcendental activities (as distinct from mere residence or origin).",
+        "direction_rule": "agent_who_acts -> place_of_activity",
+        "closest_existing_relationship_type": "HAS_PLACE",
+        "reason_for_addition": "HAS_PLACE and LINKED_TO_PLACE capture association with a location but not the active sense that Kṛṣṇa 'engages in so many activities on the battlefield of Kurukṣetra.' The agentive, activity-bearing link is not expressed by the existing locative verbs.",
+        "example_edges_in_this_target_chunk": [
+          "Concept_Krishna PERFORMS_ACTIVITIES_AT Concept_Kurukshetra"
+        ],
+        "source_text_reference": "Kṛṣṇa is active as chariot-driver for Arjuna and engages in so many activities on the battlefield of Kurukṣetra",
+        "evidence_span_or_pointer": "engages in so many activities on the battlefield of Kurukṣetra",
+        "confidence_score_percent": 70,
+        "senior_review_required": true,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": [
+      {
+        "observation_id": "OWTK_CH02_IC_002_EO_001",
+        "observation": "The chunk relies on a recurring 'apparent vs. actual' dimension (Kṛṣṇa externally appears partial but is actually impartial; good qualities appear valuable but are useless without God consciousness). This appearance/reality polarity is a reasoning pattern the schema does not explicitly model.",
+        "why_not_captured": "Claims and relationships capture individual assertions, but not the recurring rhetorical/ontological 'external appearance vs. transcendental reality' axis that organizes several of them.",
+        "suggested_handling": "new_relationship_type",
+        "source_text_reference": "Actually Kṛṣṇa is not partial to anyone, but externally it appears that He is partial.",
+        "evidence_span_or_pointer": "externally it appears that He is partial. This partiality, however, should not be accepted in the ordinary sense.",
+        "confidence_score_percent": 60,
+        "senior_review_required": true,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ]
+  },
+  "id_validation": {
+    "canonical_source_id": "OWTK_CH02_IC_002",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Node/edge IDs are prefixed with OWTK_CH02_IC_002. Concept nodes use stable canonical registry IDs (Concept_*) per P0.5 rather than the chunk prefix, as required for the global concept registry."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "OWTK_CH02_IC_002_REL_015",
+      "OWTK_CH02_IC_002_REL_014"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "even if one is engaged in immoral acts ... he is to be considered a sādhu",
+        "why_risky": "Can be misread as licence for immorality; requires the qualifying context that the devotee has resolved to refrain and his habits are diminishing.",
+        "node_ids": [
+          "OWTK_CH02_IC_002_CL_002",
+          "OWTK_CH02_IC_002_CL_004"
+        ]
+      },
+      {
+        "phrase": "Kṛṣṇa ... shows some partiality and sides with Arjuna",
+        "why_risky": "Could be taken to ascribe mundane bias to Kṛṣṇa; the source immediately clarifies He is not actually partial.",
+        "node_ids": [
+          "OWTK_CH02_IC_002_CL_012",
+          "Concept_ApparentPartialityOfKrishna"
+        ]
+      }
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Present the sādhu teaching as: a person who has sincerely taken to Kṛṣṇa consciousness and is determined to give up immoral habits is accepted as a sādhu even though old habits may occasionally resurface and are progressively being purified. Present Kṛṣṇa's 'partiality' as external/apparent only — He is in truth impartial to all.",
+    "notes": "Both items are explicitly qualified within the chunk itself; retain the qualifications when excerpting."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: spliced at the re-emitted key. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-10-18T18:41:41"
+    },
+    {
+      "repair_type": "AUTHORITY_RESTORED_FROM_MANIFEST",
+      "detail": "135 authority field(s) on OWTK_CH02_IC_002 were replaced with the manifest's authority_profile (P0A). Observed values: {\"semantic_chunks.siddhanta_weight\": [\"highest_primary\"], \"claim_nodes.siddhanta_weight\": [\"highest_primary\"], \"concept_nodes.siddhanta_weight\": [\"highest_primary\"], \"relationship_records.siddhanta_weight\": [\"highest_primary\"], \"stories_or_events.siddhanta_weight\": [\"strong_supporting_authority\"], \"stories_or_events.can_define_siddhanta\": [\"False\"], \"instructions.siddhanta_weight\": [\"highest_primary\"], \"process_chains.siddhanta_weight\": [\"highest_primary\"], \"scriptural_source_nodes.siddhanta_weight\": [\"highest_primary\"]}",
+      "repaired_by": "extract_prose_letters_session.enforce_authority",
+      "repaired_at": "2026-10-18T18:41:41"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Verify the Śrīmad-Bhāgavatam reference (candidate SB 5.18.12) during citation normalization.",
+      "Review the proposed relationship verb PERFORMS_ACTIVITIES_AT and the inferred edges REL_015/REL_016."
+    ],
+    "minor_improvements": [
+      "Populate character offsets and input-file trace metadata at ingestion."
+    ],
+    "chunking_quality": "excellent",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "excellent",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}
