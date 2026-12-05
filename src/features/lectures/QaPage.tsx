@@ -12,7 +12,7 @@ import { Empty, ErrorState, Loading, Page, PageHeader, nf } from "@/components/u
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { cn } from "@/lib/cn";
 import { TalkInline } from "./Transcript";
-import { catColor, hueFor, plausibleSpeaker } from "./lib";
+import { askerLabel, catColor, hueFor, isQuestionRow } from "./lib";
 
 const PAGE = 30;
 const hayCache = new WeakMap<QaItem, string>();
@@ -48,9 +48,10 @@ const substance = (it: QaItem) =>
 const chrono = (a: QaItem, b: QaItem) => (a.d ?? "9999").localeCompare(b.d ?? "9999") || a.lec.localeCompare(b.lec) || a.seg - b.seg || a.id.localeCompare(b.id);
 
 function Asker({ it, className }: { it: QaItem; className?: string }) {
+  const a = askerLabel(it.who);       // "Question [translated]" and the like are labels, not names
   const chip = (
-    <span className={cn("inline-flex max-w-full items-center gap-1.5 rounded-full px-2 py-0.5 font-sans text-[11px] font-semibold text-ink", className)} style={{ background: `color-mix(in oklab, ${hueFor(it.who)} 16%, transparent)` }}>
-      <span className="size-1.5 shrink-0 rounded-full" style={{ background: hueFor(it.who) }} /><span className="truncate">{it.who || "Someone"}</span>
+    <span title={a.note} className={cn("inline-flex max-w-full items-center gap-1.5 rounded-full px-2 py-0.5 font-sans text-[11px] font-semibold text-ink", className)} style={{ background: `color-mix(in oklab, ${hueFor(it.who)} 16%, transparent)` }}>
+      <span className="size-1.5 shrink-0 rounded-full" style={{ background: hueFor(it.who) }} /><span className="truncate">{a.name}</span>
     </span>
   );
   return it.whoSlug ? <Link to={to.person(it.whoSlug)} className="inline-flex max-w-full hover:underline" title={`${it.who} — letters and talks`}>{chip}</Link> : chip;
@@ -67,7 +68,7 @@ const QaCard = memo(function QaCard({ it, featured }: { it: QaItem; featured?: b
       <div className="relative">
         <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-xs text-muted">
           <Asker it={it} />
-          <span>asked{it.d ? ` on ${fmtDate(it.d, { day: "numeric", month: "short", year: "numeric" })}` : ""}{it.loc ? ` in ${it.loc}` : ""}</span>
+          <span>{askerLabel(it.who).label ? "" : "asked "}{it.d ? `on ${fmtDate(it.d, { day: "numeric", month: "short", year: "numeric" })}` : ""}{it.loc ? ` in ${it.loc}` : ""}</span>
         </div>
         <h3 className={cn("font-display font-medium leading-snug text-ink", size)}><TalkInline text={it.q} /></h3>
         <div className="mt-4 border-t border-line pt-3">
@@ -94,7 +95,7 @@ const QaCard = memo(function QaCard({ it, featured }: { it: QaItem; featured?: b
 });
 
 /** Tiny bar chart doubling as the year selector. */
-function YearBars({ years, value, total, onPick }: { years: [string, number][]; value: string; total: number; onPick: (y: string) => void }) {
+function YearBars({ years, value, total, onPick, outside }: { years: [string, number][]; value: string; total: number; onPick: (y: string) => void; outside: (y: string) => boolean }) {
   const max = Math.max(1, ...years.map(([, n]) => n));
   return (
     <div className="flex items-end gap-1 sm:gap-1.5" role="group" aria-label="Year">
@@ -104,10 +105,10 @@ function YearBars({ years, value, total, onPick }: { years: [string, number][]; 
         <span>All years</span>
       </button>
       {years.map(([y, n]) => {
-        const on = value === y;
+        const on = value === y, off = outside(y);
         return (
-          <button key={y} type="button" aria-pressed={on} onClick={() => onPick(y)} aria-label={`${yearName(y)}: ${nf(n)} questions`} title={`${yearName(y)} · ${nf(n)} questions`}
-            className="group flex h-[4.75rem] min-w-0 flex-1 flex-col items-center justify-end gap-1 focus-visible:outline-2 focus-visible:outline-accent">
+          <button key={y} type="button" aria-pressed={on} onClick={() => onPick(y)} aria-label={`${yearName(y)}: ${nf(n)} questions${off ? " (outside the time lens)" : ""}`} title={`${yearName(y)} · ${nf(n)} questions${off ? " · outside the time lens" : ""}`}
+            className={cn("group flex h-[4.75rem] min-w-0 flex-1 flex-col items-center justify-end gap-1 focus-visible:outline-2 focus-visible:outline-accent", off && !on && "opacity-40")}>
             <span className={cn("text-[10px] tabular-nums leading-none transition-opacity", on ? "font-semibold text-ink" : "text-faint opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100")}>{nf(n)}</span>
             <span className={cn("w-full max-w-6 rounded-t transition-colors", on ? "bg-accent" : "bg-convo/45 group-hover:bg-convo")} style={{ height: `${Math.max(3, (n / max) * 40)}px` }} />
             <span className={cn("text-[10px] tabular-nums leading-none sm:text-[11px]", on ? "font-semibold text-accent" : "text-muted")}>{y === "unknown" ? "n.d." : `’${y.slice(2)}`}</span>
@@ -175,10 +176,14 @@ export default function QaPage() {
   useEffect(() => { if (settled + 3 > budget) setBudget(settled + 3); }, [settled, budget]);
   const shardData = shards.map((s) => s.data);
   const shardKey = shardData.map((d) => (d ? d.length : "-")).join(",");
-  const items = useMemo<QaItem[]>(() => {
-    // the shards repeat some rows (same turn id twice); keep the first of each
+  const { items, leftOut, listed } = useMemo(() => {
+    // keep the first of any repeated row (same turn id twice)
     const seen = new Set<string>();
-    return (y === "all" ? shardData.flatMap((d) => d ?? []) : single.data ?? []).filter((it) => !seen.has(it.id) && !!seen.add(it.id)).map(repair);
+    const all = (y === "all" ? shardData.flatMap((d) => d ?? []) : single.data ?? []).filter((it) => !seen.has(it.id) && !!seen.add(it.id)).map(repair);
+    // A few index entries are not questions at all: a line of the talk that the transcript split off as a "speaker"
+    // ("And another: …"). They are left out — and named under the filters, so that the year's count can be checked.
+    const items = all.filter(isQuestionRow);
+    return { items, leftOut: all.filter((it) => !isQuestionRow(it)), listed: all.length };
   },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [y, single.data, shardKey]);
@@ -190,8 +195,7 @@ export default function QaPage() {
   const view = useMemo(() => {
     const terms = fold(q).split(/\s+/).filter(Boolean);
     const lensed = { from: lensFrom, to: lensTo };
-    // a few index rows carry a sentence fragment instead of a speaker ("The same example"); those are not questions
-    const base = items.filter((it) => inLens(it.d, lensed) && plausibleSpeaker(it.who) && (terms.length === 0 || terms.every((t) => hayOf(it).includes(t))));
+    const base = items.filter((it) => inLens(it.d, lensed) && (terms.length === 0 || terms.every((t) => hayOf(it).includes(t))));
     const cats = new Map<string, number>(), askers = new Map<string, number>();
     for (const it of base) {
       if (!who || it.who === who) cats.set(it.cat, (cats.get(it.cat) ?? 0) + 1);
@@ -229,19 +233,23 @@ export default function QaPage() {
     return cols;
   }, [rows, limit, ncol]);
 
-  /* random question */
-  const [pick, setPick] = useState<QaItem | null>(null);
+  /* random question — drawn only from the questions the filters and the time lens leave; when they leave none, none is drawn */
+  const [picked, setPick] = useState<QaItem | null>(null);
+  const rowIds = useMemo(() => new Set(rows.map((it) => it.id)), [rows]);
+  const pick = picked && rowIds.has(picked.id) ? picked : null;       // a draw never outlives the filter it was drawn under
   const spotRef = useRef<HTMLDivElement>(null);
   const random = (scroll: boolean) => {
-    const all = rows.length ? rows : items;
-    const good = all.filter((it) => it.q.includes("?") && it.q.length > 30 && it.a.length > 140);
-    const pool = good.length > 5 ? good : all;
+    const good = rows.filter((it) => it.q.includes("?") && it.q.length > 30 && it.a.length > 140);
+    const pool = good.length > 5 ? good : rows;
     if (!pool.length) return;
     let next = pool[Math.floor(Math.random() * pool.length)];
     if (pool.length > 1 && next.id === pick?.id) next = pool[(pool.indexOf(next) + 1) % pool.length];
     setPick(next);
     if (scroll) spotRef.current?.scrollIntoView({ behavior: reduce ? "instant" : "smooth", block: "center" });
   };
+  const lensOn = !!(lensFrom || lensTo);
+  const outside = (yr: string) => lensOn && (yr === "unknown" || (!!lensFrom && yr < lensFrom.slice(0, 4)) || (!!lensTo && yr > lensTo.slice(0, 4)));
+  const filtered = !!(cat || who || urlQ);
 
   if (index.isLoading) return <Page><Loading label="Gathering the questions…" /></Page>;
   if (index.isError || !index.data) {
@@ -256,8 +264,9 @@ export default function QaPage() {
         title="Questions people asked Prabhupāda"
         lede={<>Reporters, professors, parents, sceptics and disciples — {nf(index.data.total)} questions put to him between 1966 and 1977, each with the start of his answer and a way back into the conversation it came from.</>}
         actions={
-          <button type="button" onClick={() => random(true)} disabled={!items.length}
-            className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-ink shadow-sm transition-transform hover:scale-[1.03] active:scale-95 disabled:opacity-50">
+          <button type="button" onClick={() => random(true)} disabled={!rows.length}
+            title={rows.length ? `Draw one of the ${nf(rows.length)} ${rows.length === 1 ? "question" : "questions"} listed below` : loading ? "Loading the questions…" : `No question matches${filtered ? " these filters" : ""}${lensOn ? `${filtered ? " and" : ""} the time lens` : ""}`}
+            className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-ink shadow-sm transition-transform hover:scale-[1.03] active:scale-95 disabled:opacity-50 disabled:hover:scale-100">
             <Dices className="size-4" />Random question
           </button>
         }
@@ -268,13 +277,13 @@ export default function QaPage() {
       <section className="card p-4 sm:p-5" aria-label="Choose a year">
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="font-display text-xl font-semibold text-ink">{y === "all" ? "Every year" : yearName(y ?? "")}</h2>
-          <p className="text-xs text-muted">Questions recorded per year — pick one, or search them all</p>
+          <p className="text-xs text-muted">Questions recorded per year — pick one, or search them all{lensOn ? " · the bars count whole years; the time lens narrows the list below" : ""}</p>
         </div>
-        <div className="scrollbar-thin overflow-x-auto pb-1"><div className="min-w-[30rem]"><YearBars years={years} value={y ?? ""} total={index.data.total} onPick={(v) => set({ y: v })} /></div></div>
+        <div className="scrollbar-thin overflow-x-auto pb-1"><div className="min-w-[30rem]"><YearBars years={years} value={y ?? ""} total={index.data.total} onPick={(v) => set({ y: v })} outside={outside} /></div></div>
         {y === "all" && (
           <div className="mt-3 flex items-center gap-3 text-xs text-muted" aria-live="polite">
             <div className="h-1 flex-1 overflow-hidden rounded-full bg-line"><div className="h-full rounded-full bg-accent transition-[width] duration-500" style={{ width: `${(settled / Math.max(1, years.length)) * 100}%` }} /></div>
-            <span className="tabular-nums">{loadingAll ? `Loading years ${settled} / ${years.length} · ${nf(items.length)} questions so far` : `All ${years.length} years loaded · ${nf(items.length)} questions`}</span>
+            <span className="tabular-nums">{loadingAll ? `Loading years ${settled} / ${years.length} · ${nf(items.length)} questions so far` : `All ${years.length} years loaded · ${nf(items.length)} questions${leftOut.length ? ` (${nf(listed)} index entries, ${nf(leftOut.length)} left out)` : ""}`}</span>
           </div>
         )}
       </section>
@@ -293,7 +302,7 @@ export default function QaPage() {
           <label className="flex items-center rounded-full border border-line bg-surface px-3 py-1 text-sm">
             <span className="sr-only">Order</span>
             <select value={sort} onChange={(e) => set({ sort: e.target.value === "best" ? null : e.target.value })} className="bg-transparent py-1 text-sm text-ink focus:outline-none">
-              <option value="best">Most substantial first</option><option value="date">Oldest first</option><option value="-date">Newest first</option>
+              <option value="best" className="bg-surface text-ink">Most substantial first</option><option value="date" className="bg-surface text-ink">Oldest first</option><option value="-date" className="bg-surface text-ink">Newest first</option>
             </select>
           </label>
           <div className="ml-auto text-sm tabular-nums text-muted" aria-live="polite"><span className="font-semibold text-ink">{nf(rows.length)}</span> {rows.length === 1 ? "question" : "questions"}</div>
@@ -312,28 +321,44 @@ export default function QaPage() {
         <div className="scrollbar-thin -mx-4 flex items-center gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Asked by">
           <span className="shrink-0 text-xs text-faint">Asked by</span>
           {who && !askerTop.some(([w]) => w === who) && (
-            <button type="button" aria-pressed onClick={() => set({ who: null })} className="chip shrink-0 !border-accent !bg-accent-soft !py-1 !text-ink"><span className="size-2 rounded-full" style={{ background: hueFor(who) }} />{who}<X className="size-3" /></button>
+            <button type="button" aria-pressed onClick={() => set({ who: null })} className="chip shrink-0 !border-accent !bg-accent-soft !py-1 !text-ink"><span className="size-2 rounded-full" style={{ background: hueFor(who) }} />{askerLabel(who).name}<X className="size-3" /></button>
           )}
           {askerTop.map(([w, n]) => (
             <button key={w} type="button" aria-pressed={who === w} onClick={() => set({ who: who === w ? null : w })}
               className={cn("chip shrink-0 !py-1 transition-colors", who === w ? "!border-accent !bg-accent-soft !text-ink" : "hover:border-faint hover:text-ink")}>
-              <span className="size-2 rounded-full" style={{ background: hueFor(w) }} />{w || "Unnamed"}<span className="tabular-nums text-faint">{nf(n)}</span>
+              <span className="size-2 rounded-full" style={{ background: hueFor(w) }} />{askerLabel(w).name}<span className="tabular-nums text-faint">{nf(n)}</span>
             </button>
           ))}
           {view.askers.length > 12 && (
             <label className="chip shrink-0 !py-0.5 !pr-1">
               <span className="sr-only">All askers</span>
               <select value={who ?? ""} onChange={(e) => set({ who: e.target.value || null })} className="max-w-40 bg-transparent py-0.5 text-xs text-ink focus:outline-none">
-                <option value="">{nf(view.askers.length)} people…</option>
-                {view.askers.slice(0, 600).map(([w, n]) => <option key={w} value={w}>{w || "Unnamed"} ({n})</option>)}
+                <option value="" className="bg-surface text-ink">{nf(view.askers.length)} people…</option>
+                {view.askers.slice(0, 600).map(([w, n]) => <option key={w} value={w} className="bg-surface text-ink">{askerLabel(w).label ? `${askerLabel(w).name} — “${w}”` : w || "Unnamed"} ({n})</option>)}
               </select>
             </label>
           )}
         </div>
-        {(cat || who || urlQ) && (
+        {filtered && (
           <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-muted">
             <button type="button" onClick={() => { setText(""); set({ q: null, cat: null, who: null }); }} className="inline-flex items-center gap-1 text-accent hover:underline"><X className="size-3" />Clear filters</button>
           </div>
+        )}
+        {/* why the list can be shorter than the year's bar: the entries that are not questions, each one named */}
+        {leftOut.length > 0 && (
+          <details className="pt-1 text-xs text-muted">
+            <summary className="cursor-pointer select-none hover:text-ink">
+              The index lists {nf(listed)} entries {y === "all" ? "in all" : `for ${yearName(y ?? "")}`}; {nf(leftOut.length)} {leftOut.length === 1 ? "is" : "are"} not {leftOut.length === 1 ? "a question" : "questions"} and {leftOut.length === 1 ? "is" : "are"} left out.
+            </summary>
+            <ul className="mt-2 space-y-1.5 border-l border-line pl-3">
+              {leftOut.map((it) => (
+                <li key={it.id}>
+                  A line of the talk that the transcript marks as a turn by “{it.who}”: <span className="font-serif text-[0.95rem] text-ink/90">“{it.q.length > 110 ? `${it.q.slice(0, 110).trimEnd()}…` : it.q}”</span>{" "}
+                  <Link to={to.lecture(it.lec, it.seg)} className="whitespace-nowrap text-accent hover:underline">See it in the talk →</Link>
+                </li>
+              ))}
+            </ul>
+          </details>
         )}
       </div>
 
@@ -342,7 +367,7 @@ export default function QaPage() {
           {pick && (
             <motion.div key={pick.id} initial={{ opacity: 0, y: 14, scale: 0.985 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.3 }} className="mt-6">
               <div className="mb-2 flex items-center gap-3 font-sans text-xs text-muted">
-                <span className="font-semibold uppercase tracking-[0.18em] text-accent">Drawn at random</span><span className="h-px flex-1 bg-line" />
+                <span className="font-semibold uppercase tracking-[0.18em] text-accent">Drawn at random</span><span className="normal-case">from the {nf(rows.length)} {rows.length === 1 ? "question" : "questions"} listed</span><span className="h-px flex-1 bg-line" />
                 <button type="button" onClick={() => random(false)} className="inline-flex items-center gap-1 hover:text-accent"><Dices className="size-3.5" />Another</button>
                 <button type="button" aria-label="Dismiss" onClick={() => setPick(null)} className="hover:text-ink"><X className="size-3.5" /></button>
               </div>
@@ -355,7 +380,12 @@ export default function QaPage() {
       <div ref={wallRef} className="mt-6">
         {loading && <Loading label="Loading questions…" />}
         {failed && <ErrorState error={(y === "all" ? shards.find((s) => s.isError)?.error : single.error) ?? "Could not load this year."} />}
-        {!loading && !failed && rows.length === 0 && <Empty>No questions match{loadingAll ? " yet — still loading the other years" : ""}.</Empty>}
+        {!loading && !failed && rows.length === 0 && (
+          <Empty>
+            No questions match{filtered ? " these filters" : ""}{lensOn ? `${filtered ? "," : ""} within the time lens` : ""}{loadingAll ? " yet — still loading the other years" : ""}.
+            {y !== "all" && y && outside(y) ? ` ${yearName(y)} lies outside the lens.` : ""}
+          </Empty>
+        )}
         <div className="grid items-start gap-4" style={{ gridTemplateColumns: `repeat(${ncol}, minmax(0, 1fr))` }}>
           {columns.map((colItems, i) => (
             <div key={i} className="flex min-w-0 flex-col gap-4">

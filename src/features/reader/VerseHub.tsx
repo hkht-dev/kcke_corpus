@@ -20,7 +20,8 @@ const TABS: { k: Tab; label: string; icon: typeof Mic; color: string; dot: strin
 const PAGE = 40;
 const yearOf = (d: string | null | undefined) => (d ? d.slice(0, 4) : null);
 
-export function VerseHub({ id }: { id: string }) {
+/** `cited`: how often the citation index counts this verse — only used to size the placeholder while the list loads. */
+export function VerseHub({ id, cited = 0 }: { id: string; cited?: number }) {
   const x = useXref(id);
   const lm = useLectureMap(), tm = useLetterMap(), books = useBooks();
   const openVerse = useUi((s) => s.openVerse);

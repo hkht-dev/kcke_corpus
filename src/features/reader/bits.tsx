@@ -2,6 +2,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Check, Copy, FileJson, Minus, Plus, ShieldCheck } from "lucide-react";
+import { Page } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { to } from "@/lib/refs";
 import { usePrefs } from "@/lib/store";
@@ -25,41 +26,90 @@ export const Eyebrow = ({ children, className }: { children: ReactNode; classNam
 export const btn = "inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-sm text-muted transition-colors hover:border-accent/50 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-40";
 export const iconBtn = "grid size-9 shrink-0 place-items-center rounded-full border border-line bg-surface text-muted transition-colors hover:border-accent/50 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
+/** Previous / next arrow for a page header. 44 px on a phone (a thumb's width), 36 px from `sm` up. */
 export function NavArrow({ dir, href, label, className }: { dir: "prev" | "next"; href?: string | null; label: string; className?: string }) {
   const Icon = dir === "prev" ? ArrowLeft : ArrowRight;
-  if (!href) return <span aria-hidden className={cn(iconBtn, "opacity-30", className)}><Icon className="size-4" /></span>;
-  return <Link to={href} aria-label={label} title={label} rel={dir} className={cn(iconBtn, className)}><Icon className="size-4" /></Link>;
+  const size = "max-sm:size-11";
+  if (!href) return <span aria-hidden className={cn(iconBtn, size, "opacity-30", className)}><Icon className="size-4" /></span>;
+  return <Link to={href} aria-label={label} title={label} rel={dir} className={cn(iconBtn, size, className)}><Icon className="size-4" /></Link>;
 }
 
-/** Big previous / next cards at the foot of a reading page. */
-export function PrevNext({ prev, next }: { prev?: { href: string; label: string; sub?: string } | null; next?: { href: string; label: string; sub?: string } | null }) {
-  const cell = "card group flex min-h-20 flex-1 flex-col justify-center gap-0.5 p-4 transition-colors hover:border-accent/60";
+type Step = { href: string; label: string; sub?: string };
+/** Big previous / next cards at the foot of a reading page. `pending`: the neighbours are not known yet — two empty cards
+ *  of the same size hold the place, so nothing below moves when they arrive. */
+export function PrevNext({ prev, next, pending, className }: { prev?: Step | null; next?: Step | null; pending?: boolean; className?: string }) {
+  const cell = "card group flex min-h-20 min-w-0 flex-1 flex-col justify-center gap-0.5 p-4 transition-colors hover:border-accent/60";
+  const sub = "block max-w-full truncate text-sm text-muted";
+  if (pending) {
+    return (
+      <div aria-hidden className={cn("mt-12 grid gap-3 sm:grid-cols-2", className)}>
+        {[0, 1].map((i) => <div key={i} className={cn("card flex min-h-20 flex-col justify-center gap-2 p-4", i === 1 && "sm:items-end")}><span className="skeleton h-3 w-16" /><span className="skeleton h-5 w-28" /></div>)}
+      </div>
+    );
+  }
+  if (!prev && !next) return null;
   return (
-    <nav aria-label="Previous and next" className="mt-12 grid gap-3 sm:grid-cols-2">
+    <nav aria-label="Previous and next" className={cn("mt-12 grid gap-3 sm:grid-cols-2", className)}>
       {prev ? (
         <Link to={prev.href} rel="prev" className={cell}>
           <span className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-faint"><ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" />Previous</span>
-          <span className="font-display text-lg text-ink">{prev.label}</span>
-          {prev.sub && <span className="line-clamp-1 text-sm text-muted">{prev.sub}</span>}
+          <span className="max-w-full truncate font-display text-lg text-ink">{prev.label}</span>
+          {prev.sub && <span className={sub}>{prev.sub}</span>}
         </Link>
       ) : <span className="hidden sm:block" />}
       {next && (
         <Link to={next.href} rel="next" className={cn(cell, "sm:items-end sm:text-right")}>
           <span className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-faint">Next<ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" /></span>
-          <span className="font-display text-lg text-ink">{next.label}</span>
-          {next.sub && <span className="line-clamp-1 text-sm text-muted">{next.sub}</span>}
+          <span className="max-w-full truncate font-display text-lg text-ink">{next.label}</span>
+          {next.sub && <span className={sub}>{next.sub}</span>}
         </Link>
       )}
     </nav>
   );
 }
 
-export function CopyButton({ text, label, done = "Copied", className, icon }: { text: string | (() => string); label: string; done?: string; className?: string; icon?: ReactNode }) {
+/* ------------------------------------------------------------------ loading states
+   A reading page that is still loading keeps the viewport filled: the site footer never flashes into view under a
+   spinner, and what arrives takes the place of what was drawn instead of pushing it away. */
+const FILL = "min-h-[calc(100svh-var(--header-h,3.5rem)-4rem)]";
+const bar = (w: string, h = "h-3.5") => <span className={cn("skeleton block", h)} style={{ width: w }} />;
+/** Grey lines standing in for running text (centred for verse lines). */
+export function TextSkeleton({ lines, centered, className }: { lines: number; centered?: boolean; className?: string }) {
+  const widths = centered ? ["46%", "58%", "50%", "62%", "44%"] : ["100%", "96%", "99%", "91%", "97%", "74%"];
+  return <div aria-hidden className={cn("flex flex-col gap-3", centered && "items-center", className)}>{Array.from({ length: lines }, (_, i) => <span key={i} className="skeleton block h-3.5" style={{ width: widths[i % widths.length] }} />)}</div>;
+}
+/** The whole page as placeholders — the Suspense fallback of the reader's routes, before the page's own code has arrived. */
+export function PageSkeleton({ label = "Loading…" }: { label?: string }) {
+  return (
+    <Page>
+      <div role="status" aria-live="polite" aria-busy="true" className={FILL}>
+        <span className="sr-only">{label}</span>
+        <div aria-hidden>
+          <div className="mb-3 flex h-5 items-center">{bar("14rem", "h-3")}</div>
+          <div className="mb-2 flex h-4 items-center">{bar("9rem", "h-2.5")}</div>
+          <div className="mb-8 flex h-9 items-center sm:h-12">{bar("min(22rem, 70%)", "h-7 rounded-xl sm:h-9")}</div>
+          <TextSkeleton lines={9} className="mx-auto max-w-3xl" />
+        </div>
+      </div>
+    </Page>
+  );
+}
+/** The body of a page whose header is already drawn: fills the rest of the viewport while the text loads. */
+export function BodySkeleton({ label, children, className }: { label: string; children?: ReactNode; className?: string }) {
+  return (
+    <div role="status" aria-live="polite" aria-busy="true" className={cn("min-h-[60svh]", className)}>
+      <span className="sr-only">{label}</span>
+      {children ?? <TextSkeleton lines={12} className="mx-auto max-w-3xl" />}
+    </div>
+  );
+}
+
+export function CopyButton({ text, label, done = "Copied", className, labelClassName, icon, disabled }: { text: string | (() => string); label: string; done?: string; className?: string; labelClassName?: string; icon?: ReactNode; disabled?: boolean }) {
   const [copied, copy] = useCopied();
   return (
-    <button type="button" onClick={() => copy(typeof text === "function" ? text() : text)} className={cn(btn, className)}>
+    <button type="button" disabled={disabled} onClick={() => copy(typeof text === "function" ? text() : text)} aria-label={labelClassName ? (copied ? done : label) : undefined} className={cn(btn, className)}>
       {copied ? <Check className="size-4 text-accent" /> : (icon ?? <Copy className="size-4" />)}
-      <span aria-live="polite">{copied ? done : label}</span>
+      <span aria-live="polite" className={labelClassName}>{copied ? done : label}</span>
     </button>
   );
 }

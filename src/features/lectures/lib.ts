@@ -218,6 +218,22 @@ export function plausibleSpeaker(name: string): boolean {
   if (words.length === 1 && /[ḥṁ]$/.test(base)) return false; // a quoted Sanskrit word ("Kīrtanaṁ: …"), not a name
   return words.every((w) => !/^\p{Ll}/u.test(w) || ROLE_WORDS.has(fold(w).replace(/[^a-z]/g, "")));
 }
+/* The Q&A index names the asker of each question. A handful of rows carry a label instead of a name — "Question",
+   "Question [translated]", or a number ("Two") where the questions were counted off. Those are still questions from
+   the floor; anything else that is not a plausible speaker is a sentence that merely ended in a colon. */
+const NUMBER_WORDS = new Set("one two three four five six seven eight nine ten eleven twelve".split(" "));
+export function askerLabel(who: string): { label: boolean; name: string; note?: string } {
+  const base = fold(who).replace(/\s*[[(].*$/, "").trim();
+  if (/^questions?\b/.test(base)) return { label: true, name: /translat/i.test(who) ? "Question from the audience (translated)" : "Question from the audience" };
+  if (NUMBER_WORDS.has(base)) return { label: true, name: "Question from the audience", note: `Marked “${who}” in the transcript` };
+  return { label: false, name: who || "Someone" };
+}
+/** Is this Q&A index row a question (and not a line of the talk that the transcript split off as a "speaker")? */
+export function isQuestionRow(it: { who: string; q: string }): boolean {
+  if (plausibleSpeaker(it.who)) return true;
+  const a = askerLabel(it.who);
+  return a.label && (!a.note || it.q.includes("?"));
+}
 // upper-case initial, or a script without case (the Hindi talks label speakers in Devanagari)
 const looksLikeName = (s: string) => /^[\p{Lu}\p{Lo}]/u.test(s.trim()) && plausibleSpeaker(s);
 

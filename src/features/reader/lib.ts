@@ -321,6 +321,19 @@ export function authorityOf(p: Record<string, unknown> | undefined | null): Auth
   return { code: s("authority_code"), status: s("verification_status"), family: s("authority_family"), weight: s("siddhanta_weight"), author: s("author_attribution"), edition: s("source_edition") };
 }
 export const humanize = (s?: string) => (s ?? "").replace(/_/g, " ").toLowerCase().replace(/^\w/, (m) => m.toUpperCase());
+/** Whose translation this is, as the file's own authority profile attributes it. All but 29 verses are Śrīla Prabhupāda's;
+ *  the Tenth Canto after SB 10.13.34 is attributed to his disciples. (The Gītā files spell the name without its macron.) */
+export function translatorOf(v: Pick<RawVerse, "authority_profile">): string {
+  const a = authorityOf(v.authority_profile).author?.trim();
+  if (!a) return "His Divine Grace A.C. Bhaktivedanta Swami Prabhupāda";
+  return a.replace(/Prabhupada\b/, "Prabhupāda").replace(/^A\.C\./, "His Divine Grace A.C.");
+}
+/** The edition line to show. A file that is not Śrīla Prabhupāda's own work (authority code other than P0A) says so in
+ *  its authority profile, while its top-level `source_edition` still carries the book's general wording — the profile wins. */
+export function editionOf(v: Pick<RawVerse, "authority_profile" | "source_edition">): string {
+  const a = authorityOf(v.authority_profile);
+  return (a.code && a.code !== "P0A" && a.edition) || v.source_edition || a.edition || "";
+}
 
 /* ------------------------------------------------------------------ reading mode + saved positions */
 export type ReadMode = "study" | "focus" | "recite";

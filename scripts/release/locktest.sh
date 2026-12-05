@@ -1,0 +1,100 @@
+#!/usr/bin/env bash
+# The lock in a real browser: 35 checks with the pass cookie, 7 in a browser that drops it.
+#
+#   LOVABLE_DIR=<clone of the Lovable repository> scripts/release/locktest.sh
+#   LOVABLE_DIR=<clone> npm run test:lock                       the same through package.json
+#
+# What it does: copies the working tree of the Lovable clone (tracked and new files, as they are now) into
+# WORK_DIR/lovable-copy, builds that copy against a MOCK login backend (the clone itself and its .env are not
+# touched), starts the mock, the built server bundle under harness.mjs — once normally, once dropping the pass
+# cookie — and, unless DATA_ORIGIN is given, a data server over this repository's public/ and data/stage4; runs
+# e2e_lock.cjs and e2e_lock_nocookie.cjs; stops exactly the processes it started.
+#
+#   LOVABLE_DIR  required: your clone of the Lovable repository, with its dependencies installed (bun install)
+#   WORK_DIR     the copy, logs and screenshots, default ${TMPDIR:-/tmp}/vani-release
+#                (logs in WORK_DIR/logs, screenshots in WORK_DIR/shots — never in a repository)
+#   PORT_BASE    default 4850; this script uses +1 (data server), +2 (mock login backend), +3 (harness),
+#                +4 (harness that drops the pass cookie)
+#   DATA_ORIGIN  an address that serves /index, /corpus, /kg and /pagefind; default: the data server started here
+#
+# Prints a line per suite and, as its last line, "RESULT: <n> passed, 0 failed — …" or "RESULT: FAILED — …".
+# Exit code 0 only when both suites pass completely. The mock is not the real login backend: see docs/RELEASING.md
+# for what this does and does not prove.
+set -euo pipefail
+TOOL=locktest
+# shellcheck source=scripts/release/lib.sh
+. "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
+
+case "${1:-}" in -h|--help) print_help "${BASH_SOURCE[0]}"; exit 0 ;; esac
+[ $# = 0 ] || usage_error "locktest.sh takes no arguments; it is configured through LOVABLE_DIR, WORK_DIR, PORT_BASE and DATA_ORIGIN"
+arm
+STAGE="preparing"
+need node bunx git curl tar
+setup_work
+setup_lovable
+take_lock
+if [ "${VANI_RELEASE_PARENT:-}" != 1 ]; then need_browser; fi     # release.sh has already checked
+if [ -n "${DATA_ORIGIN:-}" ]; then need_free_ports "$PORT_MOCK" "$PORT_HARNESS" "$PORT_NOCOOKIE"; else need_free_ports "$PORT_DATA" "$PORT_MOCK" "$PORT_HARNESS" "$PORT_NOCOOKIE"; fi
+MOCK_URL="http://127.0.0.1:$PORT_MOCK"
+
+stage "copy" "the working tree of $LOVABLE_DIR → $WORK_DIR/lovable-copy"
+COPY="$WORK_DIR/lovable-copy"
+mkdir -p "$COPY"
+find "$COPY" -mindepth 1 -maxdepth 1 ! -name node_modules -exec rm -rf {} +
+( cd "$LOVABLE_DIR" && git ls-files -c -o --exclude-standard -z \
+    | while IFS= read -r -d '' f; do if [ -e "$f" ] || [ -L "$f" ]; then printf '%s\0' "$f"; fi; done \
+    | tar --null -T - -cf - ) | tar -xf - -C "$COPY"
+ln -sfn "$LOVABLE_DIR/node_modules" "$COPY/node_modules"
+# The copy must reach the mock and nothing else: its .env holds test values only, other .env files are removed, and
+# the same values are given to the build in its environment (the environment wins over files).
+find "$COPY" -maxdepth 1 -name '.env*' ! -name '.env.example' -exec rm -f {} +
+printf 'VITE_SUPABASE_URL="%s"\nVITE_SUPABASE_PUBLISHABLE_KEY="%s"\nVITE_SUPABASE_PROJECT_ID="test"\n' "$MOCK_URL" "$TEST_PUBLISHABLE_KEY" > "$COPY/.env"
+
+stage "build" "the copy, against the mock login backend ($MOCK_URL)"
+if ! run_in "$COPY" "$LOGS/locktest-build.log" env VITE_SUPABASE_URL="$MOCK_URL" VITE_SUPABASE_PUBLISHABLE_KEY="$TEST_PUBLISHABLE_KEY" VITE_SUPABASE_PROJECT_ID=test bunx vite build; then
+  show_tail "$LOGS/locktest-build.log"
+  die "the copy of the Lovable tree does not build (log: $LOGS/locktest-build.log)"
+fi
+[ -f "$COPY/.output/server/index.mjs" ] || die "the build left no .output/server/index.mjs (log: $LOGS/locktest-build.log)"
+grep -rqF "127.0.0.1:$PORT_MOCK" "$COPY/.output/public" 2>/dev/null \
+  || die "the built pages do not point at the mock login backend ($MOCK_URL) — not running browser tests that could reach a real backend"
+
+stage "servers" "mock login backend :$PORT_MOCK, harness :$PORT_HARNESS, harness without the pass cookie :$PORT_NOCOOKIE"
+ensure_data_origin
+start_mock
+start_harness "$LOGS/harness.log" "$COPY/.output" "$PORT_HARNESS"
+start_harness "$LOGS/harness-nocookie.log" "$COPY/.output" "$PORT_NOCOOKIE" 1
+
+# suite <label> <log> <script> <base>: runs one browser suite; sets SUITE_LINE and SUITE_OK
+suite() {
+  local label="$1" log="$2" script="$3" base="$4" rc=0 line
+  run_fg "$log" env MOCK="$MOCK_URL" SHOTS_DIR="$SHOTS" node "$script" "$base" || rc=$?
+  line=$(grep '^RESULT:' "$log" | tail -n 1 || true)
+  SUITE_LINE="${line#RESULT: }"
+  if [ "$rc" = 0 ] && printf '%s\n' "$line" | grep -qE '^RESULT: [1-9][0-9]* passed, 0 failed$'; then
+    SUITE_OK=1
+    say "$label — $SUITE_LINE"
+  else
+    SUITE_OK=0
+    say "$label — ${SUITE_LINE:-no result (exit $rc)}"
+    { grep '^FAIL' "$log" | head -n 12 | sed 's/^/    /'; } || true
+    [ -n "$line" ] || show_tail "$log" 5
+    SUITE_LINE="${SUITE_LINE:-no result (exit $rc)}"
+  fi
+}
+count() { printf '%s\n' "$1" | sed -n 's/^\([0-9][0-9]*\) passed.*/\1/p'; }
+
+stage "browser suite" "the lock with the pass cookie (e2e_lock.cjs)"
+suite "browser suite" "$LOGS/e2e_lock.log" "$HERE/e2e_lock.cjs" "http://127.0.0.1:$PORT_HARNESS"
+A_OK=$SUITE_OK; A_LINE=$SUITE_LINE
+stage "browser suite without the pass cookie" "only the X-Vani-Pass header opens the data (e2e_lock_nocookie.cjs)"
+suite "browser suite without the pass cookie" "$LOGS/e2e_lock_nocookie.log" "$HERE/e2e_lock_nocookie.cjs" "http://127.0.0.1:$PORT_NOCOOKIE"
+B_OK=$SUITE_OK; B_LINE=$SUITE_LINE
+
+STAGE="result"
+if [ "$A_OK" = 1 ] && [ "$B_OK" = 1 ]; then
+  a=$(count "$A_LINE"); b=$(count "$B_LINE")
+  result "$((a + b)) passed, 0 failed — browser suite $a, without the pass cookie $b (screenshots: $SHOTS)"
+else
+  die "browser suite: $A_LINE; without the pass cookie: $B_LINE (logs: $LOGS/e2e_lock.log, $LOGS/e2e_lock_nocookie.log; screenshots: $SHOTS)"
+fi
