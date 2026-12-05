@@ -1,0 +1,63 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/source-serif-4";
+@import "@fontsource-variable/source-serif-4/wght-italic.css";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource/noto-serif-devanagari/400.css";
+@import "@fontsource/noto-serif-devanagari/600.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens. Use these Tailwind colours everywhere: bg-bg, bg-surface, bg-raised,
+   text-ink, text-muted, text-faint, border-line, text-accent, bg-accent, text-accent-ink,
+   plus the collection colours: verses (saffron), lectures (teal), letters (rose), books (indigo), convo (violet). */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4 Variable", "Noto Serif Devanagari", Georgia, serif;
+  --font-display: "Fraunces Variable", "Source Serif 4 Variable", Georgia, serif;
+  --font-deva: "Noto Serif Devanagari", "Source Serif 4 Variable", serif;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-verses: var(--c-verses);
+  --color-lectures: var(--c-lectures);
+  --color-letters: var(--c-letters);
+  --color-books: var(--c-books);
+  --color-convo: var(--c-convo);
+}
+
+:root {
+  --bg: #faf6ee; --surface: #fffdf8; --raised: #f3ecdd;
+  --ink: #1f1b16; --muted: #5f574b; --faint: #9a9080; --line: #e4dac6;
+  --accent: #b9650a; --accent-soft: #f6e3c2; --accent-ink: #fffaf0;
+  --c-verses: #c2740c; --c-lectures: #0e7c7b; --c-letters: #b8405e; --c-books: #3d55b0; --c-convo: #7a4fc0;
+}
+.sepia {
+  --bg: #f1e7d0; --surface: #f6eddb; --raised: #e8dcc0;
+  --ink: #3a2e1e; --muted: #6b5a43; --faint: #9c8a6e; --line: #d9c9a6;
+}
+.dark {
+  --bg: #100e19; --surface: #181527; --raised: #221e36;
+  --ink: #efe9dc; --muted: #b1a996; --faint: #7a7388; --line: #2e2947;
+  --accent: #f0ab45; --accent-soft: #3a2c14; --accent-ink: #1a1408;
+  --c-verses: #f0ab45; --c-lectures: #3fc7c0; --c-letters: #f07a98; --c-books: #8aa2ff; --c-convo: #b794f6;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--accent-soft); }
+.prose-reading { font-family: var(--font-serif); font-size: calc(1.125rem * var(--reading-scale, 1)); line-height: 1.75; }
+.prose-reading p { margin: 0 0 1.1em; }
+.deva { font-family: var(--font-deva); line-height: 1.9; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; }
+.chip { display: inline-flex; align-items: center; gap: .35rem; padding: .15rem .6rem; border-radius: 999px; font-size: .75rem; border: 1px solid var(--line); background: var(--surface); color: var(--muted); }
+.scrollbar-thin { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }

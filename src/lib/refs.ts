@@ -1,0 +1,110 @@
+import type { LectureCol, VerseBook } from "./types";
+
+export const BOOK_TITLES: Record<string, string> = {
+  BG: "Bhagavad-gītā As It Is", SB: "Śrīmad-Bhāgavatam", CC: "Śrī Caitanya-caritāmṛta", ISO: "Śrī Īśopaniṣad", NOI: "The Nectar of Instruction",
+};
+export const BOOK_SHORT: Record<string, string> = { BG: "Bg.", SB: "SB", CC: "Cc.", ISO: "Īśo", NOI: "NoI" };
+const LILA: Record<string, string> = { ADI: "Ādi", MADHYA: "Madhya", ANTYA: "Antya" };
+
+export const verseBook = (id: string) => id.split("_")[0] as VerseBook;
+
+/** BG_02_13 -> "BG_02"; SB_01_02_006 -> "SB_01_02"; CC_MADHYA_20_108 -> "CC_MADHYA_20"; ISO_02 -> "ISO" */
+export function divisionKey(id: string): string {
+  const p = id.split("_");
+  if (p[0] === "ISO" || p[0] === "NOI") return p[0];
+  return p.slice(0, -1).join("_");
+}
+/** shard file name under index/xref/ */
+export function xrefShard(id: string): string {
+  const p = id.split("_");
+  if (p[0] === "SB" || p[0] === "CC") return `${p[0]}_${p[1]}`;
+  return p[0];
+}
+/** Human label: "Bg. 2.13", "SB 1.2.6", "Cc. Madhya 20.108", "Īśo 2" */
+export function verseLabel(id: string): string {
+  const p = id.split("_"); const n = (s: string) => String(parseInt(s, 10));
+  switch (p[0]) {
+    case "BG": return `Bg. ${n(p[1])}.${n(p[2])}`;
+    case "SB": return `SB ${n(p[1])}.${n(p[2])}.${n(p[3])}`;
+    case "CC": return `Cc. ${LILA[p[1]] ?? p[1]} ${n(p[2])}.${n(p[3])}`;
+    case "ISO": return `Īśo ${n(p[1])}`;
+    case "NOI": return `NoI ${n(p[1])}`;
+    default: return id;
+  }
+}
+/** Label for a division key: "Chapter 2", "Canto 1 · Chapter 2", "Madhya-līlā · Chapter 20" */
+export function divisionLabel(key: string): string {
+  const p = key.split("_"); const n = (s: string) => String(parseInt(s, 10));
+  if (p[0] === "BG") return `Chapter ${n(p[1])}`;
+  if (p[0] === "SB") return `Canto ${n(p[1])} · Chapter ${n(p[2])}`;
+  if (p[0] === "CC") return `${LILA[p[1]] ?? p[1]}-līlā · Chapter ${n(p[2])}`;
+  return BOOK_TITLES[p[0]] ?? key;
+}
+
+/* ---------- raw mirror paths (relative to CORPUS_BASE) ---------- */
+export const rawPath = {
+  verse: (id: string) => `verses/${verseBook(id)}/${id}.json`,
+  lecture: (id: string, col: LectureCol) => `lectures/${col}_v2/${id}.json`,
+  letter: (id: string) => `letters/${id}.json`,
+  prose: (code: string, stem: string) => `other_texts/${code}/${stem}.json`,
+};
+
+/* ---------- app routes (single source of truth for links) ---------- */
+export const to = {
+  home: () => "/",
+  library: () => "/read",
+  book: (book: string) => `/read/${book}`,
+  chapter: (divKey: string) => `/read/${verseBook(divKey)}/${divKey}`,
+  verse: (id: string) => `/verse/${id}`,
+  compare: (id: string) => `/compare/${id}`,
+  proseBooks: () => "/books",
+  proseBook: (code: string) => `/books/${code}`,
+  proseChapter: (code: string, stem: string) => `/books/${code}/${stem}`,
+  lectures: () => "/lectures",
+  lecture: (id: string, seg?: number | null) => `/lectures/${id}${seg ? `#S${String(seg).padStart(2, "0")}` : ""}`,
+  qa: () => "/qa",
+  letters: () => "/letters",
+  letter: (id: string) => `/letters/${id}`,
+  people: () => "/people",
+  person: (slug: string) => `/people/${slug}`,
+  timeline: () => "/timeline",
+  globe: () => "/globe",
+  place: (slug: string) => `/places/${slug}`,
+  day: (date: string) => `/day/${date}`,
+  today: () => "/today",
+  dictionary: () => "/dictionary",
+  word: (w: string) => `/dictionary/${encodeURIComponent(w)}`,
+  slokas: () => "/slokas",
+  search: (q?: string) => `/search${q ? `?q=${encodeURIComponent(q)}` : ""}`,
+  explore: () => "/explore",
+  source: (relPath: string) => `/source/${relPath}`,
+  whatsNew: () => "/whats-new",
+  openData: () => "/open-data",
+  about: () => "/about",
+  me: () => "/me",
+};
+
+/** Fold IAST diacritics: "kṛṣṇa" -> "krsna" */
+export const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+export const CAT_LABEL: Record<string, string> = {
+  regular_class: "Class", room_conversation: "Room conversation", morning_walk: "Morning walk", initiation: "Initiation",
+  interview: "Interview", arrival_address: "Arrival address", festival: "Festival", university_talk: "University talk",
+};
+export const catLabel = (c: string) => CAT_LABEL[c] ?? c.replace(/_/g, " ").replace(/^\w/, (m) => m.toUpperCase());
+
+export function fmtDate(d: string | null | undefined, opts: Intl.DateTimeFormatOptions = { year: "numeric", month: "long", day: "numeric" }) {
+  if (!d) return "Undated";
+  const [y, m, day] = d.split("-").map(Number);
+  return new Date(Date.UTC(y, (m || 1) - 1, day || 1)).toLocaleDateString("en-GB", { ...opts, timeZone: "UTC" });
+}
+
+/* ---------- citation detection in running text (best-effort; the drawer handles misses) ---------- */
+const pad = (s: string, n: number) => String(parseInt(s, 10)).padStart(n, "0");
+export const CITE_RE = /\b(?:(Bg\.?|BG|Bhagavad-g[īi]t[āa])\s*(\d{1,2})\.(\d{1,2})|(SB|Bh[āa]g\.?|Śrīmad-Bhāgavatam|Srimad-Bhagavatam)\s*(\d{1,2})\.(\d{1,2})\.(\d{1,3})|(Cc\.?|CC)\s*(Ādi|Adi|Madhya|Antya)(?:-l[īi]l[āa])?\s*(\d{1,2})\.(\d{1,3}))/g;
+/** Turn a regex match of CITE_RE into a (guessed) canonical verse id. */
+export function citeToId(m: RegExpMatchArray): string {
+  if (m[1]) return `BG_${pad(m[2], 2)}_${pad(m[3], 2)}`;
+  if (m[4]) return `SB_${pad(m[5], 2)}_${pad(m[6], 2)}_${pad(m[7], 3)}`;
+  return `CC_${fold(m[9]).toUpperCase()}_${pad(m[10], 2)}_${pad(m[11], 3)}`;
+}

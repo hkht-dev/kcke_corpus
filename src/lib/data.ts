@@ -1,0 +1,65 @@
+import { useQuery, type UseQueryResult } from "@tanstack/react-query";
+import type * as T from "./types";
+import { divisionKey, rawPath, xrefShard, fold } from "./refs";
+
+/** Where the generated indexes and the untouched stage-3 mirror are served from. Override with env to use a CDN. */
+export const INDEX_BASE = (import.meta.env.VITE_INDEX_BASE as string | undefined) ?? "/index";
+export const CORPUS_BASE = (import.meta.env.VITE_CORPUS_BASE as string | undefined) ?? "/corpus/stage3";
+
+export async function getJSON<R>(url: string): Promise<R> {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`${r.status} ${url}`);
+  return r.json() as Promise<R>;
+}
+export const indexUrl = (p: string) => `${INDEX_BASE}/${p}`;
+export const corpusUrl = (p: string) => `${CORPUS_BASE}/${p}`;
+
+function useJSON<R>(key: unknown[], url: string | null): UseQueryResult<R> {
+  return useQuery({ queryKey: key, queryFn: () => getJSON<R>(url!), enabled: !!url, staleTime: Infinity, gcTime: 30 * 60_000, retry: 1 });
+}
+const idx = <R,>(p: string | null) => useJSON<R>(["index", p], p ? indexUrl(p) : null);
+const raw = <R,>(p: string | null) => useJSON<R>(["raw", p], p ? corpusUrl(p) : null);
+
+/* ---------- generated indexes ---------- */
+export const useManifest = () => idx<T.Manifest>("manifest.json");
+export const useVerseToc = (book?: string) => idx<T.VerseToc>(book ? `verses/toc/${book}.json` : null);
+export const useVerseChapter = (key?: string) => idx<T.VerseChapter>(key ? `verses/ch/${key}.json` : null);
+export const useXrefShard = (verseId?: string) => idx<T.XrefShard>(verseId ? `xref/${xrefShard(verseId)}.json` : null);
+export function useXref(verseId?: string) {
+  const q = useXrefShard(verseId);
+  return { ...q, data: q.data && verseId ? (q.data[verseId] ?? []) : undefined };
+}
+export const useCiteCounts = () => idx<T.CiteCounts>("citecounts.json");
+export const useLectures = () => idx<T.LectureStub[]>("lectures.json");
+export const useLetters = () => idx<T.LetterStub[]>("letters.json");
+export const useBooks = () => idx<T.ProseBook[]>("books.json");
+export const usePlaces = () => idx<T.Place[]>("places.json");
+export const useDays = () => idx<T.Days>("days.json");
+export const useJourney = () => idx<T.Stay[]>("journey.json");
+export const usePeople = () => idx<T.PersonStub[]>("people.json");
+export const usePerson = (slug?: string) => idx<T.PersonDetail>(slug ? `people/${slug}.json` : null);
+export const useQaIndex = () => idx<T.QaIndex>("qa/index.json");
+export const useQaYear = (year?: string) => idx<T.QaItem[]>(year ? `qa/${year}.json` : null);
+export const useDictIndex = () => idx<T.DictIndex>("dict/index.json");
+export const dictLetter = (w: string) => { const c = fold(w)[0]; return c && c >= "a" && c <= "z" ? c : "_"; };
+export const useDictShard = (letter?: string) => idx<T.DictShard>(letter ? `dict/${letter}.json` : null);
+export const useSlokaShard = (letter?: string) => idx<T.SlokaShard>(letter ? `slokas/${letter}.json` : null);
+export const useStats = () => idx<T.Stats>("stats.json");
+export const useChangelog = () => idx<T.SyncEntry[]>("changelog.json");
+
+/* ---------- raw mirror (original, unmodified stage-3 files) ---------- */
+export const useVerse = (id?: string) => raw<T.RawVerse>(id ? rawPath.verse(id) : null);
+export const useLetter = (id?: string) => raw<T.RawLetter>(id ? rawPath.letter(id) : null);
+export const useLecture = (id?: string, col?: T.LectureCol) => raw<T.RawLecture>(id && col ? rawPath.lecture(id, col) : null);
+export const useProse = (code?: string, stem?: string) => raw<T.RawProse>(code && stem ? rawPath.prose(code, stem) : null);
+
+/** Lookup maps built once from the list indexes. */
+export function useLectureMap() {
+  const q = useLectures();
+  return useQuery({ queryKey: ["lectureMap"], enabled: !!q.data, staleTime: Infinity, queryFn: () => new Map(q.data!.map((l) => [l.id, l])) });
+}
+export function useLetterMap() {
+  const q = useLetters();
+  return useQuery({ queryKey: ["letterMap"], enabled: !!q.data, staleTime: Infinity, queryFn: () => new Map(q.data!.map((l) => [l.id, l])) });
+}
+export { divisionKey };
