@@ -160,7 +160,7 @@ export function useCatalogRows(name: CatalogName, index: CatalogIndex | undefine
   let done = 0, failed = 0, itemsExpected = 0;
   order.forEach((s, i) => {
     const r = results[i];
-    const st = Array.isArray(r?.data) ? "ok" : r?.isError || (r?.isSuccess && !Array.isArray(r.data)) ? "err" : i < limit ? "load" : "wait";
+    const st = Array.isArray(r?.data) ? "ok" : r?.isError || r?.isSuccess ? "err" : i < limit ? "load" : "wait";
     status.set(s.key, st);
     if (st === "ok") done++; else if (st === "err") failed++;
     if (i < allowed) itemsExpected += s.n;
@@ -168,7 +168,7 @@ export function useCatalogRows(name: CatalogName, index: CatalogIndex | undefine
   const more = useCallback(() => setUnlocked(true), []);
   return {
     rows, order, done, failed, wanted: allowed, itemsLoaded: rows.length, itemsExpected,
-    first: done === 0 && failed < Math.max(1, Math.min(limit, order.length)),
+    first: done === 0 && done + failed < allowed,
     busy: done + failed < allowed, paused: !shard && !unlocked && allowed < order.length && done + failed >= allowed, more,
     missing: !!shard && failed > 0, status,
   };
@@ -222,7 +222,7 @@ export function tokenize(q: string): string[] {
 /** Tokens that carry meaning ("what is the soul" → ["soul"]); falls back to all tokens when only small words were typed. */
 export function contentTokens(tokens: string[]): string[] { const c = tokens.filter((t) => !STOP.has(t)); return c.length ? c : tokens; }
 
-const wordStart = (h: string, t: string) => { const i = h.indexOf(t); return i === 0 || (i > 0 && !/[a-z0-9]/.test(h[i - 1])) || (i > 0 && h.indexOf(` ${t}`) >= 0); };
+const wordStart = (h: string, t: string) => h.startsWith(t) || h.includes(` ${t}`);
 /** Relevance of a row for folded tokens; 0 = no match. `strictTitle`: every token must be found in the title (questions). */
 export function score(r: Row, tokens: string[], phrase: string, strictTitle = false, allowMiss = 0): number {
   hay(r);
@@ -291,3 +291,24 @@ export const conceptFallback = (id: string) => id.replace(/^[A-Za-z]+_/, "").rep
 /** Permalink of one catalogue item: its domain page with the item drawn out on top. */
 export const itemHref = (name: CatalogName, r: Row) => `${kgTo.catalog(name, r.shard)}?pick=${r.id}`;
 export const pickRandom = <T,>(a: T[]): T | undefined => (a.length ? a[Math.floor(Math.random() * a.length)] : undefined);
+
+/** Folded keys of a row's `extra` values (application domains, characters), cached per row. */
+const extraKeys = new WeakMap<Row, string[]>();
+export function xkeys(r: Row): string[] {
+  let k = extraKeys.get(r);
+  if (!k) { k = (r.it.extra ?? []).map((e) => ffold(String(e ?? "").trim())).filter(Boolean); extraKeys.set(r, k); }
+  return k;
+}
+/** Tally of `extra` values across rows: [key, label, count], most frequent first. */
+export function tallyExtra(rows: Row[]): [string, string, number][] {
+  const m = new Map<string, [string, string, number]>();
+  for (const r of rows) {
+    const ks = xkeys(r); const ex = r.it.extra ?? [];
+    for (let i = 0, j = 0; i < ex.length; i++) {
+      const label = String(ex[i] ?? "").trim(); if (!label) continue;
+      const k = ks[j++]; if (!k) continue;
+      const e = m.get(k); if (e) e[2]++; else m.set(k, [k, label, 1]);
+    }
+  }
+  return [...m.values()].sort((a, b) => b[2] - a[2]);
+}

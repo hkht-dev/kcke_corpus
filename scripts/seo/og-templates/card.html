@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- Social preview card, 1200 × 630. Filled in and screenshotted by scripts/seo/build_og.mjs.
+     Placeholders: {{fonts}} {{accent}} {{name}} {{ornament}} {{stars}} {{mark}} {{brand}} {{kicker}} {{deva}} {{title}} {{titleSize}} {{tagline}} {{foot}} -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{{name}}</title>
+    <style>
+      {{fonts}}
+      :root { --display: "Fraunces Ext", "Fraunces", Georgia, serif; --serif: "Source Serif Ext", "Source Serif", Georgia, serif; --bg: #100e19; --ink: #efe9dc; --muted: #b1a996; --faint: #7a7388; --saffron: #f0ab45; --accent: {{accent}}; }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 1200px; height: 630px; overflow: hidden; background: var(--bg); color: var(--ink); }
+      body { position: relative; font-family: var(--serif); -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+      .stars, .ornament { position: absolute; }
+      .stars { inset: 0; }
+      .ornament { right: -58px; top: -35px; width: 700px; height: 700px; }
+      .fade { position: absolute; inset: 0; background: linear-gradient(90deg, var(--bg) 0, rgba(16, 14, 25, 0.94) 36%, rgba(16, 14, 25, 0) 62%); }
+      .frame { position: absolute; inset: 26px; border: 1px solid rgba(240, 171, 69, 0.26); border-radius: 20px; }
+      .brand { position: absolute; left: 84px; top: 72px; display: flex; align-items: center; gap: 14px; color: var(--saffron);
+        font: 600 27px/1 var(--display); font-variation-settings: "opsz" 40; letter-spacing: 0.01em; }
+      .brand svg { width: 34px; height: 34px; }
+      .brand .deva { font: 400 27px/1 "Noto Serif Devanagari", serif; opacity: 0.9; padding-top: 4px; }
+      .text { position: absolute; left: 84px; top: 132px; bottom: 138px; width: 690px; display: flex; flex-direction: column; justify-content: center; }
+      .kicker { font: 600 20px/1 var(--display); letter-spacing: 0.32em; text-transform: uppercase; color: var(--accent); margin-bottom: 24px; }
+      .line-deva { font: 400 31px/1.5 "Noto Serif Devanagari", serif; color: var(--saffron); opacity: 0.92; margin-bottom: 12px; }
+      h1 { font: 560 {{titleSize}}px/1.05 var(--display); font-variation-settings: "opsz" 144; letter-spacing: -0.018em; }
+      .tag { margin-top: 26px; font-size: 32px; line-height: 1.32; color: var(--muted); max-width: 640px; }
+      .rule { position: absolute; left: 84px; bottom: 116px; width: 76px; height: 3px; border-radius: 2px; background: var(--saffron); }
+      .foot { position: absolute; left: 84px; bottom: 70px; font-size: 21px; letter-spacing: 0.035em; color: var(--faint); white-space: nowrap; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body class="card-{{name}}">
+    <div class="stars">{{stars}}</div>
+    <div class="ornament">{{ornament}}</div>
+    <div class="fade"></div>
+    <div class="frame"></div>
+    <div class="brand">{{mark}}{{brand}}</div>
+    <div class="text">
+      {{kicker}}
+      {{deva}}
+      <h1>{{title}}</h1>
+      <p class="tag">{{tagline}}</p>
+    </div>
+    <div class="rule"></div>
+    <div class="foot">{{foot}}</div>
+  </body>
+</html>

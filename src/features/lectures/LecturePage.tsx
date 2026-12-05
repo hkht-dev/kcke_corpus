@@ -130,9 +130,10 @@ export default function LecturePage() {
   const lectures = useLectures();
   const map = useLectureMap();
   const stub = map.data?.get(id);
-  // Without the index (still generating, or an id it does not know) the folder is inferred from the id.
-  const col: LectureCol | undefined = stub?.col ?? (lectures.isError || (map.data && !stub) ? guessCol(id) : undefined);
-  const lec = useLecture(col ? id : undefined, col);
+  // The folder is encoded in every id (…_BG_… / …_SB_… / …_CC_…, anything else is a conversation), so the transcript is
+  // fetched straight away, in parallel with the index; the stub's own `col` wins once it is known.
+  const col: LectureCol = stub?.col ?? guessCol(id);
+  const lec = useLecture(id || undefined, col);
   const days = useDays();
   const people = usePeople();
   const { readingScale, setReadingScale } = usePrefs();
@@ -260,7 +261,7 @@ export default function LecturePage() {
 
   const railSegs = useMemo(() => segments.map((s, i) => ({ n: s.segment_index, wc: s.word_count, qa: !!s.has_audience_qa, refs: segRefs[i]?.length ?? 0 })), [segments, segRefs]);
 
-  if (!col && !lectures.isError) return <Page><Loading label="Finding this talk…" /></Page>;
+  if (lec.isError && !stub && !map.data && !lectures.isError) return <Page><Loading label="Finding this talk…" /></Page>;
   if (lec.isError) {
     return (
       <Page>
@@ -270,7 +271,7 @@ export default function LecturePage() {
       </Page>
     );
   }
-  if (!raw || !col) return <Page><Loading label="Loading transcript…" /></Page>;
+  if (!raw) return <Page><Loading label="Loading transcript…" /></Page>;
 
   const auth = raw.authority_profile ?? {};
   const authCode = typeof auth.authority_code === "string" ? auth.authority_code : null;

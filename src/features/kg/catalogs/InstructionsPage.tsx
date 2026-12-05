@@ -1,0 +1,140 @@
+import { useMemo } from "react";
+import { useSearchParams } from "react-router-dom";
+import { ArrowRight, CircleCheck, ListChecks, X } from "lucide-react";
+import { Inline } from "@/components/RichText";
+import { nf } from "@/components/ui";
+import { cn } from "@/lib/cn";
+import { ExplorerShell, useExplorer, type Explorer } from "./Explorer";
+import { CardShell, ConceptChips, Eyebrow, Facet, Save, SourceLine, SourceLink, VirtualGrid } from "./parts";
+import { pretty, tallyExtra, xkeys, type Row } from "./lib";
+
+const PER_GROUP = 6, MAX_GROUPS = 40;
+type Line =
+  | { t: "head"; key: string; label: string; n: number }
+  | { t: "item"; key: string; row: Row; last: boolean }
+  | { t: "more"; key: string; app: string; label: string; n: number };
+
+/** One line of the checklist. The instruction is an AI summary of a direction given in the source — not its wording. */
+function Item({ row, last, app, onApp }: { row: Row; last: boolean; app: string; onApp: (k: string) => void }) {
+  const { it } = row;
+  const keys = xkeys(row);
+  const apps = (it.extra ?? []).map((e) => String(e ?? "").trim()).filter(Boolean);
+  return (
+    <div className={cn("border-x border-line bg-surface px-4 py-3.5 sm:px-5", last ? "rounded-b-2xl border-b" : "border-b border-b-line/60")}>
+      <div className="flex gap-3">
+        <CircleCheck className="mt-0.5 size-5 shrink-0 text-books/70" aria-hidden />
+        <div className="min-w-0 flex-1">
+          <h3 className="font-serif text-[1.08rem] leading-snug text-ink">{it.title}</h3>
+          {it.text && it.text !== it.title && <p className="mt-1 text-sm leading-relaxed text-muted"><Inline text={it.text} /></p>}
+          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+            {apps.slice(0, 5).map((a, i) => (
+              <button key={`${a}${i}`} type="button" onClick={() => onApp(keys[i])} aria-pressed={keys[i] === app} title={`Instructions for ${a}`}
+                className={cn("chip !py-0 !text-[11px] transition-colors hover:!border-books", keys[i] === app ? "!border-books !bg-books/15 !text-ink" : "!border-books/30")}>{pretty(a)}</button>
+            ))}
+            <ConceptChips ids={it.concepts} />
+          </div>
+          <div className="mt-2 flex items-center justify-between gap-2">
+            <SourceLine row={row} />
+            <Save row={row} className="shrink-0" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+/** The same instruction as a standalone card (spotlight). */
+export function InstructionCard({ row }: { row: Row }) {
+  const { it } = row;
+  const apps = (it.extra ?? []).map((e) => String(e ?? "").trim()).filter(Boolean);
+  return (
+    <CardShell>
+      <Eyebrow><ListChecks className="size-3.5 text-books" />Instruction{apps.length > 0 && <span className="font-normal normal-case tracking-normal text-faint">· {apps.slice(0, 3).map(pretty).join(" · ")}</span>}</Eyebrow>
+      <div className="mt-2 flex gap-3">
+        <CircleCheck className="mt-1 size-5 shrink-0 text-books/70" aria-hidden />
+        <div className="min-w-0">
+          <h3 className="font-serif text-xl leading-snug text-ink">{it.title}</h3>
+          {it.text && it.text !== it.title && <p className="mt-1.5 leading-relaxed text-muted"><Inline text={it.text} /></p>}
+        </div>
+      </div>
+      <footer className="mt-4 space-y-3">
+        <ConceptChips ids={it.concepts} />
+        <div className="flex items-center gap-2"><SourceLink row={row} cta="Read the instruction in the source" className="flex-1" /><Save row={row} className="shrink-0" /></div>
+      </footer>
+    </CardShell>
+  );
+}
+
+function AppFilter({ ex, app, apps }: { ex: Explorer; app: string; apps: [string, string, number][] }) {
+  const pick = (k: string | null) => ex.set({ dom: k });
+  return (
+    <div className="flex flex-wrap items-center gap-1.5">
+      <span className="mr-1 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-faint"><ListChecks className="size-3.5" />Applies to</span>
+      {apps.slice(0, 9).map((a) => <Facet key={a[0]} active={app === a[0]} onClick={() => pick(app === a[0] ? null : a[0])} count={a[2]}>{pretty(a[1])}</Facet>)}
+      {apps.length > 9 && (
+        <select aria-label="More areas of application" value={apps.slice(9).some((a) => a[0] === app) ? app : ""} onChange={(e) => pick(e.target.value || null)}
+          className="h-7 max-w-[11rem] rounded-full border border-line bg-surface px-2 text-xs text-ink outline-none focus-visible:border-accent">
+          <option value="">More areas…</option>
+          {apps.slice(9, 300).map((a) => <option key={a[0]} value={a[0]}>{pretty(a[1])} ({nf(a[2])})</option>)}
+        </select>
+      )}
+      {app && <button type="button" onClick={() => pick(null)} className="inline-flex items-center gap-1 text-xs text-accent hover:underline"><X className="size-3" />All areas</button>}
+    </div>
+  );
+}
+
+export default function InstructionsPage() {
+  const [params] = useSearchParams();
+  const app = params.get("dom") ?? "";
+  const extra = useMemo(() => ({ sig: app, keys: ["dom"], test: app ? (r: Row) => xkeys(r).includes(app) : () => true }), [app]);
+  const ex = useExplorer("instructions", { extra });
+  const apps = useMemo(() => tallyExtra(ex.loaded.rows), [ex.loaded.rows]);
+  const list = ex.view.list;
+
+  /* group by the area of application: every instruction goes under its most common area; small areas fold into "Other" */
+  const lines = useMemo<Line[]>(() => {
+    const rank = new Map(apps.map((a, i) => [a[0], i]));
+    const label = new Map(apps.map((a) => [a[0], a[1]]));
+    const groups = new Map<string, Row[]>();
+    for (const r of list) {
+      let best = app || "";
+      if (!best) { let bi = Infinity; for (const k of xkeys(r)) { const i = rank.get(k) ?? Infinity; if (i < bi) { bi = i; best = k; } } if (bi >= MAX_GROUPS) best = ""; }
+      const g = groups.get(best); if (g) g.push(r); else groups.set(best, [r]);
+    }
+    const order = [...groups.entries()].sort((a, b) => (a[0] === "" ? 1 : b[0] === "" ? -1 : b[1].length - a[1].length));
+    const out: Line[] = [];
+    for (const [k, rows] of order) {
+      const name = k ? pretty(label.get(k) ?? k) : app ? "All areas" : groups.size > 1 ? "Other areas of application" : "All instructions";
+      out.push({ t: "head", key: `h:${k}`, label: name, n: rows.length });
+      const open = !!app || !k || groups.size === 1;
+      const shown = open ? rows : rows.slice(0, PER_GROUP);
+      const cut = shown.length < rows.length;
+      shown.forEach((row, i) => out.push({ t: "item", key: row.id, row, last: !cut && i === shown.length - 1 }));
+      if (cut) out.push({ t: "more", key: `m:${k}`, app: k, label: name, n: rows.length });
+    }
+    return out;
+  }, [list, apps, app]);
+
+  const onApp = (k: string) => ex.set({ dom: k === app ? null : k });
+  return (
+    <ExplorerShell ex={ex} card={(r) => <InstructionCard row={r} />} placeholder="Filter instructions… try “japa”, “association”, “anger”"
+      filters={apps.length > 0 ? <AppFilter ex={ex} app={app} apps={apps} /> : undefined}>
+      <div className="mx-auto max-w-4xl">
+        <VirtualGrid key={ex.viewKey} items={lines} gap={0} getKey={(l) => l.key} overscan={8}
+          estimate={(l) => (l.t === "head" ? 84 : l.t === "more" ? 52 : 150)}
+          render={(l) => l.t === "head" ? (
+            <div className="pt-6">
+              <div className="flex items-baseline justify-between gap-3 rounded-t-2xl border border-line bg-raised/60 px-4 py-3 sm:px-5">
+                <h2 className="font-display text-lg font-semibold text-ink">{l.label}</h2>
+                <span className="shrink-0 text-xs tabular-nums text-muted">{nf(l.n)} {l.n === 1 ? "instruction" : "instructions"}</span>
+              </div>
+            </div>
+          ) : l.t === "more" ? (
+            <button type="button" onClick={() => ex.set({ dom: l.app })}
+              className="flex w-full items-center justify-center gap-2 rounded-b-2xl border-x border-b border-line bg-surface px-4 py-3 text-sm text-accent hover:bg-accent-soft/30">
+              Show all {nf(l.n)} for {l.label}<ArrowRight className="size-4" />
+            </button>
+          ) : <Item row={l.row} last={l.last} app={app} onApp={onApp} />} />
+      </div>
+    </ExplorerShell>
+  );
+}

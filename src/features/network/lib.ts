@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { getJSON, indexUrl } from "@/lib/data";
 import { xrefShard } from "@/lib/refs";
-import type { LectureStub, LetterStub } from "@/lib/types";
+import type { Days, LectureStub, LetterStub } from "@/lib/types";
 
 /* ---------- shapes written by scripts/build_graph.py (documented at the top of that script) ---------- */
 /** [otherVerseId, score, sharedCount] — best first, at most 12 */
@@ -33,6 +33,7 @@ export const usePersonPlace = (enabled = true) => useIdx<PersonPlace>("network/p
 /** Same cache entries as useLectures()/useLetters() in @/lib/data, but only fetched when `enabled`. */
 export const useLecturesWhen = (enabled: boolean) => useIdx<LectureStub[]>("lectures.json", enabled);
 export const useLettersWhen = (enabled: boolean) => useIdx<LetterStub[]>("letters.json", enabled);
+export const useDaysWhen = (enabled: boolean) => useIdx<Days>("days.json", enabled);
 
 /* ---------- the universal constellation ---------- */
 export const KINDS = ["verse", "person", "place", "talk", "letter"] as const;

@@ -1,0 +1,198 @@
+/** Building blocks shared by every catalogue page: source links, concept chips, card chrome, the virtual grid. */
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Link } from "react-router-dom";
+import { useWindowVirtualizer } from "@tanstack/react-virtual";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, Hourglass } from "lucide-react";
+import { useBooks, useLectureMap, useLetterMap } from "@/lib/data";
+import { kgTo, useConceptSearch, type CatalogName, type KgKind, type KgSrc } from "@/lib/kg";
+import { BOOK_TITLES, fmtDate, to, verseBook, verseLabel } from "@/lib/refs";
+import { BookmarkButton } from "@/components/BookmarkButton";
+import { KgNotice } from "@/features/kg/KgNotice";
+import { nf } from "@/components/ui";
+import { cn } from "@/lib/cn";
+import { BROWSE, CATALOGS, KIND_META, conceptFallback, itemHref, pretty, type CatalogMeta, type Row } from "./lib";
+
+/* ------------------------------------------------------------------ context: source + concept lookups, built once per page */
+export interface SrcInfo { kind: KgKind; href: string; label: string; sub: string | null }
+interface Ctx { name: CatalogName; meta: CatalogMeta; resolve: (src: KgSrc, d: string | null) => SrcInfo; concept: (id: string) => string; domain: (key: string) => string }
+const CatalogCtx = createContext<Ctx | null>(null);
+export const useCatalogCtx = () => { const c = useContext(CatalogCtx); if (!c) throw new Error("CatalogProvider missing"); return c; };
+
+const shortDate = (d: string) => fmtDate(d, { year: "numeric", month: "short", day: d.length > 7 ? "numeric" : undefined });
+export function CatalogProvider({ name, domains, children }: { name: CatalogName; domains?: { key: string; label: string }[]; children: ReactNode }) {
+  const lectures = useLectureMap().data, letters = useLetterMap().data, books = useBooks().data;
+  const concepts = useConceptSearch().data;   // resolves in the background; chips show a readable fallback until then
+  const chapters = useMemo(() => {
+    const m = new Map<string, { code: string; book: string; title: string }>();
+    for (const b of books ?? []) for (const c of b.chapters ?? []) m.set(c.id, { code: b.code, book: b.title, title: c.title });
+    return m;
+  }, [books]);
+  const labels = useMemo(() => { const m = new Map<string, string>(); if (Array.isArray(concepts)) for (const c of concepts) m.set(c[0], c[1]); return m; }, [concepts]);
+  const domainMap = useMemo(() => new Map((domains ?? []).map((d) => [d.key, d.label])), [domains]);
+  const resolve = useCallback((src: KgSrc, d: string | null): SrcInfo => {
+    const [kind, id, part] = src;
+    if (kind === "v") return { kind, href: to.verse(id), label: verseLabel(id), sub: BOOK_TITLES[verseBook(id)] ?? null };
+    if (kind === "l") {
+      const l = lectures?.get(id); const date = l?.d ?? d;
+      return { kind, href: to.lecture(id, part), label: l?.t ?? pretty(id), sub: [date ? shortDate(date) : null, l?.loc].filter(Boolean).join(" · ") || null };
+    }
+    if (kind === "t") {
+      const l = letters?.get(id); const date = l?.d ?? d;
+      return { kind, href: to.letter(id), label: l?.to ? `Letter to ${l.to}` : "Letter", sub: [date ? shortDate(date) : null, l?.loc].filter(Boolean).join(" · ") || null };
+    }
+    const ch = chapters.get(id);
+    const code = ch?.code ?? (id.includes("_CH") ? id.slice(0, id.indexOf("_CH")) : id.split("_")[0]);
+    return { kind, href: to.proseChapter(code, id), label: ch?.book ?? code, sub: ch?.title ?? pretty(id.slice(code.length)) };
+  }, [lectures, letters, chapters]);
+  const value = useMemo<Ctx>(() => ({
+    name, meta: CATALOGS[name], resolve,
+    concept: (id) => labels.get(id) ?? conceptFallback(id),
+    domain: (key) => domainMap.get(key) ?? pretty(key),
+  }), [name, resolve, labels, domainMap]);
+  return <CatalogCtx.Provider value={value}>{children}</CatalogCtx.Provider>;
+}
+
+/* ------------------------------------------------------------------ source link, concept chips, card chrome */
+/** The way back to the original text. Deliberately a reference, never a quotation. */
+export function SourceLink({ row, cta = "Read it in the source", className }: { row: Row; cta?: string; className?: string }) {
+  const { resolve } = useCatalogCtx();
+  const s = resolve(row.it.src, row.it.d);
+  const k = KIND_META[s.kind];
+  return (
+    <Link to={s.href} title={`${cta}: ${s.label}`}
+      className={cn("group/src flex min-w-0 items-center gap-2.5 rounded-xl border border-line bg-bg/50 px-3 py-2 text-left transition-colors hover:border-accent/60 hover:bg-accent-soft/30", className)}>
+      <span className="h-8 w-1 shrink-0 rounded-full" style={{ background: k?.color ?? "var(--faint)" }} aria-hidden />
+      <span className="min-w-0 flex-1">
+        <span className="block text-[11px] font-semibold uppercase tracking-wider text-faint">{cta}</span>
+        <span className="block truncate text-sm font-medium text-ink group-hover/src:text-accent">{s.label}{s.sub && <span className="font-normal text-muted"> · {s.sub}</span>}</span>
+      </span>
+      <ArrowUpRight className="size-4 shrink-0 text-faint transition-transform group-hover/src:-translate-y-0.5 group-hover/src:translate-x-0.5 group-hover/src:text-accent" />
+    </Link>
+  );
+}
+/** One compact line naming the source (for dense layouts). */
+export function SourceLine({ row, className }: { row: Row; className?: string }) {
+  const { resolve } = useCatalogCtx();
+  const s = resolve(row.it.src, row.it.d);
+  const k = KIND_META[s.kind];
+  return (
+    <Link to={s.href} className={cn("group/src inline-flex min-w-0 max-w-full items-center gap-1.5 text-xs text-muted hover:text-accent", className)}>
+      <span className="size-1.5 shrink-0 rounded-full" style={{ background: k?.color ?? "var(--faint)" }} aria-hidden />
+      <span className="truncate"><span className="text-faint">{k?.one ?? "Source"} · </span>{s.label}{s.sub ? ` · ${s.sub}` : ""}</span>
+      <ArrowUpRight className="size-3 shrink-0" />
+    </Link>
+  );
+}
+export function ConceptChips({ ids, className, label }: { ids: string[] | undefined; className?: string; label?: string }) {
+  const { concept } = useCatalogCtx();
+  if (!ids?.length) return null;
+  return (
+    <div className={cn("flex flex-wrap items-center gap-1.5", className)}>
+      {label && <span className="text-[11px] font-semibold uppercase tracking-wider text-faint">{label}</span>}
+      {ids.slice(0, 5).map((id) => (
+        <Link key={id} to={kgTo.concept(id)} title={`Concept: ${concept(id)}`} className="chip max-w-full !py-0.5 transition-colors hover:!border-accent/60 hover:!text-accent">
+          <span className="truncate">{concept(id)}</span>
+        </Link>
+      ))}
+    </div>
+  );
+}
+export function Save({ row, className }: { row: Row; className?: string }) {
+  const { name, meta } = useCatalogCtx();
+  return <BookmarkButton kind={meta.kind} id={`${name}:${row.id}`} title={row.it.title} href={itemHref(name, row)} className={className} />;
+}
+/** Concept chips, then the source link with the bookmark beside it — the same on every card. */
+export function CardFoot({ row, cta, className }: { row: Row; cta?: string; className?: string }) {
+  return (
+    <footer className={cn("mt-4 space-y-3", className)}>
+      <ConceptChips ids={row.it.concepts} />
+      <div className="flex items-center gap-2">
+        <SourceLink row={row} cta={cta} className="flex-1" />
+        <Save row={row} className="shrink-0" />
+      </div>
+    </footer>
+  );
+}
+/** Card shell with the shared entrance / hover behaviour. */
+export function CardShell({ children, className, accent }: { children: ReactNode; className?: string; accent?: string }) {
+  const reduce = useReducedMotion();
+  return (
+    <motion.article initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.28, ease: "easeOut" }}
+      className={cn("card relative p-4 transition-[border-color,box-shadow] duration-200 hover:border-faint/70 hover:shadow-lg hover:shadow-black/5 sm:p-5", className)}
+      style={accent ? { borderTopColor: accent } : undefined}>
+      {children}
+    </motion.article>
+  );
+}
+export const Eyebrow = ({ children, className }: { children: ReactNode; className?: string }) => (
+  <div className={cn("flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-faint", className)}>{children}</div>
+);
+export function Facet({ active, onClick, children, count, dot, title }: { active: boolean; onClick: () => void; children: ReactNode; count?: number; dot?: string; title?: string }) {
+  return (
+    <button type="button" aria-pressed={active} onClick={onClick} title={title}
+      className={cn("chip shrink-0 !py-1 transition-colors", active ? "!border-accent !bg-accent-soft !text-ink" : "hover:border-faint hover:text-ink", count === 0 && !active && "opacity-50")}>
+      {dot && <span className="size-2 rounded-full" style={{ background: dot }} aria-hidden />}
+      {children}
+      {count != null && <span className="tabular-nums text-faint">{nf(count)}</span>}
+    </button>
+  );
+}
+
+/* ------------------------------------------------------------------ "being prepared" */
+export function Preparing({ what, detail }: { what?: string; detail?: ReactNode }) {
+  return (
+    <div className="card mx-auto mt-6 max-w-2xl p-8 text-center">
+      <span className="mx-auto grid size-12 place-items-center rounded-2xl bg-accent-soft text-accent"><Hourglass className="size-5" /></span>
+      <h2 className="mt-4 font-display text-2xl font-semibold text-ink">The knowledge layer is being prepared</h2>
+      <p className="mx-auto mt-2 max-w-md text-muted">{detail ?? <>{what ?? "This catalogue"} is not available yet. The source texts are all here in the meantime — nothing in the library depends on it.</>}</p>
+      <div className="mt-5 flex flex-wrap justify-center gap-2 text-sm">
+        <Link to={BROWSE} className="rounded-full border border-line bg-surface px-4 py-2 text-muted hover:border-accent hover:text-accent">All catalogues</Link>
+        <Link to={to.library()} className="rounded-full border border-line bg-surface px-4 py-2 text-muted hover:border-accent hover:text-accent">Go to the library</Link>
+      </div>
+      <KgNotice compact className="mx-auto mt-6 w-fit" />
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ responsive lane count */
+export function useLanes(breaks: [minWidth: number, lanes: number][], base = 1) {
+  const calc = () => { if (typeof window === "undefined") return base; for (const [w, n] of breaks) if (window.innerWidth >= w) return n; return base; };
+  const [lanes, setLanes] = useState(calc);
+  useEffect(() => {
+    const on = () => setLanes(calc());
+    window.addEventListener("resize", on);
+    return () => window.removeEventListener("resize", on);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return lanes;
+}
+
+/* ------------------------------------------------------------------ virtualised list / masonry that scrolls with the window */
+export function VirtualGrid<T>({ items, lanes = 1, estimate, gap = 16, getKey, render, overscan = 6 }: {
+  items: T[]; lanes?: number; estimate: (item: T, index: number) => number; gap?: number;
+  getKey: (item: T, index: number) => string; render: (item: T, index: number) => ReactNode; overscan?: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [margin, setMargin] = useState(0);
+  useLayoutEffect(() => {
+    const el = ref.current; if (!el) return;
+    const m = Math.round(el.getBoundingClientRect().top + window.scrollY);
+    if (Math.abs(m - margin) > 1) setMargin(m);
+  });
+  const virt = useWindowVirtualizer({
+    count: items.length, lanes, gap, overscan, scrollMargin: margin,
+    estimateSize: (i) => estimate(items[i], i), getItemKey: (i) => getKey(items[i], i),
+  });
+  const visible = virt.getVirtualItems();
+  return (
+    <div ref={ref} className="relative w-full" style={{ height: virt.getTotalSize() }}>
+      {visible.map((v) => (
+        <div key={v.key} data-index={v.index} ref={virt.measureElement} className="absolute top-0"
+          style={{ left: lanes > 1 ? `calc(${v.lane} * (100% + ${gap}px) / ${lanes})` : 0, width: lanes > 1 ? `calc((100% - ${(lanes - 1) * gap}px) / ${lanes})` : "100%", transform: `translateY(${v.start - virt.options.scrollMargin}px)` }}>
+          {render(items[v.index], v.index)}
+        </div>
+      ))}
+    </div>
+  );
+}

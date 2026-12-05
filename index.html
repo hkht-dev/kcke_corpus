@@ -29,46 +29,25 @@
     <meta property="og:image:alt" content="Vāṇī Atlas — The complete teachings of Śrīla Prabhupāda" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="/og/default.png" />
+    <!-- Inline boot script (kept tiny: it is copied into every prerendered page):
+         1. paints the saved theme before React mounts and keeps <meta name="theme-color"> in step with light / sepia / dark;
+         2. keeps <link rel="canonical"> and og:url on the current route — prerendered pages ship a static canonical, every
+            other route (served through the SPA fallback) gets a self-referencing one, and in-app navigation updates it. -->
     <script>
-      /* 1. Paint the saved theme before React mounts and keep <meta name="theme-color"> in step with it.
-         2. Keep <link rel="canonical"> (and og:url) pointing at the current route: prerendered pages ship a static
-            canonical, every other route gets a self-referencing one, and in-app navigation updates it. */
-      (function () {
-        var d = document, root = d.documentElement;
-        try {
-          var t = (JSON.parse(localStorage.getItem("vani-prefs") || "{}").state || {}).theme;
-          if (t === "light" || t === "sepia" || t === "dark") { root.classList.remove("light", "sepia", "dark"); root.classList.add(t); }
-        } catch (e) {}
-        var tc = d.querySelector('meta[name="theme-color"]'), dark = tc && tc.content;
-        function paint() { if (tc) tc.content = root.classList.contains("light") ? "#faf6ee" : root.classList.contains("sepia") ? "#f1e7d0" : dark; }
-        paint();
-        if (window.MutationObserver) new MutationObserver(paint).observe(root, { attributes: true, attributeFilter: ["class"] });
-
-        var link = d.querySelector('link[rel="canonical"]'), origin = location.origin;
-        try { if (link) origin = new URL(link.href).origin; } catch (e) {}
-        function sync() {
-          var url = origin + (location.pathname.replace(/\/+$/, "") || "/");
-          if (!link) { link = d.createElement("link"); link.rel = "canonical"; d.head.appendChild(link); }
-          if (link.href !== url) link.href = url;
-          var og = d.querySelector('meta[property="og:url"]');
-          if (og) og.content = url;
-        }
-        ["pushState", "replaceState"].forEach(function (k) {
-          var f = history[k];
-          history[k] = function () { var r = f.apply(this, arguments); sync(); return r; };
-        });
-        addEventListener("popstate", sync);
-        sync();
-      })();
+      (function(){var d=document,r=d.documentElement,c=r.classList,L=location;
+      try{var t=(JSON.parse(localStorage.getItem("vani-prefs")||"{}").state||{}).theme;if(t==="light"||t==="sepia"||t==="dark"){c.remove("light","sepia","dark");c.add(t)}}catch(e){}
+      var m=d.querySelector('meta[name="theme-color"]'),k=m&&m.content;function p(){if(m)m.content=c.contains("light")?"#faf6ee":c.contains("sepia")?"#f1e7d0":k}
+      p();if(window.MutationObserver)new MutationObserver(p).observe(r,{attributes:true,attributeFilter:["class"]});
+      var l=d.querySelector('link[rel="canonical"]'),o=L.origin;try{if(l)o=new URL(l.href).origin}catch(e){}
+      function s(){var u=o+(L.pathname.replace(/\/+$/,"")||"/");if(!l){l=d.createElement("link");l.rel="canonical";d.head.appendChild(l)}if(l.href!==u)l.href=u;var g=d.querySelector('meta[property="og:url"]');if(g)g.content=u}
+      ["pushState","replaceState"].forEach(function(n){var f=history[n];history[n]=function(){var v=f.apply(this,arguments);s();return v}});
+      addEventListener("popstate",s);s()})();
     </script>
   </head>
   <body>
     <div id="root"></div>
     <noscript>
-      <p style="max-width: 44rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; font: 0.9rem/1.6 system-ui, sans-serif; opacity: 0.8">
-        Vāṇī Atlas is an interactive library of Śrīla Prabhupāda's books, lectures, conversations and letters. This page shows only the
-        beginning of the text — please enable JavaScript for the full reader, search and visualisations.
-      </p>
+      <p style="max-width:44rem;margin:0 auto;padding:1rem 1.25rem 3rem;font:.9rem/1.6 system-ui,sans-serif;opacity:.8">Vāṇī Atlas is an interactive library of Śrīla Prabhupāda's books, lectures, conversations and letters. This page shows only the beginning of the text — please enable JavaScript for the full reader, search and visualisations.</p>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -1,8 +1,7 @@
 import { Suspense, useEffect, useState } from "react";
-import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from "react-router-dom";
-import { Menu, Moon, Search, Sun, X, BookOpen } from "lucide-react";
-import { usePrefs, useUi, type Theme } from "@/lib/store";
-import { cn } from "@/lib/cn";
+import { Outlet, ScrollRestoration, useLocation } from "react-router-dom";
+import { Menu, Search } from "lucide-react";
+import { usePrefs, useUi } from "@/lib/store";
 import { VerseDrawer } from "./VerseDrawer";
 import { Loading } from "./ui";
 import { CommandPalette } from "./CommandPalette";
@@ -11,24 +10,23 @@ import { SelectionToolbar } from "@/features/highlights/SelectionToolbar";
 import { Shortcuts } from "@/features/shell/Shortcuts";
 import { TimeLensChip } from "@/features/shell/TimeLens";
 import { JourneyBar } from "@/features/journeys/JourneyBar";
+import { Brand } from "./shell/Brand";
+import { MegaNav } from "./shell/MegaNav";
+import { DisplayMenu } from "./shell/DisplayMenu";
+import { MenuSheet, TabBar } from "./shell/MobileNav";
+import { TopProgress } from "./shell/Progress";
+import { Footer } from "./shell/Footer";
+import { applyTheme } from "./shell/theme";
 
-const NAV: { to: string; label: string }[] = [
-  { to: "/read", label: "Scriptures" }, { to: "/books", label: "Books" }, { to: "/lectures", label: "Talks" }, { to: "/qa", label: "Q&A" },
-  { to: "/letters", label: "Letters" }, { to: "/timeline", label: "Timeline" }, { to: "/globe", label: "Globe" },
-  { to: "/dictionary", label: "Sanskrit" }, { to: "/journeys", label: "Journeys" }, { to: "/explore", label: "Explore" },
-];
-const FOOT: { to: string; label: string }[] = [
-  { to: "/today", label: "On this day" }, { to: "/people", label: "People" }, { to: "/slokas", label: "Śloka index" },
-  { to: "/whats-new", label: "What's new" }, { to: "/source", label: "Source files" }, { to: "/open-data", label: "Open data" }, { to: "/about", label: "About" },
-];
-const THEMES: Theme[] = ["light", "sepia", "dark"];
+// Apply the stored theme as soon as this module loads, so the first paint is already in the reader's theme.
+applyTheme(usePrefs.getState().theme);
 
 export function Layout() {
-  const { theme, setTheme, readingScale } = usePrefs();
+  const { theme, readingScale } = usePrefs();
   const setPalette = useUi((s) => s.setPaletteOpen);
   const [open, setOpen] = useState(false);
   const loc = useLocation();
-  useEffect(() => { const c = document.documentElement.classList; c.remove("light", "sepia", "dark"); c.add(theme); }, [theme]);
+  useEffect(() => { const c = document.documentElement.classList; c.remove("light", "sepia", "dark"); c.add(theme); applyTheme(theme); }, [theme]);
   useEffect(() => { document.documentElement.style.setProperty("--reading-scale", String(readingScale)); }, [readingScale]);
   useEffect(() => setOpen(false), [loc.pathname]);
   // Browser tab title follows the page heading, so every page gets a meaningful title (and "Continue reading" a label).
@@ -48,39 +46,51 @@ export function Layout() {
     const h = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setPalette(true); } };
     window.addEventListener("keydown", h); return () => window.removeEventListener("keydown", h);
   }, [setPalette]);
-  const link = ({ isActive }: { isActive: boolean }) => cn("rounded-full px-3 py-1.5 text-sm transition-colors", isActive ? "bg-accent-soft text-accent" : "text-muted hover:text-ink");
+  const search = () => setPalette(true);
+  const skip = (e: React.MouseEvent) => {
+    e.preventDefault();
+    const el = document.querySelector<HTMLElement>("#content main") ?? document.getElementById("content");
+    if (!el) return;
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+    el.focus({ preventScroll: true }); el.scrollIntoView({ block: "start" });
+  };
   return (
-    <div className="flex min-h-dvh flex-col bg-bg text-ink">
-      <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-[1400px] items-center gap-3 px-4 sm:px-6">
-          <Link to="/" className="flex items-center gap-2 font-display text-lg font-semibold tracking-tight">
-            <span className="grid size-8 place-items-center rounded-xl bg-accent text-accent-ink"><BookOpen className="size-4" /></span>
-            <span>Vāṇī Atlas</span>
-          </Link>
-          <nav className="ml-4 hidden items-center gap-0.5 xl:flex">{NAV.map((n) => <NavLink key={n.to} to={n.to} className={link}>{n.label}</NavLink>)}</nav>
-          <div className="ml-auto flex items-center gap-2">
-            <button onClick={() => setPalette(true)} className="flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-sm text-muted hover:text-ink">
-              <Search className="size-4" /><span className="hidden sm:inline">Search or jump… </span><kbd className="hidden rounded border border-line px-1.5 text-[10px] sm:inline">⌘K</kbd>
+    <div className="flex min-h-dvh flex-col bg-bg pb-[var(--tabbar-h)] text-ink">
+      <a href="#content" onClick={skip} data-shell="skip"
+        className="btn btn-primary sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-3 focus-visible:top-3 focus-visible:z-[90] focus-visible:inline-flex focus-visible:h-10 focus-visible:px-4">
+        Skip to content
+      </a>
+      <TopProgress />
+      <header data-shell="header"
+        className="sticky top-0 z-40 border-b border-[var(--glass-border)] bg-[var(--glass)] backdrop-blur-xl backdrop-saturate-150 [view-transition-name:site-header]">
+        <div className="mx-auto flex h-14 max-w-[1400px] items-center gap-2 px-4 sm:gap-3 sm:px-6">
+          <Brand compact />
+          <MegaNav pathname={loc.pathname} className="ml-3 hidden lg:flex xl:ml-5" />
+          <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
+            <button type="button" onClick={search} aria-label="Search or jump to anything" aria-keyshortcuts="Meta+K Control+K"
+              className="group flex h-9 shrink-0 items-center gap-2 rounded-full border border-line bg-surface px-2.5 text-sm text-muted shadow-e1 transition-colors hover:border-line-strong hover:text-ink sm:px-3 xl:w-60">
+              <Search aria-hidden className="size-4 shrink-0 transition-colors group-hover:text-accent" />
+              <span className="hidden flex-1 truncate text-left xl:inline">Search or jump…</span>
+              <kbd className="kbd hidden sm:inline-flex">⌘K</kbd>
             </button>
             <TimeLensChip />
             <HeaderMe />
-            <button aria-label="Change theme" onClick={() => setTheme(THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length])} className="grid size-9 place-items-center rounded-full border border-line bg-surface text-muted hover:text-ink">
-              {theme === "dark" ? <Moon className="size-4" /> : <Sun className="size-4" />}
+            <DisplayMenu className="hidden sm:block" />
+            <button type="button" aria-label="Open menu" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}
+              className="grid size-9 shrink-0 place-items-center rounded-full border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:text-ink lg:hidden">
+              <Menu aria-hidden className="size-4" />
             </button>
-            <button aria-label="Menu" onClick={() => setOpen(!open)} className="grid size-9 place-items-center rounded-full border border-line bg-surface text-muted xl:hidden">{open ? <X className="size-4" /> : <Menu className="size-4" />}</button>
           </div>
         </div>
-        {open && <nav className="grid grid-cols-2 gap-1 border-t border-line p-3 xl:hidden">{[...NAV, ...FOOT].map((n) => <NavLink key={n.to} to={n.to} className={link}>{n.label}</NavLink>)}</nav>}
       </header>
-      <div className="flex-1"><Suspense fallback={<Loading />}><Outlet /></Suspense></div>
-      <footer className="mt-16 border-t border-line">
-        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center gap-x-5 gap-y-2 px-4 py-8 text-sm text-muted sm:px-6">
-          <span className="font-display text-ink">Vāṇī Atlas</span>
-          {FOOT.map((n) => <Link key={n.to} to={n.to} className="hover:text-accent">{n.label}</Link>)}
-          <span className="ml-auto text-xs text-faint">Texts © The Bhaktivedanta Book Trust International, Inc. Source files are shown unaltered.</span>
-        </div>
-      </footer>
-      <VerseDrawer /><CommandPalette /><Tracker /><SelectionToolbar /><Shortcuts /><JourneyBar /><ScrollRestoration />
+      <div id="content" data-above-tabbar className="flex-1"><Suspense fallback={<Loading />}><Outlet /></Suspense></div>
+      <Footer onSearch={search} />
+      <TabBar pathname={loc.pathname} />
+      <MenuSheet open={open} onClose={() => setOpen(false)} pathname={loc.pathname} onSearch={search} />
+      <VerseDrawer /><CommandPalette /><Tracker /><SelectionToolbar /><Shortcuts />
+      {/* display:contents wrapper: lets the bottom-anchored journey bar clear the mobile tab bar (see index.css) */}
+      <div data-above-tabbar className="contents"><JourneyBar /></div>
+      <ScrollRestoration />
     </div>
   );
 }

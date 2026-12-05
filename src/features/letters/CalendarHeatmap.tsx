@@ -13,7 +13,7 @@ const DAY = 86_400_000;
 const MONTH_START = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334]; // day-of-year of each month's first day
 const YEARS = d3.range(FIRST_YEAR, LAST_YEAR + 1);
 /** Sequential, one hue (the letters colour): more letters = further from the surface, in every theme. */
-const STEPS = [30, 46, 62, 80, 100];
+const STEPS = [36, 50, 65, 82, 100];
 const THRESHOLDS: Record<Mode, number[]> = { week: [4, 8, 15, 25], day: [2, 3, 5, 8] };
 const classLabels = (t: number[]) => [t[0] - 1 === 1 ? "1" : `1–${t[0] - 1}`, ...t.slice(0, -1).map((a, i) => (t[i + 1] - 1 === a ? `${a}` : `${a}–${t[i + 1] - 1}`)), `${t[t.length - 1]}+`];
 

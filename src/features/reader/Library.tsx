@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, BookText, History } from "lucide-react";
 import { useManifest } from "@/lib/data";
 import type { Manifest, VerseBook } from "@/lib/types";
-import { BOOK_TITLES, divisionLabel, to, verseBook } from "@/lib/refs";
+import { BOOK_TITLES, divisionLabel, to, verseLabel } from "@/lib/refs";
 import { Loading, Page, PageHeader, compact, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { loadPositions, useDocTitle } from "./lib";
@@ -42,10 +42,9 @@ export default function Library() {
         <div className="mb-8 flex flex-wrap items-center gap-2">
           <span className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-faint"><History className="size-3.5" />Continue reading</span>
           {recent.map(([key, p]) => (
-            <Link key={key} to={`${to.chapter(key)}#v-${p.id}`} className="chip py-1 hover:border-accent/60 hover:text-ink">
-              <span className="font-medium text-ink">{BOOK_TITLES[verseBook(key)]?.split(" ").slice(-1)[0] ?? verseBook(key)}</span>
-              {key !== verseBook(key) && <span>{divisionLabel(key)}</span>}
-              <span className="tabular-nums text-accent">{p.label}</span>
+            <Link key={key} to={`${to.chapter(key)}#v-${p.id}`} className="chip max-w-full py-1 hover:border-accent/60 hover:text-ink">
+              <span className="shrink-0 font-medium tabular-nums text-accent">{verseLabel(p.id)}</span>
+              <span className="truncate">{p.title || divisionLabel(key)}</span>
             </Link>
           ))}
         </div>

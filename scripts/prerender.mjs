@@ -168,7 +168,8 @@ const PR_STYLE =
 function prepareTemplate(html) {
   let h = html
     .replace(/[ \t]*<!--seo-->[\s\S]*?<!--\/seo-->\n?/g, "")                       // a previous run of this script
-    .replace(/(<div id="root">)<!--prerender-->[\s\S]*?<!--\/prerender-->(<\/div>)/, "$1$2");
+    .replace(/(<div id="root">)<!--prerender-->[\s\S]*?<!--\/prerender-->(<\/div>)/, "$1$2")
+    .replace(/[ \t]*<!--(?!\[if)[\s\S]*?-->[ \t]*\n?/g, "");                    // comments would be copied 31,000 times
   const headEnd = h.search(/<\/head>/i);
   if (headEnd < 0) throw new Error("template has no </head>");
   let head = h.slice(0, headEnd);

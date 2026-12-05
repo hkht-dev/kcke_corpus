@@ -34,10 +34,11 @@ function readPalette(): Palette {
     accent: v("--accent", "#f0ab45"), accentSoft: v("--accent-soft", "#3a2c14"),
     verses: v("--c-verses", "#f0ab45"), lectures: v("--c-lectures", "#3fc7c0"), letters: v("--c-letters", "#f07a98"),
     books: v("--c-books", "#8aa2ff"), convo: v("--c-convo", "#b794f6"),
-    cat: dark ? CAT_DARK : CAT_LIGHT, other: v("--faint", "#7a7388"),
+    // the shared stylesheet publishes the validated categorical order as --chart-1…8; the arrays are only a fallback
+    cat: (dark ? CAT_DARK : CAT_LIGHT).map((fb, i) => v(`--chart-${i + 1}`, fb)), other: v("--faint", "#7a7388"),
   };
 }
-const samePalette = (a: Palette, b: Palette) => a.dark === b.dark && a.bg === b.bg && a.surface === b.surface && a.ink === b.ink && a.verses === b.verses && a.line === b.line;
+const samePalette = (a: Palette, b: Palette) => a.dark === b.dark && a.bg === b.bg && a.surface === b.surface && a.ink === b.ink && a.verses === b.verses && a.line === b.line && a.cat.join() === b.cat.join();
 
 /** Theme colours for SVG/canvas work. Re-reads the CSS variables whenever the theme class on <html> changes. */
 export function usePalette(): Palette {

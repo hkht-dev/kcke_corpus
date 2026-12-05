@@ -1,6 +1,7 @@
 /* /verse/:id — the full verse page. */
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
+import { useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
 import { BookOpen, Focus, GalleryVerticalEnd, Image as ImageIcon, Layers as LayersIcon, Quote, ScrollText, X } from "lucide-react";
 import { useCiteCounts, useVerse, useVerseChapter } from "@/lib/data";
@@ -10,7 +11,7 @@ import { ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { cn } from "@/lib/cn";
 import { AuthorityBadge, btn, CopyButton, iconBtn, NavArrow, PrevNext, Segmented, SizeControl, SourceLink } from "./bits";
-import { authorityOf, fullLabel, isBengali, isTyping, longLabel, useDocTitle, useReaderMode, useResolvedVerse, type ReadMode } from "./lib";
+import { authorityOf, fullLabel, isBengali, isTyping, longLabel, useDocTitle, useReaderMode, useResolvedVerse, verseQuery, type ReadMode } from "./lib";
 import { VerseLayers, type Layers } from "./VerseLayers";
 import { VerseHub } from "./VerseHub";
 import { ShareCard } from "./ShareCard";
@@ -48,15 +49,22 @@ export default function VersePage() {
   const prev = useMemo(() => {
     if (!verses || i < 0) return null;
     const s = i > 0 ? verses[i - 1] : prevCh.data?.verses[prevCh.data.verses.length - 1];
-    if (s) return { href: to.verse(s.id), label: `Text ${s.label}`, sub: s.tr };
+    if (s) return { href: to.verse(s.id), label: `Text ${s.label}`, sub: s.tr, vid: s.id };
     return ch.data?.prev ? { href: to.chapter(ch.data.prev), label: divisionLabel(ch.data.prev), sub: "Previous chapter" } : null;
   }, [verses, i, prevCh.data, ch.data?.prev]);
   const next = useMemo(() => {
     if (!verses || i < 0) return null;
     const s = i < verses.length - 1 ? verses[i + 1] : nextCh.data?.verses[0];
-    if (s) return { href: to.verse(s.id), label: `Text ${s.label}`, sub: s.tr };
+    if (s) return { href: to.verse(s.id), label: `Text ${s.label}`, sub: s.tr, vid: s.id };
     return ch.data?.next ? { href: to.chapter(ch.data.next), label: divisionLabel(ch.data.next), sub: "Next chapter" } : null;
   }, [verses, i, nextCh.data, ch.data?.next]);
+
+  const qc = useQueryClient();
+  const prevId = prev && "vid" in prev ? prev.vid : undefined, nextId = next && "vid" in next ? next.vid : undefined;
+  useEffect(() => {
+    const t = window.setTimeout(() => { for (const n of [nextId, prevId]) if (n) void qc.prefetchQuery(verseQuery(n)); }, 250);
+    return () => window.clearTimeout(t);
+  }, [qc, prevId, nextId]);
 
   /* ---- keyboard: ← → verses, f focus, Esc leaves focus/recitation ---- */
   useEffect(() => {

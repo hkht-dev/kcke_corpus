@@ -32,7 +32,7 @@ export const catColor = (c: string) => CAT_COLOR[catGroup(c)];
 export const matchesCat = (stubCat: string, wanted: string) => (wanted === "other" ? catGroup(stubCat) === "other" : stubCat === wanted);
 
 /* ---------- people ---------- */
-export const isPrabhupada = (name: string) => fold(name).includes("prabhupada");
+export const isPrabhupada = (name: string) => fold(name).includes("prabhupada") || name.includes("प्रभुपाद");
 /** separator-agnostic key used to match a transcript speaker name against a person slug */
 export const nameKey = (s: string) => fold(s).replace(/[^a-z0-9]/g, "");
 const HONORIFIC = /^(?:(?:mr|mrs|ms|dr|prof|sri|srimati|shri|smt|rev|fr|sir|lord|lady|justice|swami)\.?\s+)+/i;
@@ -93,7 +93,7 @@ export type Block =
   | { t: "note"; text: string };
 export interface Turn { key: string; speaker: string; isP: boolean; blocks: Block[]; words: number }
 
-const BOLD_MARK = /^\*\*\s*([^*\n:]{1,60}?)\s*(?::\s*\*\*|\*\*\s*:)\s*/;
+const BOLD_MARK = /^\*\*\s*['"“‘]?([^*\n:]{1,60}?)\s*(?::\s*\*\*|\*\*\s*:)\s*/;
 const PLAIN_MARK = /^([A-ZÀ-ſḀ-ỿ][^:\n*[\]"“]{0,40}?):\s+(?=\S)/;
 const HONORIFIC_TAIL = /\n\n((?:[A-ZŚ]\p{L}{0,5}\.\s?){1,2})$/u;
 const countBold = (s: string) => s.split("**").length - 1;
@@ -104,7 +104,7 @@ const wordCount = (s: string) => (s.match(/\S+/g) ?? []).length;
 const ROLE_WORDS = new Set(("man men woman women lady ladies devotee devotees guest guests boy boys girl girls student students reporter reporters interviewer " +
   "professor priest father mother child children gentleman visitor visitors audience press member members dasa dasi devi de von van da of and or the swami " +
   "maharaja prabhu assistant follower disciple disciples doctor passerby manager in distance scholar nun monk policeman secretary driver lawyer wife son " +
-  "daughter friend brother sister speaker host announcer translator interpreter officer minister mayor judge couple people public crowd").split(" "));
+  "daughter friend brother sister speaker host announcer translator interpreter officer minister mayor judge couple people public crowd caller callers").split(" "));
 const STOP_FIRST = new Set(("the just that so now it there this these those he she they you we i and but therefore another exactly because if when what here again " +
   "otherwise then similarly or in as for not no yes one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen " +
   "eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred verse text test chapter page note translation purport synonyms question " +
@@ -117,19 +117,37 @@ export function plausibleSpeaker(name: string): boolean {
   const first = fold(words[0]).replace(/[^a-z-]/g, "");
   if (STOP_FIRST.has(first) || STOP_FIRST.has(first.split("-")[0])) return false;
   if (words.length === 1 && SINGLE_FALSE.has(first)) return false;
+  if (words.length === 1 && /[ḥṁ]$/.test(base)) return false; // a quoted Sanskrit word ("Kīrtanaṁ: …"), not a name
   return words.every((w) => !/^\p{Ll}/u.test(w) || ROLE_WORDS.has(fold(w).replace(/[^a-z]/g, "")));
 }
-const looksLikeName = (s: string) => /^\p{Lu}/u.test(s.trim()) && plausibleSpeaker(s);
+// upper-case initial, or a script without case (the Hindi talks label speakers in Devanagari)
+const looksLikeName = (s: string) => /^[\p{Lu}\p{Lo}]/u.test(s.trim()) && plausibleSpeaker(s);
+
+const TR_END = /\]\s*\*\*\s*[.,;:]?$/;
+/** Is this paragraph a bracketed translation `**[ … ]**`? "open" = it starts one that closes in a later paragraph;
+ *  "no" covers look-alikes such as `**[aside:] Where is that boy…` (an orphaned bold marker before a stage direction). */
+function trState(p: string): "no" | "open" | "complete" {
+  const m = p.match(/^\*\*\s*\[/);
+  if (!m) return "no";
+  let depth = 0;
+  for (let i = m[0].length - 1; i < p.length; i++) {
+    const ch = p[i];
+    if (ch === "[") depth++;
+    else if (ch === "]" && --depth === 0) return /^\s*\*\*\s*[.,;:]?$/.test(p.slice(i + 1)) ? "complete" : "no";
+  }
+  return "open";
+}
 
 /** Merge `**[ … ]**` translations that span several paragraphs back into one paragraph. */
 function mergeTranslations(paras: string[]): string[] {
   const out: string[] = [];
   for (let i = 0; i < paras.length; i++) {
     let p = paras[i];
-    if (/^\*\*\s*\[/.test(p) && !/\]\s*\*\*/.test(p)) {
+    if (trState(p) === "open") {
       let j = i + 1;
-      while (j < paras.length && j < i + 8 && !/\]\s*\*\*/.test(paras[j])) j++;
-      if (j < paras.length && j < i + 8) { p = paras.slice(i, j + 1).join("\n\n"); i = j; }
+      while (j < paras.length && j < i + 6 && !TR_END.test(paras[j]) && !paras[j].startsWith("**")) j++;
+      if (j < paras.length && j < i + 6 && TR_END.test(paras[j]) && !paras[j].startsWith("**")) { p = paras.slice(i, j + 1).join("\n\n"); i = j; }
+      else p = p.slice(2).trimStart(); // no closing paragraph: the "**" was an orphan
     }
     out.push(p);
   }
@@ -139,8 +157,12 @@ function mergeTranslations(paras: string[]): string[] {
 function toBlocks(paras: string[]): Block[] {
   const blocks: Block[] = [];
   for (const p of paras) {
-    const tr = p.match(/^\*\*\s*\[([\s\S]*)\]\s*\*\*\s*[.,;:]?$/);
-    if (tr) { blocks.push({ t: "tr", text: tr[1].trim() }); continue; }
+    if (trState(p) === "complete") {
+      const text = p.replace(/^\*\*\s*\[/, "").replace(TR_END, "").trim();
+      // `**[break]**` is a stage direction in bold, not a translation
+      blocks.push(text.length < 40 && !/[.!?"”]$/.test(text) ? { t: "note", text } : { t: "tr", text });
+      continue;
+    }
     const lone = p.match(/^\[([^\]\n]{1,90})\]\.?$/);
     if (lone) {
       const prev = blocks[blocks.length - 1];
@@ -175,21 +197,22 @@ export function parseTalk(segments: RawSegment[]): Turn[][] {
       turns.push({ key: `${seg.segment_index}-${n++}`, speaker: name, isP: name === "Prabhupāda", blocks, words });
     };
     const split = (text: string, speaker: string, plain: boolean) => {
-      const paras = text.replace(/\r/g, "").split(/\n{2,}/).map((s) => s.trim()).filter(Boolean);
+      // "****" is an empty bold run left by the source markup ("**Mr. ****Green:**")
+      const paras = text.replace(/\r/g, "").replace(/\*{4}/g, "").split(/\n{2,}/).map((s) => s.trim()).filter(Boolean);
       let cur = speaker, buf: string[] = [];
       paras.forEach((raw, j) => {
         let p = raw;
         if (p === "**") return;
-        if (countBold(p) % 2 === 1 && !/^\*\*\s*\[/.test(p) && !/\]\s*\*\*\s*[.,;:]?$/.test(p) && !BOLD_MARK.test(p)) {
-          if (p.startsWith("**") && j === 0) p = p.slice(2).trimStart();
-          else if (p.endsWith("**")) p = p.slice(0, -2).trimEnd();
+        if (countBold(p) % 2 === 1 && !BOLD_MARK.test(p)) {
+          if (p.startsWith("**") && j === 0 && trState(p) === "no") p = p.slice(2).trimStart();
+          else if (p.endsWith("**") && !TR_END.test(p) && !p.startsWith("**")) p = p.slice(0, -2).trimEnd();
         }
         const m = p.match(BOLD_MARK) ?? (plain ? p.match(PLAIN_MARK) : null);
         if (m && looksLikeName(m[1])) {
           flush(cur, buf); buf = [];
           cur = (carry ? `${carry} ` : "") + m[1].trim(); carry = "";
           p = p.slice(m[0].length).trim();
-          if (p.startsWith("**") && countBold(p) % 2 === 1 && !/^\*\*\s*\[/.test(p)) p = p.slice(2).trimStart();
+          if (p.startsWith("**") && countBold(p) % 2 === 1 && trState(p) === "no") p = p.slice(2).trimStart();
         }
         if (p) buf.push(p);
       });

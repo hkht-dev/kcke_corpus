@@ -1,24 +1,92 @@
-import { Link, useRouteError } from "react-router-dom";
+import { useEffect } from "react";
+import { Link, useLocation, useRouteError } from "react-router-dom";
+import { ArrowLeft, BookOpen, Compass, Hammer, House, Mail, MicVocal, RefreshCw, Search } from "lucide-react";
+import { usePrefs, useUi } from "@/lib/store";
 import { Page } from "./ui";
-export const NotFound = () => (
-  <Page><div className="py-24 text-center"><div className="font-display text-6xl text-accent">404</div><p className="mt-4 text-muted">This page is not in the corpus.</p><Link to="/" className="mt-6 inline-block text-accent underline">Go home</Link></div></Page>
+import { BrandMark } from "./shell/Brand";
+import { applyTheme } from "./shell/theme";
+
+const WAYS = [
+  { to: "/read", label: "Scriptures", icon: BookOpen, cls: "text-verses" },
+  { to: "/lectures", label: "Talks", icon: MicVocal, cls: "text-lectures" },
+  { to: "/letters", label: "Letters", icon: Mail, cls: "text-letters" },
+  { to: "/explore", label: "Explore", icon: Compass, cls: "text-convo" },
+] as const;
+
+/** Soft observatory backdrop shared by the full-page states below. */
+function Backdrop() {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[30rem] [mask-image:radial-gradient(ellipse_62%_100%_at_50%_0%,#000_18%,transparent_100%)]">
+      <div className="aurora absolute inset-0" />
+      <div className="grid-bg absolute inset-0" />
+    </div>
+  );
+}
+
+export const NotFound = () => {
+  const setPalette = useUi((s) => s.setPaletteOpen);
+  const { pathname } = useLocation();
+  return (
+    <Page className="relative isolate">
+      <Backdrop />
+      <div className="mx-auto max-w-2xl py-16 text-center sm:py-24">
+        <div aria-hidden className="gradient-text font-display text-[7rem] font-semibold leading-none tracking-tighter sm:text-[10rem]">404</div>
+        <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">This page is not in the corpus</h1>
+        <p className="mx-auto mt-4 max-w-md text-pretty text-muted">
+          Nothing lives at <code className="break-all rounded-md border border-line bg-surface px-1.5 py-0.5 text-[0.8125rem] text-ink">{pathname}</code>. The reference may be mistyped, or the page may have moved.
+        </p>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
+          <Link to="/" viewTransition className="btn btn-primary"><House aria-hidden className="size-4" />Go home</Link>
+          <button type="button" onClick={() => setPalette(true)} className="btn"><Search aria-hidden className="size-4" />Search the corpus <kbd className="kbd ml-1">⌘K</kbd></button>
+        </div>
+        <div className="divider-ornament mt-12">or start from</div>
+        <ul className="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          {WAYS.map((w) => (
+            <li key={w.to}>
+              <Link to={w.to} viewTransition className="card card-hover flex flex-col items-center gap-2 px-3 py-4 text-sm font-medium text-ink">
+                <w.icon aria-hidden className={`size-5 ${w.cls}`} />{w.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Page>
+  );
+};
+
+export const ComingUp = ({ name }: { name: string }) => (
+  <Page className="relative isolate">
+    <Backdrop />
+    <div className="mx-auto max-w-xl py-24 text-center">
+      <div className="mx-auto grid size-14 place-items-center rounded-2xl border border-line bg-surface text-accent shadow-e1"><Hammer aria-hidden className="size-6" /></div>
+      <h1 className="mt-5 font-display text-3xl font-semibold tracking-tight text-ink">{name}</h1>
+      <p className="mt-3 text-muted">{name} is being built…</p>
+      <Link to="/" viewTransition className="btn btn-ghost mt-6"><ArrowLeft aria-hidden className="size-4" />Back home</Link>
+    </div>
+  </Page>
 );
-export const ComingUp = ({ name }: { name: string }) => <Page><div className="py-24 text-center text-muted">{name} is being built…</div></Page>;
 
 /** Shown when a page throws: keeps the reader oriented and offers a way back. */
 export function RouteError({ standalone }: { standalone?: boolean }) {
   const err = useRouteError() as Error | undefined;
   const stale = /dynamically imported module|Importing a module script failed|Failed to fetch/i.test(String(err?.message ?? ""));
+  // without the layout nobody has applied the reader's theme yet
+  useEffect(() => { if (standalone) applyTheme(usePrefs.getState().theme); }, [standalone]);
   const body = (
-    <Page><div className="py-24 text-center">
-      <div className="font-display text-4xl text-accent">Something went wrong</div>
-      <p className="mx-auto mt-4 max-w-xl text-muted">{stale ? "The site was updated while this tab was open. Reload to get the latest version." : "This page could not be shown."}</p>
-      {err?.message && <p className="mx-auto mt-2 max-w-xl break-words text-xs text-faint">{err.message}</p>}
-      <div className="mt-6 flex justify-center gap-4">
-        <button onClick={() => window.location.reload()} className="rounded-full bg-accent px-4 py-2 text-sm font-medium text-accent-ink">Reload</button>
-        <a href="/" className="rounded-full border border-line px-4 py-2 text-sm text-muted hover:text-ink">Go home</a>
+    <Page className="relative isolate">
+      <Backdrop />
+      <div className="mx-auto max-w-xl py-20 text-center sm:py-24">
+        {standalone && <BrandMark className="mx-auto mb-8 size-12 rounded-[14px] shadow-e2" />}
+        <div className="eyebrow">{stale ? "New version available" : "Unexpected error"}</div>
+        <h1 className="mt-3 font-display text-4xl font-semibold tracking-tight text-ink">Something went wrong</h1>
+        <p className="mx-auto mt-4 max-w-xl text-pretty text-muted">{stale ? "The site was updated while this tab was open. Reload to get the latest version." : "This page could not be shown."}</p>
+        {err?.message && <p className="mx-auto mt-4 max-w-xl break-words rounded-xl border border-line bg-surface px-3 py-2 text-left font-mono text-xs text-faint">{err.message}</p>}
+        <div className="mt-7 flex justify-center gap-2.5">
+          <button type="button" onClick={() => window.location.reload()} className="btn btn-primary"><RefreshCw aria-hidden className="size-4" />Reload</button>
+          <a href="/" className="btn"><House aria-hidden className="size-4" />Go home</a>
+        </div>
       </div>
-    </div></Page>
+    </Page>
   );
   return standalone ? <div className="min-h-dvh bg-bg text-ink">{body}</div> : body;
 }

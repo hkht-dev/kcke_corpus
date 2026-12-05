@@ -28,13 +28,14 @@ const SOLID: Record<"light" | "sepia" | "dark", string[]> = {
   dark: ["#f0ab45", "#3fc7c0", "#8aa2ff", "#f07a98"],
 };
 function css(): string {
-  const scope = { light: ":root", sepia: ".sepia", dark: ".dark" } as const;
+  // the un-classed root is the dark theme (site default); .light / .sepia override it
+  const scope = { dark: ":root,.dark", light: ".light", sepia: ".sepia" } as const;
   let out = "";
-  for (const t of ["light", "sepia", "dark"] as const) {
+  for (const t of ["dark", "light", "sepia"] as const) {
     out += `${scope[t]}{${INK[t].map((c, i) => `--vani-hl-${i + 1}:${c};`).join("")}${SOLID[t].map((c, i) => `--vani-hl-s${i + 1}:${c};`).join("")}}\n`;
-    const pre = t === "light" ? "" : `${scope[t]} `;
+    const pre = t === "dark" ? "" : `.${t} `;
     INK[t].forEach((c, i) => { out += `${pre}::highlight(vani-hl-${i + 1}){background-color:${c};}\n`; });
-    out += `${pre}::highlight(vani-hl-on){background-color:${t === "dark" ? "rgba(255,255,255,.16)" : "rgba(60,40,0,.13)"};}\n`;
+    out += `${pre}::highlight(vani-hl-on){background-color:${t === "dark" ? "rgba(255,255,255,.17)" : "rgba(70,45,0,.14)"};}\n`;
   }
   out += "::highlight(vani-hl-note){text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:.24em;}\n";
   out += "mark.vani-hl{background:var(--vani-hl-1);color:inherit;border-radius:.2em;box-decoration-break:clone;-webkit-box-decoration-break:clone;cursor:pointer;}\n";
@@ -42,7 +43,7 @@ function css(): string {
   out += "mark.vani-hl[data-note]{text-decoration:underline dotted;text-underline-offset:.24em;}\n";
   out += "mark.vani-hl[data-on]{box-shadow:0 0 0 2px var(--accent);}\n";
   out += "html.vani-hl-hover main,html.vani-hl-hover main *{cursor:pointer;}\n";
-  out += "@keyframes vani-hl-pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}\n";
+  out += "@media print{mark.vani-hl{background:none!important;box-shadow:none!important;}}\n";
   return out;
 }
 export function ensureStyle(): void {

@@ -43,7 +43,7 @@ interface Engine { setData: (n: FGNode[], l: FGLink[], m: "force" | "target") =>
 function shapePath(ctx: CanvasRenderingContext2D, shape: Shape, x: number, y: number, r: number) {
   ctx.beginPath();
   switch (shape) {
-    case "square": { const s = r * 0.9; ctx.roundRect(x - s, y - s, s * 2, s * 2, s * 0.35); break; }
+    case "square": { const s = r * 0.9; if (typeof ctx.roundRect === "function") ctx.roundRect(x - s, y - s, s * 2, s * 2, s * 0.35); else ctx.rect(x - s, y - s, s * 2, s * 2); break; }
     case "diamond": { const s = r * 1.2; ctx.moveTo(x, y - s); ctx.lineTo(x + s, y); ctx.lineTo(x, y + s); ctx.lineTo(x - s, y); ctx.closePath(); break; }
     case "triangle": { const s = r * 1.25; ctx.moveTo(x, y - s); ctx.lineTo(x + s * 0.92, y + s * 0.72); ctx.lineTo(x - s * 0.92, y + s * 0.72); ctx.closePath(); break; }
     case "hex": { const s = r * 1.1; for (let i = 0; i < 6; i++) { const a = (Math.PI / 3) * i + Math.PI / 6; if (i) ctx.lineTo(x + s * Math.cos(a), y + s * Math.sin(a)); else ctx.moveTo(x + s * Math.cos(a), y + s * Math.sin(a)); } ctx.closePath(); break; }

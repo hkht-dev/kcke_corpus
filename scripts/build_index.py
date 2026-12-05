@@ -87,6 +87,21 @@ def trim(s, n):
     return cut.rstrip(" ,;:—-") + "…"
 
 
+def trim_question(s, n):
+    """Like trim(), but when the "?" lies beyond the limit keep the end of the turn (where the question is)."""
+    s = squash(s)
+    if len(s) <= n:
+        return s
+    last = s.rfind("?")
+    if last < n:
+        return trim(s[:last + 1], n) if last > n * 0.5 else trim(s, n)
+    start = last + 1 - (n - 1)
+    sp = s.find(" ", start)
+    if 0 <= sp < start + 60:
+        start = sp + 1
+    return "…" + s[start:last + 1]
+
+
 def valid_date(d):
     if not isinstance(d, str) or not re.match(r"^\d{4}-\d{2}-\d{2}$", d):
         return None
@@ -366,7 +381,7 @@ def parse_lecture(d, parts):
         a = clean_turn(nxt.get("text"))
         if not a:
             continue
-        qa.append([t.get("turn_id") or "%s_S%02d_T%03d" % (stem, idx, i + 1), idx, name or "Unknown", trim(q, Q_MAX), trim(a, A_MAX)])
+        qa.append([t.get("turn_id") or "%s_S%02d_T%03d" % (stem, idx, i + 1), idx, name or "Unknown", trim_question(q, Q_MAX), trim(a, A_MAX)])
     llr = d.get("lecture_level_refs") or {}
     ll = []
     for fld in ("lecture_topic_refs", "detected_cited_refs"):
@@ -379,6 +394,7 @@ def parse_lecture(d, parts):
         "d": d.get("date_iso"), "loc": d.get("location"), "cat": d.get("lecture_category_type") or "unknown",
         "wc": words, "ns": len(segs), "seg_refs": seg_refs, "ll": ll, "qa": qa_flag, "speakers": dict(speakers),
         "qa_items": qa, "no_ts": no_ts, "au": au, "ve": ve,
+        "iid": (segs[0].get("lecture_id") if segs and isinstance(segs[0], dict) else None) or d.get("lecture_id") or stem,
     }
 
 
@@ -935,7 +951,7 @@ def main():
     def speaker_kind(nm):
         c = sp_class.get(nm) or speaker_class(nm)
         if c == "cand" and compact(person_base(_PAREN_N.sub("", nm).strip())) not in sp_ok:
-            return "junk"
+            return "weak"   # name-like but uncorroborated (mostly one-word parser artefacts): no person page, no Q&A
         return c
 
     def person_key(name):
@@ -1053,7 +1069,7 @@ def main():
         kinds = {}
         for nm in r["speakers"]:
             kind = kinds[nm] = speaker_kind(nm)
-            if kind == "junk":
+            if kind in ("junk", "weak"):
                 junk_speakers[nm] += r["speakers"][nm]
             if kind != "cand":
                 continue
@@ -1062,7 +1078,7 @@ def main():
             if key not in sp_keys:
                 sp_keys.append(key)
         for q in r["qa_items"]:
-            if kinds.get(q[2], "generic") == "junk":
+            if kinds.get(q[2], "generic") in ("junk", "weak"):
                 continue
             qa_all.append({"id": q[0], "lec": r["id"], "seg": q[1], "d": d, "loc": name, "cat": cat, "who": q[2],
                            "_k": sp_slug_by_name.get(q[2]), "q": q[3], "a": q[4]})
@@ -1318,6 +1334,8 @@ def main():
     write_json("citecounts.json", {vid: cites[vid] for vid in sorted(cites, key=order_key)})
 
     # ------------------------------------------------------------------ lists
+    iid_count = Counter(r["iid"] for r in lectures)
+    dup_lecture_files = sum(c for c in iid_count.values() if c > 1)
     lecture_rows.sort(key=lambda r: (r["d"] or "9999", r["id"]))
     letter_rows.sort(key=lambda r: (r["d"] or "9999", r["id"]))
     write_json("lectures.json", lecture_rows)
@@ -1381,6 +1399,21 @@ def main():
     write_json("journey.json", stays)
 
     # ------------------------------------------------------------------ Q&A
+    # The same recording sometimes exists under two file names (e.g. 750305_CONV_NEW_YORK and 750305_IV_NEW_YORK): the turn
+    # ids and texts are identical. Keep one Q&A item per (turn id, question), preferring the file the turn id is named after.
+    uniq = {}
+    for q in qa_all:
+        k = (q["id"], q["q"])
+        cur = uniq.get(k)
+        if cur is None or (not cur["id"].startswith(cur["lec"] + "_S") and q["id"].startswith(q["lec"] + "_S")):
+            uniq[k] = q
+    qa_dupes = len(qa_all) - len(uniq)
+    qa_all = sorted(uniq.values(), key=lambda q: (q["d"] or "9999", q["lec"], q["seg"], q["id"]))
+    seen_ids = Counter()
+    for q in qa_all:  # a turn id reused for a different text (not seen so far) still gets a unique id
+        seen_ids[q["id"]] += 1
+        if seen_ids[q["id"]] > 1:
+            q["id"] = "%s@%s" % (q["id"], q["lec"])
     qa_by_year = defaultdict(list)
     for q in qa_all:
         qa_by_year[q["d"][:4] if q["d"] else "unknown"].append(
@@ -1527,7 +1560,8 @@ def main():
         "journey": {"stays": len(stays), "smoothedOutliers": smoothed},
         "people": {"total": len(people_rows), "recipients": sum(1 for r in people_rows if r["letters"]),
                    "speakers": sum(1 for r in people_rows if r["talks"]), "both": sum(1 for r in people_rows if r["letters"] and r["talks"])},
-        "qa": {"total": len(qa_all), "withPersonPage": sum(1 for q in qa_all if q["whoSlug"])},
+        "qa": {"total": len(qa_all), "withPersonPage": sum(1 for q in qa_all if q["whoSlug"]), "duplicatesDropped": qa_dupes},
+        "lectures": {"files": len(lecture_rows), "filesSharingAnInternalIdWithAnotherFile": dup_lecture_files},
         "speakers": {"distinctLabels": len(sp_class), "generic": sum(1 for c in sp_class.values() if c == "generic"),
                      "droppedAsParserArtefacts": {"distinct": len(junk_speakers), "turns": sum(junk_speakers.values()),
                                                   "top": junk_speakers.most_common(25)}},

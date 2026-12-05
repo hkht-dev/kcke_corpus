@@ -1,0 +1,120 @@
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { Link } from "react-router-dom";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ChevronDown } from "lucide-react";
+import { cn } from "@/lib/cn";
+import { NAV_GROUPS, TONE, activeNav, type NavGroup } from "./nav";
+
+/** Desktop primary navigation: four disclosure buttons, each opening a mega-menu panel (hover, click or keyboard). */
+export function MegaNav({ pathname, className }: { pathname: string; className?: string }) {
+  const [open, setOpen] = useState<string | null>(null);
+  const root = useRef<HTMLElement>(null);
+  const timer = useRef<number | undefined>(undefined);
+  const openedAt = useRef(0);
+  const reduce = useReducedMotion();
+  const current = activeNav(pathname);
+  const currentGroup = NAV_GROUPS.find((g) => g.items.some((i) => i.to === current))?.id ?? null;
+
+  const cancel = () => window.clearTimeout(timer.current);
+  const show = (id: string | null) => { if (id) openedAt.current = performance.now(); setOpen(id); };
+  const openSoon = (id: string) => { cancel(); timer.current = window.setTimeout(() => show(id), open ? 0 : 70); };
+  const closeSoon = () => { cancel(); timer.current = window.setTimeout(() => setOpen(null), 200); };
+
+  useEffect(() => { setOpen(null); }, [pathname]);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => { if (!root.current?.contains(e.target as Node)) setOpen(null); };
+    document.addEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
+  }, [open]);
+
+  const trigger = (id: string) => root.current?.querySelector<HTMLElement>(`[data-trigger="${id}"]`);
+  const focusFirst = (id: string) => window.setTimeout(() => root.current?.querySelector<HTMLElement>(`[data-panel="${id}"] a`)?.focus(), 30);
+
+  const onTriggerKey = (e: KeyboardEvent<HTMLButtonElement>, g: NavGroup, i: number) => {
+    if (e.key === "ArrowDown") { e.preventDefault(); cancel(); show(g.id); focusFirst(g.id); }
+    else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      const n = NAV_GROUPS[(i + (e.key === "ArrowRight" ? 1 : -1) + NAV_GROUPS.length) % NAV_GROUPS.length];
+      trigger(n.id)?.focus(); if (open) show(n.id);
+    } else if (e.key === "Escape" && open) { e.preventDefault(); setOpen(null); }
+  };
+  const onPanelKey = (e: KeyboardEvent<HTMLDivElement>, g: NavGroup) => {
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); setOpen(null); trigger(g.id)?.focus(); return; }
+    if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;
+    const links = Array.from(e.currentTarget.querySelectorAll<HTMLElement>("a"));
+    const idx = links.indexOf(document.activeElement as HTMLElement);
+    e.preventDefault();
+    links[e.key === "Home" ? 0 : e.key === "End" ? links.length - 1 : (idx + (e.key === "ArrowDown" ? 1 : -1) + links.length) % links.length]?.focus();
+  };
+
+  return (
+    <nav ref={root} aria-label="Primary" className={cn("relative h-14 items-center", className)}
+      onPointerEnter={(e) => { if (e.pointerType === "mouse") cancel(); }}
+      onPointerLeave={(e) => { if (e.pointerType === "mouse") closeSoon(); }}
+      onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node)) setOpen(null); }}>
+      <ul className="flex items-center gap-0.5">
+        {NAV_GROUPS.map((g, i) => {
+          const isOpen = open === g.id; const here = currentGroup === g.id;
+          return (
+            <li key={g.id} onPointerEnter={(e) => { if (e.pointerType === "mouse") openSoon(g.id); }}>
+              <button type="button" data-trigger={g.id} aria-expanded={isOpen} aria-controls={`mega-${g.id}`}
+                onClick={() => { cancel(); if (isOpen && performance.now() - openedAt.current > 450) setOpen(null); else show(g.id); }}
+                onKeyDown={(e) => onTriggerKey(e, g, i)}
+                className={cn("relative flex h-9 items-center gap-1 whitespace-nowrap rounded-full px-3 text-sm font-medium transition-colors",
+                  isOpen ? "bg-[var(--hover)] text-ink" : here ? "text-ink" : "text-muted hover:text-ink")}>
+                {g.label}
+                <ChevronDown aria-hidden className={cn("size-3.5 opacity-60 transition-transform duration-200", isOpen && "rotate-180")} />
+                {here && <motion.span layoutId="nav-here" transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 480, damping: 38 }}
+                  className="absolute inset-x-3 -bottom-[10px] h-0.5 rounded-full bg-[image:var(--grad-accent)] shadow-[0_0_10px_var(--accent)]" />}
+                {here && <span className="sr-only"> (current section)</span>}
+              </button>
+              <AnimatePresence>
+                {isOpen && (
+                  <motion.div key="panel" id={`mega-${g.id}`} data-panel={g.id} role="group" aria-label={g.label} onKeyDown={(e) => onPanelKey(e, g)}
+                    initial={reduce ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.985 }} animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, transition: { duration: 0.09 } }} transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                    className="absolute left-0 top-full z-10 w-[min(47rem,calc(100vw-3rem))] origin-top-left pt-2">
+                    <div className="popover grid grid-cols-[14rem_1fr] overflow-hidden rounded-3xl">
+                      <div className="aurora relative flex flex-col justify-between gap-6 border-r border-line p-5">
+                        <div aria-hidden className="grid-bg grid-fade pointer-events-none absolute inset-0 -z-10 [--grid-size:28px]" />
+                        <div>
+                          <div className="eyebrow">{String(i + 1).padStart(2, "0")} · Vāṇī Atlas</div>
+                          <div className="mt-2 font-display text-2xl font-semibold leading-tight tracking-tight text-ink">{g.label}</div>
+                          <p className="mt-2 text-[0.8125rem] leading-relaxed text-muted">{g.blurb}</p>
+                        </div>
+                        <p className="flex items-center gap-1.5 text-xs text-faint"><kbd className="kbd">⌘K</kbd> jumps anywhere</p>
+                      </div>
+                      <ul className={cn("grid content-start gap-1 p-2.5", g.items.length > 4 ? "grid-cols-2" : "grid-cols-1")}>
+                        {g.items.map((it) => {
+                          const on = current === it.to;
+                          return (
+                            <li key={it.to}>
+                              <Link to={it.to} viewTransition aria-current={on ? "page" : undefined} onClick={() => setOpen(null)}
+                                className={cn("group/item flex h-full items-start gap-3 rounded-2xl p-2.5 transition-colors", on ? "bg-accent-soft/70" : "hover:bg-[var(--hover)]")}>
+                                <span className={cn("mt-0.5 grid size-9 shrink-0 place-items-center rounded-xl ring-1 ring-inset transition-transform duration-200 group-hover/item:scale-105", TONE[it.tone].tile)}>
+                                  <it.icon aria-hidden className="size-[1.125rem]" />
+                                </span>
+                                <span className="min-w-0">
+                                  <span className="flex items-center gap-1.5 text-sm font-semibold text-ink">
+                                    {it.label}{on && <span aria-hidden className="size-1.5 rounded-full bg-accent shadow-[0_0_8px_var(--accent)]" />}
+                                  </span>
+                                  <span className="mt-0.5 block text-xs leading-snug text-muted">{it.desc}</span>
+                                </span>
+                              </Link>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}

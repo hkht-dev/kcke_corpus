@@ -27,12 +27,12 @@ function Tier({ code, title, Icon, tone, files, profile, sample, children }: {
   return (
     <article className="card flex flex-col p-5 sm:p-6">
       <div className="flex items-center gap-3">
-        <span className={cn("grid size-11 place-items-center rounded-xl bg-raised", tone)}><Icon className="size-5" /></span>
-        <div>
+        <span className={cn("grid size-11 shrink-0 place-items-center rounded-xl bg-raised", tone)}><Icon className="size-5" /></span>
+        <div className="min-w-0">
           <div className={cn("font-mono text-sm font-semibold", tone)}>{code}</div>
           <h3 className="font-display text-xl font-semibold leading-tight">{title}</h3>
         </div>
-        {files != null && <div className="ml-auto text-right"><div className="font-display text-2xl font-semibold tabular-nums">{nf(files)}</div><div className="text-xs text-faint">files</div></div>}
+        {files != null && <div className="ml-auto shrink-0 pl-2 text-right"><div className="font-display text-2xl font-semibold tabular-nums">{nf(files)}</div><div className="text-xs text-faint">files</div></div>}
       </div>
       <p className="mt-4 text-sm leading-relaxed text-muted">{children}</p>
       {profile && (
@@ -97,7 +97,7 @@ export default function About() {
 
       <section className="mt-12" aria-labelledby="collections">
         <h2 id="collections" className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">The collections</h2>
-        <div className="mt-5 grid gap-4 lg:grid-cols-2">
+        <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-2">
           <div className="card p-5 sm:p-6">
             <h3 className="flex items-center gap-2 font-display text-xl font-semibold"><BookOpen className="size-5 text-verses" />Verse books</h3>
             <p className="mt-2 text-sm text-muted">Each verse is one file with Devanagari, transliteration, word-for-word synonyms, translation and purport.</p>
@@ -114,10 +114,10 @@ export default function About() {
           <div className="card p-5 sm:p-6">
             <h3 className="flex items-center gap-2 font-display text-xl font-semibold"><Library className="size-5 text-books" />Prose books</h3>
             <p className="mt-2 text-sm text-muted">Chapter-by-chapter texts, with every scripture citation linked to its verse.</p>
-            <ul className="mt-4 grid gap-x-6 text-sm sm:grid-cols-2">
+            <ul className="mt-4 grid grid-cols-1 gap-x-6 text-sm sm:grid-cols-2">
               {(manifest?.proseBooks ?? []).map((b) => (
                 <li key={b.code} className="flex items-baseline justify-between gap-3 border-b border-line py-1.5">
-                  <Link to={to.proseBook(b.code)} className="min-w-0 truncate text-ink hover:text-accent" title={b.title}>{b.title}</Link>
+                  <Link to={to.proseBook(b.code)} className="min-w-0 text-ink hover:text-accent">{b.title}</Link>
                   <span className="shrink-0 tabular-nums text-faint">{nf(b.chapters)} ch.</span>
                 </li>
               ))}
@@ -148,7 +148,7 @@ export default function About() {
         <p className="mt-2 max-w-3xl text-muted">
           Not every kind of text is meant to be read in the same way. Each source file carries an <code className="font-mono text-sm text-ink">authority_profile</code> saying how it should be weighed. The counts come from the index; the properties under each tier are read live from a real file of that tier.
         </p>
-        <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
           <Tier code="P0A" title="Books" Icon={BookOpen} tone="text-verses" files={a?.P0A} profile={verse?.authority_profile}
             sample={topVerse ? { label: verseLabel(topVerse), path: rawPath.verse(topVerse) } : null}>
             The published books — verses with translation and purport, and the prose books. Written and reviewed for publication, they are the primary statement of the philosophy and need the least additional context.
@@ -170,7 +170,7 @@ export default function About() {
           <>
             <h3 className="mt-8 font-display text-xl font-semibold">Not Śrīla Prabhupāda’s own words</h3>
             <p className="mt-1 max-w-3xl text-sm text-muted">A small number of files in the mirror are by other authors. They are marked as such in the data and are never presented as his teaching.</p>
-            <div className="mt-4 grid gap-4 md:grid-cols-2">
+            <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
               {a?.D1 ? (
                 <Tier code="D1" title="Disciple translation" Icon={BookOpen} tone="text-books" files={a.D1} profile={d1?.authority_profile}
                   sample={{ label: verseLabel(SAMPLE_D1), path: rawPath.verse(SAMPLE_D1) }}>
@@ -197,7 +197,7 @@ export default function About() {
       <section className="mt-12" aria-labelledby="sync">
         <h2 id="sync" className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">How syncing works</h2>
         <p className="mt-2 max-w-3xl text-muted">The site never edits a text. It keeps an exact copy of the source files and builds everything else from that copy.</p>
-        <ol className="mt-5 grid gap-4 md:grid-cols-3">
+        <ol className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
           <Step n={1} Icon={GitCommitHorizontal} title="Mirror">
             The stage-3 files are copied byte for byte from the source repository{manifest ? <> (<code className="font-mono text-xs text-ink">{manifest.source.repo}</code>{manifest.source.commit ? <>, commit <code className="font-mono text-xs text-ink">{manifest.source.commit.slice(0, 7)}</code>{manifest.source.commitDate ? <> of {fmtDate(manifest.source.commitDate.slice(0, 10))}</> : null}</> : null})</> : null}. You can open any of them in the <Link to="/source" className="text-accent underline">source browser</Link> and check its SHA-256.
           </Step>

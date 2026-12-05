@@ -132,7 +132,7 @@ function DirView({ dir }: { dir: string }) {
               <p className="mb-4 text-sm text-muted"><span className="tabular-nums text-ink">{nf(here.totalFiles)}</span> files{here.totalBytes != null ? <> · <span className="tabular-nums">{fmtBytes(here.totalBytes)}</span></> : null} in {dir ? "this folder and its sub-folders" : "the mirror"}.</p>
             )}
             {dirs.length > 0 && (
-              <ul className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <ul className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {dirs.map((d0) => { const info = tree.data?.get(join(d0.name)); const d = { ...d0, count: d0.count ?? info?.totalFiles ?? null, size: d0.size ?? info?.totalBytes ?? null }; return (
                   <li key={d.name}>
                     <Link to={to.source(join(d.name))} className="card group flex h-full items-start gap-3 p-4 transition-colors hover:border-accent/60">
@@ -215,7 +215,7 @@ function Verify({ path, sha }: { path: string; sha: string }) {
   const [on, setOn] = useState(false);
   const sums = useQuery({ queryKey: ["sha256sums"], queryFn: loadSums, enabled: on, staleTime: Infinity, gcTime: 10 * 60_000, retry: false });
   useEffect(() => { setOn(false); }, [path]);
-  if (!on) return <button type="button" onClick={() => setOn(true)} className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 text-xs text-muted hover:border-accent/60 hover:text-accent"><ShieldCheck className="size-3.5" />Check against the published SHA256SUMS.txt</button>;
+  if (!on) return <button type="button" onClick={() => setOn(true)} className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 text-xs text-muted hover:border-accent/60 hover:text-accent"><ShieldCheck className="size-3.5 shrink-0" />Check against the published checksum list</button>;
   if (sums.isLoading) return <p className="mt-2 text-xs text-muted" role="status">Fetching the published checksum list…</p>;
   if (sums.isError || !sums.data) return <p className="mt-2 text-xs text-muted" role="status">The published checksum list could not be loaded.</p>;
   const expected = sums.data.get(path);
@@ -255,7 +255,7 @@ function FileView({ path }: { path: string }) {
         : file.isError || !d ? <div className="mt-6"><ErrorState error={file.error} /><p className="mt-3 text-sm text-muted">No such file in the mirror. <Link className="text-accent underline" to={to.source(parent)}>Browse {parent || "the source files"}</Link>.</p></div>
         : (
           <>
-            <dl className="card mt-5 grid gap-x-6 gap-y-4 p-5 sm:grid-cols-[auto_auto_1fr]">
+            <dl className="card mt-5 grid grid-cols-1 gap-x-6 gap-y-4 p-5 sm:grid-cols-[auto_auto_minmax(0,1fr)]">
               <div><dt className="text-xs uppercase tracking-wider text-faint">Size</dt><dd className="mt-1 font-display text-xl tabular-nums">{fmtBytes(d.bytes)}<span className="ml-2 font-sans text-xs text-faint">{nf(d.bytes)} bytes</span></dd></div>
               <div><dt className="text-xs uppercase tracking-wider text-faint">{Array.isArray(d.json) ? "Items" : "Top-level keys"}</dt><dd className="mt-1 font-display text-xl tabular-nums">{topKeys != null ? nf(topKeys) : "—"}</dd></div>
               <div className="min-w-0">

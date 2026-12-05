@@ -1,0 +1,217 @@
+/* Shared, JSX-free helpers of the knowledge panel: normalising and aggregating the parts of a unit, section
+   definitions, concept-type colours, source links, the lazy "near the viewport" hook and the remembered prefs. */
+import { useEffect, useState, type RefObject } from "react";
+import type { KgKind, KgPart } from "@/lib/kg";
+import { fold, to } from "@/lib/refs";
+
+/* ------------------------------------------------------------------ small text helpers */
+/** Domain tag -> slug: lowercase, diacritics folded, non-alphanumerics -> "-". */
+export const domainSlug = (tag: string) => fold(tag).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+/** "theological_entity" / "PASS_WITH_WARNINGS" -> "Theological entity" / "Pass with warnings" */
+export function humanize(s: string | null | undefined): string {
+  const t = (s ?? "").replace(/[_\s]+/g, " ").trim().toLowerCase();
+  return t ? t[0].toUpperCase() + t.slice(1) : "";
+}
+export const KIND_LABEL: Record<KgKind, string> = { v: "Verse", l: "Talk", t: "Letter", b: "Book chapter" };
+/** What a part of this kind of source is called. */
+export const partNoun = (kind: KgKind) => (kind === "l" ? "Segment" : "Part");
+export const isKgKind = (s: string | undefined): s is KgKind => s === "v" || s === "l" || s === "t" || s === "b";
+
+/** Book code of a prose chapter stem: the part before "_CH", else before the first underscore (POY_CH05 -> POY). */
+export function bookCodeOf(stem: string): string {
+  const i = stem.indexOf("_CH");
+  return i > 0 ? stem.slice(0, i) : stem.split("_")[0];
+}
+/** Link back to the source text of a unit (and, for talks, to one of its segments). */
+export function sourceHref(kind: KgKind, id: string, seg?: number | null, bookCode?: string): string {
+  if (kind === "v") return to.verse(id);
+  if (kind === "l") return to.lecture(id, seg);
+  if (kind === "t") return to.letter(id);
+  return to.proseChapter(bookCode ?? bookCodeOf(id), id);
+}
+/** Stable in-page anchor for a question (same text -> same anchor in every view). */
+export function qAnchor(t: string): string {
+  let h = 5381;
+  for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) >>> 0;
+  return `q-${h.toString(36)}`;
+}
+
+/* ------------------------------------------------------------------ concept types -> colour families
+   The design system's categorical order (chart-1 … chart-8) is assigned to the families in a FIXED order —
+   a family always wears the same colour; everything beyond the eighth folds into a neutral "Other". */
+export interface ConceptFamily { key: string; label: string; dot: string; chip: string; css: string }
+const FAMILIES: ConceptFamily[] = [
+  { key: "person", label: "Person", dot: "bg-chart-1", chip: "border-chart-1/45 bg-chart-1/10 hover:bg-chart-1/20", css: "var(--chart-1)" },
+  { key: "theological", label: "Theological entity", dot: "bg-chart-2", chip: "border-chart-2/45 bg-chart-2/10 hover:bg-chart-2/20", css: "var(--chart-2)" },
+  { key: "concept", label: "Concept", dot: "bg-chart-3", chip: "border-chart-3/45 bg-chart-3/10 hover:bg-chart-3/20", css: "var(--chart-3)" },
+  { key: "practice", label: "Practice / process", dot: "bg-chart-4", chip: "border-chart-4/45 bg-chart-4/10 hover:bg-chart-4/20", css: "var(--chart-4)" },
+  { key: "state", label: "State", dot: "bg-chart-5", chip: "border-chart-5/45 bg-chart-5/10 hover:bg-chart-5/20", css: "var(--chart-5)" },
+  { key: "place", label: "Place", dot: "bg-chart-6", chip: "border-chart-6/45 bg-chart-6/10 hover:bg-chart-6/20", css: "var(--chart-6)" },
+  { key: "ontological", label: "Ontological entity", dot: "bg-chart-7", chip: "border-chart-7/45 bg-chart-7/10 hover:bg-chart-7/20", css: "var(--chart-7)" },
+  { key: "sanskrit", label: "Sanskrit term", dot: "bg-chart-8", chip: "border-chart-8/45 bg-chart-8/10 hover:bg-chart-8/20", css: "var(--chart-8)" },
+  { key: "other", label: "Other", dot: "bg-faint", chip: "border-line-strong bg-surface hover:bg-raised", css: "var(--faint)" },
+];
+const FAMILY_BY_KEY = new Map(FAMILIES.map((f) => [f.key, f]));
+const TYPE_FAMILY: Record<string, string> = {
+  person: "person", theological_entity: "theological", domain_concept: "concept",
+  practice: "practice", process: "practice", process_chain: "practice", instruction_concept: "practice",
+  state: "state", place: "place", ontological_entity: "ontological", sanskrit_concept: "sanskrit",
+};
+export const conceptFamily = (type: string | null | undefined): ConceptFamily => FAMILY_BY_KEY.get(TYPE_FAMILY[(type ?? "").toLowerCase()] ?? "other")!;
+/** Families present in a list of concepts, in the fixed order, with counts. */
+export function familiesOf(concepts: { type: string }[]): { fam: ConceptFamily; n: number }[] {
+  const n = new Map<string, number>();
+  for (const c of concepts) { const k = conceptFamily(c.type).key; n.set(k, (n.get(k) ?? 0) + 1); }
+  return FAMILIES.filter((f) => n.has(f.key)).map((fam) => ({ fam, n: n.get(fam.key)! }));
+}
+
+/* ------------------------------------------------------------------ view model */
+type WithSeg<T> = T & { seg: number | null };
+export interface ConceptRow { id: string; label: string; type: string; n: number }   // n: parts it occurs in
+export interface KgView {
+  nParts: number;
+  tags: { tag: string; n: number }[];
+  summary: { t: string; seg: number | null; lead: boolean }[];   // lead: first summary of its part
+  concepts: ConceptRow[];
+  claims: WithSeg<KgPart["claims"][number]>[];
+  instr: WithSeg<KgPart["instr"][number]>[];
+  chains: WithSeg<KgPart["chains"][number]>[];
+  analogies: WithSeg<KgPart["analogies"][number]>[];
+  refuted: WithSeg<KgPart["refuted"][number]>[];
+  stories: WithSeg<KgPart["stories"][number]>[];
+  cites: WithSeg<KgPart["cites"][number]>[];
+  questions: { t: string; seg: number | null }[];
+  flags: string[];
+  status: { s: string; n: number }[];
+}
+const arr = <T,>(x: T[] | null | undefined): T[] => (Array.isArray(x) ? x : []);
+const strs = (x: unknown): string[] => arr(x as unknown[]).filter((s): s is string => typeof s === "string" && s.trim() !== "");
+
+/** Parts as the UI wants them: every list present; parts of a multi-part unit always carry a number. */
+export function normaliseParts(parts: KgPart[] | null | undefined): KgPart[] {
+  const list = arr(parts).filter((p) => p && typeof p === "object");
+  return list.map((p, i) => ({ ...p, seg: typeof p.seg === "number" ? p.seg : list.length > 1 ? i + 1 : null }));
+}
+
+/** Merge one or more parts into a single view (concepts and questions de-duplicated, everything else in source order). */
+export function buildView(parts: KgPart[]): KgView {
+  const v: KgView = { nParts: parts.length, tags: [], summary: [], concepts: [], claims: [], instr: [], chains: [], analogies: [], refuted: [], stories: [], cites: [], questions: [], flags: [], status: [] };
+  const tags = new Map<string, number>(), concepts = new Map<string, ConceptRow>(), status = new Map<string, number>();
+  const seenQ = new Set<string>(), seenCite = new Set<string>(), flags = new Set<string>();
+  for (const p of parts) {
+    const seg = p.seg ?? null;
+    for (const t of strs(p.tags)) tags.set(t, (tags.get(t) ?? 0) + 1);
+    strs(p.summary).forEach((t, i) => v.summary.push({ t, seg, lead: i === 0 }));
+    const here = new Set<string>();
+    for (const c of arr(p.concepts)) {
+      if (!Array.isArray(c) || !c[0] || here.has(c[0])) continue;
+      here.add(c[0]);
+      const row = concepts.get(c[0]);
+      if (row) row.n++; else concepts.set(c[0], { id: c[0], label: c[1] || c[0].replace(/^[A-Za-z]+_/, ""), type: c[2] || "other", n: 1 });
+    }
+    for (const c of arr(p.claims)) if (c?.t) v.claims.push({ ...c, seg });
+    for (const c of arr(p.instr)) if (c?.t) v.instr.push({ ...c, dom: strs(c.dom), seg });
+    for (const c of arr(p.chains)) if (c && (c.title || arr(c.steps).length)) v.chains.push({ ...c, steps: strs(c.steps), seg });
+    for (const c of arr(p.analogies)) if (c && (c.title || c.text)) v.analogies.push({ ...c, seg });
+    for (const c of arr(p.refuted)) if (c && (c.label || c.text)) v.refuted.push({ ...c, seg });
+    for (const c of arr(p.stories)) if (c && (c.title || c.text)) v.stories.push({ ...c, who: strs(c.who), where: strs(c.where), seg });
+    for (const c of arr(p.cites)) {
+      if (!c || !(c.ref || c.id)) continue;
+      const k = `${c.id ?? fold(c.ref ?? "")}|${fold(c.quote ?? "").slice(0, 80)}`;
+      if (seenCite.has(k)) continue;
+      seenCite.add(k); v.cites.push({ ...c, seg });
+    }
+    for (const q of strs(p.questions)) { const k = fold(q).trim(); if (!seenQ.has(k)) { seenQ.add(k); v.questions.push({ t: q, seg }); } }
+    for (const f of strs(p.flags)) flags.add(f);
+    if (p.status) status.set(p.status, (status.get(p.status) ?? 0) + 1);
+  }
+  v.tags = [...tags].map(([tag, n]) => ({ tag, n })).sort((a, b) => b.n - a.n);
+  v.concepts = [...concepts.values()].sort((a, b) => b.n - a.n);   // stable: ties keep order of first appearance
+  v.flags = [...flags];
+  v.status = [...status].map(([s, n]) => ({ s, n })).sort((a, b) => b.n - a.n);
+  return v;
+}
+
+/* ------------------------------------------------------------------ sections */
+export const SECTIONS = [
+  { key: "brief", label: "In brief", short: "In brief" },
+  { key: "points", label: "Key points", short: "Key points" },
+  { key: "concepts", label: "Concepts", short: "Concepts" },
+  { key: "questions", label: "Questions answered", short: "Questions" },
+  { key: "analogies", label: "Analogies", short: "Analogies" },
+  { key: "steps", label: "Step-by-step", short: "Step-by-step" },
+  { key: "views", label: "Views answered", short: "Views answered" },
+  { key: "stories", label: "Stories", short: "Stories" },
+  { key: "instr", label: "Instructions", short: "Instructions" },
+  { key: "cites", label: "Scriptures quoted", short: "Scriptures" },
+] as const;
+export type SectionKey = (typeof SECTIONS)[number]["key"];
+const SECTION_KEYS = SECTIONS.map((s) => s.key) as readonly string[];
+
+export function sectionCount(v: KgView, k: SectionKey): number {
+  switch (k) {
+    case "brief": return v.summary.length + v.tags.length;
+    case "points": return v.claims.length;
+    case "concepts": return v.concepts.length;
+    case "questions": return v.questions.length;
+    case "analogies": return v.analogies.length;
+    case "steps": return v.chains.length;
+    case "views": return v.refuted.length;
+    case "stories": return v.stories.length;
+    case "instr": return v.instr.length;
+    case "cites": return v.cites.length;
+  }
+}
+export const isEmptyView = (v: KgView) => SECTIONS.every((s) => sectionCount(v, s.key) === 0);
+
+/** The inviting one-liner of the summary bar: "9 concepts", "6 key points", "2 analogies", "8 questions answered". */
+export function headline(v: KgView): string[] {
+  const out: string[] = [];
+  const add = (n: number, one: string, many: string) => { if (n > 0) out.push(`${n.toLocaleString("en-US")} ${n === 1 ? one : many}`); };
+  add(v.concepts.length, "concept", "concepts");
+  add(v.claims.length, "key point", "key points");
+  add(v.analogies.length, "analogy", "analogies");
+  add(v.questions.length, "question answered", "questions answered");
+  if (out.length < 2) {
+    add(v.chains.length, "step-by-step outline", "step-by-step outlines");
+    add(v.instr.length, "instruction", "instructions");
+    add(v.stories.length, "story", "stories");
+    add(v.cites.length, "scripture quoted", "scriptures quoted");
+  }
+  return out;
+}
+
+/* ------------------------------------------------------------------ remembered state (localStorage) */
+const LS_KEY = "vani-kg-panel";
+export interface PanelPrefs { open: boolean; tab: SectionKey }
+export function readPrefs(): PanelPrefs {
+  try {
+    const j = JSON.parse(localStorage.getItem(LS_KEY) ?? "null") as Partial<PanelPrefs> | null;
+    return { open: j?.open === true, tab: typeof j?.tab === "string" && SECTION_KEYS.includes(j.tab) ? j.tab : "brief" };
+  } catch { return { open: false, tab: "brief" }; }
+}
+export function writePrefs(patch: Partial<PanelPrefs>) {
+  try { localStorage.setItem(LS_KEY, JSON.stringify({ ...readPrefs(), ...patch })); } catch { /* storage unavailable: just don't remember */ }
+}
+
+/* ------------------------------------------------------------------ lazy trigger */
+/** True once the element has come within `margin` of the viewport (and stayed there for `dwell` ms). Never resets. */
+export function useNear(ref: RefObject<Element | null>, margin = "240px", dwell = 0): boolean {
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    if (near) return;
+    const el = ref.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") { setNear(true); return; }
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const io = new IntersectionObserver((entries) => {
+      const hit = entries.some((e) => e.isIntersecting);
+      if (!hit) { if (timer) { clearTimeout(timer); timer = undefined; } return; }
+      if (dwell > 0) timer ??= setTimeout(() => setNear(true), dwell);
+      else setNear(true);
+    }, { rootMargin: margin });
+    io.observe(el);
+    return () => { io.disconnect(); if (timer) clearTimeout(timer); };
+  }, [ref, near, margin, dwell]);
+  return near;
+}

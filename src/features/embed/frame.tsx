@@ -4,6 +4,7 @@ import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type C
 import { useSearchParams } from "react-router-dom";
 import { ArrowUpRight, BookOpen } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { usePrefs } from "@/lib/store";
 import { HEIGHT_MSG, OPTS_MSG, SITE, parseOpts, type EmbedOpts } from "./lib";
 
 export interface FrameOpts extends EmbedOpts {
@@ -11,6 +12,19 @@ export interface FrameOpts extends EmbedOpts {
   fit: boolean;
   /** optional ?id= echoed in the height message (lets a host page find the right iframe) */
   frameId: string | null;
+}
+
+/** Runs as soon as this feature's code is evaluated, before React renders: the site paints a dark page by default, so an
+ *  embed frame must turn transparent (and take its own theme) as early as possible to avoid flashing on the host page. */
+export function primeEmbedDocument() {
+  if (typeof document === "undefined" || !/^\/embed\/./.test(window.location.pathname)) return;
+  const html = document.documentElement;
+  const o = parseOpts(new URLSearchParams(window.location.search));
+  html.classList.remove("light", "sepia", "dark");
+  html.classList.add(o.theme);
+  html.style.background = "transparent";
+  html.style.colorScheme = "light";
+  if (document.body) document.body.style.background = "transparent";
 }
 
 export function useEmbedOpts(): FrameOpts {
@@ -47,25 +61,25 @@ export function EmbedShell({ id, opts, tone, label, children }: { id: string; op
   // Theme, accent and transparency live on <html>/<body> of this document, i.e. inside the iframe only.
   useLayoutEffect(() => {
     const html = document.documentElement, body = document.body;
-    const had = ["light", "sepia", "dark"].filter((c) => html.classList.contains(c));
-    const prev = { hb: html.style.background, bb: body.style.background, cs: html.style.colorScheme, ov: html.style.overflow };
     html.classList.remove("light", "sepia", "dark");
     html.classList.add(opts.theme);
     html.style.background = "transparent";
     body.style.background = "transparent";
     html.style.colorScheme = "light"; // a canvas that matches the <iframe> element stays transparent on dark host pages
-    if (opts.fit) html.style.overflow = "hidden";
+    html.style.overflow = opts.fit ? "hidden" : "";
     if (opts.accent) {
       const hex = `#${opts.accent}`;
       html.style.setProperty("--accent", hex);
       html.style.setProperty("--accent-soft", `color-mix(in srgb, ${hex} 18%, var(--surface))`);
       html.style.setProperty("--accent-ink", inkFor(opts.accent));
+      html.style.setProperty("--ring", hex);
     }
     return () => {
+      // Hand the document back the way the site expects it (its own saved theme, opaque page background).
       html.classList.remove("light", "sepia", "dark");
-      had.forEach((c) => html.classList.add(c));
-      html.style.background = prev.hb; body.style.background = prev.bb; html.style.colorScheme = prev.cs; html.style.overflow = prev.ov;
-      ["--accent", "--accent-soft", "--accent-ink"].forEach((v) => html.style.removeProperty(v));
+      html.classList.add(usePrefs.getState().theme);
+      html.style.background = ""; body.style.background = ""; html.style.colorScheme = ""; html.style.overflow = "";
+      ["--accent", "--accent-soft", "--accent-ink", "--ring"].forEach((v) => html.style.removeProperty(v));
     };
   }, [opts.theme, opts.accent, opts.fit]);
 

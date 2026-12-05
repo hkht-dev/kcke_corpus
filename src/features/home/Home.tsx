@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { animate, motion, useReducedMotion } from "framer-motion";
+import { animate, motion, MotionConfig, useReducedMotion } from "framer-motion";
 import { useQueryClient, type QueryClient } from "@tanstack/react-query";
 import {
   ArrowRight, ArrowUpRight, BookOpen, CalendarDays, Compass, Globe, History, Languages, Library, Loader2, Mail,
@@ -367,7 +367,7 @@ function Areas({ manifest }: { manifest: T.Manifest | undefined }) {
       blurb: "What Śrīla Prabhupāda said and wrote on today's date." },
   ];
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
       {areas.map((a, i) => {
         const t = TONE[a.tone];
         return (
@@ -465,12 +465,14 @@ export default function Home() {
   useEffect(() => { document.title = "Vāṇī Atlas — The Prabhupāda Corpus"; }, []);
 
   return (
+    // reducedMotion="user": people who ask for less motion get plain fades, no sliding or lifting
+    <MotionConfig reducedMotion="user">
     <main>
       <Hero manifest={manifest} quick={quick} />
       <div className="mx-auto w-full max-w-[1400px] space-y-14 px-4 py-10 sm:space-y-20 sm:px-6 sm:py-14">
         <div className="space-y-4">
           <ContinueReading />
-          <div className="grid gap-4 lg:grid-cols-[1.6fr_1fr]">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
             <VerseOfTheDay top={top} />
             <div className="flex flex-col gap-4">
               <Surprise manifest={manifest} />
@@ -507,5 +509,6 @@ export default function Home() {
         <TrustStrip manifest={manifest} />
       </div>
     </main>
+    </MotionConfig>
   );
 }

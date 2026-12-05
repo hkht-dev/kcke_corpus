@@ -19,18 +19,21 @@ function CopyBtn({ text, label = "Copy" }: { text: string; label?: string }) {
     </button>
   );
 }
-function Code({ code }: { code: string }) {
+function Code({ title, code }: { title: string; code: string }) {
   return (
-    <div className="relative min-w-0">
-      <pre className="scrollbar-thin overflow-x-auto rounded-xl border border-line bg-raised/60 p-4 pr-20 font-mono text-[13px] leading-6 text-ink">{code}</pre>
-      <div className="absolute right-2 top-2"><CopyBtn text={code} /></div>
-    </div>
+    <figure className="min-w-0 overflow-hidden rounded-2xl border border-line bg-surface">
+      <figcaption className="flex items-center justify-between gap-3 border-b border-line px-4 py-2">
+        <h2 className="font-display text-lg font-semibold">{title}</h2>
+        <CopyBtn text={code} />
+      </figcaption>
+      <pre className="scrollbar-thin overflow-x-auto bg-raised/40 p-4 font-mono text-[13px] leading-6 text-ink">{code}</pre>
+    </figure>
   );
 }
 
 interface Result { url: string; status: number; ms: number; bytes: number; json: unknown; error: string | null }
 /** Fetch an endpoint for real and show what came back. */
-function TryIt({ url }: { url: string }) {
+function TryIt({ url, blocked }: { url: string; blocked?: string }) {
   const [busy, setBusy] = useState(false);
   const [res, setRes] = useState<Result | null>(null);
   useEffect(() => { setRes(null); }, [url]);
@@ -51,9 +54,10 @@ function TryIt({ url }: { url: string }) {
   };
   return (
     <div>
-      <button type="button" onClick={run} disabled={busy} className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3.5 py-1.5 text-sm font-medium text-accent-ink hover:opacity-90 disabled:opacity-60">
+      <button type="button" onClick={run} disabled={busy || !!blocked} className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3.5 py-1.5 text-sm font-medium text-accent-ink hover:opacity-90 disabled:opacity-50">
         {busy ? <Loader2 className="size-4 animate-spin" /> : <Play className="size-4" />}Try it
       </button>
+      {blocked && <span className="ml-3 text-xs text-muted">{blocked}</span>}
       {res && (
         <div className="mt-3 rounded-xl border border-line bg-surface p-3" aria-live="polite">
           <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
@@ -86,7 +90,7 @@ function EndpointCard({ e, base }: { e: Endpoint; base: string }) {
         </label>
         <CopyBtn text={`fetch("${new URL(url, window.location.origin).href}").then(r => r.json())`} label="Copy fetch" />
       </div>
-      <div className="mt-3"><TryIt url={url} /></div>
+      <div className="mt-3"><TryIt url={url} blocked={/[{}]/.test(p) ? "Replace the {placeholder} in the path first." : undefined} /></div>
     </li>
   );
 }
@@ -134,7 +138,7 @@ export default function OpenData() {
   ], [v]);
 
   const iBase = abs(INDEX_BASE), cBase = abs(CORPUS_BASE);
-  const js = `// Everything is static JSON — no key, no rate limit, CORS-friendly on the same origin.
+  const js = `// Everything is static JSON: no API key, no query language — just files.
 const base = "${iBase}";
 const manifest = await fetch(\`\${base}/manifest.json\`).then(r => r.json());
 console.log(manifest.counts);          // { verses, lectures, letters, … }
@@ -158,11 +162,11 @@ print(len(letters), "letters;", letters[0]["id"], letters[0]["d"], letters[0]["t
       <PageHeader eyebrow="For developers" title="Open data"
         lede={<>The whole site runs on static JSON that you can use too: generated indexes under <code className="font-mono text-base text-ink">{INDEX_BASE}/</code> and the untouched source mirror under <code className="font-mono text-base text-ink">{CORPUS_BASE}/</code>{manifest ? <> — <span className="tabular-nums">{nf(manifest.counts.files)}</span> files</> : null}.</>} />
 
-      <section className="grid gap-4 lg:grid-cols-2">
-        <div className="min-w-0"><h2 className="mb-2 font-display text-xl font-semibold">JavaScript</h2><Code code={js} /></div>
+      <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <Code title="JavaScript" code={js} />
         <div className="min-w-0 space-y-4">
-          <div><h2 className="mb-2 font-display text-xl font-semibold">Shell</h2><Code code={sh} /></div>
-          <div><h2 className="mb-2 font-display text-xl font-semibold">Python</h2><Code code={py} /></div>
+          <Code title="Shell" code={sh} />
+          <Code title="Python" code={py} />
         </div>
       </section>
 
@@ -180,7 +184,7 @@ print(len(letters), "letters;", letters[0]["id"], letters[0]["d"], letters[0]["t
       <section className="mt-10" aria-labelledby="idx">
         <h2 id="idx" className="font-display text-2xl font-semibold tracking-tight">Generated indexes <span className="font-mono text-base font-normal text-muted">{INDEX_BASE}/**</span></h2>
         <p className="mt-1 text-sm text-muted">Edit the path in any box and press “Try it” to fetch it live from this site.</p>
-        <ul className="mt-4 grid gap-3 lg:grid-cols-2">{index.map((e) => <EndpointCard key={e.path} e={e} base={INDEX_BASE} />)}</ul>
+        <ul className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-2">{index.map((e) => <EndpointCard key={e.path} e={e} base={INDEX_BASE} />)}</ul>
         <p className="mt-4 text-sm text-muted">
           Checksums of every source file are published as plain text at <a href={`${INDEX_BASE}/SHA256SUMS.txt`} className="font-mono text-accent underline">{INDEX_BASE}/SHA256SUMS.txt</a> (<code className="font-mono text-ink">sha256sum -c</code> format, paths relative to <code className="font-mono text-ink">{CORPUS_BASE}/</code>).
         </p>
@@ -189,7 +193,7 @@ print(len(letters), "letters;", letters[0]["id"], letters[0]["d"], letters[0]["t
       <section className="mt-10" aria-labelledby="raw">
         <h2 id="raw" className="font-display text-2xl font-semibold tracking-tight">Source mirror <span className="font-mono text-base font-normal text-muted">{CORPUS_BASE}/**</span></h2>
         <p className="mt-1 text-sm text-muted">The original stage-3 files, byte for byte. Browse them in the <Link to="/source" className="text-accent underline">source browser</Link>, which also shows each file’s SHA-256.</p>
-        <ul className="mt-4 grid gap-3 lg:grid-cols-2">{raw.map((e) => <EndpointCard key={e.path} e={e} base={CORPUS_BASE} />)}</ul>
+        <ul className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-2">{raw.map((e) => <EndpointCard key={e.path} e={e} base={CORPUS_BASE} />)}</ul>
       </section>
     </Page>
   );

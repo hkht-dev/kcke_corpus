@@ -2,7 +2,7 @@ import { memo, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import * as d3 from "d3";
 import { ArrowLeft, FileJson, Mic, ScrollText, X } from "lucide-react";
-import { useLectureMap, useLetterMap, usePerson } from "@/lib/data";
+import { indexUrl, useLectureMap, useLetterMap, usePerson } from "@/lib/data";
 import { catLabel, to } from "@/lib/refs";
 import type { LectureStub, LetterStub } from "@/lib/types";
 import { cn } from "@/lib/cn";
@@ -93,7 +93,7 @@ export default function PersonPage() {
         </>
       )}
       <p className="mt-8 text-xs text-faint">
-        <a href={`/index/people/${encodeURIComponent(p.slug)}.json`} className="inline-flex items-center gap-1.5 hover:text-accent"><FileJson className="size-3.5" />View this person's index record (JSON)</a>
+        <a href={indexUrl(`people/${encodeURIComponent(p.slug)}.json`)} className="inline-flex items-center gap-1.5 hover:text-accent"><FileJson className="size-3.5" />View this person's index record (JSON)</a>
       </p>
     </Page>
   );

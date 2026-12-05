@@ -235,7 +235,7 @@ export default function ConstellationPage() {
       .on("end", (ev) => { const n = ev.subject as GNode; if (!ev.active) simRef.current?.alphaTarget(0); if (n.kind !== "center") { n.fx = null; n.fy = null; } });
     const zoom = d3.zoom<HTMLCanvasElement, unknown>().scaleExtent([0.25, 6]).on("zoom", (ev) => { tRef.current = ev.transform; draw(); });
     selc.call(drag).call(zoom).on("dblclick.zoom", null);
-    selc.call(zoom.transform, d3.zoomIdentity.translate(width / 2, H / 2).scale(Math.max(0.5, Math.min(1.45, Math.min(width, H) / 2 / 250))));
+    selc.call(zoom.transform, d3.zoomIdentity.translate(width / 2, H / 2).scale(Math.max(0.5, Math.min(1.3, Math.min(width, H) / 2 / 290))));
     return () => { selc.on(".drag", null).on(".zoom", null); };
   }, [width, H, draw, hide, find]);
 

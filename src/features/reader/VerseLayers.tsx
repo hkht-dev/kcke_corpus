@@ -46,6 +46,7 @@ export function VerseLayers({ verse, id, mode = "study", layers = ALL, anchors, 
   const active = live ? (hover ?? pinned) : null;
   const btns = useRef<(HTMLButtonElement | null)[]>([]);
   const pop = useRef<HTMLDivElement | null>(null);
+  const kbd = useRef(false);
   const timer = useRef<number | undefined>(undefined);
   const hot = useMemo(() => new Set(active != null ? match.bySyn[active] ?? [] : []), [active, match]);
   const hotSyn = useMemo(() => new Set(live && tokHover != null ? match.byTok[tokHover] ?? [] : []), [live, tokHover, match]);
@@ -60,7 +61,7 @@ export function VerseLayers({ verse, id, mode = "study", layers = ALL, anchors, 
       if (pop.current?.contains(t) || btns.current.some((b) => b?.contains(t))) return;
       setPinned(null); setHover(null);
     };
-    const key = (e: KeyboardEvent) => { if (e.key === "Escape") { setPinned(null); setHover(null); } };
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") { if (kbd.current) btns.current[pinned]?.focus(); setPinned(null); setHover(null); } };
     document.addEventListener("pointerdown", down); document.addEventListener("keydown", key);
     return () => { document.removeEventListener("pointerdown", down); document.removeEventListener("keydown", key); };
   }, [pinned]);
@@ -74,8 +75,8 @@ export function VerseLayers({ verse, id, mode = "study", layers = ALL, anchors, 
     <div className={cn("mx-auto w-full", recite ? "max-w-5xl" : "max-w-3xl", className)}>
       {show.deva && script && (
         <div lang={bengali ? "bn" : "sa"} className={cn("deva text-center text-ink", compact ? "mb-5" : "mb-7")}
-          style={{ fontSize: recite ? `calc(clamp(1.7rem, 4.6vw, 3.4rem) * var(--reading-scale, 1))` : scaled(compact ? 1.3 : 1.5), ...(bengali ? { fontFamily: '"Noto Serif Bengali", "Noto Sans Bengali", var(--font-deva)' } : null) }}>
-          {script.split("\n").map((l, i) => <div key={i}>{l}</div>)}
+          style={{ fontSize: recite ? `calc(clamp(1.45rem, 4.6vw, 3.4rem) * var(--reading-scale, 1))` : scaled(compact ? 1.3 : 1.5), ...(bengali ? { fontFamily: '"Noto Serif Bengali", "Noto Sans Bengali", var(--font-deva)' } : null) }}>
+          {script.split("\n").map((l, i) => <div key={i} className="text-balance">{l}</div>)}
         </div>
       )}
 
@@ -83,7 +84,7 @@ export function VerseLayers({ verse, id, mode = "study", layers = ALL, anchors, 
         <div lang="sa-Latn" className={cn("text-center font-serif italic text-ink/90", recite ? "leading-[1.7]" : "leading-[1.75]")}
           style={{ fontSize: recite ? `calc(clamp(1.35rem, 3.4vw, 2.5rem) * var(--reading-scale, 1))` : scaled(compact ? 1.15 : 1.3) }}>
           {lines.map((toks, li) => toks.length === 0 ? <div key={li} className="h-[0.9em]" /> : (
-            <div key={li}>
+            <div key={li} className="text-balance">
               {toks.map((t, ti) => t.key == null || !live ? <span key={ti}>{t.text}</span> : (
                 <span key={ti} onMouseEnter={() => setTokHover(t.i)} onMouseLeave={() => setTokHover(null)}
                   className={cn("-mx-[0.1em] rounded-[0.3em] px-[0.1em] transition-colors duration-150", hot.has(t.i) ? "bg-accent-soft text-accent" : match.byTok[t.i]?.length ? "cursor-help hover:bg-accent-soft/60" : "")}>
@@ -103,7 +104,7 @@ export function VerseLayers({ verse, id, mode = "study", layers = ALL, anchors, 
               <span key={i} className="inline">
                 <button type="button" ref={(el) => { btns.current[i] = el; }} aria-expanded={active === i}
                   onMouseEnter={() => enter(i)} onMouseLeave={leave} onFocus={() => enter(i)} onBlur={leave}
-                  onClick={() => { setPinned((p) => (p === i ? null : i)); setHover(null); }}
+                  onClick={(e) => { kbd.current = e.detail === 0; setPinned((p) => (p === i ? null : i)); setHover(null); }}
                   className={cn("rounded-[0.3em] px-[0.15em] italic text-accent underline decoration-accent/30 decoration-dotted underline-offset-4 transition-colors",
                     (active === i || hotSyn.has(i)) && "bg-accent-soft decoration-transparent")}>
                   {s.word}
@@ -114,7 +115,7 @@ export function VerseLayers({ verse, id, mode = "study", layers = ALL, anchors, 
           </p>
           {active != null && btns.current[active] && syns[active] && (
             <SynPopover anchor={btns.current[active]!} syn={syns[active]} hits={match.bySyn[active]?.length ?? 0} popRef={pop}
-              onEnter={() => window.clearTimeout(timer.current)} onLeave={leave} />
+              pinned={pinned === active} focusLink={pinned === active && kbd.current} />
           )}
         </section>
       )}
@@ -160,8 +161,10 @@ function PurportPara({ n, text, href, target }: { n: number; text: string; href:
   );
 }
 
-function SynPopover({ anchor, syn, hits, popRef, onEnter, onLeave }: { anchor: HTMLElement; syn: Syn; hits: number; popRef: React.RefObject<HTMLDivElement | null>; onEnter: () => void; onLeave: () => void }) {
+/** Hovering previews a word (the card ignores the pointer so it never blocks the words beneath it); clicking or tapping pins it and enables the dictionary link. */
+function SynPopover({ anchor, syn, hits, popRef, pinned, focusLink }: { anchor: HTMLElement; syn: Syn; hits: number; popRef: React.RefObject<HTMLDivElement | null>; pinned: boolean; focusLink: boolean }) {
   const [pos, setPos] = useState<{ left: number; top: number; above: boolean; width: number } | null>(null);
+  const link = useRef<HTMLAnchorElement>(null);
   useLayoutEffect(() => {
     const place = () => {
       const r = anchor.getBoundingClientRect();
@@ -175,16 +178,20 @@ function SynPopover({ anchor, syn, hits, popRef, onEnter, onLeave }: { anchor: H
     window.addEventListener("resize", place);
     return () => { window.removeEventListener("scroll", place, { capture: true }); window.removeEventListener("resize", place); };
   }, [anchor]);
+  const placed = !!pos;
+  useEffect(() => { if (focusLink && placed) link.current?.focus({ preventScroll: true }); }, [focusLink, placed]);
   if (!pos) return null;
   return createPortal(
-    <div ref={popRef} role="tooltip" onMouseEnter={onEnter} onMouseLeave={onLeave}
+    <div ref={popRef} role="tooltip"
       style={{ position: "fixed", left: pos.left, top: pos.top, width: pos.width, transform: pos.above ? "translateY(-100%)" : undefined }}
-      className="z-[80] rounded-2xl border border-line bg-raised p-4 text-left shadow-2xl shadow-black/30">
+      className={cn("z-[80] rounded-2xl border bg-raised p-4 text-left shadow-2xl shadow-black/30", pinned ? "border-accent/50" : "pointer-events-none border-line")}>
       <div className="font-serif text-xl italic leading-tight text-accent">{syn.word}</div>
       <div className="mt-1.5 font-serif text-base leading-snug text-ink"><Inline text={syn.meaning} /></div>
       <div className="mt-3 flex items-center justify-between gap-3 border-t border-line pt-2.5 text-xs">
         <span className="text-faint">{hits > 0 ? `Highlighted ${hits === 1 ? "once" : `${hits}×`} in the verse` : "Joined by sandhi in the verse"}</span>
-        <Link to={to.word(syn.word)} className="inline-flex shrink-0 items-center gap-1 font-medium text-accent hover:underline">Dictionary<ArrowUpRight className="size-3.5" /></Link>
+        {pinned
+          ? <Link ref={link} to={to.word(syn.word)} className="inline-flex shrink-0 items-center gap-1 rounded font-medium text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Dictionary<ArrowUpRight className="size-3.5" /></Link>
+          : <span className="shrink-0 text-faint">Click to pin · dictionary</span>}
       </div>
     </div>,
     document.body,

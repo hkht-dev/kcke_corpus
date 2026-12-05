@@ -112,8 +112,8 @@ function DrawerBody({ id, canBack, onBack, onClose }: { id: string; canBack: boo
             <p className="mt-4 font-display text-xl text-ink">{verseLabel(id)} was not found</p>
             <p className="mx-auto mt-2 max-w-xs text-sm text-muted">The citation does not match a verse in the corpus — the numbering in the transcript may differ from the published edition.</p>
             <div className="mt-6 flex flex-wrap justify-center gap-2">
-              {missKey && <Link to={to.chapter(missKey)} className="inline-flex items-center gap-1.5 rounded-full border border-accent/50 bg-accent-soft px-4 py-2 text-sm text-ink hover:border-accent"><BookOpen className="size-4 text-accent" />Open {divisionLabel(missKey)}</Link>}
-              <Link to={to.book(book)} className="inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2 text-sm text-muted hover:text-ink">Browse {BOOK_TITLES[book] ?? "the scriptures"}</Link>
+              {missKey && <Link onClick={onClose} to={to.chapter(missKey)} className="inline-flex items-center gap-1.5 rounded-full border border-accent/50 bg-accent-soft px-4 py-2 text-sm text-ink hover:border-accent"><BookOpen className="size-4 text-accent" />Open {divisionLabel(missKey)}</Link>}
+              <Link onClick={onClose} to={to.book(book)} className="inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2 text-sm text-muted hover:text-ink">Browse {BOOK_TITLES[book] ?? "the scriptures"}</Link>
             </div>
           </div>
         ) : (
@@ -132,7 +132,7 @@ function DrawerBody({ id, canBack, onBack, onClose }: { id: string; canBack: boo
                 <div className="mb-3 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-faint">Purport</div>
                 <div className="[--reading-scale:0.92]">{lead.map((t, i) => <RichText key={i} text={t} className="text-ink/90" />)}</div>
                 {paras.length > lead.length && (
-                  <Link to={`${to.verse(rid)}#p${lead.length + 1}`} className="inline-flex items-center gap-1 text-sm text-accent hover:underline">Continue the purport · {paras.length - lead.length} more {paras.length - lead.length === 1 ? "paragraph" : "paragraphs"}<ArrowRight className="size-3.5" /></Link>
+                  <Link onClick={onClose} to={`${to.verse(rid)}#p${lead.length + 1}`} className="inline-flex items-center gap-1 text-sm text-accent hover:underline">Continue the purport · {paras.length - lead.length} more {paras.length - lead.length === 1 ? "paragraph" : "paragraphs"}<ArrowRight className="size-3.5" /></Link>
                 )}
               </section>
             )}
@@ -142,8 +142,8 @@ function DrawerBody({ id, canBack, onBack, onClose }: { id: string; canBack: boo
 
       {v && (
         <footer className="flex flex-wrap items-center gap-2 border-t border-line bg-surface px-5 py-3.5">
-          <Link to={to.verse(rid)} className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-sm font-medium text-accent-ink transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Open full verse<ArrowRight className="size-4" /></Link>
-          <Link to={`${to.chapter(key)}#v-${rid}`} className="inline-flex items-center gap-1.5 rounded-full border border-line px-3.5 py-2 text-sm text-muted hover:text-ink"><BookOpen className="size-4" />In chapter</Link>
+          <Link onClick={onClose} to={to.verse(rid)} className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-sm font-medium text-accent-ink transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Open full verse<ArrowRight className="size-4" /></Link>
+          <Link onClick={onClose} to={`${to.chapter(key)}#v-${rid}`} className="inline-flex items-center gap-1.5 rounded-full border border-line px-3.5 py-2 text-sm text-muted hover:text-ink"><BookOpen className="size-4" />In chapter</Link>
           <span className="ml-auto text-right text-xs leading-tight text-muted">{n > 0 ? <>Cited <span className="font-semibold tabular-nums text-ink">{nf(n)}×</span><br />across the corpus</> : cites.data ? "Not cited elsewhere" : null}</span>
         </footer>
       )}

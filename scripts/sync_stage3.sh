@@ -10,6 +10,9 @@
 #   SOURCE_URL         override the clone URL (e.g. file:///path/to/clone, for tests)
 #   FORCE=1            do not exit early when the recorded commit is unchanged
 #   PRUNE_UNKNOWN=1    also delete files found in the mirror that were never mirrored from upstream
+#   SYNC_EXCLUDE       name pattern of working folders that are not mirrored, at any depth (default "_*":
+#                      upstream keeps its archives and repair backups in folders such as lectures/_archive
+#                      and _repair_backup; they are not corpus content)
 #   SKIP_BUILD=1       mirror + changelog only; SKIP_SEARCH=1 skips scripts/build_search.mjs
 #   MIRROR_DIR, INDEX_DIR, SOURCE_JSON   override output locations (tests)
 #
@@ -23,7 +26,7 @@ SOURCE_REF="${SOURCE_REF:-main}"
 SOURCE_REF="${SOURCE_REF#refs/heads/}"
 SOURCE_PATH="${SOURCE_PATH:-data/stage3}"
 SOURCE_PATH="${SOURCE_PATH%/}"
-EXCLUDE_REL="${SYNC_EXCLUDE:-lectures/_archive}"
+EXCLUDE_NAME="${SYNC_EXCLUDE:-_*}"
 MIRROR_DIR="${MIRROR_DIR:-$ROOT/public/corpus/stage3}"
 SOURCE_JSON="${SOURCE_JSON:-$ROOT/public/corpus/SOURCE.json}"
 INDEX_DIR="${INDEX_DIR:-$ROOT/public/index}"
@@ -45,10 +48,10 @@ if command -v sha256sum >/dev/null 2>&1; then SHA=(sha256sum); else SHA=(shasum 
 WORK="$(mktemp -d "${TMPDIR:-/tmp}/stage3-sync.XXXXXX")"
 trap 'rm -rf "$WORK"' EXIT
 
-# "<sha256>  <path relative to $1>" for every file below $1, sorted by path, excluding $EXCLUDE_REL
+# "<sha256>  <path relative to $1>" for every file below $1, sorted by path, skipping folders named $EXCLUDE_NAME
 sums_of() {
   [ -d "$1" ] || return 0
-  (cd "$1" && find . -type f ! -path "./$EXCLUDE_REL/*" ! -path './.git/*' -print0 \
+  (cd "$1" && find . -type f ! -path "*/$EXCLUDE_NAME/*" ! -path './.git/*' -print0 \
      | LC_ALL=C sort -z | xargs -0 -r "${SHA[@]}" | sed -e 's/^\\//' -e 's#  \./#  #')
 }
 
@@ -113,7 +116,7 @@ except Exception:
   if [ "$FORCE" != 1 ] && [ -n "$REC_TREE" ] && [ "$TREE" = "$REC_TREE" ]; then
     up_to_date "$SOURCE_PATH tree ${TREE:0:12} unchanged since the commit that last touched it"
   fi
-  git -C "$WORK/src" sparse-checkout set --no-cone "/$SOURCE_PATH/" "!/$SOURCE_PATH/$EXCLUDE_REL/"
+  git -C "$WORK/src" sparse-checkout set --no-cone "/$SOURCE_PATH/" "!/$SOURCE_PATH/**/$EXCLUDE_NAME/"
   git -C "$WORK/src" checkout --quiet HEAD
   SRC="$WORK/src/$SOURCE_PATH"
   [ -d "$SRC" ] || die "$SOURCE_PATH is empty in $SOURCE_REPO@$SOURCE_REF"
@@ -151,7 +154,7 @@ if [ -s "$WORK/delete.list" ]; then
   fi
   while IFS= read -r f; do [ -n "$f" ] && rm -f -- "$MIRROR_DIR/$f"; done < "$WORK/delete.list"
 fi
-rm -rf -- "${MIRROR_DIR:?}/$EXCLUDE_REL"
+find "${MIRROR_DIR:?}" -depth -type d -name "$EXCLUDE_NAME" -exec rm -rf -- {} +
 find "$MIRROR_DIR" -mindepth 1 -type d -empty -delete
 
 # ---------------------------------------------------------------- 3. prove the mirror is byte-identical to the source

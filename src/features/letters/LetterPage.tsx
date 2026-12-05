@@ -146,7 +146,7 @@ export default function LetterPage() {
                     <div className="w-full max-w-[21rem] font-serif">
                       {parsed.closing && <p className="italic leading-relaxed text-ink/90">{parsed.closing}</p>}
                       {parsed.signature.map((s, i) => (
-                        <p key={i} className={cn(i === parsed.signature.length - 1 ? "mt-4 text-[1.65rem] italic leading-tight tracking-tight text-ink" : "mt-3 text-sm text-muted")}>{s}</p>
+                        <p key={i} className={cn(i === parsed.signature.length - 1 ? "mt-4 text-[1.4rem] italic leading-tight tracking-tight text-ink sm:text-[1.65rem]" : "mt-3 text-sm text-muted")}>{s}</p>
                       ))}
                       {parsed.typist && <p className="mt-2 font-sans text-[11px] uppercase tracking-[0.16em] text-faint" title="Typist's reference">{parsed.typist}</p>}
                     </div>
@@ -168,7 +168,7 @@ export default function LetterPage() {
             <Neighbour dir="prev" l={prev} />
             <Neighbour dir="next" l={next} />
           </nav>
-          {pos >= 0 && <p className="mx-auto mt-3 max-w-[46rem] text-center text-xs text-faint">Letter <span className="tabular-nums">{nf(pos + 1)}</span> of <span className="tabular-nums">{nf(sorted.length)}</span> in date order · use ← → to turn the page</p>}
+          {pos >= 0 && <p className="mx-auto mt-3 max-w-[46rem] text-center text-xs text-faint">Letter <span className="tabular-nums">{nf(pos + 1)}</span> of <span className="tabular-nums">{nf(sorted.length)}</span> in date order<span className="hidden lg:inline"> · use ← → to turn the page</span></p>}
         </div>
 
         <aside className="space-y-8 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:self-start lg:overflow-y-auto lg:pr-1 scrollbar-thin" aria-label="Connections">

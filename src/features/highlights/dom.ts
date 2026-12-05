@@ -77,8 +77,8 @@ function nodeAt(ix: TextIndex, off: number): number {
   while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (ix.starts[mid] <= off) lo = mid; else hi = mid - 1; }
   return lo;
 }
-/** DOM range for text offsets [s, e) — both must point at real (non-break) characters. */
-function toRange(ix: TextIndex, s: number, e: number): Range | null {
+/** DOM range for text offsets [s, e) — both ends must sit on real (non-break) characters. */
+export function spanRange(ix: TextIndex, s: number, e: number): Range | null {
   if (!ix.nodes.length || e <= s) return null;
   const a = nodeAt(ix, s), b = nodeAt(ix, e - 1);
   const r = document.createRange();
@@ -87,6 +87,17 @@ function toRange(ix: TextIndex, s: number, e: number): Range | null {
     r.setEnd(ix.nodes[b], Math.min(e - ix.starts[b], ix.nodes[b].length));
   } catch { return null; }
   return r;
+}
+/** The same span as per-text-node slices (for the <mark> fallback). */
+export function spanPieces(ix: TextIndex, s: number, e: number): { node: Text; from: number; to: number }[] {
+  if (!ix.nodes.length || e <= s) return [];
+  const a = nodeAt(ix, s), b = nodeAt(ix, e - 1);
+  const out: { node: Text; from: number; to: number }[] = [];
+  for (let i = a; i <= b; i++) {
+    const node = ix.nodes[i];
+    out.push({ node, from: i === a ? Math.min(s - ix.starts[a], node.length) : 0, to: i === b ? Math.min(e - ix.starts[b], node.length) : node.length });
+  }
+  return out;
 }
 /** Text offset of a DOM boundary point. */
 function pointOffset(ix: TextIndex, container: Node, offset: number): number {
@@ -138,7 +149,7 @@ export function capture(range: Range, root: Element): Captured | null {
   while (e > s && isWs(ix.text.charCodeAt(e - 1))) e--;
   const quote = tidy(ix.text.slice(s, e));
   if (squash(quote).length < 3) return null;
-  const clean = toRange(ix, s, e);
+  const clean = spanRange(ix, s, e);
   if (!clean) return null;
   const title = pageTitle(root);
   return {
@@ -150,8 +161,8 @@ export function capture(range: Range, root: Element): Captured | null {
   };
 }
 
-/** Find a stored passage again. Several identical quotes on a page are told apart by their context. */
-export function locate(ix: TextIndex, h: { quote: string; prefix: string; suffix: string }): Range | null {
+/** Find a stored passage again (text offsets). Several identical quotes on a page are told apart by their context. */
+export function locateSpan(ix: TextIndex, h: { quote: string; prefix: string; suffix: string }): { s: number; e: number } | null {
   const q = squash(h.quote);
   if (!q || q.length > ix.sq.length) return null;
   const pre = squash(h.prefix), suf = squash(h.suffix);
@@ -165,13 +176,19 @@ export function locate(ix: TextIndex, h: { quote: string; prefix: string; suffix
     if (score === pre.length + suf.length) break;
   }
   if (best < 0) return null;
-  return toRange(ix, ix.map[best], ix.map[best + q.length - 1] + 1);
+  return { s: ix.map[best], e: ix.map[best + q.length - 1] + 1 };
 }
 
 /** The reader's `<main>` for a node, or null when the node is outside the page content. */
 export function mainOf(node: Node | null): HTMLElement | null {
   const el = node ? (node.nodeType === 1 ? (node as Element) : node.parentElement) : null;
   return (el?.closest("main") as HTMLElement | null) ?? null;
+}
+
+/** Citation context ("purport", "segment 4") for a passage that is already on the page. */
+export function sectionOf(range: Range): string | null {
+  const main = mainOf(range.startContainer);
+  return main ? sectionLabel(range.startContainer, main, pageTitle(main)) : null;
 }
 
 /** `“quote” — Bg. 2.13, purport · https://site/verse/BG_02_13#p2` */

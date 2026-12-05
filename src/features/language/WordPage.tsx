@@ -78,7 +78,7 @@ export default function WordPage() {
         <Stat label="Books" value={nf(byBook.length)} sub={byBook.map((b) => b.book).join(" · ") || "—"} />
       </div>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+      <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <section className="card p-5 sm:p-6" aria-labelledby="meanings">
           <h2 id="meanings" className="font-display text-xl font-semibold">Meanings</h2>
           <p className="mt-1 text-sm text-muted">How this word is translated in the synonyms, by frequency.</p>
@@ -143,7 +143,7 @@ export default function WordPage() {
         <section className="mt-10" aria-labelledby="related">
           <h2 id="related" className="font-display text-xl font-semibold">Related words</h2>
           <p className="mt-1 text-sm text-muted">Other entries built on the same stem — inflections and compounds.</p>
-          <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((r) => (
               <li key={r.w}>
                 <Link to={to.word(r.w)} className="card flex items-baseline justify-between gap-3 px-4 py-2.5 transition-colors hover:border-accent/60">

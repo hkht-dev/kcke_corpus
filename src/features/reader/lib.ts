@@ -164,6 +164,7 @@ export function tokenizeLines(text: string): { lines: Tok[][]; keys: string[] } 
 }
 function near(tok: string, part: string): boolean {
   if (tok === part) return true;
+  if (part.endsWith("ah") && tok === `${part.slice(0, -2)}o`) return true; // visarga sandhi: paraḥ → paro, yataḥ → yato
   const max = Math.max(tok.length, part.length), min = Math.min(tok.length, part.length);
   if (min < 2) return false;
   let n = 0;

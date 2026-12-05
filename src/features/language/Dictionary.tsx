@@ -9,12 +9,24 @@ import { cn } from "@/lib/cn";
 import type { DictShard } from "@/lib/types";
 import { Hit, LETTERS, LetterTabs, SearchBox, shardOf, squash, VirtualList } from "./shared";
 
-interface Row { w: string; key: string; n: number; top: string; meanings: number; hay?: string }
+interface Row { w: string; key: string; n: number; top: string; meanings: number; hitN?: number }
+/** A word prepared for reverse lookup: its meanings with counts, and the same meanings diacritic-folded. */
+interface MRow extends Row { m: [string, number][]; mf: string[] }
 type Mode = "word" | "meaning";
 type Sort = "az" | "freq";
 
 function rowsOf(shard: DictShard): Row[] {
   return Object.entries(shard).map(([w, e]) => ({ w, key: squash(w), n: e.n, top: e.m[0]?.[0] ?? "", meanings: e.m.length }));
+}
+/** Folding ~300k meanings is the expensive part of reverse lookup — do it once per shard, not per keystroke or per loaded letter. */
+const reverseCache = new WeakMap<DictShard, MRow[]>();
+function reverseRows(shard: DictShard): MRow[] {
+  let rows = reverseCache.get(shard);
+  if (!rows) {
+    rows = Object.entries(shard).map(([w, e]) => ({ w, key: squash(w), n: e.n, top: e.m[0]?.[0] ?? "", meanings: e.m.length, m: e.m, mf: e.m.map((x) => fold(x[0])) }));
+    reverseCache.set(shard, rows);
+  }
+  return rows;
 }
 const byAz = (a: Row, b: Row) => (a.key < b.key ? -1 : a.key > b.key ? 1 : a.w.localeCompare(b.w));
 const byFreq = (a: Row, b: Row) => b.n - a.n || byAz(a, b);
@@ -56,8 +68,8 @@ export default function Dictionary() {
   const base = useMemo(() => (shard.data ? rowsOf(shard.data).sort(byAz) : []), [shard.data]);
   const everything = useMemo(() => {
     if (mode !== "meaning") return [];
-    const out: Row[] = [];
-    for (const r of all) if (r.data) for (const [w, e] of Object.entries(r.data)) out.push({ w, key: squash(w), n: e.n, top: e.m[0]?.[0] ?? "", meanings: e.m.length, hay: fold(e.m.map((m) => m[0]).join(" · ")) });
+    const out: MRow[] = [];
+    for (const r of all) if (r.data) for (const row of reverseRows(r.data)) out.push(row);
     return out;
   }, [mode, allLoaded]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -66,9 +78,22 @@ export default function Dictionary() {
       const f = fold(q.trim());
       if (f.length < 2) return [];
       const whole = new RegExp(`(^|[^a-z])${f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z]|$)`);
-      const hits = everything.filter((r) => r.hay!.includes(f));
-      // whole-word hits first, then by frequency
-      return hits.map((r) => ({ r, s: whole.test(r.hay!) ? 0 : 1 })).sort((a, b) => a.s - b.s || byFreq(a.r, b.r)).map((x) => x.r);
+      // rank: 0 a meaning IS the query · 1 the query is a whole word of a meaning · 2 it is part of a word;
+      // within a rank, words that are translated this way most often come first
+      const hits: { r: Row; rank: number; weight: number }[] = [];
+      for (const r of everything) {
+        let rank = 3, weight = 0, hit = "", hitN = 0;
+        for (let i = 0; i < r.mf.length; i++) {
+          const m = r.mf[i];
+          if (!m.includes(f)) continue;
+          const k = m === f ? 0 : whole.test(m) ? 1 : 2;
+          const c = r.m[i][1];
+          if (k < rank) { rank = k; weight = c; hit = r.m[i][0]; hitN = c; }
+          else if (k === rank) { weight += c; if (c > hitN) { hit = r.m[i][0]; hitN = c; } }
+        }
+        if (rank < 3) hits.push({ r: { w: r.w, key: r.key, n: r.n, top: hit, meanings: r.meanings, hitN }, rank, weight });
+      }
+      return hits.sort((a, b) => a.rank - b.rank || b.weight - a.weight || byFreq(a.r, b.r)).map((x) => x.r);
     }
     if (!sq) return sort === "freq" ? [...base].sort(byFreq) : base;
     const exact: Row[] = [], prefix: Row[] = [], inside: Row[] = [];
@@ -98,9 +123,9 @@ export default function Dictionary() {
         lede={<>Every word of the word-for-word synonyms in the verse books, with the meanings Śrīla Prabhupāda gave it and the verses where it appears{index.data ? <> — <span className="tabular-nums text-ink">{nf(index.data.total)}</span> words.</> : "."}</>}
         actions={<Link to={to.slokas()} className="rounded-full border border-line bg-surface px-4 py-2 text-sm text-muted hover:border-accent/60 hover:text-accent">Śloka index</Link>} />
 
-      <div className="grid gap-3 sm:grid-cols-[1fr_auto]">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
         <SearchBox value={q} onChange={setQ} label="Search the dictionary"
-          placeholder={mode === "word" ? "Type a Sanskrit word — diacritics optional (krsna, dharma, atma…)" : "Type an English meaning (soul, devotional service, time…)"} />
+          placeholder={mode === "word" ? "krsna, dharma, atma… (diacritics optional)" : "soul, devotional service, time…"} />
         <div role="radiogroup" aria-label="Search in" className="flex rounded-2xl border border-line bg-surface p-1 text-sm">
           {(["word", "meaning"] as const).map((m) => (
             <button key={m} type="button" role="radio" aria-checked={mode === m} onClick={() => setMode(m)}
@@ -146,7 +171,7 @@ export default function Dictionary() {
                 <Link to={to.word(r.w)} className="group flex h-full items-center gap-3 border-b border-line/60 px-4 hover:bg-raised/60 sm:px-5">
                   <div className="min-w-0 flex-1">
                     <div lang="sa-Latn" className="truncate font-serif text-lg italic text-ink group-hover:text-accent">{mode === "word" ? <Hit text={r.w} q={sq} /> : r.w}</div>
-                    <div className="truncate text-sm text-muted">{r.top || "—"}{r.meanings > 1 ? <span className="text-faint"> · +{r.meanings - 1} more</span> : null}</div>
+                    <div className="truncate text-sm text-muted">{r.top || "—"}{r.hitN != null ? <span className="text-faint"> · {nf(r.hitN)}×</span> : r.meanings > 1 ? <span className="text-faint"> · +{r.meanings - 1} more</span> : null}</div>
                   </div>
                   <div className="w-20 shrink-0 text-right sm:w-28">
                     <div className="text-sm tabular-nums text-ink">{nf(r.n)}<span className="ml-1 text-xs text-faint">×</span></div>

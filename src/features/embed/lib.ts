@@ -117,7 +117,7 @@ export function excerpt(s: string, max: number): { text: string; cut: boolean } 
   return { text: balance(t.slice(0, at).replace(/[\s,;:—–-]+$/, "")) + "…", cut: true };
 }
 /** A full ISO day ("1973-01-09"), as opposed to null / partial dates. */
-export const isFullDate = (d: string | null | undefined): d is string => !!d && /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(d);
+export const isFullDate = (d: string | null | undefined): boolean => !!d && /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(d);
 
 /* ---------- ids ---------- */
 const LILAS: Record<string, string> = { adi: "ADI", madhya: "MADHYA", antya: "ANTYA" };
@@ -212,3 +212,6 @@ export const dayNumber = (d = new Date()) => Math.floor(Date.UTC(d.getFullYear()
 export function pickDaily<T>(list: T[], day: number): T | undefined {
   return list.length ? list[(((day * 7919) % list.length) + list.length) % list.length] : undefined;
 }
+
+/** The in-site gallery / how-to page of this feature. */
+export const EMBED_PAGE = "/embed";

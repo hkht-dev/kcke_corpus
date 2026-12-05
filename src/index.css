@@ -6,6 +6,15 @@
 @import "@fontsource/noto-serif-devanagari/400.css";
 @import "@fontsource/noto-serif-devanagari/600.css";
 
+/* Chrome shapes a run with the last-declared face first, and fontsource's "latin" face (declared last) lists the combining
+   macron U+0304 — so ā ī ū were being decomposed there and drawn with a detached macron ("Vāṇī" → "Vaṇi¯"). This face,
+   declared after it, hands every precomposed IAST letter to the latin-ext file, which has the real glyphs. */
+@font-face {
+  font-family: "Fraunces Variable"; font-style: normal; font-display: swap; font-weight: 100 900;
+  src: url("../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-024F, U+1E00-1E9F, U+1EF2-1EFF;
+}
+
 @custom-variant dark (&:where(.dark, .dark *));
 @custom-variant sepia (&:where(.sepia, .sepia *));
 @custom-variant light (&:where(.light, .light *));
@@ -22,7 +31,7 @@
 
    Elevation: shadow-e1 / shadow-e2 / shadow-e3, shadow-glow, shadow-glow-aurora.
    Component classes (all in @layer components, so any Tailwind utility on the same element wins):
-   .card .card-hover .chip .glass .glass-strong .glow .glow-aurora .gradient-text .gradient-text-aurora
+   .card .card-hover .chip .glass .glass-strong .popover .glow .glow-aurora .gradient-text .gradient-text-aurora
    .gradient-border .grid-bg .grid-fade .aurora .kbd .btn .btn-primary .btn-ghost .btn-sm .btn-lg .btn-icon
    .input .tab .skeleton .divider-ornament .eyebrow .prose-reading .deva .scrollbar-thin .no-print .print-only
    ════════════════════════════════════════════════════════════════════════════════════════════ */
@@ -216,6 +225,8 @@
   .chip { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.75rem; line-height: 1.35; border: 1px solid var(--line); background: var(--surface); color: var(--muted); transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease; }
   .glass { background: var(--glass); border: 1px solid var(--glass-border); -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.5); backdrop-filter: blur(var(--glass-blur)) saturate(1.5); }
   .glass-strong { background: var(--glass-strong); border: 1px solid var(--glass-border); -webkit-backdrop-filter: blur(calc(var(--glass-blur) * 1.4)) saturate(1.6); backdrop-filter: blur(calc(var(--glass-blur) * 1.4)) saturate(1.6); box-shadow: var(--elev-3); }
+  /* opaque floating panel (menus, popovers): use instead of .glass-strong when the panel lives inside another blurred layer */
+  .popover { background: var(--surface); border: 1px solid var(--line-strong); box-shadow: var(--elev-3); color: var(--ink); }
   .glow { box-shadow: var(--glow-accent); }
   .glow-aurora { box-shadow: var(--glow-aurora); }
 
@@ -310,6 +321,12 @@
 
   .eyebrow { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
   .print-only { display: none; }
+}
+
+/* Below lg the shell shows a bottom tab bar (--tabbar-h tall, 0px on desktop). Bottom-anchored fixed UI inside the page is
+   lifted clear of it automatically; opt out by using the variable yourself, e.g. bottom-[calc(var(--tabbar-h)+1rem)]. */
+@media (max-width: 1023.98px) {
+  [data-above-tabbar] .fixed:is([class^="bottom-"], [class*=" bottom-"]):not([class^="top-"], [class*=" top-"], [class*="tabbar-h"]) { translate: 0 calc(-1 * var(--tabbar-h)); }
 }
 
 /* ─────────────────────────────── Motion ─────────────────────────────── */

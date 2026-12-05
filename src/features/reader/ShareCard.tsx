@@ -16,6 +16,8 @@ const PALETTES = {
   night: { label: "Night", vars: { "--bg": "#100e19", "--surface": "#181527", "--raised": "#221e36", "--ink": "#efe9dc", "--muted": "#b1a996", "--faint": "#7a7388", "--line": "#2e2947", "--accent": "#f0ab45", "--accent-soft": "#3a2c14" } },
 } as const;
 type Palette = keyof typeof PALETTES;
+/** The raw tokens plus their Tailwind aliases (--color-*), which are otherwise resolved once on :root and inherited. */
+const paletteVars = (p: Palette): CSSProperties => Object.fromEntries(Object.entries(PALETTES[p].vars).flatMap(([k, v]) => [[k, v], [`--color-${k.slice(2)}`, v]])) as CSSProperties;
 const SHAPES = { portrait: { label: "4:5", w: 540, h: 675 }, square: { label: "1:1", w: 540, h: 540 }, story: { label: "9:16", w: 450, h: 800 } } as const;
 type Shape = keyof typeof SHAPES;
 
@@ -91,7 +93,7 @@ export function ShareCard({ verse, id, onClose }: { verse: RawVerse; id: string;
         <div ref={stage} className="grid min-h-0 flex-1 place-items-center overflow-hidden bg-raised/60 p-1" style={{ height: "min(62dvh, 720px)" }}>
           <div style={{ width: w * fit, height: h * fit }}>
             <div style={{ width: w, height: h, transform: `scale(${fit})`, transformOrigin: "top left" }}>
-              <div ref={card} style={{ ...(PALETTES[palette].vars as CSSProperties), width: w, height: h, background: "radial-gradient(120% 80% at 50% -10%, color-mix(in oklab, var(--accent) 22%, var(--bg)) 0%, var(--bg) 55%), var(--bg)" }}
+              <div ref={card} style={{ ...paletteVars(palette), width: w, height: h, background: "radial-gradient(120% 80% at 50% -10%, color-mix(in oklab, var(--accent) 22%, var(--bg)) 0%, var(--bg) 55%), var(--bg)" }}
                 className="relative flex flex-col overflow-hidden text-ink">
                 <div className="pointer-events-none absolute inset-[14px] rounded-[10px] border border-accent/45" />
                 <div className="pointer-events-none absolute inset-[19px] rounded-[7px] border border-accent/20" />
